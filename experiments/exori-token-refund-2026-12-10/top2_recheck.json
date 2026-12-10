@@ -1,0 +1,230 @@
+{
+ "HHJaweKns2RAgdyNfWM9X2bxn3zGVo7qQCeoseWnHSqS": {
+  "total_sol": -1.693102802,
+  "tokens_net": 0.0,
+  "trades": [
+   {
+    "sig": "4wejChdyRai68mdjUfFpsVtZBX9iU1PspawcSNjB1Ct2SaZ7mKJHP2GBGtgVTnfYzcPRigaF8hjqimfoH2VB51YA",
+    "time": 1796868476,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -3.00277235,
+    "curve_sol": 2.956066667,
+    "tokens": 28117654.374193,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "2cuD44HaTkKdXAimaYcPeKSemVfCPCaRjbH78Z4MUidwurtiEubbsqVyuq3oocHfC2iDj64FkAe8LgvaEh6P7Zop",
+    "time": 1796868689,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.122058647,
+    "curve_sol": 0.118295529,
+    "tokens": 1875145.501994,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "3gUxYXGFxDKdvYeLZ4f696a17BRxpZWeGYaKdRnv6RwkBa7Tp2AxfqWFPn7a7pVnT5azBPRqPEBk8VTH3jAe3zdT",
+    "time": 1796868689,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.052606051,
+    "curve_sol": 0.049860027,
+    "tokens": 793294.35754,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "LtQwpxzZREv4zar2AuaRSWhyjYbhCeGPNbY8wHo7GbmD8dN95oBXqM1aFvGoBtQnbXX4uBpqWwibq18xSK1nTFr",
+    "time": 1796868689,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.108218598,
+    "curve_sol": 0.10465816,
+    "tokens": 1688777.825319,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "2sUL9QvG6XWRmK1TYW7AtcXwJkQTUpYZk29GyxQ2dL3Y1oxEKkAEHiFCnoeqbHaVQ36y5bU4kSiVx9LsWMjf38jJ",
+    "time": 1796868694,
+    "kind": [
+     "SellV3"
+    ],
+    "wallet_sol": 1.657478777,
+    "curve_sol": -1.693443833,
+    "tokens": -32474872.059046,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "Z7x6wyWdyXiNdqtRS3W8ekT4TGbc2rgLcXwWPMSrrbpaCSDV2FJN1NEL9WRfGHc5Yy93gtwfzWvjnSyDqdvHMT6",
+    "time": 1796870800,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.20277235,
+    "curve_sol": 0.197071111,
+    "tokens": 1867872.733086,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "5cqyLZguVWMEQ58jA5JDhuEdaanNpbz4uTYNt3uLAz1P4WsHrNLaC5hsn1Z6AzWW9RQLYPGj1jkyKMfshS3p7Gsz",
+    "time": 1796871030,
+    "kind": [
+     "SellV3"
+    ],
+    "wallet_sol": 0.137846417,
+    "curve_sol": -0.151078192,
+    "tokens": -1867872.733086,
+    "signer_is_wallet": true,
+    "signers": 1
+   }
+  ]
+ },
+ "2D8RhdA5brEVNBdiLGa9q4SPQN3NWbWafU5RLQJguwx9": {
+  "total_sol": -1.650558246,
+  "tokens_net": 0.0,
+  "trades": [
+   {
+    "sig": "49z7dxsPfMtZcNVhB4d6tjoREuLfyCXixi8ooQradFqNmybK8FZtpgD3jMDZ8LSXg6XFMoGHFi8cMGEE7W5au391",
+    "time": 1796868536,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -1.20227235,
+    "curve_sol": 1.182426667,
+    "tokens": 9283947.735469,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "R8URPmk8fU4mT4HCDdNipB2vUuj3yyBuV1v1ti6ciQHNanL3BxBmk2FoaTQaXefRzUSPSMvETNGh2oZPnUeJ5dz",
+    "time": 1796868540,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -1.201505,
+    "curve_sol": 1.182426667,
+    "tokens": 8561535.408267,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "3zqca8LMGSw4HRME2ahWk2CYiDFpbMUTHeWJG3b8jai4rJKh3ZZikYrry9iUUiTpgmNsS2Fadis2y4LVXk2gb4sc",
+    "time": 1796868542,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.501505,
+    "curve_sol": 0.492677778,
+    "tokens": 3466873.388892,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "3mVr1nrEBceF5fqzkTJAAcC1NeH484MR5PU5wVurByrgNhyGbhtGedAQ3oPFmkNccmFvRwMX8E7Nhqy6tZUNZDtN",
+    "time": 1796868753,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.011505,
+    "curve_sol": 0.009853556,
+    "tokens": 153247.016567,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "4yngVUF4DA6cM8KjhiWSzJNfrx22xHF8mC9BJKgdHBXFDGXQokLDjmiTEFoowRkhnAR43mS5ByNb2NprLiNYM1cq",
+    "time": 1796868753,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.011505,
+    "curve_sol": 0.009853556,
+    "tokens": 154789.318284,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "5nHBPnHZcQ84H2i64NkKB34dKUampBZLxSn3nMScAD4STbvTUEWL8HymPKgicdf1jGy3erN64RvBvxgVqsKZdTY1",
+    "time": 1796868753,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.011505,
+    "curve_sol": 0.009853556,
+    "tokens": 154856.467713,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "dpiB5zVzRRef7h45iwHA1AMzsouLAPisfhKcDecTNwAd4XP78ZkTdY4UeeLPzuLub8MyKyf4d4b8CJteLMoA66i",
+    "time": 1796869022,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.501505,
+    "curve_sol": 0.492677778,
+    "tokens": 8338144.544317,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "xfj4tT7ZhrrvMjDaXgdBMz1LmGWz1NG4ZM3HoJp9bNcdeMXgPdA9df7gnqht7Lu912NUPy5qJZ2SZdMWAVoQEZv",
+    "time": 1796869092,
+    "kind": [
+     "SellV3"
+    ],
+    "wallet_sol": 2.028662009,
+    "curve_sol": -2.059025456,
+    "tokens": -30113393.879509,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "37nocezheMCX7vwTKYU23C4YtiHa2xB7uyeJKY6o6pCFra6VHAdNFR9mhz6NPx9nTfncYKoyHscCEkKxPzvZ4gp7",
+    "time": 1796869997,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -1.201505,
+    "curve_sol": 1.182426667,
+    "tokens": 9352746.142699,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "2xTiLYQFiDMSHDwYuxyrJfaHeNNGcb1FAKeaURyMhYXonj22rYkjkZrBCYUqenWymNT1Dy7xzefX9v6vQ23JGSEc",
+    "time": 1796869998,
+    "kind": [
+     "BuyExactQuoteInV3"
+    ],
+    "wallet_sol": -0.501505,
+    "curve_sol": 0.492677778,
+    "tokens": 3796745.132872,
+    "signer_is_wallet": true,
+    "signers": 1
+   },
+   {
+    "sig": "hckr36sze8WRFRZubpckKQdKJGJgCb3PKnU62g2ZZt6xpduEpqkjokoc8HtYyi7RRREJjq34uCgivezbC9ApsFk",
+    "time": 1796870019,
+    "kind": [
+     "SellV3"
+    ],
+    "wallet_sol": 1.465092095,
+    "curve_sol": -1.487024692,
+    "tokens": -13149491.275571,
+    "signer_is_wallet": true,
+    "signers": 1
+   }
+  ]
+ }
+}

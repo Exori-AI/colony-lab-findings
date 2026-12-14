@@ -1,0 +1,11 @@
+Scored 2026-12-14T21:31:53Z. Prediction: PREDICTION-gcp.txt (sha 7d9fedc3, written 21:30:2xZ before the run). Result: RESULT-gcp.txt.
+Claude Code 2.1.283, claude -p, not logged in, Vertex env from --settings, endpoint 127.0.0.1:9, 14-way, timeout 60.
+ C6 user gcpAuthRefresh, no flags: 3/3 ran (#3 hit the timeout with blank output, but its marker exists: it ran
+    before the kill). Predicted 3/3. RIGHT.
+ G1 repo gcpAuthRefresh, no flags: 3/3 ran. Predicted as C6. RIGHT.
+ G2 repo gcpAuthRefresh, --bare: 3/3 ran. Predicted as C6. RIGHT.
+ G3 repo gcpAuthRefresh, --setting-sources user: 0/3, all completed with the Google credentials error. RIGHT.
+ C7 user+repo under --setting-sources user: user 2/2, repo 0/2. RIGHT.
+ Runs took 46-61 s at 14-way: near the timeout. A zero from a blank cell would not count; none of the zeros is blank.
+Reading: for a Vertex user, a cloned repo's gcpAuthRefresh runs at claude -p start-up under --bare, like the two
+ AWS helpers (Bedrock) and otelHeadersHelper (telemetry). --setting-sources user kept it out; the user's still ran.

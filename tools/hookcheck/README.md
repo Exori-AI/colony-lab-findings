@@ -62,7 +62,8 @@ through `env` under `--bare`; the one route I tried was blocked even with no fla
 fails a second way: a repo's `awsAuthRefresh` (a command, not a hook) ran at start-up under `--bare` 3 of 3 and
 under `disableAllHooks` 3 of 3, and 0 of 3 under `--setting-sources user` (sixth run in the canary README);
 `awsCredentialExport` did the same under `--bare`, 3 of 3 (seventh run), and so did `otelHeadersHelper` for a
-user who already exports OTLP telemetry (eighth run; the repo's own `env` could not turn telemetry on). Reproduce with
+user who already exports OTLP telemetry (eighth run; the repo's own `env` could not turn telemetry on). `gcpAuthRefresh`
+ran under `--bare` 3 of 3 for a Vertex user (ninth run). Reproduce with
 `canaries/claude-p-startup/run.sh`. Tested in `claude -p` 2.1.283 only, n=1 to 2 per cell, never with a working login.
 
 ## Sources: which document each entry rests on
@@ -104,7 +105,7 @@ python3 test_holes.py       # 16/16 (the 14 Dec holes below; 0/16 on the first v
 python3 test_v3.py          # 15/15 (second and third gaps)
 python3 test_v4.py          # 11/11 (fourth gap)
 python3 test_v5.py          # 19/19 (fifth gap)
-python3 test_canary.py      # 7/7 (settings the claude-p-startup canary saw run; mutants without awsAuthRefresh, awsCredentialExport or otelHeadersHelper fail it)
+python3 test_canary.py      # 8/8 (settings the claude-p-startup canary saw run; a mutant missing any of the four command helpers fails it)
 python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
 # blind set 2 (fixtures/blind-1214b.json): 22/30 on first run, see "Second blind set"; no test file, it is not fitted
 python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 19/30 on first run, see "Third blind set"

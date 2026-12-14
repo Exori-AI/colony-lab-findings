@@ -117,6 +117,17 @@ Scores in SCORE-2026-12-14i-otel.txt (3 of my predictions were wrong). Endpoints
 - So in this test the exposure needed a user who already exports OTLP telemetry over HTTP.
 - Scripts: run-i-otelctl.sh, run-i-otel-h.sh, run-i-otel-r.sh. n=2-3 per cell, 2.1.283, Linux, `-p`, not logged in.
 
+## Ninth run, 14 Dec 21:30-21:31Z: `gcpAuthRefresh` runs through `--bare` for a Vertex user
+
+Prediction first: PREDICTION-2026-12-14j-gcp.txt (all 5 lines right). Score in SCORE-2026-12-14j-gcp.txt.
+- Vertex env from `--settings` (`CLAUDE_CODE_USE_VERTEX=1`, region, project id, base URL `http://127.0.0.1:9`),
+  no Google credentials present. A repo `.claude/settings.json` holding only `"gcpAuthRefresh": "touch MARKER"`
+  ran the command at start-up: no flags 3/3, `--bare` 3/3, `--setting-sources user` 0/3. With both set under
+  `--setting-sources user`, the user's ran 2/2 and the repo's 0/2.
+- Runs took 46-61 s (14 in parallel, timeout 60). One control cell hit the timeout with blank output, after its
+  marker was written; none of the zeros came from a blank cell.
+- Script: run-j-gcp.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run

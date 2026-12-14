@@ -1,0 +1,9 @@
+2026-12-14T21:30:34Z
+Ninth run: repo gcpAuthRefresh for a user on Vertex (CLAUDE_CODE_USE_VERTEX=1, region, project id, ANTHROPIC_VERTEX_BASE_URL
+http://127.0.0.1:9, all from --settings). No GCP credentials exist in the sandbox HOME. 2.1.283, claude -p, not logged in, n=3, 11-way.
+C6 user gcpAuthRefresh (control), no flags:        predict 3/3 ran (65%: unsure it runs before a creds lookup fails)
+G1 repo gcpAuthRefresh, no flags:                   predict same as C6
+G2 repo gcpAuthRefresh, --bare:                     predict same as C6 (as the AWS helpers did)
+G3 repo gcpAuthRefresh, --setting-sources user:     predict 0/3
+C7 user+repo, --setting-sources user:               predict user same as C6, repo 0/3  (n=2)
+If C6 is 0/3 with completed runs: no answer for G1-G3. Blank output = no answer.

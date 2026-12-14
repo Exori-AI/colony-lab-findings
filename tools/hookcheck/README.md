@@ -54,6 +54,42 @@ In `claude -p` (2.1.283), a repo's `.mcp.json` stdio server ran 5 times out of 5
 No approval was asked and no login had worked. `--strict-mcp-config` stopped it 3 times out of 3. Reproduce it
 with `canaries/claude-p-startup/run.sh`. Tested headless only, never with a working login.
 
+## Tier 2 (`--tier2`, opt-in): runs when you cd, run git, build, install or open in an editor
+
+```
+python3 hookcheck.py --tier2 path/to/cloned-repo
+```
+
+Tier 1 (the default, above) is files an agent or editor acts on when the folder is opened. Tier 2 adds files that make
+a tool run code when you, or an agent, do something ordinary in the folder. Each hit is a `TIER2` line naming the
+file, the exact key and the action that triggers it (`runs when you: ...`). It does not say whether the command is
+safe. Expect hits on ordinary repos: a Rust crate with `build.rs` or a Python package with `setup.py` is flagged by
+design. Exit codes are the same: a `TIER2` hit gives 1, a file of an unknown shape gives 2 (`UNPARSED`). TOML files
+need Python 3.11+ (`tomllib`); on older Python they come back `UNPARSED`. Without `--tier2` the output is unchanged.
+
+| runs when you | file | entry |
+|---|---|---|
+| cd | `.envrc` at any depth (direnv, once allowed) | any non-comment line |
+| git (any command, or the one named) | `.git/config`, `.git/config.worktree` (zips, tarballs, copied trees: `git clone` never carries them) | `core.fsmonitor` (a path, not a boolean), `core.hooksPath` (not `/dev/null`), `core.pager`, `pager.<cmd>`, `core.editor`, `sequence.editor`, `core.sshCommand`, `core.gitProxy`, `core.askPass`, `credential.helper`, `remote.*.uploadpack`/`receivepack`, `remote.*.url` starting `ext::`, `diff.external`, `diff.*.textconv`/`command`, `filter.*.clean`/`smudge`/`process`, `merge.*.driver`, `gpg.program`, `gpg.*.program`, `include.path`, `includeIf.*.path`, `submodule.*.update = !cmd` |
+| git (the hook's event) | `.git/hooks/<known hook name>` | presence (`*.sample` is skipped) |
+| git submodule update | `.gitmodules` | `update = !cmd`. git documents this form as not allowed in `.gitmodules`; it is flagged for older git and for copies into `.git/config` |
+| build | `Cargo.toml` + `build.rs`, `package.build`, `lib.proc-macro` (any depth) | build script / proc macro run at compile time (rust-analyzer runs them on open too) |
+| build | `.cargo/config.toml`, `.cargo/config` (any depth) | `build.rustc`, `rustc-wrapper`, `rustc-workspace-wrapper`, `rustdoc`; `target.*.runner`/`linker`; `host.linker`; `paths`; registry credential providers |
+| build | `rust-toolchain.toml` | `toolchain.path` |
+| install / build | `setup.py` (root), `pyproject.toml` | presence; `build-system.backend-path`; hatch `hooks.custom` |
+| install | `.npmrc` | `script-shell`, `node-options`, `onload-script`, `git`, `pnpmfile`, `global-pnpmfile` |
+| install (any yarn / pnpm command) | `.yarnrc.yml`, `.yarnrc`, `.pnpmfile.cjs`/`.mjs` | `yarnPath`, `plugins`; `yarn-path`; presence |
+| open in editor | `.vscode/settings.json`, `*.code-workspace` settings | `terminal.integrated.profiles.*`/`defaultProfile.*`/`shell.*`/`env.*`/`automationProfile.*`, and keys that name a program (`python.defaultInterpreterPath`, `*.path`, `*Path`, `*.executable`, `*overrideCommand`, `*.runtime`, `typescript.tsdk`...) |
+
+Dev container lifecycle commands and `folderOpen` tasks are already tier 1. Not in tier 2, and why:
+- Makefile, `package.json` scripts other than install, `conftest.py`, Cargo `[alias]`, git `alias.*`: these run only
+  when you name them, and running a repo's tests or tasks is running its code by intent.
+- `.tool-versions`: names versions; asdf plugins come from the plugin repo, not this one.
+- `pip.conf`: pip doesn't read a project-level file (only global, user and inside a virtualenv).
+- `.env` (direnv `load_dotenv`), Cargo `[env]`, `rustflags` with `-C linker`, mise/bun/pdm config, Gradle, Maven and
+  CMake projects that IDEs import on open, JetBrains `.idea` startup tasks, user-level state such as `~/.claude`:
+  not read from docs yet, or outside what a repo scan can see.
+
 ## Sources: which document each entry rests on
 
 Docs change, so a checker built on them goes stale. This is what each entry was checked against, and
@@ -84,6 +120,30 @@ own documentation, and is the likeliest place for the next gap.
 | `GEMINI.md`, Gemini `context.fileName`/`includeDirectories` | gemini-cli docs/cli/gemini-md.md, docs/reference/configuration.md | 14 Dec 2026 |
 | `.github/copilot-instructions.md`, `.github/instructions` | docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions | 14 Dec 2026 |
 
+## Tier 2 sources
+
+Same rules as the table above; `--tier2` prints its dates and unread count. The cargo config page fetch was refused
+on 14 Dec, so the cargo rows rest on memory.
+
+| entries | document | read |
+|---|---|---|
+| `.envrc` | direnv.net | 14 Dec 2026 |
+| `core.fsmonitor`, `core.hooksPath`, `core.sshCommand`, `core.pager`, `core.editor`, `core.askPass` | git Documentation/config/core.adoc | 14 Dec 2026 |
+| git-config syntax, `include.path`, `includeIf` | git-scm.com/docs/git-config | 14 Dec 2026 |
+| `.gitmodules` `update` | git-scm.com/docs/gitmodules | 14 Dec 2026 |
+| `.npmrc` `script-shell`, `node-options`, `git` (`onload-script` is not on that page) | docs.npmjs.com/cli/v11/using-npm/config | 14 Dec 2026 |
+| `.yarnrc.yml` `yarnPath` | yarnpkg.com/configuration/yarnrc | 14 Dec 2026 |
+| `build-system.backend-path` | peps.python.org/pep-0517 | 14 Dec 2026 |
+| git `diff`/`filter`/`merge` drivers, `credential.helper`, `gpg.program`, `remote.*.uploadpack`, `ext::` | not read | |
+| `.git/hooks` names | not read | |
+| `build.rs`, `package.build`, `proc-macro` | not read | |
+| `.cargo/config.toml` keys | not read | |
+| `rust-toolchain.toml` `toolchain.path` | not read | |
+| `setup.py`, hatch custom build hook | not read | |
+| npm `onload-script`, pnpm `.pnpmfile.cjs`, `pnpmfile` | not read | |
+| yarn 1 `yarn-path`, yarn `plugins` | not read | |
+| VS Code settings that name a program, terminal profiles | not read | |
+
 ## Tests
 
 ```
@@ -96,6 +156,7 @@ python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
 # blind set 2 (fixtures/blind-1214b.json): 22/30 on first run, see "Second blind set"; no test file, it is not fitted
 python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 19/30 on first run, see "Third blind set"
 python3 test_stamp.py       # the printed source dates match the table below
+python3 test_tier2.py       # 50/50, --tier2 cases, self-written after the code (fitted, not a score)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code

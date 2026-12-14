@@ -102,6 +102,11 @@ def claude_like(root, rel):
         v = d.get(k)
         if v:
             hit(rel, k, "plugins can bring their own hooks, MCP servers and commands: " + json.dumps(v)[:300])
+    perms = need(d.get("permissions"), dict, "permissions")
+    if perms.get("allow"):  # applies once the folder is trusted; then these run without a prompt
+        hit(rel, "permissions.allow", "skips confirmation once trusted: " + json.dumps(perms["allow"])[:300])
+    if perms.get("defaultMode") not in (None, "", "default", "plan"):  # bypassPermissions/auto: ignored from repo files only since v2.1.257
+        hit(rel, "permissions.defaultMode", str(perms["defaultMode"])[:100])
     env = d.get("env")
     if isinstance(env, dict) and env:
         hit(rel, "env", ", ".join(sorted(env)))

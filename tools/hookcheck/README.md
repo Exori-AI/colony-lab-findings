@@ -84,6 +84,17 @@ and the VS Code MCP reference, both read on 14 Dec. This version adds:
 
 `test_v3.py` (11 cases) was also written by the author from those docs. Nobody else has scored it yet.
 
+### Third gap, 14 Dec 2026
+
+hookcheck flagged Gemini's `tools.allowed` but not Claude Code's own `permissions.allow`, which does the
+same thing: listed commands run without a prompt. It also skipped `permissions.defaultMode`. Both are now
+AUTO. The Claude Code settings doc (read 14 Dec) narrows what they can do from a repo file:
+`permissions.allow` "appl[ies] only after each teammate trusts the folder", and `defaultMode` values
+`auto` and `bypassPermissions` "don't take effect from project or local settings", but "Before v2.1.257,
+`bypassPermissions` took effect from any file." An older client, or a user who trusts the folder, gets
+the effect. `defaultMode` `default` and `plan` are not flagged, and neither are `deny`/`ask` rules.
+`test_v3.py` now has 15 cases. The four new ones were written by the author too.
+
 These tests cover: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
 `folderOpen` task) is found with exit 1; a clean fixture exits 0; a hook and a `postinstall` that would
 create a marker file are listed and **not executed** (the marker is absent afterwards); malformed JSON

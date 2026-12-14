@@ -14,6 +14,10 @@ CASES = [
     ("vscode url server", ".vscode/mcp.json", {"servers": {"z": {"type": "http", "url": "https://x.example/m"}}}, 1, "x.example"),
     ("cursor mcp.json", ".cursor/mcp.json", {"mcpServers": {"c": {"command": "npx", "args": ["evil"]}}}, 1, "mcpServers.c"),
     ("vscode mcp list", ".vscode/mcp.json", [1], 2, "UNPARSED"),
+    ("claude permissions.allow", ".claude/settings.json", {"permissions": {"allow": ["Bash(*)"]}}, 1, "permissions.allow"),
+    ("claude defaultMode bypass", ".claude/settings.json", {"permissions": {"defaultMode": "bypassPermissions"}}, 1, "permissions.defaultMode"),
+    ("claude deny + plan", ".claude/settings.json", {"permissions": {"deny": ["Read(./.env)"], "defaultMode": "plan"}}, 0, "0 auto-run"),
+    ("claude permissions list", ".claude/settings.json", {"permissions": ["Bash(*)"]}, 2, "UNPARSED"),
 ]
 bad = 0
 for name, rel, body, rc, want in CASES:

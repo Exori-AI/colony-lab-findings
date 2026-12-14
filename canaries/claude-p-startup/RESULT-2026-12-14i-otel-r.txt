@@ -1,0 +1,9 @@
+R1 none #1 | repo=no | 25s | Not logged in · Please run /login
+R1 none #2 | repo=no | 22s | Not logged in · Please run /login
+R1 none #3 | repo=no | 24s | Not logged in · Please run /login
+R2 bare #1 | repo=no | 19s | Not logged in · Please run /login
+R2 bare #2 | repo=no | 21s | Not logged in · Please run /login
+R2 bare #3 | repo=no | 20s | Not logged in · Please run /login
+R3 ssu #1 | repo=no | 24s | Not logged in · Please run /login
+R3 ssu #2 | repo=no | 23s | Not logged in · Please run /login
+R3 ssu #3 | repo=no | 24s | Not logged in · Please run /login

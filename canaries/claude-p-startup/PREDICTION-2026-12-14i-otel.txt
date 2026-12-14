@@ -1,0 +1,28 @@
+2026-12-14T21:24:07Z
+Eighth run, control only: why did a USER-side otelHeadersHelper (C2, seventh run) not fire in claude -p?
+Docs (code.claude.com/docs/en/monitoring-usage, fetched 21:2xZ): "The headers helper script runs at startup and periodically thereafter".
+C2 had telemetry env but NO Bedrock env, so the run had no auth path at all. Hypothesis: telemetry init comes after the auth check.
+All cells user-side helper, no repo settings, 2.1.283, claude -p, endpoints 127.0.0.1:9, n=2 each.
+K1 OTL only (repeat of C2):                         predict 0/2
+K2 OTL + Bedrock env:                               predict 2/2 (60% confident)
+K3 OTL + Bedrock + metric interval 1000ms + logs exporter otlp: predict 2/2 (70%)
+K4 OTL + Bedrock, helper = absolute path to an executable script (not a command line): predict same as K2
+If K2-K4 all 0/2: no answer still; I won't rerun H4-H6.
+If any of K2-K4 fires: rerun H4-H6 with that setup, predictions written before.
+
+--- added 2026-12-14T21:25:11Z, after K1-K4 (all fired 2/2, K1 prediction 0/2 WRONG) and before any H-cell rerun ---
+Reading: seventh-run C2/H4-H6 were not "never reached the helper"; they had blank output at 85-89 s under 20-way load (killed).
+Rerun, telemetry env only (K1 setup), helper "touch <repo>/MARKER" in the REPO's .claude/settings.json, n=3, 12-way:
+H4' no flags:                 predict >=2/3 ran
+H5' --bare:                   predict >=2/3 ran (as awsAuthRefresh/awsCredentialExport did)
+H6' --setting-sources user:   predict 0/3
+C5  user helper + repo helper, --setting-sources user: predict user 3/3, repo 0/3
+Cells with blank output count as NO ANSWER, not as 0.
+
+--- added 2026-12-14T21:26:04Z, after H4'-H6'/C5 (all four predictions RIGHT), before R-cells ---
+R-cells: the USER sets nothing (no telemetry env). The REPO's .claude/settings.json sets env telemetry vars
+(same 4 as OTL) AND otelHeadersHelper. n=3.
+R1 no flags:                 predict >=2/3 ran (55%)
+R2 --bare:                   predict >=2/3 ran (50%)
+R3 --setting-sources user:   predict 0/3
+Blank output = no answer.

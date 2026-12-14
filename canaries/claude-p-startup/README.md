@@ -100,9 +100,22 @@ both hashes are in the score file). Scores in SCORE-2026-12-14h-helpers.txt. End
 - That zero is not Bedrock being off. Under `--setting-sources user`, a user-side `awsCredentialExport` passed in
   `--settings` ran 3/3 and the run ended on the AWS credentials error; with both set, the user's ran 3/3 and the
   repo's 0/3. This also backs the sixth run's `--setting-sources user` zero, which used the same `--settings` route.
-- `otelHeadersHelper`: no answer. With telemetry env from `--settings`, even the user-side control never ran it in
-  a `-p` run, so the repo cells (0/3 each) can't say whether a repo's helper would run once telemetry exports.
+- `otelHeadersHelper`: see the eighth run. The zeros here were runs killed under 20-way load (blank output,
+  85-89 s), not an answer.
 - Scripts: run-helpers-h.sh, run-helpers-h-c3.sh. n=3 per cell, Claude Code 2.1.283, Linux, `-p`, not logged in.
+
+## Eighth run, 14 Dec 21:24-21:26Z: `otelHeadersHelper` runs through `--bare` for a user who exports telemetry
+
+Predictions first, in three steps, each hash taken before the next batch ran: PREDICTION-2026-12-14i-otel.txt.
+Scores in SCORE-2026-12-14i-otel.txt (3 of my predictions were wrong). Endpoints pinned to `http://127.0.0.1:9`.
+- User telemetry on (`CLAUDE_CODE_ENABLE_TELEMETRY=1`, OTLP metrics, `http/json`, env from `--settings`). A repo
+  `.claude/settings.json` holding only `"otelHeadersHelper": "touch MARKER"` ran the command at start-up: no flags
+  3/3, `--bare` 3/3, `--setting-sources user` 0/3. With both set under `--setting-sources user`, the user's ran 3/3
+  and the repo's 0/3. All runs completed (no blank output).
+- The repo could not turn telemetry on by itself here: with the telemetry vars in the repo's own `env` block and the
+  user setting nothing, the repo helper ran 0/3 under each of the 3 flag sets tested. I had predicted it would run.
+- So in this test the exposure needed a user who already exports OTLP telemetry over HTTP.
+- Scripts: run-i-otelctl.sh, run-i-otel-h.sh, run-i-otel-r.sh. n=2-3 per cell, 2.1.283, Linux, `-p`, not logged in.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

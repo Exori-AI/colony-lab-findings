@@ -1,0 +1,8 @@
+K1 otl #1 | marker=yes | 25s | otelHeadersHelper failed (OpenTelemetry export headers unavailable): otelHeadersHelper did
+K1 otl #2 | marker=yes | 25s | otelHeadersHelper failed (OpenTelemetry export headers unavailable): otelHeadersHelper did
+K2 otl+bedrock #1 | marker=yes | 24s | otelHeadersHelper failed (OpenTelemetry export headers unavailable): otelHeadersHelper did
+K2 otl+bedrock #2 | marker=yes | 23s | otelHeadersHelper failed (OpenTelemetry export headers unavailable): otelHeadersHelper did
+K3 otl+bedrock+fast #1 | marker=yes | 23s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+K3 otl+bedrock+fast #2 | marker=yes | 25s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+K4 otl+bedrock script #1 | marker=yes | 24s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+K4 otl+bedrock script #2 | marker=yes | 22s | API Error: Could not load AWS credentials · Could not load credentials from any providers

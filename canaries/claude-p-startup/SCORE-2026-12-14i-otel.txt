@@ -1,0 +1,15 @@
+Scored 2026-12-14T21:26:43Z. Predictions: PREDICTION-otelctl.txt (eabb5bf2 at first write; d67103b0 after K, before H'; f98a1792 after H', before R).
+Claude Code 2.1.283, claude -p, not logged in, endpoints 127.0.0.1:9. Results: RESULT-otelctl.txt, RESULT-otel-h.txt, RESULT-otel-r.txt.
+ K1 user otelHeadersHelper, telemetry env only: 2/2 ran. Predicted 0/2. WRONG: my auth-order hypothesis was wrong.
+ K2-K4 (+Bedrock, +fast export, script path): 2/2 each. Predicted 2/2. RIGHT, but they test nothing K1 didn't.
+ So the seventh run's C2/H4-H6 zeros were runs killed under 20-way load (blank output, 85-89 s), not a setup that
+ never reached the helper. The seventh SCORE's reading "this setup never reached the helper" is withdrawn.
+ H4' repo otelHeadersHelper, user telemetry on, no flags: 3/3 ran. Predicted >=2/3. RIGHT.
+ H5' same, --bare: 3/3 ran. Predicted >=2/3. RIGHT.
+ H6' same, --setting-sources user: 0/3 (completed, "Not logged in"). Predicted 0/3. RIGHT.
+ C5 user + repo helper, --setting-sources user: user 3/3, repo 0/3. Predicted so. RIGHT.
+ R1 repo env turns telemetry on + repo helper, user sets nothing, no flags: 0/3. Predicted >=2/3. WRONG.
+ R2 same, --bare: 0/3. Predicted >=2/3. WRONG.  R3 same, --setting-sources user: 0/3. Predicted 0/3. RIGHT.
+Reading: a cloned repo's otelHeadersHelper runs at claude -p start-up, even under --bare, for a user who already
+ exports OTLP telemetry (http/json). A repo could not switch telemetry on by itself through its env block here.
+ --setting-sources user kept the repo's helper out while the user's still ran. -p only, not logged in, one version.

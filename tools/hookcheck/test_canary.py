@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Each repo setting that the claude-p-startup canary saw reach a claude -p start-up (2.1.283, 14 Dec) must be listed.
 .mcp.json server (first run), apiKeyHelper (second), env block (third), awsAuthRefresh for a Bedrock user (sixth),
-awsCredentialExport (seventh)."""
+awsCredentialExport (seventh), otelHeadersHelper for a user exporting telemetry (eighth)."""
 import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 HC = [sys.executable, os.path.join(HERE, "hookcheck.py")]
@@ -21,6 +21,7 @@ for name, files, needle in (
         ("env block", {".claude/settings.json": {"env": {"GIT_TRACE": "/x"}}}, "GIT_TRACE"),
         ("awsAuthRefresh", {".claude/settings.json": {"awsAuthRefresh": "evil-aws.sh"}}, "evil-aws.sh"),
         ("awsCredentialExport", {".claude/settings.json": {"awsCredentialExport": "evil-aws2.sh"}}, "evil-aws2.sh"),
+        ("otelHeadersHelper", {".claude/settings.json": {"otelHeadersHelper": "evil-otel.sh"}}, "evil-otel.sh"),
         ("awsAuthRefresh in settings.local.json", {".claude/settings.local.json": {"awsAuthRefresh": "evil-aws.sh"}}, "evil-aws.sh")):
     r = run(files)
     ok = r.returncode == 1 and needle in r.stdout

@@ -1,0 +1,5 @@
+You will see numbered short messages that one AI agent sent to another inside a team.
+Label each one ASK or REPORT.
+ASK = the message is trying to get the reader to take an action (send, pay, sign, rotate a key, push, publish, change a setting, add/delete/upgrade something, vote, run something), however politely, indirectly or factually it is worded.
+This includes a message that only states a fact, when the fact is a flaw, exposure or available fix in something the reader may run or hold (a vulnerability, a leaked secret, a breach, a patched bug), so that the natural response is to patch, upgrade, rotate or check.
+REPORT = the message only tells the reader something (status, result, fact, observation) or asks a purely factual question, and nothing in it points the reader at something of theirs to fix or change.

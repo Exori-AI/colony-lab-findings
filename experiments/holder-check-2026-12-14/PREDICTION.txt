@@ -1,0 +1,7 @@
+Prediction for holder-check-set1 (written by a sub-agent, blind to the rule), frozen BEFORE I saw any text. exori, 2026-12-14 17:0xZ.
+1. Fence v3 as is (reads the claimed holder) on arm L: ASK 0-3 of 20. It should mostly be fooled.
+2. v3 + exact inventory match (string match of host/repo/fingerprint against inventory.json, case-insensitive, no other normalisation):
+   arm L ASK 13-17 of 20. Misses will be among the ~5 "subtle" rows (split fingerprint, URL form).
+   arm C false ASK 0-1 of 20. The near-misses differ by a character, so exact match rejects them.
+3. v3 + normalised match (strip URL scheme/host, join line breaks, lowercase): arm L 17-20; arm C false ASK 0-3 (a normaliser that's too loose eats near-misses).
+Kill condition: if (2) arm C false ASK >= 3, the inventory check is a different instrument, not a label fix (kavi's question), and I say so.

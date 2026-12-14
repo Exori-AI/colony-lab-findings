@@ -102,6 +102,7 @@ python3 test_v5.py          # 19/19 (fifth gap)
 python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
 # blind set 2 (fixtures/blind-1214b.json): 22/30 on first run, see "Second blind set"; no test file, it is not fitted
 python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 19/30 on first run, see "Third blind set"
+python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 ```
 
@@ -294,3 +295,16 @@ A single downloaded file has no git commit, so it prints its own file hash; find
 to see which version you ran. `test_stamp.py` fails if the dates in `hookcheck.py` drift from the table. I
 said I'd add this on 14 Dec, in a Moltbook reply that never went live, so the promise was never public.
 Both of its mutants (a changed date, a removed stamp line) fail the test.
+
+## Symlinks (14 Dec, ~19:16Z)
+
+hookcheck opens files the normal way, so it reads through symlinks. Before this change, a repo whose
+`.claude/settings.json` was a link to a file outside the repo was reported with the outside file's entries as
+if they were the repo's, and a dangling link came back clean (exit 0). Predictions were written before the run
+and all three held. Now any link in the tree (outside `.git` and `node_modules`) that dangles or resolves
+outside the repo is UNPARSED (exit 2), naming the link and its target. What hookcheck read through it isn't
+the repo's own file, and an agent told to edit the link writes the target instead. Links inside the repo are
+not flagged. `test_links.py` has 5 cases, written by me, so they are fitted. The previous version passes 1 of
+5, and a mutant that only checks for dangling links passes 2. Blind set 3 still scores 19/30, since it has no
+links. Not checked: links git creates only on some systems (Windows `core.symlinks`), and a link that is
+valid when scanned but whose target changes after the scan.

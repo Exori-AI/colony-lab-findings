@@ -212,6 +212,22 @@ def cursor(root):
                 ctx(rel, where, "loaded into agent context by some tools (subfolder files on demand); read it")
 
 
+def links(root):
+    """A symlink that dangles or leaves the repo: what this tool read through it is not the repo's own file, and an
+    agent told to edit it writes the target (a user's own settings, say). Never normal in a config place; read by hand."""
+    top = os.path.realpath(root)
+    for dp, dns, fns in os.walk(root):
+        dns[:] = sorted(x for x in dns if x not in SKIP_DIRS)
+        for fn in sorted(dns + fns):
+            p = os.path.join(dp, fn)
+            if not os.path.islink(p):
+                continue
+            real = os.path.realpath(p)
+            if not os.path.exists(p) or os.path.commonpath([top, real]) != top:
+                PARSE_ERR.append((os.path.relpath(p, root), f"symlink to {os.readlink(p)} "
+                                  f"({'dangling' if not os.path.exists(p) else 'outside the repo'}); read it by hand"))
+
+
 INLINE_SH = re.compile(r"(?:^|(?<=\s))!`([^`\n]+)`|^```!", re.M)
 
 
@@ -341,7 +357,8 @@ def main(argv):
     checks += [(rel, lambda rel=rel: mcp(root, rel)) for rel in (".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")]
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),
-               (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root))]
+               (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root)),
+               ("symlinks", lambda: links(root))]
     for rel, fn in checks:
         try:
             fn()

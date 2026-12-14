@@ -148,8 +148,8 @@ from an X post by filipemotta (14 Dec 13:50Z); this checks it.
 - Repo `.claude/settings.json` with a SessionStart command hook. User `settings.json` with `"disableAllHooks": true`:
   the hook still ran 3/3 when the repo also set `"disableAllHooks": false`, and 0/3 when the repo left the key out.
 - The same `true` passed per run with `--settings` held against the repo's `false`: 0/3.
-- Run 1 was 12 in parallel and four cells came back blank past the timeout; those are no answer, and run 2 redid them
-  4 in parallel (all completed). Scripts: run-l-dah.sh, run-l-dah2.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
+- Run 1 was 12 in parallel and 10 of 12 cells came back blank past the timeout. The six that had already written their
+  marker count as yes; the four zeros are no answer, and run 2 redid them 4 in parallel (all completed). Scripts: run-l-dah.sh, run-l-dah2.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
 - So hooks-off in your user settings is not a fence against a cloned repo. Per run, `--settings` or
   `--setting-sources user`.
 

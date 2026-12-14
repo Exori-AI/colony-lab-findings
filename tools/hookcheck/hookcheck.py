@@ -228,7 +228,7 @@ def folder_open(rel, tasks):
                 hit(rel, f"task '{t.get('label', '?')}' runOn=folderOpen", cmd)
 
 
-AUTOAPPROVE = re.compile(r'"(chat\.tools\.(?:terminal\.|global\.|edits\.)?autoApprove)"\s*:\s*(\{[^}]*\}|[^,}\n]+)')
+AUTOAPPROVE = re.compile(r'"(chat\.tools\.(?:terminal\.|global\.)?autoApprove)"\s*:\s*(\{[^}]*\}|[^,}\n]+)')
 
 
 def vs_settings(rel, txt):

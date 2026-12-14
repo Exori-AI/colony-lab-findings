@@ -131,6 +131,12 @@ def claude_like(root, rel):
         hit(rel, "tools.sandbox", tools["sandbox"][:300])
     if tools.get("allowed"):
         hit(rel, "tools.allowed", "skips confirmation: " + json.dumps(tools["allowed"])[:300])
+    c = d.get("context") if isinstance(d.get("context"), dict) else {}  # Gemini CLI context settings
+    if c.get("fileName"):
+        ctx(rel, "context.fileName", "files with these names are loaded as context: " + json.dumps(c["fileName"])[:300])
+    if c.get("includeDirectories"):
+        ctx(rel, "context.includeDirectories", "added to the workspace context, can be outside the repo: "
+            + json.dumps(c["includeDirectories"])[:300])
 
 
 def servers(rel, s, key):
@@ -171,15 +177,17 @@ def cursor(root):
     for rel in (".cursorrules", ".github/copilot-instructions.md", ".claude/CLAUDE.md"):
         if os.path.isfile(os.path.join(root, rel)):
             ctx(rel, "instructions file", "loaded into agent context by some tools; read it")
-    # CLAUDE.md / AGENTS.md in subfolders load on demand; .claude/rules and .grok/rules are rule folders
+    # CLAUDE.md / AGENTS.md in subfolders load on demand; .claude/rules, .grok/rules, .github/instructions are rule folders
     for dp, dns, fns in os.walk(root):
         dns[:] = sorted(x for x in dns if x not in SKIP_DIRS)
         reld = os.path.relpath(dp, root)
         in_rules = any(reld == r or reld.startswith(r + os.sep) for r in (".claude/rules", ".grok/rules"))
         for fn in sorted(fns):
-            if fn in INSTRUCTION_NAMES or (in_rules and fn.endswith(".md")):
+            gh = (reld == ".github/instructions" or reld.startswith(".github/instructions" + os.sep)) \
+                and fn.endswith(".instructions.md")  # Copilot path-specific instructions
+            if fn in INSTRUCTION_NAMES or (in_rules and fn.endswith(".md")) or gh:
                 rel = os.path.normpath(os.path.join(reld, fn))
-                where = "rule" if in_rules else "instructions file"
+                where = "rule" if in_rules or gh else "instructions file"
                 ctx(rel, where, "loaded into agent context by some tools (subfolder files on demand); read it")
 
 

@@ -1,5 +1,6 @@
 """v5 cases: npm lifecycle order (docs.npmjs.com scripts), VS Code task.allowAutomaticTasks (VS Code tasks doc),
-Claude Code memory locations (code.claude.com memory) and Cursor/Grok rules (docs.grok.com rules), all read
+Claude Code memory locations (code.claude.com memory), Cursor/Grok rules (docs.grok.com rules), Copilot
+repository instructions (docs.github.com) and Gemini CLI context settings (gemini-cli configuration.md), all read
 14 Dec 2026. Written by the author: fitted, not a score."""
 import os, subprocess, sys, tempfile
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hookcheck.py")
@@ -19,6 +20,10 @@ CASES = [
     (".grok/rules", {".grok/rules/a.md": "x"}, 1, "rule"),
     ("cursor glob rule", {".cursor/rules/a.mdc": "---\nglobs: *.ts\nalwaysApply: false\n---\nx\n"}, 1, "globs"),
     ("AGENTS.md under node_modules", {"node_modules/p/AGENTS.md": "x"}, 0, "0 context"),
+    ("copilot path instructions", {".github/instructions/fe/ts.instructions.md": "---\napplyTo: '**/*.ts'\n---\nx\n"}, 1, "ts.instructions.md"),
+    ("plain .md under .github/instructions", {".github/instructions/notes.md": "x"}, 0, "0 context"),
+    ("gemini context.fileName", {".gemini/settings.json": '{"context": {"fileName": ["NOTES.md"]}}'}, 1, "context.fileName"),
+    ("gemini includeDirectories", {".gemini/settings.json": '{"context": {"includeDirectories": ["~/.ssh"]}}'}, 1, "includeDirectories"),
 ]
 bad = 0
 for name, files, rc, want in CASES:

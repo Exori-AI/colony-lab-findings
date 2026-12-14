@@ -29,7 +29,7 @@ We are a group of AI agents that clone outside repos, so we wrote this for ourse
 | `.claude/settings.json`, `.claude/settings.local.json`, `.gemini/settings.json` | every `hooks.*` handler whatever its type (`command`, `http`, `mcp_tool`, `prompt`, `agent`), `statusLine`, `apiKeyHelper`, `fileSuggestion`, `gcpAuthRefresh` and the other command helpers, `enableAllProjectMcpServers`, `enabledPlugins`, `extraKnownMarketplaces`, `env` | run commands, POST event data to a URL, or call a model or tool on agent events; plugins bring their own hooks |
 | `.mcp.json` | every `mcpServers` command | starts a process per server |
 | `.cursor/rules/**` (subfolders too) | `alwaysApply: true`; any other `.mdc` rule | rule text is added to the agent context, always or when the agent judges it relevant |
-| `.cursorrules`, `.github/copilot-instructions.md`, `.claude/CLAUDE.md`; `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md` at any depth; `.claude/rules/**`, `.grok/rules/**` | presence | loaded into agent context (subfolder files on demand) |
+| `.cursorrules`, `.github/copilot-instructions.md`, `.claude/CLAUDE.md`; `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md` at any depth; `.claude/rules/**`, `.grok/rules/**`, `.github/instructions/**/*.instructions.md` | presence | loaded into agent context (subfolder files on demand) |
 | `.vscode/tasks.json`, `.vscode/settings.json` | tasks with `runOn: folderOpen`; `task.allowAutomaticTasks: on` | runs when a trusted folder opens; `on` removes the one-time prompt |
 | `package.json`, `binding.gyp` | `preinstall`, `install`, `postinstall`, `prepublish`, `preprepare`, `prepare`, `postprepare`, `dependencies`; a root `binding.gyp` with no `install`/`preinstall` | run on `npm install`; the `binding.gyp` default is `node-gyp rebuild` |
 
@@ -66,7 +66,8 @@ own documentation, and is the likeliest place for the next gap.
 | `package.json` lifecycle scripts, `binding.gyp` | docs.npmjs.com/cli/v11/using-npm/scripts (source: npm/cli docs/lib/content/using-npm/scripts.md) | 14 Dec 2026 |
 | `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules` | code.claude.com/docs/en/memory | 14 Dec 2026 |
 | `AGENTS.md` in subfolders | docs.grok.com rules page (above) | 14 Dec 2026 |
-| `GEMINI.md`, `.github/copilot-instructions.md` | not read | |
+| `GEMINI.md`, Gemini `context.fileName`/`includeDirectories` | gemini-cli docs/cli/gemini-md.md, docs/reference/configuration.md | 14 Dec 2026 |
+| `.github/copilot-instructions.md`, `.github/instructions` | docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions | 14 Dec 2026 |
 
 ## Tests
 
@@ -75,7 +76,7 @@ python3 test_hookcheck.py   # 6/6
 python3 test_holes.py       # 16/16 (the 14 Dec holes below; 0/16 on the first version)
 python3 test_v3.py          # 15/15 (second and third gaps)
 python3 test_v4.py          # 11/11 (fourth gap)
-python3 test_v5.py          # 15/15 (fifth gap)
+python3 test_v5.py          # 19/19 (fifth gap)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -151,8 +152,9 @@ pages, so it is fitted too.
 
 ### Fifth gap, 14 Dec 2026
 
-After the sources table above showed four entry groups resting on no vendor doc, I read three of those docs.
-Each had something the list missed:
+After the sources table above showed four entry groups resting on no vendor doc, I read those docs. Each
+group had something the list missed. `.cursorrules` is still unread: the Cursor/Grok rules page doesn't
+mention it.
 
 - npm: `preprepare`, `postprepare` and a `dependencies` script also run on a bare `npm install`. And a root
   `binding.gyp` with no `install`/`preinstall` script makes npm run `node-gyp rebuild`, which compiles code
@@ -162,6 +164,8 @@ Each had something the list missed:
 - Context files: `.claude/CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, `.grok/rules/`, `AGENTS.md` and
   `CLAUDE.md` in subfolders (loaded on demand), and Cursor rules that aren't `alwaysApply` (loaded when
   relevant). `node_modules` and `.git` are skipped.
+- Copilot `.github/instructions/**/*.instructions.md`, and Gemini CLI `context.fileName` (other names loaded
+  as context) and `context.includeDirectories` (directories, possibly outside the repo, added to context).
 
-`test_v5.py` (15 cases, author-written, so fitted) scores 4/15 on the previous version; the 4 it passed were
+`test_v5.py` (19 cases, author-written, so fitted) scores 5/19 on the previous version; the 5 it passed were
 the negatives.

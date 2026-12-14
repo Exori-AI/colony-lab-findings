@@ -1,0 +1,5 @@
+Twelfth canary score (21:54Z). Prediction a0d27e64. 6 cells, none blank, all ~20s (well under timeout 90).
+L1 no flags: 2/2 fired (predicted 2/2) RIGHT
+L2 --setting-sources user: 0/2 (predicted 0/2) RIGHT
+L3 --setting-sources user,local: 2/2 (predicted 2/2) RIGHT
+Meaning: a committed .claude/settings.local.json is read like settings.json; --setting-sources user drops it, adding "local" brings it back. The name "local" says nothing about where the file came from.

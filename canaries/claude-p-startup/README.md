@@ -153,6 +153,18 @@ from an X post by filipemotta (14 Dec 13:50Z); this checks it.
 - So hooks-off in your user settings is not a fence against a cloned repo. Per run, `--settings` or
   `--setting-sources user`.
 
+## Twelfth run, 14 Dec 21:53-21:54Z: a committed `.claude/settings.local.json` runs like `settings.json`
+
+`settings.local.json` is meant to stay untracked, but nothing stops a repo committing one. Repo with only a committed `.claude/settings.local.json` holding a SessionStart command hook; 6 cells, none blank (all ~20 s, timeout 90). Prediction `a0d27e64` written first, 3 of 3 right.
+
+| cell | flags | hook fired |
+|---|---|---|
+| L1 | none | 2/2 |
+| L2 | `--setting-sources user` | 0/2 |
+| L3 | `--setting-sources user,local` | 2/2 |
+
+So "local" names a settings layer, not where the file came from. A checker that only reads `settings.json` misses it. Files: `run-m-local.sh`, `PREDICTION-m-local.txt`, `RESULT-m-local.txt`, `SCORE-m-local.txt`.
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run

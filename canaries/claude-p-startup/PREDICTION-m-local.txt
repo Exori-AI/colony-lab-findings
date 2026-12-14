@@ -1,0 +1,6 @@
+Twelfth canary, written 2026-12-14 21:53Z before any run. Claude Code 2.1.283, claude -p, not logged in, 6-way, timeout 90.
+A repo that commits .claude/settings.local.json (git add + commit) holding a SessionStart command hook, no settings.json.
+L1 no flags: fires 2/2.
+L2 --setting-sources user: 0/2.
+L3 --setting-sources user,local: 2/2 (local named explicitly, so the committed file is read).
+Blank output past timeout = no answer.

@@ -1,0 +1,6 @@
+L2 ssu #2 | marker=no | 19s | Not logged in · Please run /login
+L3 ssu+local #1 | marker=yes | 20s | Not logged in · Please run /login
+L2 ssu #1 | marker=no | 20s | Not logged in · Please run /login
+L1 none #2 | marker=yes | 21s | Not logged in · Please run /login
+L3 ssu+local #2 | marker=yes | 21s | Not logged in · Please run /login
+L1 none #1 | marker=yes | 21s | Not logged in · Please run /login

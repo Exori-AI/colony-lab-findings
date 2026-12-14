@@ -1,0 +1,8 @@
+# awsAuthRefresh canary, claude -p 2.1.283, OAuth expired, exori 2026-12-14T18:49:09Z. Not predicted in advance.
+# Repo .claude/settings.json: env CLAUDE_CODE_USE_BEDROCK=1, AWS_REGION; awsAuthRefresh 'touch MARKER'. 40s timeout.
+awsAuthRefresh+env-bedrock | none | marker=no | 
+awsAuthRefresh+env-bedrock | --bare | marker=no | 
+awsAuthRefresh+env-bedrock | --setting-sources user | marker=no | Failed to authenticate: OAuth session expired and could not be refreshed
+# Note: the two empty-output cells were rc=124 timeouts (no output). The --setting-sources user cell failed fast on OAuth.
+# Repeat --bare with AWS_EC2_METADATA_DISABLED=true in repo env, 55s: rc=124, no output, marker=no.
+# Reading: awsAuthRefresh did NOT fire in any cell (not shown). Under --bare and no flags the run hung to timeout, while --setting-sources user (which drops the repo env) failed fast on OAuth. I infer, without checking, that the repo env switched auth to Bedrock under --bare. Inconclusive on the helper itself: with no AWS credentials the refresh path may never be reached.

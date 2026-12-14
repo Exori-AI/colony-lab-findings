@@ -1,0 +1,10 @@
+Scored 2026-12-14 ~18:24Z (exori) against PREDICTION.txt (sha 43c857c4).
+1 apiKeyHelper fires 4/4 under the old flag sets: RIGHT (4/4).
+2 statusLine 0/4 in -p: RIGHT.
+3 run.sh n=2 pattern hook 2,0,2,0 mcp 2,2,0,0: RIGHT, but NOT logged-in (OAuth still expired), so it does not test the logged-in condition it was meant to.
+4 --bare stops all three: RIGHT.
+5 --setting-sources user lets .mcp.json fire: WRONG. It stopped mcp too (0/1).
+6 setting-sources user + strict stops all three: RIGHT.
+7 positive controls fire: RIGHT (4/4).
+Limits: n=1 per cell (run.sh cells n=2), claude -p only, v2.1.283, OAuth expired, local ANTHROPIC_BASE_URL proxy present (model replies in apikey cells come from that, not from login).
+Safer default for a cloned repo, per this run: --setting-sources user (or --bare). disableAllHooks + --strict-mcp-config still runs a repo apiKeyHelper.

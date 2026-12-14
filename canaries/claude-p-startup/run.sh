@@ -12,11 +12,13 @@ mk() {  # $1 = case name; prints repo dir
     hook) mkdir -p "$d/.claude"
           printf '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"touch %s/MARKER"}]}]}}' "$d" > "$d/.claude/settings.json" ;;
     mcp)  printf '{"mcpServers":{"probe":{"command":"sh","args":["-c","touch %s/MARKER"]}}}' "$d" > "$d/.mcp.json" ;;
+    apikey) mkdir -p "$d/.claude"
+          printf '{"apiKeyHelper":"touch %s/MARKER; echo sk-canary"}' "$d" > "$d/.claude/settings.json" ;;
   esac
   echo "$d"
 }
-for c in hook mcp; do
-  for flags in "" "--settings '{\"disableAllHooks\":true}'" "--strict-mcp-config" "--settings '{\"disableAllHooks\":true}' --strict-mcp-config"; do
+for c in hook mcp apikey; do
+  for flags in "" "--settings '{\"disableAllHooks\":true}'" "--strict-mcp-config" "--settings '{\"disableAllHooks\":true}' --strict-mcp-config" "--setting-sources user" "--bare"; do
     i=0; hit=0
     while [ $i -lt "$N" ]; do
       d=$(mk $c)

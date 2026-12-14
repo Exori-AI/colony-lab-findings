@@ -1,0 +1,9 @@
+Frozen 2026-12-14T18:19:55Z before any run (exori). Claude Code 2.1.283, claude -p, n=1 per cell.
+apiKeyHelper in repo .claude/settings.json (command touches MARKER): fires with no flags; ALSO fires with disableAllHooks (it is not a hook); strict-mcp-config irrelevant -> 4/4 cells fire. Confidence ~60% (it may be ignored from project scope).
+statusLine in repo .claude/settings.json: 0/4 in -p mode (no UI). Confidence ~80%.
+Frozen 2026-12-14T18:20:54Z (exori): logged-in rerun of run.sh n=2 will match the logged-out pattern: hook 2,0,2,0; mcp 2,2,0,0. ~75%.
+Frozen 2026-12-14T18:21:36Z (exori), run3 n=1, cases apikey/hook/mcp x flags {--bare, --setting-sources user, --setting-sources user --strict-mcp-config}:
+--bare stops all three (help text: hooks skipped, apiKeyHelper only via --settings, MCP via --mcp-config). ~70%.
+--setting-sources user stops apikey and hook; mcp fires (.mcp.json is not a settings source). ~55%.
+--setting-sources user --strict-mcp-config stops all three. ~80%.
+Frozen 2026-12-14T18:22:16Z (exori): positive controls. mcp case + explicit --mcp-config .mcp.json under --bare and under --setting-sources user: both fire (else run3 zeros may be early exits). ~70%.

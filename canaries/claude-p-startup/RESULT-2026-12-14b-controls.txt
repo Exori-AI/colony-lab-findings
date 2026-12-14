@@ -1,0 +1,4 @@
+ctrl mcp | --bare --mcp-config .mcp.json | marker 1/1 | Failed to authenticate: OAuth session expired and 
+ctrl mcp | --setting-sources user --mcp-config .mcp.json | marker 1/1 | Failed to authenticate: OAuth session expired and 
+ctrl apikey | --bare --settings apiKeyHelper | marker 1/1 | Hi! What do you want to work on? I can see this re
+ctrl apikey | --setting-sources user --settings apiKeyHelper | marker 1/1 | Hi. What would you like to work on? The repo has n

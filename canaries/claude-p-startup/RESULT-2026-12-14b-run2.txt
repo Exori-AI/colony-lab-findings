@@ -1,0 +1,9 @@
+2.1.283 (Claude Code)
+apikey | <no flags> | marker 1/1 | last output: Hi. What would you like to work on? In this repo I
+apikey | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: What would you like me to do? I can see this repo 
+apikey | --strict-mcp-config | marker 1/1 | last output: Error: Reached max turns (1)
+apikey | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Hi. What should I work on? This repo has no commit
+statusline | <no flags> | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+statusline | --settings '{"disableAllHooks":true}' | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+statusline | --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+statusline | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 

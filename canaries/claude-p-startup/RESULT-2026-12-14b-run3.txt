@@ -1,0 +1,10 @@
+2.1.283 (Claude Code)
+apikey | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+apikey | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+apikey | --setting-sources user --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --setting-sources user --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --setting-sources user --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 

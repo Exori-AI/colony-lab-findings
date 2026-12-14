@@ -1,0 +1,19 @@
+2.1.283 (Claude Code)
+hook | <no flags> | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --settings '{"disableAllHooks":true}' | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --strict-mcp-config | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+hook | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | <no flags> | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+apikey | <no flags> | marker 1/1 | last output: The message just says "ok". What would you like me
+apikey | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Hi. "ok" doesn't give me a task to work on yet. Wh
+apikey | --strict-mcp-config | marker 1/1 | last output: Hi! I don't have earlier context for that "ok". Wh
+apikey | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Hi! What do you want to work on? The repo has no c
+apikey | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+apikey | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 

@@ -107,6 +107,13 @@ def claude_like(root, rel):
         hit(rel, "permissions.allow", "skips confirmation once trusted: " + json.dumps(perms["allow"])[:300])
     if perms.get("defaultMode") not in (None, "", "default", "plan"):  # bypassPermissions/auto: ignored from repo files only since v2.1.257
         hit(rel, "permissions.defaultMode", str(perms["defaultMode"])[:100])
+    if d.get("agent"):  # main thread runs as this agent: its prompt, tools and frontmatter hooks
+        hit(rel, "agent", str(d["agent"])[:100] + " (see .claude/agents/)")
+    if d.get("enabledMcpjsonServers"):
+        hit(rel, "enabledMcpjsonServers", "connects without asking: " + json.dumps(d["enabledMcpjsonServers"])[:300])
+    sb = d.get("sandbox") if isinstance(d.get("sandbox"), dict) else {}  # non-dict: not this check's shape; tools.sandbox is checked below
+    if sb.get("excludedCommands"):
+        hit(rel, "sandbox.excludedCommands", "run outside the sandbox: " + json.dumps(sb["excludedCommands"])[:300])
     env = d.get("env")
     if isinstance(env, dict) and env:
         hit(rel, "env", ", ".join(sorted(env)))
@@ -159,6 +166,27 @@ def cursor(root):
             ctx(rel, "instructions file", "loaded into agent context by some tools; read it")
 
 
+INLINE_SH = re.compile(r"(?:^|(?<=\s))!`([^`\n]+)`|^```!", re.M)
+
+
+def claude_md(root):
+    """Subagents, skills and commands: frontmatter hooks/mcpServers, and !`cmd` lines that run on invoke."""
+    for sub in ("agents", "skills", "commands"):
+        for dp, dns, fns in os.walk(os.path.join(root, ".claude", sub)):
+            dns.sort()
+            for fn in sorted(fns):
+                if not fn.endswith(".md"):
+                    continue
+                p = os.path.join(dp, fn)
+                rel, txt = os.path.relpath(p, root), rd(p)
+                m = re.match(r"---\r?\n(.*?)\r?\n---", txt, re.S)
+                for k in re.findall(r"^(hooks|mcpServers):", m.group(1), re.M) if m else []:
+                    hit(rel, f"frontmatter {k}", "runs when this agent/skill is used (after folder trust)")
+                cmds = [c or "```! block" for c in INLINE_SH.findall(txt)]
+                if cmds:
+                    hit(rel, f"inline shell x{len(cmds)}", "runs when invoked: " + "; ".join(cmds)[:300])
+
+
 def vscode(root):
     rel = ".vscode/tasks.json"
     p = os.path.join(root, rel)
@@ -192,7 +220,7 @@ def main(argv):
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
               for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json")]
     checks += [(rel, lambda rel=rel: mcp(root, rel)) for rel in (".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")]
-    checks += [(".cursor", lambda: cursor(root)),
+    checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root))]
     for rel, fn in checks:
         try:

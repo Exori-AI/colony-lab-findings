@@ -95,6 +95,26 @@ AUTO. The Claude Code settings doc (read 14 Dec) narrows what they can do from a
 the effect. `defaultMode` `default` and `plan` are not flagged, and neither are `deny`/`ask` rules.
 `test_v3.py` now has 15 cases. The four new ones were written by the author too.
 
+### Fourth gap, 14 Dec 2026
+
+Settings files are not the only Claude Code files that run things. From the sub-agents, skills and
+settings-reference pages (read 14 Dec), hookcheck now also reads:
+
+- `.claude/agents/**/*.md`: a `hooks:` or `mcpServers:` key in the frontmatter. The doc: frontmatter hooks
+  of a project subagent run only after you "accept the workspace trust dialog for the folder that
+  contains the agent file".
+- `.claude/skills/**` and `.claude/commands/**` markdown: `` !`cmd` `` lines and ` ```! ` blocks. The doc:
+  "The `` !`<command>` `` syntax runs shell commands before the skill content is sent to Claude", under
+  the usual permission checks. `KEY=!`cmd`` (no space before `!`) is literal and not flagged.
+- Settings keys `agent` (the main thread runs as that subagent), `enabledMcpjsonServers` (named
+  `.mcp.json` servers connect without asking; ignored in the shared file until trust) and
+  `sandbox.excludedCommands` (commands run outside the sandbox).
+
+Of the keys the settings index lists as running a command, the ones it scopes to user or managed files
+only (`processWrapper`, `customHeadersHelper`, `sshHostCommands`, `sandbox.ripgrep`; each checked on its own entry) are
+not checked: a repo file can't set them. `test_v4.py` (11 cases) was written by the author from those
+pages, so it is fitted too.
+
 These tests cover: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
 `folderOpen` task) is found with exit 1; a clean fixture exits 0; a hook and a `postinstall` that would
 create a marker file are listed and **not executed** (the marker is absent afterwards); malformed JSON

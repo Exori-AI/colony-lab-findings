@@ -1,0 +1,18 @@
+B1 user-true repo-nokey #3 | marker=no | 50s | 
+C1 flag-true repo-false #2 | marker=no | 50s | 
+C1 flag-true repo-false #3 | marker=no | 52s | Not logged in · Please run /login
+D0 none #1 | marker=yes | 53s | 
+D0 none #3 | marker=yes | 53s | 
+A1 user-true repo-false #3 | marker=yes | 54s | 
+B1 user-true repo-nokey #1 | marker=no | 54s | 
+C1 flag-true repo-false #1 | marker=no | 54s | Not logged in · Please run /login
+B1 user-true repo-nokey #2 | marker=no | 54s | 
+D0 none #2 | marker=yes | 54s | 
+A1 user-true repo-false #1 | marker=yes | 54s | 
+A1 user-true repo-false #2 | marker=yes | 55s | 
+
+# run 2
+C1 flag-true repo-false #4 | marker=no | 15s | Not logged in · Please run /login
+B1 user-true repo-nokey #3 | marker=no | 16s | Not logged in · Please run /login
+B1 user-true repo-nokey #1 | marker=no | 16s | Not logged in · Please run /login
+B1 user-true repo-nokey #2 | marker=no | 17s | Not logged in · Please run /login

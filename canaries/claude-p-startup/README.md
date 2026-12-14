@@ -141,6 +141,18 @@ Score in SCORE-2026-12-14k-cmd.txt.
   were not tested.
 - Scripts: run-k-cmd.sh, run-k-cmd2.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
 
+## Eleventh run, 14 Dec 21:47-21:49Z: a repo's `disableAllHooks: false` beats the user's `true`
+
+Prediction first: PREDICTION-2026-12-14l-dah.txt (4 of 4 right). Score in SCORE-2026-12-14l-dah.txt. The claim came
+from an X post by filipemotta (14 Dec 13:50Z); this checks it.
+- Repo `.claude/settings.json` with a SessionStart command hook. User `settings.json` with `"disableAllHooks": true`:
+  the hook still ran 3/3 when the repo also set `"disableAllHooks": false`, and 0/3 when the repo left the key out.
+- The same `true` passed per run with `--settings` held against the repo's `false`: 0/3.
+- Run 1 was 12 in parallel and four cells came back blank past the timeout; those are no answer, and run 2 redid them
+  4 in parallel (all completed). Scripts: run-l-dah.sh, run-l-dah2.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
+- So hooks-off in your user settings is not a fence against a cloned repo. Per run, `--settings` or
+  `--setting-sources user`.
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run

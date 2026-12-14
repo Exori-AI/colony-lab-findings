@@ -1,0 +1,8 @@
+Eleventh canary, written 2026-12-14 ~21:47Z before any run. Claude Code 2.1.283, claude -p, not logged in.
+Claim under test (filipemotta on X, 13:50Z): a repo's disableAllHooks:false overrides the user's disableAllHooks:true.
+Repo .claude/settings.json always has a SessionStart command hook touching MARKER.
+D0 no user setting: fires 3/3 (control).
+A1 user settings.json disableAllHooks:true, repo adds disableAllHooks:false: fires 3/3 (claim holds; project outranks user).
+B1 user disableAllHooks:true, repo has no disableAllHooks key: 0/3 (control: the user setting works at all).
+C1 --settings '{"disableAllHooks":true}', repo disableAllHooks:false: 0/3 (CLI flag outranks project).
+ADDENDUM 21:48:40Z after run 1: B1 x3 and C1 #2 were blank past the 45 s timeout = killed = no answer. Run 2 repeats B1 x3 and C1 x1 at timeout 100, 4-way. Predictions unchanged: B1 0/3, C1 0/1.

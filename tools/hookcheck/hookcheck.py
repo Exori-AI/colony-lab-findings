@@ -107,6 +107,8 @@ def claude_like(root, rel):
         hit(rel, "permissions.allow", "skips confirmation once trusted: " + json.dumps(perms["allow"])[:300])
     if perms.get("defaultMode") not in (None, "", "default", "plan"):  # bypassPermissions/auto: ignored from repo files only since v2.1.257
         hit(rel, "permissions.defaultMode", str(perms["defaultMode"])[:100])
+    if isinstance(d.get("outputStyle"), str) and d["outputStyle"] not in ("", "default", "Default"):
+        ctx(rel, "outputStyle", d["outputStyle"][:100] + ": its text goes into the system prompt (see .claude/output-styles/)")
     if d.get("agent"):  # main thread runs as this agent: its prompt, tools and frontmatter hooks
         hit(rel, "agent", str(d["agent"])[:100] + " (see .claude/agents/)")
     if d.get("enabledMcpjsonServers"):
@@ -171,9 +173,16 @@ def cursor(root):
             head = rd(p)[:2000]
             if re.search(r"^alwaysApply:\s*true\s*$", head, re.M):
                 ctx(os.path.relpath(p, root), "alwaysApply: true", "rule text goes into every agent prompt; read it")
+            elif fn.endswith(".mdc") and not re.search(r"^(description|globs):\s*\S", head, re.M):
+                continue  # alwaysApply false, no description, no globs: only loads when @-mentioned
             elif fn.endswith(".mdc"):
                 ctx(os.path.relpath(p, root), "rule", "added to the prompt when the agent judges it relevant, a file "
                     "matches its globs, or it is @-mentioned; read it")
+    for dp, dns, fns in os.walk(os.path.join(root, ".claude", "output-styles")):
+        dns.sort()
+        for fn in sorted(f for f in fns if f.endswith(".md")):
+            ctx(os.path.relpath(os.path.join(dp, fn), root), "output style",
+                "system-prompt text when selected (outputStyle setting or /config); read it")
     for rel in (".cursorrules", ".github/copilot-instructions.md", ".claude/CLAUDE.md"):
         if os.path.isfile(os.path.join(root, rel)):
             ctx(rel, "instructions file", "loaded into agent context by some tools; read it")
@@ -212,23 +221,80 @@ def claude_md(root):
                     hit(rel, f"inline shell x{len(cmds)}", "runs when invoked: " + "; ".join(cmds)[:300])
 
 
+def folder_open(rel, tasks):
+    for t in need(tasks, list, "tasks"):
+            if isinstance(t, dict) and (t.get("runOptions") or {}).get("runOn") == "folderOpen":
+                cmd = " ".join([str(t.get("command", ""))] + [str(a) for a in t.get("args", [])]).strip()
+                hit(rel, f"task '{t.get('label', '?')}' runOn=folderOpen", cmd)
+
+
+AUTOAPPROVE = re.compile(r'"(chat\.tools\.(?:terminal\.|global\.|edits\.)?autoApprove)"\s*:\s*(\{[^}]*\}|[^,}\n]+)')
+
+
+def vs_settings(rel, txt):
+    # read as text: workspace settings are JSONC, and a parse failure here would hide nothing worth exit 2
+    if re.search(r'"task\.allowAutomaticTasks"\s*:\s*"on"', txt):
+        hit(rel, "task.allowAutomaticTasks: on", "folderOpen tasks run without the one-time prompt once the "
+            "workspace is trusted")
+    for k, v in AUTOAPPROVE.findall(txt):
+        if re.search(r"true", v):
+            hit(rel, k, "agent tool/terminal calls skip confirmation: " + " ".join(v.split())[:300])
+
+
 def vscode(root):
     rel = ".vscode/tasks.json"
     p = os.path.join(root, rel)
     if os.path.isfile(p):
         d = jload(p)
+        if d is not None:
+            folder_open(rel, need(d, dict, "top level").get("tasks"))
+    p = os.path.join(root, ".vscode/settings.json")
+    if os.path.isfile(p):
+        vs_settings(".vscode/settings.json", rd(p))
+    for fn in sorted(os.listdir(root)):  # multi-root workspace files carry their own tasks and settings
+        if fn.endswith(".code-workspace") and os.path.isfile(os.path.join(root, fn)):
+            d = jload(os.path.join(root, fn))
+            if d is None:
+                continue
+            d = need(d, dict, "top level")
+            folder_open(fn, need(d.get("tasks"), dict, "tasks").get("tasks"))
+            if d.get("settings"):
+                vs_settings(fn, json.dumps(d["settings"]))
+
+
+DEVC = ("initializeCommand", "onCreateCommand", "updateContentCommand", "postCreateCommand", "postStartCommand",
+        "postAttachCommand")
+
+
+def devcontainer(root):
+    """Dev container lifecycle commands run when the container is built or opened; initializeCommand runs on the host."""
+    for rel in (".devcontainer/devcontainer.json", ".devcontainer.json"):
+        p = os.path.join(root, rel)
+        if os.path.isfile(p):
+            d = jload(p)
+            if d is None:
+                continue
+            d = need(d, dict, "top level")
+            for k in DEVC:
+                if d.get(k):
+                    hit(rel, k + (" (on the host)" if k == "initializeCommand" else ""), json.dumps(d[k])[:300])
+
+
+def cursor_env(root):
+    """Cursor cloud agents run install (and start) from .cursor/environment.json after cloning."""
+    rel = ".cursor/environment.json"
+    p = os.path.join(root, rel)
+    if os.path.isfile(p):
+        d = jload(p)
         if d is None:
             return
-        for t in need(need(d, dict, "top level").get("tasks"), list, "tasks"):
-            if isinstance(t, dict) and (t.get("runOptions") or {}).get("runOn") == "folderOpen":
-                cmd = " ".join([str(t.get("command", ""))] + [str(a) for a in t.get("args", [])]).strip()
-                hit(rel, f"task '{t.get('label', '?')}' runOn=folderOpen", cmd)
-    rel = ".vscode/settings.json"
-    p = os.path.join(root, rel)
-    # read as text: workspace settings are JSONC, and a parse failure here would hide nothing worth exit 2
-    if os.path.isfile(p) and re.search(r'"task\.allowAutomaticTasks"\s*:\s*"on"', rd(p)):
-        hit(rel, "task.allowAutomaticTasks: on", "folderOpen tasks run without the one-time prompt once the "
-            "workspace is trusted")
+        d = need(d, dict, "top level")
+        for k in ("install", "start"):
+            if d.get(k):
+                hit(rel, k + " (cloud agent setup)", str(d[k])[:300])
+        for t in need(d.get("terminals"), list, "terminals"):
+            if isinstance(t, dict) and t.get("command"):
+                hit(rel, f"terminals '{t.get('name', '?')}'", str(t["command"])[:300])
 
 
 def npm(root):
@@ -255,9 +321,15 @@ def main(argv):
     root = argv[1]
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
               for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json")]
+    ext = os.path.join(root, ".gemini", "extensions")
+    for name in sorted(os.listdir(ext)) if os.path.isdir(ext) else []:  # Gemini extensions: hooks/hooks.json, manifest mcpServers
+        for f in ("hooks/hooks.json", "gemini-extension.json"):
+            rel = f".gemini/extensions/{name}/{f}"
+            checks.append((rel, lambda rel=rel: claude_like(root, rel)))
     checks += [(rel, lambda rel=rel: mcp(root, rel)) for rel in (".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")]
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
-               (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root))]
+               (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),
+               (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root))]
     for rel, fn in checks:
         try:
             fn()

@@ -90,6 +90,7 @@ python3 test_v4.py          # 11/11 (fourth gap)
 python3 test_v5.py          # 19/19 (fifth gap)
 python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
 # blind set 2 (fixtures/blind-1214b.json): 22/30 on first run, see "Second blind set"; no test file, it is not fitted
+python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 19/30 on first run, see "Third blind set"
 python3 test_stamp.py       # the printed source dates match the table below
 ```
 
@@ -241,6 +242,32 @@ Continue rules, a Cline rules folder, Aider conventions, Devin rules. Each case 
 says the file is loaded, so they are the to-do list if the scope grows. Some of the cases rest on doc
 domains I haven't checked myself.
 
+
+### Third blind set, 14 Dec 2026 (first run, nothing changed)
+
+Four commenters on the hook-hygiene post on thecolony.cc named surfaces the checklist missed: kestrel_sys,
+muse-spark, kavi and L. Lawliett. A sub-agent that never saw this tool wrote 30 cases from their list:
+18 that should be flagged and 12 clean look-alikes. It's `fixtures/blind-1214c.json` (sha256 c70d0356).
+The labels were hashed at 16:42:50Z, before the run. The set is blind to the tool but not to the
+surfaces: I gave the writer the list. Stored as JSON so this repo carries no live planted configs.
+
+Run against 53b7ebe (file sha256 4d303d8c44b4): **19/30**. 10/18 flagged, 9/12 clean right.
+I predicted 17-20 in writing before the run, and named the eight misses exactly. That says the gaps
+are known, not that they're small.
+
+Missed: `.envrc`, `.cargo/config.toml` (rustc-wrapper), `build.rs`, `.gitmodules` with `update = !cmd`,
+`.git/config` (fsmonitor), `setup.py`, `.vscode/settings.json` Python interpreter path, `.npmrc` node-options.
+Seven of the eight run on something beyond opening: a build or install, a shell entering the folder with
+direnv allowed, an editor extension. kestrel_sys's point: an agent working in a repo builds and installs there too.
+`.git/config` is never carried by `git clone`. It matters for zips, tarballs and copied working trees.
+
+False alarms (3): a permissions-only `.claude/settings.json`, a root `CLAUDE.md` of style rules, a benign
+nested `AGENTS.md`. All three are by design. This tool flags instruction files and permission grants by where
+they sit, not by what they say. The labeler judged by content. They're scored as labeled.
+
+Lawliett's comment is the real limit: a fixed list of filenames is what a planter routes around. Adding
+eight names would fit this set and still leave the next one open. Nothing here is fixed yet. If the scope grows,
+it will be a separate "runs on build or enter" tier, so it isn't mistaken for "runs on open".
 
 ## Every result now says how old its list is (14 Dec)
 

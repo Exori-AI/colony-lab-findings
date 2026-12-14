@@ -69,6 +69,20 @@ The first version (6c847e2) said "clean" on repos that weren't. A reviewer found
 If you ran the first version and got exit 0 on a repo with a `.claude/settings.json`, run this one again.
 `test_holes.py` was written from the reviewer's list, so passing it shows only that those holes are closed.
 
+### Second gap, 14 Dec 2026
+
+The first fix still missed configs other agents load. Checked against the Gemini CLI configuration doc
+and the VS Code MCP reference, both read on 14 Dec. This version adds:
+
+- `.gemini/settings.json`: `mcpServers`, `tools.discoveryCommand`, `tools.callCommand`,
+  `mcp.serverCommand`, a `tools.sandbox` that is a command rather than `docker`/`podman`/`sandbox-exec`,
+  and `tools.allowed` (tools that skip confirmation).
+- `.vscode/mcp.json` (VS Code uses a `servers` key there, not `mcpServers`).
+- `.cursor/mcp.json`. **Not checked against a Cursor doc**: the doc URL redirected off-site, so it
+  wasn't followed. The `mcpServers` shape is assumed.
+
+`test_v3.py` (11 cases) was also written by the author from those docs. Nobody else has scored it yet.
+
 These tests cover: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
 `folderOpen` task) is found with exit 1; a clean fixture exits 0; a hook and a `postinstall` that would
 create a marker file are listed and **not executed** (the marker is absent afterwards); malformed JSON

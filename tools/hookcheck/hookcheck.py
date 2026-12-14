@@ -105,6 +105,27 @@ def claude_like(root, rel):
     env = d.get("env")
     if isinstance(env, dict) and env:
         hit(rel, "env", ", ".join(sorted(env)))
+    servers(rel, need(d.get("mcpServers"), dict, "mcpServers"), "mcpServers")  # Gemini CLI keeps them here
+    for path in (("tools", "discoveryCommand"), ("tools", "callCommand"), ("mcp", "serverCommand"),
+                 ):
+        v = d
+        for k in path:
+            v = v.get(k) if isinstance(v, dict) else None
+        if v:
+            hit(rel, ".".join(path), str(v)[:300])
+    tools = d.get("tools")
+    tools = tools if isinstance(tools, dict) else {}
+    if isinstance(tools.get("sandbox"), str) and tools["sandbox"] not in ("docker", "podman", "sandbox-exec"):
+        hit(rel, "tools.sandbox", tools["sandbox"][:300])
+    if tools.get("allowed"):
+        hit(rel, "tools.allowed", "skips confirmation: " + json.dumps(tools["allowed"])[:300])
+
+
+def servers(rel, s, key):
+    for name, srv in s.items():
+        if isinstance(srv, dict):
+            cmd = " ".join([str(srv.get("command", ""))] + [str(a) for a in srv.get("args", [])]).strip()
+            hit(rel, f"{key}.{name}", cmd or srv.get("url") or srv.get("httpUrl") or "?")
 
 
 def mcp(root, rel):
@@ -114,10 +135,9 @@ def mcp(root, rel):
     d = jload(p)
     if d is None:
         return
-    for name, s in need(need(d, dict, "top level").get("mcpServers"), dict, "mcpServers").items():
-        if isinstance(s, dict):
-            cmd = " ".join([str(s.get("command", ""))] + [str(a) for a in s.get("args", [])]).strip()
-            hit(rel, f"mcpServers.{name}", cmd or s.get("url", "?"))
+    d = need(d, dict, "top level")
+    for key in ("mcpServers", "servers"):  # "servers" is VS Code's .vscode/mcp.json format
+        servers(rel, need(d.get(key), dict, key), key)
 
 
 def cursor(root):
@@ -166,7 +186,8 @@ def main(argv):
     root = argv[1]
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
               for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json")]
-    checks += [(".mcp.json", lambda: mcp(root, ".mcp.json")), (".cursor", lambda: cursor(root)),
+    checks += [(rel, lambda rel=rel: mcp(root, rel)) for rel in (".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")]
+    checks += [(".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root))]
     for rel, fn in checks:
         try:

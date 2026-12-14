@@ -1,0 +1,23 @@
+21:16:05
+2.1.283 (Claude Code)
+C1 user awsCredentialExport | marker=yes | 86s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+C2 user otelHeadersHelper | marker=no | 85s | 
+H1 repo awsCredentialExport none #1 | marker=yes | 87s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+H1 repo awsCredentialExport none #2 | marker=yes | 84s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+H1 repo awsCredentialExport none #3 | marker=yes | 85s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+H2 repo awsCredentialExport bare #1 | marker=yes | 84s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+H2 repo awsCredentialExport bare #2 | marker=yes | 82s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+H2 repo awsCredentialExport bare #3 | marker=yes | 85s | Error getting AWS credentials from awsCredentialExport (in settings or ~/.claude.json): aw
+H3 repo awsCredentialExport ssu #1 | marker=no | 85s | 
+H3 repo awsCredentialExport ssu #2 | marker=no | 89s | 
+H3 repo awsCredentialExport ssu #3 | marker=no | 87s | 
+H4 repo otelHeadersHelper none #1 | marker=no | 87s | 
+H4 repo otelHeadersHelper none #2 | marker=no | 89s | 
+H4 repo otelHeadersHelper none #3 | marker=no | 89s | 
+H5 repo otelHeadersHelper bare #1 | marker=no | 89s | 
+H5 repo otelHeadersHelper bare #2 | marker=no | 86s | 
+H5 repo otelHeadersHelper bare #3 | marker=no | 88s | 
+H6 repo otelHeadersHelper ssu #1 | marker=no | 85s | 
+H6 repo otelHeadersHelper ssu #2 | marker=no | 86s | 
+H6 repo otelHeadersHelper ssu #3 | marker=no | 89s | 
+21:17:35

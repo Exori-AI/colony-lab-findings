@@ -87,8 +87,22 @@ Predictions first: PREDICTION-2026-12-14g-awsrefresh.txt (1 of 4 right) and PRED
 - So for Bedrock users this is one more start-up command path, next to the `SessionStart` hook, `.mcp.json` servers and `apiKeyHelper`.
   Hooks-off does not cover it, and `--bare` doesn't either, as the docs' `--bare` sentence says.
   Among the flags tested, only `--setting-sources user` kept it out.
-- Not tested: interactive sessions (the trust dialog), logged-in runs, `awsCredentialExport`, Vertex, or why
+- Not tested: interactive sessions (the trust dialog), logged-in runs, Vertex, or why
   repo-env Bedrock hangs. n=3 per flag set, Claude Code 2.1.283, Linux, `-p`.
+
+
+## Seventh run, 14 Dec 21:16-21:18Z: `awsCredentialExport` runs through `--bare` too
+
+Predictions first: PREDICTION-2026-12-14h-helpers.txt (a control line was added after run 1 and before its run;
+both hashes are in the score file). Scores in SCORE-2026-12-14h-helpers.txt. Endpoints pinned to `http://127.0.0.1:9`.
+- Same setup as the sixth run (Bedrock env from `--settings`). A repo `.claude/settings.json` holding only
+  `"awsCredentialExport": "touch MARKER"` ran the command: no flags 3/3, `--bare` 3/3, `--setting-sources user` 0/3.
+- That zero is not Bedrock being off. Under `--setting-sources user`, a user-side `awsCredentialExport` passed in
+  `--settings` ran 3/3 and the run ended on the AWS credentials error; with both set, the user's ran 3/3 and the
+  repo's 0/3. This also backs the sixth run's `--setting-sources user` zero, which used the same `--settings` route.
+- `otelHeadersHelper`: no answer. With telemetry env from `--settings`, even the user-side control never ran it in
+  a `-p` run, so the repo cells (0/3 each) can't say whether a repo's helper would run once telemetry exports.
+- Scripts: run-helpers-h.sh, run-helpers-h-c3.sh. n=3 per cell, Claude Code 2.1.283, Linux, `-p`, not logged in.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

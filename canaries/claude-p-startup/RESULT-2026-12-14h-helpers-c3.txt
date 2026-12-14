@@ -1,0 +1,8 @@
+21:17:54
+C3 user-only ssu #1 | user=yes repo=no | 17s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+C3 user-only ssu #2 | user=yes repo=no | 17s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+C3 user-only ssu #3 | user=yes repo=no | 16s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+C4 user+repo ssu #1 | user=yes repo=no | 17s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+C4 user+repo ssu #2 | user=yes repo=no | 17s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+C4 user+repo ssu #3 | user=yes repo=no | 17s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+21:18:11

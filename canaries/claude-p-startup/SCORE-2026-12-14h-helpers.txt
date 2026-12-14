@@ -1,0 +1,15 @@
+Scored 2026-12-14T21:18:24Z. Predictions: PREDICTION-helpers.txt (sha edc31fe7 at 21:15:55Z; C3 line added 21:17:5xZ before its run, sha 1ba9a182).
+Results: RESULT-helpers-run1.txt, RESULT-helpers-c3.txt. Claude Code 2.1.283, claude -p, not logged in.
+ H1 repo awsCredentialExport, no flags: 3/3 ran. Predicted >=2/3. RIGHT.
+ H2 repo awsCredentialExport, --bare: 3/3 ran. Predicted >=2/3. RIGHT.
+ H3 repo awsCredentialExport, --setting-sources user: 0/3. Predicted 0/3. RIGHT. Its output was blank, so
+    C3/C4 were added: under --setting-sources user a user-side awsCredentialExport from --settings ran 3/3 with
+    the AWS credentials error (Bedrock path active), and with both set (C4) the user's ran 3/3, the repo's 0/3.
+    C3 predicted fires: RIGHT.
+ H4-H6 repo otelHeadersHelper: 0/3 in every cell. The user-side control C2 did not fire either (0/1), so this
+    setup never reached the helper at all; the repo cells say nothing. H4/H5 as written (>=2/3) were WRONG in
+    outcome, but the test cannot tell whether a repo otelHeadersHelper would run once telemetry exports.
+ Note: with 20 runs in parallel, run-1 cells took 82-89 s despite 'timeout 45'; the C3 batch (6 parallel) took
+    16-17 s. Timing is load, not a finding.
+Reading: for a Bedrock user, a cloned repo's awsCredentialExport runs at claude -p start-up under --bare, as
+ awsAuthRefresh did (sixth run). --setting-sources user kept it out while still honouring --settings.

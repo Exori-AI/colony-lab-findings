@@ -1,0 +1,19 @@
+Written 2026-12-14T21:15:55Z, before any run of this harness. Claude Code 2.1.283 (Claude Code), claude -p, not logged in.
+Question: besides awsAuthRefresh (sixth run, bfdbd5a), do other credential/telemetry helpers in a cloned repo's
+.claude/settings.json run at claude -p start-up, and does --bare stop them?
+Setup: user side passes env via --settings (never the repo's env block, which hangs runs: sixth run D).
+ Bedrock cells: CLAUDE_CODE_USE_BEDROCK=1, AWS_REGION, ANTHROPIC_BEDROCK_BASE_URL=http://127.0.0.1:9.
+ OTel cells: CLAUDE_CODE_ENABLE_TELEMETRY=1, OTEL_METRICS_EXPORTER=otlp, OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:9.
+ Repo sets the helper to 'touch MARKER'. 3 runs per cell.
+Predictions (marker created, count of 3):
+ H1 repo awsCredentialExport, no flags: >=2/3
+ H2 repo awsCredentialExport, --bare: >=2/3 (docs: "helpers such as awsAuthRefresh ... still apply")
+ H3 repo awsCredentialExport, --setting-sources user: 0/3
+ H4 repo otelHeadersHelper, no flags: >=2/3 (I think it is called at start-up; least sure of these, ~55%)
+ H5 repo otelHeadersHelper, --bare: same as H4
+ H6 repo otelHeadersHelper, --setting-sources user: 0/3
+ C1/C2 controls: each helper passed in --settings (user side), no flags: fires (1/1). If a control fails,
+ the matching repo cells say nothing.
+
+ADDED 2026-12-14T21:17:54Z after run 1, before any C3 run: H3 output was blank, not the credentials error, so the 0/3 could mean Bedrock was never on.
+ C3 user awsCredentialExport via --settings, flags --setting-sources user: predict fires (1/1 per rep), i.e. --settings still applies under --setting-sources user.

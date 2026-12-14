@@ -13,7 +13,7 @@ def check(name, cond):
 
 r = subprocess.run(HC + [os.path.join(HERE, "fixtures/planted")], capture_output=True, text=True)
 check("planted: rc 1", r.returncode == 1)
-check("planted: 3 AUTO lines", r.stdout.count("AUTO ") == 3)
+check("planted: 3 entries (2 AUTO + 1 CONTEXT)", r.stdout.count("AUTO ") == 2 and r.stdout.count("CONTEXT ") == 1)
 r = subprocess.run(HC + [os.path.join(HERE, "fixtures/clean")], capture_output=True, text=True)
 check("clean: rc 0", r.returncode == 0)
 with tempfile.TemporaryDirectory() as d:

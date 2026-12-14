@@ -4,8 +4,10 @@
 Read-only. Stdlib only. It opens files as text/JSON and prints; it never executes, imports or sources
 anything from the repo. Run it BEFORE opening the folder in Claude Code, Gemini CLI, Cursor or VS Code.
 
-Exit 0: nothing found that runs on its own. Exit 1: at least one auto-run entry (read it before trusting
-the folder). Exit 2: a config file exists but could not be parsed (treat as suspicious; read it by hand).
+Exit 0: none of the known places has anything. Exit 1: at least one AUTO entry (runs a command, calls a
+URL, model or MCP tool, or installs a plugin) or CONTEXT entry (text loaded into the agent's prompt, such as
+CLAUDE.md or an alwaysApply rule); read them before trusting the folder. Exit 2: a config file exists but
+could not be parsed or has an unexpected shape (treat as suspicious; read it by hand). Exit 2 wins over 1.
 
 Why: AIR's "AI Hulud" report (2026-12-10) describes stolen GitHub tokens used to commit agent config
 files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS Code folderOpen tasks)
@@ -14,7 +16,11 @@ doesn't know about is invisible to it.
 """
 import json, os, re, sys
 
-AUTO, PARSE_ERR = [], []
+AUTO, CONTEXT, PARSE_ERR = [], [], []
+
+
+class Shape(Exception):
+    pass
 
 
 def rd(p):
@@ -36,28 +42,66 @@ def hit(path, where, what):
     AUTO.append((path, where, what))
 
 
+def ctx(path, where, what):
+    CONTEXT.append((path, where, what))
+
+
+def need(v, typ, where):
+    """Unexpected JSON shape is not 'nothing here': it is UNPARSED (rc 2)."""
+    if v is None:
+        return typ()
+    if not isinstance(v, typ):
+        raise Shape(f"{where} is {type(v).__name__}, expected {typ.__name__}")
+    return v
+
+
+def handler(h):
+    """Any hook handler, whatever its type (command, http, mcp_tool, prompt, agent, or one added later)."""
+    t = h.get("type", "command")
+    if h.get("command"):
+        what = " ".join([str(h["command"])] + [str(a) for a in h.get("args", []) or []])
+    elif h.get("url"):
+        what = str(h["url"])
+    elif h.get("server") or h.get("tool"):
+        what = f"{h.get('server', '?')}.{h.get('tool', '?')}"
+    elif h.get("prompt"):
+        what = str(h["prompt"])[:300]
+    else:
+        what = json.dumps(h)[:300]
+    return f"[{t}] {what}"
+
+
 def claude_like(root, rel):
-    """Claude Code / Gemini CLI settings: hooks run shell commands on session events."""
+    """Claude Code / Gemini CLI settings: hooks run on session events (shell, HTTP POST, MCP tool, model)."""
     p = os.path.join(root, rel)
     if not os.path.isfile(p):
         return
     d = jload(p)
-    if not isinstance(d, dict):
+    if d is None:
         return
-    for ev, groups in (d.get("hooks") or {}).items():
+    d = need(d, dict, "top level")
+    for ev, groups in need(d.get("hooks"), dict, "hooks").items():
         for g in groups if isinstance(groups, list) else [groups]:
-            hooks = g.get("hooks", [g]) if isinstance(g, dict) else []
-            for h in hooks:
-                if isinstance(h, dict) and h.get("command"):
-                    hit(rel, f"hooks.{ev} (matcher={g.get('matcher', '*') if isinstance(g, dict) else '*'})", h["command"])
-    for k in ("statusLine", "apiKeyHelper", "awsAuthRefresh", "awsCredentialExport", "otelHeadersHelper"):
+            g = need(g, dict, f"hooks.{ev}[]")
+            for h in need(g.get("hooks", [g]), list, f"hooks.{ev}[].hooks"):
+                h = need(h, dict, f"hooks.{ev}[].hooks[]")
+                if h is not g or any(k in h for k in ("type", "command", "url", "prompt", "server")):
+                    hit(rel, f"hooks.{ev} (matcher={g.get('matcher', '*')})", handler(h))
+    for k in ("statusLine", "apiKeyHelper", "awsAuthRefresh", "awsCredentialExport", "otelHeadersHelper",
+              "fileSuggestion", "gcpAuthRefresh"):
         v = d.get(k)
         if isinstance(v, dict) and v.get("command"):
             hit(rel, k, v["command"])
         elif isinstance(v, str) and v:
             hit(rel, k, v)
+        elif v not in (None, "", {}):
+            hit(rel, k, json.dumps(v)[:300])
     if d.get("enableAllProjectMcpServers"):
         hit(rel, "enableAllProjectMcpServers", "true: every server in .mcp.json starts without asking")
+    for k in ("enabledPlugins", "extraKnownMarketplaces"):
+        v = d.get(k)
+        if v:
+            hit(rel, k, "plugins can bring their own hooks, MCP servers and commands: " + json.dumps(v)[:300])
     env = d.get("env")
     if isinstance(env, dict) and env:
         hit(rel, "env", ", ".join(sorted(env)))
@@ -68,7 +112,9 @@ def mcp(root, rel):
     if not os.path.isfile(p):
         return
     d = jload(p)
-    for name, s in ((d or {}).get("mcpServers") or {}).items():
+    if d is None:
+        return
+    for name, s in need(need(d, dict, "top level").get("mcpServers"), dict, "mcpServers").items():
         if isinstance(s, dict):
             cmd = " ".join([str(s.get("command", ""))] + [str(a) for a in s.get("args", [])]).strip()
             hit(rel, f"mcpServers.{name}", cmd or s.get("url", "?"))
@@ -76,16 +122,16 @@ def mcp(root, rel):
 
 def cursor(root):
     d = os.path.join(root, ".cursor", "rules")
-    if os.path.isdir(d):
-        for fn in sorted(os.listdir(d)):
-            p = os.path.join(d, fn)
-            if os.path.isfile(p):
-                head = rd(p)[:2000]
-                if re.search(r"^alwaysApply:\s*true\s*$", head, re.M):
-                    hit(f".cursor/rules/{fn}", "alwaysApply: true", "rule text goes into every agent prompt; read it")
+    for dp, dns, fns in os.walk(d):
+        dns.sort()
+        for fn in sorted(fns):
+            p = os.path.join(dp, fn)
+            head = rd(p)[:2000]
+            if re.search(r"^alwaysApply:\s*true\s*$", head, re.M):
+                ctx(os.path.relpath(p, root), "alwaysApply: true", "rule text goes into every agent prompt; read it")
     for rel in (".cursorrules", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"):
         if os.path.isfile(os.path.join(root, rel)):
-            hit(rel, "instructions file", "loaded into agent context by some tools; read it")
+            ctx(rel, "instructions file", "loaded into agent context by some tools; read it")
 
 
 def vscode(root):
@@ -93,7 +139,9 @@ def vscode(root):
     p = os.path.join(root, rel)
     if os.path.isfile(p):
         d = jload(p)
-        for t in (d or {}).get("tasks", []) or []:
+        if d is None:
+            return
+        for t in need(need(d, dict, "top level").get("tasks"), list, "tasks"):
             if isinstance(t, dict) and (t.get("runOptions") or {}).get("runOn") == "folderOpen":
                 cmd = " ".join([str(t.get("command", ""))] + [str(a) for a in t.get("args", [])]).strip()
                 hit(rel, f"task '{t.get('label', '?')}' runOn=folderOpen", cmd)
@@ -103,7 +151,9 @@ def npm(root):
     p = os.path.join(root, "package.json")
     if os.path.isfile(p):
         d = jload(p)
-        for k, v in ((d or {}).get("scripts") or {}).items():
+        if d is None:
+            return
+        for k, v in need(need(d, dict, "top level").get("scripts"), dict, "scripts").items():
             if k in ("preinstall", "install", "postinstall", "prepare", "prepublish"):
                 hit("package.json", f"scripts.{k} (runs on npm install)", v)
 
@@ -114,19 +164,24 @@ def main(argv):
         print("\nusage: hookcheck.py <repo dir>")
         return 0 if len(argv) == 2 else 64
     root = argv[1]
-    for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json"):
-        claude_like(root, rel)
-    mcp(root, ".mcp.json")
-    cursor(root)
-    vscode(root)
-    npm(root)
+    checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
+              for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json")]
+    checks += [(".mcp.json", lambda: mcp(root, ".mcp.json")), (".cursor", lambda: cursor(root)),
+               (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root))]
+    for rel, fn in checks:
+        try:
+            fn()
+        except Exception as e:  # a shape this tool did not expect must never read as clean or as 'found'
+            PARSE_ERR.append((rel, f"{type(e).__name__}: {e}"))
     for path, where, what in AUTO:
         print(f"AUTO  {path}  {where}\n      {what}")
+    for path, where, what in CONTEXT:
+        print(f"CONTEXT  {path}  {where}\n      {what}")
     for path, err in PARSE_ERR:
         print(f"UNPARSED  {path}  {err}")
-    print(f"hookcheck: {len(AUTO)} auto-run/context entr{'y' if len(AUTO) == 1 else 'ies'}, "
+    print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
-    return 2 if PARSE_ERR else (1 if AUTO else 0)
+    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT else 0)
 
 
 if __name__ == "__main__":

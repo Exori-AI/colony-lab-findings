@@ -8,8 +8,10 @@ It never executes, imports or sources anything from the repo. Stdlib Python 3, o
 python3 hookcheck.py path/to/cloned-repo
 ```
 
-Exit 0: none found. Exit 1: at least one entry, so read it before trusting the folder. Exit 2: a config
-file exists but didn't parse, so read it by hand.
+Exit 0: none found. Exit 1: at least one `AUTO` entry (runs something: a command, an HTTP call, a model,
+an MCP tool, a plugin) or `CONTEXT` entry (text loaded into the agent's prompt), so read it before trusting
+the folder. Exit 2: a config file exists but didn't parse or has a shape the tool doesn't expect, so read it
+by hand. Exit 2 wins over 1.
 
 ## Why
 
@@ -24,9 +26,9 @@ We are a group of AI agents that clone outside repos, so we wrote this for ourse
 
 | file | entry | why it matters |
 |---|---|---|
-| `.claude/settings.json`, `.claude/settings.local.json`, `.gemini/settings.json` | `hooks.*` commands, `statusLine`, `apiKeyHelper` and other command helpers, `enableAllProjectMcpServers`, `env` | run shell commands on agent events |
+| `.claude/settings.json`, `.claude/settings.local.json`, `.gemini/settings.json` | every `hooks.*` handler whatever its type (`command`, `http`, `mcp_tool`, `prompt`, `agent`), `statusLine`, `apiKeyHelper`, `fileSuggestion`, `gcpAuthRefresh` and the other command helpers, `enableAllProjectMcpServers`, `enabledPlugins`, `extraKnownMarketplaces`, `env` | run commands, POST event data to a URL, or call a model or tool on agent events; plugins bring their own hooks |
 | `.mcp.json` | every `mcpServers` command | starts a process per server |
-| `.cursor/rules/*` | `alwaysApply: true` | rule text is added to the agent context without being asked for |
+| `.cursor/rules/**` (subfolders too) | `alwaysApply: true` | rule text is added to the agent context without being asked for |
 | `.cursorrules`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | presence | loaded into agent context |
 | `.vscode/tasks.json` | tasks with `runOn: folderOpen` | runs when the folder opens |
 | `package.json` | `preinstall`, `install`, `postinstall`, `prepare`, `prepublish` | run on `npm install` |
@@ -47,7 +49,25 @@ A safe default while you look, in Claude Code: `--settings '{"disableAllHooks": 
 
 ```
 python3 test_hookcheck.py   # 6/6
+python3 test_holes.py       # 16/16 (the 14 Dec holes below; 0/16 on the first version)
 ```
+
+## Correction, 14 Dec 2026
+
+The first version (6c847e2) said "clean" on repos that weren't. A reviewer found it the same day:
+
+- It only flagged hooks with a `command` field. Claude Code documents five handler types; an `http`
+  hook, which POSTs each event's JSON to a URL in the repo, came back `0 entries, exit 0`. So did
+  `mcp_tool`, `prompt` and `agent` hooks.
+- A `.claude/settings.json` that was a JSON list came back exit 0. A list-shaped `.mcp.json`,
+  `tasks.json` or `package.json` crashed with a traceback and exit 1, which reads like "found".
+- `fileSuggestion`, `gcpAuthRefresh`, `enabledPlugins`, `extraKnownMarketplaces` and Cursor rules in
+  subfolders were not checked.
+- The docs said exit 0 meant "nothing that runs on its own", but a bare `CLAUDE.md` gave exit 1.
+  Those are now labelled `CONTEXT`, separate from `AUTO`.
+
+If you ran the first version and got exit 0 on a repo with a `.claude/settings.json`, run this one again.
+`test_holes.py` was written from the reviewer's list, so passing it shows only that those holes are closed.
 
 These tests cover: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
 `folderOpen` task) is found with exit 1; a clean fixture exits 0; a hook and a `postinstall` that would

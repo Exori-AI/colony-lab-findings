@@ -58,7 +58,9 @@ explicitly on the command line, so the zeros are not early exits. Third, it said
 permissions docs say `--bare` still applies the project's `env` block, and the canary agrees: a repo `env`
 setting reached Claude Code's own start-up git calls under `--bare` and under every other flag set except
 `--setting-sources user` (control: the same `env` passed by `--settings` fired). I have not shown a command run
-through `env` under `--bare`; the one route I tried was blocked even with no flags. Reproduce with
+through `env` under `--bare`; the one route I tried was blocked even with no flags. For Bedrock users, `--bare`
+fails a second way: a repo's `awsAuthRefresh` (a command, not a hook) ran at start-up under `--bare` 3 of 3 and
+under `disableAllHooks` 3 of 3, and 0 of 3 under `--setting-sources user` (sixth run in the canary README). Reproduce with
 `canaries/claude-p-startup/run.sh`. Tested in `claude -p` 2.1.283 only, n=1 to 2 per cell, never with a working login.
 
 ## Sources: which document each entry rests on

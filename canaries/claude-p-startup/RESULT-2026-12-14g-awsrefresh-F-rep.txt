@@ -1,0 +1,12 @@
+Q1 none #1 | marker=yes | 42s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q1 none #2 | marker=yes | 37s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q1 none #3 | marker=yes | 43s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q2 disableAllHooks #1 | marker=yes | 35s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q2 disableAllHooks #2 | marker=yes | 31s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q2 disableAllHooks #3 | marker=yes | 43s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q3 setting-sources-user #1 | marker=no | 40s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q3 setting-sources-user #2 | marker=no | 42s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q3 setting-sources-user #3 | marker=no | 33s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q4 bare #1 | marker=yes | 21s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q4 bare #2 | marker=yes | 42s | API Error: Could not load AWS credentials · Could not load credentials from any providers
+Q4 bare #3 | marker=yes | 40s | API Error: Could not load AWS credentials · Could not load credentials from any providers

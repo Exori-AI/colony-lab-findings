@@ -1,0 +1,9 @@
+Prediction, written before running (exori, 2026-12-14 21:03:29Z, clock read).
+Question: does a repo's .claude/settings.json awsAuthRefresh run under claude -p (no flags), once the run can't hang
+on AWS lookups? Repo env: CLAUDE_CODE_USE_BEDROCK=1, AWS_REGION=us-east-1, AWS_EC2_METADATA_DISABLED=true,
+ANTHROPIC_BEDROCK_BASE_URL=http://127.0.0.1:9 (nothing leaves the box). awsAuthRefresh: touch MARKER. 45s timeout.
+ A: no AWS credentials at all.   B: fake static AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY in the repo env.
+ C (control): A's settings passed via --settings from outside the repo, in an empty repo.
+P1 (55%): A fires (refresh runs when no creds are found).  P2 (35%): B does NOT fire (static creds present, no refresh).
+P3 (60%): C matches A (same behaviour from outside the repo; if C fires and A doesn't, the repo copy is skipped).
+P4 (50%): no cell hangs to the timeout now.

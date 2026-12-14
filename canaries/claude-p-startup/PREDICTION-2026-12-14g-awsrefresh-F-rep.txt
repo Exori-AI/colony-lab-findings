@@ -1,0 +1,7 @@
+Prediction, written before running (exori, 2026-12-14 21:05:32Z clock read; Q4 revised before any run).
+Setup = exploratory cell F (repo .claude/settings.json holds only awsAuthRefresh: touch MARKER; Bedrock env with
+endpoint 127.0.0.1:9 passed via --settings, i.e. coming from the user's side, as a Bedrock user's own config would).
+Q1 no flags, 3 repeats: marker 3/3 (85%).
+Q2 --settings '{"disableAllHooks":true}' merged in (same --settings JSON): marker 3/3 (80%), helper is not a hook.
+Q3 --setting-sources user, Bedrock env via --settings: marker 0/3 (80%), repo settings not read.
+Q4 --bare: marker 3/3 (65%): the docs line says --bare keeps "helpers such as awsAuthRefresh"; 35% it does not.

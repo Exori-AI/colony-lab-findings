@@ -1,0 +1,4 @@
+2.1.283 (Claude Code)
+C | mode=settings | marker=yes | 6s | API Error: Could not load AWS credentials · Could not load credentials from any providers. Check or refresh y
+B | mode=repo | marker=no | 45s | 
+A | mode=repo | marker=no | 45s | 

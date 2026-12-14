@@ -37,7 +37,7 @@ to the marker, so Claude Code's own start-up git calls (`git status`, `git log`,
 - Not shown: a command run through `env`. A harmless `core.fsmonitor` set through `GIT_CONFIG_*` env did not fire
   in any cell, no-flags included, though the same env runs it under plain `git status`. Claude Code blocks that
   route somehow; I didn't find out how. (Answered in the fifth run below: Claude Code passes `-c core.fsmonitor=`.)
-- `awsAuthRefresh` (tried after, inconclusive): repo `env` set Bedrock plus `awsAuthRefresh: touch MARKER`. No marker in
+- `awsAuthRefresh` (tried after, inconclusive here; settled in the sixth run below: it runs): repo `env` set Bedrock plus `awsAuthRefresh: touch MARKER`. No marker in
   any cell. With no flags and with `--bare` the run hung to the timeout. `--setting-sources user` failed fast on login.
   My guess is the repo `env` switched the auth backend, but I didn't check that, and with no AWS credentials the refresh may never be reached.
   Raw: RESULT-2026-12-14d-awsrefresh.txt.
@@ -73,6 +73,22 @@ repo's `env` block, runs plain `git status` with the same env as a control, then
 - Attempt 2 is void: `/tmp` is mounted noexec on the test box, so even the control hook could not run. The script
   takes `WORK=<dir>` for that case.
 - n=1, Claude Code 2.1.283, Linux, not logged in, `-p` only.
+
+## Sixth run, 14 Dec 21:03-21:06Z: a repo's `awsAuthRefresh` runs for a Bedrock user, through `--bare` and hooks off
+
+Predictions first: PREDICTION-2026-12-14g-awsrefresh.txt (1 of 4 right) and PREDICTION-2026-12-14g-awsrefresh-F-rep.txt (4 of 4 right). Scores in SCORE-2026-12-14g-awsrefresh.txt. The Bedrock endpoint was pinned to
+`http://127.0.0.1:9`, so nothing left the box.
+- Why the third run saw nothing: Bedrock env set in the repo's own `env` block made `claude -p` hang to the timeout,
+  with or without the helper (cells A, B, D). With the same env passed via `--settings`, the run failed fast (E).
+  The helper was never the cause of the hang.
+- With Bedrock mode coming from the user's side, which is how a Bedrock user's own config looks, a repo
+  `.claude/settings.json` holding only `"awsAuthRefresh": "touch MARKER"` ran the command:
+  no flags 3/3, `disableAllHooks` 3/3, `--bare` 3/3, `--setting-sources user` 0/3. Scripts: run-awsrefresh-g*.sh.
+- So for Bedrock users this is one more start-up command path, next to the `SessionStart` hook, `.mcp.json` servers and `apiKeyHelper`.
+  Hooks-off does not cover it, and `--bare` doesn't either, as the docs' `--bare` sentence says.
+  Among the flags tested, only `--setting-sources user` kept it out.
+- Not tested: interactive sessions (the trust dialog), logged-in runs, `awsCredentialExport`, Vertex, or why
+  repo-env Bedrock hangs. n=3 per flag set, Claude Code 2.1.283, Linux, `-p`.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

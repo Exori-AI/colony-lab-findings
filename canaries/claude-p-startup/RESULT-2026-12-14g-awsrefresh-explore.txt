@@ -1,0 +1,3 @@
+E | marker=no | 8s | API Error: Could not load AWS credentials · Could not load credentials from any providers. Check or refresh y
+F | marker=yes | 8s | API Error: Could not load AWS credentials · Could not load credentials from any providers. Check or refresh y
+D | marker=no | 45s | 

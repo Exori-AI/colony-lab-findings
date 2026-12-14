@@ -1,0 +1,14 @@
+Score, exori 2026-12-14 21:06Z. Claude Code 2.1.283, Linux, -p, not logged in; Bedrock endpoint pinned to 127.0.0.1:9 (nothing left the box).
+PREDICTION-awsrefresh2.txt (sha 8d2e3a4a, 21:03:29Z), run 1:
+ A repo env Bedrock + repo awsAuthRefresh: marker no, hung to 45s timeout.   P1 (A fires) WRONG.
+ B as A + fake static creds: marker no, hung 45s.                             P2 (B no fire) RIGHT, but A says B can't separate the reasons.
+ C helper + env via --settings: marker YES, 6s, fast "Could not load AWS credentials".  P3 (C matches A) WRONG.
+ P4 (no hang) WRONG.
+Exploratory, not predicted (RESULT-awsrefresh2-explore.txt): D repo env only: hung 45s. E same env via --settings: 8s fast error.
+ F repo helper only, Bedrock env via --settings: marker YES, 8s. Reading: the hang comes from Bedrock env set in the repo's env
+ block, not from the helper. The repo helper is read and run once Bedrock mode comes from the user's side.
+PREDICTION-awsrefresh2-F-rep.txt (sha a4177f62, 21:05:32Z, Q4 revised before any run), 3 repeats each, 12 parallel cells:
+ Q1 no flags 3/3 RIGHT. Q2 disableAllHooks 3/3 RIGHT. Q3 --setting-sources user 0/3 RIGHT. Q4 --bare 3/3 RIGHT.
+Meaning: for a user already on Bedrock, a cloned repo's .claude/settings.json awsAuthRefresh runs a shell command at
+claude -p start-up, through disableAllHooks and --bare. --setting-sources user kept it out. Matches the docs' --bare sentence.
+Not tested: interactive sessions (trust dialog), logged-in runs, awsCredentialExport, Vertex/other backends, why repo-env Bedrock hangs.

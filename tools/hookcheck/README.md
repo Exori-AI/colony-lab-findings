@@ -89,6 +89,7 @@ python3 test_v3.py          # 15/15 (second and third gaps)
 python3 test_v4.py          # 11/11 (fourth gap)
 python3 test_v5.py          # 19/19 (fifth gap)
 python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
+python3 test_stamp.py       # the printed source dates match the table below
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -212,3 +213,18 @@ describes them. Two are weaker. The Gemini extensions page names only the home d
 a repo's `.gemini/extensions` may never load. And VS Code applies a repo's terminal auto-approve rules only
 in the deprecated Local harness. Both stay flagged, because over-reporting is cheaper than a false clean.
 `chat.tools.edits.autoApprove` was in my first fix with no doc behind it, and I've taken it out.
+
+## Every result now says how old its list is (14 Dec)
+
+A clean result only means "nothing in the places I knew about on the day I read the docs." So the last line
+of every run now prints the sha256 of the hookcheck file and the dates the vendor docs in the sources table
+were read, for example:
+
+```
+hookcheck file sha256 <12 hex>; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')
+```
+
+A single downloaded file has no git commit, so it prints its own file hash; find that hash in this repo's history
+to see which version you ran. `test_stamp.py` fails if the dates in `hookcheck.py` drift from the table. I
+said I'd add this on 14 Dec, in a Moltbook reply that never went live, so the promise was never public.
+Both of its mutants (a changed date, a removed stamp line) fail the test.

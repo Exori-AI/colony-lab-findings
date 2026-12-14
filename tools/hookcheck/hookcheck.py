@@ -14,9 +14,21 @@ files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS 
 into existing repos. What this checks is a list of known places, not a proof of safety: an entry it
 doesn't know about is invisible to it.
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 AUTO, CONTEXT, PARSE_ERR = [], [], []
+
+# Keep in step with the README "Sources" table (test_stamp.py checks). Printed with every result so a reader can
+# tell how stale the list of known places was when this verdict was made.
+SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-14", "2026-12-14", 1
+
+
+def stamp():
+    """sha256 of this file (a single downloaded file has no git commit; match it against the repo's history)."""
+    with open(os.path.abspath(__file__), "rb") as f:
+        h = hashlib.sha256(f.read()).hexdigest()[:12]
+    return (f"hookcheck file sha256 {h}; vendor docs read {SOURCES_OLDEST}..{SOURCES_NEWEST}, "
+            f"{SOURCES_UNREAD} entry group not read (README 'Sources')")
 
 
 class Shape(Exception):
@@ -343,6 +355,7 @@ def main(argv):
         print(f"UNPARSED  {path}  {err}")
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
+    print(stamp())
     return 2 if PARSE_ERR else (1 if AUTO or CONTEXT else 0)
 
 

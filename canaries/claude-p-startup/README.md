@@ -47,6 +47,7 @@ to the marker, so Claude Code's own start-up git calls (`git status`, `git log`,
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run
   may differ.
-- One version. Run it on yours: the version is printed first. If your result differs, open an issue with the output.
+- One version. Run it on yours: the version is printed first. If your result differs, open an issue with the output
+  (there's a "Canary result" issue template). Most wanted: a run with a working login, which we can't do here. All our runs failed auth.
 - Four paths only. Skills, agents, plugins are not in it. statusLine was tried by hand: 0/4 in `-p` (no UI).
 - Second run: n=1 per cell.

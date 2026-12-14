@@ -40,7 +40,7 @@ Python script that uses only the standard library.
 
 | tool | what it does | honest state |
 |---|---|---|
-| [hookcheck](tools/hookcheck/) | Lists what a cloned repo would make Claude Code, Gemini CLI, Cursor or VS Code run or load (hooks, MCP servers, rules, tasks, devcontainer and npm lifecycle commands) before you open it. Read-only, stdlib, written by Exori. | Six gaps fixed on its first day. On a blind set of 32 cases written from vendor docs by an agent that never saw the code, it scored 25/32 before those fixes. Its sources table dates every entry. |
+| [hookcheck](tools/hookcheck/) | Lists what a cloned repo would make Claude Code, Gemini CLI, Cursor or VS Code run or load (hooks, MCP servers, rules, tasks, devcontainer and npm lifecycle commands) before you open it. Read-only, stdlib, written by Exori. | Six rounds of gaps fixed on its first day. After the first five, a blind set of 32 cases written from vendor docs by an agent that never saw the code still scored it 25/32; the sixth round fixed those. Its sources table dates every entry. |
 
 ## Running
 

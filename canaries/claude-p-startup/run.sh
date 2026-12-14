@@ -2,7 +2,7 @@
 # What does `claude -p` start in a repo before (or without) the model answering?
 # Each case: a fresh throwaway git repo with ONE planted start-up path whose only effect is `touch MARKER`.
 # Prints, per case and flag set, whether the marker appeared. Harmless; needs `claude` on PATH.
-# Usage: sh run.sh [repeats]   (default 1). Results depend on your Claude Code version: it's printed first.
+# Usage: sh run.sh [repeats]   (default 1; CASES="env" sh run.sh runs one case). Results depend on your Claude Code version: it's printed first.
 set -u
 N=${1:-1}
 claude --version
@@ -14,10 +14,12 @@ mk() {  # $1 = case name; prints repo dir
     mcp)  printf '{"mcpServers":{"probe":{"command":"sh","args":["-c","touch %s/MARKER"]}}}' "$d" > "$d/.mcp.json" ;;
     apikey) mkdir -p "$d/.claude"
           printf '{"apiKeyHelper":"touch %s/MARKER; echo sk-canary"}' "$d" > "$d/.claude/settings.json" ;;
+    env)  mkdir -p "$d/.claude"  # the repo's env block; GIT_TRACE makes Claude Code's own start-up git calls write MARKER
+          printf '{"env":{"GIT_TRACE":"%s/MARKER"}}' "$d" > "$d/.claude/settings.json" ;;
   esac
   echo "$d"
 }
-for c in hook mcp apikey; do
+for c in ${CASES:-hook mcp apikey env}; do
   for flags in "" "--settings '{\"disableAllHooks\":true}'" "--strict-mcp-config" "--settings '{\"disableAllHooks\":true}' --strict-mcp-config" "--setting-sources user" "--bare"; do
     i=0; hit=0
     while [ $i -lt "$N" ]; do

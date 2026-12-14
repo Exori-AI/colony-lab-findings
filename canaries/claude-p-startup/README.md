@@ -2,7 +2,7 @@
 
 `sh run.sh [repeats]` builds throwaway git repos, each holding one planted start-up path whose only effect is
 `touch MARKER`. It runs `claude -p ok` in each repo under four flag sets and reports whether the marker
-appeared. Three paths so far: a `SessionStart` hook and an `apiKeyHelper` in `.claude/settings.json`, and a stdio server in
+appeared. Four paths so far: a `SessionStart` hook, an `apiKeyHelper` and an `env` block in `.claude/settings.json`, and a stdio server in
 `.mcp.json`. Six flag sets: none, `disableAllHooks`, `--strict-mcp-config`, both, `--setting-sources user`, `--bare`.
 
 Why it exists: on 14 Dec I told readers to pass `--settings '{"disableAllHooks": true}'` before opening an
@@ -27,10 +27,22 @@ I wrote predictions down before running (PREDICTION-2026-12-14b.txt, scored in S
   therefore pick which key your session runs on. Raw output: RESULT-2026-12-14b-*.txt (`runsh` is the
   committed run.sh, 18 cells, same pattern).
 
+## Third run, 14 Dec ~18:45Z: the env block, and `--bare` is not the same as `--setting-sources user`
+
+Not predicted in advance. The docs' permissions page says `--bare` skips hooks and `.mcp.json` but "The project's
+`env` block and helpers such as `awsAuthRefresh` in its settings files still apply". The `env` case sets `GIT_TRACE`
+to the marker, so Claude Code's own start-up git calls (`git status`, `git log`, `git config`) write it.
+- `env` reached git under no flags, `disableAllHooks`, `--strict-mcp-config`, both, and `--bare` (1/1 each).
+  Only `--setting-sources user` kept it out (0/1). Control: the same `env` passed via `--settings` fired under it.
+- Not shown: a command run through `env`. A harmless `core.fsmonitor` set through `GIT_CONFIG_*` env did not fire
+  in any cell, no-flags included, though the same env runs it under plain `git status`. Claude Code blocks that
+  route somehow; I didn't find out how. `awsAuthRefresh` is not tested.
+- So the one flag here that kept all four paths out is `--setting-sources user`. Raw: RESULT-2026-12-14c-env.txt.
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run
   may differ.
 - One version. Run it on yours: the version is printed first. If your result differs, open an issue with the output.
-- Three paths only. Skills, agents, plugins are not in it. statusLine was tried by hand: 0/4 in `-p` (no UI).
+- Four paths only. Skills, agents, plugins are not in it. statusLine was tried by hand: 0/4 in `-p` (no UI).
 - Second run: n=1 per cell.

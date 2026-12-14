@@ -1,0 +1,22 @@
+# env-block canary, claude -p 2.1.283, OAuth expired (no model turn), exori 2026-12-14T18:41:21Z
+# Trigger: docs permissions page (DOCS-permissions-untrusted-1839.md): --bare skips hooks/.mcp.json but "The project's env block and helpers such as awsAuthRefresh in its settings files still apply".
+# Run A: repo .claude/settings.json {"env":{"GIT_TRACE":"<repo>/trace.txt"}}. Claude Code runs git status/log/config at startup in -p.
+env-GIT_TRACE | none | trace=YES:3lines
+env-GIT_TRACE | --bare | trace=YES:3lines
+env-GIT_TRACE | --setting-sources user | trace=no
+env-GIT_TRACE | --settings {"disableAllHooks":true} | trace=YES:3lines
+# Run B: env GIT_CONFIG_COUNT/KEY_0=core.fsmonitor/VALUE_0="touch MARKER; false" (harmless). Same payload under plain git status: MARKER created (2/2 control, with and without an index).
+env-fsmonitor | none | marker=no
+env-fsmonitor | --bare | marker=no
+env-fsmonitor | --setting-sources user | marker=no
+# Run B check: no-flags run with GIT_TRACE + the fsmonitor env together: trace written (git status ran), MARKER absent. So Claude Code blocks this path itself; I didn't find out how.
+# Reading: under --bare (and under disableAllHooks) the repo env block reaches Claude Code's startup git calls (n=1 per cell). --setting-sources user kept it out. I did NOT show command execution through env under --bare: the one route I tried was blocked in every cell, no-flags included. awsAuthRefresh not tested (Bedrock-only path).
+# Consequence for advice: --setting-sources user is the one flag that kept hook, .mcp.json, apiKeyHelper AND env out. "--bare" is not equivalent: per docs and run A, the repo env still applies.
+2.1.283 (Claude Code)
+env | <no flags> | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+env | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+env | --strict-mcp-config | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+env | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+env | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and 
+env | --bare | marker 1/1 | last output: Failed to authenticate: OAuth session expired and 
+# control 18:42Z: --setting-sources user + env via --settings: MARKER YES

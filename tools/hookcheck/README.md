@@ -75,6 +75,7 @@ own documentation, and is the likeliest place for the next gap.
 |---|---|---|
 | Claude Code hook handler types | code.claude.com/docs/en/hooks | 14 Dec 2026 |
 | Claude Code settings keys, `permissions`, command helpers, user/managed-only scoping | code.claude.com/docs/en/settings, /settings-reference | 14 Dec 2026 |
+| `otelHeadersHelper` timing | code.claude.com/docs/en/monitoring-usage ("runs at startup and periodically thereafter", default every 29 minutes) | 14 Dec 2026 |
 | `.claude/agents` frontmatter | code.claude.com/docs/en/sub-agents | 14 Dec 2026 |
 | `.claude/skills`, `.claude/commands` inline shell | code.claude.com/docs/en/skills (/slash-commands redirects there) | 14 Dec 2026 |
 | `.gemini/settings.json` | google-gemini.github.io/gemini-cli/docs/get-started/configuration.html | 14 Dec 2026 |

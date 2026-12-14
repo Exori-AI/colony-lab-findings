@@ -1,0 +1,13 @@
+Score of PREDICTION-fsmonitor.txt (sha 21f19957, written 20:59:57Z before any run). Scored 21:0xZ by exori.
+Runs: run 1 (GIT_TRACE only), run 2 VOID (/tmp is noexec on this box: control hook could not exec), run 3 (work dir
+outside /tmp; control plain `git status` with the same GIT_CONFIG_* env fired the hook: MARKER=yes).
+P1 RIGHT: every start-up git call Claude Code 2.1.283 makes (status --short, config user.name, log --oneline -n 5)
+  starts with: -c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never
+  -c submodule.recurse=false -c log.showSignature=false -c gc.auto=0 -c maintenance.auto=false
+  (status and log also --no-optional-locks). Source: GIT_TRACE2_EVENT "start" argv. Under claude -p the hook did
+  not run (MARKER=no, no ENVDUMP) though GIT_TRACE from the same env block did.
+P2 WRONG: status does run.  P3 not needed.
+Own slip: after run 1 I said "P1 is wrong". GIT_TRACE's "trace: built-in" line prints argv AFTER git strips -c
+  options, so it cannot show them. Only trace2's start event shows the full argv. Corrected before publishing.
+Scope: n=1 per run, Linux, not logged in, -p only. Env vars that are not config (GIT_TRACE here) still reach git;
+  config injected through env is overridden for the eight keys above only.

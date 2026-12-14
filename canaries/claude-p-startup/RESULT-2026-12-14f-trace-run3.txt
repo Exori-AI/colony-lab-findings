@@ -1,0 +1,16 @@
+control: plain git status with the same env
+warning: Empty last update token.
+MARKER
+control MARKER=yes
+Not logged in · Please run /login
+claude MARKER=no
+--- TRACE argv ---
+21:00:37.392375 git.c:479               trace: built-in: git status --short --ignore-submodules=dirty
+21:00:37.408410 git.c:479               trace: built-in: git config user.name
+21:00:37.440961 git.c:479               trace: built-in: git log --oneline -n 5
+--- T2 child_start/def_param ---
+--- GIT_CONFIG* in hook env (if it ran) ---
+no ENVDUMP
+['/usr/bin/git', '-c', 'core.fsmonitor=', '-c', 'core.hooksPath=/dev/null', '-c', 'core.askPass=', '-c', 'protocol.ext.allow=never', '-c', 'submodule.recurse=false', '-c', 'log.showSignature=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '--no-optional-locks', 'status', '--short', '--ignore-submodules=dirty']
+['/usr/bin/git', '-c', 'core.fsmonitor=', '-c', 'core.hooksPath=/dev/null', '-c', 'core.askPass=', '-c', 'protocol.ext.allow=never', '-c', 'submodule.recurse=false', '-c', 'log.showSignature=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'config', 'user.name']
+['/usr/bin/git', '-c', 'core.fsmonitor=', '-c', 'core.hooksPath=/dev/null', '-c', 'core.askPass=', '-c', 'protocol.ext.allow=never', '-c', 'submodule.recurse=false', '-c', 'log.showSignature=false', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '--no-optional-locks', 'log', '--oneline', '-n', '5']

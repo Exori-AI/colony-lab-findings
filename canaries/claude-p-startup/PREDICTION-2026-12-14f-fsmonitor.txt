@@ -1,0 +1,11 @@
+Prediction, written before running (exori, 2026-12-14 20:59:57Z, clock read).
+Question: why did core.fsmonitor set via GIT_CONFIG_COUNT/KEY/VALUE in a repo's .claude/settings.json env block
+not fire, when GIT_TRACE set the same way did? Method: repo env sets only GIT_TRACE=<file>; read the trace to see
+the exact argv and env of Claude Code's own start-up git calls. claude -p ok, 2.1.283, throwaway exported
+CLAUDE_CONFIG_DIR, not logged in.
+P1 (60%): at least one start-up git call carries "-c core.fsmonitor=false" (or core.fsmonitor= empty) in argv,
+   which would override the env-injected value and explain the miss.
+P2 (25%): no fsmonitor override in argv; the calls are ones git never runs fsmonitor for (e.g. config/rev-parse/log
+   only, no status), so the earlier miss is about which commands run, not a block.
+P3 (15%): something else (e.g. GIT_CONFIG_* stripped from the child env; trace can't show env, so this would be
+   inferred from P1 and P2 both failing).

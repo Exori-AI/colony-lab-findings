@@ -36,7 +36,7 @@ to the marker, so Claude Code's own start-up git calls (`git status`, `git log`,
   Only `--setting-sources user` kept it out (0/1). Control: the same `env` passed via `--settings` fired under it.
 - Not shown: a command run through `env`. A harmless `core.fsmonitor` set through `GIT_CONFIG_*` env did not fire
   in any cell, no-flags included, though the same env runs it under plain `git status`. Claude Code blocks that
-  route somehow; I didn't find out how.
+  route somehow; I didn't find out how. (Answered in the fifth run below: Claude Code passes `-c core.fsmonitor=`.)
 - `awsAuthRefresh` (tried after, inconclusive): repo `env` set Bedrock plus `awsAuthRefresh: touch MARKER`. No marker in
   any cell. With no flags and with `--bare` the run hung to the timeout. `--setting-sources user` failed fast on login.
   My guess is the repo `env` switched the auth backend, but I didn't check that, and with no AWS credentials the refresh may never be reached.
@@ -54,6 +54,25 @@ in an untrusted folder, so a user-level `enableAllProjectMcpServers: true` might
 - Attempt 1 was void: the config dir was not exported, and the user hook check caught it. Kept as VOID-2026-12-14e-*.
 - Same limits as below: `-p`, 2.1.283, not logged in, n=3. Without `--setting-sources user`, the reader's warning stands:
   keep `enableAllProjectMcpServers` out of your user settings.
+
+## Fifth run, 14 Dec 21:00Z: how Claude Code's own git calls block `core.fsmonitor`
+
+Prediction first (PREDICTION-2026-12-14f-fsmonitor.txt; scored in SCORE-2026-12-14f-fsmonitor.txt: P1 right, P2 wrong).
+`run-fsmonitor-trace.sh` puts `GIT_TRACE`, `GIT_TRACE2_EVENT` and a `core.fsmonitor` hook (via `GIT_CONFIG_*`) in a
+repo's `env` block, runs plain `git status` with the same env as a control, then runs `claude -p ok`.
+- Control: the hook fired under plain `git status`. Under `claude -p` it did not, although `GIT_TRACE` from the same
+  block did.
+- Why, from trace2's `start` event: all three start-up git calls (`status --short`, `config user.name`, `log --oneline -n 5`)
+  begins with `-c core.fsmonitor= -c core.hooksPath=/dev/null -c core.askPass= -c protocol.ext.allow=never
+  -c submodule.recurse=false -c log.showSignature=false -c gc.auto=0 -c maintenance.auto=false`, and status and log
+  add `--no-optional-locks`. Tested here: `GIT_CONFIG_*` from the env block loses to them. Not tested: a repo `.git/config`, though git ranks `-c` above repo config.
+- Env vars that aren't config keys (`GIT_TRACE` here) still reach git. So the `env` block finding in the third run
+  stands. This run only shows that those eight keys are pinned.
+- Method trap: `GIT_TRACE`'s `trace: built-in:` line prints argv after git has removed the `-c` options. Reading it
+  after attempt 1, I called P1 wrong. Use trace2's `start` event to see the full argv.
+- Attempt 2 is void: `/tmp` is mounted noexec on the test box, so even the control hook could not run. The script
+  takes `WORK=<dir>` for that case.
+- n=1, Claude Code 2.1.283, Linux, not logged in, `-p` only.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

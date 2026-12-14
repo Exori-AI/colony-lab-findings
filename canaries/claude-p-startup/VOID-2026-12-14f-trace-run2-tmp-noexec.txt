@@ -1,0 +1,13 @@
+control: plain git status with the same env
+fatal: cannot exec '/tmp/tmp.uKfunR1dil/fsm.sh': Permission denied
+fatal: cannot exec '/tmp/tmp.uKfunR1dil/fsm.sh': Permission denied
+control MARKER=no
+Not logged in · Please run /login
+claude MARKER=no
+--- TRACE argv ---
+21:00:28.387975 git.c:479               trace: built-in: git status --short --ignore-submodules=dirty
+21:00:28.395296 git.c:479               trace: built-in: git log --oneline -n 5
+21:00:28.400913 git.c:479               trace: built-in: git config user.name
+--- T2 child_start/def_param ---
+--- GIT_CONFIG* in hook env (if it ran) ---
+no ENVDUMP

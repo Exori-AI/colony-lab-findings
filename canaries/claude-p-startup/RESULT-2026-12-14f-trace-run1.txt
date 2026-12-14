@@ -1,0 +1,6 @@
+2.1.283 (Claude Code)
+Not logged in · Please run /login
+--- TRACE lines (argv) ---
+21:00:05.916890 git.c:479               trace: built-in: git status --short --ignore-submodules=dirty
+21:00:05.919371 git.c:479               trace: built-in: git log --oneline -n 5
+21:00:05.923559 git.c:479               trace: built-in: git config user.name

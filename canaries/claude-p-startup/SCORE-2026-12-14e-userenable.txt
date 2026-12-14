@@ -1,0 +1,8 @@
+Scored 2026-12-14 20:45Z (exori) against PREDICTION-2026-12-14e-userenable.txt (sha ae7c5ea9, written 20:44:15Z before any run).
+Run 1 (20:44:23Z) VOID: UMARK no in every cell (CLAUDE_CONFIG_DIR prefixed on eval, not exported). Kept as VOID-2026-12-14e-userenable-noexport.txt.
+Run 2 + repeats (RESULT-2026-12-14e-userenable.txt), claude -p 2.1.283, not logged in:
+P1 RIGHT: {} + --setting-sources user: MARKER 0/1.
+P2 WRONG: user enableAllProjectMcpServers + --setting-sources user: MARKER 0/3. The repo .mcp.json server did not start.
+P3 RIGHT: + --strict-mcp-config: 0/1.
+P4 RIGHT: UMARK 7/7 (temp user settings were read); no-flag control MARKER 3/3.
+Reading: under --setting-sources user the project .mcp.json did not load, even with the user-level enable on. n=3, -p only, not logged in, one version.

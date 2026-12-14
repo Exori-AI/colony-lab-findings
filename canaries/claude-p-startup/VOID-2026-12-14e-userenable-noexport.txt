@@ -1,0 +1,5 @@
+2.1.283 (Claude Code)
+P1 | user={} | flags=--setting-sources user | MARKER=no | UMARK=no | last: Error: Reached max turns (1)
+P2 | user={"enableAllProjectMcpServers":true} | flags=--setting-sources user | MARKER=no | UMARK=no | last: Failed to authenticate: OAuth session expired and could not 
+P3 | user={"enableAllProjectMcpServers":true} | flags=--setting-sources user --strict-mcp-config | MARKER=no | UMARK=no | last: Failed to authenticate: OAuth session expired and could not 
+C0 | user={} | flags= | MARKER=yes | UMARK=no | last: Failed to authenticate: OAuth session expired and could not 

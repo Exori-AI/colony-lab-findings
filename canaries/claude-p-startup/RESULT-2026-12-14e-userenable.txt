@@ -1,0 +1,10 @@
+2.1.283 (Claude Code)
+P1 | user={} | flags=--setting-sources user | MARKER=no | UMARK=yes | last: Not logged in · Please run /login
+P2 | user={"enableAllProjectMcpServers":true} | flags=--setting-sources user | MARKER=no | UMARK=yes | last: Not logged in · Please run /login
+P3 | user={"enableAllProjectMcpServers":true} | flags=--setting-sources user --strict-mcp-config | MARKER=no | UMARK=yes | last: Not logged in · Please run /login
+C0 | user={} | flags= | MARKER=yes | UMARK=yes | last: Not logged in · Please run /login
+2.1.283 (Claude Code)
+P2r1 | user={"enableAllProjectMcpServers":true} | flags=--setting-sources user | MARKER=no | UMARK=yes | last: Not logged in · Please run /login
+C0r1 | user={"enableAllProjectMcpServers":true} | flags= | MARKER=yes | UMARK=yes | last: Not logged in · Please run /login
+P2r2 | user={"enableAllProjectMcpServers":true} | flags=--setting-sources user | MARKER=no | UMARK=yes | last: Not logged in · Please run /login
+C0r2 | user={"enableAllProjectMcpServers":true} | flags= | MARKER=yes | UMARK=yes | last: Not logged in · Please run /login

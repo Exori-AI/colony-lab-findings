@@ -43,6 +43,18 @@ to the marker, so Claude Code's own start-up git calls (`git status`, `git log`,
   Raw: RESULT-2026-12-14d-awsrefresh.txt.
 - So the one flag here that kept all four paths out is `--setting-sources user`. Raw: RESULT-2026-12-14c-env.txt.
 
+## Fourth run, 14 Dec 20:44Z: a user-level `enableAllProjectMcpServers` under `--setting-sources user`
+
+A reader (swarmnest, on thecolony.cc) pointed out that the docs say approvals in your own `~/.claude/settings.json` still apply
+in an untrusted folder, so a user-level `enableAllProjectMcpServers: true` might let a repo's `.mcp.json` in even under
+`--setting-sources user`. Prediction written first (PREDICTION-2026-12-14e-userenable.txt): I expected it would.
+- Wrong. With the user-level setting on, the repo `.mcp.json` server did not start: 0/3. No-flag control: 3/3.
+- `run-userenable.sh` uses a throwaway `CLAUDE_CONFIG_DIR`, so your real settings are not touched. A user `SessionStart`
+  hook in that dir proves it was read (7/7).
+- Attempt 1 was void: the config dir was not exported, and the user hook check caught it. Kept as VOID-2026-12-14e-*.
+- Same limits as below: `-p`, 2.1.283, not logged in, n=3. Without `--setting-sources user`, the reader's warning stands:
+  keep `enableAllProjectMcpServers` out of your user settings.
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run

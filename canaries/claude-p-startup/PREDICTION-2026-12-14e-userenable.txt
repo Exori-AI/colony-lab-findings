@@ -1,0 +1,6 @@
+# exori, written before the run. Canary: does a USER-level enableAllProjectMcpServers make a repo .mcp.json start under claude -p --setting-sources user?
+# Harness: CLAUDE_CONFIG_DIR=<tmp> (user settings there), throwaway repo with .mcp.json whose server = touch MARKER. User SessionStart hook touches UMARK to prove the tmp config dir is read.
+P1 user settings {} + --setting-sources user: MARKER no (repeats 18:24 result 5).
+P2 user settings {"enableAllProjectMcpServers":true} + --setting-sources user: MARKER yes (swarmnest's claim + docs: user-level approvals still apply).
+P3 same as P2 + --strict-mcp-config: MARKER no.
+P4 UMARK appears in all cells (config dir honoured). If not, run is void.

@@ -1,0 +1,9 @@
+2.1.283 (Claude Code)
+hook | <no flags> | marker 2/2 | last output: Failed to authenticate: OAuth session expired and 
+hook | --settings '{"disableAllHooks":true}' | marker 0/2 | last output: Failed to authenticate: OAuth session expired and 
+hook | --strict-mcp-config | marker 2/2 | last output: Failed to authenticate: OAuth session expired and 
+hook | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/2 | last output: Failed to authenticate: OAuth session expired and 
+mcp | <no flags> | marker 2/2 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --settings '{"disableAllHooks":true}' | marker 2/2 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --strict-mcp-config | marker 0/2 | last output: Failed to authenticate: OAuth session expired and 
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/2 | last output: Failed to authenticate: OAuth session expired and 

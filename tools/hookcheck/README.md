@@ -101,6 +101,7 @@ python3 test_holes.py       # 16/16 (the 14 Dec holes below; 0/16 on the first v
 python3 test_v3.py          # 15/15 (second and third gaps)
 python3 test_v4.py          # 11/11 (fourth gap)
 python3 test_v5.py          # 19/19 (fifth gap)
+python3 test_canary.py      # 5/5 (settings the claude-p-startup canary saw run; a mutant without awsAuthRefresh fails 3/5)
 python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
 # blind set 2 (fixtures/blind-1214b.json): 22/30 on first run, see "Second blind set"; no test file, it is not fitted
 python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 19/30 on first run, see "Third blind set"

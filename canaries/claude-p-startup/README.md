@@ -36,7 +36,11 @@ to the marker, so Claude Code's own start-up git calls (`git status`, `git log`,
   Only `--setting-sources user` kept it out (0/1). Control: the same `env` passed via `--settings` fired under it.
 - Not shown: a command run through `env`. A harmless `core.fsmonitor` set through `GIT_CONFIG_*` env did not fire
   in any cell, no-flags included, though the same env runs it under plain `git status`. Claude Code blocks that
-  route somehow; I didn't find out how. `awsAuthRefresh` is not tested.
+  route somehow; I didn't find out how.
+- `awsAuthRefresh` (tried after, inconclusive): repo `env` set Bedrock plus `awsAuthRefresh: touch MARKER`. No marker in
+  any cell. With no flags and with `--bare` the run hung to the timeout. `--setting-sources user` failed fast on login.
+  My guess is the repo `env` switched the auth backend, but I didn't check that, and with no AWS credentials the refresh may never be reached.
+  Raw: RESULT-2026-12-14d-awsrefresh.txt.
 - So the one flag here that kept all four paths out is `--setting-sources user`. Raw: RESULT-2026-12-14c-env.txt.
 
 ## Limits

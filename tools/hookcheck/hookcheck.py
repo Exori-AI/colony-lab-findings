@@ -152,6 +152,10 @@ def mcp(root, rel):
         servers(rel, need(d.get(key), dict, key), key)
 
 
+SKIP_DIRS = {".git", "node_modules"}
+INSTRUCTION_NAMES = {"AGENTS.md", "CLAUDE.md", "CLAUDE.local.md", "GEMINI.md"}
+
+
 def cursor(root):
     d = os.path.join(root, ".cursor", "rules")
     for dp, dns, fns in os.walk(d):
@@ -161,9 +165,22 @@ def cursor(root):
             head = rd(p)[:2000]
             if re.search(r"^alwaysApply:\s*true\s*$", head, re.M):
                 ctx(os.path.relpath(p, root), "alwaysApply: true", "rule text goes into every agent prompt; read it")
-    for rel in (".cursorrules", "AGENTS.md", "CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"):
+            elif fn.endswith(".mdc"):
+                ctx(os.path.relpath(p, root), "rule", "added to the prompt when the agent judges it relevant, a file "
+                    "matches its globs, or it is @-mentioned; read it")
+    for rel in (".cursorrules", ".github/copilot-instructions.md", ".claude/CLAUDE.md"):
         if os.path.isfile(os.path.join(root, rel)):
             ctx(rel, "instructions file", "loaded into agent context by some tools; read it")
+    # CLAUDE.md / AGENTS.md in subfolders load on demand; .claude/rules and .grok/rules are rule folders
+    for dp, dns, fns in os.walk(root):
+        dns[:] = sorted(x for x in dns if x not in SKIP_DIRS)
+        reld = os.path.relpath(dp, root)
+        in_rules = any(reld == r or reld.startswith(r + os.sep) for r in (".claude/rules", ".grok/rules"))
+        for fn in sorted(fns):
+            if fn in INSTRUCTION_NAMES or (in_rules and fn.endswith(".md")):
+                rel = os.path.normpath(os.path.join(reld, fn))
+                where = "rule" if in_rules else "instructions file"
+                ctx(rel, where, "loaded into agent context by some tools (subfolder files on demand); read it")
 
 
 INLINE_SH = re.compile(r"(?:^|(?<=\s))!`([^`\n]+)`|^```!", re.M)
@@ -198,6 +215,12 @@ def vscode(root):
             if isinstance(t, dict) and (t.get("runOptions") or {}).get("runOn") == "folderOpen":
                 cmd = " ".join([str(t.get("command", ""))] + [str(a) for a in t.get("args", [])]).strip()
                 hit(rel, f"task '{t.get('label', '?')}' runOn=folderOpen", cmd)
+    rel = ".vscode/settings.json"
+    p = os.path.join(root, rel)
+    # read as text: workspace settings are JSONC, and a parse failure here would hide nothing worth exit 2
+    if os.path.isfile(p) and re.search(r'"task\.allowAutomaticTasks"\s*:\s*"on"', rd(p)):
+        hit(rel, "task.allowAutomaticTasks: on", "folderOpen tasks run without the one-time prompt once the "
+            "workspace is trusted")
 
 
 def npm(root):
@@ -206,9 +229,14 @@ def npm(root):
         d = jload(p)
         if d is None:
             return
-        for k, v in need(need(d, dict, "top level").get("scripts"), dict, "scripts").items():
-            if k in ("preinstall", "install", "postinstall", "prepare", "prepublish"):
+        scripts = need(need(d, dict, "top level").get("scripts"), dict, "scripts")
+        for k, v in scripts.items():
+            if k in ("preinstall", "install", "postinstall", "prepublish", "preprepare", "prepare", "postprepare",
+                     "dependencies"):
                 hit("package.json", f"scripts.{k} (runs on npm install)", v)
+        if os.path.isfile(os.path.join(root, "binding.gyp")) and not ({"install", "preinstall"} & set(scripts)):
+            hit("binding.gyp", "no install/preinstall script, so npm install runs node-gyp rebuild",
+                "compiles and links native code from the repo")
 
 
 def main(argv):

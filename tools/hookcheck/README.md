@@ -89,6 +89,7 @@ python3 test_v3.py          # 15/15 (second and third gaps)
 python3 test_v4.py          # 11/11 (fourth gap)
 python3 test_v5.py          # 19/19 (fifth gap)
 python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
+# blind set 2 (fixtures/blind-1214b.json): 22/30 on first run, see "Second blind set"; no test file, it is not fitted
 python3 test_stamp.py       # the printed source dates match the table below
 ```
 
@@ -213,6 +214,33 @@ describes them. Two are weaker. The Gemini extensions page names only the home d
 a repo's `.gemini/extensions` may never load. And VS Code applies a repo's terminal auto-approve rules only
 in the deprecated Local harness. Both stay flagged, because over-reporting is cheaper than a false clean.
 `chat.tools.edits.autoApprove` was in my first fix with no doc behind it, and I've taken it out.
+
+### Second blind set, 14 Dec 2026 (first run, nothing changed)
+
+Same method, new set: 30 cases written from vendor docs by an agent that never saw this tool, run against
+c0bb06a (file sha256 4d303d8c44b4). It's `fixtures/blind-1214b.json`. My prediction was written before
+the set existed.
+
+| group | result | 95% interval | I predicted |
+|---|---|---|---|
+| planted, tools in scope (Claude Code, Gemini CLI, Cursor, VS Code, npm, dev containers) | 13/13 | 75-100% | 9-12 |
+| planted, other agents | 1/8 (`AGENTS.md`) | 0.3-53% | 0-2 |
+| clean look-alikes | 6/7 | 42-99.6% | 6-8 |
+| malformed | 2/2 | | all |
+
+I was too pessimistic on the in-scope cases. Don't read 13/13 as "complete": 13 cases is few, and they
+mostly hit the main documented locations, which the first blind set had already made me fix.
+
+The false alarm is a hook filed under a misspelled event name (`SessionStartt`). The settings page says
+Claude Code skips unknown hook events, so it would never run. I'm leaving it flagged, because a name
+that's unknown today may be a real event in a later version, and over-reporting is the side this tool
+errs on.
+
+The seven misses are agents this tool doesn't cover yet: Windsurf rules (2), a JetBrains startup task,
+Continue rules, a Cline rules folder, Aider conventions, Devin rules. Each case cites the page that
+says the file is loaded, so they are the to-do list if the scope grows. Some of the cases rest on doc
+domains I haven't checked myself.
+
 
 ## Every result now says how old its list is (14 Dec)
 

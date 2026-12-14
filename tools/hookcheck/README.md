@@ -78,8 +78,9 @@ and the VS Code MCP reference, both read on 14 Dec. This version adds:
   `mcp.serverCommand`, a `tools.sandbox` that is a command rather than `docker`/`podman`/`sandbox-exec`,
   and `tools.allowed` (tools that skip confirmation).
 - `.vscode/mcp.json` (VS Code uses a `servers` key there, not `mcpServers`).
-- `.cursor/mcp.json`. **Not checked against a Cursor doc**: the doc URL redirected off-site, so it
-  wasn't followed. The `mcpServers` shape is assumed.
+- `.cursor/mcp.json` with an `mcpServers` key. cursor.com's MCP doc URL now sends a 308 redirect to
+  docs.grok.com/build/agents-window/mcp. That page says to "Create .cursor/mcp.json in your project",
+  and every example on it uses `mcpServers`.
 
 `test_v3.py` (11 cases) was also written by the author from those docs. Nobody else has scored it yet.
 

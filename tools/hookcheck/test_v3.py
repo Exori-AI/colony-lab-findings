@@ -1,5 +1,5 @@
 """v3 cases, from the Gemini CLI configuration doc and VS Code MCP reference (fetched 14 Dec 2026).
-.cursor/mcp.json is assumed to use mcpServers; Cursor's doc was not opened (its URL redirected off-site)."""
+.cursor/mcp.json: cursor.com/docs/context/mcp 308-redirects to docs.grok.com/build/agents-window/mcp, which gives mcpServers."""
 import json, os, subprocess, sys, tempfile
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hookcheck.py")
 CASES = [

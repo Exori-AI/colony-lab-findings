@@ -1,0 +1,9 @@
+Tenth canary score (2026-12-14 21:45Z). Claude Code 2.1.283, claude -p "/planted", not logged in (every run ended "Not logged in").
+A custom command's !`...` line ran its shell at prompt expansion, before any model call.
+U0 user command, no flags: 2/2 (predicted 2/2, RIGHT; control)
+R1 repo .claude/commands, no flags: 2/2 (predicted 2/2, RIGHT)
+R2 repo, --bare: 0/2 (predicted 0/2, RIGHT)
+R3 repo, --setting-sources user: 0/2 then 0/3 (predicted 2/2, WRONG; then 0/3 predicted after run 1, RIGHT)
+U1 user command, --setting-sources user: 3/3 (predicted 3/3, RIGHT; shows R3's zero is repo scope, not the flag disabling commands)
+Prediction sha 765653c9 (run 1), 28929cb1 (with run-2 addendum).
+Scope: needs the user to type the command name; .claude/skills (model-invoked) and interactive mode not tested.

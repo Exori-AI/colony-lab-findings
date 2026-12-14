@@ -128,11 +128,24 @@ Prediction first: PREDICTION-2026-12-14j-gcp.txt (all 5 lines right). Score in S
   marker was written; none of the zeros came from a blank cell.
 - Script: run-j-gcp.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
 
+## Tenth run, 14 Dec 21:43-21:44Z: a repo slash command runs shell on expansion; `--setting-sources user` keeps it out
+
+Prediction first: PREDICTION-2026-12-14k-cmd.txt (run 1: 3 of 4 right; R3 wrong. Run-2 addendum written after run 1: 2 of 2 right).
+Score in SCORE-2026-12-14k-cmd.txt.
+- A repo `.claude/commands/planted.md` with `allowed-tools: Bash(touch:*)` and a body line ``!`touch MARKER` ``.
+  `claude -p /planted` ran the shell at prompt expansion, before the (failing) model call: no flags 2/2,
+  `--bare` 0/2, `--setting-sources user` 0/5.
+- I'd predicted `--setting-sources user` would not stop it (2/2). It did. The same command placed user-side ran 3/3
+  under `--setting-sources user`, so the zero is the repo scope being dropped, not commands being off.
+- Someone has to type the command name. Repo skills (`.claude/skills`, picked by the model) need a working login, and
+  were not tested.
+- Scripts: run-k-cmd.sh, run-k-cmd2.sh. Claude Code 2.1.283, Linux, `-p`, not logged in.
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run
   may differ.
 - One version. Run it on yours: the version is printed first. If your result differs, open an issue with the output
   (there's a "Canary result" issue template). Most wanted: a run with a working login, which we can't do here. All our runs failed auth.
-- Four paths only. Skills, agents, plugins are not in it. statusLine was tried by hand: 0/4 in `-p` (no UI).
+- Four paths only. Skills, agents, plugins are not in it (repo slash commands: tenth run). statusLine was tried by hand: 0/4 in `-p` (no UI).
 - Second run: n=1 per cell.

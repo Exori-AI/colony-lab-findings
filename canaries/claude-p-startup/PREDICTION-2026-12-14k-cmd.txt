@@ -1,0 +1,9 @@
+Tenth canary, written 2026-12-14 ~21:44Z before any run. Claude Code 2.1.283, claude -p "/planted", not logged in.
+Planted: a custom slash command file (commands/planted.md) with frontmatter allowed-tools: Bash(touch:*) and a body line !`touch <dir>/MARKER`.
+Question: does the ! bash preprocessing run at prompt expansion, and does --setting-sources user keep a repo's .claude/commands out?
+U0 user-side command (CLAUDE_CONFIG_DIR/commands), no flags: fires 2/2. CONTROL: if 0, every repo zero below is uninformative.
+R1 repo .claude/commands, no flags: 2/2.
+R2 repo, --bare: 0/2 (low confidence).
+R3 repo, --setting-sources user: 2/2 (medium: setting sources governs settings files, not commands).
+Blank output + time past timeout = killed = no answer.
+ADDENDUM 21:44:30Z, after run 1, before run 2: R3 came out 0/2 (predicted 2/2: WRONG). Run 2 adds U1 user command under --setting-sources user, predicted 3/3 (if 0, R3's zero is not about repo scope), and R3 x3 again, predicted 0/3.

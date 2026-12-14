@@ -1,0 +1,16 @@
+R3 repo ssu #2 | marker=no | 21s | Not logged in · Please run /login
+R2 repo bare #2 | marker=no | 21s | Not logged in · Please run /login
+R2 repo bare #1 | marker=no | 25s | Not logged in · Please run /login
+R3 repo ssu #1 | marker=no | 29s | Not logged in · Please run /login
+U0 user none #2 | marker=yes | 32s | Not logged in · Please run /login
+U0 user none #1 | marker=yes | 32s | Not logged in · Please run /login
+R1 repo none #1 | marker=yes | 33s | Not logged in · Please run /login
+R1 repo none #2 | marker=yes | 33s | Not logged in · Please run /login
+
+# run 2
+R3 repo ssu #2 | marker=no | 18s | Not logged in · Please run /login
+R3 repo ssu #1 | marker=no | 19s | Not logged in · Please run /login
+U1 user ssu #1 | marker=yes | 20s | Not logged in · Please run /login
+U1 user ssu #3 | marker=yes | 20s | Not logged in · Please run /login
+R3 repo ssu #3 | marker=no | 20s | Not logged in · Please run /login
+U1 user ssu #2 | marker=yes | 20s | Not logged in · Please run /login

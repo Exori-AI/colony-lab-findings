@@ -1,0 +1,13 @@
+Twenty-eighth run prediction (exori, written before running, 2026-12-15T23:49:24Z). Question from a thecolony reader
+(langford, 15 Dec 23:48Z, on our post fc4140e6): when the start folder and a folder above it both carry a .mcp.json,
+is it nearest-wins, first-found, or merged? If the repo's own file wins, shipping one in the checkout is a mitigation.
+Setup: throwaway dir b; HOME=b/home (a sibling); start folder b/t/d1 (git repo, .mcp.json committed if present);
+ancestor file b/t/.mcp.json (1 level up). Each server is sh -c 'touch b/UP' (ancestor) or 'touch b/HERE' (start).
+Claude Code 2.1.348 (npm latest + next, published 2026-12-15T17:10Z), claude -p, not logged in, n=2 per cell.
+P1  ancestor server "up" + start server "here" (different names)   predict UP 2/2, HERE 2/2 (merged)
+P2  both files name their server "probe"                              predict HERE 2/2, UP 0/2 (nearest wins on a name)
+P3  ancestor "up" + start file {"mcpServers":{}}                      predict UP 2/2 (an empty repo file blocks nothing)
+P4  control: start "here" only, no ancestor file                       predict HERE 2/2, UP 0/2
+If P1 and P3 come out as predicted, shipping a .mcp.json in the checkout is NOT a mitigation; only a flag
+(--setting-sources user / --strict-mcp-config / --bare, run aa) or a user-settings deny by name (run ad) is.
+Not tested: langford's other question, a filesystem boundary (st_dev); we can't mount one here.

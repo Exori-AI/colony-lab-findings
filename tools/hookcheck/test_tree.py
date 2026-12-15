@@ -162,6 +162,16 @@ with tempfile.TemporaryDirectory() as t:
     out = run(d); case("forged tree object (valid zlib, wrong id): not checked",
                        "doesn't match its id" in out and "holds for that commit" not in out, out)
 
+    d = os.path.join(t, "wtmain"); os.mkdir(d); repo(d)
+    w = os.path.join(t, "wt-side"); git(d, "worktree", "add", "-q", w, "-b", "side")
+    head = git(w, "rev-parse", "HEAD").strip()
+    out = run(w); case("git worktree (.git is a file; refs and objects in the common dir): holds for HEAD",
+                       f"index vs HEAD {head[:12]}: 0 differ" in out and f"match commit {head[:12]}" in out, out)
+    with open(os.path.join(w, "a.txt"), "a") as f:
+        f.write("x\n")
+    git(w, "add", "a.txt")
+    out = run(w); case("git worktree, staged edit: index vs HEAD lists it", ": 1 differ: a.txt" in out, out)
+
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:
         f.write("a\n")

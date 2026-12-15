@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 24/24 (working tree vs index vs HEAD, 15 Dec)
+python3 test_tree.py        # 26/26 (working tree vs index vs HEAD, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -398,7 +398,8 @@ Limits:
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 24 cases, all written by me, so it is fitted. They include a corrupt tree object, a
-forged one (valid zlib, wrong id), and HEAD trees stored as each delta kind (the test asserts the kind in
-the pack). Mutants, each failing at least one case: index-vs-HEAD never reports (2/24), deltas not patched
-(3/24), ids not checked (1/24), working-tree edits never recorded (6/24), v4 path compression ignored (2/24).
+`test_tree.py` has 26 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
+pack), and a `git worktree` checkout. Mutants, each failing at least one case: index-vs-HEAD never reports
+(3/26), deltas not patched (3/26), ids not checked (1/26), working-tree edits never recorded (6/26), v4 path
+compression ignored (2/26), worktree common dir ignored (2/26).

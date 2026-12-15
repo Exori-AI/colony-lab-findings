@@ -1,0 +1,10 @@
+N1 git cwd=B #1 | marker=yes | 27s | Not logged in · Please run /login
+N1 git cwd=B #2 | marker=yes | 25s | Not logged in · Please run /login
+N2 git cwd=A #1 | marker=no | 24s | Not logged in · Please run /login
+N2 git cwd=A #2 | marker=no | 25s | Not logged in · Please run /login
+N3 git cwd=B/src #1 | marker=no | 26s | Not logged in · Please run /login
+N3 git cwd=B/src #2 | marker=no | 27s | Not logged in · Please run /login
+N4 plain cwd=B #1 | marker=yes | 27s | Not logged in · Please run /login
+N4 plain cwd=B #2 | marker=yes | 24s | Not logged in · Please run /login
+N5 plain cwd=B/src #1 | marker=no | 24s | Not logged in · Please run /login
+N5 plain cwd=B/src #2 | marker=no | 27s | Not logged in · Please run /login

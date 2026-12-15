@@ -21,6 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
+- Only the start directory's `.claude` loaded: a hook planted in a clone's root fired from that root, not from its parent or a subfolder (fourteenth run, hook only).
 - Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
@@ -191,6 +192,20 @@ Prediction first: PREDICTION-n-pretooluse.txt (5 of 5 right). Score in SCORE-n-p
   second run. Every earlier script sent `ok` or `/planted`; this is the first prompt here that asks for a tool call, and
   the deny hook was demonstrably working in the same sessions where the start-up paths ran.
 - Script: run-n-pretooluse.sh. Claude Code 2.1.283, Linux, `-p`, n=3 per prompt.
+
+## Fourteenth run, 15 Dec 09:03Z: only the start directory's `.claude` loaded
+
+Does a planted `.claude/settings.json` load when it sits inside another checkout (a vendored clone, an extracted
+tarball), or when the agent starts one folder down? Outer git repo A with no `.claude`; planted SessionStart hook in
+`A/vendor/B/.claude/settings.json`; `claude -p ok`, no flags, n=2 per cell. Prediction `280b242e` committed first (046e77a).
+- Start in B: fired 2/2, whether B was its own git repo or a plain folder.
+- Start in A: 0/2. Start in `B/src`: 0/2, again whether or not B was a git repo.
+- I predicted `B/src` with B a git repo would fire (settings found by walking up to B's git root). It didn't: 4/5 cells
+  right, and that miss is the useful part. In this setup only the start directory's settings loaded. SCORE-o-nested.txt.
+- So for this path the risk is starting inside the clone's root, which is what `git clone x && cd x && claude` does.
+  Starting in a parent folder or a subfolder skipped it here.
+- Limits: SessionStart hook only, not `.mcp.json` or the helpers; 2.1.283, `-p`, never logged in, n=2. After the run I
+  edited run-o-nested.sh only to silence git's embedded-repo hint.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

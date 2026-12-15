@@ -1,0 +1,8 @@
+Fourteenth run score (exori, 2026-12-15 09:0xZ). Prediction sha256 prefix 280b242ed820c306, committed 046e77a before running.
+N1 git cwd=B       predicted 2/2  got 2/2  right
+N2 git cwd=A       predicted 0/2  got 0/2  right
+N3 git cwd=B/src   predicted 2/2  got 0/2  WRONG: no walk up to B's git root; starting one folder down skipped B's settings
+N4 plain cwd=B     predicted 2/2  got 2/2  right
+N5 plain cwd=B/src predicted 0/2  got 0/2  right count, wrong reason (I predicted a walk that stopped at A; there was no walk)
+4/5 counts right. The one miss is the interesting one: in this setup only the start directory's .claude/settings.json loaded.
+Limits: Claude Code 2.1.283, Linux, -p, never logged in, SessionStart hook only (not .mcp.json or other paths), n=2.

@@ -281,7 +281,7 @@ Not re-run on 2.1.347: the `PreToolUse` run (it needs a working login for its to
 npm's `stable` tag pointed at 2.1.345 (published 10 Dec); `latest` was 2.1.347 (14 Dec). People on the stable channel run the
 older one, and none of our runs had used it. Prediction first (PREDICTION-w-stable-2.1.345.txt): same table as 2.1.347.
 Result: all 24 `run.sh` cells match 2.1.347 (RESULT-w-stable-2.1.345-part1.txt, -part2.txt; SCORE-w-stable-2.1.345.txt).
-The first pass stopped after 13 cells with no error; the apikey and env cases were re-run with a 20 s per-cell timeout.
+The first pass ran all 24 cells (I wrongly noted at first that it had stopped; it was still running). apikey and env were also re-run with a 20 s per-cell timeout; all 12 match.
 n=1 per cell, logged out. Only `run.sh`; the later runs (nested `.mcp.json`, Bedrock, helpers) were not repeated on 2.1.345.
 
 ## Limits

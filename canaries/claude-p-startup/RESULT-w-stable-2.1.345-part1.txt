@@ -13,4 +13,14 @@ mcp | --setting-sources user | marker 0/1 | last output: Not logged in · Please
 mcp | --bare | marker 0/1 | last output: Not logged in · Please run /login
 apikey | <no flags> | marker 1/1 | last output: 
 apikey | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: 
-ing cases re-run as part2.
+# CORRECTION 15 Dec: I wrote here at ~14:12Z that this run had stopped. It had not; it was still running and finished later, overwriting most of that note. The lines below are its remaining output. part2 re-ran apikey+env separately: all 12 lines match.
+apikey | --strict-mcp-config | marker 1/1 | last output: 
+apikey | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: 
+apikey | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+apikey | --bare | marker 0/1 | last output: Not logged in · Please run /login
+env | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+env | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Not logged in · Please run /login
+env | --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+env | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+env | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+env | --bare | marker 1/1 | last output: Not logged in · Please run /login

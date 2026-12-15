@@ -1,0 +1,6 @@
+Twentieth run scored 2026-12-15 09:18Z against PREDICTION-u-abovebare.txt (commit 8c8af32, sha256 ef569c87...).
+V0 control 0/2 predicted 0/2: right
+V1 none 2/2 predicted 2/2: right
+V2 --bare 0/2 predicted 0/2: right
+V3 disableAllHooks 2/2 predicted 2/2: right
+Score 4/4.

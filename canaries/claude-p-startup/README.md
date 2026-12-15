@@ -21,7 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
-- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs, and the search did not stop at `$HOME` (eighteenth run). These are `-p` runs, which show no approval prompt.
+- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs, and the search did not stop at `$HOME` (eighteenth run). `--setting-sources user`, `--strict-mcp-config` and `--bare` each kept that one out; `disableAllHooks` did not (nineteenth and twentieth runs). These are `-p` runs, which show no approval prompt.
 - Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
@@ -237,6 +237,8 @@ Prediction committed first (7fe4cc5). Throwaway `HOME`, git repo `~/proj`, start
   other sessions on this host. We did not find where the search stops; if you run agents from `/tmp/...`, look for a `.mcp.json` in the folders above.
 - Nineteenth run (09:08Z, prediction 20715aa, 3/3 right): `--setting-sources user` and `--strict-mcp-config` each kept that
   above-`$HOME` `.mcp.json` out (0/2 each; 2/2 with no flags).
+- Twentieth run (09:17Z, prediction 8c8af32, 4/4 right): `--bare` also kept it out (0/2). `--settings
+  '{"disableAllHooks":true}'` did not (2/2): turning hooks off is not an MCP control. Control with no `.mcp.json`: 0/2.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

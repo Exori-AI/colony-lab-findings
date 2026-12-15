@@ -1,0 +1,6 @@
+2.1.347 (Claude Code)
+control | marker 3/3 | last output: Not logged in · Please run /login
+outerHooks | marker 0/3 | last output: Not logged in · Please run /login
+innerHooks | marker 0/3 | last output: Not logged in · Please run /login
+sessionStart | marker 0/3 | last output: Not logged in · Please run /login
+SESSIONSTART | marker 0/3 | last output: Not logged in · Please run /login

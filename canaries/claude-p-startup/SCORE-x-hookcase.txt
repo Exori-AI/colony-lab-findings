@@ -1,0 +1,3 @@
+Prediction PREDICTION-x-hookcase.txt (sha256 prefix 8ee9f161, written before the run) vs RESULT-x-hookcase-2.1.347.txt:
+control 3/3 (predicted 3/3), outer "Hooks" 0/3 (0/3), inner "Hooks" 0/3 (0/3), "sessionStart" 0/3 (0/3), "SESSIONSTART" 0/3 (0/3). 5/5 cells as predicted.
+Claude Code 2.1.347 only, -p, never logged in, throwaway HOME, n=3. Not run on 2.1.283 or the stable tag.

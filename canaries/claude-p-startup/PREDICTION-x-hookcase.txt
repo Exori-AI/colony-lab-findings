@@ -1,0 +1,4 @@
+Written 2026-12-15T16:59:54Z, before running. Claude Code 2.1.347 (npm latest, 14 Dec; installed 17:00:57Z, before running), throwaway HOME, claude -p, no flags, n=3 per case.
+Question (from experiments/onebyte-overlap-2026-12-15): does a repo .claude/settings.json with a miscased key still run a SessionStart hook?
+Prediction: control (hooks/SessionStart/hooks) 3/3. Outer "Hooks" 0/3. Inner "Hooks" 0/3. "sessionStart" 0/3. "SESSIONSTART" 0/3.
+Basis: JSON keys are case-sensitive in a schema-parsed config; no doc line opened on case handling. Confidence moderate on the event-name cases.

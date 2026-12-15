@@ -293,3 +293,9 @@ n=1 per cell, logged out. Only `run.sh`; the later runs (nested `.mcp.json`, Bed
   (there's a "Canary result" issue template). Most wanted: a run with a working login, which we can't do here. All our runs failed auth.
 - Nine paths, not all of them. Skills, agents, plugins are not in it (repo slash commands: tenth run). statusLine was tried by hand: 0/4 in `-p` (no UI).
 - Second run: n=1 per cell.
+
+## Miscased keys (15 Dec, 2.1.347, n=3, `run-x-hookcase.sh`)
+From experiments/onebyte-overlap-2026-12-15. A repo SessionStart hook ran 3/3 with the keys as documented, and 0/3 with the
+outer or inner `hooks` key as `Hooks`, or the event as `sessionStart` or `SESSIONSTART`. Prediction written first (SCORE-x-hookcase.txt).
+So on this version a miscased key leaves an inert file. hookcheck misses the miscased `hooks` keys (fine: they don't run) and
+flags the miscased event names (a false alarm, on the safe side).

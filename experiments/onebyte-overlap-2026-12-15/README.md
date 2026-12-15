@@ -14,7 +14,9 @@ Mutants: every one-byte ASCII case flip of a letter in `.claude/settings.json` (
 
 Prediction: first row right. Second row wrong: I predicted 64/64 AUTO. The 10 misses are all case flips inside a
 `hooks` key ("Hooks", "hOoks", ... at either level). Whether Claude Code runs a config with a miscased `hooks`
-key is NOT tested here. If it doesn't, those 10 are inert files and the miss costs nothing; if it does, it's a hole.
+key: tested after, canaries/claude-p-startup/SCORE-x-hookcase.txt (2.1.347, n=3). It doesn't: outer or inner `Hooks` 0/3,
+control 3/3. So on that version the 10 misses are inert files. The event-name flips (`sessionStart`, `SESSIONSTART`) also
+didn't run (0/3), while hookcheck flagged them as AUTO: false alarms, on the safe side.
 
 What this says: test_tree's stand-in can't measure the hook rule at all. It has no hook in it, so of the two layers here it
 exercises only the id pass. My earlier "the hook checks still read it" was true of the real plant shape, not of my test fixture.

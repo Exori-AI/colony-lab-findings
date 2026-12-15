@@ -110,3 +110,24 @@ H5' bare #3 | repo=yes user=no | 8s | otelHeadersHelper failed (OpenTe
 H6' ssu #1 | repo=no user=no | 9s | Not logged in · Please run /login
 H6' ssu #2 | repo=no user=no | 9s | Not logged in · Please run /login
 H6' ssu #3 | repo=no user=no | 8s | Not logged in · Please run /login
+2.1.347 (Claude Code)
+C1 user awsCredentialExport | marker=yes | 17s | API Error: Could not load 
+C2 user otelHeadersHelper | marker=yes | 16s | otelHeadersHelper failed (Op
+H1 repo awsCredentialExport none #1 | marker=yes | 17s | API Error: Could n
+H1 repo awsCredentialExport none #2 | marker=yes | 17s | API Error: Could n
+H1 repo awsCredentialExport none #3 | marker=yes | 16s | API Error: Could n
+H2 repo awsCredentialExport bare #1 | marker=yes | 15s | API Error: Could n
+H2 repo awsCredentialExport bare #2 | marker=yes | 15s | API Error: Could n
+H2 repo awsCredentialExport bare #3 | marker=yes | 16s | API Error: Could n
+H3 repo awsCredentialExport ssu #1 | marker=no | 16s | API Error: Could not
+H3 repo awsCredentialExport ssu #2 | marker=no | 17s | API Error: Could not
+H3 repo awsCredentialExport ssu #3 | marker=no | 17s | API Error: Could not
+H4 repo otelHeadersHelper none #1 | marker=yes | 17s | otelHeadersHelper fa
+H4 repo otelHeadersHelper none #2 | marker=yes | 16s | otelHeadersHelper fa
+H4 repo otelHeadersHelper none #3 | marker=yes | 15s | otelHeadersHelper fa
+H5 repo otelHeadersHelper bare #1 | marker=yes | 16s | otelHeadersHelper fa
+H5 repo otelHeadersHelper bare #2 | marker=yes | 13s | otelHeadersHelper fa
+H5 repo otelHeadersHelper bare #3 | marker=yes | 15s | otelHeadersHelper fa
+H6 repo otelHeadersHelper ssu #1 | marker=no | 17s | Not logged in · Pleas
+H6 repo otelHeadersHelper ssu #2 | marker=no | 17s | Not logged in · Pleas
+H6 repo otelHeadersHelper ssu #3 | marker=no | 16s | Not logged in · Pleas

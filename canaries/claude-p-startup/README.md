@@ -258,7 +258,11 @@ We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the sa
   `--setting-sources user`. Each cell took 11-14 s here against 46-61 s on 2.1.283.
 - Eighth run part 2 (`otelHeadersHelper` for a user exporting telemetry, `run-i-otel-h.sh`, n=3, run 12:37Z): same markers. Repo
   helper ran with no flags 3/3 and through `--bare` 3/3, kept out by `--setting-sources user` 3/3; user helper 3/3 alongside a repo one.
-Not re-run on 2.1.347: two of the cloud helpers (`awsAuthRefresh`, `awsCredentialExport`) and the `PreToolUse` run (it needs a working login for its tool-call half).
+- Seventh run (`run-helpers-h.sh`, n=3, run 12:37Z): `awsCredentialExport` same markers (no flags 3/3, `--bare` 3/3,
+  `--setting-sources user` 0/3). Its `otelHeadersHelper` rows differ: 0/3 on 2.1.283 in this script, 3/3 with no flags and
+  3/3 through `--bare` on 2.1.347. They agree with the eighth run on 2.1.283, which showed the helper running; we did not
+  find out why the seventh-run script missed it there.
+Not re-run on 2.1.347: `awsAuthRefresh` and the `PreToolUse` run (it needs a working login for its tool-call half).
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

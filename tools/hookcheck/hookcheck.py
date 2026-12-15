@@ -31,6 +31,33 @@ def stamp():
             f"{SOURCES_UNREAD} entry group not read (README 'Sources')")
 
 
+def scanned_commit(root):
+    """Which commit this verdict describes. Reads .git/HEAD and refs as text; never runs git (git status
+    in an untrusted dir can run core.fsmonitor from .git/config). Uncommitted changes are not checked."""
+    g = os.path.join(root, ".git")
+    try:
+        if os.path.isfile(g):  # worktree or submodule: "gitdir: <path>"
+            g = os.path.join(root, rd(g).split("gitdir:", 1)[1].strip())
+        head = rd(os.path.join(g, "HEAD")).strip()
+        sha = head
+        if head.startswith("ref: "):
+            ref = head[5:]
+            rp = os.path.join(g, ref)
+            if os.path.isfile(rp):
+                sha = rd(rp).strip()
+            elif os.path.isfile(os.path.join(g, "packed-refs")):
+                sha = next((l.split()[0] for l in rd(os.path.join(g, "packed-refs")).splitlines()
+                            if l.endswith(" " + ref)), "")
+            else:  # branch with no commits yet
+                sha = ""
+        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", sha):
+            return "scanned commit: unknown (no readable HEAD); this verdict is not pinned to a commit"
+        return (f"scanned commit {sha[:12]}; uncommitted changes not checked. Re-run if HEAD moves: "
+                f"this verdict is about that commit only")
+    except (OSError, IndexError):
+        return "scanned commit: none (not a git checkout); this verdict is not pinned to a commit"
+
+
 class Shape(Exception):
     pass
 
@@ -372,6 +399,7 @@ def main(argv):
         print(f"UNPARSED  {path}  {err}")
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
+    print(scanned_commit(root))
     print(stamp())
     return 2 if PARSE_ERR else (1 if AUTO or CONTEXT else 0)
 

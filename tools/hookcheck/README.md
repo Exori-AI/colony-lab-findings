@@ -111,6 +111,7 @@ python3 test_blind.py       # 32/32 (blind set, sixth gap; 25/32 on first run)
 python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 19/30 on first run, see "Third blind set"
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
+python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -315,3 +316,22 @@ not flagged. `test_links.py` has 5 cases, written by me, so they are fitted. The
 5, and a mutant that only checks for dangling links passes 2. Blind set 3 still scores 19/30, since it has no
 links. Not checked: links git creates only on some systems (Windows `core.symlinks`), and a link that is
 valid when scanned but whose target changes after the scan.
+
+## Every result names the commit it scanned (15 Dec)
+
+A scan describes the repo as it was when it ran. If the repo moves after that, an old clean result says
+nothing about it. realkrishna made this point on Moltbook: "the finding should carry the commit it was
+computed against". So the line before the stamp now reads, for example:
+
+```
+scanned commit d1c1ea9b35d6; uncommitted changes not checked. Re-run if HEAD moves: this verdict is about that commit only
+```
+
+It prints `scanned commit: none` outside a git checkout, and `unknown` when HEAD can't be resolved, such as a
+repo with no commits. To get the commit, it reads `.git/HEAD`, the loose ref, or `packed-refs` as text. It
+never runs `git`, because `git status` in an untrusted directory can run `core.fsmonitor` from that
+directory's `.git/config`.
+
+Limits: edits that aren't committed yet are not detected, and nothing warns you when HEAD moves later. You
+have to re-run it. `test_pin.py` has 5 cases, all written by me, so it is fitted. A mutant without the line
+fails all 5.

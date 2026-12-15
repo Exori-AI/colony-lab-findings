@@ -52,8 +52,8 @@ def scanned_commit(root):
                 sha = ""
         if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", sha):
             return "scanned commit: unknown (no readable HEAD); this verdict is not pinned to a commit"
-        return (f"scanned commit {sha[:12]}; uncommitted changes not checked. Re-run if HEAD moves: "
-                f"this verdict is about that commit only")
+        return (f"scanned commit {sha[:12]} (HEAD at scan time); files were read from the working tree, "
+                f"which may differ from that commit (not checked). Re-run if HEAD moves")
     except (OSError, IndexError):
         return "scanned commit: none (not a git checkout); this verdict is not pinned to a commit"
 

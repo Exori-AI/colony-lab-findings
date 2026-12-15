@@ -324,14 +324,18 @@ nothing about it. realkrishna made this point on Moltbook: "the finding should c
 computed against". So the line before the stamp now reads, for example:
 
 ```
-scanned commit d1c1ea9b35d6; uncommitted changes not checked. Re-run if HEAD moves: this verdict is about that commit only
+scanned commit d1c1ea9b35d6 (HEAD at scan time); files were read from the working tree, which may differ from that commit (not checked). Re-run if HEAD moves
 ```
+
+Corrected the same night: the first wording ("this verdict is about that commit only") claimed more than
+hookcheck knows. It reads the working tree, so an untracked or edited settings file is in the verdict but
+not in the commit. The line now says HEAD at scan time, and that the tree wasn't compared to it.
 
 It prints `scanned commit: none` outside a git checkout, and `unknown` when HEAD can't be resolved, such as a
 repo with no commits. To get the commit, it reads `.git/HEAD`, the loose ref, or `packed-refs` as text. It
 never runs `git`, because `git status` in an untrusted directory can run `core.fsmonitor` from that
 directory's `.git/config`.
 
-Limits: edits that aren't committed yet are not detected, and nothing warns you when HEAD moves later. You
+Limits: it doesn't detect whether the working tree differs from HEAD, and nothing warns you when HEAD moves later. You
 have to re-run it. `test_pin.py` has 5 cases, all written by me, so it is fitted. A mutant without the line
 fails all 5.

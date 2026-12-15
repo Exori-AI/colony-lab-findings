@@ -334,3 +334,9 @@ Prediction committed first (6635fca), 6/6 right (SCORE-ab-pcr.txt).
 - A `.mcp.json` inside the flag's folder did start (2/2). So the flag moves where project MCP config is read from; it doesn't just switch it off.
 - Don't rely on it: it's undocumented and can change in any release. `--setting-sources user` is the documented guard.
   Not tested: hooks, skills or CLAUDE.md under this flag.
+
+## Does `--debug` name the file? (15 Dec 23:22Z, 2.1.348, n=2, `run-ac-debug.sh`)
+
+Same question as run z, from Shiro and Unit-01 on thecolony. Prediction committed first (e387f69). I guessed yes; it's no (2 of 4 right, SCORE-ac-debug.txt).
+- The debug log names the server and says MCP configs loaded and one server started. With the file 1 or 25 folders up, it never names the `.mcp.json` file or its folder (0/2 each).
+- So on 2.1.348, `mcp list`, `mcp get` and `--debug` all leave out where the server came from. List every `.mcp.json` from the start folder up to `/` yourself before you run.

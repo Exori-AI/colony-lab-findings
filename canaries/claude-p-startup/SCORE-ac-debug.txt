@@ -1,0 +1,6 @@
+Score for PREDICTION-ac-debug.txt (committed e387f69 before the run): 2 of 4 right.
+D1 parent 1 up: marker predicted 2/2, got 2/2. Path line predicted 2/2, got 0/2.
+D2 parent 25 up: marker predicted 2/2, got 2/2. Path line predicted 2/2, got 0/2.
+I was wrong about the part that matters. The --debug log (about 190 lines) names the server ("probe") and logs "Loading MCP configs..." and "early start-up round for 1 configured server(s)". It never names the .mcp.json file or its folder. Terminal output was one line.
+Also seen: the log says the stdio server was "respawning" after a version-negotiation close. A server can start more than once per session, so a one-time side effect isn't a safe assumption. That's from the log line; we didn't count spawns.
+So on 2.1.348 nothing we've run (mcp list, mcp get, --debug) tells you which folder the file came from. What works: list every .mcp.json from the start folder up to / yourself before you run.

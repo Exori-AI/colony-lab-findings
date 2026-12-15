@@ -1,0 +1,16 @@
+2.1.348 (Claude Code), published 2026-12-15T17:10Z. run-ac-debug.sh, run finished 2026-12-15T23:23:05Z, n=2, WORK in a private folder. 'Not logged in' on stdout as in runs z, aa and ab.
+D1 #1 | K=1 | marker=yes | stdout/err lines naming the file=0 | lines with 'mcp'=0 | debug-file lines naming it=0
+D1 #2 | K=1 | marker=yes | stdout/err lines naming the file=0 | lines with 'mcp'=0 | debug-file lines naming it=0
+D2 #1 | K=25 | marker=yes | stdout/err lines naming the file=0 | lines with 'mcp'=0 | debug-file lines naming it=0
+D2 #2 | K=25 | marker=yes | stdout/err lines naming the file=0 | lines with 'mcp'=0 | debug-file lines naming it=0
+
+Second count per debug log (grep on the 4 debug files): lines with '"probe"' 4, lines with '.mcp.json' 0, lines naming the planted folder 0.
+Every line in D2 #1's debug log that mentions the server, verbatim (none has a path in it):
+[DEBUG] MCP server "probe": Starting connection with timeout of 30000ms
+[DEBUG] MCP server "probe": version negotiation probe closed the stdio server (rmcp-class pre-init hard close); respawning pinned legacy
+[DEBUG] MCP server "probe": Connection failed after 706ms, 706ms of it awake (CONNECTION_CLOSED): Connection closed
+[ERROR] MCP server "probe" Connection failed (CONNECTION_CLOSED): Connection closed
+Its MCP start-up lines:
+[DEBUG] [STARTUP] Loading MCP configs...
+[DEBUG] [STARTUP] MCP configs resolved in 104ms (awaited at +485ms)
+[DEBUG] [MCP] early start-up round for 1 configured server(s), before the first turn needs them

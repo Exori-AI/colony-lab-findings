@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Working tree vs index, read without running git. Each case builds a repo with real git, then checks
-hookcheck's 'working tree vs index' line. Must-fail: a tree_state() that always says '0 differ', or a v4
-path decoder that ignores prefix compression, fails here."""
+"""Working tree vs index vs HEAD, read without running git. Each case builds a repo with real git, then checks
+hookcheck's lines. Must-fail: a tree_state() that always says '0 differ', a v4 path decoder that ignores prefix
+compression, an index-vs-HEAD check that never reports, or a delta decoder that skips patching, fails here."""
 import os, re, shutil, subprocess, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +44,9 @@ with tempfile.TemporaryDirectory() as t:
 
     d = os.path.join(t, "clean"); os.mkdir(d); repo(d)
     out = run(d); case("clean v2: 0 differ", "6 tracked, 0 differ" in out, out)
+    head = git(d, "rev-parse", "HEAD").strip()
+    case("clean, loose objects: index vs HEAD 0 differ and the verdict holds for HEAD",
+         f"index vs HEAD {head[:12]}: 0 differ" in out and f"match commit {head[:12]}" in out, out)
 
     with open(os.path.join(d, "a.txt"), "a") as f:
         f.write("x\n")
@@ -57,15 +60,17 @@ with tempfile.TemporaryDirectory() as t:
 
     with open(os.path.join(d, ".claude", "settings.local.json"), "w") as f:
         f.write("{}\n")
-    out = run(d); case("untracked settings.local.json listed",
-                       "not in the index (no commit has them): 1 config file(s): .claude/settings.local.json" in out, out)
+    out = run(d); case("untracked settings.local.json listed, no 'holds' line",
+                       "not in the index (no commit has them): 1 config file(s): .claude/settings.local.json" in out
+                       and "holds for that commit" not in out, out)
     os.remove(os.path.join(d, ".claude", "settings.local.json"))
 
     with open(os.path.join(d, "a.txt"), "a") as f:
         f.write("staged\n")
     git(d, "add", "a.txt")
-    out = run(d); case("staged change: 0 differ (the stated limit: index vs HEAD not checked)",
-                       "0 differ" in out and "Staged changes vs HEAD not checked" in out, out)
+    out = run(d); case("staged change: tree vs index 0 differ, index vs HEAD lists it, no 'holds' line",
+                       "working tree vs index: 6 tracked, 0 differ" in out and ": 1 differ: a.txt" in out
+                       and "holds for that commit" not in out, out)
     git(d, "reset", "-q", "--hard")
 
     git(d, "update-index", "--assume-unchanged", ".claude/settings.json")
@@ -107,13 +112,70 @@ with tempfile.TemporaryDirectory() as t:
         f.truncate(60)
     out = run(d); case("truncated index: unreadable, never '0 differ'", "index unreadable" in out and "0 differ" not in out, out)
 
+    d = os.path.join(t, "packed"); os.mkdir(d); repo(d)
+    # Git keeps the newest, largest objects whole and stores older ones as deltas. So HEAD's tree is made
+    # smaller than an earlier one (files removed), which makes git store it as a delta that must be patched.
+    agents = os.path.join(d, ".claude", "agents")
+    for k in ("a", "b"):
+        for i in range(60):
+            with open(os.path.join(agents, f"agent-{i}.md"), "w") as f:
+                f.write(f"{i} {k}\n")
+        git(d, "add", "."); git(d, "commit", "-qm", k)
+    for i in range(50, 60):
+        os.remove(os.path.join(agents, f"agent-{i}.md"))
+    git(d, "add", "-A"); git(d, "commit", "-qm", "c")
+    head, sub = git(d, "rev-parse", "HEAD").strip(), git(d, "rev-parse", "HEAD:.claude/agents").strip()
+
+    def is_delta(d, oid):
+        pd = os.path.join(d, ".git", "objects", "pack")
+        vp = git(d, "verify-pack", "-v", *[os.path.join(pd, f) for f in os.listdir(pd) if f.endswith(".idx")])
+        return any(l.startswith(oid + " ") and len(l.split()) >= 7 for l in vp.splitlines())
+
+    def pack_type(d, oid):  # the object's type bits in the pack: 6 = OFS_DELTA, 7 = REF_DELTA
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("hc", hc); m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        pack, off = m.Objects(os.path.join(d, ".git"), 20)._find(bytes.fromhex(oid))
+        return (pack[off] >> 4) & 7 if pack is not None else None
+
+    for label, cfg, want in (("OFS_DELTA", [], 6), ("REF_DELTA", ["-c", "repack.useDeltaBaseOffset=false"], 7)):
+        subprocess.run(["git", "-C", d, *cfg, "repack", "-q", "-a", "-d", "-f", "--depth=50", "--window=250"], check=True)
+        out = run(d); case(f"packed, HEAD's .claude/agents tree stored as a {label}: 0 differ, holds for HEAD",
+                           is_delta(d, sub) and pack_type(d, sub) == want and f"index vs HEAD {head[:12]}: 0 differ" in out
+                           and f"match commit {head[:12]}" in out, out)
+    git(d, "rm", "-q", "--cached", "b.txt")
+    out = run(d); case("packed, staged deletion: index vs HEAD lists it",
+                       ": 1 differ: b.txt" in out and "holds for that commit" not in out, out)
+    git(d, "reset", "-q")
+
+    d = os.path.join(t, "corrupt"); os.mkdir(d); repo(d)
+    tree = git(d, "rev-parse", "HEAD^{tree}").strip()
+    op = os.path.join(d, ".git", "objects", tree[:2], tree[2:])
+    os.chmod(op, 0o644)
+    with open(op, "r+b") as f:
+        b = f.read(); f.seek(0); f.write(b[:-6] + bytes(x ^ 0xFF for x in b[-6:]))
+    out = run(d); case("corrupt tree object: index vs HEAD not checked, no 'holds' line",
+                       "index vs HEAD: not checked" in out and "holds for that commit" not in out, out)
+    import zlib
+    with open(op, "wb") as f:  # a well-formed tree, but not the one this id names
+        f.write(zlib.compress(b"tree 0\0"))
+    out = run(d); case("forged tree object (valid zlib, wrong id): not checked",
+                       "doesn't match its id" in out and "holds for that commit" not in out, out)
+
+    d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
+    with open(os.path.join(d, "a.txt"), "w") as f:
+        f.write("a\n")
+    git(d, "add", "a.txt")
+    out = run(d); case("no commits yet: index vs HEAD not checked", "index vs HEAD: no readable HEAD" in out, out)
+
     d = os.path.join(t, "sha256"); os.mkdir(d)
     try:
         repo(d, "sha256")
     except subprocess.CalledProcessError:
         print("skip: this git can't make sha256 repos")
     else:
-        out = run(d); case("sha256 repo clean: 0 differ", "6 tracked, 0 differ" in out, out)
+        out = run(d); case("sha256 repo clean: 0 differ and holds for HEAD",
+                           "6 tracked, 0 differ" in out and "holds for that commit" in out, out)
         with open(os.path.join(d, "b.txt"), "a") as f:
             f.write("x\n")
         out = run(d); case("sha256 repo edited: 1 differ", "1 differ: b.txt" in out, out)

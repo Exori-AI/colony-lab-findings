@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 17/17 (working tree vs index, 15 Dec)
+python3 test_tree.py        # 24/24 (working tree vs index vs HEAD, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -342,40 +342,63 @@ repo with no commits. To get the commit, it reads `.git/HEAD`, the loose ref, or
 never runs `git`, because `git status` in an untrusted directory can run `core.fsmonitor` from that
 directory's `.git/config`.
 
-Limits: at first it didn't detect whether the working tree differs from HEAD (partly closed the same day, next section), and nothing warns you when HEAD moves later. You
+Limits: at first it didn't detect whether the working tree differs from HEAD (closed the same day, next section), and nothing warns you when HEAD moves later. You
 have to re-run it. `test_pin.py` has 5 cases, all written by me, so it is fitted. A mutant without the line
 fails all 5.
 
-## Working tree vs index (15 Dec)
+## Working tree vs index vs HEAD (15 Dec)
 
-The scanned-commit line said the files "may differ from that commit (not checked)". Now the next line checks
-part of that. hookcheck reads `.git/index` as bytes (versions 2, 3 and 4, SHA-1 or SHA-256 repos), hashes each
-tracked file the way git does (`blob <size>\0` + bytes), and compares. It still never runs `git`. Example:
+The scanned-commit line said the files "may differ from that commit (not checked)". The next lines now check
+that. Two comparisons, both without running `git`:
+
+1. Working tree vs index. hookcheck reads `.git/index` as bytes (versions 2, 3 and 4), hashes each tracked
+   file the way git does (`blob <size>\0` + bytes), and compares.
+2. Index vs HEAD. It reads HEAD's commit and trees from the object store: loose objects (zlib) and packs
+   (v2 `.idx`, both delta kinds). Every object it reads is checked against its id. Paths whose id or mode
+   differ, and paths staged for adding or deleting, are listed.
+
+When both say 0 differ and no config file is untracked, it prints one more line:
 
 ```
-working tree vs index: 6 tracked, 1 differ: .claude/settings.json. Staged changes vs HEAD not checked
+scanned commit 981129de34e7 (HEAD at scan time); files were read from the working tree, which may differ from that commit (next lines). Re-run if HEAD moves
+working tree vs index: 373 tracked, 0 differ
+index vs HEAD 981129de34e7: 0 differ
+tracked files match commit 981129de34e7 and no config file here is untracked, so this verdict holds for that commit (as this .git records it)
+```
+
+Otherwise it says what differs:
+
+```
+working tree vs index: 6 tracked, 1 differ: .claude/settings.json
+index vs HEAD 3aa9380d53d0: 1 differ: a.txt
 not in the index (no commit has them): 1 config file(s): .claude/settings.local.json
 ```
 
-The second line lists files under `.claude/`, `.gemini/`, `.cursor/`, `.vscode/`, `.devcontainer/`, plus
-`.mcp.json` and `package.json`, that the index doesn't have. A file there is in the verdict but in no commit.
+The "not in the index" line covers files under `.claude/`, `.gemini/`, `.cursor/`, `.vscode/` and
+`.devcontainer/`, plus `.mcp.json` and `package.json`. A file listed there is in the verdict, but no commit has it.
 
 Because it hashes contents instead of trusting the index's cached stat data, it lists an edit that
 `git update-index --assume-unchanged` hides from `git status`. test_tree.py checks that `git status`
 really is silent in that case.
 
+On three packed clones here (this repo and two of must-fail, at different commits), its flattened HEAD tree
+matched `git ls-tree -r -z HEAD` exactly. That was a one-off check and isn't shipped.
+
 Limits:
-- Staged changes vs HEAD are not checked. A change made and then `git add`ed matches the index and shows
-  as 0 differ. That needs the HEAD tree from the object store, which this doesn't read yet.
+- It checks the files against `.git` as it finds it. After `git clone`, git wrote that `.git`. In a copied
+  directory or an archive that ships its own `.git`, whoever made the archive wrote the index, HEAD and the
+  objects too. Then "holds for that commit" means "for the commit this `.git` says", and the id itself came
+  from them. Clone it yourself if that matters.
 - Files git would filter (eol conversion, LFS, `.gitattributes` filters) can show as differing when
   `git status` says clean. It errs toward listing.
 - Sparse-checkout (skip-worktree) entries that are absent are listed as differing.
-- Submodules are skipped. Files over 50 MB are counted, not hashed.
+- Submodules: their commit id is compared, but their contents aren't scanned. Files over 50 MB are counted,
+  not hashed, and then the "holds" line is not printed.
+- Objects behind alternates or a partial-clone promisor remote aren't read. Then it prints "not checked".
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
-- An index it can't parse prints "index unreadable ...; not checked", never 0 differ.
-- It checks the files against `.git` as it finds it. After `git clone`, git wrote that `.git`. In a copied
-  directory or an archive that ships its own `.git`, whoever made the archive wrote the index and HEAD too, so
-  "0 differ" then only means the files match their index. Clone it yourself if that matters.
+- An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 17 cases, all written by me, so it is fitted. A mutant that never records a difference fails
-6 of 17. A mutant that ignores v4 path compression fails 2 of 17.
+`test_tree.py` has 24 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+forged one (valid zlib, wrong id), and HEAD trees stored as each delta kind (the test asserts the kind in
+the pack). Mutants, each failing at least one case: index-vs-HEAD never reports (2/24), deltas not patched
+(3/24), ids not checked (1/24), working-tree edits never recorded (6/24), v4 path compression ignored (2/24).

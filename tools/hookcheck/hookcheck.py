@@ -14,7 +14,7 @@ files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS 
 into existing repos. What this checks is a list of known places, not a proof of safety: an entry it
 doesn't know about is invisible to it.
 """
-import hashlib, json, os, re, sys
+import hashlib, json, mmap, os, re, sys, zlib
 
 AUTO, CONTEXT, PARSE_ERR = [], [], []
 
@@ -31,31 +31,49 @@ def stamp():
             f"{SOURCES_UNREAD} entry group not read (README 'Sources')")
 
 
+def git_dir(root):
+    """The .git directory, following a worktree/submodule "gitdir: <path>" file. Raises OSError/IndexError."""
+    g = os.path.join(root, ".git")
+    if os.path.isfile(g):
+        g = os.path.join(root, rd(g).split("gitdir:", 1)[1].strip())
+    if not os.path.isdir(g):
+        raise OSError("no .git")
+    return g
+
+
+def head_sha(g):
+    """HEAD's commit id, read as text from HEAD, the loose ref or packed-refs; "" if it can't be resolved."""
+    head = rd(os.path.join(g, "HEAD")).strip()
+    sha = head
+    if head.startswith("ref: "):
+        ref = head[5:]
+        common = os.path.join(g, rd(os.path.join(g, "commondir")).strip()) if os.path.isfile(os.path.join(g, "commondir")) else g
+        for base in (g, common):
+            rp = os.path.join(base, ref)
+            if os.path.isfile(rp):
+                sha = rd(rp).strip(); break
+        else:
+            pr = os.path.join(common, "packed-refs")
+            sha = next((l.split()[0] for l in rd(pr).splitlines() if l.endswith(" " + ref)), "") if os.path.isfile(pr) else ""
+    return sha if re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", sha) else ""
+
+
 def scanned_commit(root):
     """Which commit this verdict describes. Reads .git/HEAD and refs as text; never runs git (git status
-    in an untrusted dir can run core.fsmonitor from .git/config). tree_state() compares the files to the index."""
-    g = os.path.join(root, ".git")
+    in an untrusted dir can run core.fsmonitor from .git/config). tree_state() compares the files to the index
+    and the index to HEAD's tree."""
     try:
-        if os.path.isfile(g):  # worktree or submodule: "gitdir: <path>"
-            g = os.path.join(root, rd(g).split("gitdir:", 1)[1].strip())
-        head = rd(os.path.join(g, "HEAD")).strip()
-        sha = head
-        if head.startswith("ref: "):
-            ref = head[5:]
-            rp = os.path.join(g, ref)
-            if os.path.isfile(rp):
-                sha = rd(rp).strip()
-            elif os.path.isfile(os.path.join(g, "packed-refs")):
-                sha = next((l.split()[0] for l in rd(os.path.join(g, "packed-refs")).splitlines()
-                            if l.endswith(" " + ref)), "")
-            else:  # branch with no commits yet
-                sha = ""
-        if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", sha):
-            return "scanned commit: unknown (no readable HEAD); this verdict is not pinned to a commit"
-        return (f"scanned commit {sha[:12]} (HEAD at scan time); files were read from the working tree, "
-                f"which may differ from that commit (next line). Re-run if HEAD moves")
+        g = git_dir(root)
     except (OSError, IndexError):
         return "scanned commit: none (not a git checkout); this verdict is not pinned to a commit"
+    try:
+        sha = head_sha(g)
+    except (OSError, IndexError):
+        sha = ""
+    if not sha:
+        return "scanned commit: unknown (no readable HEAD); this verdict is not pinned to a commit"
+    return (f"scanned commit {sha[:12]} (HEAD at scan time); files were read from the working tree, "
+            f"which may differ from that commit (next lines). Re-run if HEAD moves")
 
 
 CONFIG_DIRS = (".claude", ".gemini", ".cursor", ".vscode", ".devcontainer")
@@ -108,19 +126,177 @@ def index_entries(g):
     return out
 
 
+class Objects:
+    """Read-only git object store: loose objects (zlib) and pack v2 indexes, with OFS/REF deltas. Every object
+    is checked against its id, sizes and delta chains are capped, and anything odd raises Shape, so a corrupt
+    or hostile .git reads as "not checked", never as a match. Alternates and promisor remotes aren't followed."""
+    TYPES = {1: b"commit", 2: b"tree", 3: b"blob", 4: b"tag"}
+    MAX = 64 << 20  # bytes per object; trees and commits are far smaller
+
+    def __init__(self, g, hlen):
+        cd = os.path.join(g, "commondir")
+        common = os.path.join(g, rd(cd).strip()) if os.path.isfile(cd) else g
+        self.dir, self.hlen, self.packs = os.path.join(common, "objects"), hlen, None
+        self.hfn = hashlib.sha256 if hlen == 32 else hashlib.sha1
+
+    def _inflate(self, b, size):
+        d = zlib.decompressobj()
+        out = d.decompress(b, size + 1)
+        if len(out) != size:
+            raise Shape("object size mismatch")
+        return out
+
+    def _load_packs(self):
+        self.packs = []
+        pd = os.path.join(self.dir, "pack")
+        for fn in sorted(os.listdir(pd)) if os.path.isdir(pd) else []:
+            if fn.endswith(".idx") and os.path.isfile(os.path.join(pd, fn[:-4] + ".pack")):
+                with open(os.path.join(pd, fn), "rb") as f:
+                    idx = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+                with open(os.path.join(pd, fn[:-4] + ".pack"), "rb") as f:
+                    pack = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+                if idx[:8] != b"\377tOc\0\0\0\2" or pack[:4] != b"PACK":
+                    raise Shape(f"pack {fn}: not a v2 index or pack")
+                self.packs.append((idx, pack, int.from_bytes(idx[8 + 255 * 4:8 + 256 * 4], "big")))
+
+    def _find(self, raw):
+        if self.packs is None:
+            self._load_packs()
+        for idx, pack, n in self.packs:
+            lo = int.from_bytes(idx[8 + (raw[0] - 1) * 4:8 + raw[0] * 4], "big") if raw[0] else 0
+            hi = int.from_bytes(idx[8 + raw[0] * 4:12 + raw[0] * 4], "big")
+            base = 8 + 1024
+            while lo < hi:
+                mid = (lo + hi) // 2
+                h = idx[base + mid * self.hlen:base + (mid + 1) * self.hlen]
+                if h == raw:
+                    o = base + n * self.hlen + n * 4 + mid * 4
+                    off = int.from_bytes(idx[o:o + 4], "big")
+                    if off & 0x80000000:
+                        o = base + n * self.hlen + n * 8 + (off & 0x7fffffff) * 8
+                        off = int.from_bytes(idx[o:o + 8], "big")
+                    return pack, off
+                lo, hi = (mid + 1, hi) if h < raw else (lo, mid)
+        return None, None
+
+    def _unpack(self, pack, off, depth=0):
+        if depth > 64:
+            raise Shape("delta chain too deep")
+        start = off
+        c = pack[off]; off += 1
+        typ, size, shift = (c >> 4) & 7, c & 15, 4
+        while c & 128:
+            c = pack[off]; off += 1; size |= (c & 127) << shift; shift += 7
+        if size > self.MAX:
+            raise Shape("object too large")
+        if typ in self.TYPES:
+            return self.TYPES[typ], self._inflate(pack[off:off + size + 4096 + size // 2], size)
+        if typ == 6:
+            c = pack[off]; off += 1; neg = c & 127
+            while c & 128:
+                c = pack[off]; off += 1; neg = ((neg + 1) << 7) | (c & 127)
+            if not 0 < neg <= start:
+                raise Shape("bad delta offset")
+            btyp, bdata = self._unpack(pack, start - neg, depth + 1)
+        elif typ == 7:
+            btyp, bdata = self.read(pack[off:off + self.hlen].hex(), depth + 1)
+            off += self.hlen
+        else:
+            raise Shape(f"pack object type {typ}")
+        return btyp, self._patch(bdata, self._inflate(pack[off:off + size + 4096 + size // 2], size))
+
+    def _patch(self, src, d):
+        def varint(i):
+            v = shift = 0
+            while True:
+                c = d[i]; i += 1; v |= (c & 127) << shift; shift += 7
+                if not c & 128:
+                    return v, i
+        ssz, i = varint(0)
+        dsz, i = varint(i)
+        if ssz != len(src) or dsz > self.MAX:
+            raise Shape("delta size mismatch")
+        out = bytearray()
+        while i < len(d):
+            c = d[i]; i += 1
+            if c & 128:
+                o = n = 0
+                for k in range(4):
+                    if c & (1 << k):
+                        o |= d[i] << (8 * k); i += 1
+                for k in range(3):
+                    if c & (16 << k):
+                        n |= d[i] << (8 * k); i += 1
+                n = n or 0x10000
+                if o + n > len(src):
+                    raise Shape("delta copy out of range")
+                out += src[o:o + n]
+            elif c:
+                out += d[i:i + c]; i += c
+            else:
+                raise Shape("delta opcode 0")
+        if len(out) != dsz:
+            raise Shape("delta result size mismatch")
+        return bytes(out)
+
+    def read(self, hexid, depth=0):
+        raw = bytes.fromhex(hexid)
+        lp = os.path.join(self.dir, hexid[:2], hexid[2:])
+        if os.path.isfile(lp) and not os.path.islink(lp):
+            with open(lp, "rb") as f:
+                d = zlib.decompressobj().decompress(f.read(), self.MAX + 64)
+            head, _, data = d.partition(b"\0")
+            typ, _, n = head.partition(b" ")
+            if not n.isdigit() or int(n) != len(data):
+                raise Shape("loose object header")
+        else:
+            pack, off = self._find(raw)
+            if pack is None:
+                raise Shape(f"object {hexid[:12]} not found (alternates and promisor remotes are not read)")
+            typ, data = self._unpack(pack, off, depth)
+        if self.hfn(typ + b" %d\0" % len(data) + data).digest() != raw:
+            raise Shape(f"object {hexid[:12]} doesn't match its id")
+        return typ, data
+
+    def tree_of_commit(self, sha):
+        """{path: (mode, hex id)} for every file, symlink and submodule in the commit's tree."""
+        typ, data = self.read(sha)
+        if typ != b"commit" or not data.startswith(b"tree "):
+            raise Shape("HEAD is not a commit")
+        out, todo = {}, [("", data[5:5 + 2 * self.hlen].decode())]
+        while todo:
+            prefix, tid = todo.pop()
+            if prefix.count("/") > 64 or len(out) > 1_000_000:
+                raise Shape("tree too deep or too large")
+            typ, t = self.read(tid)
+            if typ != b"tree":
+                raise Shape("tree entry is not a tree")
+            i = 0
+            while i < len(t):
+                sp, nul = t.index(b" ", i), t.index(b"\0", i)
+                mode, name = int(t[i:sp], 8), t[sp + 1:nul].decode("utf-8", "replace")
+                h = t[nul + 1:nul + 1 + self.hlen].hex()
+                i = nul + 1 + self.hlen
+                if mode == 0o40000:
+                    todo.append((prefix + name + "/", h))
+                else:
+                    out[prefix + name] = (mode, h)
+        return out
+
+
 def tree_state(root):
-    """Working tree vs the index, without running git: hash each tracked file as git does ("blob <len>\\0" +
-    bytes) and compare. Also lists config files under the paths this tool reads that the index doesn't have
-    (so no commit has them). Staged changes vs HEAD are not checked; git filters/eol conversion can show a
-    clean file as differing."""
-    g = os.path.join(root, ".git")
+    """Working tree vs the index, and the index vs HEAD's tree, without running git: hash each tracked file as
+    git does ("blob <len>\\0" + bytes) and compare, then read HEAD's tree from the object store (Objects) and
+    compare ids and modes. Also lists config files under the paths this tool reads that the index doesn't have
+    (so no commit has them). git filters/eol conversion can show a clean file as differing."""
     try:
-        if os.path.isfile(g):
-            g = os.path.join(root, rd(g).split("gitdir:", 1)[1].strip())
+        g = git_dir(root)
         if not os.path.isfile(os.path.join(g, "index")):
             return ["working tree vs index: no index (not checked)"]
         ents = index_entries(g)
     except (OSError, IndexError, ValueError, Shape) as e:
+        if isinstance(e, OSError) and not os.path.exists(os.path.join(root, ".git")):
+            return ["working tree vs index: no index (not checked)"]
         return [f"working tree vs index: index unreadable ({type(e).__name__}: {e}); not checked"]
     real = os.path.realpath(root)
     hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
@@ -149,7 +325,20 @@ def tree_state(root):
     lines = [f"working tree vs index: {len(ents)} tracked, {len(differ)} differ"
              + (f", {skipped} over 50 MB not hashed" if skipped else "")
              + (": " + ", ".join(differ[:8]) + (" ..." if len(differ) > 8 else "") if differ else "")
-             + ". Staged changes vs HEAD not checked"]
+]
+    head = ""
+    try:
+        sha = head_sha(g)
+        if not sha:
+            lines.append("index vs HEAD: no readable HEAD (not checked)")
+        else:
+            tree = Objects(g, len(sha) // 2).tree_of_commit(sha)
+            staged = sorted(p for p in set(tree) | set(ents) if tree.get(p) != ents.get(p))
+            lines.append(f"index vs HEAD {sha[:12]}: {len(staged)} differ"
+                         + (": " + ", ".join(staged[:8]) + (" ..." if len(staged) > 8 else "") if staged else ""))
+            head = sha if not staged and not differ and not skipped else ""
+    except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
+        lines.append(f"index vs HEAD: not checked ({type(e).__name__}: {e})")
     untracked = []
     for top in CONFIG_DIRS + CONFIG_FILES:
         tp = os.path.join(root, top)
@@ -164,6 +353,9 @@ def tree_state(root):
     if untracked:
         lines.append(f"not in the index (no commit has them): {len(untracked)} config file(s): "
                      + ", ".join(sorted(untracked)[:8]) + (" ..." if len(untracked) > 8 else ""))
+    elif head:
+        lines.append(f"tracked files match commit {head[:12]} and no config file here is untracked, so this "
+                     f"verdict holds for that commit (as this .git records it)")
     return lines
 
 

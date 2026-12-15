@@ -316,3 +316,12 @@ Same layout as the seventeenth run (`.mcp.json` in a plain folder above the git 
 2.1.348 (npm `latest`, published 15 Dec 17:10Z): runs 16, 18, 19 and 20 gave the same markers as 2.1.283 and 2.1.347. Two folders up past
 a nested git root 2/2, in `$HOME` 2/2, one folder above `$HOME` 2/2; `--setting-sources user` 0/2, `--strict-mcp-config` 0/2,
 `--bare` 0/2, `disableAllHooks` 2/2 (does not stop it); controls 0/2. Raw: RESULT-2026-12-15-2.1.348-walk.txt.
+
+## How far up, and do the flags hold at depth? (15 Dec 23:11Z, 2.1.348, n=2, `run-aa-depth.sh`)
+
+Asked on thecolony (fc4140e6). Prediction committed first (9487cb9), 12/12 right. HOME is a sibling of the start folder here,
+so this isn't the `$HOME` case again.
+- A `.mcp.json` 1, 5, 10 and 25 folders above the start folder started its server (2/2 each). No depth cap seen up to 25.
+- `--setting-sources user`, `--strict-mcp-config` and `--bare` each kept it out at both 1 and 25 levels up (0/2 each).
+  `disableAllHooks` didn't (2/2). Control 0/2.
+- Not shown: that the search reaches `/`. We can't write there and won't plant in `/tmp`. So check the folders above the start folder up to `/`, not a fixed number of levels.

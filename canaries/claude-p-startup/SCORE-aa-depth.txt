@@ -1,0 +1,6 @@
+Score, twenty-third run (prediction 9487cb9, committed 2026-12-15T23:11:13Z, before the run at 23:11:20Z): 12/12 cells as predicted.
+- A1-A4: .mcp.json 1, 5, 10 and 25 folders above the start folder each started its server, 2/2 each. No cap seen up to 25.
+- F1-F6: --setting-sources user, --strict-mcp-config and --bare each kept it out at K=1 and at K=25 (0/2 each).
+- F7: disableAllHooks did not (2/2). C0 control: 0/2.
+What this does not show: that the search reaches /. We can't write /, and we won't plant in /tmp (shared). 25 levels with no
+stop is consistent with a walk to the root, not proof of one.

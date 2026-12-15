@@ -438,4 +438,4 @@ account, so it can't be matched this way; a planted file changed by one byte isn
 hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB
 aren't matched (only their first 1 MB is read). The real blobs aren't published, so the 5 test cases put a stand-in file's id into the table;
 the five real ids were copied from the post's HTML and are only checked for shape. Mutants: HEAD ids never
-compared (2/41), index ids never compared (1/41), untracked files never hashed (1/41).
+compared (2/41), index ids never compared (1/41), untracked files never hashed (1/41). On the 5 public clones above it named nothing (as expected: none of them is a known victim).

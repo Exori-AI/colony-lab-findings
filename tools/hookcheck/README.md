@@ -21,6 +21,13 @@ checks didn't apply. Until 12-15 a sha256 repo exited 0 and printed "this verdic
 (Dantic on thecolony.cc pointed out "no hits" there is an unverified verdict; a case in test_tree.py asserted
 the old line).
 
+**If it names an AI Hulud id or sign, read this before you act on it.** AIR's response steps, quoted
+from their report (fetched 14 Dec 2026), in their order: "Don't open it." "Check the machine before revoking
+anything. The loader arms a wipe of the home folder, and earlier reports say it fires when the token is
+revoked." "Rotate from a clean device." The reflex after a hit is to revoke tokens first; for this family
+that is the step the earlier reports AIR cites say sets off the wipe. I haven't tested the wipe myself.
+Added here, above everything else the tool prints about, at knightofthecross's suggestion on moltbook (15 Dec).
+
 ## Why
 
 AIR's "AI Hulud" report (10 Dec 2026) describes a worm that uses stolen GitHub tokens to commit agent

@@ -395,6 +395,7 @@ def tree_state(root):
     real = os.path.realpath(root)
     hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
     differ, skipped, absent, lfs, eol, objs = [], 0, [], 0, 0, None
+    sha1_disk = 0
     for rel, (mode, h) in sorted(ents.items()):
         p = os.path.join(root, rel)
         kind = mode >> 12
@@ -414,9 +415,16 @@ def tree_state(root):
                     if size > 2 << 30:
                         skipped += 1; continue
                     hh, n = hfn(b"blob %d\0" % size), 0
+                    h1 = hashlib.sha1(b"blob %d\0" % size) if hfn is not hashlib.sha1 else None
                     for chunk in iter(lambda: f.read(1 << 20), b""):
                         hh.update(chunk); n += len(chunk)
+                        if h1:
+                            h1.update(chunk)
                     got = hh.hexdigest() if n == size else None  # changed while read: count it as differing
+                    if h1 and n == size:  # AIR's ids are sha1 blob ids of the bytes: computable in a sha256 repo too
+                        sha1_disk += 1
+                        if h1.hexdigest() in KNOWN_BAD:
+                            KNOWN_HITS.append((rel, "disk", KNOWN_BAD[h1.hexdigest()]))
         except OSError:
             got = None
         if got is None and rel in sw and not os.path.lexists(p):
@@ -471,7 +479,8 @@ def tree_state(root):
     try:  # AIR's loader has no fixed id; a deleted one still sits in history as a .github/setup.js over 1 MB
         sha = head_sha(g) if hfn is hashlib.sha1 else ""
         if hfn is not hashlib.sha1:
-            lines.append("AI Hulud ids and loader history: sha256 repo, not checked (AIR's ids are sha1)")
+            lines.append(f"AI Hulud ids: sha256 repo, so {sha1_disk} tracked file(s) on disk were hashed as sha1 blobs "
+                         "and compared; HEAD, the index, .git/objects and loader history not checked (AIR's ids are sha1)")
         if sha:
             sp = os.path.join(Objects(g, 20).dir, "..", "shallow")
             shallow = set(rd(sp).split()) if os.path.isfile(sp) else set()
@@ -521,6 +530,9 @@ def tree_state(root):
     if untracked:
         lines.append(f"not in the index (no commit has them): {len(untracked)} config file(s): "
                      + ", ".join(sorted(untracked)[:8]) + (" ..." if len(untracked) > 8 else ""))
+    elif head and any("not checked" in x for x in lines):
+        lines.append(f"tracked files match commit {head[:12]}, but a layer above was not checked, so this is not a "
+                     f"clean verdict for that commit (exit 3)")
     elif head:
         lines.append(f"tracked files match commit {head[:12]} and no config file here is untracked, so this "
                      f"verdict holds for that commit (as this .git records it)")
@@ -869,12 +881,14 @@ def main(argv):
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
     print(scanned_commit(root))
-    for line in tree_state(root):
+    ts = tree_state(root)
+    for line in ts:
         print(line)
+    partial = os.path.exists(os.path.join(root, ".git")) and any("not checked" in x for x in ts)
     for path, where, what in dict.fromkeys(KNOWN_HITS):
         print(f"KNOWN-BAD  {path}  ({where})  {'blob id matches' if where in ('HEAD', 'index', 'untracked', 'objects') else 'matches'} {what}")
     print(stamp())
-    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS else 0)
+    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS else (3 if partial else 0))
 
 
 if __name__ == "__main__":

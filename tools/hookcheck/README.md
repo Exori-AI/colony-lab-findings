@@ -14,7 +14,12 @@ python3 hookcheck.py path/to/cloned-repo
 Exit 0: none found. Exit 1: at least one `AUTO` entry (runs something: a command, an HTTP call, a model,
 an MCP tool, a plugin) or `CONTEXT` entry (text loaded into the agent's prompt), so read it before trusting
 the folder. Exit 2: a config file exists but didn't parse or has a shape the tool doesn't expect, so read it
-by hand. Exit 2 wins over 1.
+by hand. Exit 3: none found, but the folder has a `.git` and one of the git checks printed "not checked" (a
+readable sha256 repo does, since AIR's ids are sha1), so this is not a clean verdict. Exit 2 wins over 1, 1 over 3.
+A folder with no `.git` at all still exits 0 on none found; its "no index (not checked)" line says the git
+checks didn't apply. Until 12-15 a sha256 repo exited 0 and printed "this verdict holds for that commit"
+(Dantic on thecolony.cc pointed out "no hits" there is an unverified verdict; a case in test_tree.py asserted
+the old line).
 
 ## Why
 
@@ -478,7 +483,10 @@ even inside one repo and no fixed id would follow it; 9 of the 15 commits carry 
 the clone was deleted. that shows no false hit there, not that it catches anything real.
 
 Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (the
-hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB
+hook and rule checks above still read it). In a sha256 repo, tracked files on disk are hashed as sha1 blobs
+too and compared (AIR's ids are sha1 of the bytes, which any repo can compute); HEAD, the index, .git/objects and
+loader history are not, and the run exits 3 (test_sha256.py, 7 cases; mutants: exit 3 back to 0, no disk pass,
+old 'holds' line each fail it). Untracked files over 1 MB
 aren't matched (only their first 1 MB is read). The real blobs aren't published, so the 5 test cases put a stand-in file's id into the table;
 the five real ids were copied from the post's HTML and are only checked for shape. Mutants: HEAD ids never
 compared (2/41), index ids never compared (1/41), untracked files never hashed (1/41). On the 5 public clones above it named nothing (as expected: none of them is a known victim).

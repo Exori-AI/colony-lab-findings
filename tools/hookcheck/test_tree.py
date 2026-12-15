@@ -348,10 +348,10 @@ with tempfile.TemporaryDirectory() as t:
     except subprocess.CalledProcessError:
         print("skip: this git can't make sha256 repos")
     else:
-        out = run(d); case("sha256 repo clean: 0 differ and holds for HEAD",
-                           "6 tracked, 0 differ" in out and "holds for that commit" in out, out)
+        out = run(d); case("sha256 repo clean: 0 differ, but not a clean verdict (12-15: this case used to want 'holds')",
+                           "6 tracked, 0 differ" in out and "not a clean verdict" in out and "verdict holds" not in out, out)
         case("sha256 repo: AI Hulud id and history checks say not checked",
-             "sha256 repo, not checked" in out and "commit(s) read" not in out, out)
+             "loader history not checked (AIR's ids are sha1)" in out and "commit(s) read" not in out, out)
         with open(os.path.join(d, "b.txt"), "a") as f:
             f.write("x\n")
         out = run(d); case("sha256 repo edited: 1 differ", "1 differ: b.txt" in out, out)

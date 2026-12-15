@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 48/48 (working tree vs index vs HEAD, AI Hulud signs and ids in .git/objects, 15 Dec)
+python3 test_tree.py        # 52/52 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -415,7 +415,7 @@ Limits:
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 48 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+`test_tree.py` has 52 cases, all written by me, so it is fitted. They include a corrupt tree object, a
 forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
 pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout, a skip-worktree edit and a 60 MB file edited in its last byte, Git LFS pointers and an `eol=crlf` checkout.
 Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
@@ -456,11 +456,17 @@ object store, loose and packed, for each of the five ids it hasn't already named
 check that it hashes to its id. A hit prints `KNOWN-BAD .git/objects (objects)`, with no path, because it
 doesn't walk history to find which commit had it. That separates "not here now" from "never here", but only
 for history you fetched: a `--depth 1` clone holds HEAD's objects only, and a plant that was force-pushed away
-before you cloned isn't sent to you at all. A deleted `setup.js` loader has no fixed id, so this can't find it.
+before you cloned isn't sent to you at all. A deleted `setup.js` loader has no fixed id, so the id scan can't find it; instead hookcheck walks the commits
+reachable from HEAD (up to 20,000; it doesn't follow a shallow clone's missing parents, and says so) and names
+any `.github/setup.js` over 1 MB in them as `KNOWN-BAD .github/setup.js (history <commit>)`, the first commit
+it met holding that blob (one still in HEAD is named on disk only). It prints how many commits it read.
 3 more cases (deleted then committed, same after `git gc`, a loose file named as an id that doesn't hash to it);
 mutants that never look, look only at loose objects, skip the read-back, or skip the scan fail 1-2/48 each.
+4 more for history (small loader not named, one still in HEAD named once, a deleted one named with its commit,
+a depth-1 clone says so); 6 mutants (no parent walk, never/always big, no HEAD dedupe, shallow ignored, hits
+dropped) fail 1-2/52 each.
 On a full-history clone of anthropics/claude-agent-sdk-python (7,889 objects, all packed) it named nothing
-and reported no read error; that shows no false hit there, not that it catches anything real.
+and reported no read error; the history walk read 1,020 commits, the count `git rev-list --count HEAD` gives, in 0.4 s; that shows no false hit there, not that it catches anything real.
 
 Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (the
 hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB

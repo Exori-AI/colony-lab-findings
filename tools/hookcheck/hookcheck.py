@@ -308,6 +308,46 @@ class Objects:
         return out
 
 
+    def _entry(self, tid, name):
+        """(mode, hex id) of one name in a tree, or None."""
+        typ, t = self.read(tid)
+        if typ != b"tree":
+            raise Shape("tree entry is not a tree")
+        i = 0
+        while i < len(t):
+            sp, nul = t.index(b" ", i), t.index(b"\0", i)
+            if t[sp + 1:nul] == name:
+                return int(t[i:sp], 8), t[nul + 1:nul + 1 + self.hlen].hex()
+            i = nul + 1 + self.hlen
+        return None
+
+    def big_setup_js(self, sha, shallow=(), limit=20000):
+        """Walk commits reachable from sha (at most limit; parents of shallow commits aren't followed) and return
+        ({blob id: first commit seen} for each .github/setup.js over 1 MB, commits read, stopped early?)."""
+        seen, todo, hits, size, sub = set(), [sha], {}, {}, {}
+        while todo and len(seen) < limit:
+            c = todo.pop()
+            if c in seen:
+                continue
+            seen.add(c)
+            typ, data = self.read(c)
+            hdr = data.split(b"\n\n", 1)[0].split(b"\n")
+            if typ != b"commit" or not hdr[0].startswith(b"tree "):
+                raise Shape("history: not a commit")
+            if c not in shallow:
+                todo += [ln[7:].decode() for ln in hdr if ln.startswith(b"parent ")]
+            t = hdr[0][5:].decode()
+            if t not in sub:
+                gh = self._entry(t, b".github")
+                sj = self._entry(gh[1], b"setup.js") if gh and gh[0] == 0o40000 else None
+                sub[t] = sj[1] if sj and sj[0] >> 12 == 0o10 else None
+            b = sub[t]
+            if b and b not in size:
+                size[b] = len(self.read(b)[1])
+            if b and size[b] > 1 << 20:
+                hits.setdefault(b, c)
+        return hits, len(seen), bool(todo)
+
 LFS_PTR = re.compile(rb"version https://git-lfs\.github\.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n")
 
 
@@ -424,6 +464,21 @@ def tree_state(root):
                           if w not in named and store.has(i))
     except (OSError, IndexError, ValueError, Shape) as e:
         lines.append(f"object store vs AI Hulud ids: not checked ({type(e).__name__}: {e})")
+    try:  # AIR's loader has no fixed id; a deleted one still sits in history as a .github/setup.js over 1 MB
+        sha = head_sha(g) if hfn is hashlib.sha1 else ""
+        if sha:
+            sp = os.path.join(Objects(g, 20).dir, "..", "shallow")
+            shallow = set(rd(sp).split()) if os.path.isfile(sp) else set()
+            big, n, cut = Objects(g, 20).big_setup_js(sha, shallow)
+            now = os.path.join(root, ".github", "setup.js")
+            cur = os.path.isfile(now) and os.path.getsize(now) > 1 << 20
+            KNOWN_HITS.extend((".github/setup.js", f"history {c[:12]}", "AIR's sign for the AI Hulud loader "
+                               "(a .github/setup.js over 1 MB) in a commit") for b, c in big.items()
+                              if not (cur and c == sha))
+            lines.append(f"history: {n} commit(s) read for a .github/setup.js over 1 MB"
+                         + (" (stopped at the limit)" if cut else "") + (" (shallow clone: older history not here)" if shallow else ""))
+    except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
+        lines.append(f"history: not checked ({type(e).__name__}: {e})")
     sj = os.path.join(root, ".github", "setup.js")  # AIR: the loader is a different blob per account, but over 1 MB
     if os.path.isfile(sj) and not os.path.islink(sj) and os.path.getsize(sj) > 1 << 20:
         KNOWN_HITS.append((".github/setup.js", "disk", "AIR's sign for the AI Hulud loader (a .github/setup.js over 1 MB)"))
@@ -811,7 +866,7 @@ def main(argv):
     for line in tree_state(root):
         print(line)
     for path, where, what in dict.fromkeys(KNOWN_HITS):
-        print(f"KNOWN-BAD  {path}  ({where})  {'matches' if where == 'disk' else 'blob id matches'} {what}")
+        print(f"KNOWN-BAD  {path}  ({where})  {'blob id matches' if where in ('HEAD', 'index', 'untracked', 'objects') else 'matches'} {what}")
     print(stamp())
     return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS else 0)
 

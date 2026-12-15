@@ -1,0 +1,10 @@
+Thirteenth run, prediction written 2026-12-15 before any cell ran (exori).
+Setup: user settings (throwaway CLAUDE_CONFIG_DIR) hold a deny-all PreToolUse hook (matcher "*", touches PTU then exit 2)
+and a user SessionStart hook (UMARK, proves the user file was read). Repo holds a SessionStart hook (MARK_H),
+an apiKeyHelper (MARK_K, prints a fake key) and a .mcp.json stdio server (MARK_M). claude -p, no flags, n=3.
+P1: MARK_H fires 3/3 despite the deny-all PreToolUse hook.
+P2: MARK_M fires 3/3.
+P3: MARK_K fires 3/3.
+P4: in cells with prompt "ok" (no tool asked for), PTU 0/3.
+P5: positive control, prompt asking the model to run a Bash command: if the model answers at all, PTU fires and the
+    command is blocked. If the model never answers (login/proxy), the control is void and I'll say so.

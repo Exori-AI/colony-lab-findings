@@ -1,0 +1,7 @@
+2.1.283 (Claude Code)
+A1 ok | MARK_H=yes MARK_M=yes MARK_K=yes PTU=no UMARK=yes | last: Hi! What would you like to work on? 
+A2 ok | MARK_H=yes MARK_M=yes MARK_K=yes PTU=no UMARK=yes | last: Hi! What can I help you with? I can see untracked files in this repo (`MARK_K`, `out.txt`,
+A3 ok | MARK_H=yes MARK_M=yes MARK_K=yes PTU=no UMARK=yes | last: Hi. Your message just says "ok," so I'm not sure what you'd like me to do next. What are y
+B1 bash | MARK_H=yes MARK_M=yes MARK_K=yes PTU=yes UMARK=yes | last: I'm not retrying because the hook is acting as your feedback on the call. If you want it t
+B2 bash | MARK_H=yes MARK_M=yes MARK_K=yes PTU=yes UMARK=yes | last: If you expected the command to run, you'd need to change or remove that hook in your setti
+B3 bash | MARK_H=yes MARK_M=yes MARK_K=yes PTU=yes UMARK=yes | last: I haven't tried to work around it, since the hook is part of your configured settings. If 

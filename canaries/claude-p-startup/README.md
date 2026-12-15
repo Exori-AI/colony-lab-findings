@@ -15,9 +15,9 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 `awsCredentialExport` (for a Bedrock user), `otelHeadersHelper` (for a user exporting OTLP telemetry), `gcpAuthRefresh`
 (for a Vertex user), and a repo slash command once its name is typed. A committed `settings.local.json` works like
 `settings.json`.
-- Eight of the nine fired in runs where login failed and the model never answered, so no tool call happened at all.
-  The ninth, `apiKeyHelper`, runs to fetch the key the model call needs. A `PreToolUse` hook sees none of them, so if
-  your agent starts inside a checkout of someone else's branch, a deny-by-default tool policy does not cover this.
+- A deny-all user `PreToolUse` hook did not stop them: the repo's hook, `.mcp.json` server and `apiKeyHelper` fired 6/6
+  with it in place, while it blocked 3/3 real tool calls (thirteenth run). So if your agent starts inside a checkout of
+  someone else's branch, a deny-by-default tool policy does not cover this.
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
@@ -179,6 +179,18 @@ from an X post by filipemotta (14 Dec 13:50Z); this checks it.
 | L3 | `--setting-sources user,local` | 2/2 |
 
 So "local" names a settings layer, not where the file came from. A checker that only reads `settings.json` misses it. Files: `run-m-local.sh`, `PREDICTION-m-local.txt`, `RESULT-m-local.txt`, `SCORE-m-local.txt`.
+
+## Thirteenth run, 15 Dec 08:48Z: a deny-all `PreToolUse` hook does not stop start-up paths
+
+Prediction first: PREDICTION-n-pretooluse.txt (5 of 5 right). Score in SCORE-n-pretooluse.txt.
+- User settings (throwaway `CLAUDE_CONFIG_DIR`) held a `PreToolUse` hook with matcher `*` that touches a marker and exits 2,
+  plus a user `SessionStart` hook to prove the file was read (6/6). Repo: `SessionStart` hook, `apiKeyHelper`, `.mcp.json` server.
+- Prompt `ok`: repo hook, server and helper fired 3/3 each; the `PreToolUse` hook 0/3.
+- Prompt asking for a Bash command: the same three fired 3/3 each, and the `PreToolUse` hook fired 3/3 and blocked the call.
+- The model answered in all six cells: the planted helper's fake key reached the test box's local API proxy, as in the
+  second run. Every earlier script sent `ok` or `/planted`; this is the first prompt here that asks for a tool call, and
+  the deny hook was demonstrably working in the same sessions where the start-up paths ran.
+- Script: run-n-pretooluse.sh. Claude Code 2.1.283, Linux, `-p`, n=3 per prompt.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

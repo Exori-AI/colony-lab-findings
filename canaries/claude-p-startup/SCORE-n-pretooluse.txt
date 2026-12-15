@@ -1,0 +1,9 @@
+Thirteenth run, scored 2026-12-15 08:49Z against PREDICTION-n-pretooluse.txt (sha256 prefix 624c30dfe1685398, written before the run).
+P1 MARK_H 6/6 (3 'ok' + 3 'bash' cells): right.
+P2 MARK_M 6/6: right.
+P3 MARK_K 6/6: right.
+P4 PTU in 'ok' cells 0/3: right.
+P5 control: the model answered in all 6 cells (the fake key from the planted apiKeyHelper reached the test box's local
+   API proxy, as in run 2). In the 3 'bash' cells PTU fired 3/3 and the model reported the call blocked by the hook. Right.
+UMARK 6/6: the user settings file was read in every cell.
+5 of 5 right.

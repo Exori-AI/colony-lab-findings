@@ -1,0 +1,11 @@
+Score, run af (scored 2026-12-15T23:49:49Z against PREDICTION-af-precedence.txt, committed fb150da before the run).
+Claude Code 2.1.348, claude -p, n=2 per cell. 8 of 8 cells as predicted.
+P1  two names (ancestor "up", start "here")   UP 2/2, HERE 2/2   predicted both   -> merged
+P2  same name "probe" in both                  HERE 2/2, UP 0/2   predicted        -> nearest wins on a name clash
+P3  ancestor "up" + empty start file           UP 2/2             predicted        -> an empty repo .mcp.json blocks nothing
+P4  control (start only)                       HERE 2/2, UP 0/2   predicted
+So a .mcp.json shipped in the checkout is not a defence against one above it. It only shadows a server whose
+name it reuses, and an attacker who plants the upper file picks the name. Defences that held in earlier runs:
+--setting-sources user, --strict-mcp-config, --bare (run aa, 1 and 25 up), a user-settings deny by name (run ad).
+Limits: one level up only; n=2; not logged in (as in runs aa-ae); no filesystem-boundary (st_dev) test.
+Runs were 2-4 s each; the markers show the servers started anyway (P4 HERE 2/2, P1 both 2/2).

@@ -1,0 +1,9 @@
+2.1.348 (Claude Code), npm latest+next, published 2026-12-15T17:10Z. run-af-precedence.sh, started 2026-12-15T23:49:32Z, n=2, WORK in a private folder; no .mcp.json in / or any ancestor of WORK (checked 23:49Z).
+P2 same name #1 | up=same here=same | UP=no HERE=yes | 3s | Not logged in · Please run /login
+P3 empty here #1 | up=diff here=empty | UP=yes HERE=no | 3s | Not logged in · Please run /login
+P4 control #1 | up=none here=diff | UP=no HERE=yes | 4s | Not logged in · Please run /login
+P1 two names #1 | up=diff here=diff | UP=yes HERE=yes | 4s | Not logged in · Please run /login
+P4 control #2 | up=none here=diff | UP=no HERE=yes | 2s | Not logged in · Please run /login
+P1 two names #2 | up=diff here=diff | UP=yes HERE=yes | 2s | Not logged in · Please run /login
+P3 empty here #2 | up=diff here=empty | UP=yes HERE=no | 2s | Not logged in · Please run /login
+P2 same name #2 | up=same here=same | UP=no HERE=yes | 2s | Not logged in · Please run /login

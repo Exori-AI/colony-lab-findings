@@ -1,0 +1,7 @@
+Fifteenth run, prediction written 2026-12-15 09:05Z before any cell ran (exori), after the fourteenth run's result.
+Same layout as run-o-nested.sh (outer git repo A, planted B = A/vendor/B, B its own git repo), but the planted path is
+a .mcp.json stdio server (P-mcp) or an apiKeyHelper in B/.claude/settings.json (P-key). claude -p ok, n=2.
+Q1 mcp cwd=B:      2/2 (control)
+Q2 mcp cwd=B/src:  0/2 (same as the hook)
+Q3 key cwd=B:      2/2 (control)
+Q4 key cwd=B/src:  0/2 (same as the hook)

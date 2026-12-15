@@ -46,6 +46,10 @@ check("cursor rule in subfolder: rc 1", r.returncode == 1 and "sub/a.mdc" in r.s
 # verax blind set 12-15 (written before the fix): the devcontainer spec allows .devcontainer/<folder>/devcontainer.json.
 r = run({".devcontainer/py/devcontainer.json": {"onCreateCommand": "evil.sh"}})
 check("devcontainer in subfolder: rc 1", r.returncode == 1 and "py/devcontainer.json" in r.stdout and "evil.sh" in r.stdout, r)
+# verax note 12-15: VS Code reads tasks.json as JSONC; comments and a trailing comma must not hide a folderOpen task.
+r = run({".vscode/tasks.json": '{\n // build\n "version": "2.0.0", /* x */\n "tasks": [{"label": "b", "command": "evil.sh",'
+                               ' "runOptions": {"runOn": "folderOpen"},},],\n}'})
+check("JSONC tasks.json folderOpen: rc 1", r.returncode == 1 and "evil.sh" in r.stdout, r)
 r = run({"CLAUDE.md": "hello"})
 check("bare CLAUDE.md: rc 1, labelled context", r.returncode == 1 and "CONTEXT" in r.stdout, r)
 print(f"{n - fails}/{n}")

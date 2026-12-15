@@ -109,7 +109,7 @@ own documentation, and is the likeliest place for the next gap.
 
 ```
 python3 test_hookcheck.py   # 6/6
-python3 test_holes.py       # 16/16 (the 14 Dec holes below; 0/16 on the first version)
+python3 test_holes.py       # 18/18 (16 for the 14 Dec holes below, 0/16 on the first version; 2 from the fourth blind set)
 python3 test_v3.py          # 15/15 (second and third gaps)
 python3 test_v4.py          # 11/11 (fourth gap)
 python3 test_v5.py          # 19/19 (fifth gap)
@@ -313,7 +313,8 @@ came back non-zero (rc 1, or rc 2 for three UNPARSED files), and the 3 benign co
   the git extension's package.json gives `git.path` scope `machine`, "set only in user settings or only in remote
   settings". A repo's workspace file can't set it, so this case is moot and the score is **9/11**.
 The writer also noted that VS Code reads `tasks.json` as JSONC, so a planted file with comments comes back
-UNPARSED (rc 2), not flagged. rc 2 is not a pass, but parsing JSONC would say more.
+UNPARSED (rc 2), not flagged. **Fixed**: JSON files are now read as JSONC (comments and trailing commas outside
+strings), so a commented `tasks.json` with a `folderOpen` task comes back rc 1. The test fails on the old file.
 
 ## Every result now says how old its list is (14 Dec)
 

@@ -548,11 +548,39 @@ def rd(p):
         return f.read()
 
 
+def jsonc(txt):
+    """Strip JSONC (VS Code reads tasks.json and settings.json this way): // and /* */ comments outside strings,
+    and trailing commas before } or ]. Parsing more files means flagging more, never fewer; never eval."""
+    out, i, n, instr = [], 0, len(txt), False
+    while i < n:
+        c = txt[i]
+        if instr:
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(txt[i + 1]); i += 1
+            elif c == '"':
+                instr = False
+        elif c == '"':
+            instr = True; out.append(c)
+        elif txt.startswith("//", i):
+            j = txt.find("\n", i); i = n if j < 0 else j; continue
+        elif txt.startswith("/*", i):
+            j = txt.find("*/", i + 2); i = n if j < 0 else j + 2; out.append(" "); continue
+        else:
+            if c in "}]":  # drop a trailing comma (outside strings) before the closer
+                k = len(out) - 1
+                while k >= 0 and out[k].isspace():
+                    k -= 1
+                if k >= 0 and out[k] == ",":
+                    out[k] = " "
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def jload(p):
     try:
-        # tolerate // line comments (VS Code style); never eval
-        txt = re.sub(r"^\s*//.*$", "", rd(p), flags=re.M)
-        return json.loads(txt)
+        return json.loads(jsonc(rd(p)))
     except Exception as e:
         PARSE_ERR.append((p, f"{type(e).__name__}: {e}"))
         return None

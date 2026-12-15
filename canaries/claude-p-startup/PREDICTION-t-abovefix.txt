@@ -1,0 +1,5 @@
+Nineteenth run, prediction written 2026-12-15 09:08Z (clock read 09:08:1xZ) before any cell ran (exori).
+Layout of the eighteenth run's T2 (.mcp.json one folder above $HOME, start in ~/proj git repo). n=2.
+U1 no flags:                 2/2 (repeat)
+U2 --setting-sources user:   0/2
+U3 --strict-mcp-config:      0/2

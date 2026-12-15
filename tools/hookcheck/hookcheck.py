@@ -297,6 +297,20 @@ class Objects:
         return out
 
 
+LFS_PTR = re.compile(rb"version https://git-lfs\.github\.com/spec/v1\noid sha256:([0-9a-f]{64})\nsize (\d+)\n")
+
+
+def lfs_match(p, oid, size):
+    """True if the file at p has this sha256 and size: what a Git LFS pointer in the index names."""
+    if os.path.getsize(p) != size:
+        return False
+    hh = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            hh.update(chunk)
+    return hh.hexdigest() == oid
+
+
 def tree_state(root):
     """Working tree vs the index, and the index vs HEAD's tree, without running git: hash each tracked file as
     git does ("blob <len>\\0" + bytes) and compare, then read HEAD's tree from the object store (Objects) and
@@ -313,7 +327,7 @@ def tree_state(root):
         return [f"working tree vs index: index unreadable ({type(e).__name__}: {e}); not checked"]
     real = os.path.realpath(root)
     hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
-    differ, skipped, absent = [], 0, []
+    differ, skipped, absent, lfs, objs = [], 0, [], 0, None
     for rel, (mode, h) in sorted(ents.items()):
         p = os.path.join(root, rel)
         kind = mode >> 12
@@ -340,11 +354,21 @@ def tree_state(root):
             got = None
         if got is None and rel in sw and not os.path.lexists(p):
             absent.append(rel); continue  # never checked out, so nothing on disk to run; HEAD check still covers it
+        if got is not None and got != h and kind == 0o10:
+            try:  # Git LFS: the index has a pointer; the file matches if its sha256 and size are the ones named
+                objs = objs or Objects(g, len(h) // 2)
+                typ, ptr = objs.read(h)
+                m = LFS_PTR.fullmatch(ptr) if typ == b"blob" and len(ptr) < 1024 else None
+                if m and lfs_match(p, m.group(1).decode(), int(m.group(2))):
+                    lfs += 1; continue
+            except (OSError, IndexError, ValueError, zlib.error, Shape):
+                pass
         if got != h:
             differ.append(rel)
     lines = [f"working tree vs index: {len(ents)} tracked, {len(differ)} differ"
              + (f", {skipped} over 2 GiB not hashed" if skipped else "")
              + (f", {len(absent)} skip-worktree not on disk" if absent else "")
+             + (f", {lfs} matched through Git LFS pointers" if lfs else "")
              + (": " + ", ".join(differ[:8]) + (" ..." if len(differ) > 8 else "") if differ else "")
 ]
     head = ""

@@ -205,6 +205,26 @@ with tempfile.TemporaryDirectory() as t:
         f.seek((60 << 20) - 1); f.write(b"x")
     out = run(d); case("60 MB file, last byte edited: listed", "1 differ: big.bin" in out, out)
 
+    # Git LFS, built by hand from the pointer spec (git-lfs isn't installed where this was written): commit
+    # the pointer, then put the real content on disk, as an LFS checkout leaves it.
+    import hashlib
+    d = os.path.join(t, "lfs"); os.mkdir(d); repo(d)
+    real = b"weights " * 1000
+    ptr = b"version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %d\n" % (
+        hashlib.sha256(real).hexdigest().encode(), len(real))
+    with open(os.path.join(d, ".gitattributes"), "w") as f:
+        f.write("*.bin filter=lfs diff=lfs merge=lfs -text\n")
+    with open(os.path.join(d, "model.bin"), "wb") as f:
+        f.write(ptr)
+    git(d, "add", "."); git(d, "commit", "-qm", "lfs")
+    with open(os.path.join(d, "model.bin"), "wb") as f:
+        f.write(real)
+    out = run(d); case("LFS file whose sha256 and size match its pointer: not an edit, counted apart",
+                       "0 differ, 1 matched through Git LFS pointers" in out, out)
+    with open(os.path.join(d, "model.bin"), "wb") as f:
+        f.write(real[:-1] + b"X")
+    out = run(d); case("LFS file, same size, one byte changed: listed", "1 differ: model.bin" in out, out)
+
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:
         f.write("a\n")

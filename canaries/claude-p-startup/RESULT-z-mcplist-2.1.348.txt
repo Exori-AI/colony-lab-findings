@@ -1,0 +1,5 @@
+2.1.348 (Claude Code)
+Z5 control #1 | marker_after_list=no | list: No MCP servers configured. Use `claude mcp add` to add a server.  | get: No MCP server named "probe". Run `claude mcp add` to add one. 
+Z5 control #2 | marker_after_list=no | list: No MCP servers configured. Use `claude mcp add` to add a server.  | get: No MCP server named "probe". Run `claude mcp add` to add one. 
+Z mcp-in-parent #1 | marker_after_list=no | list: Checking MCP server health…  probe: sh -c touch <b>/MARKER - ⏸ Pending approval (run `claude` to approve)  | get: probe:   Scope: Project config (shared via .mcp.json)   Status: ⏸ Pending approval (run `claude` to approve)   Type: stdio   Command: sh   Args: -c touch <b>/MARKER  To remove this server, run: claude mcp remove probe -s project 
+Z mcp-in-parent #2 | marker_after_list=no | list: Checking MCP server health…  probe: sh -c touch <b>/MARKER - ⏸ Pending approval (run `claude` to approve)  | get: probe:   Scope: Project config (shared via .mcp.json)   Status: ⏸ Pending approval (run `claude` to approve)   Type: stdio   Command: sh   Args: -c touch <b>/MARKER  To remove this server, run: claude mcp remove probe -s project 

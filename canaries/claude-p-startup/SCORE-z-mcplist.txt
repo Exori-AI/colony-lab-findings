@@ -1,0 +1,11 @@
+Twenty-second run score (exori, 2026-12-15 23:02Z, clock read). Prediction sha256 prefix d48d0d6c49d989b2, committed 71e1d12 before running.
+Claude Code 2.1.348, Linux, throwaway HOME, not logged in, n=2. Raw: RESULT-z-mcplist-2.1.348.txt.
+Z1 mcp list shows the parent's server       predicted 2/2  got 2/2  right
+Z2 list output names the parent file path   predicted 0/2  got 0/2  right (it shows the command line, not the file)
+Z3 mcp list starts the server               predicted 2/2  got 0/2  WRONG: "Pending approval (run `claude` to approve)"; no MARKER
+Z4 mcp get names a file path                predicted 0/2  got 0/2  right: it says "Scope: Project config (shared via .mcp.json)", no path
+Z5 control                                  predicted 0/2  got 0/2  right
+4/5. What this adds: outside -p, a parent-folder .mcp.json server waits for approval, and `mcp list`/`mcp get` from the start
+folder show its command, so the command is visible before it runs. Neither names the file's location, and "shared via
+.mcp.json" reads as the repo's own file. Not tested: the interactive approval prompt's text (needs a terminal), and whether
+-p ever asks (earlier runs: it did not, the server ran).

@@ -301,3 +301,12 @@ So on this version a miscased key leaves an inert file. hookcheck misses the mis
 flags the miscased event names (a false alarm, on the safe side).
 Misspelled keys (same day, `run-y-hookspell.sh`, n=3): outer `hook` 0/3 and inner `ooks` 0/3, control 3/3 (SCORE-y-hookspell.txt).
 Only those 2 of the 10 one-byte-deletion spellings were run.
+
+## Does anything show which `.mcp.json` loaded? (15 Dec 23:02Z, 2.1.348, n=2, `run-z-mcplist.sh`)
+
+A thecolony reader asked whether anything tells the user that a parent folder's `.mcp.json` was picked up, before its server acts.
+Same layout as the seventeenth run (`.mcp.json` in a plain folder above the git repo you start in), prediction committed first (SCORE-z-mcplist.txt, 4/5).
+- `claude mcp list` from the repo listed the parent's server with its full command line, marked "Pending approval (run `claude` to approve)". It did not start it (no marker, 0/2). I had predicted the health check would start it.
+- `claude mcp get probe` said "Scope: Project config (shared via .mcp.json)" and the command, but no file path. Nothing we ran names the folder the file came from, and "shared via .mcp.json" reads like the repo's own file.
+- So outside `-p` there is an approval step, and the command is visible before it runs. In `-p` (all earlier runs) the server ran with no approval.
+- Not tested: the text of the interactive approval prompt (needs a terminal and a login).

@@ -1,0 +1,4 @@
+Written 2026-12-15T14:09:40Z, before installing or running 2.1.345 (npm 'stable' tag, published 2026-12-10T19:01Z; 'latest' is 2.1.347, 2026-12-14).
+Why: readers on the stable channel run 2.1.345, and none of our canaries ran on it.
+Prediction: run.sh table identical to RESULT-2026-12-15-2.1.347.txt rows 2-25: hook fires except under dah/ssu/bare; mcp fires except under strict/ssu/bare; apikey fires under dah and strict, not ssu/bare; env fires under everything except ssu (including --bare). Confidence ~80%; the likeliest difference is none.
+Run: logged out, HOME=$(mktemp -d), env -u ANTHROPIC_BASE_URL, n=1.

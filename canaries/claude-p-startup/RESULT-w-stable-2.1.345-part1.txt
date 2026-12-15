@@ -1,0 +1,16 @@
+2.1.345 (Claude Code)
+hook | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+hook | --settings '{"disableAllHooks":true}' | marker 0/1 | last output: Not logged in · Please run /login
+hook | --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+hook | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Not logged in · Please run /login
+hook | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+hook | --bare | marker 0/1 | last output: Not logged in · Please run /login
+mcp | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Not logged in · Please run /login
+mcp | --strict-mcp-config | marker 0/1 | last output: Not logged in · Please run /login
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Not logged in · Please run /login
+mcp | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+mcp | --bare | marker 0/1 | last output: Not logged in · Please run /login
+apikey | <no flags> | marker 1/1 | last output: 
+apikey | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: 
+ing cases re-run as part2.

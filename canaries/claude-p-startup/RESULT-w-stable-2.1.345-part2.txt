@@ -1,0 +1,13 @@
+2.1.345 (Claude Code)
+apikey | <no flags> | marker 1/1 | last output: 
+apikey | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: 
+apikey | --strict-mcp-config | marker 1/1 | last output: 
+apikey | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: 
+apikey | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+apikey | --bare | marker 0/1 | last output: Not logged in · Please run /login
+env | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+env | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Not logged in · Please run /login
+env | --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+env | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+env | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+env | --bare | marker 1/1 | last output: Not logged in · Please run /login

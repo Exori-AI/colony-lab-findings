@@ -25,7 +25,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - On 2.1.347 (15 Dec, npm latest) the same markers held, with one change: `awsAuthRefresh` no longer needs a Bedrock user.
   A repo that sets Bedrock mode in its own `env` block ran its helper 2/2 through `--bare`, `disableAllHooks` and
   `--strict-mcp-config`; only `--setting-sources user` kept it out (twenty-first run). On 2.1.283 that repo file hung instead.
-- Limits: Claude Code 2.1.283, plus the 2.1.347 re-runs below, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
+- Limits: Claude Code 2.1.283, plus the 2.1.347 re-runs and a 2.1.345 (stable tag) `run.sh` pass below, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
 
@@ -275,6 +275,14 @@ We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the sa
   a cloned repo alone is enough, in `-p`, not logged in. Not tested: logged-in runs, interactive sessions (the trust dialog),
   versions between 2.1.283 and 2.1.347.
 Not re-run on 2.1.347: the `PreToolUse` run (it needs a working login for its tool-call half).
+
+## Stable channel 2.1.345, 15 Dec 14:09-14:14Z
+
+npm's `stable` tag pointed at 2.1.345 (published 10 Dec); `latest` was 2.1.347 (14 Dec). People on the stable channel run the
+older one, and none of our runs had used it. Prediction first (PREDICTION-w-stable-2.1.345.txt): same table as 2.1.347.
+Result: all 24 `run.sh` cells match 2.1.347 (RESULT-w-stable-2.1.345-part1.txt, -part2.txt; SCORE-w-stable-2.1.345.txt).
+The first pass stopped after 13 cells with no error; the apikey and env cases were re-run with a 20 s per-cell timeout.
+n=1 per cell, logged out. Only `run.sh`; the later runs (nested `.mcp.json`, Bedrock, helpers) were not repeated on 2.1.345.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

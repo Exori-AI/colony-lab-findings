@@ -1,0 +1,4 @@
+Prediction (PREDICTION-w-stable-2.1.345.txt, sha ec5a635a, written 14:09:40Z before install): the run.sh table on 2.1.345 equals the 2.1.347 table.
+Result: 24/24 cells match (diff of case | flags | marker columns). Prediction right.
+Run notes: n=1 per cell, logged out, throwaway HOME. The first run.sh pass stopped after 13 cells with exit 0 and no error, during the apikey cells, which sit on the 90 s timeout (part1 kept as is). This host kills processes that sit idle about 60 s or more, the likely cause. apikey and env were re-run with the per-cell timeout cut to 20 s (T=20, local copy of run.sh): the apiKeyHelper marker is written at start-up, so a shorter timeout can't hide a hit, but it could hide a late one.
+Scored 2026-12-15T14:14:07Z.

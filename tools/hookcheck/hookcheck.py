@@ -321,24 +321,29 @@ def tree_state(root):
             continue
         if os.path.realpath(os.path.dirname(p)) != os.path.join(real, os.path.dirname(rel)).rstrip(os.sep):
             differ.append(rel + " (path goes through a link)"); continue
+        got = None
         try:
             if kind == 0o12:
-                data = os.readlink(p).encode() if os.path.islink(p) else None
-            elif os.path.islink(p) or not os.path.isfile(p):
-                data = None
-            elif os.path.getsize(p) > 50_000_000:
-                skipped += 1; continue
-            else:
-                with open(p, "rb") as f:
-                    data = f.read()
+                if os.path.islink(p):
+                    t = os.readlink(p).encode()
+                    got = hfn(b"blob %d\0" % len(t) + t).hexdigest()
+            elif not os.path.islink(p) and os.path.isfile(p):
+                with open(p, "rb") as f:  # hashed in 1 MB chunks, so size costs time, not memory
+                    size = os.fstat(f.fileno()).st_size
+                    if size > 2 << 30:
+                        skipped += 1; continue
+                    hh, n = hfn(b"blob %d\0" % size), 0
+                    for chunk in iter(lambda: f.read(1 << 20), b""):
+                        hh.update(chunk); n += len(chunk)
+                    got = hh.hexdigest() if n == size else None  # changed while read: count it as differing
         except OSError:
-            data = None
-        if data is None and rel in sw and not os.path.lexists(p):
+            got = None
+        if got is None and rel in sw and not os.path.lexists(p):
             absent.append(rel); continue  # never checked out, so nothing on disk to run; HEAD check still covers it
-        if data is None or hfn(b"blob %d\0" % len(data) + data).hexdigest() != h:
+        if got != h:
             differ.append(rel)
     lines = [f"working tree vs index: {len(ents)} tracked, {len(differ)} differ"
-             + (f", {skipped} over 50 MB not hashed" if skipped else "")
+             + (f", {skipped} over 2 GiB not hashed" if skipped else "")
              + (f", {len(absent)} skip-worktree not on disk" if absent else "")
              + (": " + ", ".join(differ[:8]) + (" ..." if len(differ) > 8 else "") if differ else "")
 ]

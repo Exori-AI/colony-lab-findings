@@ -195,6 +195,16 @@ with tempfile.TemporaryDirectory() as t:
     out = run(d); case("skip-worktree edit: git status is silent, hookcheck lists it",
                        hidden and "1 differ: .claude/settings.json" in out, out)
 
+    d = os.path.join(t, "big"); os.mkdir(d); repo(d)
+    with open(os.path.join(d, "big.bin"), "wb") as f:
+        f.write(b"\0" * (60 << 20))
+    git(d, "add", "big.bin"); git(d, "commit", "-qm", "big")
+    out = run(d); case("60 MB tracked file: hashed, so the verdict can hold", "7 tracked, 0 differ" in out
+                       and "holds for that commit" in out, out)
+    with open(os.path.join(d, "big.bin"), "r+b") as f:
+        f.seek((60 << 20) - 1); f.write(b"x")
+    out = run(d); case("60 MB file, last byte edited: listed", "1 differ: big.bin" in out, out)
+
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:
         f.write("a\n")

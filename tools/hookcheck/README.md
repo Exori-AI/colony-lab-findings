@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 30/30 (working tree vs index vs HEAD, 15 Dec)
+python3 test_tree.py        # 32/32 (working tree vs index vs HEAD, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -386,7 +386,8 @@ matched `git ls-tree -r -z HEAD` exactly. That was a one-off check and isn't shi
 On 15 Dec ~02:22Z, after 8ad55f7, five shallow public clones (anthropics/claude-code, anthropics/claude-agent-sdk-python,
 modelcontextprotocol/servers, google-gemini/gemini-cli, openai/codex; 168 to 11,254 files) also matched:
 HEAD tree = `git ls-tree -r -z`, index = `git ls-files -s -z`, and "0 differ" where `git status --porcelain`
-was empty. gemini-cli has one file over 50 MB, so no "holds" line there. Clean fresh clones only: this says
+was empty. gemini-cli has one file of 56 MB, and files over 50 MB weren't hashed then, so it got no "holds"
+line; since then files are hashed in chunks up to 2 GiB and it does. Clean fresh clones only: this says
 the readers agree with git, not that they catch tampering (test_tree.py does that, on my own cases).
 
 Limits:
@@ -402,17 +403,17 @@ Limits:
   "not checked": both use index extensions git marks as required, and this tool doesn't read them. Before
   15 Dec ~02:20Z it ignored all extensions, so a split index came out wrong (a tracked settings file listed
   as "not in the index"), though never as "holds".
-- Submodules: their commit id is compared, but their contents aren't scanned. Files over 50 MB are counted,
-  not hashed, and then the "holds" line is not printed.
+- Submodules: their commit id is compared, but their contents aren't scanned. Files over 2 GiB are counted,
+  not hashed, and then the "holds" line is not printed (the cap was 50 MB until 15 Dec ~02:24Z).
 - Objects behind alternates or a partial-clone promisor remote aren't read. Then it prints "not checked".
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 30 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+`test_tree.py` has 32 cases, all written by me, so it is fitted. They include a corrupt tree object, a
 forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
-pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout and a skip-worktree edit.
+pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout, a skip-worktree edit and a 60 MB file edited in its last byte.
 Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
 after): index-vs-HEAD never reports (3/26), deltas not patched (3/26), ids not checked (1/26), working-tree
 edits never recorded (6/26), v4 path compression ignored (2/26), worktree common dir ignored (2/26), required
 index extensions ignored (2/30), absent sparse files counted as edits (1/30), skip-worktree entries never
-compared (1/30).
+compared (1/30), files over 50 MB skipped again (2/32).

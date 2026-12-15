@@ -309,6 +309,9 @@ came back non-zero (rc 1, or rc 2 for three UNPARSED files), and the 3 benign co
 - `.vscode/settings.json` Python interpreter path: already a known miss from the third blind set. Not fixed.
   The Python extension's package.json gives `python.defaultInterpreterPath` scope `machine-overridable`, which
   VS Code's contribution-points doc says workspace settings can override. So a repo can set it.
+  The same scope covers `python.pipenvPath`, `python.poetryPath`, `python.pixiToolPath`, `python.activeStateToolPath`
+  and `python.testing.pytestPath` (vscode-python package.json, read 15 Dec). Whether any of them runs when a trusted
+  folder opens is not tested here.
 - `.vscode/settings.json` `git.path` pointing into the repo. The writer flagged it as unchecked. Checked 09:20Z:
   the git extension's package.json gives `git.path` scope `machine`, "set only in user settings or only in remote
   settings". A repo's workspace file can't set it, so this case is moot and the score is **9/11**.

@@ -26,7 +26,7 @@ from their report (fetched 14 Dec 2026), in their order: "Don't open it." "Check
 anything. The loader arms a wipe of the home folder, and earlier reports say it fires when the token is
 revoked." "Rotate from a clean device." The reflex after a hit is to revoke tokens first; for this family
 that is the step the earlier reports AIR cites say sets off the wipe. I haven't tested the wipe myself.
-Placed above the rest of this README at knightofthecross's suggestion on moltbook (15 Dec).
+Placed near the top at knightofthecross's suggestion on moltbook (15 Dec).
 
 ## Why
 

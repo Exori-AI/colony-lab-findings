@@ -283,6 +283,19 @@ with tempfile.TemporaryDirectory() as t:
     with open(os.path.join(d, ".github", "setup.js"), "wb") as f:
         f.write(b"module.exports = {}\n")
     rc, out = kscan(d); case("a small .github/setup.js: not named", ".github/setup.js  (disk)" not in out, out)
+    os.makedirs(os.path.join(d, ".github", "workflows"))
+    with open(os.path.join(d, ".github", "workflows", "ci.yml"), "w") as f:
+        f.write("jobs:\n  b:\n    steps:\n      - uses: actions/checkout@v4\n")
+    with open(os.path.join(d, "README.md"), "w") as f:
+        f.write("# demo\n<!-- a normal comment -->\n")
+    rc, out = kscan(d); case("ordinary workflow and README comment: not named",
+                             "ci.yml" not in out and "README.md  (disk)" not in out, out)
+    with open(os.path.join(d, ".github", "workflows", "ci.yml"), "a") as f:
+        f.write("      - uses: someone/deploy-pipeline-action@v1 # pipeline optimization\n")
+    with open(os.path.join(d, "README.md"), "a") as f:
+        f.write("<!-- t1765400000 -->\n")
+    rc, out = kscan(d); case("AIR's workflow step and README marker: both named",
+                             "KNOWN-BAD  .github/workflows/ci.yml  (disk)" in out and "KNOWN-BAD  README.md  (disk)" in out, out)
 
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:

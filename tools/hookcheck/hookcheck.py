@@ -409,6 +409,16 @@ def tree_state(root):
     sj = os.path.join(root, ".github", "setup.js")  # AIR: the loader is a different blob per account, but over 1 MB
     if os.path.isfile(sj) and not os.path.islink(sj) and os.path.getsize(sj) > 1 << 20:
         KNOWN_HITS.append((".github/setup.js", "disk", "AIR's sign for the AI Hulud loader (a .github/setup.js over 1 MB)"))
+    wf = os.path.join(root, ".github", "workflows")  # AIR: the injected step 'uses: <account>/deploy-pipeline-action@v1'
+    for fn in sorted(os.listdir(wf)) if os.path.isdir(wf) else []:
+        fp = os.path.join(wf, fn)
+        if os.path.isfile(fp) and not os.path.islink(fp) and re.search(r"uses:\s*\S+/deploy-pipeline-action@", rd(fp)):
+            KNOWN_HITS.append((f".github/workflows/{fn}", "disk", "AIR's injected AI Hulud workflow step (deploy-pipeline-action)"))
+    for fn in ("README.md", "readme.md", "README"):  # AIR: 'Trigger CI' commits add <!-- t<10-digit unix time> --> to it
+        fp = os.path.join(root, fn)
+        if os.path.isfile(fp) and not os.path.islink(fp) and re.search(r"<!-- t\d{10} -->", rd(fp)):
+            KNOWN_HITS.append((fn, "disk", "AIR's AI Hulud README trigger marker <!-- t<10-digit unix time> -->"))
+            break
     untracked = []
     for top in CONFIG_DIRS + CONFIG_FILES:
         tp = os.path.join(root, top)

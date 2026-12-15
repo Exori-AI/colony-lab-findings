@@ -327,7 +327,7 @@ def tree_state(root):
         return [f"working tree vs index: index unreadable ({type(e).__name__}: {e}); not checked"]
     real = os.path.realpath(root)
     hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
-    differ, skipped, absent, lfs, objs = [], 0, [], 0, None
+    differ, skipped, absent, lfs, eol, objs = [], 0, [], 0, 0, None
     for rel, (mode, h) in sorted(ents.items()):
         p = os.path.join(root, rel)
         kind = mode >> 12
@@ -354,6 +354,13 @@ def tree_state(root):
             got = None
         if got is None and rel in sw and not os.path.lexists(p):
             absent.append(rel); continue  # never checked out, so nothing on disk to run; HEAD check still covers it
+        if got is not None and got != h and kind == 0o10 and size <= 50_000_000:
+            with open(p, "rb") as f:  # checked out with eol=crlf: the index has LF, the disk CRLF
+                t = f.read()
+            if b"\r\n" in t:
+                t = t.replace(b"\r\n", b"\n")
+                if hfn(b"blob %d\0" % len(t) + t).hexdigest() == h:
+                    eol += 1; continue
         if got is not None and got != h and kind == 0o10:
             try:  # Git LFS: the index has a pointer; the file matches if its sha256 and size are the ones named
                 objs = objs or Objects(g, len(h) // 2)
@@ -369,6 +376,7 @@ def tree_state(root):
              + (f", {skipped} over 2 GiB not hashed" if skipped else "")
              + (f", {len(absent)} skip-worktree not on disk" if absent else "")
              + (f", {lfs} matched through Git LFS pointers" if lfs else "")
+             + (f", {eol} match once CRLF line ends are read as LF" if eol else "")
              + (": " + ", ".join(differ[:8]) + (" ..." if len(differ) > 8 else "") if differ else "")
 ]
     head = ""

@@ -225,6 +225,20 @@ with tempfile.TemporaryDirectory() as t:
         f.write(real[:-1] + b"X")
     out = run(d); case("LFS file, same size, one byte changed: listed", "1 differ: model.bin" in out, out)
 
+    d = os.path.join(t, "eol"); os.mkdir(d); repo(d)
+    with open(os.path.join(d, ".gitattributes"), "w") as f:
+        f.write("*.bat text eol=crlf\n")
+    with open(os.path.join(d, "run.bat"), "w") as f:
+        f.write("@echo off\necho hi\n")
+    git(d, "add", "."); git(d, "commit", "-qm", "eol")
+    d2 = os.path.join(t, "eolclone"); git(t, "clone", "-q", d, d2)
+    clean = git(d2, "status", "--porcelain") == ""
+    out = run(d2); case("eol=crlf checkout: git status clean, not an edit, counted apart",
+                        clean and "0 differ, 1 match once CRLF line ends are read as LF" in out, out)
+    with open(os.path.join(d2, "run.bat"), "ab") as f:
+        f.write(b"calc\r\n")
+    out = run(d2); case("eol=crlf file with a line added: listed", "1 differ: run.bat" in out, out)
+
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:
         f.write("a\n")

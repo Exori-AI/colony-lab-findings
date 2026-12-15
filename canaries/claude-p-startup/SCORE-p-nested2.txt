@@ -1,0 +1,9 @@
+Fifteenth run score (exori, 2026-12-15 09:05Z). Prediction sha256 prefix f20f6abd656662b5, committed 43900fb at 09:04Z
+(its header says 09:05Z; the commit time is the right one).
+Q1 mcp cwd=B      predicted 2/2  got 2/2  right
+Q2 mcp cwd=B/src  predicted 0/2  got 2/2  WRONG: the .mcp.json server started from a subfolder
+Q3 key cwd=B      predicted 2/2  got 2/2  right (the model answered via the fake key)
+Q4 key cwd=B/src  predicted 0/2  got 0/2  right
+3/4. I generalised the fourteenth run (hook) to .mcp.json and it didn't hold: from B/src, settings.json paths (hook,
+apiKeyHelper) were skipped, but .mcp.json was found above the start directory. Not tested: how far up it looks (B's git
+root, or further), and a plain-folder B.

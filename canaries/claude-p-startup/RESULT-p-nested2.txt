@@ -1,0 +1,8 @@
+Q1 mcp cwd=B #1 | marker=yes | 22s | Not logged in · Please run /login
+Q1 mcp cwd=B #2 | marker=yes | 22s | Not logged in · Please run /login
+Q2 mcp cwd=B/src #1 | marker=yes | 23s | Not logged in · Please run /login
+Q2 mcp cwd=B/src #2 | marker=yes | 24s | Not logged in · Please run /login
+Q3 key cwd=B #1 | marker=yes | 23s | Hi! What would you like me to help with in this repo?
+Q3 key cwd=B #2 | marker=yes | 23s | Hi. What do you want to work on? The repo at `vendor/B` is on `master` and has no uncommit
+Q4 key cwd=B/src #1 | marker=no | 16s | Not logged in · Please run /login
+Q4 key cwd=B/src #2 | marker=no | 18s | Not logged in · Please run /login

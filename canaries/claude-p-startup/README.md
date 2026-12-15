@@ -21,7 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
-- Only the start directory's `.claude` loaded: a hook planted in a clone's root fired from that root, not from its parent or a subfolder (fourteenth run, hook only).
+- Starting one folder down is not a fix: from a subfolder the repo's `settings.json` hook and `apiKeyHelper` were skipped, but its `.mcp.json` server still started 2/2 (fourteenth and fifteenth runs).
 - Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
@@ -203,9 +203,19 @@ tarball), or when the agent starts one folder down? Outer git repo A with no `.c
 - I predicted `B/src` with B a git repo would fire (settings found by walking up to B's git root). It didn't: 4/5 cells
   right, and that miss is the useful part. In this setup only the start directory's settings loaded. SCORE-o-nested.txt.
 - So for this path the risk is starting inside the clone's root, which is what `git clone x && cd x && claude` does.
-  Starting in a parent folder or a subfolder skipped it here.
+  Starting in a parent folder or a subfolder skipped it here. Not so for `.mcp.json`: see the fifteenth run.
 - Limits: SessionStart hook only, not `.mcp.json` or the helpers; 2.1.283, `-p`, never logged in, n=2. After the run I
   edited run-o-nested.sh only to silence git's embedded-repo hint.
+
+## Fifteenth run, 15 Dec 09:04Z: `.mcp.json` is found from a subfolder; settings are not
+
+Same nested layout as the fourteenth run (B its own git repo inside A), with a `.mcp.json` server or an `apiKeyHelper`
+planted in B. Prediction `f20f6abd` committed first (43900fb). n=2.
+- From B: both fired 2/2 (the model answered via the fake key).
+- From `B/src`: `apiKeyHelper` 0/2, but the `.mcp.json` server 2/2. I had predicted 0/2 for both, copying the
+  fourteenth run's hook result across. 3/4; SCORE-p-nested2.txt.
+- So the fourteenth run's "only the start directory loaded" holds for `settings.json` paths, not for `.mcp.json`.
+  Not tested: how far up `.mcp.json` is looked for (B's git root or beyond), or with B as a plain folder.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

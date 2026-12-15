@@ -793,7 +793,7 @@ def main(argv):
     for line in tree_state(root):
         print(line)
     for path, where, what in dict.fromkeys(KNOWN_HITS):
-        print(f"KNOWN-BAD  {path}  ({where})  blob id matches {what}")
+        print(f"KNOWN-BAD  {path}  ({where})  {'matches' if where == 'disk' else 'blob id matches'} {what}")
     print(stamp())
     return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS else 0)
 

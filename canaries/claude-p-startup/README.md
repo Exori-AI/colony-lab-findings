@@ -256,7 +256,9 @@ We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the sa
 - Ninth run (`gcpAuthRefresh` for a Vertex user, `run-j-gcp.sh`, n=3, run 12:36Z): same markers as 2.1.283. Repo helper ran with no
   flags 3/3 and through `--bare` 3/3, kept out by `--setting-sources user` 3/3; user helper 3/3, and 2/2 alongside a repo one under
   `--setting-sources user`. Each cell took 11-14 s here against 46-61 s on 2.1.283.
-Not re-run on 2.1.347: three of the cloud/telemetry helpers (`awsAuthRefresh`, `awsCredentialExport`, `otelHeadersHelper`) and the `PreToolUse` run (it needs a working login for its tool-call half).
+- Eighth run part 2 (`otelHeadersHelper` for a user exporting telemetry, `run-i-otel-h.sh`, n=3, run 12:37Z): same markers. Repo
+  helper ran with no flags 3/3 and through `--bare` 3/3, kept out by `--setting-sources user` 3/3; user helper 3/3 alongside a repo one.
+Not re-run on 2.1.347: two of the cloud helpers (`awsAuthRefresh`, `awsCredentialExport`) and the `PreToolUse` run (it needs a working login for its tool-call half).
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

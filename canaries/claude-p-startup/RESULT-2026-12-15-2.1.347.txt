@@ -97,3 +97,16 @@ G2 repo bare #3 | repo=yes user=no | 13s | API Error: Could not load Google Clou
 G3 repo ssu #1 | repo=no user=no | 11s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
 G3 repo ssu #2 | repo=no user=no | 12s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
 G3 repo ssu #3 | repo=no user=no | 13s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+2.1.347 (Claude Code)
+C5 user+repo ssu #1 | repo=no user=yes | 8s | otelHeadersHelper failed
+C5 user+repo ssu #2 | repo=no user=yes | 10s | otelHeadersHelper faile
+C5 user+repo ssu #3 | repo=no user=yes | 9s | otelHeadersHelper failed
+H4' none #1 | repo=yes user=no | 8s | otelHeadersHelper failed (OpenTe
+H4' none #2 | repo=yes user=no | 9s | otelHeadersHelper failed (OpenTe
+H4' none #3 | repo=yes user=no | 9s | otelHeadersHelper failed (OpenTe
+H5' bare #1 | repo=yes user=no | 9s | otelHeadersHelper failed (OpenTe
+H5' bare #2 | repo=yes user=no | 9s | otelHeadersHelper failed (OpenTe
+H5' bare #3 | repo=yes user=no | 8s | otelHeadersHelper failed (OpenTe
+H6' ssu #1 | repo=no user=no | 9s | Not logged in · Please run /login
+H6' ssu #2 | repo=no user=no | 9s | Not logged in · Please run /login
+H6' ssu #3 | repo=no user=no | 8s | Not logged in · Please run /login

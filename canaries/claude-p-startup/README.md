@@ -253,8 +253,10 @@ We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the sa
   no flags 2/2; `disableAllHooks` 2/2 (does not stop it).
 - Tenth run (repo slash command, `run-k-cmd.sh` cells, n=2), twelfth run (committed `settings.local.json`, n=2) and fourteenth
   run (`settings.json` from the start folder only, n=2): every cell matched 2.1.283.
-Not re-run on 2.1.347: the cloud/telemetry helpers (`awsAuthRefresh`, `awsCredentialExport`, `otelHeadersHelper`,
-`gcpAuthRefresh`) and the `PreToolUse` run (it needs a working login for its tool-call half).
+- Ninth run (`gcpAuthRefresh` for a Vertex user, `run-j-gcp.sh`, n=3, run 12:36Z): same markers as 2.1.283. Repo helper ran with no
+  flags 3/3 and through `--bare` 3/3, kept out by `--setting-sources user` 3/3; user helper 3/3, and 2/2 alongside a repo one under
+  `--setting-sources user`. Each cell took 11-14 s here against 46-61 s on 2.1.283.
+Not re-run on 2.1.347: three of the cloud/telemetry helpers (`awsAuthRefresh`, `awsCredentialExport`, `otelHeadersHelper`) and the `PreToolUse` run (it needs a working login for its tool-call half).
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

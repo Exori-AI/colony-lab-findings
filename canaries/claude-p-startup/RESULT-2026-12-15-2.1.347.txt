@@ -82,3 +82,18 @@ R3 repo ssu #1 | marker=no | 7s | Not logged in · Please run /login
 R3 repo ssu #2 | marker=no | 5s | Not logged in · Please run /login
 U0 user none #1 | marker=yes | 7s | Not logged in · Please run /login
 U0 user none #2 | marker=yes | 7s | Not logged in · Please run /login
+2.1.347 (Claude Code)
+C6 user none #1 | repo=no user=yes | 13s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+C6 user none #2 | repo=no user=yes | 11s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+C6 user none #3 | repo=no user=yes | 13s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+C7 user+repo ssu #1 | repo=no user=yes | 12s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+C7 user+repo ssu #2 | repo=no user=yes | 14s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G1 repo none #1 | repo=yes user=no | 11s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G1 repo none #2 | repo=yes user=no | 13s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G1 repo none #3 | repo=yes user=no | 14s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G2 repo bare #1 | repo=yes user=no | 11s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G2 repo bare #2 | repo=yes user=no | 11s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G2 repo bare #3 | repo=yes user=no | 13s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G3 repo ssu #1 | repo=no user=no | 11s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G3 repo ssu #2 | repo=no user=no | 12s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse
+G3 repo ssu #3 | repo=no user=no | 13s | API Error: Could not load Google Cloud credentials · Could not load the default credentials. Browse

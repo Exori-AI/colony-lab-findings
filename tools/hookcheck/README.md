@@ -383,6 +383,11 @@ Because it hashes contents instead of trusting the index's cached stat data, it 
 
 On three packed clones here (this repo and two of must-fail, at different commits), its flattened HEAD tree
 matched `git ls-tree -r -z HEAD` exactly. That was a one-off check and isn't shipped.
+On 15 Dec ~02:22Z, after 8ad55f7, five shallow public clones (anthropics/claude-code, anthropics/claude-agent-sdk-python,
+modelcontextprotocol/servers, google-gemini/gemini-cli, openai/codex; 168 to 11,254 files) also matched:
+HEAD tree = `git ls-tree -r -z`, index = `git ls-files -s -z`, and "0 differ" where `git status --porcelain`
+was empty. gemini-cli has one file over 50 MB, so no "holds" line there. Clean fresh clones only: this says
+the readers agree with git, not that they catch tampering (test_tree.py does that, on my own cases).
 
 Limits:
 - It checks the files against `.git` as it finds it. After `git clone`, git wrote that `.git`. In a copied

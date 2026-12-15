@@ -689,14 +689,26 @@ def claude_like(root, rel):
             + json.dumps(c["includeDirectories"])[:300])
 
 
-def servers(rel, s, key, note=""):
+def servers(rel, s, key, note="", shadow=()):
     for name, srv in s.items():
         if isinstance(srv, dict):
             cmd = " ".join([str(srv.get("command", ""))] + [str(a) for a in srv.get("args", [])]).strip()
-            hit(rel, f"{key}.{name}{note}", cmd or srv.get("url") or srv.get("httpUrl") or "?")
+            n = note
+            if name in shadow:  # canary af: same name in the repo's own .mcp.json -> the nearer file's server starts
+                n = note.replace("Claude Code loads it", "shadowed: the repo's own .mcp.json also names it, and in "
+                                 "canary af the nearer file won; rename it there and this one runs")
+            hit(rel, f"{key}.{name}{n}", cmd or srv.get("url") or srv.get("httpUrl") or "?")
 
 
-def mcp(root, rel, note=""):
+def own_names(root):
+    try:
+        d = json.load(open(os.path.join(root, ".mcp.json")))
+        return set(d.get("mcpServers") or {}) if isinstance(d, dict) and isinstance(d.get("mcpServers"), dict) else set()
+    except Exception:
+        return set()
+
+
+def mcp(root, rel, note="", shadow=()):
     p = os.path.join(root, rel)  # an absolute rel (an ancestor's .mcp.json) is used as is
     if not os.path.isfile(p):
         return
@@ -705,7 +717,7 @@ def mcp(root, rel, note=""):
         return
     d = need(d, dict, "top level")
     for key in ("mcpServers", "servers"):  # "servers" is VS Code's .vscode/mcp.json format
-        servers(rel, need(d.get(key), dict, key), key, note)
+        servers(rel, need(d.get(key), dict, key), key, note, shadow if key == "mcpServers" else ())
 
 
 SKIP_DIRS = {".git", "node_modules"}
@@ -898,13 +910,13 @@ def main(argv):
     # Claude Code also starts servers from a .mcp.json in any folder ABOVE the start folder: 1 to 25 up, past a
     # nested git root and past $HOME, and GIT_CEILING_DIRECTORIES doesn't stop it (canaries/claude-p-startup runs
     # 14-18, aa, ae). No stop found, so every ancestor up to / is read. Printed with its full path.
-    a, up = os.path.abspath(root), 0
+    a, up, own = os.path.abspath(root), 0, own_names(root)
     while os.path.dirname(a) != a:
         a, up = os.path.dirname(a), up + 1
         anc = os.path.join(a, ".mcp.json")
         if os.path.isfile(anc):
             note = f" (ancestor: {up} folder(s) above {os.path.abspath(root)}; Claude Code loads it)"
-            checks.append((anc, lambda anc=anc, note=note: mcp(root, anc, note)))
+            checks.append((anc, lambda anc=anc, note=note: mcp(root, anc, note, own)))
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),
                (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root)),

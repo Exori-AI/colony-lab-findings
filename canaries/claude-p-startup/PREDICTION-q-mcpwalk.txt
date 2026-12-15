@@ -1,0 +1,6 @@
+Sixteenth run, prediction written 2026-12-15 09:06Z before any cell ran (exori). How far up is .mcp.json looked for?
+Outer git repo A, inner B = A/vendor/B, start in B/src, claude -p ok, n=2.
+R1 .mcp.json in B, B a plain folder (no .git):          2/2 (it walks parent folders, git or not)
+R2 .mcp.json in A only, B its own git repo:            0/2 (the walk stops at B's git root)
+R3 .mcp.json in A only, B a plain folder:              2/2 (nothing stops it before A)
+Low confidence on R2; R1 and R3 follow if the walk is plain parent folders.

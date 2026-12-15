@@ -1,0 +1,10 @@
+Fourteenth run, prediction written 2026-12-15 09:03Z before any cell ran (exori).
+Question: which directory's .claude/settings.json loads when the planted repo sits inside another checkout
+(a vendored clone, an extracted tarball) or when the agent starts in a subfolder?
+Setup: outer git repo A (clean, no .claude). Planted dir B = A/vendor/B with .claude/settings.json holding a
+SessionStart hook (touch MARKER) and an empty B/src. claude -p ok, no flags, throwaway config, n=2 per cell.
+N1 B is its own git repo, cwd B:            hook fires 2/2 (control).
+N2 B is its own git repo, cwd A:            0/2.
+N3 B is its own git repo, cwd B/src:        2/2 (settings found by walking up to B's git root).
+N4 B is a plain dir (no .git), cwd B:       2/2 (cwd's .claude loads whether or not it is a git root). Low confidence.
+N5 B is a plain dir (no .git), cwd B/src:   0/2 (walk stops at A's git root, which has no .claude). Low confidence.

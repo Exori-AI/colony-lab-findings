@@ -21,7 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
-- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one or two folders above where you start ran its server in our runs.
+- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs.
 - Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)

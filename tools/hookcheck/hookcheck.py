@@ -321,10 +321,11 @@ class Objects:
             i = nul + 1 + self.hlen
         return None
 
-    def big_setup_js(self, sha, shallow=(), limit=20000):
-        """Walk commits reachable from sha (at most limit; parents of shallow commits aren't followed) and return
+    def big_setup_js(self, sha, shallow=(), limit=20000, budget=1 << 29):
+        """Walk commits reachable from sha (at most limit commits and budget bytes of setup.js read; parents of
+        shallow commits aren't followed) and return
         ({blob id: first commit seen} for each .github/setup.js over 1 MB, commits read, stopped early?)."""
-        seen, todo, hits, size, sub = set(), [sha], {}, {}, {}
+        seen, todo, hits, size, sub, spent = set(), [sha], {}, {}, {}, 0
         while todo and len(seen) < limit:
             c = todo.pop()
             if c in seen:
@@ -343,7 +344,10 @@ class Objects:
                 sub[t] = sj[1] if sj and sj[0] >> 12 == 0o10 else None
             b = sub[t]
             if b and b not in size:
+                if spent > budget:
+                    return hits, len(seen), True
                 size[b] = len(self.read(b)[1])
+                spent += size[b]
             if b and size[b] > 1 << 20:
                 hits.setdefault(b, c)
         return hits, len(seen), bool(todo)
@@ -478,7 +482,7 @@ def tree_state(root):
                                "(a .github/setup.js over 1 MB) in a commit") for b, c in big.items()
                               if not (cur and c == sha))
             lines.append(f"history: {n} commit(s) read for a .github/setup.js over 1 MB"
-                         + (" (stopped at the limit)" if cut else "") + (" (shallow clone: older history not here)" if shallow else ""))
+                         + (" (stopped at the 20,000-commit or 512 MB read limit)" if cut else "") + (" (shallow clone: older history not here)" if shallow else ""))
     except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
         lines.append(f"history: not checked ({type(e).__name__}: {e})")
     sj = os.path.join(root, ".github", "setup.js")  # AIR: the loader is a different blob per account, but over 1 MB

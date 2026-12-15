@@ -328,6 +328,9 @@ with tempfile.TemporaryDirectory() as t:
     big = subprocess.run(["git", "-C", d, "rev-parse", "HEAD~1"], capture_output=True, text=True).stdout.strip()
     rc, out = kscan(d); case("history: a big setup.js deleted in a later commit is named with that commit, exit 1",
                              rc == 1 and f"KNOWN-BAD  .github/setup.js  (history {big[:12]})" in out and "(disk)" not in out, out)
+    g3 = os.path.join(d, ".git"); h3 = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    _, n3, cut3 = k.Objects(g3, 20).big_setup_js(h3, budget=10)
+    case("history: a byte budget stops the walk early and says so", cut3 and n3 < 4, "")
     d2 = os.path.join(t, "kb3s")
     subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + d, d2], check=True, capture_output=True)
     rc, out = kscan(d2); case("history: a depth-1 clone says older history isn't there, and names nothing",

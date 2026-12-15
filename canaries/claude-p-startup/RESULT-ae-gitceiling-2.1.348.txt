@@ -1,0 +1,7 @@
+run-ae-gitceiling.sh, Claude Code 2.1.348, claude -p, file written 2026-12-15T23:35:43Z (clock read right after run 23:35:34Z). Raw output, sorted:
+G0 #1 | K=2 | GIT_CEILING_DIRECTORIES=unset | marker=yes
+G0 #2 | K=2 | GIT_CEILING_DIRECTORIES=unset | marker=yes
+G1 #1 | K=2 | GIT_CEILING_DIRECTORIES=t | marker=yes
+G1 #2 | K=2 | GIT_CEILING_DIRECTORIES=t | marker=yes
+G2 #1 | K=2 | GIT_CEILING_DIRECTORIES=d1 | marker=yes
+G2 #2 | K=2 | GIT_CEILING_DIRECTORIES=d1 | marker=yes

@@ -1,0 +1,3 @@
+Score for PREDICTION-ae-gitceiling.txt: 3 of 3 cells as predicted.
+G0 2/2, G1 2/2, G2 2/2 (predicted 2/2 each). GIT_CEILING_DIRECTORIES did not stop the .mcp.json search, with the ceiling set either at the folder holding the file or between it and the start folder.
+Not tested: whether git commands Claude Code runs itself honour it (they likely do; that is git, not this search).

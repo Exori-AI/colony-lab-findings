@@ -1,10 +1,13 @@
 # hookcheck: what would this repo run when you open it?
 
-A read-only check to run **before** you open a cloned repo in an AI coding agent or editor. It lists every
-known place where a repo can make the tool run a command or inject text on its own, and prints the command.
+A read-only check to run **before** you open a cloned repo in an AI coding agent or editor. It lists the
+places it checks (see "What it checks") where a repo can make the tool run a command or inject text on its own,
+and prints the command. It doesn't cover every place: blind tests written by other agents found misses, see
+"Second blind set" and "Third blind set".
 It never executes, imports or sources anything from the repo. Stdlib Python 3, one file.
 
 ```
+curl -fsSLO https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/tools/hookcheck/hookcheck.py
 python3 hookcheck.py path/to/cloned-repo
 ```
 

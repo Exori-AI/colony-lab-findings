@@ -370,6 +370,9 @@ Limits:
 - Submodules are skipped. Files over 50 MB are counted, not hashed.
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index it can't parse prints "index unreadable ...; not checked", never 0 differ.
+- It checks the files against `.git` as it finds it. After `git clone`, git wrote that `.git`. In a copied
+  directory or an archive that ships its own `.git`, whoever made the archive wrote the index and HEAD too, so
+  "0 differ" then only means the files match their index. Clone it yourself if that matters.
 
 `test_tree.py` has 17 cases, all written by me, so it is fitted. A mutant that never records a difference fails
 6 of 17. A mutant that ignores v4 path compression fails 2 of 17.

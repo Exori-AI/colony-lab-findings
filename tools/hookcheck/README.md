@@ -465,7 +465,7 @@ it met holding that blob (one still in HEAD is named on disk only). It prints ho
 mutants that never look, look only at loose objects, skip the read-back, or skip the scan fail 1-2/48 each.
 4 more for history (small loader not named, one still in HEAD named once, a deleted one named with its commit,
 a depth-1 clone says so); 6 mutants (no parent walk, never/always big, no HEAD dedupe, shallow ignored, hits
-dropped) fail 1-3/52 each; a 54th case checks the byte cap stops the walk and says so (a no-cap mutant fails it). A sha256 repo prints that these checks weren't run (AIR's ids are sha1); 1 case,
+dropped) fail 1-3/54 each now (1-2/52 at 8e4f113); a 54th case checks the byte cap stops the walk and says so (a no-cap mutant fails it). A sha256 repo prints that these checks weren't run (AIR's ids are sha1); 1 case,
 and a mutant that stays silent fails it.
 On a full-history clone of anthropics/claude-agent-sdk-python (7,889 objects, all packed) it named nothing
 and reported no read error; the history walk read 1,020 commits, the count `git rev-list --count HEAD` gives, in 0.4 s; on the 5 depth-1 public clones

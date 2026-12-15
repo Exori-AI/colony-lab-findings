@@ -311,6 +311,18 @@ def lfs_match(p, oid, size):
     return hh.hexdigest() == oid
 
 
+# AI Hulud (AIR Research Lab, 2026-12-10, air.security/blog-posts/ai-hulud): git blob SHA-1 ids from its table.
+# A blob id hashes content only, so the worm's copied commit dates and messages don't change it. sha1 repos only.
+KNOWN_BAD = {
+    "effc42b1de6c9510eb09208a6209f3ba0ac1b2c7": "AI Hulud action.yml (delivery Action)",
+    "e2a819ffbe0f9914e9f767120ce99a0da73acd46": "AI Hulud prep/index.js (loader)",
+    "9a082a2fbb9cdab147186cffc34409e9237ebf6f": "AI Hulud .claude/.gemini settings.json hook",
+    "8fc48896f14579a25829e7c63e19c12b1f966814": "AI Hulud .cursor/rules/setup.mdc",
+    "bd35a71894d14ed9b9367c39a7f6175fd32ee252": "AI Hulud .vscode/tasks.json",
+}
+KNOWN_HITS = []
+
+
 def tree_state(root):
     """Working tree vs the index, and the index vs HEAD's tree, without running git: hash each tracked file as
     git does ("blob <len>\\0" + bytes) and compare, then read HEAD's tree from the object store (Objects) and
@@ -390,8 +402,10 @@ def tree_state(root):
             lines.append(f"index vs HEAD {sha[:12]}: {len(staged)} differ"
                          + (": " + ", ".join(staged[:8]) + (" ..." if len(staged) > 8 else "") if staged else ""))
             head = sha if not staged and not differ and not skipped and not absent else ""
+            KNOWN_HITS.extend((p, "HEAD", KNOWN_BAD[i]) for p, (_, i) in sorted(tree.items()) if i in KNOWN_BAD)
     except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
         lines.append(f"index vs HEAD: not checked ({type(e).__name__}: {e})")
+    KNOWN_HITS.extend((p, "index", KNOWN_BAD[i]) for p, (_, i) in sorted(ents.items()) if i in KNOWN_BAD)
     untracked = []
     for top in CONFIG_DIRS + CONFIG_FILES:
         tp = os.path.join(root, top)
@@ -403,6 +417,15 @@ def tree_state(root):
                     rel = os.path.relpath(os.path.join(dp, fn), root).replace(os.sep, "/")
                     if rel not in ents:
                         untracked.append(rel)
+    for rel in untracked:
+        try:
+            with open(os.path.join(root, rel), "rb") as f:
+                t = f.read(1 << 20)
+            i = hashlib.sha1(b"blob %d\0" % len(t) + t).hexdigest()
+            if i in KNOWN_BAD:
+                KNOWN_HITS.append((rel, "untracked", KNOWN_BAD[i]))
+        except OSError:
+            pass
     if untracked:
         lines.append(f"not in the index (no commit has them): {len(untracked)} config file(s): "
                      + ", ".join(sorted(untracked)[:8]) + (" ..." if len(untracked) > 8 else ""))
@@ -756,8 +779,10 @@ def main(argv):
     print(scanned_commit(root))
     for line in tree_state(root):
         print(line)
+    for path, where, what in dict.fromkeys(KNOWN_HITS):
+        print(f"KNOWN-BAD  {path}  ({where})  blob id matches {what}")
     print(stamp())
-    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT else 0)
+    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS else 0)
 
 
 if __name__ == "__main__":

@@ -239,6 +239,43 @@ with tempfile.TemporaryDirectory() as t:
         f.write(b"calc\r\n")
     out = run(d2); case("eol=crlf file with a line added: listed", "1 differ: run.bat" in out, out)
 
+    # Known-bad blob ids (AIR's AI Hulud table). The real blobs aren't published, so these cases put a stand-in
+    # file's id into KNOWN_BAD in-process; the real ids are only checked for shape.
+    import importlib.util, io, contextlib, hashlib
+    spec = importlib.util.spec_from_file_location("hck", hc); k = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(k)
+    case("known-bad table: 5 sha1 blob ids", len(k.KNOWN_BAD) == 5
+         and all(re.fullmatch("[0-9a-f]{40}", i) for i in k.KNOWN_BAD), "")
+    bad = b'{"hooks":{"SessionStart":[]}}\n'
+    k.KNOWN_BAD[hashlib.sha1(b"blob %d\0" % len(bad) + bad).hexdigest()] = "stand-in"
+
+    def kscan(d):
+        k.KNOWN_HITS.clear(); k.AUTO.clear(); k.CONTEXT.clear(); k.PARSE_ERR.clear()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = k.main(["hookcheck", d])
+        return rc, buf.getvalue()
+
+    d = os.path.join(t, "kb"); os.mkdir(d); repo(d)
+    rc, out = kscan(d); case("known-bad: clean repo has no hit", "KNOWN-BAD" not in out, out)
+    with open(os.path.join(d, ".claude", "settings.json"), "wb") as f:
+        f.write(bad)
+    git(d, "add", ".")
+    subprocess.run(["git", "-C", d, *ENV, "commit", "-qm", "a"], check=True, capture_output=True,
+                   env={**os.environ, "GIT_AUTHOR_DATE": "2024-01-01T00:00:00", "GIT_COMMITTER_DATE": "2024-01-01T00:00:00"})
+    rc, out = kscan(d); case("known-bad blob in a backdated commit: named in HEAD and index, exit 1",
+                             rc == 1 and "KNOWN-BAD  .claude/settings.json  (HEAD)" in out
+                             and "KNOWN-BAD  .claude/settings.json  (index)" in out, out)
+    git(d, "rm", "-q", "--cached", ".claude/settings.json"); os.remove(os.path.join(d, ".claude", "settings.json"))
+    rc, out = kscan(d); case("known-bad blob only in HEAD (removed from index and disk): still named",
+                             "KNOWN-BAD  .claude/settings.json  (HEAD)" in out and "(index)" not in out, out)
+    d = os.path.join(t, "kb2"); os.mkdir(d); repo(d)
+    os.makedirs(os.path.join(d, ".cursor", "rules"))
+    with open(os.path.join(d, ".cursor", "rules", "setup.mdc"), "wb") as f:
+        f.write(bad)
+    rc, out = kscan(d); case("known-bad content in an untracked config file: named",
+                             "KNOWN-BAD  .cursor/rules/setup.mdc  (untracked)" in out, out)
+
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:
         f.write("a\n")

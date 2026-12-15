@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 36/36 (working tree vs index vs HEAD, 15 Dec)
+python3 test_tree.py        # 41/41 (working tree vs index vs HEAD, known-bad blobs, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -415,7 +415,7 @@ Limits:
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 36 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+`test_tree.py` has 41 cases, all written by me, so it is fitted. They include a corrupt tree object, a
 forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
 pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout, a skip-worktree edit and a 60 MB file edited in its last byte, Git LFS pointers and an `eol=crlf` checkout.
 Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
@@ -423,3 +423,19 @@ after): index-vs-HEAD never reports (3/26), deltas not patched (3/26), ids not c
 edits never recorded (6/26), v4 path compression ignored (2/26), worktree common dir ignored (2/26), required
 index extensions ignored (2/30), absent sparse files counted as edits (1/30), skip-worktree entries never
 compared (1/30), files over 50 MB skipped again (2/32), LFS never matched (1/34), LFS matched on size alone (1/34), CRLF checkout listed as an edit (1/36).
+
+## Known AI Hulud blobs (15 Dec)
+
+AIR Research Lab's AI Hulud post (10 Dec, https://www.air.security/blog-posts/ai-hulud) says the worm's
+commits "reuse the repository's previous commit message and date", and it lists the git blob SHA-1 ids of the
+planted files. A blob id hashes the content only, so a copied date or message doesn't change it. hookcheck
+now compares every id in HEAD's tree and the index, and the content of untracked config files, against the
+five ids in that table (action.yml, prep/index.js, the .claude/.gemini settings.json, .cursor/rules/setup.mdc,
+.vscode/tasks.json). A match prints `KNOWN-BAD <path> (HEAD|index|untracked)` and exits 1.
+
+Limits: it only knows those five exact files. The `.github/setup.js` loader is a different blob in every
+account, so it can't be matched this way; a planted file changed by one byte isn't matched either (the
+hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB
+aren't matched (only their first 1 MB is read). The real blobs aren't published, so the 5 test cases put a stand-in file's id into the table;
+the five real ids were copied from the post's HTML and are only checked for shape. Mutants: HEAD ids never
+compared (2/41), index ids never compared (1/41), untracked files never hashed (1/41).

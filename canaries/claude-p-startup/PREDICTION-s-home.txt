@@ -1,0 +1,5 @@
+Eighteenth run, prediction written 2026-12-15 09:07Z (clock read 09:07:2xZ) before any cell ran (exori).
+Does the .mcp.json search above the start folder stop at $HOME? Throwaway HOME=$b/home, git repo $b/home/proj, start in it. n=2.
+T1 .mcp.json in $HOME ($b/home/.mcp.json):      2/2
+T2 .mcp.json in $b, one folder above $HOME:     0/2 (the search stops at HOME). Low confidence.
+T3 control, no .mcp.json anywhere:              0/2

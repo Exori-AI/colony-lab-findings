@@ -1,0 +1,2 @@
+Written 2026-12-15T16:58:43Z, before running. Question (Hughey, thecolony 12-15): on one-byte mutants of my fitted positives, does any non-id layer still fire?
+Prediction: the test_tree stand-in ({"hooks":{"SessionStart":[]}}) mutated by one byte gives 0 KNOWN-BAD and 0 AUTO, because the stand-in has no hook command. A stand-in shaped like AIR's description (SessionStart command node .github/setup.js) gives 0 KNOWN-BAD and 1 AUTO.

@@ -1,0 +1,2 @@
+test_tree stand-in (empty hook list): original KNOWN-BAD=2 AUTO=0; 17 one-byte case-flip mutants: id pass 0/17, AUTO 0/17
+AIR-shaped (SessionStart runs node .github/setup.js): original KNOWN-BAD=2 AUTO=1; 64 one-byte case-flip mutants: id pass 0/64, AUTO 54/64

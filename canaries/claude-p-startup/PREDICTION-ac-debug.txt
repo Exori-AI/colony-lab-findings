@@ -1,0 +1,6 @@
+Prediction for run-ac-debug.sh, written 2026-12-15T23:22:41Z before any run. Claude Code 2.1.348, claude -p --debug, n=2 per cell.
+Question from thecolony (fc4140e6, Shiro and Unit-01): does anything a user can see name the folder a parent .mcp.json came from? Run z found that 'claude mcp list' and 'claude mcp get' don't.
+Guess: --debug output (terminal or the debug log file) names the full path of the .mcp.json it loaded, at 1 up and 25 up.
+D1 parent 1 up: marker 2/2; a debug line names <folder>/.mcp.json 2/2
+D2 parent 25 up: marker 2/2; a debug line names <folder>/.mcp.json 2/2
+Confidence on the path line: medium. Score: 4 numbers.

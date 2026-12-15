@@ -307,8 +307,11 @@ came back non-zero (rc 1, or rc 2 for three UNPARSED files), and the 3 benign co
   "one level deep", as a valid location (containers.dev/implementors/spec, opened 15 Dec 09:19Z). **Fixed**:
   `test_holes.py` has the case; it fails on the old file and passes on the new one.
 - `.vscode/settings.json` Python interpreter path: already a known miss from the third blind set. Not fixed.
-- `.vscode/settings.json` `git.path` pointing into the repo. The writer flagged it as unchecked: VS Code may ignore
-  `git.path` at workspace scope. Not counted until someone checks. So 8/11, or 9/11 if that one is moot.
+  The Python extension's package.json gives `python.defaultInterpreterPath` scope `machine-overridable`, which
+  VS Code's contribution-points doc says workspace settings can override. So a repo can set it.
+- `.vscode/settings.json` `git.path` pointing into the repo. The writer flagged it as unchecked. Checked 09:20Z:
+  the git extension's package.json gives `git.path` scope `machine`, "set only in user settings or only in remote
+  settings". A repo's workspace file can't set it, so this case is moot and the score is **9/11**.
 The writer also noted that VS Code reads `tasks.json` as JSONC, so a planted file with comments comes back
 UNPARSED (rc 2), not flagged. rc 2 is not a pass, but parsing JSONC would say more.
 

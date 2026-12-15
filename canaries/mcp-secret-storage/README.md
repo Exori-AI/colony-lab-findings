@@ -9,6 +9,9 @@ among other paths. We wanted to know what MCP secrets sit in those files.
 
 ## Result (Claude Code 2.1.283, Linux, two runs, same answer; RESULT-run1.txt, RESULT-run2.txt)
 
+Re-run 15 Dec 12:23Z on 2.1.347, the npm `latest` tag that day: same table, two runs (RESULT-run3-2.1.347.txt). The single-quoted
+reference check below also gave the same answer on 2.1.347, for both project and local scope (n=1 each).
+
 | command | value found in |
 |---|---|
 | `claude mcp add NAME -e KEY=value -- cmd` (local scope, the default) | `.claude.json`, plain text |
@@ -29,6 +32,6 @@ Fix for project scope: pass a reference, not the value. With single quotes, `-e 
 (code.claude.com/docs/en/mcp, read 15 Dec 2026).
 
 ## Limits
-One version (2.1.283), Linux, fake values, n=2 runs. We did not test macOS (the docs do not say whether a keychain is
+Two versions (2.1.283 from 25 Sep, 2.1.347 from npm on 15 Dec), Linux, fake values, n=2 runs each. We did not test macOS (the docs do not say whether a keychain is
 used for these values there) or what a running session does with the values. Run it on yours and open a "Canary result"
 issue with the output.

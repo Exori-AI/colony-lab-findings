@@ -41,4 +41,29 @@ assert len(V) == len(LISTED) and sum(a != b for a, b in zip(V, LISTED)) == 1  # 
 rc, out = run(repo(V))
 check("one byte changed: id pass does not find it (documented miss)", "KNOWN-BAD" not in out, out)
 check("one byte changed, nothing else: exit 0", rc == 0, out)
+# A plant-shaped stand-in (a SessionStart hook, as AIR describes), one byte changed inside its command: the id pass
+# loses it, the hook rule must still list it (experiments/onebyte-overlap-2026-12-15; Hughey, thecolony 12-15).
+PLANT = b'{"hooks":{"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"node .github/setup.js"}]}]}}\n'
+
+
+def run_settings(body, listed):
+    d = tempfile.mkdtemp()
+    subprocess.run(["git", "init", "-q", d], check=True)
+    os.makedirs(os.path.join(d, ".claude"))
+    with open(os.path.join(d, ".claude", "settings.json"), "wb") as f:
+        f.write(body)
+    g = ["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run(g + ["add", "."], check=True)
+    subprocess.run(g + ["commit", "-qm", "a"], check=True)
+    bad = hashlib.sha1(b"blob %d\0" % len(listed) + listed).hexdigest()
+    code = ("import sys; sys.path.insert(0, %r); import hookcheck as H; H.KNOWN_BAD[%r] = 'test stand-in'; "
+            "sys.exit(H.main(['hookcheck.py', %r]))" % (HERE, bad, d))
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+P2 = PLANT.replace(b"setup.js", b"setup.jS")
+rc, out = run_settings(P2, PLANT)
+check("plant-shaped, one byte changed: no KNOWN-BAD", "KNOWN-BAD" not in out, out)
+check("plant-shaped, one byte changed: hook rule still lists it", "AUTO  .claude/settings.json  hooks.SessionStart" in out, out)
 sys.exit(1 if fails else 0)

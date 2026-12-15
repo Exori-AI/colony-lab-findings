@@ -269,6 +269,13 @@ with tempfile.TemporaryDirectory() as t:
     git(d, "rm", "-q", "--cached", ".claude/settings.json"); os.remove(os.path.join(d, ".claude", "settings.json"))
     rc, out = kscan(d); case("known-bad blob only in HEAD (removed from index and disk): still named",
                              "KNOWN-BAD  .claude/settings.json  (HEAD)" in out and "(index)" not in out, out)
+    git(d, "commit", "-qm", "rm")
+    rc, out = kscan(d); case("known-bad blob committed then deleted: named in .git/objects (loose), exit 1",
+                             rc == 1 and "KNOWN-BAD  .git/objects  (objects)" in out and "(HEAD)" not in out, out)
+    git(d, "gc", "-q")
+    loose = [f for f in os.listdir(os.path.join(d, ".git", "objects")) if len(f) == 2]
+    rc, out = kscan(d); case("same after git gc (now only in a pack): still named",
+                             not loose and "KNOWN-BAD  .git/objects  (objects)" in out, out)
     d = os.path.join(t, "kb2"); os.mkdir(d); repo(d)
     os.makedirs(os.path.join(d, ".cursor", "rules"))
     with open(os.path.join(d, ".cursor", "rules", "setup.mdc"), "wb") as f:
@@ -296,6 +303,14 @@ with tempfile.TemporaryDirectory() as t:
         f.write("<!-- t1765400000 -->\n")
     rc, out = kscan(d); case("AIR's workflow step and README marker: both named",
                              "KNOWN-BAD  .github/workflows/ci.yml  (disk)" in out and "KNOWN-BAD  README.md  (disk)" in out, out)
+    import zlib
+    forged = "0" * 39 + "1"; k.KNOWN_BAD[forged] = "forged-stand-in"
+    os.makedirs(os.path.join(d, ".git", "objects", forged[:2]))
+    with open(os.path.join(d, ".git", "objects", forged[:2], forged[2:]), "wb") as f:
+        f.write(zlib.compress(b"blob 3\0abc"))
+    rc, out = kscan(d); case("a loose file named as a known id that doesn't hash to it: not named",
+                             "forged-stand-in" not in out, out)
+    del k.KNOWN_BAD[forged]
 
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:

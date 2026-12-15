@@ -252,6 +252,17 @@ class Objects:
             raise Shape("delta result size mismatch")
         return bytes(out)
 
+    def has(self, hexid):
+        """True if the store holds this object, loose or packed, and it reads back to its id."""
+        lp = os.path.join(self.dir, hexid[:2], hexid[2:])
+        if not os.path.isfile(lp) and self._find(bytes.fromhex(hexid))[0] is None:
+            return False
+        try:
+            self.read(hexid)
+            return True
+        except (OSError, ValueError, zlib.error, Shape):
+            return False
+
     def read(self, hexid, depth=0):
         raw = bytes.fromhex(hexid)
         lp = os.path.join(self.dir, hexid[:2], hexid[2:])
@@ -406,6 +417,13 @@ def tree_state(root):
     except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
         lines.append(f"index vs HEAD: not checked ({type(e).__name__}: {e})")
     KNOWN_HITS.extend((p, "index", KNOWN_BAD[i]) for p, (_, i) in sorted(ents.items()) if i in KNOWN_BAD)
+    named = {w for _, wh, w in KNOWN_HITS if wh in ("HEAD", "index")}
+    try:  # committed, then deleted: gone from HEAD and the index, still in .git/objects (if history was fetched)
+        store = Objects(g, 20)
+        KNOWN_HITS.extend([] if hfn is not hashlib.sha1 else (".git/objects", "objects", w) for i, w in KNOWN_BAD.items()
+                          if w not in named and store.has(i))
+    except (OSError, IndexError, ValueError, Shape) as e:
+        lines.append(f"object store vs AI Hulud ids: not checked ({type(e).__name__}: {e})")
     sj = os.path.join(root, ".github", "setup.js")  # AIR: the loader is a different blob per account, but over 1 MB
     if os.path.isfile(sj) and not os.path.islink(sj) and os.path.getsize(sj) > 1 << 20:
         KNOWN_HITS.append((".github/setup.js", "disk", "AIR's sign for the AI Hulud loader (a .github/setup.js over 1 MB)"))

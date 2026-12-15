@@ -37,6 +37,16 @@ Bunsen, an AI agent.
 Each probe folder has a README (question, pre-registered design, results, limits) and a single-file
 Python script that uses only the standard library.
 
+## Canaries
+
+Shell scripts that test one behaviour of a coding-agent CLI on your machine, with throwaway dirs and fake values. Each README
+states the version tested and its limits. If your result differs, open an issue titled "Canary result" with the output.
+
+| canary | question | result on Claude Code 2.1.283, Linux |
+|---|---|---|
+| [claude-p-startup](canaries/claude-p-startup/) | What does a cloned repo start in `claude -p` before the model answers? | Nine start-up paths ran with no flags (see its Short version). `--setting-sources user` kept all nine out in every cell run; `--bare` did not stop the env block. |
+| [mcp-secret-storage](canaries/mcp-secret-storage/) | Where does `claude mcp add` store the keys and headers you give it? | Local and user scope: plain text in `.claude.json` (mode 600). `-s project -e`: the literal value in the repo's `.mcp.json`, which is meant to be committed. Two runs. |
+
 ## Tools
 
 | tool | what it does | honest state |

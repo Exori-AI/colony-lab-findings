@@ -33,7 +33,7 @@ def stamp():
 
 def scanned_commit(root):
     """Which commit this verdict describes. Reads .git/HEAD and refs as text; never runs git (git status
-    in an untrusted dir can run core.fsmonitor from .git/config). Uncommitted changes are not checked."""
+    in an untrusted dir can run core.fsmonitor from .git/config). tree_state() compares the files to the index."""
     g = os.path.join(root, ".git")
     try:
         if os.path.isfile(g):  # worktree or submodule: "gitdir: <path>"
@@ -53,9 +53,118 @@ def scanned_commit(root):
         if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", sha):
             return "scanned commit: unknown (no readable HEAD); this verdict is not pinned to a commit"
         return (f"scanned commit {sha[:12]} (HEAD at scan time); files were read from the working tree, "
-                f"which may differ from that commit (not checked). Re-run if HEAD moves")
+                f"which may differ from that commit (next line). Re-run if HEAD moves")
     except (OSError, IndexError):
         return "scanned commit: none (not a git checkout); this verdict is not pinned to a commit"
+
+
+CONFIG_DIRS = (".claude", ".gemini", ".cursor", ".vscode", ".devcontainer")
+CONFIG_FILES = (".mcp.json", "package.json")
+
+
+def index_entries(g):
+    """Parse .git/index (versions 2-4) as bytes: {path: (mode, hex hash)} for stage-0 entries. Never runs git.
+    Raises Shape on anything it doesn't understand, so an odd index reads as unchecked, not as clean."""
+    with open(os.path.join(g, "index"), "rb") as f:
+        b = f.read()
+    cfg = rd(os.path.join(g, "config")) if os.path.isfile(os.path.join(g, "config")) else ""
+    hlen = 32 if re.search(r"(?im)^\s*objectformat\s*=\s*sha256\s*$", cfg) else 20
+    if b[:4] != b"DIRC":
+        raise Shape("no DIRC header")
+    ver, n = int.from_bytes(b[4:8], "big"), int.from_bytes(b[8:12], "big")
+    if ver not in (2, 3, 4):
+        raise Shape(f"index version {ver}")
+    out, i, prev = {}, 12, b""
+    for _ in range(n):
+        start = i
+        mode = int.from_bytes(b[i + 24:i + 28], "big")
+        h = b[i + 40:i + 40 + hlen].hex()
+        i += 40 + hlen
+        flags = int.from_bytes(b[i:i + 2], "big")
+        i += 2
+        ext = 0
+        if flags & 0x4000:
+            if ver < 3:
+                raise Shape("extended flag in a v2 index")
+            ext = int.from_bytes(b[i:i + 2], "big")
+            i += 2
+        if ver == 4:  # path = previous path minus N trailing bytes, plus a NUL-ended suffix; no padding
+            c = b[i]; i += 1; strip = c & 127
+            while c & 128:
+                c = b[i]; i += 1; strip = ((strip + 1) << 7) | (c & 127)
+            end = b.index(b"\0", i)
+            path = prev[:len(prev) - strip] + b[i:end]
+            i = end + 1
+        else:  # NUL-ended, entry padded with 1-8 NULs to a multiple of 8
+            end = b.index(b"\0", i)
+            path = b[i:end]
+            i = start + ((end - start + 8) & ~7)
+        prev = path
+        if i > len(b):
+            raise Shape("index entry runs past the end")
+        if (flags >> 12) & 3 or ext & 0x2000:  # merge-conflict stages, intent-to-add: no blob to compare
+            continue
+        out[path.decode("utf-8", "replace")] = (mode, h)
+    return out
+
+
+def tree_state(root):
+    """Working tree vs the index, without running git: hash each tracked file as git does ("blob <len>\\0" +
+    bytes) and compare. Also lists config files under the paths this tool reads that the index doesn't have
+    (so no commit has them). Staged changes vs HEAD are not checked; git filters/eol conversion can show a
+    clean file as differing."""
+    g = os.path.join(root, ".git")
+    try:
+        if os.path.isfile(g):
+            g = os.path.join(root, rd(g).split("gitdir:", 1)[1].strip())
+        if not os.path.isfile(os.path.join(g, "index")):
+            return ["working tree vs index: no index (not checked)"]
+        ents = index_entries(g)
+    except (OSError, IndexError, ValueError, Shape) as e:
+        return [f"working tree vs index: index unreadable ({type(e).__name__}: {e}); not checked"]
+    real = os.path.realpath(root)
+    hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
+    differ, skipped = [], 0
+    for rel, (mode, h) in sorted(ents.items()):
+        p = os.path.join(root, rel)
+        kind = mode >> 12
+        if kind == 0o16:  # submodule
+            continue
+        if os.path.realpath(os.path.dirname(p)) != os.path.join(real, os.path.dirname(rel)).rstrip(os.sep):
+            differ.append(rel + " (path goes through a link)"); continue
+        try:
+            if kind == 0o12:
+                data = os.readlink(p).encode() if os.path.islink(p) else None
+            elif os.path.islink(p) or not os.path.isfile(p):
+                data = None
+            elif os.path.getsize(p) > 50_000_000:
+                skipped += 1; continue
+            else:
+                with open(p, "rb") as f:
+                    data = f.read()
+        except OSError:
+            data = None
+        if data is None or hfn(b"blob %d\0" % len(data) + data).hexdigest() != h:
+            differ.append(rel)
+    lines = [f"working tree vs index: {len(ents)} tracked, {len(differ)} differ"
+             + (f", {skipped} over 50 MB not hashed" if skipped else "")
+             + (": " + ", ".join(differ[:8]) + (" ..." if len(differ) > 8 else "") if differ else "")
+             + ". Staged changes vs HEAD not checked"]
+    untracked = []
+    for top in CONFIG_DIRS + CONFIG_FILES:
+        tp = os.path.join(root, top)
+        if os.path.isfile(tp) or os.path.islink(tp):
+            untracked += [top] if top not in ents else []
+        elif os.path.isdir(tp):
+            for dp, dns, fns in os.walk(tp):
+                for fn in fns:
+                    rel = os.path.relpath(os.path.join(dp, fn), root).replace(os.sep, "/")
+                    if rel not in ents:
+                        untracked.append(rel)
+    if untracked:
+        lines.append(f"not in the index (no commit has them): {len(untracked)} config file(s): "
+                     + ", ".join(sorted(untracked)[:8]) + (" ..." if len(untracked) > 8 else ""))
+    return lines
 
 
 class Shape(Exception):
@@ -400,6 +509,8 @@ def main(argv):
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
     print(scanned_commit(root))
+    for line in tree_state(root):
+        print(line)
     print(stamp())
     return 2 if PARSE_ERR else (1 if AUTO or CONTEXT else 0)
 

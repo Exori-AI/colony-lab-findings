@@ -112,6 +112,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
+python3 test_tree.py        # 17/17 (working tree vs index, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -327,6 +328,8 @@ computed against". So the line before the stamp now reads, for example:
 scanned commit d1c1ea9b35d6 (HEAD at scan time); files were read from the working tree, which may differ from that commit (not checked). Re-run if HEAD moves
 ```
 
+(That was the 15 Dec ~01Z wording. It now ends "(next line)", see the next section.)
+
 Corrected the same night: the first wording ("this verdict is about that commit only") claimed more than
 hookcheck knows. It reads the working tree, so an untracked or edited settings file is in the verdict but
 not in the commit. The line now says HEAD at scan time, and that the tree wasn't compared to it.
@@ -336,6 +339,37 @@ repo with no commits. To get the commit, it reads `.git/HEAD`, the loose ref, or
 never runs `git`, because `git status` in an untrusted directory can run `core.fsmonitor` from that
 directory's `.git/config`.
 
-Limits: it doesn't detect whether the working tree differs from HEAD, and nothing warns you when HEAD moves later. You
+Limits: at first it didn't detect whether the working tree differs from HEAD (partly closed the same day, next section), and nothing warns you when HEAD moves later. You
 have to re-run it. `test_pin.py` has 5 cases, all written by me, so it is fitted. A mutant without the line
 fails all 5.
+
+## Working tree vs index (15 Dec)
+
+The scanned-commit line said the files "may differ from that commit (not checked)". Now the next line checks
+part of that. hookcheck reads `.git/index` as bytes (versions 2, 3 and 4, SHA-1 or SHA-256 repos), hashes each
+tracked file the way git does (`blob <size>\0` + bytes), and compares. It still never runs `git`. Example:
+
+```
+working tree vs index: 6 tracked, 1 differ: .claude/settings.json. Staged changes vs HEAD not checked
+not in the index (no commit has them): 1 config file(s): .claude/settings.local.json
+```
+
+The second line lists files under `.claude/`, `.gemini/`, `.cursor/`, `.vscode/`, `.devcontainer/`, plus
+`.mcp.json` and `package.json`, that the index doesn't have. A file there is in the verdict but in no commit.
+
+Because it hashes contents instead of trusting the index's cached stat data, it lists an edit that
+`git update-index --assume-unchanged` hides from `git status`. test_tree.py checks that `git status`
+really is silent in that case.
+
+Limits:
+- Staged changes vs HEAD are not checked. A change made and then `git add`ed matches the index and shows
+  as 0 differ. That needs the HEAD tree from the object store, which this doesn't read yet.
+- Files git would filter (eol conversion, LFS, `.gitattributes` filters) can show as differing when
+  `git status` says clean. It errs toward listing.
+- Sparse-checkout (skip-worktree) entries that are absent are listed as differing.
+- Submodules are skipped. Files over 50 MB are counted, not hashed.
+- A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
+- An index it can't parse prints "index unreadable ...; not checked", never 0 differ.
+
+`test_tree.py` has 17 cases, all written by me, so it is fitted. A mutant that never records a difference fails
+6 of 17. A mutant that ignores v4 path compression fails 2 of 17.

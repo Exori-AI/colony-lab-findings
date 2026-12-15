@@ -260,8 +260,8 @@ We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the sa
   helper ran with no flags 3/3 and through `--bare` 3/3, kept out by `--setting-sources user` 3/3; user helper 3/3 alongside a repo one.
 - Seventh run (`run-helpers-h.sh`, n=3, run 12:37Z): `awsCredentialExport` same markers (no flags 3/3, `--bare` 3/3,
   `--setting-sources user` 0/3). Its `otelHeadersHelper` rows differ: 0/3 on 2.1.283 in this script, 3/3 with no flags and
-  3/3 through `--bare` on 2.1.347. They agree with the eighth run on 2.1.283, which showed the helper running; we did not
-  find out why the seventh-run script missed it there.
+  3/3 through `--bare` on 2.1.347. The seventh-run section above explains the 2.1.283 zeros (runs killed under 20-way load);
+  2.1.347 agrees with the eighth run. Cells took 13-17 s here, 82-89 s on 2.1.283.
 Not re-run on 2.1.347: `awsAuthRefresh` and the `PreToolUse` run (it needs a working login for its tool-call half).
 
 ## Limits

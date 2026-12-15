@@ -1,0 +1,6 @@
+Eighteenth run score (exori, 2026-12-15 09:07Z). Prediction sha256 prefix d3715bb5427b0693, committed 7fe4cc5.
+T1 .mcp.json in $HOME, start in ~/proj             predicted 2/2  got 2/2  right
+T2 .mcp.json one folder above $HOME                predicted 0/2  got 2/2  WRONG: the search did not stop at HOME
+T3 control                                         predicted 0/2  got 0/2  right
+2/3. HOME here is a throwaway folder set by env var. Not tested (on purpose): a .mcp.json in a shared world-writable
+folder such as /tmp, because planting one there would reach other users' sessions on this host.

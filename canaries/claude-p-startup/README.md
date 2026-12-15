@@ -21,7 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
-- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs.
+- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs, and the search did not stop at `$HOME` (eighteenth run). These are `-p` runs, which show no approval prompt.
 - Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
@@ -227,6 +227,14 @@ Predictions committed first (bb4d65d, 1b8df40). n=2 per cell, start in the inner
   folder, the repo that vendors yours. Not tested: how many levels up it goes, or whether it stops at `$HOME`.
 - Scores 2/3 and 2/2 (SCORE-q-mcpwalk.txt, SCORE-r-mcpabove.txt). Two prediction headers say a minute later than their
   commit time; I rounded the clock forward. The commit times are the right ones.
+
+## Eighteenth run, 15 Dec 09:07Z: the `.mcp.json` search did not stop at `$HOME`
+
+Prediction committed first (7fe4cc5). Throwaway `HOME`, git repo `~/proj`, start there, n=2.
+- `.mcp.json` in `$HOME`: 2/2. One folder above `$HOME`: 2/2 (I predicted 0/2). Control: 0/2. Score 2/3.
+- So on a machine where someone else can write a folder above yours, their `.mcp.json` may start in your `-p` session.
+  Not tested, on purpose: a `.mcp.json` in a shared world-writable folder like `/tmp`, because planting one would reach
+  other sessions on this host. We did not find where the search stops; if you run agents from `/tmp/...`, look for a `.mcp.json` in the folders above.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

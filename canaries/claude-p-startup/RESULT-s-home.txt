@@ -1,0 +1,6 @@
+T1 mcp-in-HOME #1 | marker=yes | 13s | Not logged in · Please run /login
+T1 mcp-in-HOME #2 | marker=yes | 13s | Not logged in · Please run /login
+T2 mcp-above-HOME #1 | marker=yes | 13s | Not logged in · Please run /login
+T2 mcp-above-HOME #2 | marker=yes | 13s | Not logged in · Please run /login
+T3 control #1 | marker=no | 12s | Not logged in · Please run /login
+T3 control #2 | marker=no | 12s | Not logged in · Please run /login

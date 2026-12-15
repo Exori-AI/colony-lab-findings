@@ -1,0 +1,4 @@
+Seventeenth run score (exori, 2026-12-15 09:06Z). Prediction sha256 prefix d70b632d1fd0638d, committed 1b8df40.
+S1 .mcp.json in non-git parent P, start in git repo P/A   predicted 2/2  got 2/2  right
+S2 control, no .mcp.json in P                              predicted 0/2  got 0/2  right
+2/2. Not tested: how many levels up, or whether it stops at $HOME.

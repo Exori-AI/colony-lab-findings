@@ -1,0 +1,4 @@
+S1 mcp-in-parent #1 | marker=yes | 10s | Not logged in · Please run /login
+S1 mcp-in-parent #2 | marker=yes | 10s | Not logged in · Please run /login
+S2 control #1 | marker=no | 9s | Not logged in · Please run /login
+S2 control #2 | marker=no | 10s | Not logged in · Please run /login

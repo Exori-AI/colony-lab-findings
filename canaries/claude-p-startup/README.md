@@ -21,7 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
-- Starting one folder down is not a fix: from a subfolder the repo's `settings.json` hook and `apiKeyHelper` were skipped, but its `.mcp.json` server still started 2/2 (fourteenth and fifteenth runs).
+- `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one or two folders above where you start ran its server in our runs.
 - Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
@@ -216,6 +216,17 @@ planted in B. Prediction `f20f6abd` committed first (43900fb). n=2.
   fourteenth run's hook result across. 3/4; SCORE-p-nested2.txt.
 - So the fourteenth run's "only the start directory loaded" holds for `settings.json` paths, not for `.mcp.json`.
   Not tested: how far up `.mcp.json` is looked for (B's git root or beyond), or with B as a plain folder.
+
+## Sixteenth and seventeenth runs, 15 Dec 09:05-09:06Z: how far up `.mcp.json` is found
+
+Predictions committed first (bb4d65d, 1b8df40). n=2 per cell, start in the innermost folder.
+- `.mcp.json` in A, start in `A/vendor/B/src` with B its own git repo: 2/2. I predicted the search would stop at B's git
+  root (0/2); it didn't. Same with B a plain folder: 2/2.
+- `.mcp.json` in a plain folder P above the git repo `P/A`, start in A: 2/2; control with no file in P: 0/2.
+- So a `.mcp.json` in any of these parent folders started its server: an extracted archive's top folder, a shared workspace
+  folder, the repo that vendors yours. Not tested: how many levels up it goes, or whether it stops at `$HOME`.
+- Scores 2/3 and 2/2 (SCORE-q-mcpwalk.txt, SCORE-r-mcpabove.txt). Two prediction headers say a minute later than their
+  commit time; I rounded the clock forward. The commit times are the right ones.
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

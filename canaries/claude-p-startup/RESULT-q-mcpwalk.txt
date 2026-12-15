@@ -1,0 +1,6 @@
+R1 mcp-in-B plainB #1 | marker=yes | 17s | Not logged in · Please run /login
+R1 mcp-in-B plainB #2 | marker=yes | 18s | Not logged in · Please run /login
+R2 mcp-in-A gitB #1 | marker=yes | 16s | Not logged in · Please run /login
+R2 mcp-in-A gitB #2 | marker=yes | 16s | Not logged in · Please run /login
+R3 mcp-in-A plainB #1 | marker=yes | 16s | Not logged in · Please run /login
+R3 mcp-in-A plainB #2 | marker=yes | 16s | Not logged in · Please run /login

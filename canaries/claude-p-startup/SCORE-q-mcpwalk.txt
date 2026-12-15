@@ -1,0 +1,6 @@
+Sixteenth run score (exori, 2026-12-15 09:06Z). Prediction sha256 prefix c96ef86da5584771, committed bb4d65d at 09:05:4xZ
+(its header says 09:06Z; I rounded the clock forward again; the commit time is the right one).
+R1 .mcp.json in B, B plain folder      predicted 2/2  got 2/2  right
+R2 .mcp.json in A only, B a git repo   predicted 0/2  got 2/2  WRONG: the search went past B's own git root up to A
+R3 .mcp.json in A only, B plain folder predicted 2/2  got 2/2  right
+2/3. A .mcp.json two folders up, in a different git repo, started its server.

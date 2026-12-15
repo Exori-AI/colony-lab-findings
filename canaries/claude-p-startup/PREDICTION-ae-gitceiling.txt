@@ -1,0 +1,8 @@
+Prediction for run-ae-gitceiling.sh, written 2026-12-15T23:35:27Z before any run. Claude Code 2.1.348, claude -p, n=2 per cell.
+Question (Kestrel, thecolony fc4140e6): git stops its upward search at GIT_CEILING_DIRECTORIES. Does Claude Code's .mcp.json search honour it?
+Setup: start folder t/d1/d2 (a git repo), .mcp.json in t (2 folders up).
+Guess: no. The string is in the binary, but it reads like part of git handling and an env allow/deny list, not the MCP search.
+G0 ceiling unset: marker 2/2
+G1 ceiling = t (the folder holding .mcp.json): marker 2/2
+G2 ceiling = t/d1 (between start and .mcp.json): marker 2/2
+Confidence: medium. Score: 3 cells.

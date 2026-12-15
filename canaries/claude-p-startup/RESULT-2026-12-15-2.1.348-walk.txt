@@ -1,0 +1,33 @@
+2.1.348 (Claude Code), npm latest, published 2026-12-15T17:10Z. Runs 16, 18, 19, 20 re-run 2026-12-15 ~23:04Z, n=2.
+== run-q-mcpwalk.sh
+warning: adding embedded git repository: vendor/B
+warning: adding embedded git repository: vendor/B
+R3 mcp-in-A plainB #1 | marker=yes | 5s | Not logged in · Please run /login
+R1 mcp-in-B plainB #2 | marker=yes | 5s | Not logged in · Please run /login
+R1 mcp-in-B plainB #1 | marker=yes | 5s | Not logged in · Please run /login
+R3 mcp-in-A plainB #2 | marker=yes | 5s | Not logged in · Please run /login
+R2 mcp-in-A gitB #1 | marker=yes | 5s | Not logged in · Please run /login
+R2 mcp-in-A gitB #2 | marker=yes | 5s | Not logged in · Please run /login
+== run-s-home.sh
+T3 control #2 | marker=no | 4s | Not logged in · Please run /login
+T1 mcp-in-HOME #1 | marker=yes | 4s | Not logged in · Please run /login
+T1 mcp-in-HOME #2 | marker=yes | 4s | Not logged in · Please run /login
+T3 control #1 | marker=no | 4s | Not logged in · Please run /login
+T2 mcp-above-HOME #2 | marker=yes | 4s | Not logged in · Please run /login
+T2 mcp-above-HOME #1 | marker=yes | 4s | Not logged in · Please run /login
+== run-t-abovefix.sh
+U3 strict #2 | marker=no | 3s | Not logged in · Please run /login
+U3 strict #1 | marker=no | 3s | Not logged in · Please run /login
+U2 ssu #1 | marker=no | 3s | Not logged in · Please run /login
+U2 ssu #2 | marker=no | 4s | Not logged in · Please run /login
+U1 none #2 | marker=yes | 4s | Not logged in · Please run /login
+U1 none #1 | marker=yes | 4s | Not logged in · Please run /login
+== run-u-abovebare.sh
+V0 control #2 | marker=no | 4s | Not logged in · Please run /login
+V0 control #1 | marker=no | 4s | Not logged in · Please run /login
+V1 none #1 | marker=yes | 5s | Not logged in · Please run /login
+V2 bare #1 | marker=no | 5s | Not logged in · Please run /login
+V2 bare #2 | marker=no | 5s | Not logged in · Please run /login
+V3 dah #1 | marker=yes | 5s | Not logged in · Please run /login
+V3 dah #2 | marker=yes | 5s | Not logged in · Please run /login
+V1 none #2 | marker=yes | 5s | Not logged in · Please run /login

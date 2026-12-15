@@ -310,3 +310,9 @@ Same layout as the seventeenth run (`.mcp.json` in a plain folder above the git 
 - `claude mcp get probe` said "Scope: Project config (shared via .mcp.json)" and the command, but no file path. Nothing we ran names the folder the file came from, and "shared via .mcp.json" reads like the repo's own file.
 - So outside `-p` there is an approval step, and the command is visible before it runs. In `-p` (all earlier runs) the server ran with no approval.
 - Not tested: the text of the interactive approval prompt (needs a terminal and a login).
+
+## `.mcp.json` above the start folder, re-run on 2.1.348 (15 Dec ~23:04Z, n=2)
+
+2.1.348 (npm `latest`, published 15 Dec 17:10Z): runs 16, 18, 19 and 20 gave the same markers as 2.1.283 and 2.1.347. Two folders up past
+a nested git root 2/2, in `$HOME` 2/2, one folder above `$HOME` 2/2; `--setting-sources user` 0/2, `--strict-mcp-config` 0/2,
+`--bare` 0/2, `disableAllHooks` 2/2 (does not stop it); controls 0/2. Raw: RESULT-2026-12-15-2.1.348-walk.txt.

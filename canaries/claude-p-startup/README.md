@@ -240,6 +240,22 @@ Prediction committed first (7fe4cc5). Throwaway `HOME`, git repo `~/proj`, start
 - Twentieth run (09:17Z, prediction 8c8af32, 4/4 right): `--bare` also kept it out (0/2). `--settings
   '{"disableAllHooks":true}'` did not (2/2): turning hooks off is not an MCP control. Control with no `.mcp.json`: 0/2.
 
+
+## Re-run on 2.1.347, 15 Dec 12:30Z
+
+The runs above were on 2.1.283 (see Limits), released on npm on 25 Sep. On 15 Dec npm's `latest` tag was 2.1.347 (`stable` 2.1.345), 56
+published versions later (npm registry version list).
+We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the same scripts. Raw output: RESULT-2026-12-15-2.1.347.txt.
+- `run.sh` (n=1 per cell): all 24 markers (hook, mcp, apikey, env x six flag sets) same as 2.1.283. `--setting-sources user` kept all four out; `--bare` kept hook, mcp and apikey out but not env; `disableAllHooks` stopped only the hook. One difference in output, not markers: each apikey cell where the helper ran ended at the 90-second timeout with no output (2.1.283 answered with the helper's key accepted or not; here there was no login and no proxy).
+- Sixteenth and eighteenth runs (`.mcp.json` above the start folder, n=2): same as 2.1.283. One folder up 2/2, three folders up past a
+  nested git root 2/2, in `$HOME` 2/2, one folder above `$HOME` 2/2, controls 0/2.
+- Nineteenth and twentieth runs (fixes, n=2): same. `--setting-sources user`, `--strict-mcp-config` and `--bare` each 0/2;
+  no flags 2/2; `disableAllHooks` 2/2 (does not stop it).
+- Tenth run (repo slash command, `run-k-cmd.sh` cells, n=2), twelfth run (committed `settings.local.json`, n=2) and fourteenth
+  run (`settings.json` from the start folder only, n=2): every cell matched 2.1.283.
+Not re-run on 2.1.347: the cloud/telemetry helpers (`awsAuthRefresh`, `awsCredentialExport`, `otelHeadersHelper`,
+`gcpAuthRefresh`) and the `PreToolUse` run (it needs a working login for its tool-call half).
+
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.
 - Never with a working login. Both paths fired before auth failed, which is the point, but a logged-in run

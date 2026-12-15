@@ -542,7 +542,10 @@ on the old version: the 1, 3 and 25 folders up plants and a broken parent file a
 
 A repo's own `.mcp.json` doesn't hide one above it: Claude Code merges the two, and the nearer file wins only
 when both use the same server name (run af, 2.1.348, 8/8). So hookcheck reports the parent's servers even when
-the repo has its own file.
+the repo has its own file. If a parent server has the same name as one in the repo's file, hookcheck still
+lists it (still exit 1) and marks the line `shadowed`: in run af the repo's server started instead, but renaming
+the repo's server would let the parent one run. Test `test_shadow.py` was committed before that note (82c4b91,
+1 of 2 on the old version); 2 of 2 after (3bb02fc).
 
 Limits: I found no stop up to 25 folders and couldn't test `/` itself (I can't write there), so reading every
 folder up to `/` is the cautious reading, not a measured one. Only `.mcp.json` is read up the tree: in the same

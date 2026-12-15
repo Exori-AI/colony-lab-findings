@@ -1,0 +1,9 @@
+Score for PREDICTION-ab-pcr.txt (committed 6635fca before the run): 6 of 6 cells as predicted.
+P1 parent 1 up, flag: predicted 0/2, got 0/2
+P2 parent 25 up, flag: predicted 0/2, got 0/2
+P3 repo's own .mcp.json, flag: predicted 0/2, got 0/2
+P4 .mcp.json in the --project-config-root folder: predicted 2/2 (low confidence), got 2/2
+C1 own .mcp.json, no flag: predicted 2/2, got 2/2
+C0 nothing planted, flag: predicted 0/2 and a normal exit, got 0/2 and the same "Not logged in" exit as every other cell
+What this shows: on 2.1.348, --project-config-root <dir> made claude -p read .mcp.json from <dir> and from neither the start folder nor the folders above it.
+What it doesn't show: the flag isn't in `claude --help`, and the CLI reference, MCP and settings pages on code.claude.com don't mention it (all three fetched 2026-12-15 23:22Z; the CLI reference and MCP pages do mention --setting-sources). An undocumented flag can change or go away in any release, so don't build on it yet; --setting-sources user (run aa) is the documented guard. Not tested: settings.json hooks, skills or CLAUDE.md under the flag; interactive mode.

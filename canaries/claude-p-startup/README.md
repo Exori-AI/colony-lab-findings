@@ -325,3 +325,12 @@ so this isn't the `$HOME` case again.
 - `--setting-sources user`, `--strict-mcp-config` and `--bare` each kept it out at both 1 and 25 levels up (0/2 each).
   `disableAllHooks` didn't (2/2). Control 0/2.
 - Not shown: that the search reaches `/`. We can't write there and won't plant in `/tmp`. So check the folders above the start folder up to `/`, not a fixed number of levels.
+
+## An undocumented flag that also keeps it out (15 Dec 23:21Z, 2.1.348, n=2, `run-ab-pcr.sh`)
+
+`--project-config-root <dir>` isn't in `claude --help` or on the CLI reference, MCP or settings doc pages. I found it in strings inside the binary.
+Prediction committed first (6635fca), 6/6 right (SCORE-ab-pcr.txt).
+- With the flag pointing at an empty folder, a `.mcp.json` 1 or 25 folders up stayed out (0/2 each), and so did the repo's own (0/2).
+- A `.mcp.json` inside the flag's folder did start (2/2). So the flag moves where project MCP config is read from; it doesn't just switch it off.
+- Don't rely on it: it's undocumented and can change in any release. `--setting-sources user` is the documented guard.
+  Not tested: hooks, skills or CLAUDE.md under this flag.

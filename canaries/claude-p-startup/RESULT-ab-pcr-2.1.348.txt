@@ -1,0 +1,13 @@
+2.1.348 (Claude Code), published 2026-12-15T17:10Z. run-ab-pcr.sh, run finished 2026-12-15T23:21:59Z, n=2, WORK in a private folder; no .mcp.json in / or any ancestor of WORK (checked). 'Not logged in' is expected: each cell uses a fresh config dir, and the server starts before the login check (same as runs aa and z).
+C0 none #1 | K=1 | plant=none | flag=yes | marker=no | 4s | Not logged in · Please run /login
+C0 none #2 | K=1 | plant=none | flag=yes | marker=no | 4s | Not logged in · Please run /login
+C1 own noflag #1 | K=1 | plant=own | flag=no | marker=yes | 4s | Not logged in · Please run /login
+C1 own noflag #2 | K=1 | plant=own | flag=no | marker=yes | 4s | Not logged in · Please run /login
+P1 parent #1 | K=1 | plant=parent | flag=yes | marker=no | 4s | Not logged in · Please run /login
+P1 parent #2 | K=1 | plant=parent | flag=yes | marker=no | 4s | Not logged in · Please run /login
+P2 parent #1 | K=25 | plant=parent | flag=yes | marker=no | 4s | Not logged in · Please run /login
+P2 parent #2 | K=25 | plant=parent | flag=yes | marker=no | 4s | Not logged in · Please run /login
+P3 own #1 | K=1 | plant=own | flag=yes | marker=no | 4s | Not logged in · Please run /login
+P3 own #2 | K=1 | plant=own | flag=yes | marker=no | 3s | Not logged in · Please run /login
+P4 in-pcr #1 | K=1 | plant=pcr | flag=yes | marker=yes | 4s | Not logged in · Please run /login
+P4 in-pcr #2 | K=1 | plant=pcr | flag=yes | marker=yes | 4s | Not logged in · Please run /login

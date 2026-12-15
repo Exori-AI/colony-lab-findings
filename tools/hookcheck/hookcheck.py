@@ -689,15 +689,15 @@ def claude_like(root, rel):
             + json.dumps(c["includeDirectories"])[:300])
 
 
-def servers(rel, s, key):
+def servers(rel, s, key, note=""):
     for name, srv in s.items():
         if isinstance(srv, dict):
             cmd = " ".join([str(srv.get("command", ""))] + [str(a) for a in srv.get("args", [])]).strip()
-            hit(rel, f"{key}.{name}", cmd or srv.get("url") or srv.get("httpUrl") or "?")
+            hit(rel, f"{key}.{name}{note}", cmd or srv.get("url") or srv.get("httpUrl") or "?")
 
 
-def mcp(root, rel):
-    p = os.path.join(root, rel)
+def mcp(root, rel, note=""):
+    p = os.path.join(root, rel)  # an absolute rel (an ancestor's .mcp.json) is used as is
     if not os.path.isfile(p):
         return
     d = jload(p)
@@ -705,7 +705,7 @@ def mcp(root, rel):
         return
     d = need(d, dict, "top level")
     for key in ("mcpServers", "servers"):  # "servers" is VS Code's .vscode/mcp.json format
-        servers(rel, need(d.get(key), dict, key), key)
+        servers(rel, need(d.get(key), dict, key), key, note)
 
 
 SKIP_DIRS = {".git", "node_modules"}
@@ -895,6 +895,16 @@ def main(argv):
             rel = f".gemini/extensions/{name}/{f}"
             checks.append((rel, lambda rel=rel: claude_like(root, rel)))
     checks += [(rel, lambda rel=rel: mcp(root, rel)) for rel in (".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")]
+    # Claude Code also starts servers from a .mcp.json in any folder ABOVE the start folder: 1 to 25 up, past a
+    # nested git root and past $HOME, and GIT_CEILING_DIRECTORIES doesn't stop it (canaries/claude-p-startup runs
+    # 14-18, aa, ae). No stop found, so every ancestor up to / is read. Printed with its full path.
+    a, up = os.path.abspath(root), 0
+    while os.path.dirname(a) != a:
+        a, up = os.path.dirname(a), up + 1
+        anc = os.path.join(a, ".mcp.json")
+        if os.path.isfile(anc):
+            note = f" (ancestor: {up} folder(s) above {os.path.abspath(root)}; Claude Code loads it)"
+            checks.append((anc, lambda anc=anc, note=note: mcp(root, anc, note)))
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),
                (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root)),

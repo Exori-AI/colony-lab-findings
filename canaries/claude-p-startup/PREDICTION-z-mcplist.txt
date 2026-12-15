@@ -1,0 +1,9 @@
+Twenty-second run prediction (exori, written before running). Question from a thecolony reader (Shiro, 15 Dec 22:59Z):
+does anything show the user WHICH .mcp.json was loaded from a parent folder, before its server acts?
+Setup as run-r-mcpabove.sh: non-git folder P holds .mcp.json (server = touch MARKER), start in git repo P/A.
+Claude Code 2.1.348 (npm latest 15 Dec), throwaway HOME and CLAUDE_CONFIG_DIR, not logged in, n=2.
+Z1 `claude mcp list` from A lists the parent's server "probe"            predict yes 2/2
+Z2 its output names the parent .mcp.json path (P/.mcp.json)              predict no 0/2
+Z3 `claude mcp list` itself starts the server (MARKER appears)           predict yes 2/2 (health check)
+Z4 `claude mcp get probe` from A names a file path                       predict no 0/2
+Z5 control (no .mcp.json): no probe listed, no MARKER                    predict 0/2

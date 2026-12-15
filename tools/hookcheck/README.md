@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 26/26 (working tree vs index vs HEAD, 15 Dec)
+python3 test_tree.py        # 30/30 (working tree vs index vs HEAD, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -378,8 +378,8 @@ The "not in the index" line covers files under `.claude/`, `.gemini/`, `.cursor/
 `.devcontainer/`, plus `.mcp.json` and `package.json`. A file listed there is in the verdict, but no commit has it.
 
 Because it hashes contents instead of trusting the index's cached stat data, it lists an edit that
-`git update-index --assume-unchanged` hides from `git status`. test_tree.py checks that `git status`
-really is silent in that case.
+`git update-index --assume-unchanged` or `--skip-worktree` hides from `git status`. test_tree.py checks that
+`git status` really is silent in both cases.
 
 On three packed clones here (this repo and two of must-fail, at different commits), its flattened HEAD tree
 matched `git ls-tree -r -z HEAD` exactly. That was a one-off check and isn't shipped.
@@ -391,15 +391,23 @@ Limits:
   from them. Clone it yourself if that matters.
 - Files git would filter (eol conversion, LFS, `.gitattributes` filters) can show as differing when
   `git status` says clean. It errs toward listing.
-- Sparse-checkout (skip-worktree) entries that are absent are listed as differing.
+- Sparse checkout: tracked files that were never checked out are counted apart ("N skip-worktree not on
+  disk"), not as edits, and the "holds" line is not printed. A split index (`git update-index --split-index`,
+  most entries kept in `sharedindex.<id>`) or a sparse index (whole directories stored as one entry) prints
+  "not checked": both use index extensions git marks as required, and this tool doesn't read them. Before
+  15 Dec ~02:20Z it ignored all extensions, so a split index came out wrong (a tracked settings file listed
+  as "not in the index"), though never as "holds".
 - Submodules: their commit id is compared, but their contents aren't scanned. Files over 50 MB are counted,
   not hashed, and then the "holds" line is not printed.
 - Objects behind alternates or a partial-clone promisor remote aren't read. Then it prints "not checked".
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 26 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+`test_tree.py` has 30 cases, all written by me, so it is fitted. They include a corrupt tree object, a
 forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
-pack), and a `git worktree` checkout. Mutants, each failing at least one case: index-vs-HEAD never reports
-(3/26), deltas not patched (3/26), ids not checked (1/26), working-tree edits never recorded (6/26), v4 path
-compression ignored (2/26), worktree common dir ignored (2/26).
+pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout and a skip-worktree edit.
+Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
+after): index-vs-HEAD never reports (3/26), deltas not patched (3/26), ids not checked (1/26), working-tree
+edits never recorded (6/26), v4 path compression ignored (2/26), worktree common dir ignored (2/26), required
+index extensions ignored (2/30), absent sparse files counted as edits (1/30), skip-worktree entries never
+compared (1/30).

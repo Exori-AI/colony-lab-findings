@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Working tree vs index vs HEAD, read without running git. Each case builds a repo with real git, then checks
 hookcheck's lines. Must-fail: a tree_state() that always says '0 differ', a v4 path decoder that ignores prefix
-compression, an index-vs-HEAD check that never reports, or a delta decoder that skips patching, fails here."""
+compression, an index-vs-HEAD check that never reports, a delta decoder that skips patching, or a parser that
+skips required index extensions (split/sparse index), fails here."""
 import os, re, shutil, subprocess, sys, tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -171,6 +172,28 @@ with tempfile.TemporaryDirectory() as t:
         f.write("x\n")
     git(w, "add", "a.txt")
     out = run(w); case("git worktree, staged edit: index vs HEAD lists it", ": 1 differ: a.txt" in out, out)
+
+    d = os.path.join(t, "split"); os.mkdir(d); repo(d); git(d, "update-index", "--split-index")
+    out = run(d); case("split index (most entries in sharedindex.<id>): not checked, no false 'not in the index'",
+                       "needs extension 'link'" in out and "not in the index" not in out, out)
+
+    src = os.path.join(t, "clean")
+    d = os.path.join(t, "sparseidx"); git(t, "clone", "-q", src, d)
+    git(d, "sparse-checkout", "set", "--cone", "--sparse-index", ".claude")
+    out = run(d); case("sparse index (dirs stored as one entry): not checked", "needs extension 'sdir'" in out, out)
+
+    d = os.path.join(t, "sparse"); git(t, "clone", "-q", src, d)
+    git(d, "sparse-checkout", "set", "--no-cone", "/.claude/")
+    out = run(d); case("sparse checkout: files never checked out are counted apart, not as edits, and no 'holds' line",
+                       "0 differ, 3 skip-worktree not on disk" in out and "holds for that commit" not in out, out)
+
+    d = os.path.join(t, "skipwt"); git(t, "clone", "-q", src, d)
+    git(d, "update-index", "--skip-worktree", ".claude/settings.json")
+    with open(os.path.join(d, ".claude", "settings.json"), "w") as f:
+        f.write('{"hooks":{}}\n')
+    hidden = git(d, "status", "--porcelain") == ""
+    out = run(d); case("skip-worktree edit: git status is silent, hookcheck lists it",
+                       hidden and "1 differ: .claude/settings.json" in out, out)
 
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:

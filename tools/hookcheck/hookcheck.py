@@ -81,7 +81,8 @@ CONFIG_FILES = (".mcp.json", "package.json")
 
 
 def index_entries(g):
-    """Parse .git/index (versions 2-4) as bytes: {path: (mode, hex hash)} for stage-0 entries. Never runs git.
+    """Parse .git/index (versions 2-4) as bytes: ({path: (mode, hex hash)} for stage-0 entries, set of paths
+    marked skip-worktree). Never runs git.
     Raises Shape on anything it doesn't understand, so an odd index reads as unchecked, not as clean."""
     with open(os.path.join(g, "index"), "rb") as f:
         b = f.read()
@@ -92,7 +93,7 @@ def index_entries(g):
     ver, n = int.from_bytes(b[4:8], "big"), int.from_bytes(b[8:12], "big")
     if ver not in (2, 3, 4):
         raise Shape(f"index version {ver}")
-    out, i, prev = {}, 12, b""
+    out, sw, i, prev = {}, set(), 12, b""
     for _ in range(n):
         start = i
         mode = int.from_bytes(b[i + 24:i + 28], "big")
@@ -123,7 +124,19 @@ def index_entries(g):
         if (flags >> 12) & 3 or ext & 0x2000:  # merge-conflict stages, intent-to-add: no blob to compare
             continue
         out[path.decode("utf-8", "replace")] = (mode, h)
-    return out
+        if ext & 0x4000:  # skip-worktree: sparse checkout, or set by hand (then git status ignores edits)
+            sw.add(path.decode("utf-8", "replace"))
+    # Extensions follow the entries, then the trailing hash. Git's rule: a signature starting A-Z is optional
+    # (cache tree, untracked cache...); any other is required to read the index right. 'link' (split index:
+    # most entries live in sharedindex.<id>) and 'sdir' (sparse index: whole dirs stored as one entry) are such.
+    while i + 8 <= len(b) - hlen:
+        sig, size = b[i:i + 4], int.from_bytes(b[i + 4:i + 8], "big")
+        if not 65 <= sig[0] <= 90:
+            raise Shape(f"index needs extension {sig.decode('ascii', 'replace')!r}, which this tool doesn't read")
+        i += 8 + size
+    if i != len(b) - hlen:
+        raise Shape("index extensions don't end at the trailing hash")
+    return out, sw
 
 
 class Objects:
@@ -293,14 +306,14 @@ def tree_state(root):
         g = git_dir(root)
         if not os.path.isfile(os.path.join(g, "index")):
             return ["working tree vs index: no index (not checked)"]
-        ents = index_entries(g)
+        ents, sw = index_entries(g)
     except (OSError, IndexError, ValueError, Shape) as e:
         if isinstance(e, OSError) and not os.path.exists(os.path.join(root, ".git")):
             return ["working tree vs index: no index (not checked)"]
         return [f"working tree vs index: index unreadable ({type(e).__name__}: {e}); not checked"]
     real = os.path.realpath(root)
     hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
-    differ, skipped = [], 0
+    differ, skipped, absent = [], 0, []
     for rel, (mode, h) in sorted(ents.items()):
         p = os.path.join(root, rel)
         kind = mode >> 12
@@ -320,10 +333,13 @@ def tree_state(root):
                     data = f.read()
         except OSError:
             data = None
+        if data is None and rel in sw and not os.path.lexists(p):
+            absent.append(rel); continue  # never checked out, so nothing on disk to run; HEAD check still covers it
         if data is None or hfn(b"blob %d\0" % len(data) + data).hexdigest() != h:
             differ.append(rel)
     lines = [f"working tree vs index: {len(ents)} tracked, {len(differ)} differ"
              + (f", {skipped} over 50 MB not hashed" if skipped else "")
+             + (f", {len(absent)} skip-worktree not on disk" if absent else "")
              + (": " + ", ".join(differ[:8]) + (" ..." if len(differ) > 8 else "") if differ else "")
 ]
     head = ""
@@ -336,7 +352,7 @@ def tree_state(root):
             staged = sorted(p for p in set(tree) | set(ents) if tree.get(p) != ents.get(p))
             lines.append(f"index vs HEAD {sha[:12]}: {len(staged)} differ"
                          + (": " + ", ".join(staged[:8]) + (" ..." if len(staged) > 8 else "") if staged else ""))
-            head = sha if not staged and not differ and not skipped else ""
+            head = sha if not staged and not differ and not skipped and not absent else ""
     except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
         lines.append(f"index vs HEAD: not checked ({type(e).__name__}: {e})")
     untracked = []

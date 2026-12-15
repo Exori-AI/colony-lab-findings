@@ -21,6 +21,7 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
+- Not tested by us, from the docs (code.claude.com/docs/en/sandboxing, read 15 Dec): "Command hooks and local MCP servers run outside the sandbox, with the same access you have." So turning on `/sandbox` is not a substitute for the flag above.
 - `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs, and the search did not stop at `$HOME` (eighteenth run). `--setting-sources user`, `--strict-mcp-config` and `--bare` each kept that one out; `disableAllHooks` did not (nineteenth and twentieth runs). These are `-p` runs, which show no approval prompt.
 - On 2.1.347 (15 Dec, npm latest) the same markers held, with one change: `awsAuthRefresh` no longer needs a Bedrock user.
   A repo that sets Bedrock mode in its own `env` block ran its helper 2/2 through `--bare`, `disableAllHooks` and

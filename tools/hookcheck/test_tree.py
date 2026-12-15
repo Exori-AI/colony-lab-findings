@@ -275,6 +275,14 @@ with tempfile.TemporaryDirectory() as t:
         f.write(bad)
     rc, out = kscan(d); case("known-bad content in an untracked config file: named",
                              "KNOWN-BAD  .cursor/rules/setup.mdc  (untracked)" in out, out)
+    os.makedirs(os.path.join(d, ".github"))
+    with open(os.path.join(d, ".github", "setup.js"), "wb") as f:
+        f.write(b"//" + b"x" * (1 << 20))
+    rc, out = kscan(d); case("a .github/setup.js over 1 MB (AIR's loader sign): named",
+                             "KNOWN-BAD  .github/setup.js  (disk)" in out, out)
+    with open(os.path.join(d, ".github", "setup.js"), "wb") as f:
+        f.write(b"module.exports = {}\n")
+    rc, out = kscan(d); case("a small .github/setup.js: not named", ".github/setup.js  (disk)" not in out, out)
 
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
     with open(os.path.join(d, "a.txt"), "w") as f:

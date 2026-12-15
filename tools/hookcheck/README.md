@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 41/41 (working tree vs index vs HEAD, known-bad blobs, 15 Dec)
+python3 test_tree.py        # 43/43 (working tree vs index vs HEAD, known-bad blobs, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -415,7 +415,7 @@ Limits:
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 41 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+`test_tree.py` has 43 cases, all written by me, so it is fitted. They include a corrupt tree object, a
 forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
 pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout, a skip-worktree edit and a 60 MB file edited in its last byte, Git LFS pointers and an `eol=crlf` checkout.
 Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
@@ -433,8 +433,11 @@ now compares every id in HEAD's tree and the index, and the content of untracked
 five ids in that table (action.yml, prep/index.js, the .claude/.gemini settings.json, .cursor/rules/setup.mdc,
 .vscode/tasks.json). A match prints `KNOWN-BAD <path> (HEAD|index|untracked)` and exits 1.
 
-Limits: it only knows those five exact files. The `.github/setup.js` loader is a different blob in every
-account, so it can't be matched this way; a planted file changed by one byte isn't matched either (the
+The `.github/setup.js` loader is a different blob in every account, so no id matches it. AIR's detection
+list names "a .github/setup.js larger than 1 MB" as a sign, so a `.github/setup.js` over 1 MB on disk prints
+`KNOWN-BAD .github/setup.js (disk)` too (2 more cases; mutants never-flag and always-flag fail 1/43 each).
+
+Limits: beyond that size sign it only knows those five exact files, so a planted file changed by one byte isn't matched (the
 hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB
 aren't matched (only their first 1 MB is read). The real blobs aren't published, so the 5 test cases put a stand-in file's id into the table;
 the five real ids were copied from the post's HTML and are only checked for shape. Mutants: HEAD ids never

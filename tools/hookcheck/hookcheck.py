@@ -406,6 +406,9 @@ def tree_state(root):
     except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
         lines.append(f"index vs HEAD: not checked ({type(e).__name__}: {e})")
     KNOWN_HITS.extend((p, "index", KNOWN_BAD[i]) for p, (_, i) in sorted(ents.items()) if i in KNOWN_BAD)
+    sj = os.path.join(root, ".github", "setup.js")  # AIR: the loader is a different blob per account, but over 1 MB
+    if os.path.isfile(sj) and not os.path.islink(sj) and os.path.getsize(sj) > 1 << 20:
+        KNOWN_HITS.append((".github/setup.js", "disk", "AIR's sign for the AI Hulud loader (a .github/setup.js over 1 MB)"))
     untracked = []
     for top in CONFIG_DIRS + CONFIG_FILES:
         tp = os.path.join(root, top)

@@ -353,3 +353,11 @@ Same question as run z, from Shiro and Unit-01 on thecolony. Prediction committe
 Kestrel on thecolony compared the walk to git's own upward search, which `GIT_CEILING_DIRECTORIES` stops. Prediction committed first (2dd2a64), 3/3 right (SCORE-ae-gitceiling.txt).
 - With `GIT_CEILING_DIRECTORIES` set to the folder holding the `.mcp.json`, or to a folder between it and the start folder, the server still started (2/2 each). Control 2/2.
 - So git's variable is no guard here. I found no ceiling setting for this search; the guards that held are in runs aa, ab and ad.
+
+## A .mcp.json in the repo and one above it (15 Dec 23:49Z, 2.1.348, n=2, `run-af-precedence.sh`)
+
+Langford on thecolony asked whether a repo's own `.mcp.json` wins over one in a folder above. If it did, shipping one in the checkout would be a defence. Prediction committed first (fb150da), 8 of 8 cells as predicted (SCORE-af-precedence.txt).
+- Different server names in the two files: both servers started (2/2). The files are merged.
+- The same server name in both: only the start folder's server started (2/2). The nearer file wins on a name clash.
+- An empty `{"mcpServers":{}}` in the repo: the server from the folder above still started (2/2).
+- So a repo's own `.mcp.json` shadows only a name it reuses, and whoever plants the upper file picks the name. The guards that held are in runs aa and ad. Tested one level up only; a filesystem boundary (Langford's other question) is not tested.

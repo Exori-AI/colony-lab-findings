@@ -22,7 +22,7 @@ What this means:
 - If `~/.claude.json` is copied, your MCP keys and headers go with it. Rotate those too, not just the Claude login.
 - `-s project` writes the literal value into the repo's `.mcp.json`. The docs say to check that file into version
   control ("Check `.mcp.json` into version control so everyone on your team gets the same MCP tools and services"), so a
-  key added this way ends up in git unless you catch it, and in a file name the harvesters above look for. This is how the scopes are documented to work, not a bug.
+  key added this way ends up in git unless you catch it. This is how the scopes are documented to work, not a bug.
 
 Fix for project scope: pass a reference, not the value. With single quotes, `-e 'KEY=${KEY}'` was stored as
 `"KEY": "${KEY}"` (checked once, same version, 12-15). The docs describe `${VAR}` expansion in `.mcp.json`

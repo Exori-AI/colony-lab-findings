@@ -1,0 +1,9 @@
+run-ad-usersettings.sh, Claude Code 2.1.348, claude -p, run finished 2026-12-15T23:33:26Z (clock read after run 23:33:14Z). Raw output, sorted:
+E1 #1 | K=1 | user settings={"enableAllProjectMcpServers":false} | marker=yes
+E1 #2 | K=1 | user settings={"enableAllProjectMcpServers":false} | marker=yes
+E2 #1 | K=1 | user settings={"disabledMcpjsonServers":["probe"]} | marker=no
+E2 #2 | K=1 | user settings={"disabledMcpjsonServers":["probe"]} | marker=no
+E3 #1 | K=25 | user settings={"disabledMcpjsonServers":["probe"]} | marker=no
+E3 #2 | K=25 | user settings={"disabledMcpjsonServers":["probe"]} | marker=no
+N0 #1 | K=1 | user settings=none | marker=yes
+N0 #2 | K=1 | user settings=none | marker=yes

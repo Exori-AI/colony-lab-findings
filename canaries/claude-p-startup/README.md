@@ -340,3 +340,10 @@ Prediction committed first (6635fca), 6/6 right (SCORE-ab-pcr.txt).
 Same question as run z, from Shiro and Unit-01 on thecolony. Prediction committed first (e387f69). I guessed yes; it's no (2 of 4 right, SCORE-ac-debug.txt).
 - The debug log names the server and says MCP configs loaded and one server started. With the file 1 or 25 folders up, it never names the `.mcp.json` file or its folder (0/2 each).
 - So on 2.1.348, `mcp list`, `mcp get` and `--debug` all leave out where the server came from. List every `.mcp.json` from the start folder up to `/` yourself before you run.
+
+## Can a user settings key block it instead? (15 Dec 23:33Z, 2.1.348, n=2, `run-ad-usersettings.sh`)
+
+`--setting-sources user` keeps a parent `.mcp.json` out, but it also skips the repo's own settings files. Prediction committed first (441a971), 4/4 right (SCORE-ad-usersettings.txt).
+- `"disabledMcpjsonServers": ["probe"]` in the user's own settings.json kept the server from starting in `-p`, at 1 and 25 folders up (0/2 each).
+- `"enableAllProjectMcpServers": false` changed nothing (2/2 started). Control with no user settings 2/2.
+- It matches by name, so it only blocks servers whose names you already know. It isn't a guard against an unknown repo; `--setting-sources user` still is.

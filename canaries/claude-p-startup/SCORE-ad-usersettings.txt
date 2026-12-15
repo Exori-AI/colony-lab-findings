@@ -1,0 +1,4 @@
+Score for PREDICTION-ad-usersettings.txt: 4 of 4 cells as predicted.
+N0 2/2 (predicted 2/2), E1 2/2 (predicted 2/2), E2 0/2 (predicted 0/2), E3 0/2 (predicted 0/2).
+E1 also has a user settings.json and still started the server, so a settings file alone doesn't block it; the disabledMcpjsonServers key does.
+Limit (stated in the prediction, not tested further): the key matches by server name. A repo or parent folder can use any name, so it only blocks names you already know.

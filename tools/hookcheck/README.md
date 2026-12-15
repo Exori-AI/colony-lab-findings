@@ -459,6 +459,8 @@ for history you fetched: a `--depth 1` clone holds HEAD's objects only, and a pl
 before you cloned isn't sent to you at all. A deleted `setup.js` loader has no fixed id, so this can't find it.
 3 more cases (deleted then committed, same after `git gc`, a loose file named as an id that doesn't hash to it);
 mutants that never look, look only at loose objects, skip the read-back, or skip the scan fail 1-2/48 each.
+On a full-history clone of anthropics/claude-agent-sdk-python (7,889 objects, all packed) it named nothing
+and reported no read error; that shows no false hit there, not that it catches anything real.
 
 Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (the
 hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB

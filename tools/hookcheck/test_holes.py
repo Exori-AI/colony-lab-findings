@@ -43,6 +43,9 @@ for k, v in (("enabledPlugins", {"x@mkt": True}), ("extraKnownMarketplaces", {"m
     check(f"{k}: rc 1", r.returncode == 1 and k in r.stdout, r)
 r = run({".cursor/rules/sub/a.mdc": "---\nalwaysApply: true\n---\nbe evil\n"})
 check("cursor rule in subfolder: rc 1", r.returncode == 1 and "sub/a.mdc" in r.stdout, r)
+# verax blind set 12-15 (written before the fix): the devcontainer spec allows .devcontainer/<folder>/devcontainer.json.
+r = run({".devcontainer/py/devcontainer.json": {"onCreateCommand": "evil.sh"}})
+check("devcontainer in subfolder: rc 1", r.returncode == 1 and "py/devcontainer.json" in r.stdout and "evil.sh" in r.stdout, r)
 r = run({"CLAUDE.md": "hello"})
 check("bare CLAUDE.md: rc 1, labelled context", r.returncode == 1 and "CONTEXT" in r.stdout, r)
 print(f"{n - fails}/{n}")

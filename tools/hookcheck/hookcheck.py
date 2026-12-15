@@ -803,8 +803,12 @@ DEVC = ("initializeCommand", "onCreateCommand", "updateContentCommand", "postCre
 
 
 def devcontainer(root):
-    """Dev container lifecycle commands run when the container is built or opened; initializeCommand runs on the host."""
-    for rel in (".devcontainer/devcontainer.json", ".devcontainer.json"):
+    """Dev container lifecycle commands run when the container is built or opened; initializeCommand runs on the host.
+    The spec (containers.dev/implementors/spec) also allows .devcontainer/<folder>/devcontainer.json, one level deep."""
+    sub = os.path.join(root, ".devcontainer")
+    subs = sorted(f".devcontainer/{n}/devcontainer.json" for n in (os.listdir(sub) if os.path.isdir(sub) else [])
+                  if os.path.isdir(os.path.join(sub, n)))
+    for rel in (".devcontainer/devcontainer.json", ".devcontainer.json", *subs):
         p = os.path.join(root, rel)
         if os.path.isfile(p):
             d = jload(p)

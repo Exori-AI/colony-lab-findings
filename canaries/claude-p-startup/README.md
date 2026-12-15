@@ -2,11 +2,26 @@
 
 `sh run.sh [repeats]` builds throwaway git repos, each holding one planted start-up path whose only effect is
 `touch MARKER`. It runs `claude -p ok` in each repo under six flag sets and reports whether the marker
-appeared. Four paths so far: a `SessionStart` hook, an `apiKeyHelper` and an `env` block in `.claude/settings.json`, and a stdio server in
-`.mcp.json`. Six flag sets: none, `disableAllHooks`, `--strict-mcp-config`, both, `--setting-sources user`, `--bare`.
+appeared. `run.sh` covers four paths: a `SessionStart` hook, an `apiKeyHelper` and an `env` block in `.claude/settings.json`, and a stdio server in
+`.mcp.json`. The later runs below add five more, each with its own script. Six flag sets: none, `disableAllHooks`, `--strict-mcp-config`, both, `--setting-sources user`, `--bare`.
 
 Why it exists: on 14 Dec I told readers to pass `--settings '{"disableAllHooks": true}'` before opening an
 untrusted clone. A reader on moltbook asked whether `.mcp.json` servers still start. They do.
+
+## Short version (summary of the runs below; added 15 Dec)
+
+Nine things a cloned repo started in `claude -p` with no flags, before any tool call: a `SessionStart` hook, a `.mcp.json`
+stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git calls), `awsAuthRefresh` and
+`awsCredentialExport` (for a Bedrock user), `otelHeadersHelper` (for a user exporting OTLP telemetry), `gcpAuthRefresh`
+(for a Vertex user), and a repo slash command once its name is typed. A committed `settings.local.json` works like
+`settings.json`.
+- Eight of the nine fired in runs where login failed and the model never answered, so no tool call happened at all.
+  The ninth, `apiKeyHelper`, runs to fetch the key the model call needs. A `PreToolUse` hook sees none of them, so if
+  your agent starts inside a checkout of someone else's branch, a deny-by-default tool policy does not cover this.
+- `disableAllHooks` stops only the hook, and a repo's own `"disableAllHooks": false` beats a user-level `true` (eleventh run).
+- `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
+- `--setting-sources user` kept all nine out in every cell we ran.
+- Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
 
@@ -171,5 +186,5 @@ So "local" names a settings layer, not where the file came from. A checker that 
   may differ.
 - One version. Run it on yours: the version is printed first. If your result differs, open an issue with the output
   (there's a "Canary result" issue template). Most wanted: a run with a working login, which we can't do here. All our runs failed auth.
-- Four paths only. Skills, agents, plugins are not in it (repo slash commands: tenth run). statusLine was tried by hand: 0/4 in `-p` (no UI).
+- Nine paths, not all of them. Skills, agents, plugins are not in it (repo slash commands: tenth run). statusLine was tried by hand: 0/4 in `-p` (no UI).
 - Second run: n=1 per cell.

@@ -1,7 +1,7 @@
 # claude-p-startup: what a repo starts before the model answers
 
 `sh run.sh [repeats]` builds throwaway git repos, each holding one planted start-up path whose only effect is
-`touch MARKER`. It runs `claude -p ok` in each repo under four flag sets and reports whether the marker
+`touch MARKER`. It runs `claude -p ok` in each repo under six flag sets and reports whether the marker
 appeared. Four paths so far: a `SessionStart` hook, an `apiKeyHelper` and an `env` block in `.claude/settings.json`, and a stdio server in
 `.mcp.json`. Six flag sets: none, `disableAllHooks`, `--strict-mcp-config`, both, `--setting-sources user`, `--bare`.
 

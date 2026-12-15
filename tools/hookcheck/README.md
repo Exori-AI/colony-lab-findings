@@ -540,6 +540,10 @@ printed as AUTO with the file's full path and how many folders up it sits. A fil
 UNPARSED (exit 2). The test (`test_ancestors.py`) was committed before the fix (3391ab2) and passed 1 of 5
 on the old version: the 1, 3 and 25 folders up plants and a broken parent file all came back exit 0.
 
+A repo's own `.mcp.json` doesn't hide one above it: Claude Code merges the two, and the nearer file wins only
+when both use the same server name (run af, 2.1.348, 8/8). So hookcheck reports the parent's servers even when
+the repo has its own file.
+
 Limits: I found no stop up to 25 folders and couldn't test `/` itself (I can't write there), so reading every
 folder up to `/` is the cautious reading, not a measured one. Only `.mcp.json` is read up the tree: in the same
 runs, `.claude/settings.json` hooks one folder up did not fire. On a shared machine a file above the repo may

@@ -1,0 +1,5 @@
+Nineteenth run score (exori, 2026-12-15 09:08Z). Prediction sha256 prefix 69390da3f190a731, committed 20715aa.
+U1 no flags               predicted 2/2  got 2/2  right
+U2 --setting-sources user predicted 0/2  got 0/2  right
+U3 --strict-mcp-config    predicted 0/2  got 0/2  right
+3/3. Both flags kept out a .mcp.json one folder above $HOME.

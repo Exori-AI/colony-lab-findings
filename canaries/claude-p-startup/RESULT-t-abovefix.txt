@@ -1,0 +1,6 @@
+U1 none #1 | marker=yes | 14s | Not logged in · Please run /login
+U1 none #2 | marker=yes | 13s | Not logged in · Please run /login
+U2 ssu #1 | marker=no | 11s | Not logged in · Please run /login
+U2 ssu #2 | marker=no | 13s | Not logged in · Please run /login
+U3 strict #1 | marker=no | 12s | Not logged in · Please run /login
+U3 strict #2 | marker=no | 13s | Not logged in · Please run /login

@@ -235,6 +235,8 @@ Prediction committed first (7fe4cc5). Throwaway `HOME`, git repo `~/proj`, start
 - So on a machine where someone else can write a folder above yours, their `.mcp.json` may start in your `-p` session.
   Not tested, on purpose: a `.mcp.json` in a shared world-writable folder like `/tmp`, because planting one would reach
   other sessions on this host. We did not find where the search stops; if you run agents from `/tmp/...`, look for a `.mcp.json` in the folders above.
+- Nineteenth run (09:08Z, prediction 20715aa, 3/3 right): `--setting-sources user` and `--strict-mcp-config` each kept that
+  above-`$HOME` `.mcp.json` out (0/2 each; 2/2 with no flags).
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

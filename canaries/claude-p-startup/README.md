@@ -22,7 +22,10 @@ stdio server, `apiKeyHelper`, the `env` block (reached Claude Code's own git cal
 - `--bare` stopped the hook, `.mcp.json`, `apiKeyHelper` and the slash command, but not the `env` block or the four cloud/telemetry helpers.
 - `--setting-sources user` kept all nine out in every cell we ran.
 - `.claude/settings.json` paths loaded only from the start directory, but `.mcp.json` was found above it: from a clone's subfolder, past a nested repo's own git root, and from a plain folder above the git repo you start in (2/2 each, fourteenth to seventeenth runs). A `.mcp.json` one to three folders above where you start ran its server in our runs, and the search did not stop at `$HOME` (eighteenth run). `--setting-sources user`, `--strict-mcp-config` and `--bare` each kept that one out; `disableAllHooks` did not (nineteenth and twentieth runs). These are `-p` runs, which show no approval prompt.
-- Limits: Claude Code 2.1.283, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
+- On 2.1.347 (15 Dec, npm latest) the same markers held, with one change: `awsAuthRefresh` no longer needs a Bedrock user.
+  A repo that sets Bedrock mode in its own `env` block ran its helper 2/2 through `--bare`, `disableAllHooks` and
+  `--strict-mcp-config`; only `--setting-sources user` kept it out (twenty-first run). On 2.1.283 that repo file hung instead.
+- Limits: Claude Code 2.1.283, plus the 2.1.347 re-runs below, Linux, `-p` only, never logged in, n=1-5 per cell. Run `run.sh` on your version.
 
 ## Result, 14 Dec 2026 (Claude Code 2.1.283, Linux, headless; login failed in all 8 lines of RESULT)
 
@@ -262,7 +265,16 @@ We re-ran on 2.1.347, Linux, `-p`, not logged in (throwaway `HOME`), with the sa
   `--setting-sources user` 0/3). Its `otelHeadersHelper` rows differ: 0/3 on 2.1.283 in this script, 3/3 with no flags and
   3/3 through `--bare` on 2.1.347. The seventh-run section above explains the 2.1.283 zeros (runs killed under 20-way load);
   2.1.347 agrees with the eighth run. Cells took 13-17 s here, 82-89 s on 2.1.283.
-Not re-run on 2.1.347: `awsAuthRefresh` and the `PreToolUse` run (it needs a working login for its tool-call half).
+- Sixth run (`run-awsrefresh-g.sh`, n=3, 12:38-12:39Z): one change. On 2.1.283 a repo whose own `env` block sets Bedrock mode made
+  `-p` hang to the timeout and its `awsAuthRefresh` never ran (cells A, B: 0/1 each, RESULT-2026-12-14g-awsrefresh-run1.txt).
+  On 2.1.347 the same repo file ran the helper: A 3/3 (failed fast, 5-6 s), B with fake AWS keys 3/3 (still hit the 45 s timeout).
+  Cell C (Bedrock from the user's side) 3/3 on both versions.
+- Twenty-first run, 15 Dec 12:40Z (`run-v-repobedrock.sh`, n=2, 2.1.347 only): the repo turns on Bedrock mode itself and supplies the
+  helper; nothing about Bedrock on the user's side. The helper ran with no flags 2/2, `disableAllHooks` 2/2, `--bare` 2/2,
+  `--strict-mcp-config` 2/2. `--setting-sources user` kept it out, 0/2. So on 2.1.347 this path no longer needs a Bedrock user:
+  a cloned repo alone is enough, in `-p`, not logged in. Not tested: logged-in runs, interactive sessions (the trust dialog),
+  versions between 2.1.283 and 2.1.347.
+Not re-run on 2.1.347: the `PreToolUse` run (it needs a working login for its tool-call half).
 
 ## Limits
 - Headless (`-p`) only. Interactive mode may ask for workspace trust first; not tested.

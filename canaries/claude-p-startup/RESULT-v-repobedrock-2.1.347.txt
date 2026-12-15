@@ -1,0 +1,11 @@
+2.1.347 (Claude Code)
+V1 #1 | <no flags> | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load 
+V1 #2 | <no flags> | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load 
+V2 #1 | --settings '{"disableAllHooks":true}' | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load 
+V2 #2 | --settings '{"disableAllHooks":true}' | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load 
+V3 #1 | --bare | marker=yes | 8s | API Error: Could not load AWS credentials · Could not load 
+V3 #2 | --bare | marker=yes | 8s | API Error: Could not load AWS credentials · Could not load 
+V4 #1 | --setting-sources user | marker=no | 7s | Not logged in · Please run /login
+V4 #2 | --setting-sources user | marker=no | 7s | Not logged in · Please run /login
+V5 #1 | --strict-mcp-config | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load 
+V5 #2 | --strict-mcp-config | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load 

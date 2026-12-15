@@ -347,6 +347,8 @@ with tempfile.TemporaryDirectory() as t:
     else:
         out = run(d); case("sha256 repo clean: 0 differ and holds for HEAD",
                            "6 tracked, 0 differ" in out and "holds for that commit" in out, out)
+        case("sha256 repo: AI Hulud id and history checks say not checked",
+             "sha256 repo, not checked" in out and "commit(s) read" not in out, out)
         with open(os.path.join(d, "b.txt"), "a") as f:
             f.write("x\n")
         out = run(d); case("sha256 repo edited: 1 differ", "1 differ: b.txt" in out, out)

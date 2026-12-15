@@ -115,7 +115,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_tree.py        # 52/52 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
+python3 test_tree.py        # 53/53 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -415,7 +415,7 @@ Limits:
 - A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
 - An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
 
-`test_tree.py` has 52 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+`test_tree.py` has 53 cases, all written by me, so it is fitted. They include a corrupt tree object, a
 forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
 pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout, a skip-worktree edit and a 60 MB file edited in its last byte, Git LFS pointers and an `eol=crlf` checkout.
 Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
@@ -464,7 +464,8 @@ it met holding that blob (one still in HEAD is named on disk only). It prints ho
 mutants that never look, look only at loose objects, skip the read-back, or skip the scan fail 1-2/48 each.
 4 more for history (small loader not named, one still in HEAD named once, a deleted one named with its commit,
 a depth-1 clone says so); 6 mutants (no parent walk, never/always big, no HEAD dedupe, shallow ignored, hits
-dropped) fail 1-2/52 each.
+dropped) fail 1-2/52 each. A sha256 repo prints that these checks weren't run (AIR's ids are sha1); 1 case,
+and a mutant that stays silent fails it.
 On a full-history clone of anthropics/claude-agent-sdk-python (7,889 objects, all packed) it named nothing
 and reported no read error; the history walk read 1,020 commits, the count `git rev-list --count HEAD` gives, in 0.4 s; that shows no false hit there, not that it catches anything real.
 

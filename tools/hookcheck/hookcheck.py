@@ -466,6 +466,8 @@ def tree_state(root):
         lines.append(f"object store vs AI Hulud ids: not checked ({type(e).__name__}: {e})")
     try:  # AIR's loader has no fixed id; a deleted one still sits in history as a .github/setup.js over 1 MB
         sha = head_sha(g) if hfn is hashlib.sha1 else ""
+        if hfn is not hashlib.sha1:
+            lines.append("AI Hulud ids and loader history: sha256 repo, not checked (AIR's ids are sha1)")
         if sha:
             sp = os.path.join(Objects(g, 20).dir, "..", "shallow")
             shallow = set(rd(sp).split()) if os.path.isfile(sp) else set()

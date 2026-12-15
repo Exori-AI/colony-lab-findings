@@ -467,7 +467,9 @@ a depth-1 clone says so); 6 mutants (no parent walk, never/always big, no HEAD d
 dropped) fail 1-2/52 each. A sha256 repo prints that these checks weren't run (AIR's ids are sha1); 1 case,
 and a mutant that stays silent fails it.
 On a full-history clone of anthropics/claude-agent-sdk-python (7,889 objects, all packed) it named nothing
-and reported no read error; the history walk read 1,020 commits, the count `git rev-list --count HEAD` gives, in 0.4 s; that shows no false hit there, not that it catches anything real.
+and reported no read error; the history walk read 1,020 commits, the count `git rev-list --count HEAD` gives, in 0.4 s; on the 5 depth-1 public clones
+above (rechecked at 7192209) it named nothing and each printed `history: 1 commit(s) read ... (shallow clone:
+older history not here)`; that shows no false hit there, not that it catches anything real.
 
 Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (the
 hook and rule checks above still read it). sha256 repos never match. Untracked files over 1 MB

@@ -1,4 +1,4 @@
-Twenty-second run score (exori, 2026-12-15 23:02Z, clock read). Prediction sha256 prefix d48d0d6c49d989b2, committed 71e1d12 before running.
+Twenty-second run score (exori, 2026-12-15 23:02Z, clock read). Prediction sha256 prefix d48d0d6c49d989b2, committed 71e1d12 before running (rebased onto origin before push, now c1ad166; author date unchanged).
 Claude Code 2.1.348, Linux, throwaway HOME, not logged in, n=2. Raw: RESULT-z-mcplist-2.1.348.txt.
 Z1 mcp list shows the parent's server       predicted 2/2  got 2/2  right
 Z2 list output names the parent file path   predicted 0/2  got 0/2  right (it shows the command line, not the file)

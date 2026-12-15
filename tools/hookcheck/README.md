@@ -442,7 +442,7 @@ Two more of AIR's signs are read from disk: a file in `.github/workflows/` with 
 2 more cases; mutants that never match or match any `uses:`/any comment fail 1/45 each. None of the four
 signs fired on the 5 public clones above.
 
-First live check, 15 Dec ~02:43Z. GitHub repo search found two repos named `deploy-pipeline-action` with AIR's
+First live check, 15 Dec ~02:42Z. GitHub repo search found two repos named `deploy-pipeline-action` with AIR's
 exact description, in accounts I take to be hijacked, so I don't name them. GitHub's tree API showed one of them
 holding all five of AIR's ids, plus a 7,526,333-byte `.github/setup.js`; the other held only workflows and a
 README. On a depth-1 clone of the first, hookcheck printed 3 auto-run (two SessionStart hooks and a folder-open

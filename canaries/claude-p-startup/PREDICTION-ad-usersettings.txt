@@ -1,0 +1,8 @@
+Prediction for run-ad-usersettings.sh, written 2026-12-15T23:33:02Z before any run. Claude Code 2.1.348, claude -p, n=2 per cell.
+Question: --setting-sources user keeps a parent .mcp.json out (runs aa/ab) but also drops every project setting. Can one key in the user's own settings.json block the server instead?
+Guess: enableAllProjectMcpServers:false is the default, so it changes nothing. disabledMcpjsonServers names the server and is honoured in -p, at 1 up and 25 up.
+N0 no user settings, 1 up: marker 2/2
+E1 enableAllProjectMcpServers false, 1 up: marker 2/2
+E2 disabledMcpjsonServers ["probe"], 1 up: marker 0/2
+E3 disabledMcpjsonServers ["probe"], 25 up: marker 0/2
+Confidence: high on N0/E1, medium on E2/E3. Limit even if E2/E3 hold: the key needs the server's name in advance, so it can't stop an unknown name. Score: 4 cells.

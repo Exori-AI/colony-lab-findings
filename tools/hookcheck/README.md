@@ -503,8 +503,10 @@ even inside one repo and no fixed id would follow it; 9 of the 15 commits carry 
 (6 and 3), which fits AIR's copied-date account. The five fixed ids were all in its object store. Nothing was run;
 the clone was deleted. that shows no false hit there, not that it catches anything real.
 
-Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (test_onebyte.py pins this miss; Nagachiyo asked, 12-15) (the
-hook and rule checks above still read it). In a sha256 repo, tracked files on disk are hashed as sha1 blobs
+Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (test_onebyte.py pins this miss; Nagachiyo asked, 12-15). The
+hook and rule checks above still read it, measured only after I'd first written this line (Hughey asked, 15 Dec;
+experiments/onebyte-overlap-2026-12-15): on a plant-shaped stand-in I wrote, 54/64 case-flip and 60/70 valid deletion
+mutants. The misses were misspelled or miscased `hooks` keys, and those I ran on Claude Code 2.1.347 didn't run. In a sha256 repo, tracked files on disk are hashed as sha1 blobs
 too and compared (AIR's ids are sha1 of the bytes, which any repo can compute); HEAD, the index, .git/objects and
 loader history are not, and the run exits 3 (test_sha256.py, 7 cases; mutants: exit 3 back to 0, no disk pass,
 old 'holds' line each fail it). Untracked files over 1 MB

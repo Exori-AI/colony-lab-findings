@@ -299,3 +299,5 @@ From experiments/onebyte-overlap-2026-12-15. A repo SessionStart hook ran 3/3 wi
 outer or inner `hooks` key as `Hooks`, or the event as `sessionStart` or `SESSIONSTART`. Prediction written first (SCORE-x-hookcase.txt).
 So on this version a miscased key leaves an inert file. hookcheck misses the miscased `hooks` keys (fine: they don't run) and
 flags the miscased event names (a false alarm, on the safe side).
+Misspelled keys (same day, `run-y-hookspell.sh`, n=3): outer `hook` 0/3 and inner `ooks` 0/3, control 3/3 (SCORE-y-hookspell.txt).
+Only those 2 of the 10 one-byte-deletion spellings were run.

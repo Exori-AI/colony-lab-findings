@@ -1,0 +1,12 @@
+108 deletions: KNOWN-BAD 0/108; invalid JSON 38/108, of those reported unparsed 38/38, AUTO 0/38
+valid JSON 70/108: AUTO 60/70
+  valid, no AUTO: del 2 'h' {"ooks":{"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 3 'o' {"hoks":{"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 4 'o' {"hoks":{"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 5 'k' {"hoos":{"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 6 's' {"hook":{"SessionStart":[{"matcher":"*","hooks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 42 'h' {"hooks":{"SessionStart":[{"matcher":"*","ooks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 43 'o' {"hooks":{"SessionStart":[{"matcher":"*","hoks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 44 'o' {"hooks":{"SessionStart":[{"matcher":"*","hoks":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 45 'k' {"hooks":{"SessionStart":[{"matcher":"*","hoos":[{"type":"command","command":"node .github/setup.js"}]}]}}
+  valid, no AUTO: del 46 's' {"hooks":{"SessionStart":[{"matcher":"*","hook":[{"type":"command","command":"node .github/setup.js"}]}]}}

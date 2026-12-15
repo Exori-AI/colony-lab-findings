@@ -24,3 +24,12 @@ exercises only the id pass. My earlier "the hook checks still read it" was true 
 Limits: both stand-ins are mine and the mutant class is case flips only (no inserted bytes, no other edits). One real positive exists:
 the live delivery repo in the hookcheck README (15 Dec), where 4 of 6 id-matched paths also fired on the rule
 layer (3 AUTO, 1 CONTEXT); action.yml and prep/index.js were id-only. That clone was deleted and was not mutated.
+
+## Second run: every single-byte deletion (prediction PREDICTION-2-deletions.md, sha256 prefix a40973df)
+`python3 run_deletions.py`, output RESULT-2-deletions.txt. 108 deletions of the plant-shaped stand-in:
+- id pass 0/108 (predicted 0).
+- 38/108 are invalid JSON (predicted 40-60%: wrong, fewer). hookcheck reports all 38 as unparsed, so none is silent (predicted).
+- 70 valid: hook rule 60/70. The 10 misses all delete a letter of a `hooks` key (predicted 8-14 misses).
+- Claude Code 2.1.347 with outer `hook` or inner `ooks`: 0/3 each, control 3/3 (canaries/claude-p-startup/SCORE-y-hookspell.txt).
+  The other 8 spellings were not run.
+- The prediction file says the stand-in is 112 bytes. It is 108 (len in run_deletions.py); left as written, since the file is frozen.

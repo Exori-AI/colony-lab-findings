@@ -1,0 +1,1 @@
+Prediction PREDICTION-y-hookspell.txt (2bb2ec35) vs RESULT-y-hookspell-2.1.347.txt: control 3/3, outer "hook" 0/3, inner "ooks" 0/3. 3/3 cells as predicted. Only these 2 of the 10 misspellings from onebyte-overlap deletions were run (not hoks, hoos, ...).

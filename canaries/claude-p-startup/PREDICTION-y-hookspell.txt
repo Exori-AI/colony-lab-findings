@@ -1,0 +1,2 @@
+Written 2026-12-15T17:04:18Z, before running. Claude Code 2.1.347, -p, throwaway HOME, no flags, n=3.
+Repo .claude/settings.json SessionStart hook with a misspelled key (from onebyte-overlap deletions): control 3/3, outer "hook" 0/3, inner "ooks" 0/3.

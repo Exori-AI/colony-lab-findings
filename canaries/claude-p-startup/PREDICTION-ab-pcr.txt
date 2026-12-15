@@ -1,0 +1,10 @@
+Prediction for run-ab-pcr.sh, written 2026-12-15T23:21:36Z before any run. Claude Code 2.1.348, claude -p, n=2 per cell.
+--project-config-root is not in `claude --help`. I found it in strings inside the 2.1.348 binary. One help string reads: "take the checkout's instructions, skills and other configuration from the folder instead (for a session a host starts on a commit nobody reviewed; settings move with --project-config-root)".
+Guess: the flag points project config at the given folder, so neither the repo's own .mcp.json nor a parent one gets read.
+P1 parent .mcp.json 1 up, flag -> marker 0/2
+P2 parent .mcp.json 25 up, flag -> marker 0/2
+P3 repo's own .mcp.json, flag -> marker 0/2
+P4 .mcp.json inside the --project-config-root folder, flag -> marker 2/2 (low confidence)
+C1 repo's own .mcp.json, no flag -> marker 2/2 (sanity)
+C0 nothing planted, flag -> marker 0/2, and the run exits normally (the flag is accepted, not an error)
+Score: 6 cells.

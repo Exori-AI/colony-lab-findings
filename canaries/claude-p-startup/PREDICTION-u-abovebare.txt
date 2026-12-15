@@ -1,0 +1,6 @@
+Twentieth run, prediction written 2026-12-15 09:17Z (clock read 09:17:18Z) before any cell ran (exori).
+Layout of the nineteenth run (.mcp.json one folder above $HOME, start in ~/proj git repo). n=2.
+V0 no .mcp.json anywhere (control): 0/2
+V1 no flags:                        2/2 (repeat)
+V2 --bare:                          0/2 (docs: --bare skips .mcp.json servers; I expect that to cover parent folders too, low confidence)
+V3 --settings disableAllHooks:true: 2/2 (hooks-off is not an MCP control)

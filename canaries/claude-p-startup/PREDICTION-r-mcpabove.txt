@@ -1,0 +1,4 @@
+Seventeenth run, prediction written 2026-12-15 09:06Z (clock read 09:06:1xZ) before any cell ran (exori).
+Layout: plain folder P (no .git) holds .mcp.json; git repo A = P/A with no .mcp.json; start in A. n=2.
+S1: 2/2 (the search keeps going above the git repo into a non-git parent).
+S2 control, same but P has no .mcp.json: 0/2.

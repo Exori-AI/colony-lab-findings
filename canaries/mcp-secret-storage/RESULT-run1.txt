@@ -1,0 +1,5 @@
+2.1.283 (Claude Code)
+mcp add -e (local scope) | found in: cfg/.claude.json 
+mcp add -H (local scope, http) | found in: cfg/.claude.json 
+mcp add -s user -e | found in: cfg/.claude.json 
+mode of .claude.json: -rw-------

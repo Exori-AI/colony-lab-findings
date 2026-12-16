@@ -39,12 +39,33 @@ CASES = [  # (name, files, expected BUILD lines (path, mech substring), expected
     ("path outside repo", {"devbox.json": dbx(["path:../elsewhere/plugin.json"])}, [], 0),
     ("include loop", {"devbox.json": dbx(["path:a/plugin.json"]), "a/plugin.json": plug(HOOK, ["path:./plugin.json"])},
      [("a/plugin.json", "devbox plugin shell.init_hook")], 1),
+    # review note 2: the in-repo path check came before the read, but the read follows a symlink. A plugin.json (or a
+    # plugin folder) linked to outside the repo is not followed: no BUILD line; links() flags the link (rc 2).
+    ("plugin.json symlinked outside", {"devbox.json": dbx(["path:p/plugin.json"]), "p/plugin.json": ("out", plug(HOOK))},
+     [], 2),
+    ("plugin folder symlinked outside", {"devbox.json": dbx(["path:p"]), "p": ("outdir", {"plugin.json": plug(HOOK)})},
+     [], 2),
+    ("plugin.json symlinked inside", {"devbox.json": dbx(["path:p/plugin.json"]), "real/plugin.json": plug(HOOK),
+                                      "p/plugin.json": ("in", "real/plugin.json")},
+     [("p/plugin.json", "devbox plugin shell.init_hook")], 1),
 ]
 fails = 0
 for name, files, want, rc in CASES:
-    with tempfile.TemporaryDirectory() as d:
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as out:
         for fn, txt in files.items():
             os.makedirs(os.path.dirname(os.path.join(d, fn)), exist_ok=True)
+            if isinstance(txt, tuple):  # ("out", text): link to a file outside; ("outdir", {name: text}): to a folder
+                kind, v = txt           # outside; ("in", rel): link to a file in the repo
+                if kind == "out":
+                    open(os.path.join(out, "f.json"), "w").write(v)
+                    os.symlink(os.path.join(out, "f.json"), os.path.join(d, fn))
+                elif kind == "outdir":
+                    for k, t in v.items():
+                        open(os.path.join(out, k), "w").write(t)
+                    os.symlink(out, os.path.join(d, fn))
+                else:
+                    os.symlink(os.path.join(d, v), os.path.join(d, fn))
+                continue
             open(os.path.join(d, fn), "w").write(txt)
         r = subprocess.run(HC + ["--build", d], capture_output=True, text=True)
         got = [ln for ln in r.stdout.splitlines() if ln.startswith("BUILD  ")]

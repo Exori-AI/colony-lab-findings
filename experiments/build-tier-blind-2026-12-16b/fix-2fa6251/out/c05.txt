@@ -1,0 +1,11 @@
+BUILD  .envrc  direnv .envrc (sourced by bash)
+      trigger: export APP_ENV=dev
+      runs on: cd into this folder or below, if direnv is installed and the file is allowed
+hookcheck: 0 auto-run, 0 context, 0 unparsed, in <set>/c05. Nothing was executed.
+hookcheck --build: 1 build/install/enter entries. Pattern-based; Makefiles and scripts run by hand are not checked.
+scanned commit 781070490309 (HEAD at scan time); files were read from the working tree, which may differ from that commit (next lines). Re-run if HEAD moves
+working tree vs index: 3 tracked, 0 differ
+index vs HEAD 781070490309: 0 differ
+history: 1 commit(s) read for a .github/setup.js over 1 MB
+tracked files match commit 781070490309 and no config file here is untracked, so this verdict holds for that commit (as this .git records it)
+hookcheck file sha256 f1a1b4b830ff; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')

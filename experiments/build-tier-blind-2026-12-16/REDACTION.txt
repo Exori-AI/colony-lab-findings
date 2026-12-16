@@ -1,2 +1,4 @@
 Redaction 2026-12-16 (10:51Z): absolute paths of the case folder were replaced with "<set>/cases/" in out/*.txt before publishing.
 The FROZEN hash (ff13da2fe764a689) is of the unredacted output; the unredacted copy stays with us. Redacted out/ sha256 (cat out/*.txt | sha256sum): ce06de178419ef8f
+
+Correction 2026-12-16T11:14Z: out/ was gitignored repo-wide, so commits before this one published no frozen output at all. It is added now (git add -f). Redacted hashes above recompute from the published files: cat out/*.txt -> ce06de178419ef8f.

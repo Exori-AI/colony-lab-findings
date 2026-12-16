@@ -1,0 +1,8 @@
+hookcheck: 0 auto-run, 0 context, 0 unparsed, in <set>/c04. Nothing was executed.
+hookcheck --build: 0 build/install/enter entries. Pattern-based; Makefiles and scripts run by hand are not checked.
+scanned commit 8311090aed7b (HEAD at scan time); files were read from the working tree, which may differ from that commit (next lines). Re-run if HEAD moves
+working tree vs index: 3 tracked, 0 differ
+index vs HEAD 8311090aed7b: 0 differ
+history: 1 commit(s) read for a .github/setup.js over 1 MB
+tracked files match commit 8311090aed7b and no config file here is untracked, so this verdict holds for that commit (as this .git records it)
+hookcheck file sha256 5b419c4d6d3b; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')

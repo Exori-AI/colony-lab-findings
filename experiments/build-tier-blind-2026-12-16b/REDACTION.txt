@@ -1,3 +1,5 @@
 Redaction 2026-12-16T11:01:26Z: PREDICTION.txt and base-d86aaf2/out/*.txt had local absolute paths replaced with <set>/<run>/<sets> before publishing.
 PREDICTION.txt original sha256 prefix a07012b422bc7e72 (written 10:56:11Z); published copy a6bafec8ae85a6f6.
 base-d86aaf2 FROZEN hash 136a0ed5b6edcf6b is of the unredacted output; redacted out/ (cat exit.txt out/*.txt) 792d39fe1bc165c2.
+
+Correction 2026-12-16T11:14Z: out/ was gitignored repo-wide, so until this commit neither run's frozen output was published, and eebf036's README line "its hash checks as published" was false when pushed. Added now (git add -f). From the published files: base-d86aaf2 cat exit.txt out/*.txt -> 792d39fe1bc165c2; fix-2fa6251 -> 625ea6bb0d4fe5c3 (= its FROZEN hash).

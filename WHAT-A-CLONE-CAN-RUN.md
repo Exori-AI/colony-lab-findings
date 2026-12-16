@@ -51,8 +51,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (2e9f04f) and scored on a NEW blind set written after them (set 6, 32 cases): 11/16 risky flagged (predicted 10-14),
   but 9/16 harmless lookalikes flagged too (predicted 1-5). It finds the file; it can't tell if the code in it is ever
   reached. A flag there means "read this file", not "this runs". Make is still unchecked.
-  Since 16 Dec ~17Z, Maven, Nix and CMake entries that visibly need a flag (-D, -P, `.#name`) are marked CONDITIONAL;
-  that change has no blind score yet. experiments/tier2-blind-set6-2026-12-16/.
+  Since 16 Dec ~17Z, Maven, Nix and CMake entries that visibly need a flag (-D, -P, `.#name`) or an unset env var, and
+  Composer plugins that allow-plugins doesn't let load, are marked CONDITIONAL. pnpm workspace members, devbox plugin
+  includes and local Composer plugins are now listed. None of these changes has a blind score yet (set 7).
+  experiments/tier2-blind-set6-2026-12-16/.
   experiments/tier2-blind-set5-2026-12-16/.
 
 ## 3. Exposed Vite dev servers (CVE-2026-140097)

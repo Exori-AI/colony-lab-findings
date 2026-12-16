@@ -99,6 +99,9 @@ CASES = [
      "pm/Cargo.toml": PMTOML.replace("true", "false"), "pm/src/lib.rs": "//"}, None),
     ("plain lib crate, path dep", {"Cargo.toml": CARGO + '\n[dependencies]\npm = { path = "pm" }\n',
      "pm/Cargo.toml": CARGO, "pm/src/lib.rs": "//"}, None),
+    ("proc-macro: the repo is the macro crate (root package)", {"Cargo.toml": PMTOML, "src/lib.rs": "//",
+     "tests/t.rs": "use pm::H;\n#[derive(H)]\nstruct S;\n"}, "src/lib.rs"),
+    ("proc-macro: root package, custom lib.path", {"Cargo.toml": PMTOML + 'path = "m.rs"\n', "m.rs": "//"}, "m.rs"),
     ("proc-macro dep from crates.io only", {"Cargo.toml": CARGO + '\n[dependencies]\nserde_derive = "1"\n'}, None),
     # Gradle: settings and build scripts are code Gradle runs at initialization/configuration time on any invocation
     ("gradle settings.gradle", {"settings.gradle": "rootProject.name = 'x'\n"}, "settings.gradle"),
@@ -206,6 +209,15 @@ with tempfile.TemporaryDirectory() as t:
     got = sorted(x.split()[1] for x in r.stdout.splitlines() if x.startswith("BUILD  "))
     check("repo path with [ ] * ?: Gradle and mise entries still listed",
           got == [".config/mise/conf.d/a.toml", "buildSrc/", "mise.toml", "settings.gradle"], r.stdout)
+# a repo path with glob characters must not hide workspace members (b_procmacro globbed members unescaped)
+with tempfile.TemporaryDirectory() as t:
+    d = os.path.join(t, "a[b]")
+    for rel, txt in {"Cargo.toml": WS + '"*"]\n', "app/Cargo.toml": CARGO, **PM}.items():
+        os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)
+        open(os.path.join(d, rel), "w").write(txt)
+    r = run(d, "--build")
+    check("repo path with [ ]: proc-macro workspace member still listed",
+          any(x.split()[1] == "pm/src/lib.rs" for x in r.stdout.splitlines() if x.startswith("BUILD  ")), r.stdout)
 # flag position, usage, and a malformed TOML file
 with tempfile.TemporaryDirectory() as d:
     open(os.path.join(d, ".envrc"), "w").write("export A=1\n")

@@ -1,0 +1,13 @@
+2.1.351 (Claude Code) (--version), npm latest+next. run-ao-bare.sh as committed in 8252eb1, env -i PATH only, started 23:45:47Z, finished 23:45:56Z. No .mcp.json in /, /var or /var/tmp.
+R0 #1 | repo |  | marker=yes  | Not logged in · Please run /login
+R0 #2 | repo |  | marker=yes  | Not logged in · Please run /login
+R3 #1 | repo | --bare --setting-sources user | marker=no  | Not logged in · Please run /login
+R3 #2 | repo | --bare --setting-sources user | marker=no  | Not logged in · Please run /login
+U0 #1 | user |  | marker=yes  | Not logged in · Please run /login
+U0 #2 | user |  | marker=yes  | Not logged in · Please run /login
+U3 #1 | user | --bare | marker=no  | Not logged in · Please run /login
+U3 #2 | user | --bare | marker=no  | Not logged in · Please run /login
+U4 #1 | user | --bare --setting-sources user | marker=no  | Not logged in · Please run /login
+U4 #2 | user | --bare --setting-sources user | marker=no  | Not logged in · Please run /login
+X1 #1 | explicit | --bare --mcp-config B/explicit.json | marker=yes  | Not logged in · Please run /login
+X1 #2 | explicit | --bare --mcp-config B/explicit.json | marker=yes  | Not logged in · Please run /login

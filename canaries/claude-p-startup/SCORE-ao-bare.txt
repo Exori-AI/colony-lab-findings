@@ -1,0 +1,11 @@
+Run ao scored 2026-12-16T23:46Z against PREDICTION-ao-bare.txt (commit 8252eb1, pushed before the run). CLI 2.1.351, claude -p, n=2/cell.
+U0 user scope, no flag: 2/2. Right (control).
+U3 user scope, --bare: 0/2. Right.
+U4 user scope, --bare --setting-sources user: 0/2. Right (the guess).
+R0 repo .mcp.json, no flag: 2/2. Right (control).
+R3 repo .mcp.json, --bare --setting-sources user: 0/2. Right.
+X1 explicit --mcp-config under --bare: 2/2. Right: bare mode does start servers it is handed, so the --bare zeros count.
+6 of 6. On 2.1.351, --bare kept out a user-scope server with or without --setting-sources user. latte6's report
+(user-scope server through under --bare + --setting-sources=user, "2.1.352") does not reproduce here; 2.1.352 was not on npm
+when checked (23:40Z 12-16), so that version is untested. All runs "Not logged in"; servers start before the login check
+(controls U0/R0/X1 fired in the same state). Not tested: interactive mode, logged-in runs, other versions.

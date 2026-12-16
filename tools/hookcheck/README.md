@@ -239,7 +239,9 @@ unchanged: a conditional entry still exits 1. test_conditional.py (12 cases) was
 set 6 was read before this was written, so the next blind set scores it.
 Same day, Nix: a flake.nix whose every `shellHook` is in a non-default devShell gets `[CONDITIONAL: needs nix develop .#name]`
 (the nix develop manual: no installable means `devShells.<system>.default`). test_conditional_nix.py (10 cases) came first.
-CMake guards, env-var guards and the three indirect paths set 6 missed are not done.
+CMake: a file whose every `execute_process` sits in `if(DEFINED X)` (X never set in the repo) or `if(X)` (X an option
+defaulting OFF) gets `[CONDITIONAL: needs -DX]` / `needs -DX=ON` (CMake 4.5.1 if() and option() pages).
+test_conditional_cmake.py (14 cases) came first. Env-var guards and the three indirect paths set 6 missed are not done.
 
 16 Dec, gap checks (merged 2e9f04f; blind score in the paragraph above): the rows from `pom.xml` to `nixConfig`
 above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;

@@ -1443,22 +1443,65 @@ def cmake_code(txt):
     return out
 
 
+def cmake_guard(lines, setv, opts):
+    """CMake if() docs: if(<variable>) is false when the variable is undefined; if(DEFINED <name>) is true only when it
+    is defined. option() with no value defaults to OFF. Returns the -D needed when EVERY execute_process sits in an if()
+    branch (not else/elseif) on `DEFINED X` (X never set()/option()ed in the repo, not CMAKE_*) or on `X` (an option()
+    defaulting OFF); else None."""
+    stack, needs = [], []
+    for line in lines:
+        m = re.match(r"\s*(if|elseif|else|endif)\s*\((.*?)\)\s*$", line, re.I)
+        if m:
+            kw, cond = m.group(1).lower(), m.group(2).strip()
+            if kw == "if":
+                d = re.fullmatch(r"DEFINED\s+(\w+)", cond)
+                if d and d.group(1) not in setv and not d.group(1).startswith("CMAKE_"):
+                    stack.append(f"-D{d.group(1)}")
+                elif re.fullmatch(r"\w+", cond) and opts.get(cond) is False:
+                    stack.append(f"-D{cond}=ON")
+                else:
+                    stack.append(None)
+            elif kw in ("elseif", "else") and stack:
+                stack[-1] = None
+            elif kw == "endif" and stack:
+                stack.pop()
+            continue
+        if CMAKE_EXEC.search(line):
+            g = [x for x in stack if x]
+            if not g:
+                return None
+            needs.append(g[-1])
+    return " or ".join(dict.fromkeys(needs)) or None
+
+
 def b_cmake(root):
     """execute_process() runs while CMake configures, before the build system is generated (CMake docs). Listed for
     any CMakeLists.txt or *.cmake file (whether a *.cmake file is include()d is not traced)."""
+    files = []
     for d, _, fns in walk_rel(root):
         for fn in fns:
             if fn != "CMakeLists.txt" and not fn.endswith(".cmake"):
                 continue
             p = os.path.join(root, d, fn)
-            if not os.path.isfile(p):
-                continue
-            for line in cmake_code(rd(p)):
-                if CMAKE_EXEC.search(line):
-                    built(rjoin(d, fn), "CMake execute_process (runs at configure time)", line.strip()[:300],
-                          "CMake configure: cmake -S <dir> -B <build>, cmake --preset" +
-                          ("" if fn == "CMakeLists.txt" else ", if a CMakeLists.txt include()s this file"))
-                    break
+            if os.path.isfile(p):
+                files.append((d, fn, cmake_code(rd(p))))
+    setv, opts = set(), {}
+    for _, _, lines in files:
+        for line in lines:
+            for m in re.finditer(r"(?<![\w$])set\s*\(\s*(\w+)", line, re.I):
+                setv.add(m.group(1))
+            for m in re.finditer(r"(?<![\w$])option\s*\(\s*(\w+)\s+(?:\"[^\"]*\"|\S+)\s*(\w*)\s*\)", line, re.I):
+                setv.add(m.group(1))
+                opts[m.group(1)] = m.group(2).upper() in ("ON", "TRUE", "YES", "Y", "1")
+    for d, fn, lines in files:
+        for line in lines:
+            if CMAKE_EXEC.search(line):
+                need = cmake_guard(lines, setv, opts)
+                built(rjoin(d, fn), "CMake execute_process (runs at configure time)" +
+                      (f" [CONDITIONAL: needs {need}]" if need else ""), line.strip()[:300],
+                      "CMake configure: cmake -S <dir> -B <build>, cmake --preset" +
+                      ("" if fn == "CMakeLists.txt" else ", if a CMakeLists.txt include()s this file"))
+                break
 
 
 PNPM_STEP = ("pnpm install; since pnpm 12.3.0 also pnpm run, pnpm exec, pnpm test and other script shortcuts, "

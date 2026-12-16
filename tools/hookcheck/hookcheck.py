@@ -14,7 +14,7 @@ files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS 
 into existing repos. What this checks is a list of known places, not a proof of safety: an entry it
 doesn't know about is invisible to it.
 """
-import hashlib, json, mmap, os, re, sys, zlib
+import glob, hashlib, json, mmap, os, re, sys, zlib
 
 AUTO, CONTEXT, PARSE_ERR = [], [], []
 
@@ -983,6 +983,71 @@ def b_cargo(root):
                               "cargo run / cargo test / cargo bench (not cargo build)")
 
 
+CARGO_DEP_TABLES = ("dependencies", "dev-dependencies", "dev_dependencies", "build-dependencies", "build_dependencies")
+
+
+def cargo_path_deps(m):
+    """Every `path = ...` a manifest names: [*dependencies], [target.*.*dependencies], [workspace.dependencies],
+    [patch.*], [replace]. Any of them puts that crate into a build of this one."""
+    tabs = [m.get(t) for t in CARGO_DEP_TABLES]
+    tabs += [v.get(t) for v in (m.get("target") or {}).values() if isinstance(v, dict) for t in CARGO_DEP_TABLES]
+    tabs += [(m.get("workspace") or {}).get("dependencies"), m.get("replace")]
+    tabs += [v for v in (m.get("patch") or {}).values()]
+    for tab in tabs:
+        for v in (tab.values() if isinstance(tab, dict) else ()):
+            if isinstance(v, dict) and isinstance(v.get("path"), str):
+                yield v["path"]
+
+
+def b_procmacro(root):
+    """A crate with [lib] proc-macro = true runs its own code inside rustc when a crate that uses the macro is built.
+    Listed when the repo itself brings it into a build: a workspace member, or a path dependency of a crate here.
+    A proc-macro crate nothing here reaches is not listed: building it alone does not run the macro (see README)."""
+    mans = {}
+    for d, _, fns in walk_rel(root):
+        if "Cargo.toml" in fns:
+            try:  # quiet: b_cargo already reports a Cargo.toml that doesn't parse
+                m = tomllib.loads(rd(os.path.join(root, d, "Cargo.toml"))) if tomllib else None
+            except Exception:
+                m = None
+            if isinstance(m, dict):
+                mans[os.path.normpath(d).replace(os.sep, "/")] = m
+    why = {}  # crate folder -> first reason it is reached
+
+    def reach(base, rel, reason):
+        t = os.path.normpath(os.path.join(base, rel)).replace(os.sep, "/")
+        if not os.path.isabs(t) and t != ".." and not t.startswith("../"):  # a path outside the repo is not ours to read
+            why.setdefault(t, reason)
+
+    for d, m in mans.items():
+        man = rjoin(d, "Cargo.toml")
+        ws = m.get("workspace")
+        if isinstance(ws, dict):
+            if isinstance(m.get("package"), dict):
+                why.setdefault(d, f"root package of the workspace in {man}")
+            excl = [os.path.normpath(os.path.join(d, x)).replace(os.sep, "/") for x in ws.get("exclude") or []
+                    if isinstance(x, str)]
+            for pat in ws.get("members") or []:
+                if not isinstance(pat, str):
+                    continue
+                for hit in sorted(glob.glob(os.path.join(root, d, pat))):
+                    t = os.path.relpath(hit, root).replace(os.sep, "/")
+                    if os.path.isdir(hit) and not any(t == x or t.startswith(x + "/") for x in excl):
+                        reach(".", t, f"workspace member ({man}: members has {json.dumps(pat)})")
+        for p in cargo_path_deps(m):
+            reach(d, p, f"path dependency of {man} ({json.dumps(p)})")
+    for d, m in sorted(mans.items()):
+        lib = m.get("lib")
+        if not isinstance(lib, dict) or not (lib.get("proc-macro") is True or lib.get("proc_macro") is True):
+            continue
+        if d not in why:
+            continue
+        src = lib.get("path") if isinstance(lib.get("path"), str) else "src/lib.rs"
+        built(rjoin(d, src), "Cargo proc-macro crate (macro code runs inside rustc)",
+              f"{rjoin(d, 'Cargo.toml')}: [lib] proc-macro = true; {why[d]}",
+              "cargo build / cargo check of any crate that uses the macro; cargo test of the crate itself")
+
+
 def b_gitmodules(root):
     p = os.path.join(root, ".gitmodules")
     if not os.path.isfile(p):
@@ -1058,7 +1123,8 @@ def b_vscode_python(root):
                           "VS Code Python extension start (it runs that interpreter)")
 
 
-BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo), (".gitmodules", b_gitmodules),
+BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
+                ("Cargo.toml proc-macro", b_procmacro), (".gitmodules", b_gitmodules),
                 ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python)]
 
 

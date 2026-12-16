@@ -107,6 +107,7 @@ exits 1, the same as an `AUTO` entry. A TOML file that doesn't parse is `UNPARSE
 |---|---|---|
 | `.envrc` (any folder) | it has any non-whitespace content (comments count) | `cd` into that folder or below, if direnv is installed and the file was allowed |
 | `build.rs` next to a `Cargo.toml` with `[package]` (any folder), or the file named by `package.build` | the file exists, unless `package.build = false` | `cargo build` |
+| `Cargo.toml` with `[lib] proc-macro = true` (any folder; listed at its `lib.path`, default `src/lib.rs`) | the crate is a workspace member (globs and `exclude` read) or a `path` dependency of any crate in the repo (normal, dev, build, target-specific, `[workspace.dependencies]`, `[patch]`, `[replace]`) | `cargo build`/`cargo check` of a crate that uses the macro (it runs inside rustc); `cargo test` of the crate |
 | `.cargo/config.toml`, `.cargo/config` (any folder) | `build.rustc-wrapper`, `build.rustc-workspace-wrapper`, `build.rustc`, `target.<triple or cfg>.linker` | `cargo build` |
 | same | `target.<triple or cfg>.runner` | `cargo run`, `cargo test`, `cargo bench` (not `cargo build`) |
 | `.gitmodules` | an `update` value starting with `!` | `git submodule update`, on old git only: git 2.47.3 here refused it with "invalid value for 'submodule.sub.update'" |
@@ -118,13 +119,15 @@ exits 1, the same as an `AUTO` entry. A TOML file that doesn't parse is `UNPARSE
 Not flagged, on purpose: `.cargo/config.toml` `[alias]`, `[net]` and other build keys (`jobs`, `target-dir`);
 `.gitmodules` `update = rebase|merge|checkout|none`; `.npmrc` `registry=` and other keys; an interpreter path
 outside the repo (`/usr/bin/python3`, `~/...`, `${env:...}`, a bare name like `python3`); an empty `.envrc` or
-`setup.py`; `build.rs` with no `Cargo.toml` beside it. `package.json` `preinstall`/`install`/`postinstall`/`prepare`
-are not repeated here: tier 1 already lists them as `AUTO`, and `test`/`build`/`start` scripts are not listed by either.
+`setup.py`; `build.rs` with no `Cargo.toml` beside it; a proc-macro crate that is neither a workspace member
+nor a path dependency of anything in the repo (building it alone runs none of its macro code; using it needs
+another crate, which would then list it), and proc-macro dependencies from crates.io. `package.json`
+`preinstall`/`install`/`postinstall`/`prepare` are not repeated here: tier 1 already lists them as `AUTO`, and `test`/`build`/`start` scripts are not listed by either.
 
 Not checked, on purpose: Makefiles, `justfile`s and scripts. They need someone to type `make` (or the like),
 which is a choice to run the repo's code, not a side effect of a routine step. Also not checked: nested
-`setup.py`/`package.json`/`.npmrc`, `.git/config` (not cloned), direnv's optional `.env` loading, proc-macro
-crates, `.cargo/config.toml` `rustdoc` and credential providers, and other editor extensions' tool paths.
+`setup.py`/`package.json`/`.npmrc`, `.git/config` (not cloned), direnv's optional `.env` loading,
+`.cargo/config.toml` `rustdoc` and credential providers, and other editor extensions' tool paths.
 
 It is a pattern list, like tier 1, written from the list in "Third blind set". First blind score (16 Dec): a
 24-case set written by another agent (14 traps, 10 lookalikes), output frozen before the key was opened. Traps
@@ -132,6 +135,11 @@ It is a pattern list, like tier 1, written from the list in "Third blind set". F
 alarms 2/10: a comment-only .envrc (flagged on purpose, any .envrc can be edited later) and a .gitmodules
 update=!cmd that git 2.47.3 refuses (hookcheck labels it "old git only"). Files, hashes and the frozen output:
 experiments/build-tier-blind-2026-12-16/. Nothing was fixed against this set; a fix gets scored on a new one.
+16 Dec, later: proc-macro crates added (the row above), after the blind score above missed one (b21). Tests
+were written before the code: `test_build.py` went from 62/62 to 77/87 with the 15 new cases (10 positive cases
+failing), and to 87/87 with the rule. Removing the rule fails those 10; removing the reachability check fails the
+2 orphan cases. On the old blind set the rule fires on b21 only (24 cases run), but that set was read while
+writing this, so that is not a score. It has no blind score yet; it will be scored on a new blind set written by another agent.
 `test_build.py` has a positive case for each rule and a look-alike for each negative above; removing any one
 rule fails at least one case (mutation run, 16 Dec). That shows the tests fit the code, not that the code fits
 real repos.

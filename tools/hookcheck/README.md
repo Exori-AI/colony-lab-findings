@@ -383,6 +383,9 @@ own documentation, and is the likeliest place for the next gap.
 
 ## Tests
 
+Run them from a full checkout: two Maven tests read fixtures from `../../experiments/` (a copy of this folder alone
+fails those two with FileNotFoundError, not a real failure). All 28 test files pass at 65f74de.
+
 ```
 python3 test_hookcheck.py   # 6/6
 python3 test_holes.py       # 18/18 (16 for the 14 Dec holes below, 0/16 on the first version; 2 from the fourth blind set)

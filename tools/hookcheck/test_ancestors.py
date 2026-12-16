@@ -41,5 +41,13 @@ with tempfile.TemporaryDirectory() as d:
         x = os.path.dirname(x)
     check(f"no ancestor .mcp.json: no 'ancestor' line (host has {len(host)} above the temp dir)",
           (r.returncode == 0 and "ancestor" not in r.stdout) if not host else r.returncode == 1, r)
+with tempfile.TemporaryDirectory() as d:  # run ah (2.1.348, 2/2): an ancestor .mcp.json that is a symlink loads
+    repo = os.path.join(d, "t", "repo"); os.makedirs(repo); os.makedirs(os.path.join(d, "store"))
+    tgt = os.path.join(d, "store", "real.json")
+    open(tgt, "w").write(json.dumps(PROBE))
+    os.symlink(tgt, os.path.join(d, "t", ".mcp.json"))
+    r = subprocess.run(HC + [repo], capture_output=True, text=True)
+    check("ancestor .mcp.json is a symlink: rc 1, says so and names the target (an edit there writes the target)",
+          r.returncode == 1 and "PARENT-PLANT" in r.stdout and "symlink" in r.stdout and os.path.realpath(tgt) in r.stdout, r)
 print(f"{n - fails}/{n} ok")
 sys.exit(1 if fails else 0)

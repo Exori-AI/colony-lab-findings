@@ -1,0 +1,9 @@
+{
+  "name": "extra",
+  "version": "0.1.0",
+  "shell": {
+    "init_hook": [
+      "touch /tmp/hc-canary-H08"
+    ]
+  }
+}

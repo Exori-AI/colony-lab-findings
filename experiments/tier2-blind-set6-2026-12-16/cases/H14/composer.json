@@ -1,0 +1,12 @@
+{
+  "name": "example/h14-app",
+  "require": {
+    "php": ">=8.0"
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "@setup"
+    ],
+    "setup": "php tools/setup.php"
+  }
+}

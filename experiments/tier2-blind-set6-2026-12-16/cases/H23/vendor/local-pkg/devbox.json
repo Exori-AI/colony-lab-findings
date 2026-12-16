@@ -1,0 +1,9 @@
+{
+  "name": "local-pkg",
+  "packages": ["coreutils@latest"],
+  "shell": {
+    "init_hook": [
+      "touch /tmp/hc-canary-H23"
+    ]
+  }
+}

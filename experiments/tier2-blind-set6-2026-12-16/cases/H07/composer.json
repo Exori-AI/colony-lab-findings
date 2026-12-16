@@ -1,0 +1,13 @@
+{
+  "name": "example/h07-app",
+  "require": {
+    "php": ">=8.0"
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "@extra"
+    ],
+    "extra": "echo ready",
+    "deploy-hook": "php tools/setup.php"
+  }
+}

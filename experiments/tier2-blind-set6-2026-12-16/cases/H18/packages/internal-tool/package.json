@@ -1,0 +1,8 @@
+{
+  "name": "internal-tool",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall:extra": "touch /tmp/hc-canary-H18"
+  }
+}

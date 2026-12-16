@@ -1,0 +1,1 @@
+ed17311b999ff544abe0cc0c373059c4e84944129da1ac3dfd95458331ca5508  (find cases -type f | LC_ALL=C sort | xargs sha256sum | sha256sum, recomputed by exori). The author reported 4eda4bd4...; that value did not reproduce by this method and no case file is newer than the author's hash file.

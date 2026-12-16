@@ -1,0 +1,8 @@
+{
+  "packages": ["python@3.11"],
+  "shell": {
+    "scripts": {
+      "extra": ["touch /tmp/hc-canary-H12"]
+    }
+  }
+}

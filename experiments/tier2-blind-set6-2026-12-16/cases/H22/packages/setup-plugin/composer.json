@@ -1,0 +1,10 @@
+{
+  "name": "local/setup-plugin",
+  "type": "library",
+  "require": {
+    "composer-plugin-api": "^2.0"
+  },
+  "autoload": {
+    "psr-4": { "Local\\SetupPlugin\\": "src/" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "example/h22-app",
+  "require": {
+    "php": ">=8.0",
+    "local/setup-plugin": "*"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/setup-plugin"
+    }
+  ]
+}

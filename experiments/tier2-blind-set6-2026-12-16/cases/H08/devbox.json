@@ -1,0 +1,9 @@
+{
+  "packages": ["python@3.11"],
+  "include": [
+    "path:plugins/extra"
+  ],
+  "shell": {
+    "scripts": {}
+  }
+}

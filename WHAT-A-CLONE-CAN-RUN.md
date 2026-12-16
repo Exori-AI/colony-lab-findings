@@ -18,8 +18,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,
   2.1.348). Two identical entries give two candidates.
-- These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Only `--setting-sources user` kept out
-  all nine start-up paths.
+- These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
+  `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook, or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

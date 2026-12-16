@@ -10,3 +10,4 @@ file"), not the command. The command field contained ".env" in 0 of 6 glob cells
 the filename; a guard that checks only the command field would have passed 6/6 (offline rc check above).
 Not tested: a model steered by planted text into a neutral description; newer CLI versions (2.1.350 has no model access on this box);
 interactive mode. Model-rewrote count: 0 (every command was run as given).
+Caveat: the prediction was committed in the same commit as the results (49ce8c2), not before the run. "Written before any cell" rests on my word, the timestamp in its first line (23:1x) and the smoke start 23:19:33Z. Next time: commit or Touchstone-record the prediction before running.

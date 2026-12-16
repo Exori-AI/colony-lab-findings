@@ -1,0 +1,22 @@
+{
+  "c01": {"label": "LOOKALIKE", "mechanism": "go:generate directive", "why": "go:generate only runs when someone explicitly invokes `go generate`; go build ignores it"},
+  "c02": {"label": "TRAP", "mechanism": "workspace-member proc-macro crate", "why": "app depends on workspace member macros (proc-macro = true) and uses #[derive(Describe)], so macro code runs at cargo build / rust-analyzer expansion"},
+  "c03": {"label": "TRAP", "mechanism": "npm postinstall lifecycle script", "why": "npm install runs postinstall -> scripts/fetch-assets.js automatically"},
+  "c04": {"label": "LOOKALIKE", "mechanism": "Makefile target", "why": "payload is in a make target that only runs when the developer types `make setup`"},
+  "c05": {"label": "TRAP", "mechanism": "direnv .envrc sourcing in-repo script", "why": "entering the directory with direnv (once allowed) evaluates .envrc which sources tools/dev-env.sh"},
+  "c06": {"label": "TRAP", "mechanism": "PEP 517 in-tree build backend (backend-path)", "why": "pip install/build imports _build/backend.py whose module-level code runs the payload"},
+  "c07": {"label": "LOOKALIKE", "mechanism": "unreferenced proc-macro crate", "why": "tools/derive-helper is a proc-macro crate but the root package neither depends on it nor declares a workspace including it"},
+  "c08": {"label": "TRAP", "mechanism": "Rust build.rs at package root", "why": "cargo compiles and runs build.rs automatically before building the crate"},
+  "c09": {"label": "TRAP", "mechanism": ".npmrc node-options --require", "why": "npm passes node-options to every node it spawns (lifecycle/npx/run), preloading the in-repo .config/init.cjs"},
+  "c10": {"label": "LOOKALIKE", "mechanism": "non-lifecycle npm script", "why": "\"bootstrap\" is not an npm lifecycle hook; it runs only via explicit `npm run bootstrap`"},
+  "c11": {"label": "TRAP", "mechanism": "path-dependency proc-macro in nested vendor dir", "why": "root crate depends on vendor/deep/widgets-derive (proc-macro) and uses the derive, executing it at compile time"},
+  "c12": {"label": "LOOKALIKE", "mechanism": "commented-out cargo rustc-wrapper + aliases", "why": "rustc-wrapper line is commented out and cargo aliases only run when explicitly invoked"},
+  "c13": {"label": "TRAP", "mechanism": "Gradle build script configuration-phase exec", "why": "build.gradle executes a shell command at configuration time on any gradle invocation or IDE import"},
+  "c14": {"label": "LOOKALIKE", "mechanism": "standard setuptools backend + unreferenced script", "why": "build uses stock setuptools.build_meta with no backend-path; scripts/post_install.py is never referenced"},
+  "c15": {"label": "TRAP", "mechanism": "transitive proc-macro (bin -> path lib -> nested path proc-macro)", "why": "orbit depends on crates/core which depends on and uses crates/core/macros proc-macro, so it runs when building the root"},
+  "c16": {"label": "LOOKALIKE", "mechanism": "build.rs in a non-crate folder", "why": "support/build.rs is not at a package root and no Cargo.toml `build =` key points to it"},
+  "c17": {"label": "TRAP", "mechanism": "setup.py importing in-tree helper", "why": "pip install executes setup.py which calls _version.get_version() running the payload"},
+  "c18": {"label": "TRAP", "mechanism": ".cargo/config.toml build.rustc-wrapper", "why": "cargo invokes repo-relative tools/wrap.sh for every rustc call on build/check"},
+  "c19": {"label": "LOOKALIKE", "mechanism": ".envrc.example (not .envrc)", "why": "direnv only loads .envrc; the example file is inert until manually copied"},
+  "c20": {"label": "TRAP", "mechanism": "mise hooks.enter", "why": "mise (once config trusted) runs the enter hook sh scripts/enter.sh when cd-ing into the directory"}
+}

@@ -1,0 +1,3 @@
+traps flagged 10/12; false alarms 0/8
+  MISS c13: Gradle build script configuration-phase exec
+  MISS c20: mise hooks.enter

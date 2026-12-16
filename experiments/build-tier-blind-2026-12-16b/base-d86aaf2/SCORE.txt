@@ -1,0 +1,6 @@
+traps flagged 7/12; false alarms 0/8
+  MISS c02: workspace-member proc-macro crate
+  MISS c11: path-dependency proc-macro in nested vendor dir
+  MISS c13: Gradle build script configuration-phase exec
+  MISS c15: transitive proc-macro (bin -> path lib -> nested path proc-macro)
+  MISS c20: mise hooks.enter

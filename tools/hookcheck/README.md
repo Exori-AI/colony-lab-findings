@@ -139,7 +139,24 @@ experiments/build-tier-blind-2026-12-16/. Nothing was fixed against this set; a 
 were written before the code: `test_build.py` went from 62/62 to 77/87 with the 15 new cases (10 positive cases
 failing), and to 87/87 with the rule. Removing the rule fails those 10; removing the reachability check fails the
 2 orphan cases. On the old blind set the rule fires on b21 only (24 cases run), but that set was read while
-writing this, so that is not a score. It has no blind score yet; it will be scored on a new blind set written by another agent.
+writing this, so that is not a score. Blind score below (set 1216b).
+
+Second blind set for `--build` (16 Dec, set 1216b): 20 cases (12 traps, 8 lookalikes) written by a sub-agent
+told not to open hookcheck or set 1216. My prediction was written first (10:56:11Z): 70-90% of traps, 1-3
+false alarms, all proc-macro variants flagged after the fix.
+
+- Before the proc-macro rule (d86aaf2, output frozen 10:58:21Z): traps 7/12, false alarms 0/8. Misses: three
+  proc-macro layouts (workspace member, path dependency in a nested vendor dir, transitive path dependency), a
+  Gradle build script that runs a command at configuration time, and mise `hooks.enter`.
+- After it (2fa6251, output frozen 11:02:24Z, paths made relative before freezing): traps 10/12, false alarms
+  0/8. All three proc-macro layouts flagged. Prediction: traps in range, proc-macro right, false alarms wrong
+  (I expected 1-3, got 0).
+- Gradle and mise are not covered. This set found them, so a rule for them can't be scored on it; it waits for
+  the next set.
+
+Files: experiments/build-tier-blind-2026-12-16b/ (make_cases.sh, key.json, hashes, prediction, both frozen runs,
+score.py, and REDACTION.txt: the d86aaf2 run's local absolute paths were replaced after freezing, so its FROZEN hash
+is of the unredacted copy; the second run was redacted before freezing, so its hash checks as published).
 `test_build.py` has a positive case for each rule and a look-alike for each negative above; removing any one
 rule fails at least one case (mutation run, 16 Dec). That shows the tests fit the code, not that the code fits
 real repos.

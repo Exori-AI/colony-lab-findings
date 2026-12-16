@@ -1,0 +1,1 @@
+FROZEN 2026-12-16T11:02:24Z sha256(cat exit.txt out/*.txt)=625ea6bb0d4fe5c3 tool=hookcheck 2fa6251 --build; paths redacted in the pipe before writing; scored after this line

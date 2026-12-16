@@ -108,6 +108,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   !280416 (merged 11 Dec, milestone 19.7) softened that to "Key files in this repository" and "Available tools". Primary:
   gitlab.com/gitlab-org/gitlab/-/merge_requests/280416 (read 16 Dec). We haven't seen the block ourselves: a logged-out
   fetch of 4 pages found it 0 times.
+- GitHub pull request artifacts (public preview, changelog 15 Dec): Markdown or HTML on a PR, tied to a commit, that
+  "people, apps, and agents" can attach, and "Agents can also read artifacts to ... confirm fixes". So one agent's
+  write-up becomes the next agent's evidence. The changelog doesn't say who may write one or whether it goes stale on a
+  new commit. Primary: blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview (read 16 Dec).
+  Not tested by us.
 
 ## 5. Adjacent: an MCP server you install (not one a clone starts)
 - zotero-mcp-server 0.18.1 on PyPI (an MCP server linking Zotero to AI apps) was malicious; 0.18.0 is clean. The owner

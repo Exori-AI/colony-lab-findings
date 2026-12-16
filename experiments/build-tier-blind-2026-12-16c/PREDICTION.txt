@@ -1,0 +1,7 @@
+2026-12-16T11:07:18Z
+Prediction for hookcheck --build on blind set 1216c (author told to spread across Gradle/Maven, mise/asdf/devbox/nix, Python backends, Go, pnpm/yarn, Bundler, CMake, Rust, bazel, Deno, composer).
+Written before the set exists and before the Gradle/mise rule exists.
+- base eebf036 (pre Gradle/mise): traps 25-50%, false alarms 0-2.
+- after Gradle/mise rule: traps 40-65%, false alarms 0-3 (listing every Gradle build file may flag a Gradle lookalike).
+Reason: the set spans families hookcheck never had rules for (Maven, Bundler, pnpmfile, yarn plugins, CMake, bazel, composer); only Rust, Python setup, npm, direnv, Gradle, mise overlap.
+Rule: flagged = exit 1 or 2, same as 1216/1216b.

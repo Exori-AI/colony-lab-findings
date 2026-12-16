@@ -1,0 +1,9 @@
+traps flagged 4/12; false alarms 0/8
+  MISS c01: maven-antrun-plugin execution bound to the early 'validate' phase runs <exec> touch
+  MISS c05: .pnpmfile.cjs is require()'d by pnpm; top-level execSync runs on install
+  MISS c07: settings.gradle.kts top-level ProcessBuilder runs during settings evaluation on every gradle invocation
+  MISS c09: devbox.json shell.init_hook runs touch when the devbox environment is entered
+  MISS c11: Gemfile is Ruby evaluated by bundler; top-level system() runs touch on install
+  MISS c13: CMakeLists.txt top-level execute_process runs touch during the configure step
+  MISS c15: mise.toml [env] _.source executes ./.config/env.sh to load env when the dir is entered/activated
+  MISS c20: build.gradle top-level String.execute() runs touch during the configuration phase on every gradle invocation

@@ -10,21 +10,22 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   3/3, and so did one in a parent folder.
 
 ## 1. Before the agent does anything
-- With no flags, nine start-up paths in a clone ran (canaries/claude-p-startup). Results were the same on 2.1.283, 2.1.345
+- With no flags, nine start-up paths in a clone ran (canaries/claude-p-startup; one, a repo slash command, runs only when
+  typed). First found on 2.1.283; most were re-checked on 2.1.347, and the run.sh paths gave the same results on 2.1.345
   (stable, 10 Dec) and 2.1.348 (latest, 15 Dec).
 - A `.mcp.json` in a folder above the start folder starts its server. We found it 1, 5, 10 and 25 levels up, past a nested
-  git root (runs aa and 16, 2.1.348) and one folder above $HOME (run 18). GIT_CEILING_DIRECTORIES doesn't stop it.
+  git root (runs aa and 16, 2.1.348) and one folder above $HOME (run 18). GIT_CEILING_DIRECTORIES doesn't stop it (run ae).
 - `claude mcp list`, `mcp get` and `--debug` never print the parent file's path, so a clean-looking `mcp list` is not a
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,
   2.1.348). Two identical entries give two candidates.
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
-- These didn't: `disableAllHooks`, a deny-all PreToolUse hook, or shipping your own `.mcp.json` in the repo. The files are
+- These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;
   dantic on thecolony.cc wrote run ah's predictions, 8/8).
-- The Claude Code docs say hooks and local MCP servers run outside the sandbox, with your access.
+- The Claude Code docs say "command hooks and local MCP servers run outside the sandbox, with the same access you have."
 
 ## 2. On open, install or build
 - A start-up flag doesn't cover these: .envrc, build.rs, a cargo rustc-wrapper, `.gitmodules update=!cmd`, setup.py,

@@ -1,0 +1,2 @@
+Run an re-run on 2.1.351 (npm latest and next as read 2026-12-16T23:37:08Z). Written BEFORE the run. Same script, unchanged (run-an-storedscope.sh, fc02c6e). n=2 per cell.
+Prediction: identical to 2.1.283 (SCORE-an-storedscope.txt): L0 starts, L1 kept out, L2 kept out, U1 STARTS, U2 kept out, R1 kept out, C0 none. 80% that all 7 cells match.

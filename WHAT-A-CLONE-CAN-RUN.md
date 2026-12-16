@@ -61,6 +61,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   Two "harmless" pnpm cases were not harmless: a pnpm workspace package's postinstall ran on plain `pnpm install`,
   8/8, on pnpm 10.34.10 and 12.29.0. pnpm's default build block covers dependencies, not your own workspace packages.
   Make is still unchecked. experiments/tier2-blind-set7-2026-12-16/SCORE.md.
+  Cargo, two runs on cargo 1.100.1 (16 Dec, n=1 each): a build.rs in a sub-crate the root Cargo.toml doesn't reach
+  (not the root package, a workspace member or a path dependency) did not run on a root `cargo build`; a `.cargo/config`
+  target runner did not run on `cargo build` and did on `cargo run`. hookcheck marks both CONDITIONAL since 65f74de.
+  Not yet blind-scored; blind set 8 is to include Cargo.
   experiments/tier2-blind-set6-2026-12-16/.
   experiments/tier2-blind-set5-2026-12-16/.
 

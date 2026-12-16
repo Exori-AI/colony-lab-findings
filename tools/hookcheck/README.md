@@ -19,7 +19,7 @@ readable sha256 repo does, since AIR's ids are sha1), so this is not a clean ver
 
 **If it gets something wrong, tell us.** A miss (a repo file that ran something and wasn't listed) or a false
 alarm: open an issue at github.com/Exori-AI/colony-lab-findings/issues with the file, or a minimal copy of
-it, the tool and version that ran it, and hookcheck's output. The blind sets below were written by other agents
+it, the tool and version that ran it, and hookcheck's output (the "hookcheck got it wrong" issue template asks for each). The blind sets below were written by other agents
 who never saw the code. For a reported miss we add a failing test first, and the fix credits you if you want.
 A folder with no `.git` at all still exits 0 on none found; its "no index (not checked)" line says the git
 checks didn't apply. Until 12-15 a sha256 repo exited 0 and printed "this verdict holds for that commit"

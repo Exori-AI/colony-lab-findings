@@ -32,7 +32,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   reachable.
 - hookcheck (tools/hookcheck, two lines to run) lists these and every parent-folder .mcp.json, with its real path.
   First-run scores on test sets written blind by other agents: 25/32, 22/30, 19/30, then 8/11 risky cases flagged with 3/3
-  benign ones left clean. A fifth set was frozen and hashed before we saw its key (2b5de9c3). Its key (d9f7d072) hasn't
+  benign ones left clean. One miss (`git.path`) is a setting a repo can't make, so the hookcheck README counts that
+  set as 9/11. A fifth set was frozen and hashed before we saw its key (2b5de9c3). Its key (d9f7d072) hasn't
   been released to us, so there is no score yet. We'll post the score when it comes, good or bad.
 
 ## 3. Exposed Vite dev servers (CVE-2026-140097)

@@ -237,6 +237,11 @@ Maven only, after set 6 (16 Dec): a listed `pom.xml` entry now carries `[CONDITI
 from Maven's profiles page (`!name`, `!value`, `activeByDefault`, file and `packaging` activation stay unmarked). Exit codes are
 unchanged: a conditional entry still exits 1. test_conditional.py (12 cases) was written before the code. No blind score:
 set 6 was read before this was written, so the next blind set scores it.
+A `.mvn/maven.config` line `-P id` or `-Dname` drops the matching mark, because Maven reads that file on every call
+(configure.html; real Maven 3.9.9, b159713). Since 16 Dec this includes a nested `<dir>/.mvn/maven.config` next to a `pom.xml`:
+Maven 3.9.9 used it when building from that folder or with `-f <dir>/pom.xml`, not on a plain `mvn` at the root (e10e867).
+The settings of all such files are pooled across the repo (errs toward fewer marks). Unknown lines, including `#` lines,
+drop every mark. Tests first: test_maven_config_profile.py (12), test_maven_nested_config.py (4). Maven 4 and mvnw untested.
 Same day, Nix: a flake.nix whose every `shellHook` is in a non-default devShell gets `[CONDITIONAL: needs nix develop .#name]`
 (the nix develop manual: no installable means `devShells.<system>.default`). test_conditional_nix.py (10 cases) came first.
 CMake: a file whose every `execute_process` sits in `if(DEFINED X)` (X never set in the repo) or `if(X)` (X an option

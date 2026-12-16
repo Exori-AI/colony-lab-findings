@@ -1560,6 +1560,41 @@ def b_pnpm(root):
                           ".npmrc holds only auth, registry, TLS and proxy settings)")
 
 
+PNPM_LIFE = ("preinstall", "install", "postinstall", "preprepare", "prepare", "postprepare")
+
+
+def pnpm_glob(g):
+    return re.compile("".join(".*" if t == "**" else "[^/]*" if t == "*" else "[^/]" if t == "?" else re.escape(t)
+                              for t in re.split(r"(\*\*|\*|\?)", g.strip("/"))) + "$")
+
+
+def b_pnpm_members(root):
+    """pnpm docs (scripts page): "`pnpm install` runs these scripts of each project in the workspace": preinstall,
+    install, postinstall, preprepare, prepare, postprepare. Members = package.json under pnpm-workspace.yaml `packages:`
+    globs, minus `!` globs. The root project is left to the default lifecycle check. npm/yarn workspaces: not covered."""
+    for d, _, fns in walk_rel(root):
+        if "pnpm-workspace.yaml" not in fns:
+            continue
+        pk = yaml_top(rd(os.path.join(root, d, "pnpm-workspace.yaml")), "packages")
+        pk = [pk] if isinstance(pk, str) else pk or []
+        inc = [pnpm_glob(g) for g in pk if not g.startswith("!")]
+        exc = [pnpm_glob(g[1:]) for g in pk if g.startswith("!")]
+        for md, _, mfns in walk_rel(os.path.join(root, d)):
+            m = md.replace(os.sep, "/")
+            if m == "." or "package.json" not in mfns or not any(r.match(m) for r in inc) or any(r.match(m) for r in exc):
+                continue
+            rel = rjoin(rjoin(d, m), "package.json")
+            try:
+                sc = json.loads(rd(os.path.join(root, rel))).get("scripts") or {}
+            except (ValueError, AttributeError):
+                continue
+            life = [f"{k}: {sc[k]}" for k in PNPM_LIFE if isinstance(sc, dict) and isinstance(sc.get(k), str)]
+            if life:
+                built(rel, "pnpm workspace project lifecycle script", "; ".join(life)[:300],
+                      f"pnpm install in {d if d != '.' else 'the repo root'} (runs these for each project in the "
+                      "workspace; ignoreScripts / --ignore-scripts stops it)")
+
+
 def b_devbox(root):
     """devbox.json shell.init_hook runs each time `devbox shell` or `devbox run` starts a shell (Jetify docs).
     shell.scripts run only by name (`devbox run <name>`), typed by hand, so they are not listed."""
@@ -1696,7 +1731,7 @@ BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
                 ("Cargo.toml proc-macro", b_procmacro), (".gitmodules", b_gitmodules),
                 ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python),
                 ("Gradle", b_gradle), ("mise", b_mise),
-                ("Maven", b_maven), ("Bundler", b_bundler), ("CMake", b_cmake), ("pnpmfile", b_pnpm),
+                ("Maven", b_maven), ("Bundler", b_bundler), ("CMake", b_cmake), ("pnpmfile", b_pnpm), ("pnpm workspace members", b_pnpm_members),
                 ("devbox.json", b_devbox), ("composer.json", b_composer), ("Nix", b_nix)]
 
 

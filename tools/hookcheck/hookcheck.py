@@ -14,7 +14,7 @@ files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS 
 into existing repos. What this checks is a list of known places, not a proof of safety: an entry it
 doesn't know about is invisible to it.
 """
-import glob, hashlib, json, mmap, os, re, sys, zlib
+import fnmatch, glob, hashlib, json, mmap, os, re, sys, zlib
 
 AUTO, CONTEXT, PARSE_ERR = [], [], []
 
@@ -1692,6 +1692,41 @@ def b_composer(root):
             built(rel, "Composer config.allow-plugins = true (any plugin may run code, no prompt)",
                   '"allow-plugins": true', "composer install / update: each dependency that is a Composer plugin is "
                   "loaded as soon as it is installed, and on later runs")
+        composer_plugins(root, d, rel, c, cfg.get("allow-plugins", {}))
+
+
+def composer_plugins(root, d, rel, c, allow):
+    """Packages of type composer-plugin in this file's `path` repositories that it requires (require or require-dev).
+    getcomposer.org config doc: allow-plugins "Defaults to `{}` which does not allow any plugins to be loaded" (2.2.0+);
+    an unlisted plugin gets a warning and, interactively, a prompt; false blocks it. First matching key wins here."""
+    if allow is False:
+        return
+    want = {**(c.get("require") if isinstance(c.get("require"), dict) else {}),
+            **(c.get("require-dev") if isinstance(c.get("require-dev"), dict) else {})}
+    repos = c.get("repositories") if isinstance(c.get("repositories"), list) else []
+    for rp in repos:
+        if not isinstance(rp, dict) or rp.get("type") != "path" or not isinstance(rp.get("url"), str):
+            continue
+        base = os.path.normpath(os.path.join(d, rp["url"]))
+        if base == ".." or base.startswith(".." + os.sep) or os.path.isabs(base):
+            continue
+        for g in sorted(glob.glob(os.path.join(root, base, "composer.json"))):
+            prel = os.path.relpath(g, root).replace(os.sep, "/")
+            try:
+                pc = json.loads(rd(g))
+            except Exception:
+                continue
+            if not isinstance(pc, dict) or pc.get("type") != "composer-plugin" or pc.get("name") not in want:
+                continue
+            ok = True if allow is True else next((v for k, v in (allow.items() if isinstance(allow, dict) else [])
+                                                  if fnmatch.fnmatchcase(pc["name"], k)), None)
+            if ok is False:
+                continue
+            cond = "" if ok is True else " [CONDITIONAL: Composer 2.2+ asks first; not allowed in allow-plugins]"
+            built(prel, "Composer plugin package (its class is loaded and activate() called)" + cond,
+                  f"{rel}: requires {pc['name']} from path repo {rp['url']}; extra.class = "
+                  f"{json.dumps((pc.get('extra') or {}).get('class') if isinstance(pc.get('extra'), dict) else None)}"[:300],
+                  "composer install / update and later Composer commands, once installed")
 
 
 NIX_SAFE = {"bash-prompt", "bash-prompt-prefix", "bash-prompt-suffix", "flake-registry", "commit-lock-file-summary"}

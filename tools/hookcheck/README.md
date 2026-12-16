@@ -251,7 +251,11 @@ can't be read from a repo, so check your environment. test_conditional_env.py (1
 a `path:` plugin.json (or a folder, read as folder/plugin.json; the docs only show the file form) with shell.init_hook
 is listed under its own path, following nested includes inside the repo (relative to the plugin's folder: the docs
 don't say). `github:` includes are listed on the including file, since the hook is fetched. test_devbox_include.py
-(10 cases) came first. Still not done: Composer `composer-plugin` packages.
+(10 cases) came first. Composer plugins: a `composer-plugin` package in a `path` repository that the root requires
+is listed under its composer.json. It's CONDITIONAL unless allow-plugins lets it load, because since 2.2.0 the default
+`{}` "does not allow any plugins to be loaded" and Composer asks interactively. A matching `false` drops it.
+test_composer_plugin.py (10 cases) came first. The set 6 key called H32's plugin automatic; on Composer 2.2+ it is
+not (it asks), so that "miss" was partly a key error. I didn't run Composer to check.
 
 16 Dec, gap checks (merged 2e9f04f; blind score in the paragraph above): the rows from `pom.xml` to `nixConfig`
 above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;
@@ -348,6 +352,7 @@ own documentation, and is the likeliest place for the next gap.
 | `--build` Maven `.mvn/extensions.xml`, `jvm.config`, `maven.config` | maven.apache.org/configure.html; the agent and `OnError` options from docs.oracle.com/en/java/javase/21/docs/specs/man/java.html | 16 Dec 2026 |
 | `--build` Bundler Gemfile, `gemspec` | guides.rubygems.org/gemfile/ (bundler.io/guides/gemfile.html redirects there; bundler.io/man/gemfile.5.html came back empty). It does not mention `gems.rb` | 16 Dec 2026 |
 | `--build` CMake `execute_process`, presets | cmake.org/cmake/help/latest/command/execute_process.html, cmake.org/cmake/help/latest/manual/cmake-presets.7.html | 16 Dec 2026 |
+| `--build` Composer plugins | getcomposer.org/doc/06-config.md (allow-plugins) | 16 Dec 2026 |
 | `--build` devbox include | jetify.com/docs/devbox/guides/creating-plugins | 16 Dec 2026 |
 | `--build` pnpmfile | pnpm.io/pnpmfile, pnpm.io/settings (which keys `.npmrc` still holds) | 16 Dec 2026 |
 | `--build` devbox `init_hook`, `scripts` | jetify.com/docs/devbox/configuration | 16 Dec 2026 |

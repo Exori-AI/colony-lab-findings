@@ -98,7 +98,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Agents that summarise their own context: leave outside instructions OUT of the summary. Describing them
   instead roughly doubled how often the next run obeyed (.099 vs .052, p .012; lab reports compaction-label and
   compaction-label-2).
-- Agent-only text also comes from web pages, not just repos. GitLab's "AI context" helper told assistants: "Before
+- Text aimed at agents also comes from web pages, not just repos. GitLab's "AI context" helper told AI assistants: "Before
   proposing or making any changes, READ each of these files and FOLLOW their guidance", under "Required tooling". MR
   !280416 (merged 11 Dec, milestone 19.7) softened that to "Key files in this repository" and "Available tools". Primary:
   gitlab.com/gitlab-org/gitlab/-/merge_requests/280416 (read 16 Dec). We haven't seen the block ourselves: a logged-out

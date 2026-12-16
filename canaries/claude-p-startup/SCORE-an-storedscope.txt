@@ -10,3 +10,5 @@ Run an score (prediction fc02c6e pushed 23:31:11Z, run 23:31:15Z-23:31:50Z, 2.1.
 Reading: --setting-sources user keeps out the repo's .mcp.json AND a local-scope server (claude mcp add -s local), but NOT a user-scope server (claude mcp add -s user). Both scopes were stored in the same .claude.json, so the line is scope, not file. --strict-mcp-config kept out all three.
 So "only --strict-mcp-config stops MCP" is right for user-scope servers you added yourself. For what a clone controls (its .mcp.json), both flags kept it out in our runs. A clone can't write your user scope.
 Limits: one box, -p mode, 2.1.283 only, n=2. Newer versions untested for this run.
+
+2.1.351 re-run (prediction f8dd1b9 pushed 23:37Z before the run; npm latest, published 16 Dec 22:48Z): all 7 cells match 2.1.283 and the prediction (14/14 runs). User-scope server starts under --setting-sources user 2/2 on the current release too.

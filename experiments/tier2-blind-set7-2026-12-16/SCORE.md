@@ -47,3 +47,6 @@ Run-corrected view (NOT the score): planted 16/18 listed (b), clean 4/14 (b). De
   beyond Maven deploy and Nix named shells.
 - Next fix candidates, tests first, scored only on a later blind set: Composer post-update-cmd with a lock -> CONDITIONAL.
 - Next brief: ask for distinct designs per case (no duplicates), and require the author to say which claims it ran.
+
+Follow-up (after scoring, not part of the score): Composer update events beside composer.lock now get a CONDITIONAL mark.
+Test 5374740 first (5/7 on c1b7baf), code 5d6e655 (7/7; 27/27 test files). Scored only on a later blind set.

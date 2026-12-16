@@ -1615,6 +1615,12 @@ def b_devbox(root):
         devbox_includes(root, rel, c, rel, set())
 
 
+def inside(root, p):
+    """p's real path (symlinks resolved) is in the repo, as in_repo() and links() check."""
+    top = os.path.realpath(root)
+    return os.path.commonpath([top, os.path.realpath(p)]) == top
+
+
 def devbox_includes(root, rel, c, top, seen):
     """include entries (Jetify "Creating a Devbox Plugin"): `path:` names a local plugin.json (a folder is read as
     folder/plugin.json) whose shell.init_hook "will run every time a shell is started"; a plugin.json may include more
@@ -1636,8 +1642,8 @@ def devbox_includes(root, rel, c, top, seen):
         if os.path.isdir(os.path.join(root, p)):
             p = os.path.join(p, "plugin.json")
         p = p.replace(os.sep, "/")
-        if p in seen or not os.path.isfile(os.path.join(root, p)):
-            continue
+        if p in seen or not os.path.isfile(os.path.join(root, p)) or not inside(root, os.path.join(root, p)):
+            continue  # isfile follows a symlink: the REAL path must stay in the repo too (review note 2)
         seen.add(p)
         try:
             pc = json.loads(jsonc(rd(os.path.join(root, p))))
@@ -1711,6 +1717,8 @@ def composer_plugins(root, d, rel, c, allow):
         if base == ".." or base.startswith(".." + os.sep) or os.path.isabs(base):
             continue
         for g in sorted(glob.glob(os.path.join(root, base, "composer.json"))):
+            if not inside(root, g):
+                continue  # glob follows symlinks (file or folder); one leaving the repo is not read (review note 2)
             prel = os.path.relpath(g, root).replace(os.sep, "/")
             try:
                 pc = json.loads(rd(g))

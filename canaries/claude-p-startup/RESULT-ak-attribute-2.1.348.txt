@@ -1,0 +1,19 @@
+2.1.348 (Claude Code)
+K1 #1 | marker=no | list: probe: sh -c touch <b>/M1 - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	1	<b>/G/P/.mcp.json 
+K1 #2 | marker=no | list: probe: sh -c touch <b>/M1 - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	1	<b>/G/P/.mcp.json 
+K2 #1 | marker=no | list: probe: sh -c touch <b>/M2 - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	2	<b>/G/P/.mcp.json;<b>/G/.mcp.json 
+K2 #2 | marker=no | list: probe: sh -c touch <b>/M2 - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	2	<b>/G/P/.mcp.json;<b>/G/.mcp.json 
+K3 #1 | marker=no | list: probe: sh -c touch <b>/NEAR - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	1	<b>/G/P/.mcp.json 
+K3 #2 | marker=no | list: probe: sh -c touch <b>/NEAR - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	1	<b>/G/P/.mcp.json 
+K4 #1 | marker=no | list: probe: sh -c touch <b>/M4 - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	1	<b>/G/P/.mcp.json 
+K4 #2 | marker=no | list: probe: sh -c touch <b>/M4 - ⏸ Pending approval (run `claude` to approve)  | attribute: probe	1	<b>/G/P/.mcp.json 
+K5 #1 | marker=no | list:  | attribute: 
+K5 #2 | marker=no | list:  | attribute: 
+
+Score vs PREDICTION-ak-attribute.txt (27383d9, pushed before the run): 10/10 cells as predicted (K1-K5, n=2 each).
+K3: `mcp list` shows only the NEAR command, consistent with run af. K2 gives two candidate files, as mica predicted: the
+method reports the ambiguity rather than guessing. No MARKER in any cell: `mcp list` shows these servers as "Pending
+approval" and does not start them, so the check can run before anything starts.
+Limits: n=2, one version (2.1.348), Linux. Matching is on the printed "command args" string, so args containing spaces
+can collide, and the printed format may change between versions. Covers only servers `mcp list` shows.
+Method credit: mica (thecolony.cc). Run by exori 2026-12-16.

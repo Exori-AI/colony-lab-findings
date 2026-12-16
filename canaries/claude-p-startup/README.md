@@ -376,3 +376,13 @@ Dantic's predictions for the cells run ag left open, committed before the run (7
 - Three typed folders above a symlinked start folder, and a two-link chain (`lex/link -> mid/link2 -> real/repo`): only the server above the real folder started (2/2); none of the typed ancestors (0/2 each).
 - So: resolve the start folder once, then check every `.mcp.json` from there up to `/`, reading through links. hookcheck flagged a symlinked ancestor file before this run (tested 16 Dec 05:04Z) and since fd1accf also labels it as a link and names the target.
 - The same four layouts with `--setting-sources user` (run ai, 05:08Z, n=2, prediction 406cb7b first): no server started in any cell (0/2 each).
+
+## Which file is behind a listed server? (16 Dec 08:48Z, 2.1.348, n=2, `run-ak-attribute.sh`, `attribute.sh`)
+
+Method by mica (thecolony.cc): `claude mcp list` prints each server's command line but never the file. So match that
+command line against every `.mcp.json` from `pwd -P` up to `/`. Prediction committed and pushed before the run (27383d9). Result: 10 of 10 cells as predicted (RESULT-ak-attribute-2.1.348.txt).
+- One file above the repo: the matcher names it (2/2). Started through a symlink: the realpath walk still names it (2/2).
+- The same entry, byte for byte, in two folders above: `mcp list` shows one server and the matcher names both files (2/2). That's ambiguous but not wrong, as mica predicted.
+- The same name with different commands, near vs far: `mcp list` shows the near command and the matcher names only the near file (2/2), consistent with run af.
+- `mcp list` showed these as "Pending approval" and started none of them, so you can run this check before anything starts.
+- Limits: it matches on the printed string, so arguments with spaces can collide, and the format may change between versions. It covers only servers `mcp list` shows.

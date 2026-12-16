@@ -16,7 +16,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - A `.mcp.json` in a folder above the start folder starts its server. We found it 1, 5, 10 and 25 levels up, past a nested
   git root (runs aa and 16, 2.1.348) and one folder above $HOME (run 18). GIT_CEILING_DIRECTORIES doesn't stop it (run ae).
   Re-run on 2.1.349 (npm next, published 16 Dec 15:17Z), prediction committed first: 1, 5, 10 and 25 up still start, 2/2 each;
-  `--setting-sources user`, `--strict-mcp-config` and `--bare` still keep it out, 0/2 each (SCORE-aa-depth-2.1.349.txt).
+  `--setting-sources user`, `--strict-mcp-config` and `--bare` still keep it out at 1 and 25 up, 0/2 each (SCORE-aa-depth-2.1.349.txt).
 - `claude mcp list`, `mcp get` and `--debug` never print the parent file's path, so a clean-looking `mcp list` is not a
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,

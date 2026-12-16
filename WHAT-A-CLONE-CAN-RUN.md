@@ -47,7 +47,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   exec, Makefile include with $(shell). experiments/tier2-blind-set4-2026-12-15/.
   Then a set aimed at those gaps (16 Dec, 27 cases written by a separate model that never saw hookcheck; 9 ecosystems, 2 risky + 1
   harmless each): 2/18 risky flagged, both Gradle wrapper; 1/9 harmless flagged. We predicted exactly that, in a commit made before the run.
-  So hookcheck has no check for Maven, Bundler, CMake, .pnpmfile.cjs, devbox, Make, Composer or Nix flakes. Read those by hand.
+  So on 16 Dec hookcheck had no check for those 8 (Gradle aside). Checks for 7 of them (all but Make) were added that afternoon
+  (2e9f04f) and scored on a NEW blind set written after them (set 6, 32 cases): 11/16 risky flagged (predicted 10-14),
+  but 9/16 harmless lookalikes flagged too (predicted 1-5). It finds the file; it can't tell if the code in it is ever
+  reached. A flag there means "read this file", not "this runs". Make is still unchecked. experiments/tier2-blind-set6-2026-12-16/.
   experiments/tier2-blind-set5-2026-12-16/.
 
 ## 3. Exposed Vite dev servers (CVE-2026-140097)

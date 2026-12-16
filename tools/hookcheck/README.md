@@ -127,9 +127,9 @@ exits 1, the same as an `AUTO` entry. A TOML file that doesn't parse is `UNPARSE
 Not flagged, on purpose: `.cargo/config.toml` `[alias]`, `[net]` and other build keys (`jobs`, `target-dir`);
 `.gitmodules` `update = rebase|merge|checkout|none`; `.npmrc` `registry=` and other keys; an interpreter path
 outside the repo (`/usr/bin/python3`, `~/...`, `${env:...}`, a bare name like `python3`); an empty `.envrc` or
-`setup.py`; `build.rs` with no `Cargo.toml` beside it; a proc-macro crate that is neither a workspace member
-nor a path dependency of anything in the repo (building it alone runs none of its macro code; using it needs
-another crate, which would then list it), and proc-macro dependencies from crates.io. `package.json`
+`setup.py`; `build.rs` with no `Cargo.toml` beside it; a proc-macro crate in a subfolder that is neither a
+workspace member nor a path dependency of anything in the repo (building it alone runs none of its macro code;
+using it needs another crate, which would then list it), and proc-macro dependencies from crates.io. `package.json`
 `preinstall`/`install`/`postinstall`/`prepare` are not repeated here: tier 1 already lists them as `AUTO`, and `test`/`build`/`start` scripts are not listed by either.
 
 Not checked, on purpose: Makefiles, `justfile`s and scripts. They need someone to type `make` (or the like),
@@ -162,6 +162,10 @@ were written before the code: `test_build.py` went from 62/62 to 77/87 with the 
 failing), and to 87/87 with the rule. Removing the rule fails those 10; removing the reachability check fails the
 2 orphan cases. On the old blind set the rule fires on b21 only (24 cases run), but that set was read while
 writing this, so that is not a score. Blind score below (set 1216b).
+16 Dec, later still: reading the proc-macro rule after its blind score found two gaps no set had tested: a repo
+that is itself the macro crate (root `Cargo.toml`, `cargo test` builds its tests, which run the macro) was not listed,
+and workspace globs broke on a repo path containing `[ ]`. Fixed tests-first (3 new cases failing, then passing; reverting either change fails a test).
+Fitted to cases I wrote after reading the code, so no blind credit.
 
 Second blind set for `--build` (16 Dec, set 1216b): 20 cases (12 traps, 8 lookalikes) written by a sub-agent
 told not to open hookcheck or set 1216. My prediction was written first (10:56:11Z): 70-90% of traps, 1-3

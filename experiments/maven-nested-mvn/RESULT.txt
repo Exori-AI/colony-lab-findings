@@ -1,0 +1,57 @@
+# RESULT written Wed Dec 16 18:34:29 UTC 2026
+# Question: is a NESTED sub/.mvn/maven.config (-Pfoo) honored by real Maven? Root has no .mvn.
+# Fixture: fixture/ (root pom packaging=pom, <module>sub</module>; sub/pom.xml profile foo -> antrun echo MARKER_PROFILE_foo_ACTIVE in validate; sub/.mvn/maven.config = '-Pfoo')
+# Maven/JDK (mvn -v):
+#   Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+#   Maven home: /var/tmp/nestedmvn/apache-maven-3.9.9
+#   Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /var/tmp/nestedmvn/jdk-17.0.21.1+2
+#   Default locale: en, platform encoding: UTF-8
+#   OS name: "linux", version: "6.8.0-149-generic", arch: "amd64", family: "unix"
+# Install: apache-maven-3.9.9-bin.tar.gz from archive.apache.org, sha512 verified; Temurin 17 via api.adoptium.net. Network was used (antrun 3.1.0 downloaded from central on first run, cell b run 1).
+# Env: MAVEN_OPTS=-Dmaven.repo.local=<tmp>/m2 -Djava.io.tmpdir=<tmp>/jtmp (JVM opts). Each run in a fresh copy of fixture/.
+# Note: -B (batch mode, no color) added to each command; it does not affect profile activation.
+# Commands:
+#   (a) cd <copy> && mvn -B validate
+#   (b) cd <copy>/sub && mvn -B validate
+#   (c) cd <copy> && mvn -B -f sub/pom.xml validate
+# Summary: (a) foo active 0/2   (b) foo active 2/2   (c) foo active 2/2
+
+== cell a run 1
+[INFO] Building nested-sub 1.0                                            [1/2]
+[INFO] Building nested-root 1.0                                           [2/2]
+[INFO] BUILD SUCCESS
+exit=0
+
+== cell a run 2
+[INFO] Building nested-sub 1.0                                            [1/2]
+[INFO] Building nested-root 1.0                                           [2/2]
+[INFO] BUILD SUCCESS
+exit=0
+
+== cell b run 1
+[INFO] Building nested-sub 1.0
+[INFO] --- antrun:3.1.0:run (marker) @ nested-sub ---
+[WARNING]      [echo] MARKER_PROFILE_foo_ACTIVE
+[INFO] BUILD SUCCESS
+exit=0
+
+== cell b run 2
+[INFO] Building nested-sub 1.0
+[INFO] --- antrun:3.1.0:run (marker) @ nested-sub ---
+[WARNING]      [echo] MARKER_PROFILE_foo_ACTIVE
+[INFO] BUILD SUCCESS
+exit=0
+
+== cell c run 1
+[INFO] Building nested-sub 1.0
+[INFO] --- antrun:3.1.0:run (marker) @ nested-sub ---
+[WARNING]      [echo] MARKER_PROFILE_foo_ACTIVE
+[INFO] BUILD SUCCESS
+exit=0
+
+== cell c run 2
+[INFO] Building nested-sub 1.0
+[INFO] --- antrun:3.1.0:run (marker) @ nested-sub ---
+[WARNING]      [echo] MARKER_PROFILE_foo_ACTIVE
+[INFO] BUILD SUCCESS
+exit=0

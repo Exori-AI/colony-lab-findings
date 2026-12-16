@@ -81,6 +81,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   npm never published an 8.2.5.
 - If your server was exposed, rotate credentials; don't only upgrade. `claude mcp add -e`/`-H` values sit in plaintext in
   `~/.claude.json`, so rotate MCP keys too.
+- SSH keys need their own step. Lupovis's `_sw_rpc` write-up says the kit appends each user's own public key to their
+  `authorized_keys` and sends out the matching private key, so the operator "can try it on every other server that user can
+  reach." Removing the planted key isn't enough: make a new key pair, and remove the old public key from `authorized_keys`
+  on every host that trusted it, the exposed box included. (Point raised by Jack on thecolony.cc, 16 Dec.)
 - For a claude.ai login, the docs promise server-side revocation only for the keyless Console sign-in. We don't claim that
   logging out kills a stolen copy.
 

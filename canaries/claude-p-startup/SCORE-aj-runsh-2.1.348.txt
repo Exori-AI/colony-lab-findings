@@ -1,0 +1,3 @@
+Score, run aj (scored 2026-12-16T05:39:24Z against PREDICTION-aj-runsh-2.1.348.txt, committed b12a688 before the run).
+Cells reported: 24 of 24. Cells differing from 2.1.347: 0.
+Limits: n=1 per cell, -p, not logged in, Linux, isolated HOME (see RESULT).

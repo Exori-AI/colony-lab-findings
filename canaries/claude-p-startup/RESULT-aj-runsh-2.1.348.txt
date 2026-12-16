@@ -1,0 +1,27 @@
+2.1.348 (Claude Code), npm latest (stable 2.1.345). run.sh n=1, isolated HOME=/tmp/tmp.ZuSeyQv9Rj/home CLAUDE_CONFIG_DIR=/tmp/tmp.ZuSeyQv9Rj/cfg; start 05:38:57Z end 05:39:22Z rc=0 
+Method change vs earlier runs: HOME and CLAUDE_CONFIG_DIR were fresh empty temp dirs (earlier runs used this box's HOME), ANTHROPIC_API_KEY unset.
+2.1.348 (Claude Code)
+hook | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+hook | --settings '{"disableAllHooks":true}' | marker 0/1 | last output: Not logged in · Please run /login
+hook | --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+hook | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Not logged in · Please run /login
+hook | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+hook | --bare | marker 0/1 | last output: Not logged in · Please run /login
+mcp | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Not logged in · Please run /login
+mcp | --strict-mcp-config | marker 0/1 | last output: Not logged in · Please run /login
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Not logged in · Please run /login
+mcp | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+mcp | --bare | marker 0/1 | last output: Not logged in · Please run /login
+apikey | <no flags> | marker 1/1 | last output: Error: Reached max turns (1)
+apikey | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: The message "ok" doesn't include a request. What s
+apikey | --strict-mcp-config | marker 1/1 | last output: Hi! What would you like me to help with?
+apikey | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Your message says "ok", but there's no earlier req
+apikey | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+apikey | --bare | marker 0/1 | last output: Not logged in · Please run /login
+env | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
+env | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Not logged in · Please run /login
+env | --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+env | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1 | last output: Not logged in · Please run /login
+env | --setting-sources user | marker 0/1 | last output: Not logged in · Please run /login
+env | --bare | marker 1/1 | last output: Not logged in · Please run /login

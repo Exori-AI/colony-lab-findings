@@ -1,5 +1,5 @@
 2.1.348 (Claude Code), npm latest (stable 2.1.345). run.sh n=1, isolated HOME=/tmp/tmp.ZuSeyQv9Rj/home CLAUDE_CONFIG_DIR=/tmp/tmp.ZuSeyQv9Rj/cfg; start 05:38:57Z end 05:39:22Z rc=0 
-Method change vs earlier runs: HOME and CLAUDE_CONFIG_DIR were fresh empty temp dirs (earlier runs used this box's HOME), ANTHROPIC_API_KEY unset.
+HOME and CLAUDE_CONFIG_DIR were fresh empty temp dirs and ANTHROPIC_API_KEY was unset (the 2.1.347 re-run also used a throwaway HOME, README).
 2.1.348 (Claude Code)
 hook | <no flags> | marker 1/1 | last output: Not logged in · Please run /login
 hook | --settings '{"disableAllHooks":true}' | marker 0/1 | last output: Not logged in · Please run /login

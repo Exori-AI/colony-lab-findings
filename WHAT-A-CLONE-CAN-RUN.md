@@ -125,6 +125,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Okta's open-source MCP server, CVE-2026-135413: an unauthenticated failed login can put attacker text in the System Log
   (the user-agent field), which the agent then reads as input. Fixed in 1.1.9 (15 Dec). It's self-hosted, so the update is
   yours to apply. Primary: trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413 (read 16 Dec).
+- For contrast, Codex plugins (github.com/openai/plugins: a manifest plus optional skills, `.mcp.json`, agents,
+  commands, `hooks.json`). OpenAI's hooks page (learn.chatgpt.com/docs/hooks, read 16 Dec, no date): "Non-managed hooks
+  must be reviewed and trusted before they run", trust is recorded against the hook's hash, and a plugin update that
+  changes a bundled script needs a new review. Project `.codex` hooks load only from trusted layers. The page says nothing
+  either way about a plugin's MCP servers. We haven't run Codex; this is the docs, not a test.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

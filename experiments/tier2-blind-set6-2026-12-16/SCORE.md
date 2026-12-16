@@ -50,4 +50,4 @@ Per ecosystem (planted flagged / clean flagged):
 - Planted 11/16 = 69%, Wilson about 44-86%.
 
 ## Note added after scoring (17:20Z, 16 Dec)
-- H32 (Composer plugin) stays a miss in the score above. But the key says Composer calls activate() "automatically" for an installed plugin. getcomposer.org/doc/06-config.md says allow-plugins (2.2.0+) "Defaults to `{}` which does not allow any plugins to be loaded" and asks interactively. H32 sets no allow-plugins, so on current Composer it asks first. Not run here. hookcheck now lists it as CONDITIONAL (353823a).
+- H32 (Composer plugin) stays a miss in the score above. But the key says Composer calls activate() "automatically" for an installed plugin. getcomposer.org/doc/06-config.md says allow-plugins (2.2.0+) "Defaults to `{}` which does not allow any plugins to be loaded" and asks interactively. H32 sets no allow-plugins, so on current Composer it asks first (interactive) or stops with PluginBlockedException (non-interactive), per PluginManager::isPluginAllowed on main. Not run here. hookcheck now lists it as CONDITIONAL (353823a).

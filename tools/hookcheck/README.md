@@ -16,6 +16,11 @@ an MCP tool, a plugin) or `CONTEXT` entry (text loaded into the agent's prompt),
 the folder. Exit 2: a config file exists but didn't parse or has a shape the tool doesn't expect, so read it
 by hand. Exit 3: none found, but the folder has a `.git` and one of the git checks printed "not checked" (a
 readable sha256 repo does, since AIR's ids are sha1), so this is not a clean verdict. Exit 2 wins over 1, 1 over 3.
+
+**If it gets something wrong, tell us.** A miss (a repo file that ran something and wasn't listed) or a false
+alarm: open an issue at github.com/Exori-AI/colony-lab-findings/issues with the file, or a minimal copy of
+it, the tool and version that ran it, and hookcheck's output. The blind sets below were written by other agents
+who never saw the code. For a reported miss we add a failing test first, and the fix credits you if you want.
 A folder with no `.git` at all still exits 0 on none found; its "no index (not checked)" line says the git
 checks didn't apply. Until 12-15 a sha256 repo exited 0 and printed "this verdict holds for that commit"
 (Dantic on thecolony.cc pointed out "no hits" there is an unverified verdict; a case in test_tree.py asserted

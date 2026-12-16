@@ -232,6 +232,12 @@ a non-default devShell, an execution bound to `deploy` were all listed. On these
 this file", not "this runs". Missed: Make (no check), a devbox plugin `include`, a pnpm workspace member's
 `preinstall`, a `composer-plugin` package's `activate()`. Files: experiments/tier2-blind-set6-2026-12-16/.
 
+Maven only, after set 6 (16 Dec): a listed `pom.xml` entry now carries `[CONDITIONAL: needs -Dname]`, `[CONDITIONAL: needs -Dname=value]`,
+`[CONDITIONAL: needs -P id]` (no `<activation>`) or `[CONDITIONAL: only on mvn deploy]`, and the header counts them. Rules come
+from Maven's profiles page (`!name`, `!value`, `activeByDefault`, file and `packaging` activation stay unmarked). Exit codes are
+unchanged: a conditional entry still exits 1. test_conditional.py (12 cases) was written before the code. No blind score:
+set 6 was read before this was written, so the next blind set scores it.
+
 16 Dec, gap checks (merged 2e9f04f; blind score in the paragraph above): the rows from `pom.xml` to `nixConfig`
 above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;
 set 1216d confirmed no check for those plus Make, Composer and Nix flakes. Each rule rests on the vendor page in

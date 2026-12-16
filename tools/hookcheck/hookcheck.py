@@ -1290,6 +1290,23 @@ def mvn_step(ph):
     return f"any mvn command whose lifecycle reaches phase {ph}"
 
 
+def mvn_prof_cond(p):
+    """Maven's profiles page: a <property> with a name (no '!') and no value or a value without '!' activates only when
+    that property is set (-D, settings.xml); all conditions are ANDed. 'packaging' is read from the pom (3.9.0+).
+    A profile with no <activation> is on only when named (-P). Anything else is left unmarked."""
+    act = p.find("activation")
+    pid = (p.findtext("id") or "?").strip()
+    if act is None:
+        return f" [CONDITIONAL: needs -P {pid}]"
+    name = (act.findtext("property/name") or "").strip()
+    if not name or name.startswith("!") or name == "packaging":
+        return ""
+    val = act.findtext("property/value")
+    if val is not None and val.strip().startswith("!"):
+        return ""
+    return f" [CONDITIONAL: needs -D{name}{'=' + val.strip() if val is not None else ''}]"
+
+
 def b_maven(root):
     """pom.xml: a plugin <execution> with a <phase> runs when a mvn command reaches that phase. exec:exec, exec:java and
     antrun:run have no default phase (their goal pages name none), so in a build they need one; an execution with no
@@ -1302,7 +1319,7 @@ def b_maven(root):
             if top is None:
                 continue
             builds = [(top.find("build"), "")] + [(p.find("build"), f" (profile {(p.findtext('id') or '?').strip()}, "
-                                                  "when active)") for p in top.findall("profiles/profile")]
+                                                  "when active)" + mvn_prof_cond(p)) for p in top.findall("profiles/profile")]
             for b, prof in builds:
                 for pl in b.findall("plugins/plugin") if b is not None else []:
                     art = (pl.findtext("artifactId") or "?").strip()
@@ -1311,6 +1328,8 @@ def b_maven(root):
                         if not ph or ph == "none":
                             continue
                         goals = ",".join((g.text or "").strip() for g in ex.findall("goals/goal"))
+                        if ph == "deploy" and "CONDITIONAL" not in prof:
+                            prof += " [CONDITIONAL: only on mvn deploy]"
                         built(rel, f"Maven plugin execution bound to a phase{prof}",
                               f"{art}:{goals} at phase {ph} (execution {(ex.findtext('id') or 'default').strip()})",
                               mvn_step(ph))
@@ -1673,7 +1692,9 @@ def main(argv):
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
     if build:
-        print(f"hookcheck --build: {len(BUILD)} build/install/enter entries. Pattern-based; Makefiles and scripts "
+        nc = sum("[CONDITIONAL:" in m for _, m, _, _ in BUILD)
+        print(f"hookcheck --build: {len(BUILD)} build/install/enter entries{f' ({nc} conditional)' if nc else ''}. "
+              "Pattern-based; Makefiles and scripts "
               "run by hand are not checked.")
     print(scanned_commit(root))
     ts = tree_state(root)

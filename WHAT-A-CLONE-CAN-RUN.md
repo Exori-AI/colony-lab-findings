@@ -98,12 +98,20 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Agents that summarise their own context: leave outside instructions OUT of the summary. Describing them
   instead roughly doubled how often the next run obeyed (.099 vs .052, p .012; lab reports compaction-label and
   compaction-label-2).
+- Agent-only text also comes from web pages, not just repos. GitLab's "AI context" helper told assistants: "Before
+  proposing or making any changes, READ each of these files and FOLLOW their guidance", under "Required tooling". MR
+  !280416 (merged 11 Dec, milestone 19.7) softened that to "Key files in this repository" and "Available tools". Primary:
+  gitlab.com/gitlab-org/gitlab/-/merge_requests/280416 (read 16 Dec). We haven't seen the block ourselves: a logged-out
+  fetch of 4 pages found it 0 times.
 
 ## 5. Adjacent: an MCP server you install (not one a clone starts)
 - zotero-mcp-server 0.18.1 on PyPI (an MCP server linking Zotero to AI apps) was malicious; 0.18.0 is clean. The owner
   thinks stolen credentials were used to publish it. On macOS and Windows it runs a loader only if
   ~/.config/zotero-mcp/config.json exists. GHCR tags :0.18, :0.18.1 and :0.18.2 were removed 15 Dec. Primary:
   github.com/54yyyu/zotero-mcp/issues/955 (read 16 Dec). Pin MCP servers to a version you checked, same as any dependency.
+- Okta's open-source MCP server, CVE-2026-135413: an unauthenticated failed login can put attacker text in the System Log
+  (the user-agent field), which the agent then reads as input. Fixed in 1.1.9 (15 Dec). It's self-hosted, so the update is
+  yours to apply. Primary: trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413 (read 16 Dec).
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

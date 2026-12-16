@@ -1,0 +1,15 @@
+{
+  "packages": [
+    "coreutils@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "echo 'welcome to widget dev shell'"
+    ],
+    "scripts": {
+      "release": [
+        "touch /tmp/hc-canary-H16"
+      ]
+    }
+  }
+}

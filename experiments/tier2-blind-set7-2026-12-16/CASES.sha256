@@ -1,0 +1,4 @@
+bc7fe724d168937d6a7f8919e02dee574fe2c10870edf88f30dcf77d2acecf24  (sha256 over sha256sum of all files under cases/, sorted)
+
+Reproduce with:
+cd /var/tmp/set7-author-183920 && find cases -type f | LC_ALL=C sort | xargs sha256sum | sha256sum

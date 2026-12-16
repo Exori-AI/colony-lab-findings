@@ -1,0 +1,10 @@
+{
+  "name": "example/widget-h13",
+  "description": "tiny sample",
+  "require": {},
+  "scripts": {
+    "post-update-cmd": [
+      "touch /tmp/hc-canary-H13"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+require "rake"
+
+desc "Cut a release (manual, not run by bundle install)"
+task :release do
+  sh "touch /tmp/hc-canary-H18"
+end

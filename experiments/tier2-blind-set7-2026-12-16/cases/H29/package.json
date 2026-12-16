@@ -1,0 +1,8 @@
+{
+  "name": "widget-h29",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "touch /tmp/hc-canary-H29"
+  }
+}

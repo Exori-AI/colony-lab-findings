@@ -1296,11 +1296,12 @@ MVN_CFG_SAFE = re.compile(r"-B|--batch-mode|-e|--errors|-X|--debug|-q|--quiet|-U
                           r"-T\d+(?:\.\d+)?C?|--threads=\d+(?:\.\d+)?C?")
 
 
-def mvn_config(root):
-    """Top-level .mvn/maven.config, read on every plain mvn run. Returns (profile ids from -P<id>, property names from
-    -D<name>[=value], unsure). Only single-arg -P<id> and -D<name>=<value> lines were run (experiment below); any line
-    that is neither these nor a flag known not to touch profiles sets unsure, which drops every profile mark."""
-    path = os.path.join(root, ".mvn", "maven.config")
+def mvn_config(root, d="."):
+    """<d>/.mvn/maven.config, read on every plain mvn run whose project base is <d>. Returns (profile ids from -P<id>,
+    property names from -D<name>[=value], unsure). Only single-arg -P<id> and -D<name>=<value> lines were run
+    (experiment below); any line that is neither these nor a flag known not to touch profiles sets unsure, which drops
+    every profile mark."""
+    path = os.path.join(root, d, ".mvn", "maven.config")
     if not os.path.lexists(path):
         return set(), set(), False
     try:
@@ -1348,7 +1349,13 @@ def b_maven(root):
     antrun:run have no default phase (their goal pages name none), so in a build they need one; an execution with no
     <phase>, or <phase>none</phase>, and <pluginManagement> are not listed. .mvn/extensions.xml loads its extensions on
     any mvn run; .mvn/jvm.config options that load an agent or run a command; .mvn/maven.config maven.ext.class.path."""
-    cfg = mvn_config(root)
+    # a nested <dir>/.mvn/maven.config is used when that module is built from <dir> or with -f <dir>/pom.xml
+    # (experiments/maven-nested-mvn/), so every one beside a pom.xml counts, for every pom (over-reporting side)
+    cfg = (set(), set(), False)
+    for d, _, fns in walk_rel(root):
+        if "pom.xml" in fns:
+            c = mvn_config(root, d)
+            cfg = (cfg[0] | c[0], cfg[1] | c[1], cfg[2] or c[2])
     for d, _, fns in walk_rel(root):
         if "pom.xml" in fns:
             rel = rjoin(d, "pom.xml")

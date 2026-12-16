@@ -1420,7 +1420,7 @@ def b_bundler(root):
                             continue
                         if os.path.isfile(g) and rd(g).strip():
                             built(os.path.relpath(g, root).replace(os.sep, "/"), "Ruby gemspec loaded by a Gemfile "
-                                  "`gemspec` line", f"{rel}: {line.strip()}"[:300], "bundle install, bundle exec and "
+                                  "`gemspec` line" + gem_env_cond(g), f"{rel}: {line.strip()}"[:300], "bundle install, bundle exec and "
                                   "other bundle commands that read this Gemfile")
 
 
@@ -1702,6 +1702,87 @@ def nix_shell_cond(code):
     return f" [CONDITIONAL: needs nix develop {' or '.join('.#' + n for n in names)}]" if names else ""
 
 
+COMMON_ENV = {"HOME", "USER", "LOGNAME", "PATH", "SHELL", "PWD", "OLDPWD", "TERM", "LANG", "TMPDIR", "HOSTNAME",
+              "DISPLAY", "EDITOR", "CI", "GITHUB_ACTIONS", "GITLAB_CI", "IN_NIX_SHELL", "DIRENV_DIR"}
+
+
+def env_cond(x, texts):
+    """Mark for a guard on $x, or "" when x is commonly set (HOME, CI, ...) or any of `texts` (the file outside the
+    guard, an .envrc beside it) sets it. Whether the user has x set can't be read from the repo: hence "only if"."""
+    if x in COMMON_ENV or re.match(r"(XDG|SSH|LC|NIX|GITHUB|RUNNER)_", x):
+        return ""
+    sets = r"(?<![\w$])" + x + r"\s*=(?!=)|\bexport\s+" + x + r"\b|ENV\[[\"']" + x + r"[\"']\]\s*=(?!=)"
+    return "" if any(re.search(sets, t) for t in texts) else f" [CONDITIONAL: runs only if ${x} is set]"
+
+
+def nix_env_cond(raw, envrc):
+    """Every shellHook is a '' ... '' string whose whole body (comments and blank lines aside) is one
+    `if [ -n "$X" ]; then ... fi` (or [[ ]], ${X:-}) with no else, all on the same X. Anything else stays unmarked."""
+    hooks = list(re.finditer(r"\bshellHook\s*=\s*''(.*?)''", raw, re.S))
+    if not hooks or len(hooks) != len(re.findall(r"\bshellHook\s*=", raw)):
+        return ""
+    xs = set()
+    for h in hooks:
+        body = [ln.strip() for ln in h.group(1).splitlines() if ln.strip() and not ln.strip().startswith("#")]
+        m = re.fullmatch(r'if \[\[? -n "\$\{?(\w+)(?::-)?\}?" \]\]?; then', body[0]) if len(body) >= 3 else None
+        if not m or body[-1] != "fi":
+            return ""
+        depth = 0
+        for i, ln in enumerate(body):
+            if re.match(r"(if|case)\b", ln):
+                depth += 1
+            elif re.match(r"(fi|esac)\b", ln):
+                depth -= 1
+            elif depth == 1 and re.match(r"(else|elif)\b", ln):
+                return ""
+            if depth == 0 and i < len(body) - 1:
+                return ""
+        xs.add(m.group(1))
+    if len(xs) != 1:
+        return ""
+    return env_cond(xs.pop(), [re.sub(r"\bshellHook\s*=\s*''.*?''", "", raw, flags=re.S), envrc])
+
+
+RUBY_RISK = re.compile(r"`|%x|\b(system|exec|spawn|popen|Open3|eval|instance_eval|load|require|File|FileUtils|IO|"
+                       r"Kernel|Process|Dir\.chdir|open)\b")
+
+
+def gem_env_cond(path):
+    """A gemspec whose only commands sit in one top-level `if ENV["X"]` (or ENV.key?/ENV.fetch(X, nil)) ... `end`.
+    Outside it only comments, `require_relative` of files that hold just module/class/CONSTANT = "literal" lines,
+    the Gem::Specification block with no risky call (backticks, system, File, ...), and `end`. Else unmarked."""
+    lines = rd(path).splitlines()
+    guard, inside, x, out = False, [], None, []
+    for ln in lines:
+        s = ln.split(" #")[0].strip()
+        if not s or s.startswith("#"):
+            continue
+        m = re.fullmatch(r"""if ENV(?:\[["'](\w+)["']\]|\.key\?\(["'](\w+)["']\)|\.fetch\(["'](\w+)["'],\s*nil\))""", s)
+        if m and not guard and x is None and ln == ln.lstrip():
+            guard, x = True, next(g for g in m.groups() if g)
+            continue
+        if guard:
+            if ln == "end":
+                guard = False
+            else:
+                inside.append(s)
+            continue
+        out.append(ln)
+        rr = re.fullmatch(r"""require_relative\s*\(?\s*["']([\w./-]+)["']\s*\)?""", s)
+        if rr:
+            f = os.path.normpath(os.path.join(os.path.dirname(path), rr.group(1) + ("" if rr.group(1).endswith(".rb")
+                                                                                    else ".rb")))
+            if os.path.isfile(f) and not all(re.fullmatch(r"""(module|class) [\w:]+|end|#.*|[A-Z_]+ = ["'][\w.-]*["']"""
+                                                                 r"""(\.freeze)?""", t.strip())
+                                                    for t in rd(f).splitlines() if t.strip()):
+                return ""
+        elif RUBY_RISK.search(s) or s.startswith(("if", "unless", "while", "until", "case", "begin", "def", "BEGIN")):
+            return ""
+    if guard or x is None or not any(RUBY_RISK.search(s) for s in inside):
+        return ""
+    return env_cond(x, ["\n".join(out)])
+
+
 def b_nix(root):
     """shellHook in flake.nix (nix develop), shell.nix, or default.nix with no shell.nix beside it (nix-shell); and
     flake.nix nixConfig keys outside the set Nix applies without confirmation."""
@@ -1716,6 +1797,8 @@ def b_nix(root):
             if m:
                 line = raw[raw.rfind("\n", 0, m.start()) + 1:].split("\n", 1)[0].strip()
                 cond = nix_shell_cond(code) if fn == "flake.nix" else ""
+                envrc = os.path.join(root, d, ".envrc")
+                cond += nix_env_cond(raw, rd(envrc) if os.path.isfile(envrc) else "")
                 built(rel, "Nix shellHook (shell code)" + cond, line[:300],
                       "nix develop in this folder" if fn == "flake.nix" else
                       "nix-shell in this folder (reads shell.nix, else default.nix)")

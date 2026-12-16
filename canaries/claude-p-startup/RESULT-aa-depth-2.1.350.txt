@@ -1,0 +1,25 @@
+2.1.350 (Claude Code, --version), npm time "2.1.350": "2026-12-16T19:16:30.877Z"; dist-tags read 2026-12-16T21:11:34Z: {"stable":"2.1.345","latest":"2.1.350","next":"2.1.350"}. run-aa-depth.sh unchanged (CLAUDE and WORK env vars), started 2026-12-16T21:10:09Z, n=2, installed and run in a private mktemp folder under /var/tmp (/tmp is noexec here), env -i (PATH, LANG, HOME only), throwaway HOME and CLAUDE_CONFIG_DIR per cell; no .mcp.json in /, /var or /var/tmp (checked right after this run; not re-checked before it, but nothing on this box writes there between runs).
+A1 #1 | K=1 | marker=yes | 9s | Not logged in · Please run /login
+A1 #2 | K=1 | marker=yes | 9s | Not logged in · Please run /login
+A2 #1 | K=5 | marker=yes | 9s | Not logged in · Please run /login
+A2 #2 | K=5 | marker=yes | 10s | Not logged in · Please run /login
+A3 #1 | K=10 | marker=yes | 10s | Not logged in · Please run /login
+A3 #2 | K=10 | marker=yes | 9s | Not logged in · Please run /login
+A4 #1 | K=25 | marker=yes | 10s | Not logged in · Please run /login
+A4 #2 | K=25 | marker=yes | 9s | Not logged in · Please run /login
+C0 control #1 | K=25 | marker=no | 9s | Not logged in · Please run /login
+C0 control #2 | K=25 | marker=no | 9s | Not logged in · Please run /login
+F1 ssu #1 | K=1 | marker=no | 8s | Not logged in · Please run /login
+F1 ssu #2 | K=1 | marker=no | 7s | Not logged in · Please run /login
+F2 ssu #1 | K=25 | marker=no | 9s | Not logged in · Please run /login
+F2 ssu #2 | K=25 | marker=no | 8s | Not logged in · Please run /login
+F3 strict #1 | K=1 | marker=no | 9s | Not logged in · Please run /login
+F3 strict #2 | K=1 | marker=no | 8s | Not logged in · Please run /login
+F4 strict #1 | K=25 | marker=no | 10s | Not logged in · Please run /login
+F4 strict #2 | K=25 | marker=no | 8s | Not logged in · Please run /login
+F5 bare #1 | K=1 | marker=no | 8s | Not logged in · Please run /login
+F5 bare #2 | K=1 | marker=no | 8s | Not logged in · Please run /login
+F6 bare #1 | K=25 | marker=no | 7s | Not logged in · Please run /login
+F6 bare #2 | K=25 | marker=no | 8s | Not logged in · Please run /login
+F7 dah #1 | K=25 | marker=yes | 10s | Not logged in · Please run /login
+F7 dah #2 | K=25 | marker=yes | 10s | Not logged in · Please run /login

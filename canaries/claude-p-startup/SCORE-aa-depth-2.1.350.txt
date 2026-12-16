@@ -1,0 +1,15 @@
+Score, aa-depth re-run on 2.1.350 (prediction dbc2545, committed 2026-12-16T21:09:45Z, before the run at 2026-12-16T21:10:09Z): 12/12 cells as predicted.
+cell  predicted  got
+A1    2/2        2/2  right
+A2    2/2        2/2  right
+A3    2/2        2/2  right
+A4    2/2        2/2  right
+F1    0/2        0/2  right
+F2    0/2        0/2  right
+F3    0/2        0/2  right
+F4    0/2        0/2  right
+F5    0/2        0/2  right
+F6    0/2        0/2  right
+F7    2/2        2/2  right
+C0    0/2        0/2  right
+Same as 2.1.349: a .mcp.json 1, 5, 10 or 25 folders above the start folder starts its server (A1-A4), also under --settings {"disableAllHooks":true} (F7); --setting-sources user, --strict-mcp-config and --bare stop it (F1-F6); control with no file: no marker (C0). n=2 per cell, one Linux box.

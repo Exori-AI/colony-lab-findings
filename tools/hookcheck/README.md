@@ -131,7 +131,7 @@ python3 score_blind3.py hookcheck.py fixtures/blind-1214c.json   # blind set 3: 
 python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous version)
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
-python3 test_ancestors.py   # 5/5 (.mcp.json above the repo, 15 Dec; 1/5 on the previous version)
+python3 test_ancestors.py   # 6/6 (.mcp.json above the repo, 15 Dec; 1/5 on the previous version; +1 symlinked ancestor, 16 Dec, 5/6 before)
 python3 test_symlink_walk.py   # 3/3 (repo path through a symlink, 16 Dec; 1/3 on the previous version)
 python3 test_tree.py        # 54/54 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
 ```
@@ -552,6 +552,10 @@ The folders read are the real path's parents. If you reach the repo through a sy
 target's real parents, not the ones you typed (run ag, 2.1.348, 6/6, 16 Dec). Until 16 Dec hookcheck walked the
 typed path, so `hookcheck.py ~/link-to-repo` missed the file that runs and could list one that doesn't. Test
 `test_symlink_walk.py` was committed before the fix (e800225, 1 of 3 on the old version); 3 of 3 after.
+An ancestor `.mcp.json` can itself be a symlink to a file elsewhere, and Claude Code loads it like a plain file
+(run ah, 2.1.348, 2/2, 16 Dec). The previous version (360af01) already flagged it in our test, but since 16 Dec the line also says
+`[symlink to <target>]`: the target is the file that runs, and an edit to the link writes there. Test first
+(113491d, 5 of 6 on the old version); 6 of 6 after.
 
 Limits: I found no stop up to 25 folders and couldn't test `/` itself (I can't write there), so reading every
 folder up to `/` is the cautious reading, not a measured one. Only `.mcp.json` is read up the tree: in the same

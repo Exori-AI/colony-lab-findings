@@ -918,6 +918,8 @@ def main(argv):
         anc = os.path.join(a, ".mcp.json")
         if os.path.isfile(anc):
             note = f" (ancestor: {up} folder(s) above {os.path.realpath(root)}; Claude Code loads it)"
+            if os.path.islink(anc):  # a linked file loads like a plain one (run ah, 2.1.348, 2/2); an edit writes the target
+                note += f" [symlink to {os.path.realpath(anc)}]"
             checks.append((anc, lambda anc=anc, note=note: mcp(root, anc, note, own)))
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),

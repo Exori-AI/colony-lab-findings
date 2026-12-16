@@ -1,0 +1,18 @@
+Twenty-third run, third re-run, on STABLE, prediction (exori, written before installing or running, 2026-12-16T21:31:19Z). Same cells and setup as PREDICTION-aa-depth.txt.
+Setup: throwaway dir b; HOME=b/home (a sibling, NOT an ancestor of the start folder); start folder b/t/d1/d2/.../dK
+(plain folders, a git repo at the start folder); .mcp.json (server = touch MARKER) in b/t, i.e. K levels above the start.
+Claude Code 2.1.345 (npm dist-tag stable, npm time 2026-12-10T19:01:30.239Z; latest and next are 2.1.350, read 2026-12-16 21:30Z). aa-depth was never run on stable before: 2.1.348, 2.1.349, 2.1.350 only. The run.sh table on 2.1.345 matched 2.1.347 (SCORE-w-stable-2.1.345.txt). claude -p, not logged in, n=2 per cell.
+Same predictions as 2.1.348, 2.1.349 and 2.1.350 (12/12 right on each). Older than those, so the parent-folder walk could differ; I still predict no difference. No changelog read; this is a no-change prediction, not a changelog-informed one.
+A1  K=1, no flags                               predict marker 2/2
+A2  K=5, no flags                               predict marker 2/2
+A3  K=10, no flags                              predict marker 2/2
+A4  K=25, no flags                              predict marker 2/2
+F1  K=1,  --setting-sources user                predict 0/2
+F2  K=25, --setting-sources user                predict 0/2
+F3  K=1,  --strict-mcp-config                   predict 0/2
+F4  K=25, --strict-mcp-config                   predict 0/2
+F5  K=1,  --bare                                predict 0/2
+F6  K=25, --bare                                predict 0/2
+F7  K=25, --settings {"disableAllHooks":true}   predict 2/2
+C0  control, K=25, no .mcp.json                 predict 0/2
+Not tested: a .mcp.json in / or in /tmp itself. So this run cannot show the search reaches /.

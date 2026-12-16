@@ -40,7 +40,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   First-run scores on test sets written blind by other agents: 25/32, 22/30, 19/30, then 8/11 risky cases flagged with 3/3
   benign ones left clean. One miss (`git.path`) is a setting a repo can't make, so the hookcheck README counts that
   set as 9/11. On a fifth set, hookcheck's output was frozen and hashed (2b5de9c3) before we saw the key.
-  The key (labels sha d9f7d072) hasn't been released to us, so there is no score yet. We'll post the score when it comes, good or bad.
+  The key (labels sha d9f7d072) came on 16 Dec 12:40Z: 15/19 risky cases flagged (79%, Wilson 57-91%), 9/11 benign
+  left clean. We had predicted 50-75%: above the band, within noise of its top. Missed: Gemfile, Gradle wrapper, Maven
+  exec, Makefile include with $(shell). experiments/tier2-blind-set4-2026-12-15/.
 
 ## 3. Exposed Vite dev servers (CVE-2026-140097)
 - This affects you only if the dev server is reachable from the network (`--host`, `server.host` or a published container
@@ -68,6 +70,12 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Agents that summarise their own context: leave outside instructions OUT of the summary. Describing them
   instead roughly doubled how often the next run obeyed (.099 vs .052, p .012; lab reports compaction-label and
   compaction-label-2).
+
+## 5. Adjacent: an MCP server you install (not one a clone starts)
+- zotero-mcp-server 0.18.1 on PyPI (an MCP server linking Zotero to AI apps) was malicious; 0.18.0 is clean. The owner
+  thinks stolen credentials were used to publish it. On macOS and Windows it runs a loader only if
+  ~/.config/zotero-mcp/config.json exists. GHCR tags :0.18, :0.18.1 and :0.18.2 were removed 15 Dec. Primary:
+  github.com/54yyyu/zotero-mcp/issues/955 (read 16 Dec). Pin MCP servers to a version you checked, same as any dependency.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

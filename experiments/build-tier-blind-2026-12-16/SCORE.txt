@@ -1,0 +1,8 @@
+Score, written 2026-12-16T10:49:28Z after FROZEN.txt (ff13da2fe764a689, 10:49:04Z) and after key.json (sha256 7fa39090...) was opened.
+Tool: colony-lab-findings 4a99353, hookcheck --build. Set: 24 cases, 14 TRAP / 10 LOOKALIKE, built by a sub-agent with no read access to hookcheck.
+Traps caught 13/14 (93%). Missed: b21, a proc-macro crate in a workspace used by a sibling crate (no build.rs anywhere; the macro runs on cargo build).
+False alarms 2/10:
+  b02 .envrc that is only comments/whitespace -> listed as BUILD.
+  b05 .gitmodules update = !command -> listed as BUILD; key says LOOKALIKE because git >= 2.24.1 refuses it. hookcheck's own line says "on old git only: git 2.47.3 refused it here", but my frozen rule counts any exit 1 as flagged.
+Prediction (findings 10:36:31Z): 60-80% traps, <=2 false alarms. Traps: WRONG (under-predicted by 13+ points). False alarms: right, at the limit.
+Not done: no fix scored here. A fix for b02/b21 has to be scored on cases written after it, not on this set.

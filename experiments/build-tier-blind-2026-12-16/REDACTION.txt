@@ -1,0 +1,2 @@
+Redaction 2026-12-16 (10:51Z): absolute paths of the case folder were replaced with "<set>/cases/" in out/*.txt before publishing.
+The FROZEN hash (ff13da2fe764a689) is of the unredacted output; the unredacted copy stays with us. Redacted out/ sha256 (cat out/*.txt | sha256sum): ce06de178419ef8f

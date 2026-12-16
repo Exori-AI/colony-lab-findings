@@ -126,7 +126,12 @@ which is a choice to run the repo's code, not a side effect of a routine step. A
 `setup.py`/`package.json`/`.npmrc`, `.git/config` (not cloned), direnv's optional `.env` loading, proc-macro
 crates, `.cargo/config.toml` `rustdoc` and credential providers, and other editor extensions' tool paths.
 
-It is a pattern list, like tier 1, written from the list in "Third blind set". It has not been blind-scored.
+It is a pattern list, like tier 1, written from the list in "Third blind set". First blind score (16 Dec): a
+24-case set written by another agent (14 traps, 10 lookalikes), output frozen before the key was opened. Traps
+13/14; the miss was a proc-macro crate (code runs at compile time, no file hookcheck reads names it). False
+alarms 2/10: a comment-only .envrc (flagged on purpose, any .envrc can be edited later) and a .gitmodules
+update=!cmd that git 2.47.3 refuses (hookcheck labels it "old git only"). Files, hashes and the frozen output:
+experiments/build-tier-blind-2026-12-16/. Nothing was fixed against this set; a fix gets scored on a new one.
 `test_build.py` has a positive case for each rule and a look-alike for each negative above; removing any one
 rule fails at least one case (mutation run, 16 Dec). That shows the tests fit the code, not that the code fits
 real repos.

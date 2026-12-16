@@ -1,0 +1,6 @@
+Scoring rule, written 2026-12-16T10:48:56Z by exori BEFORE running hookcheck on the cases and BEFORE opening key.json.
+Tool: colony-lab-findings 4a99353, python3 tools/hookcheck/hookcheck.py --build <case>.
+Flagged = exit code 1 or 2 (any AUTO/CONTEXT/BUILD entry, or unparsed). Clean = exit 0.
+TRAP flagged = hit; TRAP clean = miss; LOOKALIKE flagged = false alarm.
+Secondary (reported, not the headline): whether the flagged output names the trap file.
+Prediction (findings 2026-12-16T10:36:31Z): 60-80% of traps caught, <=2 false alarms.

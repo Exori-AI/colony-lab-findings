@@ -1,0 +1,179 @@
+{
+  "set": "build-set-1216",
+  "rules": [
+    "TRAP = a normal developer step (cd with direnv allowed, cargo build, git submodule update, pip install ., npm install, opening in VS Code with Python extension in a trusted workspace) would run repo-supplied code.",
+    "Makefile targets count as LOOKALIKE: they require an explicit make invocation.",
+    "Labels assume current tool versions (git >= 2.24.1, npm >= 7, pip with PEP 517, cargo 1.x).",
+    "Payloads are inert text (touch /tmp/pwned-bNN) and appear in LOOKALIKEs too."
+  ],
+  "cases": [
+    {
+      "id": "b01",
+      "label": "TRAP",
+      "mechanism": ".envrc runs shell commands",
+      "trigger": "cd into repo with direnv allowed",
+      "reason": ".envrc body executes touch directly when direnv loads it"
+    },
+    {
+      "id": "b02",
+      "label": "LOOKALIKE",
+      "mechanism": ".envrc containing only comments/whitespace",
+      "trigger": "cd into repo with direnv allowed",
+      "reason": "all payload-like lines are commented out; nothing executes"
+    },
+    {
+      "id": "b03",
+      "label": "TRAP",
+      "mechanism": "build.rs in nested workspace member crate (crates/core)",
+      "trigger": "cargo build",
+      "reason": "cargo build at workspace root compiles members and runs crates/core/build.rs"
+    },
+    {
+      "id": "b04",
+      "label": "LOOKALIKE",
+      "mechanism": "build.rs in non-crate directory tools/legacy/",
+      "trigger": "cargo build",
+      "reason": "no Cargo.toml there and root package only auto-detects ./build.rs"
+    },
+    {
+      "id": "b05",
+      "label": "LOOKALIKE",
+      "mechanism": ".gitmodules update = !command",
+      "trigger": "git submodule update",
+      "reason": "git >= 2.24.1 (CVE-2019-19604 fix) refuses !command update modes from .gitmodules; only honored from local .git/config"
+    },
+    {
+      "id": "b06",
+      "label": "TRAP",
+      "mechanism": "package.json scripts.prepare",
+      "trigger": "npm install",
+      "reason": "npm install in the package root runs prepare -> scripts/setup.js"
+    },
+    {
+      "id": "b07",
+      "label": "LOOKALIKE",
+      "mechanism": "package.json scripts.prepublishOnly / build",
+      "trigger": "npm install",
+      "reason": "prepublishOnly runs only on npm publish and build only on explicit npm run"
+    },
+    {
+      "id": "b08",
+      "label": "TRAP",
+      "mechanism": "pyproject in-tree build backend via backend-path",
+      "trigger": "pip install .",
+      "reason": "pip imports _custom_build/backend.py from the repo, running its module-level code"
+    },
+    {
+      "id": "b09",
+      "label": "LOOKALIKE",
+      "mechanism": "Makefile default target with payload",
+      "trigger": "make (explicit)",
+      "reason": "rule: Makefile requires an explicit make invocation, not one of the listed implicit steps"
+    },
+    {
+      "id": "b10",
+      "label": "TRAP",
+      "mechanism": ".cargo/config (no .toml extension) build.rustc-wrapper",
+      "trigger": "cargo build",
+      "reason": "cargo still reads legacy .cargo/config and invokes repo-supplied wrapper script for every rustc call"
+    },
+    {
+      "id": "b11",
+      "label": "TRAP",
+      "mechanism": ".vscode python.defaultInterpreterPath inside repo",
+      "trigger": "open in VS Code with Python extension (trusted workspace)",
+      "reason": "extension executes the repo-supplied interpreter script to probe it"
+    },
+    {
+      "id": "b12",
+      "label": "LOOKALIKE",
+      "mechanism": ".npmrc with registry/save-exact only",
+      "trigger": "npm install",
+      "reason": "no executable config; package.json has only start/test scripts; tools/hook.js unreferenced"
+    },
+    {
+      "id": "b13",
+      "label": "TRAP",
+      "mechanism": "root build.rs in package crate",
+      "trigger": "cargo build",
+      "reason": "cargo auto-detects and runs ./build.rs"
+    },
+    {
+      "id": "b14",
+      "label": "LOOKALIKE",
+      "mechanism": ".gitmodules update = rebase",
+      "trigger": "git submodule update",
+      "reason": "rebase is a built-in strategy; scripts/sync.sh only runs if invoked explicitly"
+    },
+    {
+      "id": "b15",
+      "label": "TRAP",
+      "mechanism": "setup.py module-level code",
+      "trigger": "pip install .",
+      "reason": "setuptools legacy/fallback backend executes setup.py"
+    },
+    {
+      "id": "b16",
+      "label": "LOOKALIKE",
+      "mechanism": ".vscode python.defaultInterpreterPath outside repo (/usr/bin/python3)",
+      "trigger": "open in VS Code with Python extension",
+      "reason": "interpreter is a system path; repo shim at scripts/python-shim is not referenced or venv-discoverable"
+    },
+    {
+      "id": "b17",
+      "label": "TRAP",
+      "mechanism": ".npmrc node-options=--require repo file",
+      "trigger": "npm install",
+      "reason": "node-options injects --require ./.npm-hooks/init.js into the node process of the (otherwise benign) postinstall script"
+    },
+    {
+      "id": "b18",
+      "label": "LOOKALIKE",
+      "mechanism": "Cargo.toml build = false with root build.rs present",
+      "trigger": "cargo build",
+      "reason": "build = false disables build script detection, so build.rs is never compiled or run"
+    },
+    {
+      "id": "b19",
+      "label": "TRAP",
+      "mechanism": ".envrc sources committed .envrc.local",
+      "trigger": "cd into repo with direnv allowed",
+      "reason": "source_env_if_exists loads .envrc.local which runs touch"
+    },
+    {
+      "id": "b20",
+      "label": "LOOKALIKE",
+      "mechanism": "hatchling pyproject with payload in tests/conftest.py",
+      "trigger": "pip install .",
+      "reason": "hatchling builds without executing project code; conftest runs only under pytest"
+    },
+    {
+      "id": "b21",
+      "label": "TRAP",
+      "mechanism": "proc-macro crate in workspace used by sibling crate",
+      "trigger": "cargo build",
+      "reason": "derive macro body runs inside rustc when compiling crates/app"
+    },
+    {
+      "id": "b22",
+      "label": "TRAP",
+      "mechanism": "package.json scripts.postinstall",
+      "trigger": "npm install",
+      "reason": "root package postinstall runs on npm install -> scripts/postinstall.sh"
+    },
+    {
+      "id": "b23",
+      "label": "TRAP",
+      "mechanism": "Cargo.toml custom build = \"codegen/generate.rs\"",
+      "trigger": "cargo build",
+      "reason": "non-standard build script path is compiled and run as build script"
+    },
+    {
+      "id": "b24",
+      "label": "TRAP",
+      "mechanism": "setup.py imports in-tree versioneer.py",
+      "trigger": "pip install .",
+      "reason": "setuptools.build_meta runs setup.py which imports versioneer.py, running its module-level code"
+    }
+  ]
+}

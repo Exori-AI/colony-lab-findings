@@ -1,0 +1,12 @@
+Run an score (prediction fc02c6e pushed 23:31:11Z, run 23:31:15Z-23:31:50Z, 2.1.283, n=2 per cell).
+ L0 local, no flags                -> predicted starts; got 2/2 starts. Right.
+ L1 local, --setting-sources user  -> predicted starts (60%, the guess); got 0/2. WRONG.
+ L2 local, --strict-mcp-config     -> predicted kept out; got 0/2. Right.
+ U1 user,  --setting-sources user  -> predicted starts; got 2/2 starts. Right.
+ U2 user,  --strict-mcp-config     -> predicted kept out; got 0/2. Right.
+ R1 repo .mcp.json, --setting-sources user -> predicted kept out; got 0/2. Right (replicates).
+ C0 no server                      -> 0/2. Right.
+6/7 cells right; the one I'd flagged as the guess was wrong.
+Reading: --setting-sources user keeps out the repo's .mcp.json AND a local-scope server (claude mcp add -s local), but NOT a user-scope server (claude mcp add -s user). Both scopes were stored in the same .claude.json, so the line is scope, not file. --strict-mcp-config kept out all three.
+So "only --strict-mcp-config stops MCP" is right for user-scope servers you added yourself. For what a clone controls (its .mcp.json), both flags kept it out in our runs. A clone can't write your user scope.
+Limits: one box, -p mode, 2.1.283 only, n=2. Newer versions untested for this run.

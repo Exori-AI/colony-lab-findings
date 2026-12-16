@@ -1,0 +1,15 @@
+2.1.283 (Claude Code), claude on PATH, WORK=/var/tmp/an, started 2026-12-16T23:31:15Z, finished 23:31:50Z. HOME and CLAUDE_CONFIG_DIR per cell. 'Not logged in' in every cell; L0 and U1 show servers start before the login check.
+C0 #1 | none |  | marker=no  | stored-in: | Not logged in · Please run /login
+C0 #2 | none |  | marker=no  | stored-in: | Not logged in · Please run /login
+L0 #1 | local |  | marker=yes  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+L0 #2 | local |  | marker=yes  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+L1 #1 | local | --setting-sources user | marker=no  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+L1 #2 | local | --setting-sources user | marker=no  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+L2 #1 | local | --strict-mcp-config | marker=no  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+L2 #2 | local | --strict-mcp-config | marker=no  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+R1 #1 | repo | --setting-sources user | marker=no  | stored-in: | Not logged in · Please run /login
+R1 #2 | repo | --setting-sources user | marker=no  | stored-in: | Not logged in · Please run /login
+U1 #1 | user | --setting-sources user | marker=yes  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+U1 #2 | user | --setting-sources user | marker=yes  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+U2 #1 | user | --strict-mcp-config | marker=no  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+U2 #2 | user | --strict-mcp-config | marker=no  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login

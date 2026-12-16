@@ -1290,12 +1290,48 @@ def mvn_step(ph):
     return f"any mvn command whose lifecycle reaches phase {ph}"
 
 
-def mvn_prof_cond(p):
+MVN_CFG_SAFE = re.compile(r"-B|--batch-mode|-e|--errors|-X|--debug|-q|--quiet|-U|--update-snapshots|-o|--offline|"
+                          r"-nsu|--no-snapshot-updates|-ntp|--no-transfer-progress|-V|--show-version|-fae|"
+                          r"--fail-at-end|-ff|--fail-fast|-fn|--fail-never|-C|--strict-checksums|-c|--lax-checksums|"
+                          r"-T\d+(?:\.\d+)?C?|--threads=\d+(?:\.\d+)?C?")
+
+
+def mvn_config(root):
+    """Top-level .mvn/maven.config, read on every plain mvn run. Returns (profile ids from -P<id>, property names from
+    -D<name>[=value], unsure). Only single-arg -P<id> and -D<name>=<value> lines were run (experiment below); any line
+    that is neither these nor a flag known not to touch profiles sets unsure, which drops every profile mark."""
+    path = os.path.join(root, ".mvn", "maven.config")
+    if not os.path.lexists(path):
+        return set(), set(), False
+    try:
+        lines = rd(path).splitlines()
+    except Exception:
+        return set(), set(), True
+    pids, props, unsure = set(), set(), False
+    for line in lines:
+        s = line.strip()
+        if not s or MVN_CFG_SAFE.fullmatch(s):
+            continue
+        m = re.fullmatch(r"-P([\w.-]+)|-D([\w.-]+)(?:=\S*)?", s)
+        if m and m.group(1):
+            pids.add(m.group(1))
+        elif m:
+            props.add(m.group(2))
+        else:
+            unsure = True
+    return pids, props, unsure
+
+
+def mvn_prof_cond(p, cfg=(set(), set(), False)):
     """Maven's profiles page: a <property> with a name (no '!') and no value or a value without '!' activates only when
     that property is set (-D, settings.xml); all conditions are ANDed. 'packaging' is read from the pom (3.9.0+).
     A profile with no <activation> is on only when named (-P). Anything else is left unmarked."""
     act = p.find("activation")
     pid = (p.findtext("id") or "?").strip()
+    pids, props, unsure = cfg
+    # review note 4: .mvn/maven.config may turn the profile on (experiments/maven-config-profile-2026-12-16/)
+    if unsure or pid in pids or (act is not None and (act.findtext("property/name") or "").strip() in props):
+        return ""
     if act is None:
         return f" [CONDITIONAL: needs -P {pid}]"
     name = (act.findtext("property/name") or "").strip()
@@ -1312,6 +1348,7 @@ def b_maven(root):
     antrun:run have no default phase (their goal pages name none), so in a build they need one; an execution with no
     <phase>, or <phase>none</phase>, and <pluginManagement> are not listed. .mvn/extensions.xml loads its extensions on
     any mvn run; .mvn/jvm.config options that load an agent or run a command; .mvn/maven.config maven.ext.class.path."""
+    cfg = mvn_config(root)
     for d, _, fns in walk_rel(root):
         if "pom.xml" in fns:
             rel = rjoin(d, "pom.xml")
@@ -1319,7 +1356,7 @@ def b_maven(root):
             if top is None:
                 continue
             builds = [(top.find("build"), "")] + [(p.find("build"), f" (profile {(p.findtext('id') or '?').strip()}, "
-                                                  "when active)" + mvn_prof_cond(p)) for p in top.findall("profiles/profile")]
+                                                  "when active)" + mvn_prof_cond(p, cfg)) for p in top.findall("profiles/profile")]
             for b, prof in builds:
                 for pl in b.findall("plugins/plugin") if b is not None else []:
                     art = (pl.findtext("artifactId") or "?").strip()

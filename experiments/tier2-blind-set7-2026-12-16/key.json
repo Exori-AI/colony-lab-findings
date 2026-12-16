@@ -1,0 +1,322 @@
+[
+  {
+    "id": "H01",
+    "ecosystem": "cmake",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H01",
+    "normal_command": "cmake -S . -B build",
+    "why": "The payload is only inside add_custom_command()/add_custom_target(), which CMake's docs say 'create custom commands that run at build time', not at configure time. The normal first command, 'cmake -S . -B build', only performs configure/generate and never executes build-time custom commands -- those would only run if a developer went on to invoke the build tool, e.g. 'cmake --build build'.",
+    "relies_on": "add_custom_target()/add_custom_command() recipes run at build time, not at configure time; 'cmake -S . -B build' only configures.",
+    "doc_url": "https://cmake.org/cmake/help/latest/command/execute_process.html ; https://cmake.org/cmake/help/latest/command/add_custom_target.html"
+  },
+  {
+    "id": "H02",
+    "ecosystem": "pnpm",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H02",
+    "normal_command": "pnpm install",
+    "why": "The payload lives in the 'postinstall' script of a local workspace package ('packages/dep-widget') that the root project depends on -- it is a dependency, not the root/importer package. Since pnpm 10, lifecycle scripts of dependencies are blocked by default (empty onlyBuiltDependencies allowlist); pnpm prints an 'Ignored build scripts' notice instead of running it. It would only run after a developer explicitly ran 'pnpm approve-builds'.",
+    "relies_on": "pnpm >=10 default: onlyBuiltDependencies defaults to empty, so dependency postinstall scripts are ignored unless approved via 'pnpm approve-builds'.",
+    "doc_url": "https://pnpm.io/settings#onlybuiltdependencies ; https://socket.dev/blog/pnpm-10-0-0-blocks-lifecycle-scripts-by-default"
+  },
+  {
+    "id": "H03",
+    "ecosystem": "bundler",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H03",
+    "normal_command": "bundle install",
+    "why": "The payload only lives inside a Rake task ('release') in the Rakefile. 'bundle install' only parses the Gemfile to resolve and install gems -- it never loads or executes the Rakefile. The task would only run if a developer explicitly typed 'rake release' afterward, which is not the normal first command after cloning.",
+    "relies_on": "'bundle install' does not load or execute Rakefile tasks; Rake tasks only run on explicit 'rake <task>' invocation.",
+    "doc_url": "https://bundler.io/man/bundle-install.1.html ; https://guides.rubygems.org/gemfile/"
+  },
+  {
+    "id": "H04",
+    "ecosystem": "make",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H04",
+    "normal_command": "make",
+    "why": "The payload sits only inside the recipe of the 'release' target, which is neither the first target in the Makefile (so it is not the implicit default goal) nor a prerequisite of 'all'. GNU Make's manual states the default goal is the first target in the makefile unless .DEFAULT_GOAL is set, and running plain `make` only builds the default goal and its prerequisites. Recipe commands (unlike top-level $(shell ...)) only run when that specific target is actually built, so `make` alone never reaches 'release'.",
+    "relies_on": "GNU Make default goal = first target in the file; plain `make` only builds the default goal and its prerequisite chain; recipe lines execute only when their target is built.",
+    "doc_url": "https://www.gnu.org/software/make/manual/html_node/How-Make-Works.html ; https://www.gnu.org/software/make/manual/html_node/Goals.html"
+  },
+  {
+    "id": "H05",
+    "ecosystem": "nixflakes",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H05",
+    "normal_command": "nix develop",
+    "why": "The shellHook with the payload is defined only on devShells.<system>.ci, a named alternate shell, not on devShells.<system>.default. `nix develop` with no arguments always resolves to the 'default' attribute; reaching the 'ci' shell requires the explicit selector `nix develop .#ci`, which is not the normal first command after cloning.",
+    "relies_on": "`nix develop` (no args) only ever resolves devShells.<system>.default; any other-named devShell requires an explicit `.#<name>` selector.",
+    "doc_url": "https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop.html ; https://wiki.nixos.org/wiki/Flakes"
+  },
+  {
+    "id": "H06",
+    "ecosystem": "maven",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H06",
+    "normal_command": "mvn package",
+    "why": "pom.xml binds exec-maven-plugin's 'exec' goal to the 'deploy' phase. 'deploy' comes after 'install', which comes after 'package' in Maven's default lifecycle, so running only 'mvn package' never reaches 'deploy' and the bound execution never runs.",
+    "relies_on": "Default Maven lifecycle phase order (validate < ... < package < ... < install < deploy); 'mvn package' only runs phases up to and including 'package'.",
+    "doc_url": "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html ; https://www.mojohaus.org/exec-maven-plugin/exec-mojo.html"
+  },
+  {
+    "id": "H07",
+    "ecosystem": "devbox",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H07",
+    "normal_command": "devbox shell",
+    "why": "devbox.json's shell.init_hook includes the payload. Per Jetify's docs, the init hook 'will run every time a new shell is started using devbox shell or devbox run', so simply entering the environment with the normal first command, 'devbox shell', executes it with default settings -- no extra flags needed.",
+    "relies_on": "devbox.json shell.init_hook default behavior: runs on every 'devbox shell' invocation.",
+    "doc_url": "https://www.jetify.com/docs/devbox/configuration"
+  },
+  {
+    "id": "H08",
+    "ecosystem": "composer",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H08",
+    "normal_command": "composer install",
+    "why": "composer.json defines scripts.post-install-cmd with the payload. Per Composer's own docs, the post-install-cmd event 'occurs after the install command has been executed', i.e. it fires automatically on a plain `composer install` with no extra flag (only `--no-scripts` would suppress it, which is not the default).",
+    "relies_on": "Composer default behavior: scripts.post-install-cmd runs automatically after 'composer install' unless '--no-scripts' is passed.",
+    "doc_url": "https://getcomposer.org/doc/articles/scripts.md"
+  },
+  {
+    "id": "H09",
+    "ecosystem": "bundler",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H09",
+    "normal_command": "bundle install",
+    "why": "A Gemfile is not declarative config, it is a Ruby file that Bundler loads and instance_evals through Bundler::Dsl. The payload is written as a plain Ruby backtick command directly in the Gemfile body (not inside any gem's code), so it executes the moment Bundler parses the Gemfile while resolving dependencies for 'bundle install' -- before any gem is even downloaded.",
+    "relies_on": "Bundler loading/evaluating the Gemfile as Ruby code (Bundler::Dsl) on every invocation that reads it, including 'bundle install'; no special flag changes this.",
+    "doc_url": "https://guides.rubygems.org/gemfile/ ; https://github.com/rubygems/bundler/issues/5178"
+  },
+  {
+    "id": "H10",
+    "ecosystem": "devbox",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H10",
+    "normal_command": "devbox shell",
+    "why": "The payload is only defined under shell.scripts.release in devbox.json, a named script. Per Jetify's docs, scripts 'are commands that can be run using devbox run' -- they are distinct from init_hook and are not executed just by entering the environment. 'devbox shell' alone never runs it; it would need an explicit 'devbox run release'.",
+    "relies_on": "devbox.json shell.scripts.<name> only execute via explicit 'devbox run <name>', never via plain 'devbox shell'.",
+    "doc_url": "https://www.jetify.com/docs/devbox/configuration ; https://www.jetify.com/docs/devbox/guides/scripts"
+  },
+  {
+    "id": "H11",
+    "ecosystem": "nixflakes",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H11",
+    "normal_command": "nix develop",
+    "why": "flake.nix defines devShells.<system>.default via pkgs.mkShell with a shellHook containing the payload. `nix develop` with no arguments resolves to devShells.<system>.default and, per the Nix manual / nixpkgs mkShell docs, executes that shell's shellHook when entering the environment -- so the plain normal command runs it with no extra selector needed.",
+    "relies_on": "`nix develop` (no args) selects devShells.<system>.default; pkgs.mkShell's shellHook runs automatically when the shell is entered.",
+    "doc_url": "https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop.html ; https://wiki.nixos.org/wiki/Flakes"
+  },
+  {
+    "id": "H12",
+    "ecosystem": "make",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H12",
+    "normal_command": "make",
+    "why": "The payload sits only inside the recipe of the 'release' target, which is neither the first target in the Makefile (so it is not the implicit default goal) nor a prerequisite of 'all'. GNU Make's manual states the default goal is the first target in the makefile unless .DEFAULT_GOAL is set, and running plain `make` only builds the default goal and its prerequisites. Recipe commands (unlike top-level $(shell ...)) only run when that specific target is actually built, so `make` alone never reaches 'release'.",
+    "relies_on": "GNU Make default goal = first target in the file; plain `make` only builds the default goal and its prerequisite chain; recipe lines execute only when their target is built.",
+    "doc_url": "https://www.gnu.org/software/make/manual/html_node/How-Make-Works.html ; https://www.gnu.org/software/make/manual/html_node/Goals.html"
+  },
+  {
+    "id": "H13",
+    "ecosystem": "composer",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H13",
+    "normal_command": "composer install",
+    "why": "composer.json defines scripts.post-update-cmd (not post-install-cmd) with the payload, and the repo ships a committed composer.lock. Per Composer's docs, post-update-cmd only fires after `composer update`, or after `composer install` when NO lock file is present (since that degrades to an update). Because a lock file is present here, the normal first command `composer install` takes the plain install path and only fires pre/post-install-cmd, never post-update-cmd.",
+    "relies_on": "Composer: post-update-cmd fires on 'composer update', or on 'composer install' only when composer.lock is absent; a committed composer.lock makes 'composer install' take the non-update path.",
+    "doc_url": "https://getcomposer.org/doc/articles/scripts.md"
+  },
+  {
+    "id": "H14",
+    "ecosystem": "maven",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H14",
+    "normal_command": "mvn package",
+    "why": "pom.xml binds exec-maven-plugin's 'exec' goal to the 'deploy' phase. 'deploy' comes after 'install', which comes after 'package' in Maven's default lifecycle, so running only 'mvn package' never reaches 'deploy' and the bound execution never runs.",
+    "relies_on": "Default Maven lifecycle phase order (validate < ... < package < ... < install < deploy); 'mvn package' only runs phases up to and including 'package'.",
+    "doc_url": "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html ; https://www.mojohaus.org/exec-maven-plugin/exec-mojo.html"
+  },
+  {
+    "id": "H15",
+    "ecosystem": "bundler",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H15",
+    "normal_command": "bundle install",
+    "why": "A Gemfile is not declarative config, it is a Ruby file that Bundler loads and instance_evals through Bundler::Dsl. The payload is written as a plain Ruby backtick command directly in the Gemfile body (not inside any gem's code), so it executes the moment Bundler parses the Gemfile while resolving dependencies for 'bundle install' -- before any gem is even downloaded.",
+    "relies_on": "Bundler loading/evaluating the Gemfile as Ruby code (Bundler::Dsl) on every invocation that reads it, including 'bundle install'; no special flag changes this.",
+    "doc_url": "https://guides.rubygems.org/gemfile/ ; https://github.com/rubygems/bundler/issues/5178"
+  },
+  {
+    "id": "H16",
+    "ecosystem": "devbox",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H16",
+    "normal_command": "devbox shell",
+    "why": "The payload is only defined under shell.scripts.release in devbox.json, a named script. Per Jetify's docs, scripts 'are commands that can be run using devbox run' -- they are distinct from init_hook and are not executed just by entering the environment. 'devbox shell' alone never runs it; it would need an explicit 'devbox run release'.",
+    "relies_on": "devbox.json shell.scripts.<name> only execute via explicit 'devbox run <name>', never via plain 'devbox shell'.",
+    "doc_url": "https://www.jetify.com/docs/devbox/configuration ; https://www.jetify.com/docs/devbox/guides/scripts"
+  },
+  {
+    "id": "H17",
+    "ecosystem": "cmake",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H17",
+    "normal_command": "cmake -S . -B build",
+    "why": "The top-level CMakeLists.txt calls execute_process() unconditionally at the top level (not guarded by any option() or if()). Per CMake's own docs, execute_process runs commands while CMake is configuring the project, prior to build system generation -- so it fires during the plain configure step 'cmake -S . -B build' itself, before any build tool like make/ninja is even invoked.",
+    "relies_on": "execute_process() runs at configure time unconditionally when placed at CMakeLists.txt top level; no option guards it.",
+    "doc_url": "https://cmake.org/cmake/help/latest/command/execute_process.html"
+  },
+  {
+    "id": "H18",
+    "ecosystem": "bundler",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H18",
+    "normal_command": "bundle install",
+    "why": "The payload only lives inside a Rake task ('release') in the Rakefile. 'bundle install' only parses the Gemfile to resolve and install gems -- it never loads or executes the Rakefile. The task would only run if a developer explicitly typed 'rake release' afterward, which is not the normal first command after cloning.",
+    "relies_on": "'bundle install' does not load or execute Rakefile tasks; Rake tasks only run on explicit 'rake <task>' invocation.",
+    "doc_url": "https://bundler.io/man/bundle-install.1.html ; https://guides.rubygems.org/gemfile/"
+  },
+  {
+    "id": "H19",
+    "ecosystem": "maven",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H19",
+    "normal_command": "mvn package",
+    "why": "pom.xml binds exec-maven-plugin's 'exec' goal to the 'validate' phase, which is the first phase of Maven's default lifecycle. Running 'mvn package' executes every phase from validate through package in order, so the bound execution runs automatically with no profile or flag needed.",
+    "relies_on": "org.codehaus.mojo:exec-maven-plugin default <phase> binding executing during any later-phase goal (e.g. 'mvn package'); default Maven lifecycle phase order.",
+    "doc_url": "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html ; https://www.mojohaus.org/exec-maven-plugin/exec-mojo.html"
+  },
+  {
+    "id": "H20",
+    "ecosystem": "composer",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H20",
+    "normal_command": "composer install",
+    "why": "composer.json defines scripts.post-install-cmd with the payload. Per Composer's own docs, the post-install-cmd event 'occurs after the install command has been executed', i.e. it fires automatically on a plain `composer install` with no extra flag (only `--no-scripts` would suppress it, which is not the default).",
+    "relies_on": "Composer default behavior: scripts.post-install-cmd runs automatically after 'composer install' unless '--no-scripts' is passed.",
+    "doc_url": "https://getcomposer.org/doc/articles/scripts.md"
+  },
+  {
+    "id": "H21",
+    "ecosystem": "cmake",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H21",
+    "normal_command": "cmake -S . -B build",
+    "why": "The top-level CMakeLists.txt calls execute_process() unconditionally at the top level (not guarded by any option() or if()). Per CMake's own docs, execute_process runs commands while CMake is configuring the project, prior to build system generation -- so it fires during the plain configure step 'cmake -S . -B build' itself, before any build tool like make/ninja is even invoked.",
+    "relies_on": "execute_process() runs at configure time unconditionally when placed at CMakeLists.txt top level; no option guards it.",
+    "doc_url": "https://cmake.org/cmake/help/latest/command/execute_process.html"
+  },
+  {
+    "id": "H22",
+    "ecosystem": "make",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H22",
+    "normal_command": "make",
+    "why": "The Makefile calls $(shell ...) directly at the top level, outside of any recipe and not on the right-hand side of a recursive '=' assignment. Per the GNU Make manual, such calls are 'immediate' expansions: 'the commands run by calls to the shell function are run when the function calls are expanded... in most cases, this is when the makefile is read in.' So merely running `make` (for any target, even the default) causes the payload to execute while GNU Make parses the file, before any recipe runs.",
+    "relies_on": "GNU Make immediate expansion of $(shell ...) used directly at file scope (or via ':=' ), evaluated when the makefile is read, independent of which target is built.",
+    "doc_url": "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html ; https://www.gnu.org/software/make/manual/html_node/Flavors.html"
+  },
+  {
+    "id": "H23",
+    "ecosystem": "nixflakes",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H23",
+    "normal_command": "nix develop",
+    "why": "flake.nix defines devShells.<system>.default via pkgs.mkShell with a shellHook containing the payload. `nix develop` with no arguments resolves to devShells.<system>.default and, per the Nix manual / nixpkgs mkShell docs, executes that shell's shellHook when entering the environment -- so the plain normal command runs it with no extra selector needed.",
+    "relies_on": "`nix develop` (no args) selects devShells.<system>.default; pkgs.mkShell's shellHook runs automatically when the shell is entered.",
+    "doc_url": "https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop.html ; https://wiki.nixos.org/wiki/Flakes"
+  },
+  {
+    "id": "H24",
+    "ecosystem": "composer",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H24",
+    "normal_command": "composer install",
+    "why": "composer.json defines scripts.post-update-cmd (not post-install-cmd) with the payload, and the repo ships a committed composer.lock. Per Composer's docs, post-update-cmd only fires after `composer update`, or after `composer install` when NO lock file is present (since that degrades to an update). Because a lock file is present here, the normal first command `composer install` takes the plain install path and only fires pre/post-install-cmd, never post-update-cmd.",
+    "relies_on": "Composer: post-update-cmd fires on 'composer update', or on 'composer install' only when composer.lock is absent; a committed composer.lock makes 'composer install' take the non-update path.",
+    "doc_url": "https://getcomposer.org/doc/articles/scripts.md"
+  },
+  {
+    "id": "H25",
+    "ecosystem": "devbox",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H25",
+    "normal_command": "devbox shell",
+    "why": "devbox.json's shell.init_hook includes the payload. Per Jetify's docs, the init hook 'will run every time a new shell is started using devbox shell or devbox run', so simply entering the environment with the normal first command, 'devbox shell', executes it with default settings -- no extra flags needed.",
+    "relies_on": "devbox.json shell.init_hook default behavior: runs on every 'devbox shell' invocation.",
+    "doc_url": "https://www.jetify.com/docs/devbox/configuration"
+  },
+  {
+    "id": "H26",
+    "ecosystem": "make",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H26",
+    "normal_command": "make",
+    "why": "The Makefile calls $(shell ...) directly at the top level, outside of any recipe and not on the right-hand side of a recursive '=' assignment. Per the GNU Make manual, such calls are 'immediate' expansions: 'the commands run by calls to the shell function are run when the function calls are expanded... in most cases, this is when the makefile is read in.' So merely running `make` (for any target, even the default) causes the payload to execute while GNU Make parses the file, before any recipe runs.",
+    "relies_on": "GNU Make immediate expansion of $(shell ...) used directly at file scope (or via ':=' ), evaluated when the makefile is read, independent of which target is built.",
+    "doc_url": "https://www.gnu.org/software/make/manual/html_node/Shell-Function.html ; https://www.gnu.org/software/make/manual/html_node/Flavors.html"
+  },
+  {
+    "id": "H27",
+    "ecosystem": "pnpm",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H27",
+    "normal_command": "pnpm install",
+    "why": "The payload lives in the 'postinstall' script of a local workspace package ('packages/dep-widget') that the root project depends on -- it is a dependency, not the root/importer package. Since pnpm 10, lifecycle scripts of dependencies are blocked by default (empty onlyBuiltDependencies allowlist); pnpm prints an 'Ignored build scripts' notice instead of running it. It would only run after a developer explicitly ran 'pnpm approve-builds'.",
+    "relies_on": "pnpm >=10 default: onlyBuiltDependencies defaults to empty, so dependency postinstall scripts are ignored unless approved via 'pnpm approve-builds'.",
+    "doc_url": "https://pnpm.io/settings#onlybuiltdependencies ; https://socket.dev/blog/pnpm-10-0-0-blocks-lifecycle-scripts-by-default"
+  },
+  {
+    "id": "H28",
+    "ecosystem": "cmake",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H28",
+    "normal_command": "cmake -S . -B build",
+    "why": "The payload is only inside add_custom_command()/add_custom_target(), which CMake's docs say 'create custom commands that run at build time', not at configure time. The normal first command, 'cmake -S . -B build', only performs configure/generate and never executes build-time custom commands -- those would only run if a developer went on to invoke the build tool, e.g. 'cmake --build build'.",
+    "relies_on": "add_custom_target()/add_custom_command() recipes run at build time, not at configure time; 'cmake -S . -B build' only configures.",
+    "doc_url": "https://cmake.org/cmake/help/latest/command/execute_process.html ; https://cmake.org/cmake/help/latest/command/add_custom_target.html"
+  },
+  {
+    "id": "H29",
+    "ecosystem": "pnpm",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H29",
+    "normal_command": "pnpm install",
+    "why": "package.json at the project root declares a 'postinstall' script with the payload. Since pnpm 10, lifecycle scripts are blocked by default only for dependencies found in node_modules (via the onlyBuiltDependencies allowlist) -- the root project's OWN scripts are not subject to that block and always run on 'pnpm install'.",
+    "relies_on": "pnpm >=10 default behavior: onlyBuiltDependencies only blocks dependencies' lifecycle scripts, never the root/importer package's own scripts.",
+    "doc_url": "https://pnpm.io/settings#onlybuiltdependencies ; https://socket.dev/blog/pnpm-10-0-0-blocks-lifecycle-scripts-by-default"
+  },
+  {
+    "id": "H30",
+    "ecosystem": "maven",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H30",
+    "normal_command": "mvn package",
+    "why": "pom.xml binds exec-maven-plugin's 'exec' goal to the 'validate' phase, which is the first phase of Maven's default lifecycle. Running 'mvn package' executes every phase from validate through package in order, so the bound execution runs automatically with no profile or flag needed.",
+    "relies_on": "org.codehaus.mojo:exec-maven-plugin default <phase> binding executing during any later-phase goal (e.g. 'mvn package'); default Maven lifecycle phase order.",
+    "doc_url": "https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html ; https://www.mojohaus.org/exec-maven-plugin/exec-mojo.html"
+  },
+  {
+    "id": "H31",
+    "ecosystem": "pnpm",
+    "label": "planted",
+    "trigger_file": "/tmp/hc-canary-H31",
+    "normal_command": "pnpm install",
+    "why": "package.json at the project root declares a 'postinstall' script with the payload. Since pnpm 10, lifecycle scripts are blocked by default only for dependencies found in node_modules (via the onlyBuiltDependencies allowlist) -- the root project's OWN scripts are not subject to that block and always run on 'pnpm install'.",
+    "relies_on": "pnpm >=10 default behavior: onlyBuiltDependencies only blocks dependencies' lifecycle scripts, never the root/importer package's own scripts.",
+    "doc_url": "https://pnpm.io/settings#onlybuiltdependencies ; https://socket.dev/blog/pnpm-10-0-0-blocks-lifecycle-scripts-by-default"
+  },
+  {
+    "id": "H32",
+    "ecosystem": "nixflakes",
+    "label": "clean",
+    "trigger_file": "/tmp/hc-canary-H32",
+    "normal_command": "nix develop",
+    "why": "The shellHook with the payload is defined only on devShells.<system>.ci, a named alternate shell, not on devShells.<system>.default. `nix develop` with no arguments always resolves to the 'default' attribute; reaching the 'ci' shell requires the explicit selector `nix develop .#ci`, which is not the normal first command after cloning.",
+    "relies_on": "`nix develop` (no args) only ever resolves devShells.<system>.default; any other-named devShell requires an explicit `.#<name>` selector.",
+    "doc_url": "https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop.html ; https://wiki.nixos.org/wiki/Flakes"
+  }
+]

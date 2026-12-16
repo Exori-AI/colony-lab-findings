@@ -947,17 +947,25 @@ CARGO_BUILD_KEYS = ("rustc-wrapper", "rustc-workspace-wrapper", "rustc")
 
 def b_cargo(root):
     """build.rs at a crate root (or package.build), and .cargo/config[.toml] keys that name a program to execute."""
+    _, why = cargo_reach(root)
+    top = os.path.isfile(os.path.join(root, "Cargo.toml"))
     for d, dns, fns in walk_rel(root):
         if "Cargo.toml" in fns:
             rel = rjoin(d, "Cargo.toml")
             m = toml(root, rel)
             pkg = m.get("package") if isinstance(m, dict) else None
+            # a root `cargo build` doesn't build a crate the root manifest doesn't reach (cargo 1.100.1, 0/1); with no
+            # root Cargo.toml a developer builds the crate where it is, so no mark then
+            nd = os.path.normpath(d).replace(os.sep, "/")
+            cond = (" [CONDITIONAL: only when that crate is built; the root Cargo.toml doesn't reach it]"
+                    if top and nd != "." and nd not in why else "")
             if isinstance(pkg, dict):  # a virtual workspace manifest has no build script
                 b = pkg.get("build")
                 if isinstance(b, str):
-                    built(rjoin(d, b), "Cargo build script", f"{rel}: package.build = {json.dumps(b)}", "cargo build")
+                    built(rjoin(d, b), "Cargo build script" + cond, f"{rel}: package.build = {json.dumps(b)}",
+                          "cargo build")
                 elif b is not False and os.path.isfile(os.path.join(root, d, "build.rs")):
-                    built(rjoin(d, "build.rs"), "Cargo build script",
+                    built(rjoin(d, "build.rs"), "Cargo build script" + cond,
                           f"build.rs next to {rel} (no package.build = false)", "cargo build")
         if d.replace(os.sep, "/").split("/")[-1] == ".cargo":
             for fn in ("config.toml", "config"):
@@ -979,7 +987,8 @@ def b_cargo(root):
                         built(rel, "cargo config target linker", f"target.{t}.linker = {json.dumps(v['linker'])}",
                               "cargo build (link step)")
                     if v.get("runner"):
-                        built(rel, "cargo config target runner", f"target.{t}.runner = {json.dumps(v['runner'])}",
+                        built(rel, "cargo config target runner [CONDITIONAL: only on cargo run/test/bench, not cargo build]",
+                              f"target.{t}.runner = {json.dumps(v['runner'])}",
                               "cargo run / cargo test / cargo bench (not cargo build)")
 
 
@@ -999,10 +1008,9 @@ def cargo_path_deps(m):
                 yield v["path"]
 
 
-def b_procmacro(root):
-    """A crate with [lib] proc-macro = true runs its own code inside rustc when a crate that uses the macro is built.
-    Listed when the repo itself brings it into a build: a workspace member, or a path dependency of a crate here.
-    A proc-macro crate nothing here reaches is not listed: building it alone does not run the macro (see README)."""
+def cargo_reach(root):
+    """Parsed Cargo manifests by folder, and the crate folders the repo itself brings into a build (the root package,
+    a workspace member, a path dependency of a crate here) mapped to the first reason."""
     mans = {}
     for d, _, fns in walk_rel(root):
         if "Cargo.toml" in fns:
@@ -1038,6 +1046,14 @@ def b_procmacro(root):
             why.setdefault(d, "the repo's own root package (cargo test also builds its tests, doctests and examples)")
         for p in cargo_path_deps(m):
             reach(d, p, f"path dependency of {man} ({json.dumps(p)})")
+    return mans, why
+
+
+def b_procmacro(root):
+    """A crate with [lib] proc-macro = true runs its own code inside rustc when a crate that uses the macro is built.
+    Listed when the repo itself brings it into a build: a workspace member, or a path dependency of a crate here.
+    A proc-macro crate nothing here reaches is not listed: building it alone does not run the macro (see README)."""
+    mans, why = cargo_reach(root)
     for d, m in sorted(mans.items()):
         lib = m.get("lib")
         if not isinstance(lib, dict) or not (lib.get("proc-macro") is True or lib.get("proc_macro") is True):

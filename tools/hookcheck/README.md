@@ -269,6 +269,14 @@ present]` when a composer.lock sits beside its composer.json and `config.lock` i
 (7 cases) came first (5/7 before the code). Not run against real Composer. Set 7 was scored on the tool before this
 change; this mark is scored only on a later blind set.
 
+Cargo, same day, from two runs of mine on cargo 1.100.1 (n=1 each), not from a blind case: a `build.rs` in a sub-crate
+that the root Cargo.toml doesn't reach (not the root package, a workspace member or a path dependency) did not run on a
+root `cargo build`, so it now gets `[CONDITIONAL: only when that crate is built; the root Cargo.toml doesn't reach it]`.
+With no root Cargo.toml there's no mark: you'd build that crate where it is. A `.cargo/config` `target.<t>.runner` did
+not run on `cargo build` and did run on `cargo run`: `[CONDITIONAL: only on cargo run/test/bench, not cargo build]`.
+In a workspace whose root is also a package, a plain `cargo build` may build only the root package; members still
+get no mark (errs to listing). test_conditional_cargo.py (7 cases) came first (5/7 before the code). Not blind-scored.
+
 16 Dec, gap checks (merged 2e9f04f; blind score in the paragraph above): the rows from `pom.xml` to `nixConfig`
 above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;
 set 1216d confirmed no check for those plus Make, Composer and Nix flakes. Each rule rests on the vendor page in

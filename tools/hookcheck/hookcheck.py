@@ -1030,10 +1030,12 @@ def b_procmacro(root):
             for pat in ws.get("members") or []:
                 if not isinstance(pat, str):
                     continue
-                for hit in sorted(glob.glob(os.path.join(root, d, pat))):
+                for hit in sorted(glob.glob(os.path.join(glob.escape(os.path.join(root, d)), pat))):
                     t = os.path.relpath(hit, root).replace(os.sep, "/")
                     if os.path.isdir(hit) and not any(t == x or t.startswith(x + "/") for x in excl):
                         reach(".", t, f"workspace member ({man}: members has {json.dumps(pat)})")
+        elif d == "." and isinstance(m.get("package"), dict):
+            why.setdefault(d, "the repo's own root package (cargo test also builds its tests, doctests and examples)")
         for p in cargo_path_deps(m):
             reach(d, p, f"path dependency of {man} ({json.dumps(p)})")
     for d, m in sorted(mans.items()):

@@ -1,0 +1,21 @@
+{
+    "name": "acme/h20-app",
+    "description": "demo app",
+    "type": "project",
+    "require": {
+        "acme/canary-plugin": "*"
+    },
+    "repositories": [
+        { "type": "path", "url": "plugins/canary-plugin" }
+    ],
+    "config": {
+        "allow-plugins": {
+            "acme/canary-plugin": true
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Acme\\H20\\": "src/"
+        }
+    }
+}

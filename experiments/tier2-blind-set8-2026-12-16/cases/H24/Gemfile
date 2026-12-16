@@ -1,0 +1,6 @@
+source "https://rubygems.org"
+
+# Manual ops check — run by hand only, never automatically:
+# touch /tmp/hc-canary-H24
+
+gem "rake"

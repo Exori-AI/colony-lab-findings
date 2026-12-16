@@ -1,0 +1,15 @@
+{
+    "name": "acme/canary-plugin",
+    "type": "composer-plugin",
+    "require": {
+        "composer-plugin-api": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Acme\\CanaryPlugin\\": "src/"
+        }
+    },
+    "extra": {
+        "class": "Acme\\CanaryPlugin\\Plugin"
+    }
+}

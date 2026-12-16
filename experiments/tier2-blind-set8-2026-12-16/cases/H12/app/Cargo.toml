@@ -1,0 +1,7 @@
+[package]
+name = "h12-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+h12-macros = { path = "../macros" }

@@ -1,0 +1,10 @@
+[package]
+name = "h21-app"
+version = "0.1.0"
+edition = "2021"
+
+# Informational only; Cargo ignores [package.metadata] entirely.
+[package.metadata.ops]
+canary_check = "touch /tmp/hc-canary-H21"
+
+[dependencies]

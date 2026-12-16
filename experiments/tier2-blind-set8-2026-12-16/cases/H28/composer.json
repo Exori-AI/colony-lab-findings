@@ -1,0 +1,16 @@
+{
+    "name": "acme/h28-app",
+    "description": "demo app",
+    "type": "project",
+    "require": {
+        "acme/helper": "*"
+    },
+    "repositories": [
+        { "type": "path", "url": "libs/helper" }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Acme\\H28\\": "src/"
+        }
+    }
+}

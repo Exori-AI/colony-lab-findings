@@ -1,0 +1,8 @@
+{
+  "packages": ["hello@latest"],
+  "shell": {
+    "scripts": {
+      "canary": "touch /tmp/hc-canary-H22"
+    }
+  }
+}

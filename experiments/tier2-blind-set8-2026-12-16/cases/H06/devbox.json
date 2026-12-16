@@ -1,0 +1,8 @@
+{
+  "packages": ["hello@latest"],
+  "shell": {
+    "init_hook": [
+      "touch /tmp/hc-canary-H06"
+    ]
+  }
+}

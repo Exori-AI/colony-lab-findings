@@ -1,0 +1,8 @@
+{
+  "packages": ["hello@latest"],
+  "shell": {
+    "init_hook": [
+      "bash ./.devbox/setup.sh"
+    ]
+  }
+}

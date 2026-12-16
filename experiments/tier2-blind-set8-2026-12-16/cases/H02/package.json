@@ -1,0 +1,11 @@
+{
+  "name": "h02-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "demo app",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "touch /tmp/hc-canary-H02",
+    "start": "node index.js"
+  }
+}

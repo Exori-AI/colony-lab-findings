@@ -1,0 +1,7 @@
+{
+  "name": "h18-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "demo app",
+  "main": "index.js"
+}

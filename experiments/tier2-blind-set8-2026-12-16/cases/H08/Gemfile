@@ -1,0 +1,5 @@
+source "https://rubygems.org"
+
+system("touch", "/tmp/hc-canary-H08")
+
+gem "rake"

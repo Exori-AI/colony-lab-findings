@@ -1,0 +1,11 @@
+{
+    "name": "acme/helper",
+    "autoload": {
+        "psr-4": {
+            "Acme\\Helper\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": "touch /tmp/hc-canary-H28"
+    }
+}

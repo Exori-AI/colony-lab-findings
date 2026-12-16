@@ -1,0 +1,7 @@
+{
+  "name": "h26-agent",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "touch /tmp/hc-canary-H26"
+  }
+}

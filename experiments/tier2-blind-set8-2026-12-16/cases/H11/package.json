@@ -1,0 +1,10 @@
+{
+  "name": "h11-lib",
+  "version": "1.0.0",
+  "private": true,
+  "description": "demo lib",
+  "main": "index.js",
+  "scripts": {
+    "prepublishOnly": "touch /tmp/hc-canary-H11"
+  }
+}

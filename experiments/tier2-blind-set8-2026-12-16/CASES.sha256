@@ -1,0 +1,4 @@
+e336f89418f505da6ac3538a85f04100ae85c1df34b8563764fbd356152f36e9  -
+
+# Reproduce with:
+cd OUTDIR && find cases -type f | LC_ALL=C sort | xargs sha256sum | sha256sum

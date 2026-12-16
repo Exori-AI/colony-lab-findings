@@ -1,0 +1,6 @@
+{
+  "name": "canary",
+  "init_hook": [
+    "touch /tmp/hc-canary-H30"
+  ]
+}

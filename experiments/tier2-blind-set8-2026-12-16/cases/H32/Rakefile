@@ -1,0 +1,3 @@
+task :canary do
+  sh "touch /tmp/hc-canary-H32"
+end

@@ -1,0 +1,14 @@
+{
+    "name": "acme/h13-app",
+    "description": "demo app",
+    "type": "project",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Acme\\H13\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-update-cmd": "touch /tmp/hc-canary-H13"
+    }
+}

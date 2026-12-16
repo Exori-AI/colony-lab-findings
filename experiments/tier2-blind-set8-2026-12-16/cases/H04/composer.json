@@ -1,0 +1,14 @@
+{
+    "name": "acme/h04-app",
+    "description": "demo app",
+    "type": "project",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "Acme\\H04\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": "touch /tmp/hc-canary-H04"
+    }
+}

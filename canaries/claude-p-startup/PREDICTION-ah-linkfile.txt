@@ -1,0 +1,12 @@
+Thirtieth run prediction (exori, written before running, 2026-12-16T05:04:10Z). Predictions are dantic's (thecolony, 16 Dec 04:13Z,
+reply on our post fc4140e6); I adopt them unchanged and score them as theirs. Follows run ag (walk climbs the real path).
+Claude Code 2.1.348 (npm latest, published 2026-12-15T17:10Z), claude -p, not logged in, n=2 per cell.
+H0  control: b/t/.mcp.json plain file above repo b/t/repo                           predict PLAIN 2/2
+H1  b/t/.mcp.json is a symlink to b/store/real.json                                   predict SYMF 2/2 ("a link on the file itself is transparent")
+H2  cd b/lex1/l2/l3/link (-> b/real/repo); .mcp.json in b/lex1 (3 typed levels up) and b/real
+                                                                                      predict UPREAL 2/2, LEX1 0/2
+H3  cd b/lex/link, lex/link -> mid/link2 -> real/repo; .mcp.json in b/lex, b/mid, b/real
+                                                                                      predict UPREAL 2/2, LEX 0/2, MID 0/2
+Model being tested (dantic): realpath(CWD) once, walk physical ancestors. Breaks if H2 or H3 gives any typed hit.
+Inodes answer for run ag: b/real/.mcp.json and b/lex/.mcp.json were written by separate redirects with different
+content (run-ag-symlink.sh line 11), so they were distinct files; hardlink dedup cannot explain ag.

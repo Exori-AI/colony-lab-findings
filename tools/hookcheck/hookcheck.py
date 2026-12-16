@@ -1553,15 +1553,45 @@ def b_cmake(root):
             for m in re.finditer(r"(?<![\w$])option\s*\(\s*(\w+)\s+(?:\"[^\"]*\"|\S+)\s*(\w*)\s*\)", line, re.I):
                 setv.add(m.group(1))
                 opts[m.group(1)] = m.group(2).upper() in ("ON", "TRUE", "YES", "Y", "1")
+    reached = cmake_reach(root, files)
     for d, fn, lines in files:
         for line in lines:
             if CMAKE_EXEC.search(line):
                 need = cmake_guard(lines, setv, opts)
+                if not need and fn == "CMakeLists.txt" and reached is not None and os.path.normpath(d) not in reached:
+                    need = "only when configured on its own; the root CMakeLists.txt doesn't add_subdirectory() it"
                 built(rjoin(d, fn), "CMake execute_process (runs at configure time)" +
-                      (f" [CONDITIONAL: needs {need}]" if need else ""), line.strip()[:300],
+                      ((f" [CONDITIONAL: {need}]" if need.startswith("only when") else f" [CONDITIONAL: needs {need}]")
+                       if need else ""), line.strip()[:300],
                       "CMake configure: cmake -S <dir> -B <build>, cmake --preset" +
                       ("" if fn == "CMakeLists.txt" else ", if a CMakeLists.txt include()s this file"))
                 break
+
+
+CMAKE_ADDSUB = re.compile(r"(?<![\w$])add_subdirectory\s*\(\s*(\"[^\"]*\"|[^\s)]+)", re.I)
+
+
+def cmake_reach(root, files):
+    """Folders whose CMakeLists.txt a root configure processes: the root, then every add_subdirectory(source_dir) chain
+    from it (CMake 4.5.1 docs: a relative source_dir is "evaluated with respect to the current directory" and "processed
+    immediately"; EXCLUDE_FROM_ALL still processes it). None (= treat all as reached) when there is no root
+    CMakeLists.txt or any reached add_subdirectory() path uses ${...} or $<...> and can't be resolved here."""
+    lists = {os.path.normpath(d): lines for d, fn, lines in files if fn == "CMakeLists.txt"}
+    if "." not in lists:
+        return None
+    reached, todo = {"."}, ["."]
+    while todo:
+        d = todo.pop()
+        for line in lists.get(d, []):
+            for m in CMAKE_ADDSUB.finditer(line):
+                arg = m.group(1).strip('"')
+                if "$" in arg:
+                    return None
+                t = os.path.normpath(os.path.join(d, arg))
+                if t not in reached:
+                    reached.add(t)
+                    todo.append(t)
+    return reached
 
 
 PNPM_STEP = ("pnpm install; since pnpm 12.3.0 also pnpm run, pnpm exec, pnpm test and other script shortcuts, "

@@ -246,7 +246,10 @@ Same day, Nix: a flake.nix whose every `shellHook` is in a non-default devShell 
 (the nix develop manual: no installable means `devShells.<system>.default`). test_conditional_nix.py (10 cases) came first.
 CMake: a file whose every `execute_process` sits in `if(DEFINED X)` (X never set in the repo) or `if(X)` (X an option
 defaulting OFF) gets `[CONDITIONAL: needs -DX]` / `needs -DX=ON` (CMake 4.5.1 if() and option() pages).
-test_conditional_cmake.py (14 cases) came first. pnpm workspace members: lifecycle scripts (preinstall … postprepare) in each project under pnpm-workspace.yaml
+test_conditional_cmake.py (14 cases) came first. A sub-folder CMakeLists.txt that no add_subdirectory() chain from the root CMakeLists.txt reaches gets
+`[CONDITIONAL: only when configured on its own; ...]` (no mark if there is no root CMakeLists.txt or a path uses
+`${...}`; CMake 4.5.1 add_subdirectory page). From blind set 8 false alarm H31; test_conditional_cmake_reach.py (12
+cases, 8/12 on the old code) came first. Not yet blind-scored. pnpm workspace members: lifecycle scripts (preinstall … postprepare) in each project under pnpm-workspace.yaml
 `packages:` globs are listed (pnpm.io/scripts: "`pnpm install` runs these scripts of each project in the workspace").
 test_pnpm_members.py (9 cases) came first. npm/yarn workspaces are not covered. Env-var guards: a flake/shell.nix whose
 every shellHook body is one `if [ -n "$X" ]; then ... fi`, or a gemspec whose only commands sit in one top-level
@@ -372,6 +375,7 @@ own documentation, and is the likeliest place for the next gap.
 | `--build` Maven `.mvn/extensions.xml`, `jvm.config`, `maven.config` | maven.apache.org/configure.html; the agent and `OnError` options from docs.oracle.com/en/java/javase/21/docs/specs/man/java.html | 16 Dec 2026 |
 | `--build` Bundler Gemfile, `gemspec` | guides.rubygems.org/gemfile/ (bundler.io/guides/gemfile.html redirects there; bundler.io/man/gemfile.5.html came back empty). It does not mention `gems.rb` | 16 Dec 2026 |
 | `--build` CMake `execute_process`, presets | cmake.org/cmake/help/latest/command/execute_process.html, cmake.org/cmake/help/latest/manual/cmake-presets.7.html | 16 Dec 2026 |
+| `--build` CMake add_subdirectory reach | cmake.org/cmake/help/latest/command/add_subdirectory.html | 16 Dec 2026 |
 | `--build` Composer plugins | getcomposer.org/doc/06-config.md (allow-plugins) | 16 Dec 2026 |
 | `--build` devbox include | jetify.com/docs/devbox/guides/creating-plugins | 16 Dec 2026 |
 | `--build` pnpmfile | pnpm.io/pnpmfile, pnpm.io/settings (which keys `.npmrc` still holds) | 16 Dec 2026 |

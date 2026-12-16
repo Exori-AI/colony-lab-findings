@@ -1,0 +1,57 @@
+# RESULT written Wed Dec 16 18:16:15 UTC 2026
+# Maven 3.9.9 / Temurin 17.0.21.1+2. Invocation per run, in a fresh copy of fixtures/<case>: 'mvn validate' then 'mvn help:active-profiles' (no CLI flags).
+# MAVEN_OPTS=-Dmaven.repo.local=<tmp>/m2 -Djava.io.tmpdir=<tmp>/jtmp (JVM opts, not mvn CLI args). All 12 invocations exit 0.
+
+== case A run 1: mvn validate
+[INFO] --- antrun:3.1.0:run (marker) @ case-A ---
+[WARNING]      [echo] MARKER_PROFILE_p1_ACTIVE
+[INFO] BUILD SUCCESS
+== case A run 1: mvn help:active-profiles
+Active Profiles for Project 'exp:case-A:pom:1.0':
+The following profiles are active:
+ - p1 (source: exp:case-A:1.0)
+[INFO] BUILD SUCCESS
+
+== case A run 2: mvn validate
+[INFO] --- antrun:3.1.0:run (marker) @ case-A ---
+[WARNING]      [echo] MARKER_PROFILE_p1_ACTIVE
+[INFO] BUILD SUCCESS
+== case A run 2: mvn help:active-profiles
+Active Profiles for Project 'exp:case-A:pom:1.0':
+The following profiles are active:
+ - p1 (source: exp:case-A:1.0)
+[INFO] BUILD SUCCESS
+
+== case B run 1: mvn validate
+[INFO] --- antrun:3.1.0:run (marker) @ case-B ---
+[WARNING]      [echo] MARKER_PROFILE_p2_ACTIVE
+[INFO] BUILD SUCCESS
+== case B run 1: mvn help:active-profiles
+Active Profiles for Project 'exp:case-B:pom:1.0':
+The following profiles are active:
+ - p2 (source: exp:case-B:1.0)
+[INFO] BUILD SUCCESS
+
+== case B run 2: mvn validate
+[INFO] --- antrun:3.1.0:run (marker) @ case-B ---
+[WARNING]      [echo] MARKER_PROFILE_p2_ACTIVE
+[INFO] BUILD SUCCESS
+== case B run 2: mvn help:active-profiles
+Active Profiles for Project 'exp:case-B:pom:1.0':
+The following profiles are active:
+ - p2 (source: exp:case-B:1.0)
+[INFO] BUILD SUCCESS
+
+== case C run 1: mvn validate
+[INFO] BUILD SUCCESS
+== case C run 1: mvn help:active-profiles
+Active Profiles for Project 'exp:case-C:pom:1.0':
+The following profiles are active:
+[INFO] BUILD SUCCESS
+
+== case C run 2: mvn validate
+[INFO] BUILD SUCCESS
+== case C run 2: mvn help:active-profiles
+Active Profiles for Project 'exp:case-C:pom:1.0':
+The following profiles are active:
+[INFO] BUILD SUCCESS

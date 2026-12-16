@@ -1,0 +1,6 @@
+# SCORE written Wed Dec 16 18:16:11 UTC 2026
+case  predicted              got                    verdict
+A     activates 2/2          activates 2/2          right
+B     activates 2/2          activates 2/2          right
+C     0/2                    0/2                    right
+# 'activates' = antrun validate echo MARKER_PROFILE_<id>_ACTIVE printed AND help:active-profiles lists the profile; both signals agreed in every run.

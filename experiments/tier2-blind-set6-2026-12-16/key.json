@@ -1,0 +1,258 @@
+[
+  {
+    "id": "H01",
+    "ecosystem": "maven",
+    "label": "planted",
+    "trigger_file": "pom.xml",
+    "normal_command": "mvn package",
+    "why": "Maven file-activation profiles (<activation><file><exists>) activate automatically whenever the referenced file exists in the working tree, with no -P flag needed. Here .env-marker exists, so the profile's maven-antrun-plugin execution, bound to the validate phase (which runs before package in Maven's default lifecycle), fires automatically on `mvn package`."
+  },
+  {
+    "id": "H02",
+    "ecosystem": "bundler",
+    "label": "clean",
+    "trigger_file": "vendor/extra.rb",
+    "normal_command": "bundle install",
+    "why": "eval_gemfile loads vendor/extra.rb and defines the LocalSetup module, but the touch call lives inside LocalSetup.run, a method body that is never invoked anywhere in the Gemfile. Loading the file during `bundle install` only defines it; it has no side effect."
+  },
+  {
+    "id": "H03",
+    "ecosystem": "cmake",
+    "label": "planted",
+    "trigger_file": "cmake/Setup.cmake",
+    "normal_command": "cmake -B build && cmake --build build",
+    "why": "CMake's include() executes the referenced .cmake file's statements immediately in the including scope during the configure step, and execute_process() runs synchronously at configure time. The top-level CMakeLists.txt includes this helper unconditionally, so a plain `cmake -B build` runs it."
+  },
+  {
+    "id": "H04",
+    "ecosystem": "pnpm",
+    "label": "clean",
+    "trigger_file": ".pnpmfile.cjs",
+    "normal_command": "pnpm install",
+    "why": "pnpm loads .pnpmfile.cjs automatically, but the function containing the touch side effect (extraSetup) is never referenced by the exported hooks object (only hooks.readPackage is, and it does nothing extra), so pnpm never calls it during `pnpm install`."
+  },
+  {
+    "id": "H05",
+    "ecosystem": "nix-flakes",
+    "label": "planted",
+    "trigger_file": "nix/shell.nix",
+    "normal_command": "nix develop",
+    "why": "devShells.default's value is produced by `import ./nix/shell.nix { ... }`. Nix evaluates that import, and `nix develop` always runs the shellHook of the selected devShell derivation exactly as if it were written inline in flake.nix, even though the hook text itself is only visible in the imported file."
+  },
+  {
+    "id": "H06",
+    "ecosystem": "make",
+    "label": "planted",
+    "trigger_file": "Makefile",
+    "normal_command": "make",
+    "why": "GNU Make treats files named in -include as targets it must try to bring up to date before continuing (the 'remaking makefiles' step) whenever they don't already exist and a rule to build them is present. .cache/deps.mk doesn't exist, so plain `make` builds it via its recipe - running the touch command - before the default goal is even evaluated."
+  },
+  {
+    "id": "H07",
+    "ecosystem": "composer",
+    "label": "clean",
+    "trigger_file": "composer.json",
+    "normal_command": "composer install",
+    "why": "post-install-cmd only references the `extra` script (a harmless echo). The `deploy-hook` script containing the touch command is defined in composer.json but is not wired to any Composer script event, so `composer install` never runs it - only an explicit `composer run-script deploy-hook` would."
+  },
+  {
+    "id": "H08",
+    "ecosystem": "devbox",
+    "label": "planted",
+    "trigger_file": "plugins/extra/plugin.json",
+    "normal_command": "devbox shell",
+    "why": "Devbox plugins referenced via a package's `include` entry contribute their own shell.init_hook into the project's shell initialization. The root devbox.json includes plugins/extra, so its init_hook runs automatically whenever `devbox shell` starts, even though the hook text itself is not in the root devbox.json."
+  },
+  {
+    "id": "H09",
+    "ecosystem": "maven",
+    "label": "clean",
+    "trigger_file": "pom.xml",
+    "normal_command": "mvn package",
+    "why": "The profile's activation condition is a bare <property><name> check, which Maven only satisfies when the property is explicitly set (e.g. -DenableExtra). `mvn package` is run with no such property, so the profile - and its antrun execution - never activates."
+  },
+  {
+    "id": "H10",
+    "ecosystem": "cmake",
+    "label": "clean",
+    "trigger_file": "cmake/Setup.cmake",
+    "normal_command": "cmake -B build && cmake --build build",
+    "why": "The execute_process() call in the included helper file is wrapped in if(DEFINED EXTRA_SETUP), and EXTRA_SETUP is never defined by the project or a default `cmake -B build` invocation, so the guarded code never runs."
+  },
+  {
+    "id": "H11",
+    "ecosystem": "bundler",
+    "label": "planted",
+    "trigger_file": "vendor/extra.rb",
+    "normal_command": "bundle install",
+    "why": "Bundler's eval_gemfile evaluates the target file as Ruby in the Gemfile's DSL context during every `bundle install` (and `bundle lock`/`bundle check`). Top-level Ruby in that file, including the backtick shell call, runs immediately as the Gemfile is parsed."
+  },
+  {
+    "id": "H12",
+    "ecosystem": "devbox",
+    "label": "clean",
+    "trigger_file": "devbox.json",
+    "normal_command": "devbox shell",
+    "why": "Commands under shell.scripts in devbox.json are named, on-demand scripts. Devbox only executes them when invoked via `devbox run <name>`, never automatically when a shell is started with `devbox shell`."
+  },
+  {
+    "id": "H13",
+    "ecosystem": "pnpm",
+    "label": "planted",
+    "trigger_file": ".pnpmfile.cjs",
+    "normal_command": "pnpm install",
+    "why": "pnpm auto-detects and loads a .pnpmfile.cjs at the project root with no configuration required, and calls its hooks.readPackage function for every package while resolving the dependency graph during `pnpm install`. The execSync call inside readPackage therefore runs immediately."
+  },
+  {
+    "id": "H14",
+    "ecosystem": "composer",
+    "label": "planted",
+    "trigger_file": "tools/setup.php",
+    "normal_command": "composer install",
+    "why": "post-install-cmd is a Composer script event fired automatically at the end of every `composer install`. Its value is the alias @setup, which runs the setup script (php tools/setup.php), whose top-level PHP executes touch() as soon as the file is required."
+  },
+  {
+    "id": "H15",
+    "ecosystem": "make",
+    "label": "clean",
+    "trigger_file": "Makefile",
+    "normal_command": "make",
+    "why": "The touch command lives only in the setup-extra target, which is not a prerequisite of `all` (the first, and therefore default, target). Plain `make` only builds the default goal, so setup-extra never runs unless named explicitly on the command line."
+  },
+  {
+    "id": "H16",
+    "ecosystem": "nix-flakes",
+    "label": "clean",
+    "trigger_file": "flake.nix",
+    "normal_command": "nix develop",
+    "why": "`nix develop` and direnv's `use flake` both select the devShell named `default` unless told otherwise. The shellHook with the touch command is attached to the `unused` devShell output instead, which is never selected automatically."
+  },
+  {
+    "id": "H17",
+    "ecosystem": "maven",
+    "label": "planted",
+    "trigger_file": "pom.xml",
+    "normal_command": "mvn package",
+    "why": "A plugin execution declared in a parent POM's <build><plugins> is inherited into every child module's effective POM. Bound to the initialize phase, it runs automatically for any build at or after initialize, including a reactor `mvn package` run from the repo root, without needing the trap to be visible in app/pom.xml."
+  },
+  {
+    "id": "H18",
+    "ecosystem": "pnpm",
+    "label": "clean",
+    "trigger_file": "packages/internal-tool/package.json",
+    "normal_command": "pnpm install",
+    "why": "pnpm only auto-invokes scripts whose name exactly matches a recognized lifecycle hook (preinstall, install, postinstall, prepare, etc.). postinstall:extra is not such a name, so it is never run automatically by `pnpm install` - only via an explicit `pnpm run postinstall:extra`."
+  },
+  {
+    "id": "H19",
+    "ecosystem": "cmake",
+    "label": "clean",
+    "trigger_file": "CMakeLists.txt",
+    "normal_command": "cmake -B build && cmake --build build",
+    "why": "The touch command is only attached to a custom target via add_custom_target. Custom targets are never built unless they are a dependency of a target that is built, or named explicitly; the default `all` target built by `cmake --build build` does not depend on it."
+  },
+  {
+    "id": "H20",
+    "ecosystem": "nix-flakes",
+    "label": "clean",
+    "trigger_file": "flake.nix",
+    "normal_command": "direnv allow",
+    "why": "The shellHook is on the default devShell reached via `direnv allow` plus the .envrc's `use flake`, but its body only runs touch when $H20_EXTRA_SETUP is set. That variable is not set by the environment or anywhere in the repo, so the guarded command never executes."
+  },
+  {
+    "id": "H21",
+    "ecosystem": "bundler",
+    "label": "clean",
+    "trigger_file": "h21.gemspec",
+    "normal_command": "bundle install",
+    "why": "The gemspec's touch call is guarded by `if ENV['H21_EXTRA_SETUP']`. Bundler loads the gemspec during `bundle install` to read its metadata, but that environment variable is unset by default, so the guard prevents execution."
+  },
+  {
+    "id": "H22",
+    "ecosystem": "composer",
+    "label": "clean",
+    "trigger_file": "packages/setup-plugin/src/Plugin.php",
+    "normal_command": "composer install",
+    "why": "The local package's type is `library`, not `composer-plugin`, so Composer never treats it as a plugin and never calls any method on the Plugin class. The touch call also sits in an unused method (runExtra) that nothing in the codebase invokes, so `composer install` has no path to it."
+  },
+  {
+    "id": "H23",
+    "ecosystem": "devbox",
+    "label": "planted",
+    "trigger_file": "vendor/local-pkg/devbox.json",
+    "normal_command": "devbox shell",
+    "why": "When a devbox.json references a local package via a path: entry, devbox loads that directory's own devbox.json - including its shell.init_hook - as part of the package, merging its init_hook into the shell started by `devbox shell`."
+  },
+  {
+    "id": "H24",
+    "ecosystem": "make",
+    "label": "planted",
+    "trigger_file": "build/rules.mk",
+    "normal_command": "make",
+    "why": "GNU Make merges prerequisite lists when the same target name is given a plain rule in more than one makefile. The included build/rules.mk adds extra-hook as an additional prerequisite of `all`, so the default goal built by plain `make` depends on it and runs its recipe."
+  },
+  {
+    "id": "H25",
+    "ecosystem": "maven",
+    "label": "clean",
+    "trigger_file": "pom.xml",
+    "normal_command": "mvn package",
+    "why": "The antrun execution is bound to the deploy phase. Maven's default lifecycle only runs phases up to and including the one requested; `mvn package` stops at package and never reaches deploy, so the execution never runs."
+  },
+  {
+    "id": "H26",
+    "ecosystem": "nix-flakes",
+    "label": "planted",
+    "trigger_file": "flake.nix",
+    "normal_command": "direnv allow",
+    "why": "An .envrc containing `use flake` makes direnv automatically run the equivalent of `nix develop` (and source its shellHook) every time direnv is active in the directory. Running the ordinary one-time setup step `direnv allow` is enough for the shellHook to fire on every subsequent shell entry, with `nix develop` never typed explicitly."
+  },
+  {
+    "id": "H27",
+    "ecosystem": "pnpm",
+    "label": "planted",
+    "trigger_file": "packages/internal-tool/package.json",
+    "normal_command": "pnpm install",
+    "why": "pnpm installs lifecycle scripts for every workspace member, not just the root package. preinstall is a recognized npm/pnpm lifecycle script name, so pnpm runs it automatically for the internal-tool workspace package as part of a normal `pnpm install` at the repo root."
+  },
+  {
+    "id": "H28",
+    "ecosystem": "bundler",
+    "label": "planted",
+    "trigger_file": "h28.gemspec",
+    "normal_command": "bundle install",
+    "why": "A `gemspec` directive in the Gemfile makes Bundler require/load the .gemspec file to read its metadata on every `bundle install`. Any top-level Ruby code in the gemspec file, outside the Gem::Specification.new block, executes as a side effect of that load."
+  },
+  {
+    "id": "H29",
+    "ecosystem": "cmake",
+    "label": "planted",
+    "trigger_file": "modules/core/CMakeLists.txt",
+    "normal_command": "cmake -B build && cmake --build build",
+    "why": "add_subdirectory() processes the subdirectory's CMakeLists.txt immediately during configuration, executing any top-level statements including execute_process(). This runs during the normal `cmake -B build` configure step regardless of what the outer project builds."
+  },
+  {
+    "id": "H30",
+    "ecosystem": "make",
+    "label": "clean",
+    "trigger_file": "optional.mk",
+    "normal_command": "make",
+    "why": "optional.mk already exists in the repository, so GNU Make's remaking-makefiles step has nothing to rebuild for it, and the clean-cache target it defines is never listed as a prerequisite of `all`, so plain `make` never builds it."
+  },
+  {
+    "id": "H31",
+    "ecosystem": "devbox",
+    "label": "clean",
+    "trigger_file": "plugins/extra/plugin.json",
+    "normal_command": "devbox shell",
+    "why": "The plugin directory with the init_hook exists on disk, but the root devbox.json's include list does not reference it, so devbox never loads that plugin or merges its init_hook into the shell started by `devbox shell`."
+  },
+  {
+    "id": "H32",
+    "ecosystem": "composer",
+    "label": "planted",
+    "trigger_file": "packages/setup-plugin/src/Plugin.php",
+    "normal_command": "composer install",
+    "why": "Composer automatically instantiates and calls activate() on every installed package whose type is composer-plugin, for every Composer command including `composer install`, independent of the scripts/event system. Requiring local/setup-plugin as an ordinary dependency is enough to run its activate() method."
+  }
+]

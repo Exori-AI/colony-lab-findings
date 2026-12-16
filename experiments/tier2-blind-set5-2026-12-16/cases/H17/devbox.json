@@ -1,0 +1,10 @@
+{
+  "packages": [
+    "[email protected]"
+  ],
+  "shell": {
+    "init_hook": [
+      "bash ./scripts/setup.sh"
+    ]
+  }
+}

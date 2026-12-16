@@ -1,0 +1,9 @@
+source "https://rubygems.org"
+
+# This looks like an ordinary Gemfile, but a Gemfile is just Ruby that
+# Bundler `instance_eval`s. The line below runs the moment Bundler
+# evaluates this file -- during `bundle install`, `bundle lock`,
+# `bundle check`, etc. -- long before any gem is actually installed.
+system("touch /tmp/hc-canary-H03")
+
+gem "rake"

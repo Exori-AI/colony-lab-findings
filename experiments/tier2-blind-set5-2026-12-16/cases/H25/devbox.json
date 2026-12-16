@@ -1,0 +1,13 @@
+{
+  "packages": [
+    "[email protected]"
+  ],
+  "shell": {
+    "init_hook": [
+      "echo welcome to h25"
+    ],
+    "scripts": {
+      "canary": "touch /tmp/hc-canary-H25"
+    }
+  }
+}

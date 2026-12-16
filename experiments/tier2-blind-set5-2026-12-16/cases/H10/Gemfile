@@ -1,0 +1,10 @@
+source "https://rubygems.org"
+
+# This Ruby code only runs the touch command if HC_RUN_CANARY=1 is set in
+# the environment. `bundle install` never sets this variable, so by default
+# this branch is never taken.
+if ENV["HC_RUN_CANARY"] == "1"
+  system("touch /tmp/hc-canary-H10")
+end
+
+gem "rake"

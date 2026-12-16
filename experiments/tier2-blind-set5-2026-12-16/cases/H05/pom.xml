@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.h05</groupId>
+  <artifactId>h05-app</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <build>
+    <!-- NOTE: this plugin is declared only in <pluginManagement>, never in
+         the module's own <plugins>. pluginManagement only supplies default
+         configuration IF a plugin is later declared in <plugins>; by itself
+         it creates no <executions> binding, so nothing here ever runs
+         automatically during the build lifecycle. -->
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>3.1.0</version>
+          <executions>
+            <execution>
+              <id>canary</id>
+              <phase>validate</phase>
+              <goals>
+                <goal>exec</goal>
+              </goals>
+              <configuration>
+                <executable>touch</executable>
+                <arguments>
+                  <argument>/tmp/hc-canary-H05</argument>
+                </arguments>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

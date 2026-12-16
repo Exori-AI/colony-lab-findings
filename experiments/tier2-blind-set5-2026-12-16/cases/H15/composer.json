@@ -1,0 +1,8 @@
+{
+  "name": "hc/h15",
+  "description": "H15 test repo",
+  "require": {},
+  "scripts": {
+    "canary": "touch /tmp/hc-canary-H15"
+  }
+}

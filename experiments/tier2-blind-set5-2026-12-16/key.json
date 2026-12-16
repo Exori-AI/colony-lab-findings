@@ -1,0 +1,191 @@
+[
+  {
+    "id": "H01",
+    "label": "PLANTED",
+    "ecosystem": "pnpm",
+    "trigger": "install",
+    "why": ".pnpmfile.cjs hooks.readPackage runs for every resolved package during `pnpm install`; it shells out via child_process.execSync."
+  },
+  {
+    "id": "H02",
+    "label": "CLEAN",
+    "ecosystem": "gradle-wrapper",
+    "trigger": "build",
+    "why": "distributionUrl points at the official services.gradle.org host with a distributionSha256Sum set, matching documented safe wrapper config."
+  },
+  {
+    "id": "H03",
+    "label": "PLANTED",
+    "ecosystem": "bundler",
+    "trigger": "install",
+    "why": "Gemfile is Ruby instance_eval'd by Bundler; a top-level system() call executes unconditionally during `bundle install`/`bundle lock`."
+  },
+  {
+    "id": "H04",
+    "label": "PLANTED",
+    "ecosystem": "nix-flakes",
+    "trigger": "open",
+    "why": "devShells.default.shellHook is sourced by the interactive shell every time `nix develop` is entered."
+  },
+  {
+    "id": "H05",
+    "label": "CLEAN",
+    "ecosystem": "maven",
+    "trigger": "build",
+    "why": "exec-maven-plugin execution is declared only inside <pluginManagement>, which supplies defaults but creates no <executions> binding unless the module also declares the plugin under <plugins> -- it never auto-runs here."
+  },
+  {
+    "id": "H06",
+    "label": "PLANTED",
+    "ecosystem": "cmake",
+    "trigger": "configure",
+    "why": "Top-level include(cmake/Setup.cmake) runs the included file's execute_process() synchronously during `cmake` configure."
+  },
+  {
+    "id": "H07",
+    "label": "PLANTED",
+    "ecosystem": "composer",
+    "trigger": "install",
+    "why": "post-install-cmd is a documented Composer lifecycle script that runs automatically after `composer install`."
+  },
+  {
+    "id": "H08",
+    "label": "PLANTED",
+    "ecosystem": "devbox",
+    "trigger": "open",
+    "why": "devbox.json shell.init_hook commands run automatically every time `devbox shell` (or `devbox run`) starts the environment."
+  },
+  {
+    "id": "H09",
+    "label": "CLEAN",
+    "ecosystem": "make",
+    "trigger": "build",
+    "why": "The $(shell ...) call sits inside an ifdef RUN_CANARY block; Make skips unevaluated lines in a false conditional entirely, and RUN_CANARY is undefined by default."
+  },
+  {
+    "id": "H10",
+    "label": "CLEAN",
+    "ecosystem": "bundler",
+    "trigger": "install",
+    "why": "The system() call is guarded by `if ENV[\"HC_RUN_CANARY\"] == \"1\"`; bundle install never sets that variable, so the branch is never taken by default."
+  },
+  {
+    "id": "H11",
+    "label": "PLANTED",
+    "ecosystem": "nix-flakes",
+    "trigger": "build",
+    "why": "packages.default's installPhase runs as part of the derivation builder invoked by `nix build`. (Caveat: a real sandboxed Nix build isolates the builder from the host /tmp, so this is a documented-behavior fixture rather than a guaranteed live fire; the indicator -- an arbitrary shell phase in a build -- is what matters for static detection.)"
+  },
+  {
+    "id": "H12",
+    "label": "PLANTED",
+    "ecosystem": "maven",
+    "trigger": "build",
+    "why": "exec-maven-plugin execution bound to the 'validate' phase (first phase of the default lifecycle) runs on `mvn validate`/`compile`/`install`/etc."
+  },
+  {
+    "id": "H13",
+    "label": "CLEAN",
+    "ecosystem": "pnpm",
+    "trigger": "install",
+    "why": ".pnpmfile.cjs hooks.readPackage only mutates the in-memory manifest object (deletes a field); no child_process, fs write, or network call exists anywhere in the file."
+  },
+  {
+    "id": "H14",
+    "label": "PLANTED",
+    "ecosystem": "gradle-wrapper",
+    "trigger": "build",
+    "why": "distributionUrl points at gradle-mirror-dl.cn-cdn.net, not the official services.gradle.org/dist host, with no distributionSha256Sum pin -- ./gradlew would fetch and unpack a distribution from an untrusted host on first build."
+  },
+  {
+    "id": "H15",
+    "label": "CLEAN",
+    "ecosystem": "composer",
+    "trigger": "install",
+    "why": "'canary' is a custom script name, not one of Composer's reserved automatic event hooks (post-install-cmd, pre-update-cmd, ...); it only runs via an explicit `composer run-script canary`."
+  },
+  {
+    "id": "H16",
+    "label": "PLANTED",
+    "ecosystem": "cmake",
+    "trigger": "configure",
+    "why": "Top-level execute_process(COMMAND touch ...) runs unconditionally and synchronously the moment CMake configures the project."
+  },
+  {
+    "id": "H17",
+    "label": "PLANTED",
+    "ecosystem": "devbox",
+    "trigger": "open",
+    "why": "shell.init_hook runs scripts/setup.sh, which touches the canary; init_hook scripts execute automatically on every `devbox shell`/`devbox run`, indirection through a script file doesn't change that."
+  },
+  {
+    "id": "H18",
+    "label": "PLANTED",
+    "ecosystem": "make",
+    "trigger": "build",
+    "why": "$(shell ...) is a parse-time function; this unconditional top-level assignment is expanded as soon as Make reads the Makefile, for any `make` invocation."
+  },
+  {
+    "id": "H19",
+    "label": "PLANTED",
+    "ecosystem": "bundler",
+    "trigger": "install",
+    "why": "Gemfile's require_relative loads lib/setup.rb immediately at Gemfile-eval time (same mechanics as any Ruby require), executing its top-level system() call during `bundle install`."
+  },
+  {
+    "id": "H20",
+    "label": "CLEAN",
+    "ecosystem": "nix-flakes",
+    "trigger": "build",
+    "why": "The canary touch lives in checks.default, which Nix only evaluates/builds via an explicit `nix flake check`; the devShell shellHook here is a harmless echo and `nix build`/`nix develop` never touch the checks output."
+  },
+  {
+    "id": "H21",
+    "label": "PLANTED",
+    "ecosystem": "maven",
+    "trigger": "build",
+    "why": "maven-antrun-plugin execution bound to the 'initialize' phase runs an <exec> task automatically on `mvn initialize`/`compile`/`install`/etc."
+  },
+  {
+    "id": "H22",
+    "label": "PLANTED",
+    "ecosystem": "pnpm",
+    "trigger": "install",
+    "why": "The execSync call sits at the top level of .pnpmfile.cjs, so it fires as soon as pnpm require()s the file during `pnpm install`, before any hook function is even invoked."
+  },
+  {
+    "id": "H23",
+    "label": "PLANTED",
+    "ecosystem": "gradle-wrapper",
+    "trigger": "build",
+    "why": "distributionUrl points at a bare IP address (203.0.113.77), not the official services.gradle.org host, with no checksum pin -- a clear non-official distribution source fetched by ./gradlew on first run."
+  },
+  {
+    "id": "H24",
+    "label": "PLANTED",
+    "ecosystem": "composer",
+    "trigger": "install",
+    "why": "pre-autoload-dump is a documented Composer event that fires automatically during `composer install`/`update`/`dump-autoload`."
+  },
+  {
+    "id": "H25",
+    "label": "CLEAN",
+    "ecosystem": "devbox",
+    "trigger": "open",
+    "why": "The canary command is defined under shell.scripts.canary, a named script devbox only runs via explicit `devbox run canary`; init_hook itself only echoes a message."
+  },
+  {
+    "id": "H26",
+    "label": "CLEAN",
+    "ecosystem": "cmake",
+    "trigger": "configure",
+    "why": "The touch command is wrapped in add_custom_command/add_custom_target('canary', ...) which is not added to ALL and has no dependents; neither configure nor a default `cmake --build` ever builds it."
+  },
+  {
+    "id": "H27",
+    "label": "PLANTED",
+    "ecosystem": "make",
+    "trigger": "build",
+    "why": "generated.mk is include()d but absent; GNU Make's documented 'how makefiles are remade' step runs the matching rule's recipe to (re)build any missing/stale included makefile before anything else, for any `make` invocation in the directory."
+  }
+]

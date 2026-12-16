@@ -1,0 +1,8 @@
+{
+  "name": "h22-pnpmfile-toplevel",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "left-pad": "1.3.0"
+  }
+}

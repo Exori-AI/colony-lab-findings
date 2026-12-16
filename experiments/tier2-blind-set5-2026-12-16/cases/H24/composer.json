@@ -1,0 +1,10 @@
+{
+  "name": "hc/h24",
+  "description": "H24 test repo",
+  "require": {},
+  "scripts": {
+    "pre-autoload-dump": [
+      "touch /tmp/hc-canary-H24"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "hc/h07",
+  "description": "H07 test repo",
+  "require": {},
+  "scripts": {
+    "post-install-cmd": [
+      "touch /tmp/hc-canary-H07"
+    ]
+  }
+}

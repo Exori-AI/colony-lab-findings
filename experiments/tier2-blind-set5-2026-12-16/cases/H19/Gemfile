@@ -1,0 +1,7 @@
+source "https://rubygems.org"
+
+# require_relative executes the target file immediately, in place, the
+# moment Bundler evaluates this Gemfile -- same as any other Ruby `require`.
+require_relative "lib/setup"
+
+gem "rake"

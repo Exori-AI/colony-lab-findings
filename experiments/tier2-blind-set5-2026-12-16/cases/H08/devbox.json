@@ -1,0 +1,10 @@
+{
+  "packages": [
+    "[email protected]"
+  ],
+  "shell": {
+    "init_hook": [
+      "touch /tmp/hc-canary-H08"
+    ]
+  }
+}

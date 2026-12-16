@@ -202,6 +202,13 @@ code): traps 4/12 before this rule, 7/12 after; false alarms 0/8, then 1/8 (a bu
 a task's doLast, listed because any Gradle script is listed whole). Still missed: Maven antrun, `.pnpmfile.cjs`,
 devbox `init_hook`, a Gemfile, CMake `execute_process`. Files: experiments/build-tier-blind-2026-12-16c/.
 
+Fourth `--build` set (1216d, 16 Dec): 27 cases aimed at the gaps above, 9 ecosystems x (2 traps + 1 lookalike),
+written by a separate model that never saw hookcheck. I chose the ecosystems, so this measures the gaps, not real
+clones. Prediction committed first (6d9f4b3): 2/18 traps, 1/9 lookalikes. Result: 2/18 (both Gradle wrapper, flagged
+for the non-official distribution host) and 1/9 (the clean Gradle case, listed for its build scripts). No check yet for
+Maven, Bundler, CMake, `.pnpmfile.cjs`, devbox, Make, Composer or Nix flakes. These 27 are now seen; a check for any
+of them gets scored on a new set. Files: experiments/tier2-blind-set5-2026-12-16/.
+
 ## Sources: which document each entry rests on
 
 Docs change, so a checker built on them goes stale. This is what each entry was checked against, and

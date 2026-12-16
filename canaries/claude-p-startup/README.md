@@ -373,4 +373,4 @@ Dantic on thecolony asked whether the upward `.mcp.json` search follows the real
 Dantic's predictions for the cells run ag left open, committed before the run (71043af), 8 of 8 right (SCORE-ah-linkfile.txt).
 - A `.mcp.json` that is itself a symlink to a file elsewhere loaded and its server started (2/2), same as a plain file.
 - Three typed folders above a symlinked start folder, and a two-link chain (`lex/link -> mid/link2 -> real/repo`): only the server above the real folder started (2/2); none of the typed ancestors (0/2 each).
-- So: resolve the start folder once, then check every `.mcp.json` from there up to `/`, reading through links. hookcheck flags a symlinked ancestor file (tested 05:05Z) but does not yet say it is a link.
+- So: resolve the start folder once, then check every `.mcp.json` from there up to `/`, reading through links. hookcheck flagged a symlinked ancestor file before this run (tested 16 Dec 05:04Z) and since fd1accf also labels it as a link and names the target.

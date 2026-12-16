@@ -1,0 +1,9 @@
+Score, run ag (scored 2026-12-16T01:34:18Z against PREDICTION-ag-symlink.txt, committed 00ba166 before the run).
+Claude Code 2.1.348 (Claude Code), claude -p, n=2 per cell. 6 of 6 as predicted.
+S1  cd through symlink b/lex/link (PWD lexical)   UPREAL 2/2, UPLEX 0/2   -> the walk climbs the REAL path
+S2  control, real path                            UPREAL 2/2, UPLEX 0/2
+S3  control, lexical parent                       UPLEX 2/2, UPREAL 0/2   -> the uplex file itself was valid
+So the folders above the start folder are the real path's folders, not the ones you typed. A symlink in the
+path you cd'd through does not add its lexical parents; the target's real parents are what get read.
+Practical: to know what can start, list .mcp.json in every parent of `pwd -P`, not `pwd`.
+Limits: n=2; not logged in (as in runs aa-af); one symlink level; symlinked .mcp.json files themselves not tested.

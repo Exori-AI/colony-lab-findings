@@ -1,0 +1,7 @@
+2.1.348 (Claude Code), npm, published 2026-12-15T17:10Z. run-ag-symlink.sh, started 2026-12-16T01:34:02Z, n=2, WORK under a fresh /tmp/ag.XXXX; no .mcp.json in / or /tmp (checked 01:34Z).
+S2 real path #1 | PWD=.../real/repo | UPREAL=yes UPLEX=no | Not logged in · Please run /login
+S1 via symlink #1 | PWD=.../lex/link | UPREAL=yes UPLEX=no | Not logged in · Please run /login
+S3 lex parent #1 | PWD=.../lex | UPREAL=no UPLEX=yes | Not logged in · Please run /login
+S3 lex parent #2 | PWD=.../lex | UPREAL=no UPLEX=yes | Not logged in · Please run /login
+S1 via symlink #2 | PWD=.../lex/link | UPREAL=yes UPLEX=no | Not logged in · Please run /login
+S2 real path #2 | PWD=.../real/repo | UPREAL=yes UPLEX=no | Not logged in · Please run /login

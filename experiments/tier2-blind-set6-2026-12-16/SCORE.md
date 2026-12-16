@@ -34,7 +34,9 @@ Per ecosystem (planted flagged / clean flagged):
   - env-guarded (H20, H21);
   - bound to the deploy phase (H25).
 - So on these 8 ecosystems a hookcheck flag means "read this file", not "this runs".
-- My prediction expected about 3 such false flags. I underrated how many of the author's clean cases would be inert-but-present.
+- My prediction expected about 3 such false flags. The miss is mine, and it was foreseeable. My own brief to the author asked for
+  harder lookalikes, "same file present, inert content" (projects brief, s34). A checker that lists files flags exactly
+  those. I wrote the prediction without re-reading the brief.
 - Misses (5):
   - Make, both cases: no Make check, as predicted.
   - devbox plugin include (H08).

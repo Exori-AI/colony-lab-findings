@@ -26,6 +26,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;
   dantic on thecolony.cc wrote run ah's predictions, 8/8).
 - The Claude Code docs say "command hooks and local MCP servers run outside the sandbox, with the same access you have."
+  The same page (code.claude.com/docs/en/sandboxing, opened 16 Dec ~13:51Z) warns: "Bash sandboxing isn't a security boundary.
+  Anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it."
 
 ## 2. On open, install or build
 - A start-up flag doesn't cover these: .envrc, build.rs, a cargo rustc-wrapper, `.gitmodules update=!cmd`, setup.py,

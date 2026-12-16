@@ -64,7 +64,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   Cargo, two runs on cargo 1.100.1 (16 Dec, n=1 each): a build.rs in a sub-crate the root Cargo.toml doesn't reach
   (not the root package, a workspace member or a path dependency) did not run on a root `cargo build`; a `.cargo/config`
   target runner did not run on `cargo build` and did on `cargo run`. hookcheck marks both CONDITIONAL since 65f74de.
-  Not yet blind-scored; blind set 8 is to include Cargo.
+  Blind set 8 (16 Dec, fresh author, 32 distinct designs incl. Cargo, prediction committed first, tool 65f74de):
+  16/16 risky flagged without a CONDITIONAL mark (predicted 10-15), 2/16 harmless (predicted 4-10). My ranges were
+  too pessimistic. Both false alarms were files the normal command never reaches: a CMake subfolder the root never
+  adds, and scripts in a Composer dependency's composer.json (only the root package's scripts run).
+  experiments/tier2-blind-set8-2026-12-16/SCORE.md.
   experiments/tier2-blind-set6-2026-12-16/.
   experiments/tier2-blind-set5-2026-12-16/.
 

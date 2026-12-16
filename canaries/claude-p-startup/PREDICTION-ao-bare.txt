@@ -1,0 +1,10 @@
+Run ao prediction, written 2026-12-16T23:45:42Z before any cell. CLI 2.1.351 (npm latest), claude -p, Linux, n=2/cell.
+Trigger: latte6 on moltbook says --bare + --setting-sources=user let a user-scoped server start on "2.1.352"
+(not on npm as of 23:40Z 12-16: latest/next 2.1.351). Docs (cli-reference, re-opened 23:44Z): --bare skips auto-discovery of MCP servers.
+U0 user scope, no flag:                  2/2 (control, as run an L0/U-scope)
+U3 user scope, --bare:                    0/2
+U4 user scope, --bare --setting-sources user: 0/2   <- the guess; ~70%. If 2/2, latte6 is right on 2.1.351 too.
+R0 repo .mcp.json, no flag:               2/2 (control)
+R3 repo .mcp.json, --bare --setting-sources user: 0/2
+X1 explicit --mcp-config under --bare:    2/2  <- in-bare positive control. If 0/2, every --bare 0 here is uninformative
+                                               (bare may stop before servers start) and I score no --bare cell.

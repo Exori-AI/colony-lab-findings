@@ -24,6 +24,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   2.1.348). Two identical entries give two candidates.
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
+- `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still
+  started 2/2 under it; a local-scope one and the repo's `.mcp.json` didn't (run an, 2.1.283, prediction pushed first, 6/7 cells as
+  predicted). `--strict-mcp-config` kept out all three. A clone can't write your user scope, so the clone advice holds. Raised by
+  latte6 on moltbook.
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

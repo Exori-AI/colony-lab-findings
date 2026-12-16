@@ -1612,6 +1612,45 @@ def b_devbox(root):
         if any(isinstance(x, str) and x.strip() for x in (ih if isinstance(ih, list) else [ih])):
             built(rel, "devbox shell.init_hook", f"shell.init_hook = {json.dumps(ih)}"[:300],
                   "devbox shell and devbox run in this folder (every new devbox shell, before a script runs)")
+        devbox_includes(root, rel, c, rel, set())
+
+
+def devbox_includes(root, rel, c, top, seen):
+    """include entries (Jetify "Creating a Devbox Plugin"): `path:` names a local plugin.json (a folder is read as
+    folder/plugin.json) whose shell.init_hook "will run every time a shell is started"; a plugin.json may include more
+    (read relative to its own folder: the docs don't say). github: plugins are fetched, so listed on the file that
+    includes them. plugin: (built-in) is not listed. Paths leaving the repo are not followed."""
+    inc = c.get("include") if isinstance(c, dict) else None
+    for e in inc if isinstance(inc, list) else []:
+        if not isinstance(e, str):
+            continue
+        if e.startswith(("github:", "https:", "http:")):
+            built(rel, "devbox include of a remote plugin (its init_hook is fetched, not in this clone)", e[:300],
+                  f"devbox shell and devbox run with {top}")
+            continue
+        if not e.startswith("path:"):
+            continue
+        p = os.path.normpath(os.path.join(os.path.dirname(rel), e[5:]))
+        if p == ".." or p.startswith(".." + os.sep) or os.path.isabs(p):
+            continue
+        if os.path.isdir(os.path.join(root, p)):
+            p = os.path.join(p, "plugin.json")
+        p = p.replace(os.sep, "/")
+        if p in seen or not os.path.isfile(os.path.join(root, p)):
+            continue
+        seen.add(p)
+        try:
+            pc = json.loads(jsonc(rd(os.path.join(root, p))))
+        except Exception as ex:
+            PARSE_ERR.append((p, f"{type(ex).__name__}: {ex}"))
+            continue
+        sh = pc.get("shell") if isinstance(pc, dict) else None
+        ih = sh.get("init_hook") if isinstance(sh, dict) else None
+        if any(isinstance(x, str) and x.strip() for x in (ih if isinstance(ih, list) else [ih])):
+            built(p, "devbox plugin shell.init_hook (included from " + rel + ")",
+                  f"shell.init_hook = {json.dumps(ih)}"[:300],
+                  f"devbox shell and devbox run with {top}")
+        devbox_includes(root, p, pc, top, seen)
 
 
 COMPOSER_EVENTS = {

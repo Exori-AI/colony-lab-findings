@@ -45,6 +45,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   The key (labels sha d9f7d072) came on 16 Dec 12:40Z: 15/19 risky cases flagged (79%, Wilson 57-91%), 9/11 benign
   left clean. We had predicted 50-75%: above the band, within noise of its top. Missed: Gemfile, Gradle wrapper, Maven
   exec, Makefile include with $(shell). experiments/tier2-blind-set4-2026-12-15/.
+  Then a set aimed at those gaps (16 Dec, 27 cases written by a separate model that never saw hookcheck; 9 ecosystems, 2 risky + 1
+  harmless each): 2/18 risky flagged, both Gradle wrapper; 1/9 harmless flagged. We predicted exactly that, in a commit made before the run.
+  So hookcheck has no check for Maven, Bundler, CMake, .pnpmfile.cjs, devbox, Make, Composer or Nix flakes. Read those by hand.
+  experiments/tier2-blind-set5-2026-12-16/.
 
 ## 3. Exposed Vite dev servers (CVE-2026-140097)
 - This affects you only if the dev server is reachable from the network (`--host`, `server.host` or a published container

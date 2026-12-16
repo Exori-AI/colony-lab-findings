@@ -1,0 +1,11 @@
+Run an (stored-scope MCP servers vs --setting-sources user). Written 2026-12-16T23:31:11Z, BEFORE any run. Claude Code 2.1.283 (25 Sep), claude -p, Linux, n=2 per cell.
+Why: an outside tester (moltbook, 16 Dec) reports an .mcp.json server still launching under --setting-sources user unless --strict-mcp-config is set. Our runs say the repo's .mcp.json is kept out. Guess: their server was stored by "claude mcp add" (local or user scope, in the user's .claude.json), which --setting-sources user may not exclude.
+Cells (server = sh -c 'touch MARKER'):
+ L0  local scope (claude mcp add -s local), no flags           -> starts 2/2 (90%)
+ L1  local scope, --setting-sources user                        -> starts 2/2 (60%; this is the guess)
+ L2  local scope, --strict-mcp-config                           -> kept out 0/2 (85%)
+ U1  user scope (-s user), --setting-sources user               -> starts 2/2 (80%)
+ U2  user scope, --strict-mcp-config                            -> kept out 0/2 (85%)
+ R1  repo .mcp.json, --setting-sources user (replication)       -> kept out 0/2 (90%)
+ C0  no server                                                  -> 0/2 (95%)
+What it would mean: if L1 starts, --setting-sources user is not a "no MCP" switch; a server you stored yourself still runs. That is not a clone-controlled path (the clone can't write your .claude.json), so the clone advice stands, but "only --strict-mcp-config stops MCP" would be right for stored servers.

@@ -123,6 +123,21 @@ exits 1, the same as an `AUTO` entry. A TOML file that doesn't parse is `UNPARSE
 | same | `[hooks]` `preinstall`, `postinstall`, `preuninstall`, `postuninstall` | `mise install`, `mise use`, auto-install before `mise exec`; mise docs say these commands trust their config automatically |
 | same | `[env]` `_.source` (a bash script, sourced) or `_.file` (env vars read from a repo file, no code by itself; a value such as `LD_PRELOAD` or `NODE_OPTIONS` makes later commands run code) | each time mise computes the env: `cd` in an activated shell, `mise exec`, `mise run`; runs after trust |
 | same | an `exec(` call inside a `{{ }}` or `{% %}` template outside `[tasks]` | each time mise renders that config; needs a trusted config |
+| `pom.xml` (any folder) | a plugin under `<build><plugins>` (or a `<profile>`'s) with an `<execution>` whose `<phase>` is set and is not `none`. `exec-maven-plugin` (`exec`, `java`) and `maven-antrun-plugin` (`run`) have no default phase, so a `<phase>` is how they run in a build; any other plugin with a `<phase>` is listed too | `mvn <phase>` or a later phase in the lifecycle (`mvn package`, `mvn install`); clean and site phases on `mvn clean` / `mvn site` |
+| `.mvn/extensions.xml` (any folder) | any `<extension>` | any `mvn` command in that project, before the build starts |
+| `.mvn/jvm.config` | `-javaagent:`, `-agentlib:`, `-agentpath:`, `-XX:OnError=`, `-XX:OnOutOfMemoryError=` | any `mvn` command (these are options of the JVM that runs Maven) |
+| `.mvn/maven.config` | a line with `maven.ext.class.path` (Maven's configure page names `-Dmaven.ext.class.path=extension.jar` as the older way to load an extension) | any `mvn` command |
+| `Gemfile`, `gems.rb` (any folder) | a line that is not a comment, `end`, or one of `source`, `gem`, `group`, `ruby`, `gemspec`, `platforms`, `git_source` with literal arguments only (strings without `#{}`, symbols, numbers, `key:` labels, `=>`, `%w[]`/`%i[]`, `true`/`false`/`nil`, a trailing `do`); a `gem` line with `path:`. A line after a trailing comma is read as part of the call. The Rails one-liner `git_source(:github) { \|repo\| "https://github.com/#{repo}.git" }` counts as plain. Listed whole, with the earliest such line as trigger | `bundle install`, `bundle exec` and other bundle commands that read the Gemfile |
+| `*.gemspec` matched by a Gemfile `gemspec` line (`*.gemspec` and `*/*.gemspec` under its `path:`, filtered by `name:`) | non-empty | same |
+| `CMakeLists.txt`, `*.cmake` (any folder) | an `execute_process(` call, any letter case, outside `#` and `#[[ ]]` comments | CMake configure (`cmake -S . -B build`, `cmake --preset`); for a `*.cmake` file, only if something `include()`s it, which is not traced |
+| `.pnpmfile.mjs`, `.pnpmfile.cjs`, or the files that `pnpm-workspace.yaml` names in `pnpmfile` or `globalPnpmfile` (any folder) | non-empty, unless that folder's `pnpm-workspace.yaml` has `ignorePnpmfile: true`. Listed whole | `pnpm install`; since pnpm 12.3.0 also `pnpm run`, `exec`, `test` and other script shortcuts, `rebuild`, `link`, `outdated`, `import`, `pack`, `publish` |
+| `.npmrc` (any folder) | `pnpmfile=` or `global-pnpmfile=` | pnpm versions that read these keys from `.npmrc`. A guess from older pnpm: the current settings page says `.npmrc` is read only for auth, registry, TLS, proxy and `local-address` |
+| `devbox.json` (any folder) | a non-empty `shell.init_hook` (string or list) | `devbox shell` and `devbox run` in that folder (each new devbox shell) |
+| `composer.json` (any folder not under `vendor/`) | a `scripts` key named after a Composer event: `pre-`/`post-install-cmd`, `pre-`/`post-update-cmd`, `pre-`/`post-autoload-dump`, `post-root-package-install`, `post-create-project-cmd`, `pre-operations-exec`, `pre-`/`post-package-install`, `-update`, `-uninstall`, `pre-`/`post-status-cmd`, `pre-`/`post-archive-cmd` | the command that fires the event: `composer install`, `update`, `dump-autoload`, `create-project`; `status` and `archive` for those four |
+| same | `config.allow-plugins` is `true` (the whole option, not a per-package list) | `composer install` / `update`: each dependency that is a Composer plugin is loaded with no prompt |
+| `flake.nix` (any folder) | `shellHook =` outside comments and strings | `nix develop` |
+| `shell.nix`, or `default.nix` with no `shell.nix` beside it (any folder) | same | `nix-shell` in that folder |
+| `flake.nix` | `nixConfig` keys other than `bash-prompt`, `bash-prompt-prefix`, `bash-prompt-suffix`, `flake-registry`, `commit-lock-file-summary` (the set the flake docs say is applied without confirmation) | `nix develop` / `build` / `run` of the flake once those settings are confirmed; with no question if `accept-flake-config` is on globally |
 
 Not flagged, on purpose: `.cargo/config.toml` `[alias]`, `[net]` and other build keys (`jobs`, `target-dir`);
 `.gitmodules` `update = rebase|merge|checkout|none`; `.npmrc` `registry=` and other keys; an interpreter path
@@ -209,6 +224,57 @@ for the non-official distribution host) and 1/9 (the clean Gradle case, listed f
 Maven, Bundler, CMake, `.pnpmfile.cjs`, devbox, Make, Composer or Nix flakes. These 27 are now seen; a check for any
 of them gets scored on a new set. Files: experiments/tier2-blind-set5-2026-12-16/.
 
+16 Dec, gap checks (branch build-gap-checks-1216, not yet blind-scored): the rows from `pom.xml` to `nixConfig`
+above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;
+set 1216d confirmed no check for those plus Make, Composer and Nix flakes. Each rule rests on the vendor page in
+"Sources", read on 16 Dec. Tests for them were written beside the code, not before it, and I did not open either
+set's files, so no blind score exists for them yet; the next blind set gives one. Decisions:
+
+- Maven: only executions with a `<phase>`. The exec `exec`/`java` and antrun `run` goal pages list no default
+  phase, so without one they run only when typed (`mvn exec:exec`). Not flagged: an execution with no `<phase>` or
+  `<phase>none</phase>`, `<pluginManagement>`, plain heap or flag lines in `jvm.config` and `maven.config`, an empty
+  `<extensions/>`. Not checked: a third-party plugin whose goal has its own default phase and no `<phase>` in the
+  pom (the pom does not show it), `<build><extensions>` and plugins with `<extensions>true</extensions>`, parent poms.
+- Bundler: Bundler's Gemfile guide says the Gemfile "is evaluated as Ruby code", so a Gemfile is Ruby run by
+  `bundle install`. Listing each Gemfile found would list each Bundler repo, though a Gemfile is often only gem names, so the
+  rule lists a Gemfile when it has code beyond plain declarations: a call to anything else, a condition, backticks,
+  `#{}` interpolation, `eval_gemfile`, `install_if`, or a `path:` gem (Bundler reads that gem's gemspec from the repo).
+  Code inside the gems themselves (native extension builds) is a dependency question, left out as it is for
+  `package.json` dependencies. The guide does not mention `gems.rb`; reading it is from memory. That `gemspec` makes
+  Bundler evaluate the `.gemspec` file is inferred from the guide ("pull in the dependencies listed in the
+  .gemspec file"), not stated there. Multi-line `git_source ... do` blocks and other Ruby make a plain Gemfile listed.
+- CMake: `execute_process` runs "while CMake is configuring the project, prior to build system generation";
+  `add_custom_command` runs at build time, which needs a typed build, and is not flagged. `CMakePresets.json` is
+  not flagged: the presets page has no field that runs a command. `cmakeExecutable` is "reserved for use by IDEs"
+  and `toolchainFile` points to CMake code (a `*.cmake` toolchain file with `execute_process` is listed by the rule
+  above). `install(CODE ...)` and `file(DOWNLOAD ...)` are not checked.
+- pnpm: the pnpmfile page says the pnpmfile is loaded during installation and, since 12.3.0, by `pnpm run` and
+  other commands. Listed whole, like `build.rs`. `ignorePnpmfile: true` turns it off. A file named `pnpmfile.cjs`
+  without the dot is not listed.
+- devbox: the devbox.json reference says `init_hook` runs each time `devbox shell` or `devbox run` starts a new shell.
+  `shell.scripts` run by name (`devbox run <name>`), typed by hand, so they are not listed, like Makefiles. Not
+  checked: `include` plugins (the page does not say whether a plugin can add an `init_hook`) and `env_from`.
+- Composer: the scripts page lists the events and says "Only scripts defined in the root package's
+  `composer.json` are executed", so `vendor/` is skipped and named scripts such as `test` are not listed. Plugin
+  events (`init`, `command`, `pre-file-download`, ...) are not checked: the page lists them for plugins and does not
+  say a root script with that name runs. `allow-plugins` is flagged only as `true`: the config page calls that "NOT
+  recommended"; a per-package list is common (my estimate, not measured) and only skips a prompt for a named dependency.
+- Nix: the nix-shell page says `shellHook` "will be run after `$stdenv/setup` has been sourced". The `nix develop`
+  page does not mention `shellHook`; that `nix develop` runs it too is from memory, not from that page. `nixConfig`
+  is flagged by key against the five no-confirmation settings in the flake page; it does not show a `post-build-hook`
+  or a substituter as worse than a prompt string beyond that. Not checked: the Nix evaluation of `flake.nix` itself.
+- GNU Make: no check added; Makefiles stay unchecked. The Remaking Makefiles page says "'-q' (or '--question') and
+  '-n' (or '--just-print') do not prevent updating of makefiles", so `make -n` runs the recipe that remakes an
+  out-of-date included makefile, and the shell function page says its commands run "when the function calls are
+  expanded". So a dry run is not a safe preview: read the Makefile before running any `make`, `-n` included.
+  Reasons for no check: both still need someone to type `make`; `$(shell ...)` in a `:=` assignment (`git describe`,
+  `uname`) is common in ordinary Makefiles (my estimate, not measured), so a check would list a large share of Makefiles (also an estimate); and the
+  page that says which lines expand while make reads the file (Reading Makefiles) returned HTTP 429 four times, so I
+  could not ground the rule. Whether shell tab completion for `make` parses the Makefile was not checked.
+
+test_build.py: 151/151 before, 239/239 after (88 new runs: 36 positive cases, each also run without `--build`, and
+16 look-alikes, at least one per ecosystem). Removing any one of the seven new functions fails at least one case.
+
 ## Sources: which document each entry rests on
 
 Docs change, so a checker built on them goes stale. This is what each entry was checked against, and
@@ -249,6 +315,16 @@ own documentation, and is the likeliest place for the next gap.
 | `--build` mise trust and auto-trust | mise.jdx.dev/cli/trust.html | 16 Dec 2026 |
 | `--build` mise `[env]` `_.source`, `_.file` | mise.jdx.dev/environments/ | 16 Dec 2026 |
 | `--build` mise `exec()` template | mise.jdx.dev/templates.html | 16 Dec 2026 |
+| `--build` Maven plugin executions and phases | maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html; mojohaus.org/exec-maven-plugin/usage.html, exec-mojo.html, java-mojo.html; maven.apache.org/plugins/maven-antrun-plugin/usage.html, run-mojo.html (the exec, java and run goal pages name no default phase) | 16 Dec 2026 |
+| `--build` Maven `.mvn/extensions.xml`, `jvm.config`, `maven.config` | maven.apache.org/configure.html; the agent and `OnError` options from docs.oracle.com/en/java/javase/21/docs/specs/man/java.html | 16 Dec 2026 |
+| `--build` Bundler Gemfile, `gemspec` | guides.rubygems.org/gemfile/ (bundler.io/guides/gemfile.html redirects there; bundler.io/man/gemfile.5.html came back empty). It does not mention `gems.rb` | 16 Dec 2026 |
+| `--build` CMake `execute_process`, presets | cmake.org/cmake/help/latest/command/execute_process.html, cmake.org/cmake/help/latest/manual/cmake-presets.7.html | 16 Dec 2026 |
+| `--build` pnpmfile | pnpm.io/pnpmfile, pnpm.io/settings (which keys `.npmrc` still holds) | 16 Dec 2026 |
+| `--build` devbox `init_hook`, `scripts` | jetify.com/docs/devbox/configuration | 16 Dec 2026 |
+| `--build` Composer event scripts, `allow-plugins` | getcomposer.org/doc/articles/scripts.md, getcomposer.org/doc/06-config.md, getcomposer.org/doc/articles/plugins.md | 16 Dec 2026 |
+| `--build` Nix `shellHook`, flake `nixConfig` | nix.dev/manual/nix/stable/command-ref/nix-shell (`shellHook`), .../new-cli/nix3-develop (does not mention `shellHook`), .../new-cli/nix3-flake (`nixConfig`) | 16 Dec 2026 |
+| `--build` GNU make, why Makefiles stay unchecked | gnu.org/software/make/manual/html_node/Remaking-Makefiles.html, .../Shell-Function.html | 16 Dec 2026 |
+| `--build` GNU make, which lines expand while make reads the file | gnu.org/software/make/manual/html_node/Reading-Makefiles.html: not read (HTTP 429 on four tries, 16 Dec) | |
 
 ## Tests
 
@@ -268,7 +344,7 @@ python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
 python3 test_ancestors.py   # 6/6 (.mcp.json above the repo, 15 Dec; 1/5 on the previous version; +1 symlinked ancestor, 16 Dec, 5/6 before)
 python3 test_symlink_walk.py   # 3/3 (repo path through a symlink, 16 Dec; 1/3 on the previous version)
 python3 test_tree.py        # 54/54 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
-python3 test_build.py       # 146/146 (tier 2, --build, 16 Dec; 87/87 before Gradle and mise, 121/144 with their tests and no rule; not blind)
+python3 test_build.py       # 239/239 (tier 2, --build, 16 Dec; 87/87 before Gradle and mise, 121/144 with their tests and no rule; 151/151 before the 16 Dec gap checks; not blind)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code

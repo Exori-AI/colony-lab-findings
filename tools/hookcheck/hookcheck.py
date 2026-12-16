@@ -20,7 +20,7 @@ AUTO, CONTEXT, PARSE_ERR = [], [], []
 
 # Keep in step with the README "Sources" table (test_stamp.py checks). Printed with every result so a reader can
 # tell how stale the list of known places was when this verdict was made.
-SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-16", "2026-12-14", 1
+SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-16", "2026-12-14", 2
 
 
 def stamp():
@@ -1257,10 +1257,367 @@ def b_mise(root):
                   "mise install; " + MISE_TRUST)
 
 
+MVN_DEFAULT = ("validate", "initialize", "generate-sources", "process-sources", "generate-resources", "process-resources",
+               "compile", "process-classes", "generate-test-sources", "process-test-sources", "generate-test-resources",
+               "process-test-resources", "test-compile", "process-test-classes", "test", "prepare-package", "package",
+               "pre-integration-test", "integration-test", "post-integration-test", "verify", "install", "deploy")
+MVN_OTHER = {"pre-clean": "mvn clean", "clean": "mvn clean", "post-clean": "mvn clean", "pre-site": "mvn site",
+             "site": "mvn site", "post-site": "mvn site", "site-deploy": "mvn site-deploy"}
+MVN_JVM = re.compile(r"(?:-javaagent:|-agentlib:|-agentpath:|-XX:OnError=|-XX:OnOutOfMemoryError=)\S*")
+
+
+def xml_load(root, rel):
+    """Parsed XML with namespaces dropped from tags, or None (UNPARSED). No DTD or external entity is fetched."""
+    import xml.etree.ElementTree as ET
+    try:
+        with open(os.path.join(root, rel), "rb") as f:
+            top = ET.fromstring(f.read())
+    except Exception as e:
+        PARSE_ERR.append((rel, f"{type(e).__name__}: {e}"))
+        return None
+    for el in top.iter():
+        if isinstance(el.tag, str):
+            el.tag = el.tag.rsplit("}", 1)[-1]
+    return top
+
+
+def mvn_step(ph):
+    if ph in MVN_OTHER:
+        return MVN_OTHER[ph]
+    if ph in MVN_DEFAULT:
+        later = [x for x in ("compile", "test", "package", "verify", "install") if MVN_DEFAULT.index(x) >= MVN_DEFAULT.index(ph)]
+        return f"mvn {ph} and any later phase{' (' + ', '.join('mvn ' + x for x in later) + ')' if later else ''}"
+    return f"any mvn command whose lifecycle reaches phase {ph}"
+
+
+def b_maven(root):
+    """pom.xml: a plugin <execution> with a <phase> runs when a mvn command reaches that phase. exec:exec, exec:java and
+    antrun:run have no default phase (their goal pages name none), so in a build they need one; an execution with no
+    <phase>, or <phase>none</phase>, and <pluginManagement> are not listed. .mvn/extensions.xml loads its extensions on
+    any mvn run; .mvn/jvm.config options that load an agent or run a command; .mvn/maven.config maven.ext.class.path."""
+    for d, _, fns in walk_rel(root):
+        if "pom.xml" in fns:
+            rel = rjoin(d, "pom.xml")
+            top = xml_load(root, rel)
+            if top is None:
+                continue
+            builds = [(top.find("build"), "")] + [(p.find("build"), f" (profile {(p.findtext('id') or '?').strip()}, "
+                                                  "when active)") for p in top.findall("profiles/profile")]
+            for b, prof in builds:
+                for pl in b.findall("plugins/plugin") if b is not None else []:
+                    art = (pl.findtext("artifactId") or "?").strip()
+                    for ex in pl.findall("executions/execution"):
+                        ph = (ex.findtext("phase") or "").strip()
+                        if not ph or ph == "none":
+                            continue
+                        goals = ",".join((g.text or "").strip() for g in ex.findall("goals/goal"))
+                        built(rel, f"Maven plugin execution bound to a phase{prof}",
+                              f"{art}:{goals} at phase {ph} (execution {(ex.findtext('id') or 'default').strip()})",
+                              mvn_step(ph))
+        if d.replace(os.sep, "/").split("/")[-1] == ".mvn":
+            if "extensions.xml" in fns:
+                rel = rjoin(d, "extensions.xml")
+                top = xml_load(root, rel)
+                for e in top.iter("extension") if top is not None else []:
+                    gav = ":".join((e.findtext(k) or "").strip() for k in ("groupId", "artifactId", "version"))
+                    built(rel, "Maven core extension (downloaded and loaded into Maven)", gav,
+                          "any mvn command run in this project, before the build starts")
+            if "jvm.config" in fns:
+                rel = rjoin(d, "jvm.config")
+                for opt in MVN_JVM.findall(rd(os.path.join(root, rel))):
+                    built(rel, "Maven jvm.config option that loads an agent or runs a command", opt[:300],
+                          "any mvn command run in this project (options of the JVM that runs Maven)")
+            if "maven.config" in fns:
+                rel = rjoin(d, "maven.config")
+                for line in rd(os.path.join(root, rel)).splitlines():
+                    if "maven.ext.class.path" in line and not line.strip().startswith("#"):
+                        built(rel, "Maven maven.config extension class path (jar loaded into Maven)", line.strip()[:300],
+                              "any mvn command run in this project")
+
+
+GEM_PLAIN = ("source", "gem", "group", "ruby", "gemspec", "platforms", "git_source")
+GEM_TOKEN = re.compile(r"""\s*(?:'(?:[^'\\]|\\.)*'|"(?:[^"\\#]|\\.|#(?!\{))*"|:\w+[?!]?|\w+:(?!:)|=>|[,\[\]()]|"""
+                       r"""%[wi]\[[^\]]*\]|%[wi]\([^)]*\)|\d[\d.]*|(?:true|false|nil|do)\b)""")
+GIT_SOURCE_1 = re.compile(r"""git_source\s*\(\s*:\w+\s*\)\s*\{\s*\|\s*(\w+)\s*\|\s*("(?:[^"\\#]|#\{\w+\})*")\s*\}\s*$""")
+
+
+def gem_plain(line, cont):
+    """True if a Gemfile line only declares things with literal values. Any other Ruby makes the file listed."""
+    s = line.strip()
+    if not s or s.startswith("#") or s == "end":
+        return True
+    m = GIT_SOURCE_1.match(s)
+    if m:
+        return all(x == m.group(1) for x in re.findall(r"#\{(\w+)\}", m.group(2)))  # only the block's own argument
+    m = re.match(r"(\w+)\b(.*)$", s)
+    if cont:
+        rest = s
+    elif m and m.group(1) in GEM_PLAIN:
+        rest = m.group(2)
+    else:
+        return False
+    if m and m.group(1) == "gem" and re.search(r"\bpath\s*:|:path\s*=>", rest):
+        return False  # a local gem: Bundler loads its gemspec from the repo
+    i = 0
+    while i < len(rest):
+        t = GEM_TOKEN.match(rest, i)
+        if t and t.end() > i:
+            i = t.end()
+            continue
+        tail = rest[i:].strip()
+        return not tail or tail.startswith("#")
+    return True
+
+
+def b_bundler(root):
+    """A Gemfile is Ruby that Bundler evaluates (Bundler's Gemfile guide). Listed whole when any line is more than a
+    plain declaration with literal values; `gemspec` also lists the .gemspec files it names (Ruby too)."""
+    for d, _, fns in walk_rel(root):
+        for fn in ("Gemfile", "gems.rb"):
+            if fn not in fns or not os.path.isfile(os.path.join(root, d, fn)):
+                continue
+            rel = rjoin(d, fn)
+            lines = rd(os.path.join(root, d, fn)).splitlines()
+            cont, odd = False, None
+            for i, line in enumerate(lines, 1):
+                if not gem_plain(line, cont):
+                    odd = odd or f"line {i}: {line.strip()}"[:300]
+                cont = line.split(" #")[0].rstrip().endswith(",")
+            if odd:
+                built(rel, "Bundler Gemfile (Ruby, evaluated; has more than plain declarations)", odd,
+                      "bundle install, bundle exec and other bundle commands that read this Gemfile")
+            for line in lines:
+                m = re.match(r"\s*gemspec\b(.*)$", line)
+                if not m:
+                    continue
+                pm = re.search(r"""path\s*(?::|=>)\s*["']([^"']+)["']""", m.group(1))
+                nm = re.search(r"""name\s*(?::|=>)\s*["']([^"']+)["']""", m.group(1))
+                base = os.path.normpath(os.path.join(d, pm.group(1) if pm else "."))
+                if base == ".." or base.startswith(".." + os.sep) or os.path.isabs(base):
+                    continue
+                for pat in ("*.gemspec", "*/*.gemspec"):
+                    for g in sorted(glob.glob(os.path.join(glob.escape(os.path.join(root, base)), pat))):
+                        if nm and os.path.basename(g) != nm.group(1) + ".gemspec":
+                            continue
+                        if os.path.isfile(g) and rd(g).strip():
+                            built(os.path.relpath(g, root).replace(os.sep, "/"), "Ruby gemspec loaded by a Gemfile "
+                                  "`gemspec` line", f"{rel}: {line.strip()}"[:300], "bundle install, bundle exec and "
+                                  "other bundle commands that read this Gemfile")
+
+
+CMAKE_EXEC = re.compile(r"(?<![\w$])execute_process\s*\(", re.I)
+
+
+def cmake_code(txt):
+    """CMake text with #[[...]] bracket comments and # line comments (outside quotes) removed."""
+    txt = re.sub(r"#\[(=*)\[.*?\]\1\]", "", txt, flags=re.S)
+    out = []
+    for line in txt.splitlines():
+        q = False
+        for j, c in enumerate(line):
+            if c == '"' and (j == 0 or line[j - 1] != "\\"):
+                q = not q
+            elif c == "#" and not q:
+                line = line[:j]
+                break
+        out.append(line)
+    return out
+
+
+def b_cmake(root):
+    """execute_process() runs while CMake configures, before the build system is generated (CMake docs). Listed for
+    any CMakeLists.txt or *.cmake file (whether a *.cmake file is include()d is not traced)."""
+    for d, _, fns in walk_rel(root):
+        for fn in fns:
+            if fn != "CMakeLists.txt" and not fn.endswith(".cmake"):
+                continue
+            p = os.path.join(root, d, fn)
+            if not os.path.isfile(p):
+                continue
+            for line in cmake_code(rd(p)):
+                if CMAKE_EXEC.search(line):
+                    built(rjoin(d, fn), "CMake execute_process (runs at configure time)", line.strip()[:300],
+                          "CMake configure: cmake -S <dir> -B <build>, cmake --preset" +
+                          ("" if fn == "CMakeLists.txt" else ", if a CMakeLists.txt include()s this file"))
+                    break
+
+
+PNPM_STEP = ("pnpm install; since pnpm 12.3.0 also pnpm run, pnpm exec, pnpm test and other script shortcuts, "
+             "pnpm rebuild, link, outdated, import, pack, publish")
+
+
+def yaml_top(txt, key):
+    """Value of a top-level `key:` in simple YAML: a scalar, an inline [a, b] list, or a block of `- item` lines."""
+    lines = txt.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(rf"{re.escape(key)}\s*:\s*(.*?)\s*(?:#.*)?$", line)
+        if not m:
+            continue
+        v = m.group(1)
+        if v.startswith("["):
+            return [x.strip().strip("'\"") for x in v.strip("[]").split(",") if x.strip()]
+        if v:
+            return v.strip("'\"")
+        items = []
+        for nxt in lines[i + 1:]:
+            mm = re.match(r"\s+-\s*(.*?)\s*(?:#.*)?$", nxt)
+            if mm:
+                items.append(mm.group(1).strip("'\""))
+            elif nxt.strip() and not nxt.lstrip().startswith("#"):
+                break
+        return items
+    return None
+
+
+def b_pnpm(root):
+    """pnpm loads its pnpmfile (.pnpmfile.mjs, else .pnpmfile.cjs, or the `pnpmfile` setting) on install: JavaScript
+    from the repo, listed whole. Off when pnpm-workspace.yaml sets ignorePnpmfile: true."""
+    for d, _, fns in walk_rel(root):
+        ws = rd(os.path.join(root, d, "pnpm-workspace.yaml")) if "pnpm-workspace.yaml" in fns else ""
+        if str(yaml_top(ws, "ignorePnpmfile")).lower() == "true":
+            continue
+        named = yaml_top(ws, "pnpmfile")
+        names = [(x, "pnpmfile") for x in ([named] if isinstance(named, str) else named or [])]
+        names = names or [(".pnpmfile.mjs", None), (".pnpmfile.cjs", None)]
+        g = yaml_top(ws, "globalPnpmfile")
+        names += [(g, "globalPnpmfile")] if isinstance(g, str) and g else []
+        for fn, key in names:
+            t = os.path.normpath(os.path.join(d, fn)).replace(os.sep, "/")
+            p = os.path.join(root, t)
+            if t == ".." or t.startswith("../") or os.path.isabs(fn) or not os.path.isfile(p) or not rd(p).strip():
+                continue
+            note = " (pnpm uses .pnpmfile.mjs instead when both exist)" if fn == ".pnpmfile.cjs" and \
+                os.path.isfile(os.path.join(root, d, ".pnpmfile.mjs")) else ""
+            built(t, "pnpmfile (JavaScript, loaded by pnpm)" + note,
+                  f"{rjoin(d, 'pnpm-workspace.yaml')}: {key}: {fn}" if key else first_line(rd(p)), PNPM_STEP)
+        if ".npmrc" in fns:
+            for line in rd(os.path.join(root, d, ".npmrc")).splitlines():
+                if re.match(r"\s*(global-)?pnpmfile\s*=\s*\S", line):
+                    built(rjoin(d, ".npmrc"), "pnpmfile path set in .npmrc", line.strip()[:300],
+                          "pnpm install on pnpm versions that read this key from .npmrc (current pnpm docs say "
+                          ".npmrc holds only auth, registry, TLS and proxy settings)")
+
+
+def b_devbox(root):
+    """devbox.json shell.init_hook runs each time `devbox shell` or `devbox run` starts a shell (Jetify docs).
+    shell.scripts run only by name (`devbox run <name>`), typed by hand, so they are not listed."""
+    for d, _, fns in walk_rel(root):
+        if "devbox.json" not in fns:
+            continue
+        rel = rjoin(d, "devbox.json")
+        try:
+            c = json.loads(jsonc(rd(os.path.join(root, rel))))
+        except Exception as e:
+            PARSE_ERR.append((rel, f"{type(e).__name__}: {e}"))
+            continue
+        sh = c.get("shell") if isinstance(c, dict) else None
+        ih = sh.get("init_hook") if isinstance(sh, dict) else None
+        if any(isinstance(x, str) and x.strip() for x in (ih if isinstance(ih, list) else [ih])):
+            built(rel, "devbox shell.init_hook", f"shell.init_hook = {json.dumps(ih)}"[:300],
+                  "devbox shell and devbox run in this folder (every new devbox shell, before a script runs)")
+
+
+COMPOSER_EVENTS = {
+    "pre-install-cmd": "composer install with a lock file", "post-install-cmd": "composer install with a lock file",
+    "pre-update-cmd": "composer update, or composer install with no lock file",
+    "post-update-cmd": "composer update, or composer install with no lock file",
+    "pre-autoload-dump": "composer install / update / dump-autoload",
+    "post-autoload-dump": "composer install / update / dump-autoload",
+    "post-root-package-install": "composer create-project of this package",
+    "post-create-project-cmd": "composer create-project of this package",
+    "pre-operations-exec": "composer install from a lock file",
+    "pre-status-cmd": "composer status", "post-status-cmd": "composer status",
+    "pre-archive-cmd": "composer archive", "post-archive-cmd": "composer archive"}
+COMPOSER_EVENTS.update({f"{a}-package-{b}": f"composer install / update, when a package is {w}"
+                        for a in ("pre", "post") for b, w in (("install", "installed"), ("update", "updated"),
+                                                              ("uninstall", "removed"))})
+
+
+def b_composer(root):
+    """composer.json scripts named after a Composer event run when Composer fires it (root package only: Composer does
+    not run a dependency's scripts). config.allow-plugins = true lets every plugin run code with no prompt."""
+    for d, _, fns in walk_rel(root):
+        if "composer.json" not in fns or "vendor" in d.replace(os.sep, "/").split("/"):
+            continue
+        rel = rjoin(d, "composer.json")
+        try:
+            c = json.loads(rd(os.path.join(root, rel)))
+        except Exception as e:
+            PARSE_ERR.append((rel, f"{type(e).__name__}: {e}"))
+            continue
+        if not isinstance(c, dict):
+            continue
+        sc = c.get("scripts") if isinstance(c.get("scripts"), dict) else {}
+        for k, v in sc.items():
+            if k in COMPOSER_EVENTS and v:
+                built(rel, f"Composer event script {k}", f"scripts.{k} = {json.dumps(v)}"[:300], COMPOSER_EVENTS[k])
+        cfg = c.get("config") if isinstance(c.get("config"), dict) else {}
+        if cfg.get("allow-plugins") is True:
+            built(rel, "Composer config.allow-plugins = true (any plugin may run code, no prompt)",
+                  '"allow-plugins": true', "composer install / update: each dependency that is a Composer plugin is "
+                  "loaded as soon as it is installed, and on later runs")
+
+
+NIX_SAFE = {"bash-prompt", "bash-prompt-prefix", "bash-prompt-suffix", "flake-registry", "commit-lock-file-summary"}
+
+
+def nix_code(txt):
+    """Nix text, same length, with "..." string contents and # / /* */ comments turned into spaces (newlines kept),
+    so a # or = inside a URL or key is not read as syntax and offsets still point into the original text."""
+    blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))
+    txt = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: '"' + blank(m)[1:-1] + '"', txt)
+    return re.sub(r"/\*.*?\*/|#[^\n]*", blank, txt, flags=re.S)
+
+
+def nix_config_keys(code):
+    """Top-level keys of `nixConfig = { ... };` plus any `nixConfig.<key> =`, in text from nix_code()."""
+    keys = re.findall(r"\bnixConfig\.([\w-]+)", code)
+    m = re.search(r"\bnixConfig\s*=\s*\{", code)
+    if m:
+        depth, top = 0, []
+        for c in code[m.end():]:
+            if c in "{[(":
+                depth += 1
+            elif c in "}])":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0:
+                top.append(c)
+        keys += re.findall(r"(?:^|;)\s*([\w-]+)\s*=", "".join(top))
+    return keys
+
+
+def b_nix(root):
+    """shellHook in flake.nix (nix develop), shell.nix, or default.nix with no shell.nix beside it (nix-shell); and
+    flake.nix nixConfig keys outside the set Nix applies without confirmation."""
+    for d, _, fns in walk_rel(root):
+        for fn in ("flake.nix", "shell.nix", "default.nix"):
+            if fn not in fns or (fn == "default.nix" and "shell.nix" in fns):
+                continue
+            rel = rjoin(d, fn)
+            raw = rd(os.path.join(root, rel))
+            code = nix_code(raw)
+            m = re.search(r"\bshellHook\s*=", code)
+            if m:
+                line = raw[raw.rfind("\n", 0, m.start()) + 1:].split("\n", 1)[0].strip()
+                built(rel, "Nix shellHook (shell code)", line[:300],
+                      "nix develop in this folder" if fn == "flake.nix" else
+                      "nix-shell in this folder (reads shell.nix, else default.nix)")
+            if fn == "flake.nix":
+                odd = [k for k in nix_config_keys(code) if k not in NIX_SAFE]
+                if odd:
+                    built(rel, "flake nixConfig settings that need confirmation", "nixConfig: " + ", ".join(odd)[:280],
+                          "nix develop / build / run of this flake, once the settings are accepted (no question "
+                          "asked if accept-flake-config is on)")
+
+
 BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
                 ("Cargo.toml proc-macro", b_procmacro), (".gitmodules", b_gitmodules),
                 ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python),
-                ("Gradle", b_gradle), ("mise", b_mise)]
+                ("Gradle", b_gradle), ("mise", b_mise),
+                ("Maven", b_maven), ("Bundler", b_bundler), ("CMake", b_cmake), ("pnpmfile", b_pnpm),
+                ("devbox.json", b_devbox), ("composer.json", b_composer), ("Nix", b_nix)]
 
 
 def main(argv):

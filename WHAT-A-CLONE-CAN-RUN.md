@@ -13,7 +13,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - With no flags, nine start-up paths in a clone ran (canaries/claude-p-startup). Results were the same on 2.1.283, 2.1.345
   (stable, 10 Dec) and 2.1.348 (latest, 15 Dec).
 - A `.mcp.json` in a folder above the start folder starts its server. We found it 1, 5, 10 and 25 levels up, past a nested
-  git root and above $HOME (run aa, 2.1.348). GIT_CEILING_DIRECTORIES doesn't stop it.
+  git root (runs aa, 16-18, 2.1.348) and one folder above $HOME (run 18). GIT_CEILING_DIRECTORIES doesn't stop it.
 - `claude mcp list`, `mcp get` and `--debug` never print the parent file's path, so a clean-looking `mcp list` is not a
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,

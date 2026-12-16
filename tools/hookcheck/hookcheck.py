@@ -893,10 +893,182 @@ def npm(root):
                 "compiles and links native code from the repo")
 
 
+# ---- Tier 2 (--build): files that run code on a normal build, install or enter step, not on agent open. ----
+# Off unless --build is given, so the tier-1 verdict and output are unchanged without it. Pattern-based, not blind-scored.
+BUILD = []
+try:
+    import tomllib
+except ImportError:  # Python < 3.11
+    tomllib = None
+
+
+def built(path, mech, trigger, step):
+    BUILD.append((path, mech, trigger, step))
+
+
+def toml(root, rel):
+    if tomllib is None:
+        PARSE_ERR.append((rel, "no tomllib (Python < 3.11); read it by hand"))
+        return None
+    try:
+        return tomllib.loads(rd(os.path.join(root, rel)))
+    except Exception as e:
+        PARSE_ERR.append((rel, f"{type(e).__name__}: {e}"))
+        return None
+
+
+def first_line(txt):
+    """First non-blank line, as the trigger to show for a file that runs whole."""
+    return next(x.strip() for x in txt.splitlines() if x.strip())[:300]
+
+
+def walk_rel(root):
+    for dp, dns, fns in os.walk(root):
+        dns[:] = sorted(x for x in dns if x not in SKIP_DIRS)
+        yield os.path.relpath(dp, root), dns, sorted(fns)
+
+
+def rjoin(d, fn):
+    return fn if d == "." else f"{d}/{fn}".replace(os.sep, "/")
+
+
+def b_envrc(root):
+    """direnv sources .envrc from the current folder or the nearest parent, once `direnv allow` was given."""
+    for d, _, fns in walk_rel(root):
+        if ".envrc" in fns and os.path.isfile(os.path.join(root, d, ".envrc")):
+            txt = rd(os.path.join(root, d, ".envrc"))
+            if txt.strip():  # an empty or whitespace-only .envrc runs nothing
+                built(rjoin(d, ".envrc"), "direnv .envrc (sourced by bash)", first_line(txt),
+                      "cd into this folder or below, if direnv is installed and the file is allowed")
+
+
+CARGO_BUILD_KEYS = ("rustc-wrapper", "rustc-workspace-wrapper", "rustc")
+
+
+def b_cargo(root):
+    """build.rs at a crate root (or package.build), and .cargo/config[.toml] keys that name a program to execute."""
+    for d, dns, fns in walk_rel(root):
+        if "Cargo.toml" in fns:
+            rel = rjoin(d, "Cargo.toml")
+            m = toml(root, rel)
+            pkg = m.get("package") if isinstance(m, dict) else None
+            if isinstance(pkg, dict):  # a virtual workspace manifest has no build script
+                b = pkg.get("build")
+                if isinstance(b, str):
+                    built(rjoin(d, b), "Cargo build script", f"{rel}: package.build = {json.dumps(b)}", "cargo build")
+                elif b is not False and os.path.isfile(os.path.join(root, d, "build.rs")):
+                    built(rjoin(d, "build.rs"), "Cargo build script",
+                          f"build.rs next to {rel} (no package.build = false)", "cargo build")
+        if d.replace(os.sep, "/").split("/")[-1] == ".cargo":
+            for fn in ("config.toml", "config"):
+                if fn not in fns:
+                    continue
+                rel = rjoin(d, fn)
+                c = toml(root, rel)
+                if not isinstance(c, dict):
+                    continue
+                bld = c.get("build") if isinstance(c.get("build"), dict) else {}
+                for k in CARGO_BUILD_KEYS:
+                    if bld.get(k):
+                        built(rel, f"cargo config build.{k}", f"build.{k} = {json.dumps(bld[k])}", "cargo build")
+                tgt = c.get("target") if isinstance(c.get("target"), dict) else {}
+                for t, v in tgt.items():
+                    if not isinstance(v, dict):
+                        continue
+                    if v.get("linker"):
+                        built(rel, "cargo config target linker", f"target.{t}.linker = {json.dumps(v['linker'])}",
+                              "cargo build (link step)")
+                    if v.get("runner"):
+                        built(rel, "cargo config target runner", f"target.{t}.runner = {json.dumps(v['runner'])}",
+                              "cargo run / cargo test / cargo bench (not cargo build)")
+
+
+def b_gitmodules(root):
+    p = os.path.join(root, ".gitmodules")
+    if not os.path.isfile(p):
+        return
+    sec = "?"
+    for line in rd(p).splitlines():
+        s = line.strip()
+        if s.startswith("["):
+            sec = s
+            continue
+        m = re.match(r"update\s*=\s*(.*)$", s, re.I)
+        if m:
+            v = m.group(1).strip().strip('"').strip()
+            if v.startswith("!"):
+                built(".gitmodules", f"submodule update command {sec}", s,
+                      "git submodule update, on old git only: git 2.47.3 refused it here "
+                      "(\"invalid value for 'submodule.<name>.update'\")")
+
+
+def b_python(root):
+    p = os.path.join(root, "setup.py")
+    if os.path.isfile(p):
+        txt = rd(p)
+        if txt.strip():
+            built("setup.py", "setuptools setup.py (executed as Python)", first_line(txt),
+                  "pip install / pip wheel / python -m build of this source tree")
+    if os.path.isfile(os.path.join(root, "pyproject.toml")):
+        d = toml(root, "pyproject.toml")
+        bs = d.get("build-system") if isinstance(d, dict) else None
+        if isinstance(bs, dict) and bs.get("backend-path"):
+            built("pyproject.toml", "in-tree PEP 517 build backend",
+                  f"backend-path = {json.dumps(bs['backend-path'])}, build-backend = {json.dumps(bs.get('build-backend'))}",
+                  "pip install / pip wheel / python -m build of this source tree")
+
+
+NPMRC = re.compile(r"^\s*(node[-_]options|script[-_]shell)\s*=\s*(.*?)\s*$", re.I)
+
+
+def b_npmrc(root):
+    """package.json install scripts are tier 1 (always on); .npmrc settings that change what npm runs are here."""
+    p = os.path.join(root, ".npmrc")
+    if os.path.isfile(p):
+        for line in rd(p).splitlines():
+            m = NPMRC.match(line)
+            if m and m.group(2).strip('"\''):
+                k = m.group(1).lower().replace("_", "-")
+                built(".npmrc", f"npm config {k}", line.strip()[:300],
+                      "npm install / npm run (every script npm starts)" if k == "node-options"
+                      else "npm run and install lifecycle scripts (the shell they run in)")
+
+
+PYINTERP = re.compile(r'"(python\.(?:defaultInterpreterPath|pythonPath))"\s*:\s*"((?:[^"\\]|\\.)*)"')
+
+
+def in_repo(root, v):
+    if re.match(r"\$\{workspace(Folder|Root)(:[^}]*)?\}", v):
+        return True
+    if v.startswith(("~", "$")) or re.match(r"[A-Za-z]:[\\/]", v) or ("/" not in v and "\\" not in v):
+        return False  # home, env var, or a bare name looked up on PATH
+    top = os.path.realpath(root)
+    real = os.path.realpath(v if os.path.isabs(v) else os.path.join(top, v))
+    return os.path.commonpath([top, real]) == top
+
+
+def b_vscode_python(root):
+    files = [".vscode/settings.json"] + sorted(f for f in os.listdir(root) if f.endswith(".code-workspace"))
+    for rel in files:
+        p = os.path.join(root, rel)
+        if os.path.isfile(p):
+            for k, v in PYINTERP.findall(jsonc(rd(p))):  # comments stripped, so a commented-out line is not a hit
+                if in_repo(root, v):
+                    built(rel, f"VS Code {k} inside the repo", f'"{k}": "{v}"',
+                          "VS Code Python extension start (it runs that interpreter)")
+
+
+BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo), (".gitmodules", b_gitmodules),
+                ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python)]
+
+
 def main(argv):
+    build = "--build" in argv[1:]
+    argv = [a for a in argv if a != "--build"]
     if len(argv) != 2 or argv[1] in ("-h", "--help"):
         print(__doc__.strip())
-        print("\nusage: hookcheck.py <repo dir>")
+        print("\nusage: hookcheck.py [--build] <repo dir>")
+        print("  --build  also list files that run code on a build, install or folder-enter step (tier 2, see README)")
         return 0 if len(argv) == 2 else 64
     root = argv[1]
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
@@ -925,6 +1097,8 @@ def main(argv):
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),
                (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root)),
                ("symlinks", lambda: links(root))]
+    if build:
+        checks += [(rel, lambda fn=fn: fn(root)) for rel, fn in BUILD_CHECKS]
     for rel, fn in checks:
         try:
             fn()
@@ -934,10 +1108,15 @@ def main(argv):
         print(f"AUTO  {path}  {where}\n      {what}")
     for path, where, what in CONTEXT:
         print(f"CONTEXT  {path}  {where}\n      {what}")
+    for path, mech, trig, step in BUILD:
+        print(f"BUILD  {path}  {mech}\n      trigger: {trig}\n      runs on: {step}")
     for path, err in PARSE_ERR:
         print(f"UNPARSED  {path}  {err}")
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
           f"{len(PARSE_ERR)} unparsed, in {os.path.abspath(root)}. Nothing was executed.")
+    if build:
+        print(f"hookcheck --build: {len(BUILD)} build/install/enter entries. Pattern-based; Makefiles and scripts "
+              "run by hand are not checked.")
     print(scanned_commit(root))
     ts = tree_state(root)
     for line in ts:
@@ -946,7 +1125,7 @@ def main(argv):
     for path, where, what in dict.fromkeys(KNOWN_HITS):
         print(f"KNOWN-BAD  {path}  ({where})  {'blob id matches' if where in ('HEAD', 'index', 'untracked', 'objects') else 'matches'} {what}")
     print(stamp())
-    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS else (3 if partial else 0))
+    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS or BUILD else (3 if partial else 0))
 
 
 if __name__ == "__main__":

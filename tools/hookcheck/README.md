@@ -271,6 +271,10 @@ present]` when a composer.lock sits beside its composer.json and `config.lock` i
 "with a lock file present", update events on update or on install with no lock. test_conditional_composer_lock.py
 (7 cases) came first (5/7 before the code). Not run against real Composer. Set 7 was scored on the tool before this
 change; this mark is scored only on a later blind set.
+After set 8 (16 Dec): when a composer.json sits at the repo root, event scripts in any other composer.json get
+`[CONDITIONAL: only when Composer runs in that folder; ...]`. scripts.md: "Only scripts defined in the root package's
+`composer.json` are executed." test_conditional_composer_nonroot.py (5 cases) came first (3/5 before the code).
+Not run against real Composer; scored only on a later blind set. Same for the CMake add_subdirectory mark above.
 
 Cargo, same day, from two runs of mine on cargo 1.100.1 (n=1 each), not from a blind case: a `build.rs` in a sub-crate
 that the root Cargo.toml doesn't reach (not the root package, a workspace member or a path dependency) did not run on a

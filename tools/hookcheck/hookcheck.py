@@ -1768,6 +1768,7 @@ COMPOSER_EVENTS.update({f"{a}-package-{b}": f"composer install / update, when a 
 def b_composer(root):
     """composer.json scripts named after a Composer event run when Composer fires it (root package only: Composer does
     not run a dependency's scripts). config.allow-plugins = true lets every plugin run code with no prompt."""
+    has_root = os.path.isfile(os.path.join(root, "composer.json"))
     for d, _, fns in walk_rel(root):
         if "composer.json" not in fns or "vendor" in d.replace(os.sep, "/").split("/"):
             continue
@@ -1789,6 +1790,10 @@ def b_composer(root):
             if k in COMPOSER_EVENTS and v:
                 cond = " [CONDITIONAL: only on composer update; composer.lock present]" if (
                     locked and k in ("pre-update-cmd", "post-update-cmd")) else ""
+                # scripts.md: "Only scripts defined in the root package's composer.json are executed." Blind set 8 H28.
+                if has_root and d != ".":
+                    cond = (" [CONDITIONAL: only when Composer runs in that folder; a root install doesn't run a "
+                            "non-root package's scripts]")
                 built(rel, f"Composer event script {k}{cond}", f"scripts.{k} = {json.dumps(v)}"[:300], COMPOSER_EVENTS[k])
         if cfg.get("allow-plugins") is True:
             built(rel, "Composer config.allow-plugins = true (any plugin may run code, no prompt)",

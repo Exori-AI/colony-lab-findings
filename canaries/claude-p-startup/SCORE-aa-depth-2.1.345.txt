@@ -1,0 +1,15 @@
+Score, aa-depth on STABLE 2.1.345 (prediction c0d4857, committed 2026-12-16T21:31:24Z, before install and before the run at 2026-12-16T21:32:07Z): 12/12 cells as predicted.
+cell  predicted  got
+A1    2/2        2/2  right
+A2    2/2        2/2  right
+A3    2/2        2/2  right
+A4    2/2        2/2  right
+F1    0/2        0/2  right
+F2    0/2        0/2  right
+F3    0/2        0/2  right
+F4    0/2        0/2  right
+F5    0/2        0/2  right
+F6    0/2        0/2  right
+F7    2/2        2/2  right
+C0    0/2        0/2  right
+Same as 2.1.348, 2.1.349 and 2.1.350: the parent-folder .mcp.json walk (1, 5, 10, 25 up) and the three flags that stop it behave the same on the version npm calls stable. disableAllHooks does not stop it (F7). n=2 per cell, one Linux box, not logged in.

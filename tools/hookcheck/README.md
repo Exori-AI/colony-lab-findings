@@ -253,7 +253,9 @@ is listed under its own path, following nested includes inside the repo (relativ
 don't say). `github:` includes are listed on the including file, since the hook is fetched. test_devbox_include.py
 (10 cases) came first. Composer plugins: a `composer-plugin` package in a `path` repository that the root requires
 is listed under its composer.json. It's CONDITIONAL unless allow-plugins lets it load, because since 2.2.0 the default
-`{}` "does not allow any plugins to be loaded" and Composer asks interactively. A matching `false` drops it.
+`{}` "does not allow any plugins to be loaded". Composer's PluginManager::isPluginAllowed (main, read 16 Dec) takes the
+first matching allow-plugins rule; with none it prompts if interactive, else throws PluginBlockedException. A matching
+`false` drops the entry.
 test_composer_plugin.py (10 cases) came first. The set 6 key called H32's plugin automatic; on Composer 2.2+ it is
 not (it asks), so that "miss" was partly a key error. I didn't run Composer to check.
 

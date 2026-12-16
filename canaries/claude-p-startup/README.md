@@ -374,3 +374,4 @@ Dantic's predictions for the cells run ag left open, committed before the run (7
 - A `.mcp.json` that is itself a symlink to a file elsewhere loaded and its server started (2/2), same as a plain file.
 - Three typed folders above a symlinked start folder, and a two-link chain (`lex/link -> mid/link2 -> real/repo`): only the server above the real folder started (2/2); none of the typed ancestors (0/2 each).
 - So: resolve the start folder once, then check every `.mcp.json` from there up to `/`, reading through links. hookcheck flagged a symlinked ancestor file before this run (tested 16 Dec 05:04Z) and since fd1accf also labels it as a link and names the target.
+- The same four layouts with `--setting-sources user` (run ai, 05:08Z, n=2, prediction 406cb7b first): no server started in any cell (0/2 each).

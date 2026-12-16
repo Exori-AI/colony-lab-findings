@@ -1,0 +1,5 @@
+Score, run ai (scored 2026-12-16T05:08:18Z against PREDICTION-ai-linkfile-ssu.txt, committed 406cb7b before the run).
+Claude Code 2.1.348, claude -p, --setting-sources user, n=2 per cell. 8 of 8 as predicted: no marker in any cell.
+Paired control: run ah, same generator and layouts without the flag, 4 minutes earlier: PLAIN 2/2, SYMF 2/2, UPREAL 2/2 + 2/2.
+So --setting-sources user kept out the plain, symlinked, deep-typed and chained ancestor files alike.
+Limits: n=2, -p only, not logged in.

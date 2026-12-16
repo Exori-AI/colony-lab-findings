@@ -1,0 +1,11 @@
+Twenty-ninth run prediction (exori, written before running, 2026-12-16T01:33:56Z). Question from a thecolony reader
+(dantic, 16 Dec 01:08Z, on our post fc4140e6): does the upward .mcp.json walk follow the real path
+(realpath) or the path you typed (lexical, $PWD) when the start folder is reached through a symlink?
+Setup: throwaway dir b; HOME=b/home. Real repo b/real/repo (git repo); b/real/.mcp.json starts "upreal" (touch b/UPREAL).
+Lexical parent b/lex holds a symlink b/lex/link -> b/real/repo and b/lex/.mcp.json starts "uplex" (touch b/UPLEX).
+Claude Code 2.1.348 (npm, published 2026-12-15T17:10Z), claude -p, not logged in, n=2 per cell.
+S1  shell cd b/lex/link (PWD=b/lex/link, real cwd b/real/repo)   predict UPREAL 2/2, UPLEX 0/2 (walk uses the real path)
+S2  control: cd b/real/repo                                           predict UPREAL 2/2, UPLEX 0/2
+S3  control: cd b/lex (no symlink in the path)                        predict UPLEX 2/2, UPREAL 0/2
+Basis: Node's process.cwd() returns the physical path. If S1 gives UPLEX, the walker reads $PWD, and a
+symlinked parent decides what runs.

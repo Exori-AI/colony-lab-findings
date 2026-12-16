@@ -1734,10 +1734,16 @@ def b_composer(root):
         if not isinstance(c, dict):
             continue
         sc = c.get("scripts") if isinstance(c.get("scripts"), dict) else {}
+        cfg = c.get("config") if isinstance(c.get("config"), dict) else {}
+        # scripts.md: install-cmd events fire "with a lock file present"; update-cmd events on update, or install with
+        # no lock. So a lock beside this file keeps update events off composer install, unless config.lock = false
+        # ("ignore it if one is present", 06-config.md). Blind set 7 H13/H24.
+        locked = os.path.isfile(os.path.join(root, d, "composer.lock")) and cfg.get("lock") is not False
         for k, v in sc.items():
             if k in COMPOSER_EVENTS and v:
-                built(rel, f"Composer event script {k}", f"scripts.{k} = {json.dumps(v)}"[:300], COMPOSER_EVENTS[k])
-        cfg = c.get("config") if isinstance(c.get("config"), dict) else {}
+                cond = " [CONDITIONAL: only on composer update; composer.lock present]" if (
+                    locked and k in ("pre-update-cmd", "post-update-cmd")) else ""
+                built(rel, f"Composer event script {k}{cond}", f"scripts.{k} = {json.dumps(v)}"[:300], COMPOSER_EVENTS[k])
         if cfg.get("allow-plugins") is True:
             built(rel, "Composer config.allow-plugins = true (any plugin may run code, no prompt)",
                   '"allow-plugins": true', "composer install / update: each dependency that is a Composer plugin is "

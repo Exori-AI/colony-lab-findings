@@ -263,6 +263,11 @@ first matching allow-plugins rule; with none it prompts if interactive, else thr
 `false` drops the entry.
 test_composer_plugin.py (10 cases) came first. The set 6 key called H32's plugin automatic; on Composer 2.2+ it is
 not (it asks), so that "miss" was partly a key error. I didn't run Composer to check.
+After set 7 (16 Dec): a `pre-`/`post-update-cmd` script gets `[CONDITIONAL: only on composer update; composer.lock
+present]` when a composer.lock sits beside its composer.json and `config.lock` isn't false. scripts.md: install events fire
+"with a lock file present", update events on update or on install with no lock. test_conditional_composer_lock.py
+(7 cases) came first (5/7 before the code). Not run against real Composer. Set 7 was scored on the tool before this
+change; this mark is scored only on a later blind set.
 
 16 Dec, gap checks (merged 2e9f04f; blind score in the paragraph above): the rows from `pom.xml` to `nixConfig`
 above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;

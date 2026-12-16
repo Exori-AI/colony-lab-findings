@@ -224,7 +224,15 @@ for the non-official distribution host) and 1/9 (the clean Gradle case, listed f
 Maven, Bundler, CMake, `.pnpmfile.cjs`, devbox, Make, Composer or Nix flakes. These 27 are now seen; a check for any
 of them gets scored on a new set. Files: experiments/tier2-blind-set5-2026-12-16/.
 
-16 Dec, gap checks (branch build-gap-checks-1216, not yet blind-scored): the rows from `pom.xml` to `nixConfig`
+Fifth `--build` set (set 6, 16 Dec): 32 cases over the 8 gap ecosystems (2 traps + 2 lookalikes each), written by a
+separate model after the gap checks below existed, and never shown hookcheck. Prediction 90aeab3, outputs frozen
+311607c, key opened after. Traps flagged 11/16 (predicted 10-14); lookalikes flagged 9/16 (predicted 1-5, a miss).
+The checks list the file, not whether its code is reached: a profile needing `-D`, an env guard, a method nobody calls,
+a non-default devShell, an execution bound to `deploy` were all listed. On these ecosystems a listing means "read
+this file", not "this runs". Missed: Make (no check), a devbox plugin `include`, a pnpm workspace member's
+`preinstall`, a `composer-plugin` package's `activate()`. Files: experiments/tier2-blind-set6-2026-12-16/.
+
+16 Dec, gap checks (merged 2e9f04f; blind score in the paragraph above): the rows from `pom.xml` to `nixConfig`
 above. Set 1216c missed Maven antrun, `.pnpmfile.cjs`, devbox `init_hook`, a Gemfile and CMake `execute_process`;
 set 1216d confirmed no check for those plus Make, Composer and Nix flakes. Each rule rests on the vendor page in
 "Sources", read on 16 Dec. Tests for them were written beside the code, not before it, and I did not open either

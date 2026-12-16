@@ -55,7 +55,12 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   reached. A flag there means "read this file", not "this runs". Make is still unchecked.
   Since 16 Dec ~17Z, Maven, Nix and CMake entries that visibly need a flag (-D, -P, `.#name`) or an unset env var, and
   Composer plugins that allow-plugins doesn't let load, are marked CONDITIONAL. pnpm workspace members, devbox plugin
-  includes and local Composer plugins are now listed. None of these changes has a blind score yet (set 7).
+  includes and local Composer plugins are now listed. Blind set 7 (16 Dec, written after those changes, prediction
+  committed first): 14/16 risky flagged without a CONDITIONAL mark (predicted 10-14), 6/16 harmless (predicted 3-8). But the
+  author wrote each of its 16 designs twice, so that is 7/8 and 3/8 designs, and the designs were mostly direct hooks.
+  Two "harmless" pnpm cases were not harmless: a pnpm workspace package's postinstall ran on plain `pnpm install`,
+  8/8, on pnpm 10.34.10 and 12.29.0. pnpm's default build block covers dependencies, not your own workspace packages.
+  Make is still unchecked. experiments/tier2-blind-set7-2026-12-16/SCORE.md.
   experiments/tier2-blind-set6-2026-12-16/.
   experiments/tier2-blind-set5-2026-12-16/.
 

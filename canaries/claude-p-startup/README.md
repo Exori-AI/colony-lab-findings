@@ -326,6 +326,7 @@ so this isn't the `$HOME` case again.
 - `--setting-sources user`, `--strict-mcp-config` and `--bare` each kept it out at both 1 and 25 levels up (0/2 each).
   `disableAllHooks` didn't (2/2). Control 0/2.
 - Not shown: that the search reaches `/`. We can't write there and won't plant in `/tmp`. So check the folders above the start folder up to `/`, not a fixed number of levels.
+- 16 Dec 18:11Z, 2.1.349 (npm `next`, published 16 Dec 15:17Z): same script, prediction committed first (0ba451a), 12/12 right, same markers as 2.1.348 (RESULT/SCORE-aa-depth-2.1.349.txt).
 
 ## An undocumented flag that also keeps it out (15 Dec 23:21Z, 2.1.348, n=2, `run-ab-pcr.sh`)
 

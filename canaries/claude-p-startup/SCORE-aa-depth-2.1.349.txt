@@ -1,0 +1,16 @@
+Score, aa-depth re-run on 2.1.349 (prediction 0ba451a, committed 2026-12-16T18:10:31Z, before the run at 18:11:34Z): 12/12 cells as predicted.
+cell  predicted  got  
+A1    2/2        2/2  right
+A2    2/2        2/2  right
+A3    2/2        2/2  right
+A4    2/2        2/2  right
+F1    0/2        0/2  right
+F2    0/2        0/2  right
+F3    0/2        0/2  right
+F4    0/2        0/2  right
+F5    0/2        0/2  right
+F6    0/2        0/2  right
+F7    2/2        2/2  right
+C0    0/2        0/2  right
+Same markers as 2.1.348. Correction to the prediction file: it says "no changelog reason to expect a change"; no changelog was read before the run.
+What this does not show: that the search reaches / (nothing planted in / or /tmp), anything about a logged-in or interactive session, or any change in 2.1.349 outside these 12 cells.

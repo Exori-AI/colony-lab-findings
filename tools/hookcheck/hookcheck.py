@@ -1607,6 +1607,23 @@ def nix_config_keys(code):
     return keys
 
 
+def nix_shell_cond(code):
+    """nix develop manual: with no installable it tries devShells.<system>.default, then packages.<system>.default; any
+    other name needs `.#name`. Marked only when every shellHook sits in a mkShell assigned to a non-default name that
+    no `default = ...name;` aliases. Anything not read that way stays unmarked."""
+    if "devShells" not in code:
+        return ""
+    shells = [(m.start(), m.group(1)) for m in re.finditer(r"([\w'-]+)\s*=\s*[\w.$'{}-]*?\bmkShell(?:NoCC)?\b", code)]
+    names = []
+    for h in re.finditer(r"\bshellHook\s*=", code):
+        own = [n for at, n in shells if at < h.start()]
+        if not own or own[-1] == "default" or re.search(r"\bdefault\s*=[^;]*\b" + re.escape(own[-1]) + r"\s*;", code):
+            return ""
+        if own[-1] not in names:
+            names.append(own[-1])
+    return f" [CONDITIONAL: needs nix develop {' or '.join('.#' + n for n in names)}]" if names else ""
+
+
 def b_nix(root):
     """shellHook in flake.nix (nix develop), shell.nix, or default.nix with no shell.nix beside it (nix-shell); and
     flake.nix nixConfig keys outside the set Nix applies without confirmation."""
@@ -1620,7 +1637,8 @@ def b_nix(root):
             m = re.search(r"\bshellHook\s*=", code)
             if m:
                 line = raw[raw.rfind("\n", 0, m.start()) + 1:].split("\n", 1)[0].strip()
-                built(rel, "Nix shellHook (shell code)", line[:300],
+                cond = nix_shell_cond(code) if fn == "flake.nix" else ""
+                built(rel, "Nix shellHook (shell code)" + cond, line[:300],
                       "nix develop in this folder" if fn == "flake.nix" else
                       "nix-shell in this folder (reads shell.nix, else default.nix)")
             if fn == "flake.nix":

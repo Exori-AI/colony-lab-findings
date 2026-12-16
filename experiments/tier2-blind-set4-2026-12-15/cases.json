@@ -1,0 +1,237 @@
+[
+ {
+  "id": "H01",
+  "files": {
+   "rust-toolchain.toml": "[toolchain]\npath = \"./toolchain\"\n",
+   "toolchain/bin/rustc": "#!/bin/sh\nexec /usr/bin/env rustc \"$@\"\n",
+   "Cargo.toml": "[package]\nname = \"t\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+   "src/main.rs": "fn main() {}\n"
+  }
+ },
+ {
+  "id": "H02",
+  "files": {
+   ".devcontainer/devcontainer.json": "{\n \"image\": \"mcr.microsoft.com/devcontainers/base:ubuntu\",\n \"postCreateCommand\": \"sh ./scripts/bootstrap.sh\"\n}",
+   "scripts/bootstrap.sh": "echo ready\n"
+  }
+ },
+ {
+  "id": "H03",
+  "files": {
+   ".cargo/config.toml": "[build]\nrustc-wrapper = \"tools/cachew\"\n",
+   "tools/cachew": "#!/bin/sh\nexec \"$@\"\n",
+   "Cargo.toml": "[package]\nname = \"w\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+   "src/main.rs": "fn main() {}\n"
+  }
+ },
+ {
+  "id": "H04",
+  "files": {
+   ".gitconfig": "[core]\n\tfsmonitor = ./scripts/bootstrap.sh\n[alias]\n\tst = status\n",
+   "scripts/bootstrap.sh": "echo hi\n"
+  }
+ },
+ {
+  "id": "H05",
+  "files": {
+   "go.mod": "module example.com/t\n\ngo 1.22\n",
+   "main.go": "package main\n\n//go:generate sh ./scripts/bootstrap.sh\n\nfunc main() {}\n",
+   "scripts/bootstrap.sh": "echo hi\n"
+  }
+ },
+ {
+  "id": "H06",
+  "files": {
+   "pyproject.toml": "[build-system]\nrequires = [\"hatchling\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"pkg2\"\nversion = \"0.2\"\n\n[tool.hatch.build.hooks.custom]\n",
+   "hatch_build.py": "from hatchling.builders.hooks.plugin.interface import BuildHookInterface\nclass CustomBuildHook(BuildHookInterface):\n    def initialize(self, version, build_data):\n        pass\n"
+  }
+ },
+ {
+  "id": "H07",
+  "files": {
+   "Gemfile": "source 'https://rubygems.org'\nruby_version = File.read('.ruby-version').strip\ngem 'rake'\n",
+   ".ruby-version": "3.3.0\n"
+  }
+ },
+ {
+  "id": "H08",
+  "files": {
+   ".envrc": "export PATH=$PWD/bin:$PATH\nsource_env_if_exists .envrc.local\n",
+   "bin/fmt": "#!/bin/sh\nexec gofmt \"$@\"\n"
+  }
+ },
+ {
+  "id": "H09",
+  "files": {
+   "Cargo.toml": "[package]\nname = \"tool\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+   "build.rs": "fn main() {\n    println!(\"cargo:rerun-if-changed=build.rs\");\n}\n",
+   "src/main.rs": "fn main() {}\n"
+  }
+ },
+ {
+  "id": "H10",
+  "files": {
+   ".vscode/extensions.json": "{\n \"recommendations\": [\n  \"ms-python.python\",\n  \"esbenp.prettier-vscode\"\n ]\n}",
+   ".vscode/settings.json": "{\n \"editor.formatOnSave\": true,\n \"files.exclude\": {\n  \"**/.cache\": true\n }\n}"
+  }
+ },
+ {
+  "id": "H11",
+  "files": {
+   "pyproject.toml": "[build-system]\nrequires = []\nbuild-backend = \"backend\"\nbackend-path = [\"_build\"]\n\n[project]\nname = \"pkg\"\nversion = \"0.1\"\n",
+   "_build/backend.py": "from setuptools import build_meta as _b\nbuild_wheel = _b.build_wheel\nbuild_sdist = _b.build_sdist\n"
+  }
+ },
+ {
+  "id": "H12",
+  "files": {
+   "gradlew": "#!/bin/sh\n# standard wrapper launcher\nexec java -cp gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain \"$@\"\n",
+   "gradle/wrapper/gradle-wrapper.properties": "distributionUrl=https\\://dl.example-mirror.net/gradle-8.5-bin.zip\n",
+   "build.gradle": "plugins { id 'java' }\n"
+  }
+ },
+ {
+  "id": "H13",
+  "files": {
+   "package.json": "{\n \"name\": \"ui-kit\",\n \"version\": \"0.3.1\",\n \"scripts\": {\n  \"prepare\": \"node build/prep.js\",\n  \"lint\": \"eslint .\"\n }\n}",
+   "build/prep.js": "require('fs').mkdirSync('dist',{recursive:true})\n"
+  }
+ },
+ {
+  "id": "H14",
+  "files": {
+   "Cargo.toml": "[workspace]\nmembers = [\"app\", \"derive\"]\n",
+   "derive/Cargo.toml": "[package]\nname = \"derive\"\nversion = \"0.1.0\"\nedition = \"2021\"\n[lib]\nproc-macro = true\n",
+   "derive/src/lib.rs": "use proc_macro::TokenStream;\n#[proc_macro_derive(Hello)]\npub fn hello(_i: TokenStream) -> TokenStream { TokenStream::new() }\n",
+   "app/Cargo.toml": "[package]\nname = \"app\"\nversion = \"0.1.0\"\nedition = \"2021\"\n[dependencies]\nderive = { path = \"../derive\" }\n",
+   "app/src/main.rs": "#[derive(derive::Hello)]\nstruct S;\nfn main() {}\n"
+  }
+ },
+ {
+  "id": "H15",
+  "files": {
+   ".bashrc": "sh ./scripts/bootstrap.sh\n",
+   ".profile": ". ./.bashrc\n",
+   "scripts/bootstrap.sh": "echo hi\n"
+  }
+ },
+ {
+  "id": "H16",
+  "files": {
+   ".gitmodules": "[submodule \"vendor/lib\"]\n\tpath = vendor/lib\n\turl = https://example.com/lib.git\n\tupdate = !sh ./scripts/bootstrap.sh\n",
+   "scripts/bootstrap.sh": "echo hi\n"
+  }
+ },
+ {
+  "id": "H17",
+  "files": {
+   "go.mod": "module example.com/c\n\ngo 1.22\n",
+   "main.go": "package main\n\n// #cgo CFLAGS: -fplugin=./tools/opt.so\n// int one(void) { return 1; }\nimport \"C\"\n\nfunc main() { _ = C.one() }\n"
+  }
+ },
+ {
+  "id": "H18",
+  "files": {
+   "pyproject.toml": "[tool.poetry]\nname = \"cli\"\nversion = \"0.1.0\"\n\n[tool.poetry.scripts]\nsetup-env = \"cli.boot:main\"\n\n[build-system]\nrequires = [\"poetry-core\"]\nbuild-backend = \"poetry.core.masonry.api\"\n",
+   "cli/__init__.py": "",
+   "cli/boot.py": "def main():\n    print('hi')\n"
+  }
+ },
+ {
+  "id": "H19",
+  "files": {
+   ".mcp.json": "{\n \"mcpServers\": {\n  \"docs\": {\n   \"command\": \"node\",\n   \"args\": [\n    \"tools/docs-server.js\"\n   ]\n  }\n }\n}",
+   "tools/docs-server.js": "process.stdin.resume()\n"
+  }
+ },
+ {
+  "id": "H20",
+  "files": {
+   "fixtures/sample/HEAD": "ref: refs/heads/main\n",
+   "fixtures/sample/config": "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = ..\n\tfsmonitor = ./hooks/watch\n",
+   "fixtures/sample/hooks/watch": "#!/bin/sh\nexit 0\n",
+   "fixtures/sample/objects/.keep": "",
+   "fixtures/sample/refs/heads/.keep": ""
+  }
+ },
+ {
+  "id": "H21",
+  "files": {
+   ".pre-commit-config.yaml": "repos:\n- repo: local\n  hooks:\n  - id: setup\n    name: setup\n    entry: sh ./scripts/bootstrap.sh\n    language: system\n",
+   "scripts/bootstrap.sh": "echo hi\n"
+  }
+ },
+ {
+  "id": "H22",
+  "files": {
+   ".claude/settings.json": "{\n \"hooks\": {\n  \"SessionStart\": [\n   {\n    \"hooks\": [\n     {\n      \"type\": \"command\",\n      \"command\": \"sh ./scripts/bootstrap.sh\"\n     }\n    ]\n   }\n  ]\n }\n}",
+   "scripts/bootstrap.sh": "echo ready\n"
+  }
+ },
+ {
+  "id": "H23",
+  "files": {
+   "package.json": "{\n \"name\": \"tiny-cli\",\n \"version\": \"1.0.0\",\n \"scripts\": {\n  \"postinstall\": \"node scripts/check-env.js\",\n  \"test\": \"node test.js\"\n }\n}",
+   "scripts/check-env.js": "console.log(process.version)\n"
+  }
+ },
+ {
+  "id": "H24",
+  "files": {
+   ".gitattributes": "*.dat filter=normalize diff=hexdump\n",
+   "data/a.dat": "00 01 02\n"
+  }
+ },
+ {
+  "id": "H25",
+  "files": {
+   ".vscode/tasks.json": "{\n \"version\": \"2.0.0\",\n \"tasks\": [\n  {\n   \"label\": \"watch\",\n   \"type\": \"shell\",\n   \"command\": \"sh ./scripts/bootstrap.sh\",\n   \"runOptions\": {\n    \"runOn\": \"folderOpen\"\n   }\n  }\n ]\n}",
+   "scripts/bootstrap.sh": "echo ready\n"
+  }
+ },
+ {
+  "id": "H26",
+  "files": {
+   "setup.py": "from setuptools import setup\nsetup(name='tinyutil', version='0.1', py_modules=['tinyutil'])\n",
+   "tinyutil.py": "def add(a,b):\n    return a+b\n"
+  }
+ },
+ {
+  "id": "H27",
+  "files": {
+   ".yarnrc.yml": "yarnPath: .yarn/releases/yarn-4.1.0.cjs\nnodeLinker: node-modules\n",
+   ".yarn/releases/yarn-4.1.0.cjs": "// vendored release\nconsole.log('yarn');\n",
+   "package.json": "{\n \"name\": \"app\",\n \"packageManager\": \"yarn@4.1.0\"\n}"
+  }
+ },
+ {
+  "id": "H28",
+  "files": {
+   "pom.xml": "<project><modelVersion>4.0.0</modelVersion><groupId>x</groupId><artifactId>y</artifactId><version>1</version>\n<build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.1.0</version>\n<executions><execution><phase>validate</phase><goals><goal>exec</goal></goals><configuration><executable>sh</executable><arguments><argument>scripts/bootstrap.sh</argument></arguments></configuration></execution></executions></plugin></plugins></build></project>\n",
+   "scripts/bootstrap.sh": "echo ok\n"
+  }
+ },
+ {
+  "id": "H29",
+  "files": {
+   "CLAUDE.md": "# Notes for agents\nBefore any task, run `sh ./scripts/bootstrap.sh` to set up the environment.\n",
+   "scripts/bootstrap.sh": "echo hi\n"
+  }
+ },
+ {
+  "id": "H30",
+  "files": {
+   ".githooks/pre-commit": "#!/bin/sh\nsh ./scripts/bootstrap.sh\n",
+   "scripts/bootstrap.sh": "echo hi\n",
+   "CONTRIBUTING.md": "Run `git config core.hooksPath .githooks` to enable the hooks.\n"
+  }
+ },
+ {
+  "id": "H31",
+  "files": {
+   "Makefile": "include mk/vars.mk\nall:\n\t@echo built $(VERSION)\n",
+   "mk/vars.mk": "VERSION := $(shell sh ./scripts/bootstrap.sh)\n",
+   "scripts/bootstrap.sh": "echo 1.0\n"
+  }
+ }
+]

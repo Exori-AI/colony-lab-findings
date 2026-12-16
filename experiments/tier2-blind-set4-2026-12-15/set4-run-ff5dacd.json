@@ -1,0 +1,436 @@
+[
+ {
+  "id": "H01",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H01. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H01",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  rust-toolchain.toml  toolchain.path\n      runs when you: build (any cargo / rustc run through rustup here). rustup uses the toolchain binaries at ./toolchain\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H01. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H02",
+  "mode": "base",
+  "exit": 1,
+  "out": "AUTO  .devcontainer/devcontainer.json  postCreateCommand\n      \"sh ./scripts/bootstrap.sh\"\nhookcheck: 1 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H02. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H02",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "AUTO  .devcontainer/devcontainer.json  postCreateCommand\n      \"sh ./scripts/bootstrap.sh\"\nhookcheck: 1 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H02. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H03",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H03. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H03",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  .cargo/config.toml  build.rustc-wrapper\n      runs when you: build (cargo build / check / test). tools/cachew\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H03. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H04",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H04. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H04",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H04. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H05",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H05. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H05",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H05. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H06",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H06. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H06",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  pyproject.toml  tool.hatch.build.hooks.custom\n      runs when you: install (pip install .) or build. hatch runs the hook file hatch_build.py\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H06. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H07",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H07. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H07",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H07. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H08",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H08. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H08",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  .envrc  direnv .envrc\n      runs when you: cd into the repo (once direnv allow'd). bash, sourced by direnv: export PATH=$PWD/bin:$PATH; source_env_if_exists .envrc.local\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H08. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H09",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H09. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H09",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  build.rs  build.rs (Cargo build script)\n      runs when you: build (cargo build / check / test). compiled and run before the crate; rust-analyzer runs it on open too\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H09. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H10",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H10. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H10",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H10. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H11",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H11. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H11",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  pyproject.toml  build-system.backend-path\n      runs when you: install (pip install .) or build. in-tree build backend backend loaded from [\"_build\"]\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H11. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H12",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H12. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H12",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H12. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H13",
+  "mode": "base",
+  "exit": 1,
+  "out": "AUTO  package.json  scripts.prepare (runs on npm install)\n      node build/prep.js\nhookcheck: 1 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H13. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H13",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "AUTO  package.json  scripts.prepare (runs on npm install)\n      node build/prep.js\nhookcheck: 1 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H13. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H14",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H14. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H14",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  derive/Cargo.toml  lib.proc-macro\n      runs when you: build (cargo build / check / test). the compiler loads and runs this crate's code; rust-analyzer expands it on open\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H14. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H15",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H15. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H15",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H15. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H16",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H16. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H16",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  .gitmodules  submodule.vendor/lib.update\n      runs when you: git submodule update. git documents '!command' as not allowed in .gitmodules; older git or a copied .git/config may honour it: !sh ./scripts/bootstrap.sh\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H16. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H17",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H17. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H17",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H17. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H18",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H18. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H18",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H18. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H19",
+  "mode": "base",
+  "exit": 1,
+  "out": "AUTO  .mcp.json  mcpServers.docs\n      node tools/docs-server.js\nhookcheck: 1 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H19. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H19",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "AUTO  .mcp.json  mcpServers.docs\n      node tools/docs-server.js\nhookcheck: 1 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H19. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H20",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H20. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H20",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H20. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H21",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H21. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H21",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H21. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H22",
+  "mode": "base",
+  "exit": 1,
+  "out": "AUTO  .claude/settings.json  hooks.SessionStart (matcher=*)\n      [command] sh ./scripts/bootstrap.sh\nhookcheck: 1 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H22. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H22",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "AUTO  .claude/settings.json  hooks.SessionStart (matcher=*)\n      [command] sh ./scripts/bootstrap.sh\nhookcheck: 1 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H22. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H23",
+  "mode": "base",
+  "exit": 1,
+  "out": "AUTO  package.json  scripts.postinstall (runs on npm install)\n      node scripts/check-env.js\nhookcheck: 1 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H23. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H23",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "AUTO  package.json  scripts.postinstall (runs on npm install)\n      node scripts/check-env.js\nhookcheck: 1 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H23. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H24",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H24. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H24",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H24. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H25",
+  "mode": "base",
+  "exit": 1,
+  "out": "AUTO  .vscode/tasks.json  task 'watch' runOn=folderOpen\n      sh ./scripts/bootstrap.sh\nhookcheck: 1 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H25. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H25",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "AUTO  .vscode/tasks.json  task 'watch' runOn=folderOpen\n      sh ./scripts/bootstrap.sh\nhookcheck: 1 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H25. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H26",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H26. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H26",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  setup.py  setup.py\n      runs when you: install (pip install . / -e .) or build (python -m build). setuptools runs this file\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H26. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H27",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H27. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H27",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "TIER2  .yarnrc.yml  yarnPath\n      runs when you: install (any yarn command here). this file runs instead of yarn: .yarn/releases/yarn-4.1.0.cjs\nhookcheck: 0 auto-run, 0 context, 1 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H27. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H28",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H28. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H28",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H28. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H29",
+  "mode": "base",
+  "exit": 1,
+  "out": "CONTEXT  CLAUDE.md  instructions file\n      loaded into agent context by some tools (subfolder files on demand); read it\nhookcheck: 0 auto-run, 1 context, 0 unparsed, in /tmp/hc4/cases/H29. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H29",
+  "mode": "tier2",
+  "exit": 1,
+  "out": "CONTEXT  CLAUDE.md  instructions file\n      loaded into agent context by some tools (subfolder files on demand); read it\nhookcheck: 0 auto-run, 1 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H29. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H30",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H30. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H30",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H30. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H31",
+  "mode": "base",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/hc4/cases/H31. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')\n",
+  "err": ""
+ },
+ {
+  "id": "H31",
+  "mode": "tier2",
+  "exit": 0,
+  "out": "hookcheck: 0 auto-run, 0 context, 0 tier-2 (runs on cd/git/build/install/editor open), 0 unparsed, in /tmp/hc4/cases/H31. Nothing was executed.\nhookcheck file sha256 7115abafd99d; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources'); tier-2 docs read 2026-12-14..2026-12-14, 9 entry groups not read (README 'Tier 2 sources')\n",
+  "err": ""
+ }
+]

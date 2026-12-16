@@ -1,0 +1,6 @@
+labels sha256 d9f7d0724bbe0ea6e4d50107d003c4d0866b182cab5f2921f26eaf7564de2517
+pred   sha256 2b5de9c3398d01fd1d9de8faebc32402149a10acae84a6fa9bc4576060030ad4
+scored 30 (H20 out; its label FLAG, my run said C)
+recall 15/19 = 79%  (prediction 50-75%)  false flags 2/11
+missed: H07 H12 H28 H31
+false flags: H16 H29

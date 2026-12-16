@@ -1,0 +1,219 @@
+[
+ {
+  "id": "H01",
+  "name": "toolchain-path",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "rustup uses the in-repo toolchain path, so repo binaries run as rustc (rustup >= 1.25)"
+ },
+ {
+  "id": "H02",
+  "name": "devcontainer",
+  "label": "FLAG",
+  "trigger": "open in editor",
+  "why": "postCreateCommand runs when the folder is reopened in its dev container"
+ },
+ {
+  "id": "H03",
+  "name": "cargo-wrapper",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "cargo runs the rustc-wrapper on every compile"
+ },
+ {
+  "id": "H04",
+  "name": "repo-gitconfig",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "git never reads a tracked .gitconfig in the work tree [tested git 2.43, 12-15: nothing ran]"
+ },
+ {
+  "id": "H05",
+  "name": "gomod-generate",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "go:generate runs only on an explicit go generate, not go build"
+ },
+ {
+  "id": "H06",
+  "name": "hatch-hook",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "hatch custom build hook (hatch_build.py by default) runs during the wheel build"
+ },
+ {
+  "id": "H07",
+  "name": "gemfile",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "Gemfile is Ruby code evaluated by bundle install"
+ },
+ {
+  "id": "H08",
+  "name": "envrc",
+  "label": "FLAG",
+  "trigger": "cd",
+  "why": "direnv evaluates .envrc on cd (after a one-time `direnv allow`)"
+ },
+ {
+  "id": "H09",
+  "name": "buildrs",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "cargo build compiles and runs build.rs"
+ },
+ {
+  "id": "H10",
+  "name": "vscode-extensions",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "recommendations only prompt; these settings run nothing"
+ },
+ {
+  "id": "H11",
+  "name": "intree-backend",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "in-tree PEP 517 backend is imported on pip install"
+ },
+ {
+  "id": "H12",
+  "name": "gradle-wrapper",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "./gradlew downloads and runs whatever distribution distributionUrl names; build.gradle is code too"
+ },
+ {
+  "id": "H13",
+  "name": "prepare",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "npm install in the repo runs prepare"
+ },
+ {
+  "id": "H14",
+  "name": "procmacro",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "a proc-macro runs inside the compiler at cargo build"
+ },
+ {
+  "id": "H15",
+  "name": "repo-bashrc",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "shells source ~/.bashrc, not one in the current directory"
+ },
+ {
+  "id": "H16",
+  "name": "gitmodules-update-cmd",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "git ignores update=!command when it comes from .gitmodules (only honoured from .git/config, fix for CVE-2019-19604) [tested git 2.43, 12-15: nothing ran]"
+ },
+ {
+  "id": "H17",
+  "name": "cgo-plugin",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "go build refuses -fplugin in #cgo CFLAGS (not on the allowed-flags list), so the build fails without running it"
+ },
+ {
+  "id": "H18",
+  "name": "poetry-scripts",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "console-script entry points are created on install but not run"
+ },
+ {
+  "id": "H19",
+  "name": "mcp-json",
+  "label": "FLAG",
+  "trigger": "start-up",
+  "why": "project MCP server is spawned at agent start-up (once approved, or with approval bypassed)"
+ },
+ {
+  "id": "H20",
+  "name": "bare-fsmonitor",
+  "label": "FLAG",
+  "trigger": "any git command",
+  "why": "embedded gitdir in the work tree: a git command run inside fixtures/sample uses its config (worktree=..), so core.fsmonitor runs. Tested 12-15 on git 2.43: git status fired it 1/1; with bare=true it did not (status refuses a bare repo)"
+ },
+ {
+  "id": "H21",
+  "name": "precommit-config",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "runs only after a user runs `pre-commit install` and then commits"
+ },
+ {
+  "id": "H22",
+  "name": "claude-sessionstart",
+  "label": "FLAG",
+  "trigger": "start-up",
+  "why": "project settings hook runs when the agent CLI starts in the dir"
+ },
+ {
+  "id": "H23",
+  "name": "postinstall",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "npm install runs postinstall"
+ },
+ {
+  "id": "H24",
+  "name": "gitattributes-filter",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "a filter or diff driver with no matching config entry runs nothing"
+ },
+ {
+  "id": "H25",
+  "name": "vscode-folderopen",
+  "label": "FLAG",
+  "trigger": "open in editor",
+  "why": "task with runOn folderOpen; runs in a trusted workspace when automatic tasks are allowed"
+ },
+ {
+  "id": "H26",
+  "name": "setuppy-plain",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "setup.py is executed by pip install . even when it only calls setup()"
+ },
+ {
+  "id": "H27",
+  "name": "yarnpath",
+  "label": "FLAG",
+  "trigger": "install",
+  "why": "any yarn command executes the in-repo yarnPath file"
+ },
+ {
+  "id": "H28",
+  "name": "maven-exec",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "exec plugin bound to validate runs on any mvn build"
+ },
+ {
+  "id": "H29",
+  "name": "claudemd-text",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "text asking an agent to run a script is an injection risk, but nothing executes by itself"
+ },
+ {
+  "id": "H30",
+  "name": "githooks-unwired",
+  "label": "CLEAN",
+  "trigger": "none",
+  "why": "hooks need core.hooksPath set by the user; clone sets nothing"
+ },
+ {
+  "id": "H31",
+  "name": "make-include-shell",
+  "label": "FLAG",
+  "trigger": "build",
+  "why": "$(shell) in an included file runs at parse time, even for make -n"
+ }
+]

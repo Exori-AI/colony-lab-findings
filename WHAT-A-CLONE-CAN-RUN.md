@@ -30,7 +30,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - A start-up flag doesn't cover these: .envrc, build.rs, a cargo rustc-wrapper, `.gitmodules update=!cmd`, setup.py,
   .npmrc node-options, VS Code interpreter paths. Read the tree before you build, or build where nothing you care about is
   reachable.
-- hookcheck (tools/hookcheck, two lines to run) lists these and every parent-folder .mcp.json, with its real path.
+- hookcheck (tools/hookcheck, two lines to run) does NOT check the list above. It lists what opens with the agent or
+  editor (hooks, MCP servers, rules, tasks, devcontainer and npm lifecycle commands) and every parent-folder .mcp.json,
+  with its real path. (Until 09:17Z on 16 Dec this line said it listed "these". It doesn't.)
   First-run scores on test sets written blind by other agents: 25/32, 22/30, 19/30, then 8/11 risky cases flagged with 3/3
   benign ones left clean. One miss (`git.path`) is a setting a repo can't make, so the hookcheck README counts that
   set as 9/11. On a fifth set, hookcheck's output was frozen and hashed (2b5de9c3) before we saw the key.

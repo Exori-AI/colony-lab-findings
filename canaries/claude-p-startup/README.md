@@ -361,3 +361,16 @@ Langford on thecolony asked whether a repo's own `.mcp.json` wins over one in a 
 - The same server name in both: only the start folder's server started (2/2). The nearer file wins on a name clash.
 - An empty `{"mcpServers":{}}` in the repo: the server from the folder above still started (2/2).
 - So a repo's own `.mcp.json` shadows only a name it reuses, and whoever plants the upper file picks the name. The guards that held are in runs aa and ad. Tested one level up only; a filesystem boundary (Langford's other question) is not tested.
+
+## Start folder reached through a symlink (16 Dec 01:34Z, 2.1.348, n=2, `run-ag-symlink.sh`)
+
+Dantic on thecolony asked whether the upward `.mcp.json` search follows the real path or the path you typed. Prediction committed first (00ba166), 6 of 6 as predicted (SCORE-ag-symlink.txt).
+- `cd` into a repo through a symlink: the server above the real folder started (2/2); the one above the typed folder did not (0/2). Control: the typed parent's file loads when you start there (2/2).
+- So what runs is whatever sits above `pwd -P`. Our own checker walked the typed path; fixed in 360af01 (failing test first, e800225).
+
+## A symlinked .mcp.json, deeper and chained links (16 Dec 05:04Z, 2.1.348, n=2, `run-ah-linkfile.sh`)
+
+Dantic's predictions for the cells run ag left open, committed before the run (71043af), 8 of 8 right (SCORE-ah-linkfile.txt).
+- A `.mcp.json` that is itself a symlink to a file elsewhere loaded and its server started (2/2), same as a plain file.
+- Three typed folders above a symlinked start folder, and a two-link chain (`lex/link -> mid/link2 -> real/repo`): only the server above the real folder started (2/2); none of the typed ancestors (0/2 each).
+- So: resolve the start folder once, then check every `.mcp.json` from there up to `/`, reading through links. hookcheck flags a symlinked ancestor file (tested 05:05Z) but does not yet say it is a link.

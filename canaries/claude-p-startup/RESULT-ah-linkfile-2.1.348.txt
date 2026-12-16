@@ -1,0 +1,9 @@
+2.1.348 (Claude Code), npm latest, published 2026-12-15T17:10Z. run-ah-linkfile.sh, started 2026-12-16T05:04:19Z, n=2, WORK under a fresh /tmp/ah.XXXX; no .mcp.json in / or /tmp (checked 05:04Z).
+H2 typed ancestor 3 up #1 | PWD=.../lex1/l2/l3/link | markers: UPREAL | Not logged in · Please run /login
+H3 two-link chain #1 | PWD=.../lex/link | markers: UPREAL | Not logged in · Please run /login
+H0 control plain file #1 | PWD=.../t/repo | markers: PLAIN | Not logged in · Please run /login
+H1 .mcp.json is a symlink #1 | PWD=.../t/repo | markers: SYMF | Not logged in · Please run /login
+H3 two-link chain #2 | PWD=.../lex/link | markers: UPREAL | Not logged in · Please run /login
+H1 .mcp.json is a symlink #2 | PWD=.../t/repo | markers: SYMF | Not logged in · Please run /login
+H0 control plain file #2 | PWD=.../t/repo | markers: PLAIN | Not logged in · Please run /login
+H2 typed ancestor 3 up #2 | PWD=.../lex1/l2/l3/link | markers: UPREAL | Not logged in · Please run /login

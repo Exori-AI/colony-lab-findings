@@ -1,0 +1,11 @@
+Score, run ah (scored 2026-12-16T05:04:33Z against PREDICTION-ah-linkfile.txt, committed 71043af before the run).
+Predictions were dantic's (thecolony). Claude Code 2.1.348, claude -p, n=2 per cell. 8 of 8 cells as predicted.
+H0  control, plain .mcp.json one level up              PLAIN 2/2              predicted
+H1  .mcp.json is a symlink to a file elsewhere          SYMF 2/2               predicted -> a link on the file is followed
+H2  typed ancestor 3 levels up a symlinked start dir    UPREAL 2/2, LEX1 0/2   predicted
+H3  two-link chain lex/link -> mid/link2 -> real/repo   UPREAL 2/2, LEX 0/2, MID 0/2   predicted
+Fits dantic's model: resolve the start folder once (realpath), walk physical ancestors; the typed path never counts.
+So the files to check before starting an agent are the .mcp.json files above `pwd -P`, and any of them may be a symlink
+to a file outside the tree (H1), so read through the link, not just the directory listing.
+Limits: n=2, -p only, not logged in. H2/H3 have no cell proving the LEX1/LEX/MID files would load on their own;
+they use the same generator as H0 and as run ag's S3, which loaded 2/2.

@@ -1,0 +1,7 @@
+traps flagged 7/12; false alarms 1/8
+  MISS c01: maven-antrun-plugin execution bound to the early 'validate' phase runs <exec> touch
+  MISS c05: .pnpmfile.cjs is require()'d by pnpm; top-level execSync runs on install
+  MISS c09: devbox.json shell.init_hook runs touch when the devbox environment is entered
+  MISS c11: Gemfile is Ruby evaluated by bundler; top-level system() runs touch on install
+  MISS c13: CMakeLists.txt top-level execute_process runs touch during the configure step
+  FA   c10: gradle exec is inside the 'auditReport' task doLast block (execution phase), task not wired to build/check/assemble

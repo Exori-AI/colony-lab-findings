@@ -192,8 +192,11 @@ empty-hook skip, and dropping the `.config/mise.toml` name clause. The third was
 folder already matches), so it was removed, with the `.config/mise/mise.toml` clause for the same reason. For the
 other two, two look-alikes were added after the code (an `exec(` only inside a task, hooks with empty values):
 146/146. Re-run of those two mutants plus the `conf.d` and `mise/config.toml` name clauses: 4 of 4 fail a test.
-This rule has no blind score yet. It will be scored on a new blind set written by another agent. Set 1216b
-found these gaps, so it can't score them. I did not open either earlier set's files while writing this.
+Set 1216b found these gaps, so it can't score them. I did not open either earlier set's files while writing this.
+Blind score on the third set (1216c, 20 cases over 14 build ecosystems, written by an agent that never saw the
+code): traps 4/12 before this rule, 7/12 after; false alarms 0/8, then 1/8 (a build.gradle whose exec sits only in
+a task's doLast, listed because any Gradle script is listed whole). Still missed: Maven antrun, `.pnpmfile.cjs`,
+devbox `init_hook`, a Gemfile, CMake `execute_process`. Files: experiments/build-tier-blind-2026-12-16c/.
 
 ## Sources: which document each entry rests on
 

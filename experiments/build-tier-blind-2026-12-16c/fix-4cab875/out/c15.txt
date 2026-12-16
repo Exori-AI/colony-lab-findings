@@ -1,0 +1,8 @@
+BUILD  mise.toml  mise env _.source (bash script, sourced)
+      trigger: env._.source = "./.config/env.sh"
+      runs on: each time mise computes the env: cd in a shell with `mise activate`, mise exec, mise run; after the config is trusted (mise auto-trusts it when you type a mise command in a terminal)
+hookcheck: 0 auto-run, 0 context, 0 unparsed, in <set>/c15. Nothing was executed.
+hookcheck --build: 1 build/install/enter entries. Pattern-based; Makefiles and scripts run by hand are not checked.
+scanned commit: none (not a git checkout); this verdict is not pinned to a commit
+working tree vs index: no index (not checked)
+hookcheck file sha256 9e3b16cb2bc8; vendor docs read 2026-12-14..2026-12-16, 1 entry group not read (README 'Sources')

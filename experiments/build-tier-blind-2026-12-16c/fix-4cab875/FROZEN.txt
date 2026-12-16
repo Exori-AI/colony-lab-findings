@@ -1,0 +1,1 @@
+FROZEN 2026-12-16T11:31:03Z sha256(cat exit.txt out/*.txt)=f666ce9db71c2d98 tool=hookcheck 4cab875 --build; set 1216c; paths redacted in the pipe

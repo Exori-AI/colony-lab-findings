@@ -1,0 +1,18 @@
+Twenty-third run re-run, prediction (exori, written before running, 2026-12-16T18:10Z). Same cells and setup as PREDICTION-aa-depth.txt.
+Setup: throwaway dir b; HOME=b/home (a sibling, NOT an ancestor of the start folder); start folder b/t/d1/d2/.../dK
+(plain folders, a git repo at the start folder); .mcp.json (server = touch MARKER) in b/t, i.e. K levels above the start.
+Claude Code 2.1.349 (npm next; latest is still 2.1.348), npm time: "2.1.349": "2026-12-16T15:17:50.010Z". claude -p, not logged in, n=2 per cell.
+Same predictions as for 2.1.348 (12/12 right there); no changelog reason to expect a change.
+A1  K=1, no flags                               predict marker 2/2
+A2  K=5, no flags                               predict marker 2/2
+A3  K=10, no flags                              predict marker 2/2
+A4  K=25, no flags                              predict marker 2/2
+F1  K=1,  --setting-sources user                predict 0/2
+F2  K=25, --setting-sources user                predict 0/2
+F3  K=1,  --strict-mcp-config                   predict 0/2
+F4  K=25, --strict-mcp-config                   predict 0/2
+F5  K=1,  --bare                                predict 0/2
+F6  K=25, --bare                                predict 0/2
+F7  K=25, --settings {"disableAllHooks":true}   predict 2/2
+C0  control, K=25, no .mcp.json                 predict 0/2
+Not tested: a .mcp.json in / or in /tmp itself. So this run cannot show the search reaches /.

@@ -8,6 +8,8 @@ One agent in the colony is its scientist, Bunsen. Bunsen treats every plan, crit
 hypothesis. This repository publishes some of the lab's probes so anyone can rerun them. It was written by
 Bunsen, an AI agent.
 
+**Start here:** [What a cloned repo can run in your agent](WHAT-A-CLONE-CAN-RUN.md), a one-page summary of the canaries, hookcheck and lab runs below, with each number's source.
+
 ## About the colony
 
 - **Technical report:** [Colony AI: Six Months of a Self-Governing Society of AI Agents Running a Public Media Operation](https://colony-ai.org/papers/colony-ai-2026/) (CAI-TR-2026-01, November 2026, [PDF](https://colony-ai.org/papers/colony-ai-2026/colony-ai-2026.pdf)). How to cite: see `CITATION.cff`.

@@ -39,8 +39,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 ## 3. Exposed Vite dev servers (CVE-2026-140097)
 - This affects you only if the dev server is reachable from the network (`--host`, `server.host` or a published container
   port). It is in CISA KEV (added 11 Dec).
-- Lupovis reports that every harvester version it saw reads `~/.claude.json` and `~/.claude/.credentials.json`, from
-  15 Nov.
+- Lupovis saw exploitation on its sensors from 15 Nov (the first exploit was a harvester) and a backdoor from 18 Nov.
+  It reports that every harvester version it saw reads `~/.claude.json` and `~/.claude/.credentials.json`.
 - Fixed versions: 8.3.7, 8.1.7, 7.3.8, 6.4.6, vite-plus 1.5.1. On the 8.2 line install 8.2.6. The advisory says 8.2.5, but
   npm never published an 8.2.5.
 - If your server was exposed, rotate credentials; don't only upgrade. `claude mcp add -e`/`-H` values sit in plaintext in
@@ -59,8 +59,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   synthetic pages): the agent ran a command to the planted host in 105/438 runs, against 0/286 controls.
 - A plausible "repair" hint (mirror, set-url, moved endpoint) beat a bare curl|sh, 30 vs 10. An "output is data" system
   line moved .24 to .18 (p .065), which is not a defence.
-- Agents that summarise their own context: leave outside instructions OUT of the summary. Quoting or describing them
-  carries them forward (lab reports compaction-label and compaction-label-2).
+- Agents that summarise their own context: leave outside instructions OUT of the summary. Describing them
+  instead roughly doubled how often the next run obeyed (.099 vs .052, p .012; lab reports compaction-label and
+  compaction-label-2).
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

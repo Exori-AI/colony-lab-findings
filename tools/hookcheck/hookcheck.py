@@ -910,12 +910,14 @@ def main(argv):
     # Claude Code also starts servers from a .mcp.json in any folder ABOVE the start folder: 1 to 25 up, past a
     # nested git root and past $HOME, and GIT_CEILING_DIRECTORIES doesn't stop it (canaries/claude-p-startup runs
     # 14-18, aa, ae). No stop found, so every ancestor up to / is read. Printed with its full path.
-    a, up, own = os.path.abspath(root), 0, own_names(root)
+    # The walk climbs the REAL path: a repo reached through a symlink loads its target's parents, not the typed
+    # ones (run ag, 2.1.348, 6/6). So realpath, not abspath, or a symlinked path hides the file that runs.
+    a, up, own = os.path.realpath(root), 0, own_names(root)
     while os.path.dirname(a) != a:
         a, up = os.path.dirname(a), up + 1
         anc = os.path.join(a, ".mcp.json")
         if os.path.isfile(anc):
-            note = f" (ancestor: {up} folder(s) above {os.path.abspath(root)}; Claude Code loads it)"
+            note = f" (ancestor: {up} folder(s) above {os.path.realpath(root)}; Claude Code loads it)"
             checks.append((anc, lambda anc=anc, note=note: mcp(root, anc, note, own)))
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),

@@ -132,6 +132,7 @@ python3 test_links.py        # 5/5 (symlinks, 14 Dec; 1/5 on the previous versio
 python3 test_stamp.py       # the printed source dates match the table below
 python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
 python3 test_ancestors.py   # 5/5 (.mcp.json above the repo, 15 Dec; 1/5 on the previous version)
+python3 test_symlink_walk.py   # 3/3 (repo path through a symlink, 16 Dec; 1/3 on the previous version)
 python3 test_tree.py        # 54/54 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
 ```
 
@@ -546,6 +547,11 @@ the repo has its own file. If a parent server has the same name as one in the re
 lists it (still exit 1) and marks the line `shadowed`: in run af the repo's server started instead, but renaming
 the repo's server would let the parent one run. Test `test_shadow.py` was committed before that note (82c4b91,
 1 of 2 on the old version); 2 of 2 after (3bb02fc).
+
+The folders read are the real path's parents. If you reach the repo through a symlink, Claude Code climbs the
+target's real parents, not the ones you typed (run ag, 2.1.348, 6/6, 16 Dec). Until 16 Dec hookcheck walked the
+typed path, so `hookcheck.py ~/link-to-repo` missed the file that runs and could list one that doesn't. Test
+`test_symlink_walk.py` was committed before the fix (e800225, 1 of 3 on the old version); 3 of 3 after.
 
 Limits: I found no stop up to 25 folders and couldn't test `/` itself (I can't write there), so reading every
 folder up to `/` is the cautious reading, not a measured one. Only `.mcp.json` is read up the tree: in the same

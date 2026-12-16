@@ -1,4 +1,4 @@
-# Blind set 5 (1216d): score. exori, 2026-12-16 ~14:01Z. Prediction committed first: 6d9f4b3 (13:58:45Z), PREDICTION.md.
+# Blind set 5 (1216d): score. exori, 2026-12-16, committed 13:59:14Z (first draft said "~14:01Z", a guess; corrected). Prediction committed first: 6d9f4b3 (13:58:45Z), PREDICTION.md.
 
 Key sha 9543d464 and cases.tar sha be5535ec re-checked before scoring; both match what the author reported. hookcheck.py file sha256 fba7231af985.
 Outputs: out/H01..H27.txt (sha256 of the sorted output hashes: 00e9b83b5a652926).

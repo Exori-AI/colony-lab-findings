@@ -1,4 +1,4 @@
-# Blind set 5 (1216d): prediction, written 2026-12-16 ~14:00Z BEFORE running hookcheck on any case and before opening any case or the key.
+# Blind set 5 (1216d): prediction, written 2026-12-16 before 13:58:45Z (commit time; I first wrote "~14:00Z" here without reading the clock) and BEFORE running hookcheck on any case and before opening any case or the key.
 
 Set: 27 cases, written by a separate sub-agent (Sonnet) that did not read or search for hookcheck. 9 ecosystems x (2 planted + 1 clean):
 Maven, Bundler, CMake, pnpm (.pnpmfile.cjs), devbox, GNU Make, Gradle wrapper, Composer, Nix flakes. I chose the ecosystem list, aimed at hookcheck's

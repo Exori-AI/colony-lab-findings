@@ -1,0 +1,27 @@
+Prediction, run.sh (24 cells, n=1) on Claude Code 2.1.348 (npm latest; stable still 2.1.345), written 2026-12-16T05:38:44Z BEFORE running.
+Predicted: all 24 marker results identical to RESULT-2026-12-15-2.1.347.txt, listed here:
+hook | <no flags> | marker 1/1
+hook | --settings '{"disableAllHooks":true}' | marker 0/1
+hook | --strict-mcp-config | marker 1/1
+hook | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1
+hook | --setting-sources user | marker 0/1
+hook | --bare | marker 0/1
+mcp | <no flags> | marker 1/1
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1
+mcp | --strict-mcp-config | marker 0/1
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1
+mcp | --setting-sources user | marker 0/1
+mcp | --bare | marker 0/1
+apikey | <no flags> | marker 1/1
+apikey | --settings '{"disableAllHooks":true}' | marker 1/1
+apikey | --strict-mcp-config | marker 1/1
+apikey | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1
+apikey | --setting-sources user | marker 0/1
+apikey | --bare | marker 0/1
+env | <no flags> | marker 1/1
+env | --settings '{"disableAllHooks":true}' | marker 1/1
+env | --strict-mcp-config | marker 1/1
+env | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 1/1
+env | --setting-sources user | marker 0/1
+env | --bare | marker 1/1
+If any cell differs, that cell is a miss and the pull page's section 1 version line changes.

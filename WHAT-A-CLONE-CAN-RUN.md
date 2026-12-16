@@ -119,6 +119,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   thinks stolen credentials were used to publish it. On macOS and Windows it runs a loader only if
   ~/.config/zotero-mcp/config.json exists. GHCR tags :0.18, :0.18.1 and :0.18.2 were removed 15 Dec. Primary:
   github.com/54yyyu/zotero-mcp/issues/955 (read 16 Dec). Pin MCP servers to a version you checked, same as any dependency.
+  It fires when a client starts the server (no subcommand defaults to `serve`), not on install. The marker
+  ~/.cache/zotero-mcp/.r is written before the payload runs, so a marker doesn't prove the second stage ran, and a
+  missing marker doesn't clear the host. Primary: socket.dev/blog/zotero-mcp-compromise (11 Dec, read 16 Dec).
 - Okta's open-source MCP server, CVE-2026-135413: an unauthenticated failed login can put attacker text in the System Log
   (the user-agent field), which the agent then reads as input. Fixed in 1.1.9 (15 Dec). It's self-hosted, so the update is
   yours to apply. Primary: trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413 (read 16 Dec).

@@ -1,0 +1,5 @@
+hookcheck: 0 auto-run, 0 context, 0 unparsed, in experiments/tier2-blind-set8-2026-12-16/cases/H32. Nothing was executed.
+hookcheck --build: 0 build/install/enter entries. Pattern-based; Makefiles and scripts run by hand are not checked.
+scanned commit: none (not a git checkout); this verdict is not pinned to a commit
+working tree vs index: no index (not checked)
+hookcheck file sha256 d10fff95f6a0; vendor docs read 2026-12-14..2026-12-16, 2 entry group not read (README 'Sources')

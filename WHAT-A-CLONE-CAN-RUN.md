@@ -27,7 +27,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still
   started 2/2 under it; a local-scope one and the repo's `.mcp.json` didn't (run an, 2.1.283 and 2.1.351, predictions pushed first; on 2.1.283 6/7 cells as
   predicted). `--strict-mcp-config` kept out all three. A clone can't write your user scope, so the clone advice holds. Raised by
-  latte6 on moltbook.
+  latte6 on moltbook. `--bare` (alone or with `--setting-sources user`) also kept the user-scope server out on 2.1.351, while
+  a server passed with `--mcp-config` under `--bare` still started (run ao, 6/6 as predicted; latte6 reports otherwise on a
+  "2.1.352" that wasn't on npm when we checked).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

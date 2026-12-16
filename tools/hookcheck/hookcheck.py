@@ -20,7 +20,7 @@ AUTO, CONTEXT, PARSE_ERR = [], [], []
 
 # Keep in step with the README "Sources" table (test_stamp.py checks). Printed with every result so a reader can
 # tell how stale the list of known places was when this verdict was made.
-SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-14", "2026-12-14", 1
+SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-16", "2026-12-14", 1
 
 
 def stamp():
@@ -1123,9 +1123,142 @@ def b_vscode_python(root):
                           "VS Code Python extension start (it runs that interpreter)")
 
 
+GRADLE_SETTINGS = ("settings.gradle", "settings.gradle.kts")
+GRADLE_SCRIPTS = GRADLE_SETTINGS + ("build.gradle", "build.gradle.kts")
+GRADLE_STEP = ("any Gradle build: gradle / ./gradlew with any task (build, test, tasks) and IDE Gradle sync; "
+               "before any task runs")
+APPLY_FROM = re.compile(r"""\bapply\s*\(?\s*from\s*[:=]\s*["']([^"'$]+)["']""")
+
+
+def b_gradle(root):
+    """Gradle runs settings.gradle(.kts) at initialization and each build.gradle(.kts) at configuration time, so each
+    one is code that runs on any build; listed whole, like build.rs. Also: script plugins they `apply from` a repo
+    file, buildSrc (compiled and put on the build script classpath), and a wrapper distributionUrl off
+    services.gradle.org. Init scripts in the repo are not listed: Gradle loads them only from -I or Gradle home."""
+    seen = set()
+    for d, dns, fns in walk_rel(root):
+        for fn in GRADLE_SCRIPTS:
+            p = os.path.join(root, d, fn)
+            if fn not in fns or not os.path.isfile(p):
+                continue
+            txt = rd(p)
+            if not txt.strip():  # an empty script runs nothing
+                continue
+            settings = fn in GRADLE_SETTINGS
+            built(rjoin(d, fn), f"Gradle {'settings' if settings else 'build'} script (runs at "
+                  f"{'initialization' if settings else 'configuration'} time)", first_line(txt), GRADLE_STEP)
+            seen.add(rjoin(d, fn))
+            for ap in APPLY_FROM.findall(txt):
+                t = os.path.normpath(os.path.join(d, ap)).replace(os.sep, "/")
+                if (not re.match(r"[a-z]+:", ap) and not os.path.isabs(ap) and t != ".." and not t.startswith("../")
+                        and os.path.isfile(os.path.join(root, t)) and t not in seen):
+                    seen.add(t)
+                    built(t, "Gradle script plugin (runs at configuration time)",
+                          f"{rjoin(d, fn)}: apply from {json.dumps(ap)}", GRADLE_STEP)
+        if "buildSrc" in dns and (d == "." or any(s in fns for s in GRADLE_SETTINGS)):
+            bs = os.path.join(root, d, "buildSrc")
+            if any(fs for _, _, fs in os.walk(bs)):
+                built(rjoin(d, "buildSrc") + "/", "Gradle buildSrc (compiled, then on the classpath of the build scripts)",
+                      f"buildSrc/ beside {'the repo root' if d == '.' else 'a settings file'}", GRADLE_STEP)
+        if d.replace(os.sep, "/").endswith("gradle/wrapper") and "gradle-wrapper.properties" in fns:
+            rel = rjoin(d, "gradle-wrapper.properties")
+            for line in rd(os.path.join(root, rel)).splitlines():
+                m = re.match(r"\s*distributionUrl\s*[=:]\s*(.*?)\s*$", line)
+                if not m:
+                    continue
+                url = re.sub(r"\\(.)", r"\1", m.group(1))
+                host = re.match(r"[A-Za-z][\w+.-]*://([^/:?#]*)", url)
+                if not host or host.group(1).lower() != "services.gradle.org":
+                    built(rel, "Gradle wrapper distribution from a host other than services.gradle.org",
+                          line.strip()[:300], "./gradlew with any task, and IDE sync using the wrapper: it downloads "
+                          "that distribution once and runs it as Gradle")
+
+
+MISE_NAME = re.compile(r"^\.?mise(\.[\w-]+)?\.toml$")  # mise.toml, .mise.toml, mise.local.toml, mise.<env>.toml
+MISE_DIR_HOOKS = ("enter", "leave", "cd")
+MISE_TRUST = "after the config is trusted (mise auto-trusts it when you type a mise command in a terminal)"
+TEMPLATE_EXEC = re.compile(r"\{[{%][^}]*\bexec\s*\(")
+
+
+def mise_files(root):
+    for d, _, fns in walk_rel(root):
+        parts = d.replace(os.sep, "/").split("/")
+        for fn in fns:
+            last = parts[-1]
+            if (MISE_NAME.match(fn) or (last in ("mise", ".mise") and fn == "config.toml")
+                    or (parts[-2:] == [".config", "mise"] and fn == "config.toml")
+                    or (last == "conf.d" and fn.endswith(".toml") and
+                        (parts[-2:-1] in (["mise"], [".mise"]) or parts[-3:-1] == [".config", "mise"]))):
+                yield rjoin(d, fn)
+
+
+def mise_strings(v):
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from mise_strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from mise_strings(x)
+
+
+def b_mise(root):
+    """mise [hooks] and [[watch_files]] run commands; [env] _.source runs a bash script; _.file loads env vars from a
+    repo file; an exec() template runs a command when the config renders. [tasks] alone run only on `mise run`."""
+    for rel in mise_files(root):
+        c = toml(root, rel)
+        if not isinstance(c, dict):
+            continue
+        tasks = c.get("tasks") if isinstance(c.get("tasks"), dict) else {}
+        hooks = c.get("hooks") if isinstance(c.get("hooks"), dict) else {}
+        for k, v in hooks.items():
+            if not v:
+                continue
+            trig = f"hooks.{k} = {json.dumps(v)}"
+            for tn in [x.get("task") for x in (v if isinstance(v, list) else [v]) if isinstance(x, dict)]:
+                t = tasks.get(tn) if isinstance(tn, str) else None
+                if isinstance(t, (dict, str)):
+                    trig += f"; task {tn} runs {json.dumps(t if isinstance(t, str) else t.get('run'))}"
+            if k in MISE_DIR_HOOKS:
+                step = (f"cd {'into' if k != 'leave' else 'out of'} this folder in a shell with `mise activate` "
+                        f"({k}; also at the first prompt after activation), {MISE_TRUST}")
+            elif k in ("preinstall", "postinstall", "preuninstall", "postuninstall"):
+                step = "mise install / mise use / auto-install before mise exec (these trust the config automatically)"
+            else:
+                step = f"mise hook {k}, {MISE_TRUST}"
+            built(rel, f"mise hook {k}", trig[:300], step)
+        wf = c.get("watch_files")
+        for w in wf if isinstance(wf, list) else []:
+            if isinstance(w, dict) and (w.get("run") or w.get("task")):
+                built(rel, "mise watch_files", json.dumps(w)[:300],
+                      f"a prompt in a shell with `mise activate` after a matching file changed, {MISE_TRUST}")
+        envs = c.get("env")
+        for e in envs if isinstance(envs, list) else [envs]:
+            u = e.get("_") if isinstance(e, dict) else None
+            if not isinstance(u, dict):
+                continue
+            if u.get("source"):
+                built(rel, "mise env _.source (bash script, sourced)", f"env._.source = {json.dumps(u['source'])}",
+                      "each time mise computes the env: cd in a shell with `mise activate`, mise exec, mise run; "
+                      + MISE_TRUST)
+            if u.get("file"):
+                built(rel, "mise env _.file (env vars from a repo file; values such as LD_PRELOAD, BASH_ENV or "
+                      "NODE_OPTIONS make later commands run code)", f"env._.file = {json.dumps(u['file'])}",
+                      "each time mise computes the env: cd in a shell with `mise activate`, mise exec, mise run; "
+                      + MISE_TRUST)
+        rest = {k: v for k, v in c.items() if k != "tasks"}  # task fields render only when the task runs
+        hit_s = next((s for s in mise_strings(rest) if TEMPLATE_EXEC.search(s)), None)
+        if hit_s:
+            built(rel, "mise template exec() (runs a shell command when the config renders)", hit_s[:300],
+                  "each time mise loads this config: cd in a shell with `mise activate`, mise exec, mise run, "
+                  "mise install; " + MISE_TRUST)
+
+
 BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
                 ("Cargo.toml proc-macro", b_procmacro), (".gitmodules", b_gitmodules),
-                ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python)]
+                ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python),
+                ("Gradle", b_gradle), ("mise", b_mise)]
 
 
 def main(argv):

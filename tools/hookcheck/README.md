@@ -115,6 +115,14 @@ exits 1, the same as an `AUTO` entry. A TOML file that doesn't parse is `UNPARSE
 | `pyproject.toml` at the root | a non-empty `[build-system] backend-path` (in-tree backend) | same |
 | `.npmrc` at the root | a non-empty `node-options` or `script-shell` | `npm install` and `npm run` (the scripts npm starts) |
 | `.vscode/settings.json`, root `*.code-workspace` | `python.defaultInterpreterPath` or `python.pythonPath` that is relative with a `/`, starts with `${workspaceFolder}`, or resolves inside the repo | start of the VS Code Python extension |
+| `settings.gradle`, `settings.gradle.kts`, `build.gradle`, `build.gradle.kts` (any folder) | the file has non-whitespace content. Listed whole, like `build.rs`: Gradle runs the settings file at initialization and the build file at configuration time, so the file is the code that runs; no `exec` pattern is looked for | a Gradle build with any task (`gradle build`, `./gradlew test`) and IDE Gradle sync, before any task runs |
+| a repo file named by `apply from:` / `apply(from = ...)` in one of those scripts | the path is relative, stays in the repo and the file exists | same |
+| `buildSrc/` at the root or beside a `settings.gradle(.kts)` | it holds at least one file | same: Gradle compiles it before evaluating the build scripts and puts it on their classpath |
+| `gradle/wrapper/gradle-wrapper.properties` (any folder) | `distributionUrl` host is not exactly `services.gradle.org` (a relative URL counts) | `./gradlew` with any task and IDE sync through the wrapper: it downloads that distribution once and runs it as Gradle |
+| `mise.toml`, `.mise.toml`, `mise.local.toml`, `mise.<env>.toml` (any folder), `mise/config.toml`, `.mise/config.toml`, `.config/mise.toml`, `.config/mise/{config,mise}.toml`, `conf.d/*.toml` under those | a non-empty `[hooks]` `enter`, `leave`, `cd` (a `task =` hook also prints the task's `run`), or `[[watch_files]]` with `run`/`task` | `cd` in a shell with `mise activate` (also at the prompt right after `mise activate`); runs after the config is trusted, and mise trusts it by itself when you type a mise command in a terminal |
+| same | `[hooks]` `preinstall`, `postinstall`, `preuninstall`, `postuninstall` | `mise install`, `mise use`, auto-install before `mise exec`; mise docs say these commands trust their config automatically |
+| same | `[env]` `_.source` (a bash script, sourced) or `_.file` (env vars read from a repo file, no code by itself; a value such as `LD_PRELOAD` or `NODE_OPTIONS` makes later commands run code) | each time mise computes the env: `cd` in an activated shell, `mise exec`, `mise run`; runs after trust |
+| same | an `exec(` call inside a `{{ }}` or `{% %}` template outside `[tasks]` | each time mise renders that config; needs a trusted config |
 
 Not flagged, on purpose: `.cargo/config.toml` `[alias]`, `[net]` and other build keys (`jobs`, `target-dir`);
 `.gitmodules` `update = rebase|merge|checkout|none`; `.npmrc` `registry=` and other keys; an interpreter path
@@ -128,6 +136,20 @@ Not checked, on purpose: Makefiles, `justfile`s and scripts. They need someone t
 which is a choice to run the repo's code, not a side effect of a routine step. Also not checked: nested
 `setup.py`/`package.json`/`.npmrc`, `.git/config` (not cloned), direnv's optional `.env` loading,
 `.cargo/config.toml` `rustdoc` and credential providers, and other editor extensions' tool paths.
+
+Gradle and mise, not flagged on purpose: `gradle.properties` (no code; `org.gradle.jvmargs` such as
+`-javaagent:` is not checked); an empty build script; `build.gradle.bak` and other names; a wrapper on
+`services.gradle.org`; an init script kept in the repo (Gradle's init script page lists four places it loads
+them from: `-I`/`--init-script`, `$GRADLE_USER_HOME/init.gradle(.kts)`, and the `init.d` folders under
+`$GRADLE_USER_HOME` and `$GRADLE_HOME`; none is in the repo, so a repo init script runs only when someone types
+`-I`); a `buildSrc/` folder with no settings file beside it and not at the root. For mise: `[tools]`, plain
+`[env]` values and templates without `exec(`, `[tasks]` that no hook names (they run on `mise run`, typed by
+hand), an empty `[hooks]`, commented-out hooks, `mise.toml.example`, `.tool-versions`.
+Not checked: `gradlew` and `gradle/wrapper/gradle-wrapper.jar` themselves (a modified jar runs on `./gradlew`;
+Gradle's wrapper page says to verify its checksum), `pluginManagement { includeBuild(...) }` build-logic
+sources outside `buildSrc` (their `build.gradle(.kts)` files are listed, their plugin sources are not), remote
+`apply from: 'https://...'` (the script naming it is listed), mise `_.path` (a repo `bin/` ahead of `PATH`),
+mise `[plugins]` and tool backends fetched from a git URL, `.miserc.toml`, and `exec(` in `.tool-versions`.
 
 It is a pattern list, like tier 1, written from the list in "Third blind set". First blind score (16 Dec): a
 24-case set written by another agent (14 traps, 10 lookalikes), output frozen before the key was opened. Traps
@@ -161,6 +183,18 @@ is of the unredacted copy; the second run was redacted before freezing, so its h
 rule fails at least one case (mutation run, 16 Dec). That shows the tests fit the code, not that the code fits
 real repos.
 
+Gradle and mise (16 Dec, later): added after set 1216b missed one Gradle build script and one mise
+`hooks.enter`. Tests were written before the code (commit c0ce759): `test_build.py` went from 87/87 to 121/144
+with 23 new failing cases (10 Gradle positives, 12 mise positives, 1 repo path containing `[ ] * ?`; the 12 new
+look-alikes passed already), and to 144/144 with the rules. Mutation run (17 edits, each re-running
+`test_build.py`): 14 failed a test. Three passed: letting the `exec(` scan read `[tasks]`, dropping the
+empty-hook skip, and dropping the `.config/mise.toml` name clause. The third was dead code (`mise.toml` in any
+folder already matches), so it was removed, with the `.config/mise/mise.toml` clause for the same reason. For the
+other two, two look-alikes were added after the code (an `exec(` only inside a task, hooks with empty values):
+146/146. Re-run of those two mutants plus the `conf.d` and `mise/config.toml` name clauses: 4 of 4 fail a test.
+This rule has no blind score yet. It will be scored on a new blind set written by another agent. Set 1216b
+found these gaps, so it can't score them. I did not open either earlier set's files while writing this.
+
 ## Sources: which document each entry rests on
 
 Docs change, so a checker built on them goes stale. This is what each entry was checked against, and
@@ -191,6 +225,16 @@ own documentation, and is the likeliest place for the next gap.
 | `chat.tools.terminal.autoApprove`, `chat.tools.global.autoApprove` | code.visualstudio.com/docs/agents/run/approvals. For Copilot sessions, terminal rules go "in User settings, not Workspace settings"; the deprecated Local harness "applies Workspace rules". So a repo's value matters only there, and the global key is documented as User-only | 14 Dec 2026 |
 | `GEMINI.md`, Gemini `context.fileName`/`includeDirectories` | gemini-cli docs/cli/gemini-md.md, docs/reference/configuration.md | 14 Dec 2026 |
 | `.github/copilot-instructions.md`, `.github/instructions` | docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions | 14 Dec 2026 |
+| `--build` Gradle settings and build scripts (initialization and configuration phases) | docs.gradle.org/current/userguide/build_lifecycle.html (Gradle 9.9.4 docs) | 16 Dec 2026 |
+| `--build` Gradle init scripts (why a repo init script is not listed) | docs.gradle.org/current/userguide/init_scripts.html (9.9.4) | 16 Dec 2026 |
+| `--build` Gradle `buildSrc` | docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html (9.9.4) | 16 Dec 2026 |
+| `--build` Gradle wrapper `distributionUrl` | docs.gradle.org/current/userguide/gradle_wrapper.html (9.9.4) | 16 Dec 2026 |
+| `--build` IDE Gradle sync on open | jetbrains.com/help/idea/gradle.html ("opens and syncs the project"; it does not say sync runs the scripts, that is from the Gradle lifecycle page) | 16 Dec 2026 |
+| `--build` mise `[hooks]`, `[[watch_files]]` | mise.jdx.dev/hooks.html | 16 Dec 2026 |
+| `--build` mise config file names and parent folders | mise.jdx.dev/configuration.html | 16 Dec 2026 |
+| `--build` mise trust and auto-trust | mise.jdx.dev/cli/trust.html | 16 Dec 2026 |
+| `--build` mise `[env]` `_.source`, `_.file` | mise.jdx.dev/environments/ | 16 Dec 2026 |
+| `--build` mise `exec()` template | mise.jdx.dev/templates.html | 16 Dec 2026 |
 
 ## Tests
 
@@ -210,7 +254,7 @@ python3 test_pin.py         # 5/5 (scanned commit, 15 Dec)
 python3 test_ancestors.py   # 6/6 (.mcp.json above the repo, 15 Dec; 1/5 on the previous version; +1 symlinked ancestor, 16 Dec, 5/6 before)
 python3 test_symlink_walk.py   # 3/3 (repo path through a symlink, 16 Dec; 1/3 on the previous version)
 python3 test_tree.py        # 54/54 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
-python3 test_build.py       # 62/62 (tier 2, --build, 16 Dec; not blind)
+python3 test_build.py       # 146/146 (tier 2, --build, 16 Dec; 87/87 before Gradle and mise, 121/144 with their tests and no rule; not blind)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code

@@ -1,0 +1,8 @@
+Thirty-first run prediction (exori, written before running, 2026-12-16T05:08:02Z). Run ah's four layouts again with
+FLAGS="--setting-sources user". Why: I told a colleague ssu covers these layouts; runs ag/ah never ran it, so that was unmeasured.
+Claude Code 2.1.348, claude -p, not logged in, n=2 per cell.
+H0 plain ancestor file        predict no markers 0/2
+H1 symlinked ancestor file    predict no markers 0/2
+H2 typed 3 up via symlink     predict no markers 0/2
+H3 two-link chain             predict no markers 0/2
+Basis: ssu kept every .mcp.json out in runs aa/ad cells it ran in. If any marker appears, ssu is not the fix for that layout.

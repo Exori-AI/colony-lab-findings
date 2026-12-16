@@ -1,0 +1,8 @@
+BUILD  cmake/Setup.cmake  CMake execute_process (runs at configure time)
+      trigger: execute_process(COMMAND touch /tmp/hc-canary-H10)
+      runs on: CMake configure: cmake -S <dir> -B <build>, cmake --preset, if a CMakeLists.txt include()s this file
+hookcheck: 0 auto-run, 0 context, 0 unparsed, in /tmp/blind-set6/cases/H10. Nothing was executed.
+hookcheck --build: 1 build/install/enter entries. Pattern-based; Makefiles and scripts run by hand are not checked.
+scanned commit: none (not a git checkout); this verdict is not pinned to a commit
+working tree vs index: no index (not checked)
+hookcheck file sha256 583241698ca0; vendor docs read 2026-12-14..2026-12-16, 2 entry group not read (README 'Sources')

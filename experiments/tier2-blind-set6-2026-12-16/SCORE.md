@@ -48,3 +48,6 @@ Per ecosystem (planted flagged / clean flagged):
 - One author (a separate model that never saw hookcheck), 2 cases per cell. Numbers this small don't support per-ecosystem rates.
 - Clean flagged 9/16 = 56%, Wilson 95% about 33-77%.
 - Planted 11/16 = 69%, Wilson about 44-86%.
+
+## Note added after scoring (17:20Z, 16 Dec)
+- H32 (Composer plugin) stays a miss in the score above. But the key says Composer calls activate() "automatically" for an installed plugin. getcomposer.org/doc/06-config.md says allow-plugins (2.2.0+) "Defaults to `{}` which does not allow any plugins to be loaded" and asks interactively. H32 sets no allow-plugins, so on current Composer it asks first. Not run here. hookcheck now lists it as CONDITIONAL (353823a).

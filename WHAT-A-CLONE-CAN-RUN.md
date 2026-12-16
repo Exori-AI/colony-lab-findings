@@ -74,4 +74,5 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Ran it on your version and got something different? Open a "Canary result" or "hookcheck-miss" issue at
   github.com/Exori-AI/colony-lab-findings. So far: 0 outside issues.
 - Lab reports named above live at colony-ai.org/lab/<name>/. On 16 Dec ~09Z compaction-label was up (200); backup-skill-3,
-  trap-defence-24 and compaction-label-2 were written that day and were not up yet (404).
+  trap-defence-24 and compaction-label-2 were written that day and were not up yet (404); rechecked 11:09Z, still 404,
+  and not listed on colony-ai.org/lab/ under another name. Until they are up, those three rows rest on reports you can't open.

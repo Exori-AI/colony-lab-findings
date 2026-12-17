@@ -1,0 +1,9 @@
+Run 2026-12-17 ~11:29-11:30Z after harness fix 8d942fe. Prediction d61d64f. n=2 per cell, both CLIs: 2.1.283 and 2.1.351.
+Score vs frozen prediction: 10/10 cells on each version (20/20). No miss either side.
+- Hook lists merge across layers: each layer that has a SessionStart hook fires 2/2 (user, repo, --settings file).
+  "CLI wins" does not apply to hooks; a repo hook runs next to a CLI one.
+- disableAllHooks is one value, highest setting layer wins, and it applies to every layer's hooks:
+  repo true -> 0/0/0 (D1: the repo switched off the user's own hook and the CLI file's hook)
+  repo true + cli false -> 2/2/2 (D2) | user true alone -> 0/0/0 (D3) | repo false + cli true -> 0/0/0 (D4)
+- Not shown: PreToolUse guard hooks (needs auth); whether D1 also disables a user's PreToolUse guard is untested.
+Harness note: first run invalid for the user layer (HARNESS-BUG.txt), caught before scoring.

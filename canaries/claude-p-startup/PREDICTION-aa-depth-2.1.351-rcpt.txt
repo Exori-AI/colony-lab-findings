@@ -1,0 +1,4 @@
+Run aa with receipts on Claude Code 2.1.351 (npm publish 2026-12-16T22:48Z; installed --ignore-scripts, platform binary called directly), n=2/cell, written 2026-12-17T03:37:53Z BEFORE the run.
+Wall: all 12 cells at 0/2 or 2/2.
+Markers: same as 2.1.283 today (0fef90e): A1-A4 8/8 yes; F1-F6 0/12; F7 disableAllHooks 2/2 yes; C0 0/2.
+Receipts: planted lines list exactly one .mcp.json [probe]; C0 none; version field reads 2.1.351.

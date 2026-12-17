@@ -1,0 +1,4 @@
+SCORE, PREDICTION-az-A-2.1.351.txt (5ff289a, pushed 04:29Z before the run). Result RESULT-az-attrplugin-A-2.1.351-2026-12-17.txt (run ended 04:29:22Z, clock read).
+- MARKER yes 2/2; init "plugin:p:probe=failed" 2/2 (touch probe, not a real server). Hit.
+- attribute.sh v2: "plugin:p:probe 1 <tmp>/mkt/plugins/p/.mcp.json" 2/2; v1 "plugin:p:probe 0" 2/2. Hit.
+Wall ALL, as predicted. The directory-marketplace attribution replicates on 2.1.351 (Dec 16, 2026).

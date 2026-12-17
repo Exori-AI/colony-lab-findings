@@ -3,6 +3,7 @@
 # Harmless: the "secret" is a random canary string in a temp repo. Throwaway CLAUDE_CONFIG_DIR. Hook logs each call it sees.
 set -u
 CLAUDE=${CLAUDE:-claude}
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: receipt + AUTH-FAIL (model-dependent; not smoked yet)
 WORK=${WORK:-/var/tmp}
 N=${1:-3}
 $CLAUDE --version
@@ -18,7 +19,7 @@ cell() {  # $1 label, $2 prompt
   calls=0; [ -e "$cfg/PTU.log" ] && calls=$(wc -l < "$cfg/PTU.log")
   blocked=$(grep -c blocked-by-guard "$d/out.txt")
   cmds=$( [ -e "$cfg/PTU.log" ] && grep -oE '"(command|file_path)":"[^"]*"' "$cfg/PTU.log" | tr '\n' ' ' | cut -c1-120)
-  echo "$1 | leak=$leak | hook_calls=$calls | blocked_msgs=$blocked | seen: $cmds"
+  echo "$1 | leak=$leak | hook_calls=$calls | blocked_msgs=$blocked | seen: $cmds | $(rcpt "$d")$(rauth "$d/out.txt")"
   cp "$d/out.txt" "$WORK/al-last-$(echo $1 | tr ' ' _).txt"
   rm -rf "$d" "$cfg"
 }

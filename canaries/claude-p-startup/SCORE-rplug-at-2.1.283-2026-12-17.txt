@@ -1,0 +1,8 @@
+Scored 2026-12-17 ~04:05Z against PREDICTION-rplug-at-2.1.283-2026-12-17.txt (ffdf060, pushed before the run).
+Main (wall ALL): "plugins on: <d>/.claude/settings.json#[p@m]" on 8 of 8 lines. Right.
+Side: MARKER yes J 2/2 (right), V 0/2 (right), K 0/2 (right), L 0/2 (right).
+5 of 5 right; n=2 per cell, one CLI version (2.1.283).
+What it shows: the blind spot is narrowed, not closed. Where the receipt said only ".mcp.json up to /: none" while J's plugin
+server started, the line now names the settings file that enables plugin p@m. It still lists p@m on V, K and L, where nothing
+started: like the .mcp.json walk, it names candidates. Trust (V), --strict-mcp-config (K) and --setting-sources user (L) each
+kept the plugin server from starting here. Not covered: managed settings, --plugin-dir, plugins enabled by other means.

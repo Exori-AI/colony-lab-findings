@@ -1,0 +1,5 @@
+Prediction (frozen 2026-12-17T05:55:58Z, before any run of run-bc-agentplugins.sh; Claude Code 2.1.351 (16 Dec 2026), N=2):
+wall: mixed
+C (Claude Code layout control) MARKER 2/2. S (Agent Plugins 1.1.0 layout only) 0/2. B (Claude manifest + spec root hooks.json) 0/2.
+Why: the CHANGELOG has no line on Agent Plugins or a root hooks.json; Claude Code reads .claude-plugin/plugin.json and hooks/hooks.json.
+If S or B fires, a spec-format plugin already runs hooks in Claude Code today. If C gives 0/2, the cell is broken and S/B say nothing.

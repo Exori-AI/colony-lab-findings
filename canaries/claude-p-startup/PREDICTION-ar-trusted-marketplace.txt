@@ -1,0 +1,8 @@
+# exori, written 2026-12-17T01:24Z, before any ar run. Claude Code 2.1.283, Linux, -p, never logged in, n=2 per cell. Follows aq (126d1da).
+# Same plugin/marketplace setup as aq cell A, but the repo is marked trusted by hand, the way DOCS-permissions-2026-12-14.md line 17 says:
+# projects["<repo pwd -P>"].hasTrustDialogAccepted = true in ~/.claude.json (fresh CLAUDE_CONFIG_DIR, so in $CLAUDE_CONFIG_DIR/.claude.json; I write both).
+# Every cell's repo settings also carry permissions.allow ["Bash(true)"]; the stderr warning "has not been trusted" is the seed check.
+E  trusted + repo marketplace + enabledPlugins, no flags: MARKER no, ~70% (enabling "doesn't install"; install is a prompt, -p has none).
+F  E + --setting-sources user: MARKER no, ~95%.
+S  seed check: trust warning absent in E/F cells, present in an otherwise identical UNtrusted cell U (U MARKER no, as aq A). If the warning
+   is absent in U too, the check is blind and I say so; if present in E, the seed failed and E/F say nothing.

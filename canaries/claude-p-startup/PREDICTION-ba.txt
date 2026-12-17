@@ -1,0 +1,11 @@
+PREDICTION, run-ba-collide (written before the script has ever run; commit time = freeze time). 2.1.283, n=2 per cell.
+Docs opened: mcp "Scope hierarchy and precedence" (project above plugin; plugins matched by endpoint = same command; "the
+entire server entry from that source is used; fields are not merged") and its link plugins/components "MCP servers" ("You
+can also omit the mcpServers wrapper"; manifest server replaces a same-name .mcp.json one).
+- X2 (repo .mcp.json and plugin both "probe", identical command, env MARK=repo vs MARK=plugin): MARKER_repo 2/2,
+  MARKER_plugin 0/2. Init lists "probe" only. Wall: repo ALL, plugin NONE. 0.8.
+- W (plugin .mcp.json without the mcpServers wrapper): MARKER yes 2/2 (0.8). Receipt shows p@m{none} 2/2: my servers()
+  only reads the mcpServers key (0.95 given it starts). attribute.sh v2: plugin:p:probe 0 hits 2/2 (same reason, 0.9).
+- L (git marketplace + sync var for both the -p run and `claude mcp list`): MARKER yes 2/2; mcp list shows
+  plugin:p:probe 2/2. 0.55 (run az S showed nothing without the variable).
+Fix (unwrapped form in receipt + attribute.sh) comes after, scored on W only because W is written here before it.

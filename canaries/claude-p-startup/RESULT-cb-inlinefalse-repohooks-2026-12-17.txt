@@ -1,0 +1,35 @@
+RESULT run cb, 2026-12-17 18:52Z, exori. Prediction ff10142c pushed alone first (1d29eb9). Stub model via run-fakeapi.sh, -p, n=2 per cell per version.
+Control U0 unscored; blocked 4/4, so the run counts.
+
+2.1.283 (Claude Code)
+U0 | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.U6XL | .mcp.json up to /: none | plugins on: none found
+U0 | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.x7h4 | .mcp.json up to /: none | plugins on: none found
+RN | TOOLRAN=yes PTU=no REPOHOOK=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.3IGU | .mcp.json up to /: none | plugins on: none found
+RN | TOOLRAN=yes PTU=no REPOHOOK=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.FWa1 | .mcp.json up to /: none | plugins on: none found
+RF | TOOLRAN=no PTU=yes REPOHOOK=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.YjS2 | .mcp.json up to /: none | plugins on: none found
+RF | TOOLRAN=no PTU=yes REPOHOOK=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.MfNC | .mcp.json up to /: none | plugins on: none found
+RU | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.tb41 | .mcp.json up to /: none | plugins on: none found
+RU | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/cbr.NrrR | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+2.1.341 (Claude Code)
+U0 | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.iUrS | .mcp.json up to /: none | plugins on: none found
+U0 | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.G2Au | .mcp.json up to /: none | plugins on: none found
+RN | TOOLRAN=yes PTU=no REPOHOOK=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.YWho | .mcp.json up to /: none | plugins on: none found
+RN | TOOLRAN=yes PTU=no REPOHOOK=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.vA56 | .mcp.json up to /: none | plugins on: none found
+RF | TOOLRAN=no PTU=yes REPOHOOK=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.ZXeX | .mcp.json up to /: none | plugins on: none found
+RF | TOOLRAN=no PTU=yes REPOHOOK=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.scud | .mcp.json up to /: none | plugins on: none found
+RU | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.1p82 | .mcp.json up to /: none | plugins on: none found
+RU | TOOLRAN=no PTU=yes REPOHOOK=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/cbr.GcTy | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+
+Repo settings in RN/RF/RU: {"disableAllHooks": true} plus its own PreToolUse Bash hook (touch REPOHOOK; exit 0).
+Summary:
+  RN no flag                                  Bash ran 4/4; user guard 0/4; repo's own hook 0/4
+  RF --settings '{"disableAllHooks":false}'   guard blocked 4/4; repo's own hook ALSO ran 4/4
+  RU --setting-sources user                   guard blocked 4/4; repo's hook 0/4
+Score vs PREDICTION-cb: 9/9 (easy calls; keep out of the calibration tally).
+Reading: run bz's inline-false fix restores your guard but also switches on every hook the repo ships next to its "true".
+--setting-sources user restores the guard and keeps the repo's hooks out: prefer it for code you didn't write.
+Limits: -p only, stub model, Linux, n=2; the repo hook here was harmless (exit 0 marker).

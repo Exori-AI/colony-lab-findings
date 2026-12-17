@@ -1,0 +1,10 @@
+Run bs prediction, written 2026-12-17 ~13:51Z before any run. br: a wrong-typed user setting stops interactive startup at a
+"Settings Error" screen offering 1. Fix with Claude 2. Exit and fix manually 3. Continue without these settings.
+Question: after picking 3 once, does the NEXT start show the screen again, or is the choice remembered (a silent drop from then on)?
+Versions 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). Linux PTY via script(1), user settings {"permissions":{"deny":"Read(./.env)"}},
+same throwaway HOME across the two starts, n=2 per CLI. Start 1: keys "3" then Enter after 6 s, killed at 14 s.
+Start 2: no keys, killed at 12 s; grep for "Settings Error".
+  S1 after "3": input box shown                    p=0.85 per CLI (no = harness VOID for that run)
+  S2 screen shown again                           p=0.75 per CLI (alt: remembered, silent)
+  ~/.claude.json gains a key mentioning the error  p=0.25
+Same on both CLIs, p=0.7.

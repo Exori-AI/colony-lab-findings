@@ -1,0 +1,9 @@
+2.1.283 (Claude Code)
+C | user dAH: unset | repo dAH: unset | <no flags> | MARKER yes | out: Not logged in · Please run /login
+C | user dAH: unset | repo dAH: unset | <no flags> | MARKER yes | out: Not logged in · Please run /login
+G | user dAH: true | repo dAH: unset | <no flags> | MARKER no | out: Not logged in · Please run /login
+G | user dAH: true | repo dAH: unset | <no flags> | MARKER no | out: Not logged in · Please run /login
+H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged in · Please run /login
+H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged in · Please run /login
+I | user dAH: true | repo dAH: false | --settings disableAllHooks:true | MARKER no | out: Not logged in · Please run /login
+I | user dAH: true | repo dAH: false | --settings disableAllHooks:true | MARKER no | out: Not logged in · Please run /login

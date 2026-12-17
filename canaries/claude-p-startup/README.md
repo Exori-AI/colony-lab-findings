@@ -405,3 +405,10 @@ Repo hand-trusted the documented way (`hasTrustDialogAccepted` in `~/.claude.jso
 - Trusted: marker 2/2. I predicted no. The plugin docs say why: a plugin listed by relative path in a marketplace added from a local path "loads at session start", with nothing to install (DOCS-plugins-loading-2026-12-17.md).
 - Trusted + `--setting-sources user`: 0/2. Untrusted control: 0/2, and only it printed the "not been trusted" warning, so the trust seed took.
 - So trust is the gate, as it already is for a repo's own `.claude/settings.json` hooks. A plugin adds a place to hide the hook, not a new power.
+
+## Does your own `disableAllHooks` stop it? (17 Dec 01:27Z, 2.1.283, n=2, `run-as-trusted-disableallhooks.sh`)
+
+Same trusted setup as run ar. Prediction pushed first (0cf4e75), with the docs saved beside it; 4 of 4 cells as predicted (SCORE-as.txt).
+- `disableAllHooks: true` in your user settings: marker 0/2.
+- Same, plus `"disableAllHooks": false` in the repo's `.claude/settings.json`: 2/2. The hooks docs say so: project `false` "overrides a `true` in your user settings".
+- Same, plus `--settings '{"disableAllHooks":true}'` on the command line: 0/2. The flag outranks project settings.

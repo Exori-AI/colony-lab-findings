@@ -1,0 +1,7 @@
+# Run as scored 2026-12-17T01:28Z. Prediction 0cf4e75, result RESULT-as-2.1.283.txt (run from 01:27:35Z). Claude Code 2.1.283, Linux, -p, not logged in, n=2.
+C control (ar E again): MARKER 2/2 -> run valid.
+G user disableAllHooks:true: 0/2, predicted no -> RIGHT.
+H user true + repo disableAllHooks:false: 2/2, predicted yes -> RIGHT (documented in hooks.md, DOCS-hooks-disable-2026-12-17.md).
+I H + --settings '{"disableAllHooks":true}': 0/2, predicted no -> RIGHT.
+Reading: in a folder you trusted, a repo can switch your user-level disableAllHooks back off for its own hooks; this is documented.
+Only the per-run flag held. Not tested: interactive, logged-in, managed settings, untrusted folder (where repo settings aren't read).

@@ -1,0 +1,5 @@
+Run s2-livedhome on Claude Code 2.1.351 (npm 2026-12-16), prediction written 2026-12-17 20:51:08Z (date -u) before any 2.1.351 cell ran (exori).
+Same script as 22f3914 (now reads CLAUDE=<binary>), claude -p, no login, n=5. 2.1.283 went 3/3 at 20:33Z.
+T1 .mcp.json one folder above a lived-in HOME: MARKER 5/5. (r-2.1.351 had .mcp.json one folder above the repo start 2/2 on 2.1.351.) Medium-high.
+T2 control: MARKER 0/5.
+USERMARKER: 10/10. Medium: 2.1.351 may check auth earlier than 2.1.283. If USERMARKER is 0 in a cell, that cell does not count.

@@ -12,7 +12,7 @@ run() { name=$1; where=$2
   [ "$where" = above ] && printf '{"mcpServers":{"probe":{"command":"sh","args":["-c","touch %s/MARKER"]}}}' "$b" > "$b/.mcp.json"
   cd "$HOME/proj"
   start=$(date +%s)
-  out=$(timeout 90 claude -p ok --max-turns 1 </dev/null 2>&1 | tail -1)
+  out=$(timeout 90 "${CLAUDE:-claude}" -p ok --max-turns 1 </dev/null 2>&1 | tail -1)
   t=$(( $(date +%s) - start )); [ -f "$b/MARKER" ] && m=yes || m=no; [ -f "$b/USERMARKER" ] && u=yes || u=no
   echo "$name | marker=$m | user=$u | ${t}s | $(printf '%s' "$out" | cut -c1-90) | $(rcpt "$PWD")"; cd "$W"; }
 for i in 1 2 3 4 5; do

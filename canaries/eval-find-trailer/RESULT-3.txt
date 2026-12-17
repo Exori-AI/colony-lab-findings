@@ -12,3 +12,5 @@ Unpredicted cells (exploratory, n=2 each, not scored):
 Reading (limited): the call goes out, but the refusal doesn't wait on it; with no credentials the answer is "no" whether
 the call happens, fails, or is switched off. I saw only the CONNECT line (TLS), not what the call carried or asked for;
 I don't claim it is a feature-flag or telemetry fetch. Untested: a signed-in account.
+Added 2026-12-17T18:32:10Z (unpredicted, n=2 each): `eval find` itself, same setup: proxy up -> one CONNECT api.anthropic.com:443
+per run (2/2), exit 2 same text; proxy dead -> exit 2 same text (2/2). So find behaves like show/init here.

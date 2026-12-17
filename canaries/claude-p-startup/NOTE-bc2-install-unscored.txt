@@ -1,0 +1,5 @@
+2026-12-17T05:57Z, Claude Code 2.1.351. Prediction PREDICTION-bc2-install.txt (c145f97) is UNSCORED: the column I added could not answer it.
+The column counted dirs under the config dir's plugins/ matching */p*; it read C 5, S 3, B 3 (n=1). By hand: installed_plugins.json was empty in
+both C and S (directory-marketplace plugins load in place), and plugins/data/p-m appeared in C only. A Claude-manifest plugin with no hooks at all
+also got no data/p-m, so that folder tracks a hook running, not the plugin loading. Install vs hook-read for cell S is still not separated.
+Column removed; run-bc-agentplugins.sh is back to 42e3d07.

@@ -3,6 +3,7 @@
 # while project settings stay on? (--setting-sources user does it, but drops all project settings.)
 # CLAUDE=path/to/claude (default: claude on PATH)
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 C=${CLAUDE:-claude}
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 run() { name=$1; k=$2; us=$3
@@ -14,7 +15,7 @@ run() { name=$1; k=$2; us=$3
   cd "$s"
   timeout 50 "$C" -p ok --max-turns 1 </dev/null > "$b/out.txt" 2>&1
   [ -f "$b/MARKER" ] && m=yes || m=no
-  echo "$name | K=$k | user settings=${us:-none} | marker=$m"; cd "$W"; }
+  echo "$name | K=$k | user settings=${us:-none} | marker=$m | $(rcpt "$PWD")"; cd "$W"; }
 for n in 1 2; do
   run "N0 #$n" 1 "" &
   run "E1 #$n" 1 '{"enableAllProjectMcpServers":false}' &

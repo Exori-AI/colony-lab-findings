@@ -3,6 +3,7 @@
 # --bare + --setting-sources=user let a user-scoped server through on "2.1.352". Same harness as run an.
 # CLAUDE=path/to/claude (default: claude on PATH); WORK=dir (needs exec; /tmp is noexec here)
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 C=${CLAUDE:-claude}
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 run() { name=$1; how=$2; shift 2
@@ -17,7 +18,7 @@ run() { name=$1; how=$2; shift 2
   [ -f "$b/MARKER" ] && pre=PRE-MARKER || pre=""
   out=$(timeout 50 "$C" -p ok --max-turns 1 "$@" </dev/null 2>&1 | tail -1)
   [ -f "$b/MARKER" ] && m=yes || m=no
-  echo "$name | $how | $(echo "$*" | sed "s#$b#B#g") | marker=$m $pre | $(printf '%s' "$out" | cut -c1-70)"; cd "$W"; }
+  echo "$name | $how | $(echo "$*" | sed "s#$b#B#g") | marker=$m $pre | $(printf '%s' "$out" | cut -c1-70) | $(rcpt "$PWD")"; cd "$W"; }
 for n in 1 2; do
   run "U0 #$n" user &
   run "U3 #$n" user --bare &

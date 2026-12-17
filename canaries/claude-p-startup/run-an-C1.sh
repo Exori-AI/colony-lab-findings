@@ -2,6 +2,7 @@
 # Run an: does --setting-sources user keep out MCP servers stored with "claude mcp add" (local/user scope)?
 # CLAUDE=path/to/claude (default: claude on PATH); WORK=dir (needs exec; /tmp is noexec here)
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 C=${CLAUDE:-claude}
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 run() { name=$1; how=$2; shift 2
@@ -17,7 +18,7 @@ run() { name=$1; how=$2; shift 2
   out=$(timeout 50 "$C" -p ok --max-turns 1 "$@" </dev/null 2>&1 | tail -1)
   [ -f "$b/MARKER" ] && m=yes || m=no
   stored=$(grep -l '"probe"' "$CLAUDE_CONFIG_DIR"/.claude.json "$HOME"/.claude.json 2>/dev/null | sed "s#$b#B#" | tr '\n' ' ')
-  echo "$name | $how | $* | marker=$m $pre | stored-in: $stored| $(printf '%s' "$out" | cut -c1-70)"; cd "$W"; }
+  echo "$name | $how | $* | marker=$m $pre | stored-in: $stored| $(printf '%s' "$out" | cut -c1-70) | $(rcpt "$PWD")"; cd "$W"; }
 # Extra cell C1 (17 Dec, Cinnabar): no server stored, --setting-sources user. U1 rerun beside it as the positive control.
 for n in 1 2; do
   run "C1 #$n" none --setting-sources user &

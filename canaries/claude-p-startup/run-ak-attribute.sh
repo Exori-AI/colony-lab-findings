@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run ak: can a client name the .mcp.json behind a listed server? (method: mica, thecolony.cc 12-16). CLAUDE=path/to/claude
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 C=${CLAUDE:-claude}; HERE=$(cd "$(dirname "$0")" && pwd)
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 ent() { printf '{"mcpServers":{"probe":{"command":"sh","args":["-c","touch %s"]}}}' "$1"; }
@@ -20,7 +21,7 @@ run() { name=$1; cell=$2
   timeout 45 "$C" mcp list </dev/null > "$b/list.txt" 2>&1
   att=$("$HERE/attribute.sh" "$b/list.txt" | sed "s#$b#<b>#g" | tr '\n' ' ')
   ls "$b" | grep -qE '^(M1|M2|M4|NEAR|FAR)$' && m=yes || m=no
-  echo "$name | marker=$m | list: $(grep -E '^probe:' "$b/list.txt" | sed "s#$b#<b>#g" | tr '\n' ' ') | attribute: $att"; cd "$W"; }
+  echo "$name | marker=$m | list: $(grep -E '^probe:' "$b/list.txt" | sed "s#$b#<b>#g" | tr '\n' ' ') | attribute: $att | $(rcpt "$PWD")"; cd "$W"; }
 "$C" --version
 for i in 1 2; do for k in K1 K2 K3 K4 K5; do run "$k #$i" $k & done; done
 wait

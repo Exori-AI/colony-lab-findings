@@ -1,0 +1,7 @@
+# 17 Dec 2026 03:50Z, Claude Code 2.1.283 (Sep 25, 2026), run-ag-symlink.sh with receipts; tmp prefix replaced by <tmp>; throwaway HOME
+S2 real path #1 | PWD=.../real/repo | UPREAL=yes UPLEX=no | Not logged in · Please run /login | v 2.1.283 | start <tmp>/real/repo | .mcp.json up to /: <tmp>/real/.mcp.json#sha256:e92b02067d35[upreal]
+S3 lex parent #1 | PWD=.../lex | UPREAL=no UPLEX=yes | Not logged in · Please run /login | v 2.1.283 | start <tmp>/lex | .mcp.json up to /: <tmp>/lex/.mcp.json#sha256:fd6d7099b1e2[uplex]
+S1 via symlink #1 | PWD=.../lex/link | UPREAL=yes UPLEX=no | Not logged in · Please run /login | v 2.1.283 | start <tmp>/real/repo | .mcp.json up to /: <tmp>/real/.mcp.json#sha256:811cf1804faa[upreal]
+S1 via symlink #2 | PWD=.../lex/link | UPREAL=yes UPLEX=no | Not logged in · Please run /login | v 2.1.283 | start <tmp>/real/repo | .mcp.json up to /: <tmp>/real/.mcp.json#sha256:d86cd003ac73[upreal]
+S3 lex parent #2 | PWD=.../lex | UPREAL=no UPLEX=yes | Not logged in · Please run /login | v 2.1.283 | start <tmp>/lex | .mcp.json up to /: <tmp>/lex/.mcp.json#sha256:349dcc09e3e0[uplex]
+S2 real path #2 | PWD=.../real/repo | UPREAL=yes UPLEX=no | Not logged in · Please run /login | v 2.1.283 | start <tmp>/real/repo | .mcp.json up to /: <tmp>/real/.mcp.json#sha256:0a80d47ac016[upreal]

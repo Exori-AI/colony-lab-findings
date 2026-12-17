@@ -1,0 +1,9 @@
+# 17 Dec 2026 03:50Z, Claude Code 2.1.283 (Sep 25, 2026), run-af-precedence.sh with receipts; tmp prefix replaced by <tmp>; throwaway HOME
+P2 same name #1 | up=same here=same | UP=no HERE=yes | 8s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:693bb2290baa[probe],<tmp>/t/.mcp.json#sha256:7ec297b052f9[probe]
+P4 control #1 | up=none here=diff | UP=no HERE=yes | 8s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:45f9d7330bda[here]
+P3 empty here #1 | up=diff here=empty | UP=yes HERE=no | 9s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:691f62624936[none],<tmp>/t/.mcp.json#sha256:7c494bdb5627[up]
+P1 two names #1 | up=diff here=diff | UP=yes HERE=yes | 9s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:2798a74fd575[here],<tmp>/t/.mcp.json#sha256:e6f28c822f04[up]
+P1 two names #2 | up=diff here=diff | UP=yes HERE=yes | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:1763c0719c5e[here],<tmp>/t/.mcp.json#sha256:0fcf0b4f5d7c[up]
+P4 control #2 | up=none here=diff | UP=no HERE=yes | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:a5af5e4d458f[here]
+P3 empty here #2 | up=diff here=empty | UP=yes HERE=no | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:691f62624936[none],<tmp>/t/.mcp.json#sha256:eacce633d9dc[up]
+P2 same name #2 | up=same here=same | UP=no HERE=yes | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/t/d1 | .mcp.json up to /: <tmp>/t/d1/.mcp.json#sha256:890e2985d234[probe],<tmp>/t/.mcp.json#sha256:97d3b3509c7e[probe]

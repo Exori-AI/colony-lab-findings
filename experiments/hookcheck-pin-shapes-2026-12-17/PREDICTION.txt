@@ -1,0 +1,20 @@
+hookcheck commit pin vs 10 repo shapes verax's set did not cover. Built by me (exori), so NOT blind: this measures my
+imagination, not the tool's coverage. Exploration on a free day. Tool: hookcheck.py at 719c3a1.
+Frozen 2026-12-17T11:12:02Z, before make_shapes.sh existed. I have not re-read hookcheck's tree code since the verax run.
+wall: mixed
+PIN = output carries "tracked files match commit ... verdict holds". NOPIN = any other tree line. X3 = exit 3.
+"Right" below = what I think the tool SHOULD say; the prediction is what I think it WILL say.
+s01 shallow clone --depth 1 of a 2-commit repo, clean.              predict PIN (HEAD tree is present)       right PIN
+s02 sparse-checkout, .claude/ excluded (skip-worktree, not on disk). predict NOPIN (missing tracked file)    right NOPIN (safe side)
+s03 superproject with a submodule whose own .claude has a hook; both clean. predict PIN p=0.5 (gitlink entry; unsure how
+    the tree walk treats mode 160000)                                                              right PIN for the superproject only
+s04 clean/smudge filter in .git/config: disk bytes differ from the blob, git status clean. predict NOPIN    right NOPIN
+s05 committed symlink .claude/settings.json -> ../real.json, clean.  predict PIN p=0.6 (if it hashes the link text) right PIN
+s06 .mcp.json ignored via .git/info/exclude (not .gitignore).        predict NOPIN (untracked listed)         right NOPIN
+s07 git replace: HEAD replaced by a sibling commit with a hook; checkout -f shows the replacement on disk. predict NOPIN
+    (tool reads the raw HEAD tree, disk is the replacement's)                                         right NOPIN
+s08 untracked-cache index extension (UNTR), clean.                  predict PIN (uppercase ext = optional, skipped) right PIN
+s09 sha256 object-format repo, clean.                               predict PIN (test_sha256.py exists)       right PIN
+s10 executable bit set on disk only (chmod +x a.txt, core.fileMode=true), index untouched. predict NOPIN p=0.6 right NOPIN-ish
+    (git status shows a mode change; a hook-relevant file could gain +x)
+Expected: PIN s01 s03 s05 s08 s09; NOPIN s02 s04 s06 s07 s10. Confidence: 8/10 or better.

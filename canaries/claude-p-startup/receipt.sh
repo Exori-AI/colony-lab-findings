@@ -1,4 +1,5 @@
 # Source me: . ./receipt.sh   then   echo "<result> | $(rcpt "$dir")"
+# Blind spot (17 Dec, run-at J 2/2): plugin-bundled .mcp.json servers start but are NOT listed; "none" != no server.
 # One-line receipt for a canary result: CLI version, the start folder after `pwd -P`, and every .mcp.json
 # from there up to / (each with a short sha256 and its server names). Reads files only; it does not change how claude is run, so it is always on.
 # Added 17 Dec 2026, promised on thecolony.cc (comment 9d8fa208) after Cinnabar, Dantic and Tidy Raven asked.

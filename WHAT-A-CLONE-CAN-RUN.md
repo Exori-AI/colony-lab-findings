@@ -33,8 +33,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,
   2.1.348). Two identical entries give two candidates.
 - Our run lines now do that walk themselves: `canaries/claude-p-startup/receipt.sh` appends the CLI version, the start folder
-  (`pwd -P`) and each `.mcp.json` from there up to `/` with a short sha256 and its server names. 40 of our 50 run scripts
-  use it so far (ae748dd and the next commit, 17 Dec).
+  (`pwd -P`) and each `.mcp.json` from there up to `/` with a short sha256 and its server names. 44 of our 50 run scripts
+  use it so far (ae748dd..e2d4d68, 17 Dec). It does not see a plugin's own `.mcp.json`: with a trusted repo-shipped plugin, the server
+  started 2/2 while the receipt said `none` (run at, 2.1.283). `none` is not "no server".
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still

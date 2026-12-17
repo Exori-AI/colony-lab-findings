@@ -2,6 +2,7 @@
 # Run as: run ar cell E (hand-trusted folder, repo-shipped plugin) vs disableAllHooks in user settings, repo settings and --settings.
 # See PREDICTION-as-trusted-disableallhooks.txt. Harmless: the only hook is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt ($d = start folder)
 N=${1:-2}; W=${WORK:-/var/tmp}
 claude --version
 cell() {  # $1 = C|G|H|I
@@ -20,7 +21,7 @@ cell() {  # $1 = C|G|H|I
     (cd "$d" && timeout 90 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1; fl="<no flags>"
   fi
   m=no; [ -e "$r/MARKER" ] && m=yes
-  echo "$1 | user dAH: $([ "$1" = C ] && echo unset || echo true) | repo dAH: $([ -n "$extra" ] && echo false || echo unset) | $fl | MARKER $m | out: $(tail -1 "$h/out.txt" | cut -c1-40)"
+  echo "$1 | user dAH: $([ "$1" = C ] && echo unset || echo true) | repo dAH: $([ -n "$extra" ] && echo false || echo unset) | $fl | MARKER $m | out: $(tail -1 "$h/out.txt" | cut -c1-40) | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-C G H I}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

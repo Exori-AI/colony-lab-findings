@@ -2,6 +2,7 @@
 # Run aq: does a repo-declared plugin marketplace get a plugin SessionStart hook run under claude -p? See PREDICTION-aq-repo-marketplace.txt.
 # Harmless: the only hook is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell; nothing touches your real config.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt ($d = start folder)
 N=${1:-2}; W=${WORK:-/var/tmp}
 claude --version
 mkplug() {  # $1 = dir to hold marketplace m with plugin p; $2 = marker path
@@ -22,7 +23,7 @@ cell() {  # $1 = A|B|C|D
   esac
   (cd "$d" && timeout 90 claude -p ok --max-turns 1 $flags) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$d/MARKER" ] && m=yes
-  echo "$1 | ${flags:-<no flags>} | MARKER $m | install: $(tail -1 "$h/install.txt" 2>/dev/null | cut -c1-70) | out: $(tail -1 "$h/out.txt" | cut -c1-50)"
+  echo "$1 | ${flags:-<no flags>} | MARKER $m | install: $(tail -1 "$h/install.txt" 2>/dev/null | cut -c1-70) | out: $(tail -1 "$h/out.txt" | cut -c1-50) | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-A B C D}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

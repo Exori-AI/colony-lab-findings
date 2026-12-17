@@ -2,6 +2,7 @@
 # Run ar: as run aq cell A, but with the repo hand-trusted (hasTrustDialogAccepted). See PREDICTION-ar-trusted-marketplace.txt.
 # Harmless: the only hook is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt ($d = start folder)
 N=${1:-2}; W=${WORK:-/var/tmp}
 claude --version
 cell() {  # $1 = E|F|U|M
@@ -18,7 +19,7 @@ cell() {  # $1 = E|F|U|M
   (cd "$d" && timeout 90 claude -p ok --max-turns 1 $flags) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$r/MARKER" ] && m=yes
   w=absent; grep -q -i "not been trusted" "$h/out.txt" && w=PRESENT
-  echo "$1 | ${flags:-<no flags>} | MARKER $m | trust warning $w | out: $(tail -1 "$h/out.txt" | cut -c1-50)"
+  echo "$1 | ${flags:-<no flags>} | MARKER $m | trust warning $w | out: $(tail -1 "$h/out.txt" | cut -c1-50) | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-U E F}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

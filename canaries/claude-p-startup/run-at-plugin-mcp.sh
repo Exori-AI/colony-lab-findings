@@ -2,6 +2,7 @@
 # Run at: a repo-shipped plugin that bundles an MCP server (no hooks). See PREDICTION-at-plugin-mcp.txt.
 # Harmless: the server command is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt ($d = start folder)
 N=${1:-2}; W=${WORK:-/var/tmp}
 claude --version
 cell() {  # $1 = V|J|K|L
@@ -17,7 +18,7 @@ cell() {  # $1 = V|J|K|L
   flags=""; [ "$1" = K ] && flags="--strict-mcp-config"; [ "$1" = L ] && flags="--setting-sources user"
   (cd "$d" && timeout 90 claude -p ok --max-turns 1 $flags) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$r/MARKER" ] && m=yes
-  echo "$1 | $([ "$1" = V ] && echo untrusted || echo trusted) | ${flags:-<no flags>} | MARKER $m | out: $(tail -1 "$h/out.txt" | cut -c1-40)"
+  echo "$1 | $([ "$1" = V ] && echo untrusted || echo trusted) | ${flags:-<no flags>} | MARKER $m | out: $(tail -1 "$h/out.txt" | cut -c1-40) | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-V J K L}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

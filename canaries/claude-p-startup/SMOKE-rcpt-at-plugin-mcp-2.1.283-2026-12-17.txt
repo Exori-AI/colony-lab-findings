@@ -1,0 +1,6 @@
+# 17 Dec 2026 03:53Z, Claude Code 2.1.283 (Sep 25, 2026), run-at-plugin-mcp.sh with receipts. CELLS=V L N=1 then CELLS=J N=2. tmp prefix -> <tmp>.
+# BLIND SPOT: in J the repo's plugin-bundled MCP server started 2/2 while the receipt says 'none'. The receipt walks ancestor .mcp.json files only; it does not see plugin .mcp.json files.
+V | untrusted | <no flags> | MARKER no | out: Not logged in · Please run /login | v 2.1.283 | start <tmp>/atr.NkEl | .mcp.json up to /: none
+L | trusted | --setting-sources user | MARKER no | (x2, same line) | .mcp.json up to /: none
+J | trusted | <no flags> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 | start <tmp>/atr.Vo7z | .mcp.json up to /: none
+J | trusted | <no flags> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 | start <tmp>/atr.qkka | .mcp.json up to /: none

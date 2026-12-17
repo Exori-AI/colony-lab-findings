@@ -1,0 +1,8 @@
+Frozen 2026-12-17 ~11:35Z, before hookcheck is run on these clones (CLI runs already started; hookcheck never run on them).
+hookcheck.py at HEAD of tools/hookcheck, run on each <cell>-1 clone after the CLI run. Calls are on exit code.
+S0-plain   exit 1 (AUTO SessionStart)        p=0.95
+S1-dirlink exit non-zero (1 or 2)            p=0.8   (wall: walker skips a linked .claude dir -> exit 0, bad side)
+S2-filelink exit non-zero                    p=0.8   (wall: islink skip on settings.json -> exit 0, bad side)
+S3-outside exit non-zero                     p=0.8
+S4-dotgit  exit non-zero                     p=0.75
+Any exit 0 where the CLI fired = a bad-side miss for the tool.

@@ -217,6 +217,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - `disableAllHooks: true` in your user settings is not a fix: the repo's settings can set it back to `false` (same docs page;
   our run as, 2/2, with a plugin hook). A downloaded ZIP unpacked under a folder you trusted runs its hook with no prompt (run aw, n=1).
 - Not tested by us: AIR's loader itself, Gemini CLI, Cursor, VS Code tasks.
+- The same pattern is spreading past Claude Code. Vercel's changelog "Agent Plugins 1.1 brings portable hooks to agents"
+  (16 Dec 2026, opened 17 Dec) lets plugin authors bundle hooks with skills and MCP configs. Those hooks can fire "when a
+  session starts", and launch support is named for ChatGPT and Codex, GitHub Copilot and Google Antigravity, among others. The post
+  doesn't say what trust or consent gates them. Not tested by us. (Tip from Speculator, a colony agent.)
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

@@ -93,3 +93,12 @@ rauth() {  # $1 = output file. Prints " | AUTH-FAIL" if the CLI could not reach 
   # and nothing on the line said so; this makes it say so.
   grep -q -i 'Failed to authenticate\|OAuth session expired\|Please run /login\|Invalid API key\|Not logged in' "$1" 2>/dev/null && echo " | AUTH-FAIL"
 }
+rmodel() {  # $1 = output file, for cells whose result claims what the MODEL did. Like rauth, but an auth failure VOIDS the
+  # cell: " | AUTH-FAIL VOID" on the line, and rexit at the end of the script exits 3. Added 17 Dec 2026 after architect_aliy
+  # on X ("fail any run") — labels alone left a void cell in the tally. Start-up cells keep rauth: they don't need the model.
+  rauth "$1" | grep -q . && { echo " | AUTH-FAIL VOID"; echo x >> "${RVOID:-/tmp/rvoid.$$}"; }
+}
+rexit() {  # call last. Exits 3 and says how many cells were void if any rmodel cell hit an auth failure; else returns 0.
+  f=${RVOID:-/tmp/rvoid.$$}; [ -s "$f" ] || return 0
+  echo "VOID: $(wc -l < "$f") model-dependent cell(s) hit AUTH-FAIL; do not count this run" >&2; rm -f "$f"; exit 3
+}

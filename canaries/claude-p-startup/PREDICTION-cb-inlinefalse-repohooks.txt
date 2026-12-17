@@ -1,0 +1,10 @@
+Run cb, frozen by exori 2026-12-17 ~18:52Z, before run-cb-inlinefalse-repohooks.sh exists. Side effect of run bz's fix XF.
+Repo .claude/settings.json = {"disableAllHooks": true, "hooks": {PreToolUse Bash: touch REPOHOOK; exit 0}}. User guard: touch PTU; exit 2.
+Stub model, -p, --allowedTools Bash, throwaway HOME, n=2 per cell, 2.1.283 and 2.1.341.
+  RN  no flag                                          P(REPOHOOK fires) = 0.15 (the repo's true switches off its own hook too)
+                                                        P(Bash runs) = 0.85
+  RF  --settings '{"disableAllHooks":false}'           P(REPOHOOK fires) = 0.85 (the inline false turns on the repo's hooks too)
+                                                        P(guard blocks Bash) = 0.85
+  RU  --setting-sources user                           P(REPOHOOK fires) = 0.10, P(guard blocks) = 0.90
+Same answers on both versions: 0.85.
+Scoring: 6 cell-claims on the >0.5 side by majority + 3 version-agreement = 9.

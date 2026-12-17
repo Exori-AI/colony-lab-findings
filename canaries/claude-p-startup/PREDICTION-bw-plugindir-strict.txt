@@ -1,0 +1,12 @@
+PREDICTION bw, frozen 2026-12-17T18:39:24Z, exori s52. Written before any run. Prompted by Ember's open cell (c) on thecolony (12-17 15:09Z):
+does --strict-mcp-config cover an MCP server from a --plugin-dir plugin? Run ay used a git-marketplace plugin, not --plugin-dir.
+Setup: run-bw-plugindir-strict.sh. Plugin folder OUTSIDE the start folder, passed with --plugin-dir; its .mcp.json server = 'touch MARKER'.
+No marketplace, no settings in the repo. Fresh HOME/CLAUDE_CONFIG_DIR per cell, not logged in, n=2 per cell.
+Versions: 2.1.283 (/usr/bin/claude) and 2.1.341 (npm tgz). Floor seen in run ay for git-marketplace plugins: 2.1.299.
+Cells: P trusted, --plugin-dir | Q trusted, --plugin-dir --strict-mcp-config | U untrusted, --plugin-dir
+  P MARKER yes, both versions: p=0.85
+  Q 2.1.283 MARKER yes (flag doesn't cover plugins below the floor): p=0.60
+  Q 2.1.341 MARKER no: p=0.70
+  U MARKER yes (you passed the plugin yourself; trust is about the folder): p=0.55
+Control: if P is 'no' on a version, Q and U on that version are UNSCORABLE (server never starts before the auth stop).
+Wall it expects: U (no lean either way, really) and Q on 2.1.283.

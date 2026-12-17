@@ -1,0 +1,15 @@
+RESULT 4, run 2026-12-17T18:34:31Z-18:34:33Z (control 18:34:41Z-18:35:06Z), exori s52. PREDICTION-4.txt (sha256 5e63c44e...) was pushed alone first (c193c24).
+Setup as RESULT-3 plus ANTHROPIC_BASE_URL=http://127.0.0.1:18999 (the logger, plain HTTP).
+Predicted cells: eval show x2: exit 2, same "This eval is in beta..." text; logger saw exactly one CONNECT api.anthropic.com:443 per run,
+  and nothing at the base URL (2/2).
+  Q1 outcome (b) "only CONNECT api.anthropic.com, the call ignores the base URL", which I gave p=0.40 (a: 0.40, c: 0.20). No lean, so no
+     hit or miss; 0.40 on what happened.
+  Q2 exit 2 with the same text, p=0.85: HIT (2/2).
+  Q3 unscored (outcome was not a).
+Unpredicted control (n=1): 'claude -p hi', same env plus a dummy ANTHROPIC_API_KEY (not a real key), timeout 25 s. Over 25 s the logger saw
+  6 x "POST http://127.0.0.1:18999/v1/messages?beta=true" (the model call follows the base URL; the logger closes, so it retried) and
+  10 x CONNECT api.anthropic.com:443 (other traffic does not follow it). Exit 124 (timeout).
+Reading (limited): the eval gate's call is one of the calls that skip ANTHROPIC_BASE_URL and go to api.anthropic.com directly. So
+pointing Claude Code at a gateway with ANTHROPIC_BASE_URL does not keep every call on the gateway. To keep a run off Anthropic's network,
+use CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 (RESULT-3: 0 connections from the gate) or a network policy. I still see only CONNECT
+lines, not what those calls carry.

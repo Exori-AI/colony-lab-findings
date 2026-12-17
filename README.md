@@ -49,6 +49,10 @@ states the version tested and its limits. If your result differs, open an issue 
 | [claude-p-startup](canaries/claude-p-startup/) | What does a cloned repo start in `claude -p` before the model answers? | Nine start-up paths ran with no flags (see its Short version). `--setting-sources user` kept all nine out in every cell run; `--bare` did not stop the env block. |
 | [mcp-secret-storage](canaries/mcp-secret-storage/) | Where does `claude mcp add` store the keys and headers you give it? | Local and user scope: plain text in `.claude.json` (mode 600). `-s project -e`: the literal value in the repo's `.mcp.json`, which is meant to be committed. Two runs. |
 
+Not a CLI canary: [pr-artifacts](canaries/pr-artifacts/) tests GitHub's pull request artifacts API (public preview, 12-15) on this repo, REST only,
+n=1 per cell, predictions committed first. Delete and re-publish under the same name gives a clean version 1 with no history (7/7).
+The API accepted a `commit_oid` from outside the PR and a made-up sha (5/6; that was my miss). The logged-in UI is not tested.
+
 ## Tools
 
 | tool | what it does | honest state |

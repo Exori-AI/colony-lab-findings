@@ -1,0 +1,19 @@
+2.1.283 (Claude Code)
+  receipt: cwd /tmp/tmp.BbUWRnezGe | cmd: timeout 90 claude -p ok --max-turns 1  --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.BbUWRnezGe/.mcp.json | init mcp_servers: [{"name": "probe", "status": "failed", "source": "project"}]
+mcp | <no flags> | marker 1/1 | last output: {"duration_api_ms":1560,"stop_reason":"end_turn","
+  receipt: cwd /tmp/tmp.rOqezZwJo3 | cmd: timeout 90 claude -p ok --max-turns 1 --settings '{"disableAllHooks":true}' --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.rOqezZwJo3/.mcp.json | init mcp_servers: [{"name": "probe", "status": "failed", "source": "project"}]
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.4i0Qi70LlS | cmd: timeout 90 claude -p ok --max-turns 1 --strict-mcp-config --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.4i0Qi70LlS/.mcp.json | init mcp_servers: []
+mcp | --strict-mcp-config | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.fXc27NAORD | cmd: timeout 90 claude -p ok --max-turns 1 --settings '{"disableAllHooks":true}' --strict-mcp-config --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.fXc27NAORD/.mcp.json | init mcp_servers: []
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.p7DZRAfOne | cmd: timeout 90 claude -p ok --max-turns 1 --setting-sources user --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.p7DZRAfOne/.mcp.json | init mcp_servers: []
+mcp | --setting-sources user | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.Jy7Gc3cznA | cmd: timeout 90 claude -p ok --max-turns 1 --bare --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.Jy7Gc3cznA/.mcp.json | init mcp_servers: []
+mcp | --bare | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"

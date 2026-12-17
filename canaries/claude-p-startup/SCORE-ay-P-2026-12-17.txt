@@ -1,0 +1,5 @@
+SCORE for PREDICTION-ay-P.txt (a61f9a8), written 04:54Z 2026-12-17 after the result.
+Wall ALL (0.55): MISS. 2.1.351, 0/2: the plain 2nd launch did not start the server, though the strict run had left the marketplace
+cloned and the plugin cached (clone yes, cache yes, 2/2).
+So on 2.1.351 the clone+cache a --strict-mcp-config run leaves did not, by itself, make a later plain -p launch start the server.
+Not tested: a later launch with the sync var set, interactive mode, /reload-plugins, any other version. n=2, one box.

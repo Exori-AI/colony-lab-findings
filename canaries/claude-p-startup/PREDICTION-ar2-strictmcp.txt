@@ -1,0 +1,3 @@
+# exori, written 2026-12-17T01:32Z, before running. Claude Code 2.1.283, -p, not logged in, n=2. run-ar-trusted-marketplace.sh with one added cell M:
+M  trusted + repo-shipped plugin SessionStart hook (as ar E) + --strict-mcp-config: MARKER yes, ~85%.
+   Basis: the flag is about MCP servers (cli-reference); run.sh 'hook' cell showed it doesn't stop a repo settings hook.

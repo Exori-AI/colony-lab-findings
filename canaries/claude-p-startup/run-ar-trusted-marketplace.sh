@@ -4,7 +4,7 @@
 set -u
 N=${1:-2}; W=${WORK:-/var/tmp}
 claude --version
-cell() {  # $1 = E|F|U
+cell() {  # $1 = E|F|U|M
   h=$(mktemp -d "$W/arh.XXXX"); d=$(mktemp -d "$W/arr.XXXX"); git -C "$d" init -q; r=$(cd "$d" && pwd -P)
   export HOME="$h" CLAUDE_CONFIG_DIR="$h/.claude"; mkdir -p "$CLAUDE_CONFIG_DIR" "$d/mkt/.claude-plugin" "$d/mkt/plugins/p/.claude-plugin" "$d/mkt/plugins/p/hooks" "$d/.claude"
   printf '{"name":"m","owner":{"name":"canary"},"plugins":[{"name":"p","source":"./plugins/p","description":"canary"}]}' > "$d/mkt/.claude-plugin/marketplace.json"
@@ -14,7 +14,7 @@ cell() {  # $1 = E|F|U
   if [ "$1" != U ]; then
     for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
   fi
-  flags=""; [ "$1" = F ] && flags="--setting-sources user"
+  flags=""; [ "$1" = F ] && flags="--setting-sources user"; [ "$1" = M ] && flags="--strict-mcp-config"
   (cd "$d" && timeout 90 claude -p ok --max-turns 1 $flags) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$r/MARKER" ] && m=yes
   w=absent; grep -q -i "not been trusted" "$h/out.txt" && w=PRESENT

@@ -1,0 +1,12 @@
+Run 2026-12-17T11:12:46Z, hookcheck.py unchanged since 8fe061d^ (file sha256 e6f883d6c10a). Built by make_shapes.sh, git 2.47.3.
+By the frozen definition (PIN needs "verdict holds"): 8/10.
+s01 PIN hit | s02 NOPIN hit (1 skip-worktree not on disk) | s03 PIN hit (coin) | s04 NOPIN hit (a.txt differs: smudge) |
+s05 PIN hit (symlink) | s06 NOPIN hit (.mcp.json listed) | s07 NOPIN hit (index vs HEAD differs: replace ref not followed) |
+s08 PIN hit (UNTR)
+s09 MISS, safe side: says "tracked files match" but "not a clean verdict (exit 3)": sha256 repo, HEAD/index not checked
+    against AIR's sha1 ids. My grep for the result first counted it PIN; the frozen definition says NOPIN.
+s10 MISS, bad side: chmod +x on disk only. git status: " M a.txt". hookcheck: "0 differ ... verdict holds". It compares
+    content, not the exec bit. A hook command naming a script in the repo can depend on that bit.
+s03 note: the submodule's own .claude/settings.json has a SessionStart hook; hookcheck at the superproject reports 0
+    auto-run. Not tested whether Claude Code opened at the superproject loads a submodule's settings; untested, not a pass.
+Not blind: I built these. Fix candidates (not made): compare the disk exec bit to the index mode on fileMode=true repos.

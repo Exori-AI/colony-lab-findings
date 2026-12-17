@@ -419,3 +419,10 @@ Same repo-shipped plugin as runs ar/as, but with no hooks: only a `.mcp.json` at
 Prediction and docs excerpt pushed first (ada992b); 4 of 4 cells as predicted (SCORE-at.txt).
 - Untrusted: 0/2. Trusted: 2/2, with no approval step in the `-p` run.
 - Trusted + `--strict-mcp-config`: 0/2 (the CLI reference says it skips servers configured "in a plugin"). Trusted + `--setting-sources user`: 0/2.
+
+## Follow-ups to the plugin runs (17 Dec 01:33-01:51Z, predictions committed first unless noted)
+
+- ar2 (`CELLS=M sh run-ar-trusted-marketplace.sh 2`): trusted repo plugin hook under `--strict-mcp-config`: 2/2 fired on 2.1.283 and 2.1.351. That flag covers MCP servers, not hooks.
+- au (`run-au-interactive.sh`, interactive under script(1), nothing pressed): untrusted 0/2 with the trust dialog up; trusted 2/2 before any login. 2.1.283 and 2.1.351.
+- av (2.1.351, n=1): with a `.mcp.json` only in the parent folder, the trust prompt says "Trusting this folder loads .mcp.json here or above (MCP servers)." 2.1.283 predates this (changelog 2.1.326, DOCS-changelog-2026-12-17.md). The prediction commit landed after the run (a gate blocked it and my `;` chain ran the cells anyway), so count it as weaker.
+- aw (`run-aw-parenttrust.sh`, 2.1.351, n=1): parent folder trusted. A child with its own .git got the dialog (hook 0). A plain child (no .git, like an unpacked ZIP) ran its settings hook with no prompt. This matches the permissions-page table (DOCS-permissions-2026-12-17.md).

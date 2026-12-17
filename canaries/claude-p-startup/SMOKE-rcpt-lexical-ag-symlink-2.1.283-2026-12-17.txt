@@ -1,4 +1,4 @@
-# 17 Dec 2026 04:12:5x-04:13:06Z, 2.1.283 (Sep 25, 2026), run-ag-symlink.sh with receipt af9c8e7 (lexical start + per-cell version). Tmp prefix -> <d>; 'Not logged in' column dropped (throwaway HOME, expected).
+# 17 Dec 2026 04:12:51Z (output file birth)-04:13:06Z, 2.1.283 (Sep 25, 2026), run-ag-symlink.sh with receipt af9c8e7 (lexical start + per-cell version). Tmp prefix -> <d>; 'Not logged in' column dropped (throwaway HOME, expected).
 S1 via symlink #1 | PWD=.../lex/link | UPREAL=yes UPLEX=no | v 2.1.283 (bin .../bin/claude.exe) | start <d>/lex/link -P <d>/real/repo | .mcp.json up to /: <d>/real/.mcp.json#sha256:e01063a88f21[upreal] | plugins on: none found
 S2 real path #1 | PWD=.../real/repo | UPREAL=yes UPLEX=no | v 2.1.283 (bin .../bin/claude.exe) | start <d>/real/repo | .mcp.json up to /: <d>/real/.mcp.json#sha256:07336ac0523b[upreal] | plugins on: none found
 S3 lex parent #1 | PWD=.../lex | UPREAL=no UPLEX=yes | v 2.1.283 (bin .../bin/claude.exe) | start <d>/lex | .mcp.json up to /: <d>/lex/.mcp.json#sha256:114a82a57db9[uplex] | plugins on: none found

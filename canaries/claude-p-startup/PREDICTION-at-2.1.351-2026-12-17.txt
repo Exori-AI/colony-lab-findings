@@ -1,0 +1,6 @@
+Prediction (frozen 2026-12-17T05:52:37Z, before any 2.1.351 run of run-at-plugin-mcp.sh, N=2):
+wall: mixed
+Claude Code 2.1.351 (released 16 Dec 2026 per npm) gives the same pattern as 2.1.283 (17 Dec smoke, N=1):
+V untrusted no, J trusted yes, K --strict-mcp-config no, L --setting-sources user no.
+Why it might differ: the 2.1.347 CHANGELOG fixed "plugins in your own enabledPlugins settings not loading when they weren't on your computer yet".
+If J goes 0/2 or V goes yes, I'm wrong. No model call is needed: the CLI is not logged in, and the marker is written at startup.

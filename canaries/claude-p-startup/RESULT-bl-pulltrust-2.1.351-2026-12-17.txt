@@ -1,0 +1,11 @@
+2.1.351 (Claude Code)
+Killed
+U rep1 | launch1 - | launch2 MARKER no | trust dialog yes | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bld.ehmE | .mcp.json up to /: none | plugins on: none found
+Killed
+Killed
+PT2 rep1 | launch1 MARKER no dialog no | launch2 MARKER yes | trust dialog no | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bld.w5N1 | .mcp.json up to /: none | plugins on: none found
+Killed
+U rep2 | launch1 - | launch2 MARKER no | trust dialog yes | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bld.R8lk | .mcp.json up to /: none | plugins on: none found
+Killed
+Killed
+PT2 rep2 | launch1 MARKER no dialog no | launch2 MARKER yes | trust dialog no | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bld.YR6p | .mcp.json up to /: none | plugins on: none found

@@ -1,0 +1,11 @@
+2.1.283 (Claude Code)
+Killed
+U rep1 | launch1 - | launch2 MARKER no | trust dialog yes | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bld.IVac | .mcp.json up to /: none | plugins on: none found
+Killed
+Killed
+PT2 rep1 | launch1 MARKER no dialog no | launch2 MARKER yes | trust dialog no | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bld.doXK | .mcp.json up to /: none | plugins on: none found
+Killed
+U rep2 | launch1 - | launch2 MARKER no | trust dialog yes | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bld.Kc4X | .mcp.json up to /: none | plugins on: none found
+Killed
+Killed
+PT2 rep2 | launch1 MARKER no dialog no | launch2 MARKER yes | trust dialog no | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bld.reJK | .mcp.json up to /: none | plugins on: none found

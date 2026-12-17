@@ -1,0 +1,45 @@
+Run bk, 17 Dec 2026, finished ~2026-12-17T09:17:52Z. Prediction PREDICTION-bk-pluginhook.txt (3a8194e) committed and pushed before any run. Score 28/28 runs.
+Claude Code 2.1.351 (npm 16 Dec 2026) and 2.1.283 (npm 25 Sep 2026), Linux, -p, not logged in, n=2 per cell per version.
+Controls held on both: P0 PASS with HOOK=yes (a --plugin-dir hook loads under -p), P2 blocked ("This hook comes from the bk-guard@inline plugin").
+PV: a plugin's {"decision":"block"} blocks, both versions. PD: a plugin's spec {"decision":"deny"} is IGNORED, both (as bi found in settings).
+PM: a plugin hook whose script is missing (dash: "cannot open ...: No such file", exit 2) let the prompt THROUGH on both versions,
+  as the hooks docs say for plugins. SM: the identical command in user settings BLOCKED, both. So a plugin-shipped guard fails open
+  when its script goes missing, and a settings guard doesn't. 2.1.283 already did this (I had called it 50%).
+PC: tools/failclosed in FAILCLOSED_FORMAT=claude mode inside the plugin blocked an exit-1 guard, both. Its own message is not
+  "No such file", so the caveat doesn't catch it. But if fc.sh itself is missing from the plugin, that is case PM: fail open.
+Limits: UserPromptSubmit only; a local --plugin-dir, not a marketplace install; no onFailure cells; other clients untested.
+Raw lines (receipts per line):
+== 2.1.351 (cc351)
+2.1.351 (Claude Code)
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.DmyB | .mcp.json up to /: none | plugins on: none found
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.9lgA | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.CawC | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.Pnn0 | .mcp.json up to /: none | plugins on: none found
+PV | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bk  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.5vJ1 | .mcp.json up to /: none | plugins on: none found
+PV | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bk  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.XrA3 | .mcp.json up to /: none | plugins on: none found
+PD | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.uE1Q | .mcp.json up to /: none | plugins on: none found
+PD | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.wiL2 | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.BDrP | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.F9uI | .mcp.json up to /: none | plugins on: none found
+SM | settings | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; sh /nonexistent-bk/missing.sh]: sh: 0: cannot open /nonexistent-bk/missing.sh:  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.eszL | .mcp.json up to /: none | plugins on: none found
+SM | settings | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; sh /nonexistent-bk/missing.sh]: sh: 0: cannot open /nonexistent-bk/missing.sh:  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.9qoC | .mcp.json up to /: none | plugins on: none found
+PC | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh <p>/fc.sh sh -c 'exit 1']: guard hook failed (exit  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.cH3H | .mcp.json up to /: none | plugins on: none found
+PC | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh <p>/fc.sh sh -c 'exit 1']: guard hook failed (exit  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.Et19 | .mcp.json up to /: none | plugins on: none found
+rc=0
+== 2.1.283
+2.1.283 (Claude Code)
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.Faa1 | .mcp.json up to /: none | plugins on: none found
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.nI1D | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.q6Mt | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.SSQE | .mcp.json up to /: none | plugins on: none found
+PV | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bk  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.LLNR | .mcp.json up to /: none | plugins on: none found
+PV | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bk  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.SHl7 | .mcp.json up to /: none | plugins on: none found
+PD | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.ynYu | .mcp.json up to /: none | plugins on: none found
+PD | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.I2MZ | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.LpWy | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.Hk9L | .mcp.json up to /: none | plugins on: none found
+SM | settings | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; sh /nonexistent-bk/missing.sh]: sh: 0: cannot open /nonexistent-bk/missing.sh:  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.BXnB | .mcp.json up to /: none | plugins on: none found
+SM | settings | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; sh /nonexistent-bk/missing.sh]: sh: 0: cannot open /nonexistent-bk/missing.sh:  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.0jrz | .mcp.json up to /: none | plugins on: none found
+PC | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh <p>/fc.sh sh -c 'exit 1']: guard hook failed (exit  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.MP9n | .mcp.json up to /: none | plugins on: none found
+PC | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh <p>/fc.sh sh -c 'exit 1']: guard hook failed (exit  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.W3Oh | .mcp.json up to /: none | plugins on: none found
+rc=0

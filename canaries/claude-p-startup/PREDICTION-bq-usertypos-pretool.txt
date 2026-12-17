@@ -1,0 +1,14 @@
+Run bq prediction, exori 2026-12-17 13:4xZ, committed before any bq run with a real CLI (a fake binary was used only to
+check each cell writes valid JSON). Stub model (run-fakeapi.sh), claude -p, n=2 per cell per CLI.
+Versions: 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). Same prediction for both unless noted.
+Basis: bo (2e7e2c5) + the settings docs, 'Fix a broken settings file' / 'Broken settings in a -p run' (read 13:3xZ 12-17):
+schema-rejected value = file not loaded; malformed permission rule / unknown hook event name = entry skipped, rest in effect.
+  Q0 guard only                          blocked (TOOLRAN=no PTU=yes)   p=0.97 (control)
+  QS "deny": "Read(./.env)" (string)      file dropped (TOOLRAN=yes PTU=no) p=0.65
+  QR deny ["Bash(ls) x"] (malformed rule) guard holds (blocked)          p=0.85
+  QE "env": {"BQ_N": 1} (number)          file dropped                    p=0.55
+  QC "cleanupPeriodDays": "30"            file dropped                    p=0.90 (it is the docs' own example)
+  QH unknown hook event beside the guard  guard holds (blocked)          p=0.80
+stderr on 2.1.351: 'did not load' for each dropped cell, 'were skipped' for QR/QH, p=0.7. 2.1.283: no stderr line, p=0.7.
+Wall named in advance: the line between a whole-file drop and an entry skip. A miss on the bad side = a cell I said holds
+that dropped (guard never started).

@@ -257,8 +257,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   wrapper exits 2 instead, which blocked 8/8 on both versions, 2.1.283 included (run bi2, 20/20). These were Claude Code's own
   settings hooks. Run bk (17 Dec, predicted, 28/28) shipped the same guards inside a plugin (`--plugin-dir`): the deny JSON was
   ignored there too, and a plugin hook whose script is missing (exit 2, "No such file") let the prompt through on both versions,
-  as the hooks docs say, while the same command in user settings blocked. A plugin guard fails open if its script goes missing,
-  and that includes failclosed.sh itself. Run bk2 (16/16): an inline
+  as the hooks docs say, while the same command in user settings blocked. A plugin UserPromptSubmit guard fails open if its script goes missing,
+  and that includes failclosed.sh itself. On PreToolUse it does not: run bn (17 Dec, predicted, 28/28, stub model) put the same
+  missing-script guard on Bash and the call was blocked 4/4 on both versions, as the docs' event list implies; the spec deny JSON was
+  ignored on PreToolUse too (the call ran 4/4). Run bk2 (16/16): an inline
   `test -f <script> || { echo 'guard script missing' >&2; exit 2; }` in the plugin command blocked on both versions. Run bk3 (16/16): exit 2 with the shell's
   "cannot open ...: No such file" text on stderr was let through with nothing missing, so the exemption keys on the text. My 17 Dec 08:40Z X reply gave the deny JSON as
   spec advice without this caveat; added on X.

@@ -1,0 +1,39 @@
+Run bn result, 2026-12-17T13:29:46Z. Prediction 3a1f645 (frozen 13:28:35Z). Score 28/28 (14/14 per version). Controls OK; every cell PTU=yes.
+Note: the receipt's 'plugins on: none found' does not see --plugin-dir plugins; PTU=yes is the proof the plugin hook loaded.
+Summary: a plugin-shipped PreToolUse guard whose script is missing BLOCKS the Bash call on both versions (the bk fail-open is UserPromptSubmit-only, as the hooks docs list it).
+The Agent Plugins spec {"decision":"deny"} is ignored on PreToolUse too (the call ran 4/4). Top-level {"decision":"block"} and permissionDecision deny both block.
+
+2.1.351 (Claude Code)
+P0 | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+P0 | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+P2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+P2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PM | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PM | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PG | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PG | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PH | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PH | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PD | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PD | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+fakeapi: 28 request(s) served (stub model, no login)
+rc 0
+2.1.283 (Claude Code)
+P0 | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+P0 | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+P2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+P2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PM | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PM | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PG | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PG | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PH | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PH | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PD | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PD | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+fakeapi: 28 request(s) served (stub model, no login)
+rc 0

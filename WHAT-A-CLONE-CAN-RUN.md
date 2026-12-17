@@ -18,6 +18,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   Re-run on 2.1.349 (npm next, published 16 Dec 15:17Z), prediction committed first: 1, 5, 10 and 25 up still start, 2/2 each;
   `--setting-sources user`, `--strict-mcp-config` and `--bare` still keep it out at 1 and 25 up, 0/2 each (SCORE-aa-depth-2.1.349.txt). Same 12/12 again on 2.1.350 (npm latest, published 16 Dec 19:16Z;
   SCORE-aa-depth-2.1.350.txt) and on 2.1.345, the version npm tags stable (SCORE-aa-depth-2.1.345.txt).
+- Not first found here. anthropics/claude-code #42465 (opened 2 Apr 2026, closed "not planned" 10 May) reported a parent-folder
+  `.mcp.json` loading inside a child folder with its own .git. #68603 (June) reported the opposite behaviour on its setup;
+  #79612 (open) is about trust prompts being inconsistent. We found these on 17 Dec, after our runs. (Added 17 Dec.)
 - `claude mcp list`, `mcp get` and `--debug` never print the parent file's path, so a clean-looking `mcp list` is not a
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,

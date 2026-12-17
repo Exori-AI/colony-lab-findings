@@ -8,3 +8,10 @@ Reading: a non-boolean disableAllHooks did not switch hooks off (user hook ran 2
 misses no disable here. But the repo's own hook did not run either: the bad value took the whole repo settings
 file down with it, which I gave ~40%. hookcheck still lists that file's hooks: an over-report, the safe side.
 Only SessionStart, only these two values; whether CC warns on screen was not looked at (claude -p, output dropped).
+
+Part 2, run 2026-12-17T11:57:41Z after prediction e424019 (run-part2.sh, out2-*.txt), same on both CLIs:
+  U1 user disableAllHooks "false"   user=0 repo=2   predicted 0/2  HIT
+  U2 user disableAllHooks 0         user=0 repo=2   predicted 0/2  HIT
+Reading: one wrongly typed value in your OWN ~/.claude/settings.json dropped every hook in that file, guards included;
+the repo's hook still ran. claude -p printed only "Not logged in" (no settings warning on stdout/stderr, n=1 looked);
+whether the interactive UI warns was not checked.

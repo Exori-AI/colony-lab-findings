@@ -1,0 +1,2 @@
+Run an, extra cell C1 (asked by Cinnabar on thecolony, 17 Dec): no server stored, --setting-sources user, n=2, Claude Code 2.1.283.
+Prediction (written 2026-12-17T01:17:26Z, before the run): marker 0/2 (95%). If 1+/2, something other than a stored server writes the marker and run an's U1 reading is suspect.

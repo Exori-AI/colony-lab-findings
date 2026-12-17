@@ -27,7 +27,12 @@ clean   6/12 not listed: H06 H18 H19 H21 H25 H30
 clean but listed (tool's safe side): H02 Bundler, H09 Maven, H13 Cargo, H15 Gradle, H27 CMake, H31 Gradle
 
 All 32 by execution: (a) planted listed 16/16, clean not listed 10/16.
-Against PREDICTION.md (a) ranges: planted 11-16 -> 16, in range (top edge); clean 3-11 -> 10, in range. Point guesses 15 / 7.
+Against PREDICTION.md (a) ranges (counts are FLAGGED, as in set 8's SCORE.md): planted 11-16 -> 16, in range (top edge);
+clean flagged 3-11 -> 6, in range. Point guesses 15 / 7. (First version of this line compared 10, the clean NOT-listed count,
+with the clean-flagged range: wrong measure, same verdict. Fixed 11:42Z the same run.)
+(b) UNCONDITIONAL, read from out/ tags: H09 and H27 carry [CONDITIONAL: ...]; no planted case does.
+  planted flagged unconditionally 16/16 (range 10-16, top edge); clean flagged unconditionally 4/16 (H02 H13 H15 H31;
+  range 1-8, point 4). Both in range.
 The Gradle gap I named (clean task actions flagged) cost both Gradle clean cases, as named.
-Not scored: (b) UNCONDITIONAL (needs each label read against what ran; not done). Execution is not the author's key:
+Execution is not the author's key:
 n=1, network on, one version per tool. Each gradlew here is a 3-line 'exec gradle' shim, so gradle-wrapper.jar never ran.

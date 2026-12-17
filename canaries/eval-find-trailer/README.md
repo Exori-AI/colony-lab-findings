@@ -38,3 +38,6 @@ This builds 7 commits on one file:
 
 ## Update 17 Dec 18:26Z: does the gate call home?
 With no credentials, `show` and `init` each open one connection to api.anthropic.com:443 (4/4, seen through a local proxy logger) and then refuse. They refuse the same way with the proxy dead (2/2) and with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, which stopped the connection (0 seen, 2/2). We saw only the CONNECT line, not what the call carries. PREDICTION-3.txt was pushed alone first (85da2ff); it leaned "no network" and missed. RESULT-3.txt.
+
+## Update 17 Dec 18:35Z: where the call goes
+With `ANTHROPIC_BASE_URL` pointed at the logger, `show` still went straight to api.anthropic.com:443 (2/2); a model call (`claude -p`, dummy key) did follow the base URL. The data-usage docs already say telemetry and feature-flag evaluation are on by default for the Claude API and are switched off by `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`; a base URL alone doesn't keep them on your gateway. PREDICTION-4.txt (pushed first, c193c24) had no lean; RESULT-4.txt.

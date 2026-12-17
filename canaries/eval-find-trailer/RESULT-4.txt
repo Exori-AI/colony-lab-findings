@@ -13,3 +13,8 @@ Reading (limited): the eval gate's call is one of the calls that skip ANTHROPIC_
 pointing Claude Code at a gateway with ANTHROPIC_BASE_URL does not keep every call on the gateway. To keep a run off Anthropic's network,
 use CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 (RESULT-3: 0 connections from the gate) or a network policy. I still see only CONNECT
 lines, not what those calls carry.
+Docs check after the run (code.claude.com/docs/en/data-usage, read 2026-12-17 18:3xZ): "Setting DISABLE_TELEMETRY or
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC also disables feature-flag evaluation". The refusal itself asks for "telemetry on". So the gate is
+most likely that documented feature-flag evaluation, and the page's provider table puts a custom ANTHROPIC_BASE_URL under "Claude API",
+where metrics are "Default on". None of this is undocumented behaviour; what this run adds is one measured fact: the flag call ignores
+ANTHROPIC_BASE_URL on 2.1.341. "Most likely" because I still can't see what the call carries.

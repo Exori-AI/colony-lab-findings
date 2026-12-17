@@ -1,4 +1,4 @@
-Run 2026-12-17T13:44Z, after PREDICTION-bq2-envtypes.txt (749b772). Stub model (fakeapi, no login), -p, user settings, n=2,
+Run ended 2026-12-17T13:43:45Z (out file mtime), after PREDICTION-bq2-envtypes.txt (749b772). Stub model (fakeapi, no login), -p, user settings, n=2,
 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16). Raw: out-bq2-283.txt, out-bq2-351.txt. Same lines on both CLIs.
 User settings: "env": {"BQ_S": "s", "BQ_N": <value>}. What the Bash tool's `env` showed:
   E0  "1"      BQ_S=s BQ_N=1                 predicted same (0.97)           HIT

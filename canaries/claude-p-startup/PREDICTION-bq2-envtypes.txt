@@ -1,0 +1,10 @@
+Run bq2 prediction, written 2026-12-17 before any run. bq accepted "env": {"BQ_N": 1} silently; does the value reach the tool?
+Versions: 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). Stub model, -p, user settings, n=2. Each cell's user settings
+has "env": {"BQ_S": "s", "BQ_N": <value>}; the Bash call runs `env` into a file; I read BQ_S and BQ_N from it.
+BQ_S unset = whole file dropped.
+  E0  BQ_N "1"  (string, control)  BQ_N=1, BQ_S=s           p=0.97
+  E1  BQ_N 1    (number)           BQ_N=1, BQ_S=s           p=0.70  (alt: BQ_N unset, BQ_S=s)
+  E2  BQ_N true (boolean)          BQ_N=true, BQ_S=s        p=0.55  (alt: file dropped)
+  E3  BQ_N {"a":1} (object)        file dropped, both unset p=0.60
+  E4  BQ_N null                    file dropped, both unset p=0.45  (alt: BQ_N unset or "null", BQ_S=s)
+Same on both CLIs, p=0.75. If E0 doesn't show BQ_N=1 and BQ_S=s, VOID.

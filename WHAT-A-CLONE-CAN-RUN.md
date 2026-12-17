@@ -50,7 +50,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   2.1.296 (3/3, npm 9 Oct). It held from 2.1.299 (0/3, npm 14 Oct) through 2.1.351 (0/4); 297-298 aren't on npm. No
   changelog line names this. Even on 2.1.351 the flag still lets the repo's marketplace be cloned into your config dir and
   the plugin cached; `--setting-sources user` stopped clone, cache and server (0/2). A directory marketplace held on both
-  versions (0/5). Predictions pushed first; my 2.1.296 call (hold) missed. Bisect and scores: canaries/claude-p-startup (6b04c83).
+  versions (0/5). `--bare` kept clone, cache and server out on 2.1.296 (0/3) and 2.1.351 (0/2). Predictions pushed first;
+  my 2.1.296 call (hold) missed. Bisect and scores: canaries/claude-p-startup (6b04c83).
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still
   started 2/2 under it; a local-scope one and the repo's `.mcp.json` didn't (run an, 2.1.283 and 2.1.351, predictions pushed first; on 2.1.283 6/7 cells as
   predicted). `--strict-mcp-config` kept out all three. A clone can't write your user scope, so the clone advice holds. Raised by

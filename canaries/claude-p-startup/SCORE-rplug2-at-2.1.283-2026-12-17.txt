@@ -1,0 +1,6 @@
+Scored 2026-12-17 04:06Z against PREDICTION-rplug2-at-2.1.283-2026-12-17.txt (c42cae6, pushed before the run).
+Main (wall ALL): "plugins on: <d>/.claude/settings.json#[p@m{probe}]" on 8 of 8 lines. Right.
+Side: MARKER yes J 2/2, V/K/L 0/2 each. Right (same as 04:04Z).
+Now the line that showed ".mcp.json up to /: none" while J's plugin server started names that server: probe, from p@m,
+enabled in <d>/.claude/settings.json. Still names candidates: probe is listed on V/K/L where it did not start.
+n=2 per cell, 2.1.283 only, one plugin layout (.mcp.json at the plugin root). The other layouts were checked offline only.

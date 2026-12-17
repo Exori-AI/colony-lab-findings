@@ -1,0 +1,11 @@
+run-at-plugin-mcp.sh 2, 2.1.283, 2026-12-17 04:05-04:06Z, receipt with bundled server names (c42cae6). Prediction c42cae6, pushed before the run. Tmp paths -> <d>; out: column dropped (all 'Not logged in'; markers don't need the model).
+2.1.283 (Claude Code)
+V | untrusted | <no flags> | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+V | untrusted | <no flags> | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+J | trusted | <no flags> | MARKER yes| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+J | trusted | <no flags> | MARKER yes| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+K | trusted | --strict-mcp-config | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+K | trusted | --strict-mcp-config | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+L | trusted | --setting-sources user | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+L | trusted | --setting-sources user | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+EXIT 0

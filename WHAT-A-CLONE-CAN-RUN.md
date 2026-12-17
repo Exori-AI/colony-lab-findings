@@ -36,7 +36,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (`pwd -P`) and each `.mcp.json` from there up to `/` with a short sha256 and its server names. 44 of our 50 run scripts
   use it so far (ae748dd..e2d4d68, 17 Dec). It does not see a plugin's own `.mcp.json`: with a trusted repo-shipped plugin, the server
   started 2/2 while the receipt said `none` (run at, 2.1.283). `none` is not "no server".
-  Since 17 Dec 04:04Z the receipt also prints `plugins on:` (enabled plugins it can find); still candidates, not proof a server started.
+  Since 17 Dec 04:04Z the receipt also prints `plugins on:` (enabled plugins it can find, and from 04:06Z the MCP server
+  names each one bundles when its marketplace is a local folder); still candidates, not proof a server started.
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still

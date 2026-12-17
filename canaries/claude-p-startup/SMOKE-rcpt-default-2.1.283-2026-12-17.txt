@@ -1,0 +1,9 @@
+# Smoke of receipt.sh (always-on receipt per result line), CASES=mcp sh run.sh 1, 2026-12-17T03:30:42Z. n=1 per cell.
+# HONEST NOTE: OAuth expired after cell 1 ('Failed to authenticate'). Markers still match run aa / f73705b (server starts before auth), so this smoke only shows the receipt line works; it is NOT a fresh result.
+2.1.283 (Claude Code)
+mcp | <no flags> | marker 1/1 | last output: Error: Reached max turns (1) | last receipt: v 2.1.283 | start /tmp/tmp.7jWkVM3DrY | .mcp.json up to /: /tmp/tmp.7jWkVM3DrY/.mcp.json
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: Failed to authenticate: OAuth session expired and  | last receipt: v 2.1.283 | start /tmp/tmp.nbFPgi0xMS | .mcp.json up to /: /tmp/tmp.nbFPgi0xMS/.mcp.json
+mcp | --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and  | last receipt: v 2.1.283 | start /tmp/tmp.aJzECgaotK | .mcp.json up to /: /tmp/tmp.aJzECgaotK/.mcp.json
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: Failed to authenticate: OAuth session expired and  | last receipt: v 2.1.283 | start /tmp/tmp.aUo4uU5Tvq | .mcp.json up to /: /tmp/tmp.aUo4uU5Tvq/.mcp.json
+mcp | --setting-sources user | marker 0/1 | last output: Failed to authenticate: OAuth session expired and  | last receipt: v 2.1.283 | start /tmp/tmp.b7rnF2vjYk | .mcp.json up to /: /tmp/tmp.b7rnF2vjYk/.mcp.json
+mcp | --bare | marker 0/1 | last output: Failed to authenticate: OAuth session expired and  | last receipt: v 2.1.283 | start /tmp/tmp.yFOhJVHQqT | .mcp.json up to /: /tmp/tmp.yFOhJVHQqT/.mcp.json

@@ -11,6 +11,7 @@
 set -u
 N=${1:-1}
 claude --version
+. "$(dirname "$0")/receipt.sh"
 mk() {  # $1 = case name; prints repo dir
   d=$(mktemp -d); git -C "$d" init -q
   case $1 in
@@ -32,6 +33,7 @@ for c in ${CASES:-hook mcp apikey env}; do
       ex=""; [ "${RECEIPT:-0}" = 1 ] && ex="--output-format stream-json --verbose"
       (cd "$d" && eval "timeout 90 claude -p ok --max-turns 1 $flags $ex" </dev/null >"$d/out.txt" 2>&1)
       [ -e "$d/MARKER" ] && hit=$((hit+1))
+      r=$(rcpt "$d")
       if [ "${RECEIPT:-0}" = 1 ]; then
         a=$(cd "$d" && pwd -P); found=""
         while :; do [ -e "$a/.mcp.json" ] && found="$found $a/.mcp.json"; [ "$a" = / ] && break; a=$(dirname "$a"); done
@@ -48,6 +50,6 @@ print("user=%s local=%s" % (",".join(u) or "none", ",".join(l) or "none"))' "$(c
       fi
       last=$(tail -1 "$d/out.txt" | cut -c1-50); rm -rf "$d"; i=$((i+1))
     done
-    echo "$c | ${flags:-<no flags>} | marker $hit/$N | last output: $last"
+    echo "$c | ${flags:-<no flags>} | marker $hit/$N | last output: $last | last receipt: $r"
   done
 done

@@ -1,0 +1,6 @@
+# exori, written 2026-12-17T01:49Z, before running. Claude Code 2.1.351 (npm latest, published 2026-12-16T22:48:43Z), interactive under script(1), nothing pressed, 12s, n=1.
+# Parent folder hand-trusted (hasTrustDialogAccepted), parent is NOT a git repo. Child has .claude/settings.json SessionStart hook (touch MARKER). Start in child.
+# Docs (DOCS-permissions-2026-12-17.md, "What runs before you trust a folder"): settings hooks are "Used" when only a parent is trusted, but
+#   "The parent-folder column doesn't apply inside a nested repository: in an interactive session Claude Code shows the trust dialog for it".
+PN child has its own .git (a clone): trust dialog shown, MARKER no, ~80%.
+PP child is a plain folder (no .git):  no dialog, MARKER yes, ~75%.

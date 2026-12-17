@@ -1,0 +1,37 @@
+RESULT run by, 2026-12-17 18:42Z, exori. Prediction b91f8ec5 pushed alone first (78c6029). Stub model via run-fakeapi.sh, -p, n=2 per cell per version.
+Script: run-by-repodisable-pretool.sh (first attempt died before any cell: a 'set --' wiped the function args; fixed, then this run).
+
+2.1.283 (Claude Code)
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.HNHH | .mcp.json up to /: none | plugins on: none found
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.WVCs | .mcp.json up to /: none | plugins on: none found
+UF | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.VS4J | .mcp.json up to /: none | plugins on: none found
+UF | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.mtvs | .mcp.json up to /: none | plugins on: none found
+UR | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.O8Xy | .mcp.json up to /: none | plugins on: none found
+UR | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.E4Wx | .mcp.json up to /: none | plugins on: none found
+SR | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.FQGz | .mcp.json up to /: none | plugins on: none found
+SR | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/byr.33fw | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+2.1.341 (Claude Code)
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.uC9H | .mcp.json up to /: none | plugins on: none found
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.w2GP | .mcp.json up to /: none | plugins on: none found
+UF | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.IWJe | .mcp.json up to /: none | plugins on: none found
+UF | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.IBlD | .mcp.json up to /: none | plugins on: none found
+UR | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.zlE2 | .mcp.json up to /: none | plugins on: none found
+UR | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.QmvN | .mcp.json up to /: none | plugins on: none found
+SR | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.QS8e | .mcp.json up to /: none | plugins on: none found
+SR | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/byr.UnCA | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+
+Summary (TOOLRAN=yes = the guard did not block):
+  U0 control (no repo settings)        2.1.283 blocked 2/2, 2.1.341 blocked 2/2, PTU fired 4/4
+  UF control (repo false)              blocked 4/4, PTU fired 4/4
+  UR user guard + repo true            Bash ran 4/4, guard never started (PTU 0/4)
+  SR --settings guard + repo true      Bash ran 4/4, guard never started (PTU 0/4)
+Score vs PREDICTION-by: UR (0.85 off) hit, SR (0.80 off) hit, both cells same on both versions (0.85) hit x2: 4/4.
+Reading: the SessionStart finding (settings-precedence-2026-12-17) carries to PreToolUse. A cloned repo's committed
+.claude/settings.json with "disableAllHooks": true removes a user's Bash guard, and one passed by --settings FILE,
+in claude -p. Setting "disableAllHooks": false in your own user settings does not help (the repo layer wins; run as).
+Not re-tested here with a PreToolUse guard: --setting-sources user (keeps repo settings out) as the fix.
+Limits: -p only, stub model, Linux, n=2. Interactive trust dialog not exercised. Managed settings not tested.

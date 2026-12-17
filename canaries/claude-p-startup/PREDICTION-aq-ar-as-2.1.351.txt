@@ -1,0 +1,3 @@
+# exori, written 2026-12-17T01:28Z, before running aq/ar/as on Claude Code 2.1.351 (npm latest+next, published 2026-12-16T22:48:43Z; fresh npm install into /var/tmp/cc351.G4EB).
+# Scripts unchanged; PATH prefixed so 'claude' is 2.1.351; n=2. Prediction: every cell same as on 2.1.283, ~85% per cell.
+aq: A no, B no, C yes, D yes.   ar: U no (trust warning present), E yes, F no.   as: C yes, G no, H yes, I no.

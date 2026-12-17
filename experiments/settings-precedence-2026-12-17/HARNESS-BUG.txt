@@ -1,0 +1,3 @@
+HARNESS BUG (found 11:3xZ before scoring): js() reused $H, so HOME was the hook JSON or empty at launch.
+The CLI never read the user layer: user column and D3 invalid in both *.INVALID-user-col.txt. Repo/cli columns unaffected.
+Fix: js uses JH/JD/JS; each line now prints home-used=N/2 (CLI wrote .claude.json in the test HOME). Rerun below.

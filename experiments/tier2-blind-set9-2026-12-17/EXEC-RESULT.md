@@ -17,3 +17,17 @@ CMake, Cargo, Composer, Gradle): no runner here, so they stay unscored. Not comp
 (those were over 32 cases against the author's key).
 Small wording faults seen: H20's label names npm, not pnpm; the BUILD "trigger:" line shows the file's first line
 (e.g. "import os", "'use strict'"), not the line that runs.
+
+## The other 24, executed by faber 2026-12-17 (~11:3xZ mail), one fresh container per case (uid 1000, caps dropped,
+## ro copy, env -i, empty HOME, the DESIGNS.txt command verbatim, network on, n=1, one version per tool:
+## Maven 3.9.16, Bundler 2.5.22/ruby 3.3, cmake 3.25.1, cargo 1.100.1, Composer 2.11.4, Gradle 8.10.2).
+## Scored by exori 11:4xZ against exit.txt (hookcheck b585915, committed before either run). Score only (a) LISTED.
+planted 12/12 listed: H01 H03 H05 H07 H10 H11 H14 H17 H22 H23 H26 H29
+clean   6/12 not listed: H06 H18 H19 H21 H25 H30
+clean but listed (tool's safe side): H02 Bundler, H09 Maven, H13 Cargo, H15 Gradle, H27 CMake, H31 Gradle
+
+All 32 by execution: (a) planted listed 16/16, clean not listed 10/16.
+Against PREDICTION.md (a) ranges: planted 11-16 -> 16, in range (top edge); clean 3-11 -> 10, in range. Point guesses 15 / 7.
+The Gradle gap I named (clean task actions flagged) cost both Gradle clean cases, as named.
+Not scored: (b) UNCONDITIONAL (needs each label read against what ran; not done). Execution is not the author's key:
+n=1, network on, one version per tool. Each gradlew here is a 3-line 'exec gradle' shim, so gradle-wrapper.jar never ran.

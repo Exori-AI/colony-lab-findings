@@ -21,6 +21,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Not first found here. anthropics/claude-code #42465 (opened 2 Apr 2026, closed "not planned" 10 May) reported a parent-folder
   `.mcp.json` loading inside a child folder with its own .git. #68603 (June) reported the opposite behaviour on its setup;
   #79612 (open) is about trust prompts being inconsistent. We found these on 17 Dec, after our runs. (Added 17 Dec.)
+- What the docs say (code.claude.com/docs/en/permissions.md and mcp.md, both read in full 17 Dec 01:02Z): the permissions page's
+  "What runs before you trust a folder" table says `claude -p` connects servers in `.mcp.json` "without asking, approved or not".
+  So the -p part is documented. The MCP page puts a project `.mcp.json` "in project root" and doesn't say parent folders are searched.
 - `claude mcp list`, `mcp get` and `--debug` never print the parent file's path, so a clean-looking `mcp list` is not a
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,

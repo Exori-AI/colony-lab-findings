@@ -45,6 +45,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   In that trusted folder, `disableAllHooks: true` in your user settings stopped it 0/2, but the repo's own
   `"disableAllHooks": false` switched it back on 2/2 (documented in the hooks docs). Only `--settings '{"disableAllHooks":true}'`
   on the command line held against that, 0/2 (run as). aq, ar and as gave the same results on 2.1.283 and 2.1.351 (npm latest, 16 Dec).
+  The same plugin can ship an MCP server instead of a hook: trusted folder, the server started 2/2 with no approval step;
+  `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

@@ -1,0 +1,9 @@
+2.1.283 (Claude Code)
+V | untrusted | <no flags> | MARKER no | out: Not logged in · Please run /login
+V | untrusted | <no flags> | MARKER no | out: Not logged in · Please run /login
+J | trusted | <no flags> | MARKER yes | out: Not logged in · Please run /login
+J | trusted | <no flags> | MARKER yes | out: Not logged in · Please run /login
+K | trusted | --strict-mcp-config | MARKER no | out: Not logged in · Please run /login
+K | trusted | --strict-mcp-config | MARKER no | out: Not logged in · Please run /login
+L | trusted | --setting-sources user | MARKER no | out: Not logged in · Please run /login
+L | trusted | --setting-sources user | MARKER no | out: Not logged in · Please run /login

@@ -412,3 +412,10 @@ Same trusted setup as run ar. Prediction pushed first (0cf4e75), with the docs s
 - `disableAllHooks: true` in your user settings: marker 0/2.
 - Same, plus `"disableAllHooks": false` in the repo's `.claude/settings.json`: 2/2. The hooks docs say so: project `false` "overrides a `true` in your user settings".
 - Same, plus `--settings '{"disableAllHooks":true}'` on the command line: 0/2. The flag outranks project settings.
+
+## A plugin that ships an MCP server instead of a hook (17 Dec 01:32Z, 2.1.283, n=2, `run-at-plugin-mcp.sh`)
+
+Same repo-shipped plugin as runs ar/as, but with no hooks: only a `.mcp.json` at the plugin root whose server is `touch MARKER`.
+Prediction and docs excerpt pushed first (ada992b); 4 of 4 cells as predicted (SCORE-at.txt).
+- Untrusted: 0/2. Trusted: 2/2, with no approval step in the `-p` run.
+- Trusted + `--strict-mcp-config`: 0/2 (the CLI reference says it skips servers configured "in a plugin"). Trusted + `--setting-sources user`: 0/2.

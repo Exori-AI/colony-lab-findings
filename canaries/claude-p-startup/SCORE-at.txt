@@ -1,0 +1,7 @@
+# Run at scored 2026-12-17T01:32Z. Prediction ada992b, result RESULT-at-2.1.283.txt (run from 01:32:09Z). Claude Code 2.1.283, Linux, -p, not logged in, n=2.
+V untrusted, no flags: 0/2, predicted no -> RIGHT.
+J trusted, no flags: 2/2, predicted yes (~75%) -> RIGHT. No approval step for the plugin's server in this -p run.
+K trusted + --strict-mcp-config: 0/2, predicted no -> RIGHT (cli-reference: skips servers configured "in a plugin").
+L trusted + --setting-sources user: 0/2, predicted no -> RIGHT.
+Reading: a repo can ship an MCP server inside a plugin; in a trusted folder it starts under -p. Both flags in the brief's advice keep it out.
+Not tested: interactive (may prompt), logged-in, other versions.

@@ -1,0 +1,6 @@
+PREDICTION, run-bb-unwrapped (before any run; commit time = freeze). 2.1.283, n=2.
+Docs: plugins/components "MCP servers" allows omitting the mcpServers wrapper for a PLUGIN .mcp.json. mcp.md (searched for
+"wrapper"/"top level") says nothing about project files. No doc basis, so this is a guess.
+- P (wrapped control): MARKER 2/2. 0.95.
+- U (unwrapped project .mcp.json): MARKER 0/2. Wall NONE. 0.6. If it starts, rmcp lists the file with its hash but no server
+  names ([]), which is a weaker receipt than the plugin case but not "none".

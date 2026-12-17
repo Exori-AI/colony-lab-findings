@@ -1,0 +1,36 @@
+run-bg-truncjson.sh 2 on Claude Code 2.1.351 (npm 16 Dec 2026) and 2.1.283 (npm 25 Sep 2026), run 2026-12-17T08:59:38-09:00:03Z, not logged in. Prediction 25a3e3c: 18/20 cells.
+Controls held: U0 passed, U2 blocked. JSON verdicts are parsed: a valid {"decision":"block","reason":"bg"} with exit 0 blocked the prompt on both versions (UV 4/4, message 'blocked by hook: bg').
+UK HIT: a truncated verdict '{"decision":' with exit 0 let the prompt through on both versions (4/4).
+MISS (mine, 50%): with "onFailure":"block", the same truncated verdict still let the prompt through on 2.1.351 (UKB 0/2 blocked).
+Together with run bf: on this event and version, a guard whose JSON verdict is malformed fails OPEN even with onFailure block.
+The hooks docs (read 08:56Z 17 Dec) list "printing invalid JSON" among the failures the field blocks. We saw it on UserPromptSubmit only, n=2.
+We have not tested PreToolUse (needs a model). We can't see whether the text went on as context (no model call).
+Practical: deny with exit 2, and don't count on onFailure to catch a malformed JSON verdict.
+
+Thu Dec 17 08:59:38 UTC 2026
+2.1.351 (Claude Code)
+U0 | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.rdKf | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.xXA8 | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.4Xki | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.17w6 | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: bg  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.FDdb | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: bg  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.WZLu | .mcp.json up to /: none | plugins on: none found
+UK | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.ZiZS | .mcp.json up to /: none | plugins on: none found
+UK | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.YcdK | .mcp.json up to /: none | plugins on: none found
+UKB | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.eU7Q | .mcp.json up to /: none | plugins on: none found
+UKB | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bgr.Er9q | .mcp.json up to /: none | plugins on: none found
+rc=0
+Thu Dec 17 08:59:46 UTC 2026
+2.1.283 (Claude Code)
+U0 | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.hUKu | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.TK2Q | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.8u1f | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.KXbY | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: bg  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.R0qw | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | TO no | rc 0 | out: UserPromptSubmit operation blocked by hook: bg  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.eepo | .mcp.json up to /: none | plugins on: none found
+UK | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.Zi7h | .mcp.json up to /: none | plugins on: none found
+UK | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.7z9d | .mcp.json up to /: none | plugins on: none found
+UKB | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.2cPD | .mcp.json up to /: none | plugins on: none found
+UKB | HOOK yes | PASS yes | TO no | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bgr.byvJ | .mcp.json up to /: none | plugins on: none found
+rc=0
+Thu Dec 17 09:00:03 UTC 2026

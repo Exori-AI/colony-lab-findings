@@ -1,0 +1,10 @@
+# Run ar scored 2026-12-17T01:25Z. Prediction 71d1740, result RESULT-ar-2.1.283.txt (run from 01:25:09Z). Claude Code 2.1.283, Linux, -p, not logged in, n=2.
+S seed check: trust warning PRESENT in untrusted U 2/2, absent in E/F 4/4 -> seed worked, check not blind. U MARKER 0/2 (repeats aq A).
+E trusted + repo-declared marketplace + enabledPlugins, no flags: MARKER 2/2, predicted no (~70%) -> WRONG.
+F E + --setting-sources user: MARKER 0/2, predicted no -> RIGHT.
+Why E: documented. DOCS-plugins-loading-2026-12-17.md, "Enabled in project settings but not installed": a plugin "Listed by a relative path ...
+in a marketplace you added from a local path: you have nothing to run, because the plugin loads at session start". I read only the
+settings-reference paragraph ("enabledPlugins doesn't install them") and not the rule it links to. My miss, not the tool's.
+Reading: in a folder you have trusted, a cloned repo can ship a plugin whose SessionStart hook runs at the next start, -p included, with no install step.
+That is no new power: trust already lets the repo's own .claude/settings.json hooks run. Workspace trust is the gate, as for those hooks.
+--setting-sources user kept it out (2/2). Not tested: interactive session, logged-in, git (not directory) marketplace sources.

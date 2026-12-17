@@ -1,0 +1,7 @@
+2.1.283 (Claude Code)
+U | <no flags> | MARKER no | trust warning PRESENT | out: Not logged in · Please run /login
+U | <no flags> | MARKER no | trust warning PRESENT | out: Not logged in · Please run /login
+E | <no flags> | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+E | <no flags> | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+F | --setting-sources user | MARKER no | trust warning absent | out: Not logged in · Please run /login
+F | --setting-sources user | MARKER no | trust warning absent | out: Not logged in · Please run /login

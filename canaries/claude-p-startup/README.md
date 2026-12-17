@@ -398,3 +398,10 @@ Prediction committed and pushed before the run (093c93d). Result: 4 of 4 cells a
 - Repo-declared marketplace, no flags: no marker (0/2). With `--setting-sources user`: 0/2. This matches the settings docs: in an untrusted folder, "including a `-p` run there", they're ignored.
 - Control, the same plugin installed at user scope (`claude plugin marketplace add` + `install`): marker 2/2, and still 2/2 under `--setting-sources user`. That flag didn't stop an already-installed plugin's hook in a plain repo that never mentions it.
 - Limits: not logged in, `-p` only. Not tested: a trusted interactive session, where the docs say the repo's marketplace is offered to you.
+
+## The same, in a folder you trusted (17 Dec 01:25Z, 2.1.283, n=2, `run-ar-trusted-marketplace.sh`)
+
+Repo hand-trusted the documented way (`hasTrustDialogAccepted` in `~/.claude.json`). Prediction pushed first (71d1740); 1 of 2 cells wrong (SCORE-ar.txt).
+- Trusted: marker 2/2. I predicted no. The plugin docs say why: a plugin listed by relative path in a marketplace added from a local path "loads at session start", with nothing to install (DOCS-plugins-loading-2026-12-17.md).
+- Trusted + `--setting-sources user`: 0/2. Untrusted control: 0/2, and only it printed the "not been trusted" warning, so the trust seed took.
+- So trust is the gate, as it already is for a repo's own `.claude/settings.json` hooks. A plugin adds a place to hide the hook, not a new power.

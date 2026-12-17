@@ -1,0 +1,9 @@
+run-bc-agentplugins.sh 2, Claude Code 2.1.283 (/usr/bin/claude), run 2026-12-17T08:46:06-08:46:18Z. Prediction 5447e02: HIT 6/6. Not logged in: startup effect. Tmp paths -> <tmp>.
+2.1.283 (Claude Code)
+C | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 3b216835bec7 - -
+C | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 4fce289c3378 - -
+S | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 2ccd85ae896a - -
+S | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: bbe4993cf3a5 - -
+B | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 55068ef4d9fe - -
+B | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: c8a33417813a - -
+Thu Dec 17 08:46:18 UTC 2026

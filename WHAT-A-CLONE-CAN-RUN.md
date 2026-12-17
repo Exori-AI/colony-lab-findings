@@ -227,7 +227,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   once, about MCP transports. So whether a cloned repo can enable a plugin is up to each client. We tested only Claude Code:
   on 2.1.351 (16 Dec) a plugin in the spec's layout (root `plugin.json` and `hooks.json`) enabled by a trusted repo did not
   run its SessionStart hook (0/2), nor did a spec `hooks.json` beside a Claude manifest (0/2); the Claude-layout control ran 2/2
-  (run bc, predicted, SMOKE-bc-agentplugins-2.1.351). Other clients: not tested by us.
+  (run bc, predicted, SMOKE-bc-agentplugins-2.1.351); same 6/6 on 2.1.283 (SMOKE-bc-agentplugins-2.1.283, 17 Dec, predicted 5447e02). Other clients: not tested by us.
 - If you write a guard hook for that spec: a crash is not a deny. The hooks guide (agent-plugins.org/plugin-authors/hooks,
   read 17 Dec 08:34Z) says a nonzero exit, bad output or a failed launch "is an invocation failure", and for PreToolUse "A failed
   invocation contributes no decision, but the client may deny the call because a handler failed". With no decision "the client

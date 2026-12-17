@@ -1,0 +1,19 @@
+#!/bin/sh
+# Tests for failclosed.sh. Prints PASS/FAIL per case; exit 1 on any failure.
+cd "$(dirname "$0")" || exit 1
+W="sh ./failclosed.sh"
+fail=0
+check() { # name expected-substring actual rc
+  if [ "$4" -eq 0 ] && printf '%s' "$3" | grep -qF -- "$2"; then echo "PASS $1"; else echo "FAIL $1: rc=$4 out=$3"; fail=1; fi
+}
+o=$(echo '{}' | $W sh -c 'exit 0'); rc=$?
+if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS blank-pass-through"; else echo "FAIL blank-pass-through: rc=$rc out=$o"; fail=1; fi
+o=$(echo '{}' | $W sh -c 'echo "{\"decision\":\"deny\",\"reason\":\"no\"}"'); check guard-deny-kept '"reason":"no"' "$o" $?
+o=$(echo '{}' | $W sh -c 'exit 1'); check nonzero-denies '"decision":"deny"' "$o" $?
+o=$(echo '{}' | $W sh -c 'exit 2'); check exit2-denies 'exit 2' "$o" $?
+o=$(echo '{}' | $W no-such-interpreter-xyz guard.py); check missing-interp-denies 'not found' "$o" $?
+o=$(echo '{}' | FAILCLOSED_TIMEOUT=1 $W sh -c 'sleep 3'); check timeout-denies 'timeout' "$o" $?
+o=$(echo '{}' | $W sh -c 'echo Traceback: boom'); check junk-stdout-denies 'not a JSON object' "$o" $?
+o=$(echo '{}' | $W); check no-command-denies 'no guard command' "$o" $?
+o=$(printf 'X' | $W sh -c 'read -r l; [ "$l" = X ] && echo "{\"ok\":1}"'); check stdin-reaches-guard '"ok":1' "$o" $?
+exit $fail

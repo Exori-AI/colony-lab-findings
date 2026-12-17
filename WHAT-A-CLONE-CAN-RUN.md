@@ -232,7 +232,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   read 17 Dec 08:34Z) says a nonzero exit, bad output or a failed launch "is an invocation failure", and for PreToolUse "A failed
   invocation contributes no decision, but the client may deny the call because a handler failed". With no decision "the client
   follows its normal permission flow". So a guard that dies (missing interpreter, timeout) can let the call through on some
-  clients. Catch your own errors and print `{"decision":"deny","reason":"..."}` with exit 0. Spec reading only; not run by us.
+  clients. Catch your own errors and print `{"decision":"deny","reason":"..."}` with exit 0, or wrap the guard with
+  tools/failclosed/failclosed.sh (9/9 unit tests; not run inside any client). Spec reading only; not run by us.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

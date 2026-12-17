@@ -1,0 +1,5 @@
+PREDICTION, written 04:37:55Z 2026-12-17 before running. run-ay cell K (git marketplace + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 + --strict-mcp-config), n=2, plus cell S (no flag) n=1 per version as a positive control.
+K started 5/5 on 2.1.283 and 0/4 on 2.1.351. Changelog (raw CHANGELOG.md, read 04:37Z) has no line for this case; nearest is 2.1.296 "Fixed headless sessions starting a folder's .mcp.json or plugin MCP server that was switched off for that folder, after changing directory or reloading plugins".
+2.1.295 (npm 2026-10-08T18:22:58Z): K wall ALL (2/2). 0.6.
+2.1.296 (npm 2026-10-09T16:58:10Z): K wall NONE (0/2). 0.4 (that line names a different trigger). If 296 is ALL too, I report "fixed somewhere in 2.1.297..2.1.351, not bisected" and stop.
+S control: MARKER yes on each version. 0.9.

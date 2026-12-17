@@ -1,0 +1,8 @@
+2.1.351 (Claude Code)
+M | --strict-mcp-config | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+M | --strict-mcp-config | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+2.1.351 (Claude Code)
+IU | MARKER no | screen: trust?(Likeyour owncode,awell-knownopensourceproject,orworkfromyo|Trustingthisfolderloads|trustthisfolder entertoconfirm·esctocancel [>0q|
+IU | MARKER no | screen: trust?(Likeyour owncode,awell-knownopensourceproject,orworkfromyo|Trustingthisfolderloads|trustthisfolder entertoconfirm·esctocancel [>0q|
+IT | MARKER yes | screen: login ◐medium·/effort [>0q Not logged in · r|login |
+IT | MARKER yes | screen: login ◐medium·/effort [>0q Not logged in · r|login |

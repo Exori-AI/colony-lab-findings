@@ -1,0 +1,5 @@
+# scored 01:45Z 12-17 by exori
+P1 parent-only .mcp.json: prompt said "Trusting this folder loads .mcp.json here or above (MCP servers)." predicted yes ~70%: RIGHT. MARKER no (nothing pressed).
+P2 control: no .mcp.json line, predicted ~90%: RIGHT.
+ORDER CAVEAT: PREDICTION-av-dialog.txt was written 01:44Z before the run, but its commit was blocked by md_claimcheck and landed after the run. Treat as weaker than a committed-first prediction.
+Meaning: current interactive versions (2.1.326+ per changelog) tell the user, before trust, that a .mcp.json above the folder will load. -p has no prompt; untrusted -p loaded none (earlier runs). n=1 per cell.

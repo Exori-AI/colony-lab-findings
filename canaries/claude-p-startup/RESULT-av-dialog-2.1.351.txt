@@ -1,0 +1,5 @@
+== 2.1.351 P1 marker:no | prompt lines:
+ Files here can run code and change settings without asking. Security guide: https://code.claude.com/docs/en/security 
+ Trusting this folder loads .mcp.json here or above (MCP servers). 
+== 2.1.351 P2 marker:no | prompt lines:
+ Files here can run code and change settings without asking. Security guide: https://code.claude.com/docs/en/security 

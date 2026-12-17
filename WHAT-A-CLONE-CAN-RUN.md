@@ -224,6 +224,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (0/2 each, 2.1.283 and 2.1.351, predicted; experiments/settings-precedence-2026-12-17). Hook lists from user, repo and `--settings`
   all merge and run; the off switch comes from the highest layer that sets it, so only a `--settings` value holds. SessionStart only:
   whether a repo can switch off your PreToolUse guard the same way is untested.
+- Hook settings behind a symlink load too. In a fresh git clone, a hook fired 2/2 when `.claude` was a link to another folder,
+  when settings.json linked to a file elsewhere in the repo, to an absolute path outside the clone, or to an untracked file
+  under `.git` (2.1.283 and 2.1.351, predicted 10/10; experiments/symlink-settings-2026-12-17). A diff shows one link line;
+  the hook text lives at the target. hookcheck flagged all five, but said "verdict holds for that commit" on the `.git` one,
+  where no commit holds the hook (observed, not predicted; changed in 1da01e7, not yet blind-tested).
 - Not tested by us: AIR's loader itself, Gemini CLI, Cursor, VS Code tasks.
 - The same pattern is spreading past Claude Code. Vercel's changelog "Agent Plugins 1.1 brings portable hooks to agents"
   (16 Dec 2026, opened 17 Dec) lets plugin authors bundle hooks with skills and MCP configs. Those hooks can fire "when a

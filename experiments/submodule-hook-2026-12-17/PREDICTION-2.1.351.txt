@@ -1,0 +1,2 @@
+Frozen 2026-12-17T11:24:06Z before the run. Same run.sh, cells A/B/C, n=2, Claude Code 2.1.351 (npm, published 2026-12-16T22:48:43Z), via PATH.
+Predict same as 2.1.283: A S 0/2; B S 2/2; C P 2/2, S 0/2. Wall: none expected (no changelog line read about submodules; untested assumption).

@@ -378,6 +378,17 @@ KNOWN_BAD = {
 KNOWN_HITS = []
 
 
+def file_mode_on(g):
+    """git's core.fileMode (default true): false when the repo config (or a linked worktree's common config) sets it
+    to false/no/off/0, as Windows clones and some mounts do. Key looked up by name, not by section."""
+    cd = os.path.join(g, "commondir")
+    common = os.path.join(g, rd(cd).strip()) if os.path.isfile(cd) else g
+    for c in {os.path.join(g, "config"), os.path.join(common, "config")}:
+        if os.path.isfile(c) and re.search(r"(?im)^\s*filemode\s*=\s*(false|no|off|0)\s*$", rd(c)):
+            return False
+    return True
+
+
 def tree_state(root):
     """Working tree vs the index, and the index vs HEAD's tree, without running git: hash each tracked file as
     git does ("blob <len>\\0" + bytes) and compare, then read HEAD's tree from the object store (Objects) and
@@ -396,6 +407,7 @@ def tree_state(root):
     hfn = hashlib.sha256 if any(len(h) == 64 for _, h in ents.values()) else hashlib.sha1
     differ, skipped, absent, lfs, eol, objs = [], 0, [], 0, 0, None
     sha1_disk = 0
+    fm = file_mode_on(g)
     for rel, (mode, h) in sorted(ents.items()):
         p = os.path.join(root, rel)
         kind = mode >> 12
@@ -447,6 +459,12 @@ def tree_state(root):
                 pass
         if got != h:
             differ.append(rel)
+        elif fm and kind == 0o10:  # git compares the owner exec bit too (2026-12-17, shapes case s10)
+            try:
+                if bool(os.stat(p).st_mode & 0o100) != bool(mode & 0o100):
+                    differ.append(rel + " (exec bit)")
+            except OSError:
+                differ.append(rel)
     lines = [f"working tree vs index: {len(ents)} tracked, {len(differ)} differ"
              + (f", {skipped} over 2 GiB not hashed" if skipped else "")
              + (f", {len(absent)} skip-worktree not on disk" if absent else "")

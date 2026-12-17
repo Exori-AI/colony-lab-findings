@@ -668,7 +668,10 @@ The scanned-commit line said the files "may differ from that commit (not checked
 that. Two comparisons, both without running `git`:
 
 1. Working tree vs index. hookcheck reads `.git/index` as bytes (versions 2, 3 and 4), hashes each tracked
-   file the way git does (`blob <size>\0` + bytes), and compares.
+   file the way git does (`blob <size>\0` + bytes), and compares. It also compares the owner exec bit on
+   disk with the index mode, as git does unless `core.fileMode` is false ("(exec bit)" after the path).
+   Added 17 Dec 2026: before that, a `chmod +x` made only on disk still printed "tracked files match"
+   (case s10 in experiments/hookcheck-pin-shapes-2026-12-17; tested only on my own cases, not blind).
 2. Index vs HEAD. It reads HEAD's commit and trees from the object store: loose objects (zlib) and packs
    (v2 `.idx`, both delta kinds). Every object it reads is checked against its id. Paths whose id or mode
    differ, and paths staged for adding or deleting, are listed.

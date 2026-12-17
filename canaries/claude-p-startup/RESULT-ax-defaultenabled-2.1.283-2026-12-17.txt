@@ -1,0 +1,9 @@
+run-ax-defaultenabled.sh 2, 2.1.283, 2026-12-17 04:07-04:08Z. Prediction 70d03b1, pushed before the run. Tmp paths -> <d>; out: column dropped (all 'Not logged in'; markers don't need the model).
+2.1.283 (Claude Code)
+C | trusted | MARKER yes| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+C | trusted | MARKER yes| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+D | trusted | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+D | trusted | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+E | trusted | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+E | trusted | MARKER no| v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+EXIT 0

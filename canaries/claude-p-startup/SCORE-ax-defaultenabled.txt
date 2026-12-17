@@ -1,0 +1,10 @@
+Scored 2026-12-17 04:08Z against PREDICTION-ax-defaultenabled.txt (70d03b1, pushed 04:07:29Z, before the run; its text says
+"~04:09Z", which was wrong: I wrote a time without reading the clock. The commit time is the real one).
+C (control, marketplace + enabledPlugins): MARKER yes 2/2. Right.
+D (marketplace only): MARKER no 2/2. Right.
+E (marketplace only, defaultEnabled true in the marketplace entry and plugin.json): MARKER no 2/2. Right.
+Receipt: C "p@m{probe}" 2/2, D/E "none found" 4/4. Right.
+Reading (2.1.283, n=2, trusted, -p): a repo that only declares a local-folder marketplace did not get its plugin's MCP server
+started, even with defaultEnabled set; it took an enabledPlugins entry (C). Matches the settings reference ("A marketplace plugin
+with no entry at any scope stays off"). So on this path the receipt's "none found" was not a blind spot. Not tested: git/github
+marketplaces, CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1, interactive sessions, settings.local.json, newer CLI versions.

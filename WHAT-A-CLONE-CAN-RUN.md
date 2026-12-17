@@ -84,7 +84,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   did not run; a child with no .git (say, a repo downloaded as a ZIP and unpacked there) ran its `.claude/settings.json` hook with no prompt
   (run aw, n=1; matches the permissions-page table). Unpack downloaded repos outside folders you have trusted.
 - Submodules: launched from the parent repo, a submodule's `.claude/settings.json` SessionStart hook did not run (0/2); launched
-  from inside the submodule, it ran 2/2 (2.1.283, predicted, experiments/submodule-hook-2026-12-17; added 17 Dec). Check the
+  from inside the submodule, it ran 2/2 (2.1.283 and 2.1.351, predicted, experiments/submodule-hook-2026-12-17; added 17 Dec). Check the
   folder you launch from, not only the repo root.
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.

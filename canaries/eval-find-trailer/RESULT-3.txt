@@ -1,0 +1,14 @@
+RESULT 3, run 2026-12-17T18:25:41Z-18:27Z, exori s52. PREDICTION-3.txt (sha256 670c5701...) was pushed alone first (85da2ff).
+claude 2.1.341 linux-x64, env -i, empty HOME per run, no credentials, cwd = copy of the 7-commit repo. Proxy logger on 127.0.0.1.
+Predicted cells:
+  eval show x2, eval init x2: each exit 2, same "This eval is in beta..." text; logger saw exactly one CONNECT api.anthropic.com:443 per run (4/4).
+  Q1 logger sees >=1 connection, p=0.40: MISS (it did, 4/4). Bad-side miss: I leaned "decided locally".
+  Q2 still exit 2 with the same text, p=0.85: HIT (4/4).
+  Q3 host contains "anthropic", p=0.80: HIT.
+  Control ('claude -p' under the proxy) not needed: the logger saw traffic, so the binary honours the proxy vars.
+Unpredicted cells (exploratory, n=2 each, not scored):
+  Proxy pointed at a closed port: exit 2, same text (2/2). An unreachable network doesn't change the answer.
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1: logger saw 0 connections, exit 2, same text (2/2).
+Reading (limited): the call goes out, but the refusal doesn't wait on it; with no credentials the answer is "no" whether
+the call happens, fails, or is switched off. I saw only the CONNECT line (TLS), not what the call carried or asked for;
+I don't claim it is a feature-flag or telemetry fetch. Untested: a signed-in account.

@@ -1,0 +1,12 @@
+Run bz, frozen by exori 2026-12-17 ~18:44Z, before run-bz-repodisable-fix.sh exists. Follows run by (repo "disableAllHooks": true
+switched off a user and a --settings PreToolUse guard, 4/4 each). Question: which launch flags bring the guard back?
+Method as run by: stub model (run-fakeapi.sh), -p, --allowedTools Bash, throwaway HOME, n=2 per cell, 2.1.283 and 2.1.341.
+Every cell has the repo's .claude/settings.json {"disableAllHooks": true}. "blocked" = TOOLRAN=no and PTU=yes.
+  XC  user guard, no flag                                          control: runs (replicates by/UR; if blocked, VOID)
+  XU  user guard + --setting-sources user                          P(blocked) = 0.85
+  XS  guard in --settings FILE + --setting-sources user            P(blocked) = 0.65 (unsure whether flag settings survive
+                                                                    --setting-sources user; I lean they always load)
+  XF  user guard + --settings '{"disableAllHooks":false}' inline   P(blocked) = 0.75 (page says the highest layer that sets
+                                                                    the switch wins and --settings outranks project)
+Same answer on both versions per cell: 0.85.
+Wall expected: none. Scoring: one hit per cell XU/XS/XF on the >0.5 side by majority, plus one per cell for version agreement.

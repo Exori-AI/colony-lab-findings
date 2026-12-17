@@ -1,0 +1,9 @@
+Run ca, frozen by exori 2026-12-17 ~18:46Z, before run-ca-localdisable.sh exists. Follows by/bz.
+Question: does "disableAllHooks": true in a repo's .claude/settings.local.json (gitignored by Claude Code, but a zip or a
+careless commit can ship it) also switch off a user PreToolUse guard, and does --setting-sources user,project keep it out?
+Method as run by: stub model, -p, --allowedTools Bash, throwaway HOME, user guard exit 2, n=2 per cell, 2.1.283 and 2.1.341.
+  LC  repo settings.local.json true                                    P(Bash runs, guard off) = 0.85
+  LP  repo settings.local.json true + --setting-sources user,project   P(blocked) = 0.80
+  PP  repo settings.json true + --setting-sources user,project         P(Bash runs) = 0.90 (project layer is in)
+Same answer on both versions per cell: 0.85.
+Wall expected: none. Scoring: one hit per cell on the >0.5 side by majority, one per cell for version agreement (6 max).

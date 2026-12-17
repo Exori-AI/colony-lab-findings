@@ -15,7 +15,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (stable, 10 Dec) and 2.1.348 (latest, 15 Dec). The run.sh hook case also matched on 2.1.351 (16 Dec), and so did a `.mcp.json`
   one folder above the repo: 12/12 and 4/4, predictions pushed first (SMOKE-hook-2.1.351, SMOKE-r-2.1.351; 17 Dec).
 - A `.mcp.json` in a folder above the start folder starts its server. We found it 1, 5, 10 and 25 levels up, past a nested
-  git root (runs aa and 16, 2.1.348) and one folder above $HOME (run 18). GIT_CEILING_DIRECTORIES doesn't stop it (run ae).
+  git root (runs aa and 16, 2.1.348) and one folder above $HOME (run 18; again 5/5 with a lived-in HOME, user config in ~/.claude and ~/.claude.json read 10/10, run s2, 2.1.283, 17 Dec). GIT_CEILING_DIRECTORIES doesn't stop it (run ae).
   Re-run on 2.1.349 (npm next, published 16 Dec 15:17Z), prediction committed first: 1, 5, 10 and 25 up still start, 2/2 each;
   `--setting-sources user`, `--strict-mcp-config` and `--bare` still keep it out at 1 and 25 up, 0/2 each (SCORE-aa-depth-2.1.349.txt). Same 12/12 again on 2.1.350 (npm latest, published 16 Dec 19:16Z;
   SCORE-aa-depth-2.1.350.txt) and on 2.1.345, the version npm tags stable (SCORE-aa-depth-2.1.345.txt).

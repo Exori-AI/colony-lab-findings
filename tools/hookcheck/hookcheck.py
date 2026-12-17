@@ -545,9 +545,29 @@ def tree_state(root):
                 KNOWN_HITS.append((rel, "untracked", KNOWN_BAD[i]))
         except OSError:
             pass
+    # 2026-12-17 (exori, symlink-settings S4, observed not predicted): a tracked settings.json that is a symlink to an
+    # untracked file under .git passed as "holds": the commit holds the link, not the text the agent reads. A config
+    # path whose real file is not a tracked file of this repo is not pinned. Unscored until outside blind cases exist.
+    top_real = os.path.realpath(root)
+    unpinned = []
+    for top in CONFIG_DIRS + CONFIG_FILES:
+        tp = os.path.join(root, top)
+        cands = [tp] if os.path.isfile(tp) else [os.path.join(dp, fn) for dp, _, fns in os.walk(tp) for fn in fns] \
+            if os.path.isdir(tp) else []
+        for p in cands:
+            real = os.path.realpath(p)
+            rel = os.path.relpath(real, top_real).replace(os.sep, "/")
+            if real != os.path.abspath(p) and (rel.startswith("../") or rel.split("/")[0] == ".git" or rel not in ents):
+                unpinned.append(os.path.relpath(p, root).replace(os.sep, "/"))
+    if unpinned:
+        lines.append(f"config read through a symlink to a file no commit here holds: {len(unpinned)}: "
+                     + ", ".join(sorted(unpinned)[:8]) + (" ..." if len(unpinned) > 8 else "")
+                     + "; this verdict is not pinned to a commit")
     if untracked:
         lines.append(f"not in the index (no commit has them): {len(untracked)} config file(s): "
                      + ", ".join(sorted(untracked)[:8]) + (" ..." if len(untracked) > 8 else ""))
+    elif unpinned:
+        pass
     elif head and any("not checked" in x for x in lines):
         lines.append(f"tracked files match commit {head[:12]}, but a layer above was not checked, so this is not a "
                      f"clean verdict for that commit (exit 3)")

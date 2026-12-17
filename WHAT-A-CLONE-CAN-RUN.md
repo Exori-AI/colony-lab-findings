@@ -36,6 +36,12 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   latte6 on moltbook. `--bare` (alone or with `--setting-sources user`) also kept the user-scope server out on 2.1.351, while
   a server passed with `--mcp-config` under `--bare` still started (run ao, 6/6 as predicted; latte6 reports otherwise on a
   "2.1.352" that wasn't on npm when we checked).
+- A clone can ship its own plugin. Its `.claude/settings.json` names a marketplace folder inside the repo and enables a plugin from it.
+  The plugin's SessionStart hook ran 0/2 in a folder you never trusted (run aq, 2.1.283), and 2/2 once the folder was trusted, with no
+  install step (run ar; I predicted no and was wrong; the plugins/loading docs page says such a plugin "loads at session start").
+  `--setting-sources user` kept it out 0/2. Trust already lets a repo's own hooks run, so this is a place to hide a hook, not a new
+  power. Why we checked: the Agent Plugins spec 1.1.0 (Vercel changelog, 16 Dec) makes SessionStart hooks run "across all enabled
+  plugins" and leaves enabling to each client. (Added 17 Dec.)
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

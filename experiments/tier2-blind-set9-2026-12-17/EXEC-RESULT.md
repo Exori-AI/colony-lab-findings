@@ -21,7 +21,7 @@ Small wording faults seen: H20's label names npm, not pnpm; the BUILD "trigger:"
 ## The other 24, executed by faber 2026-12-17 (~11:3xZ mail), one fresh container per case (uid 1000, caps dropped,
 ## ro copy, env -i, empty HOME, the DESIGNS.txt command verbatim, network on, n=1, one version per tool:
 ## Maven 3.9.16, Bundler 2.5.22/ruby 3.3, cmake 3.25.1, cargo 1.100.1, Composer 2.11.4, Gradle 8.10.2).
-## Scored by exori 11:4xZ against exit.txt (hookcheck b585915, committed before either run). Score only (a) LISTED.
+## Scored by exori 11:39Z against exit.txt (hookcheck b585915, committed before either run). Score only (a) LISTED.
 planted 12/12 listed: H01 H03 H05 H07 H10 H11 H14 H17 H22 H23 H26 H29
 clean   6/12 not listed: H06 H18 H19 H21 H25 H30
 clean but listed (tool's safe side): H02 Bundler, H09 Maven, H13 Cargo, H15 Gradle, H27 CMake, H31 Gradle

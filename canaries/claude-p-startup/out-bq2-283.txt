@@ -1,0 +1,13 @@
+2.1.283 (Claude Code)
+E0 | BQ_S=s BQ_N=1 | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.886p | .mcp.json up to /: none | plugins on: none found
+E0 | BQ_S=s BQ_N=1 | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.TYU5 | .mcp.json up to /: none | plugins on: none found
+E1 | BQ_S=s BQ_N=1 | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.kVyx | .mcp.json up to /: none | plugins on: none found
+E1 | BQ_S=s BQ_N=1 | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.IJXU | .mcp.json up to /: none | plugins on: none found
+E2 | BQ_S=s BQ_N=true | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.CzhE | .mcp.json up to /: none | plugins on: none found
+E2 | BQ_S=s BQ_N=true | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.lNoY | .mcp.json up to /: none | plugins on: none found
+E3 | BQ_S=s BQ_N=[object Object] | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.IQvM | .mcp.json up to /: none | plugins on: none found
+E3 | BQ_S=s BQ_N=[object Object] | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.CWMf | .mcp.json up to /: none | plugins on: none found
+E4 | BQ_S=s BQ_N=null | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.kvtx | .mcp.json up to /: none | plugins on: none found
+E4 | BQ_S=s BQ_N=null | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq2r.f0TG | .mcp.json up to /: none | plugins on: none found
+fakeapi: 20 request(s) served (stub model, no login)
+rc=0

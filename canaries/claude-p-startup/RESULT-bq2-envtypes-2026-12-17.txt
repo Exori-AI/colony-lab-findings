@@ -1,0 +1,15 @@
+Run 2026-12-17T13:44Z, after PREDICTION-bq2-envtypes.txt (749b772). Stub model (fakeapi, no login), -p, user settings, n=2,
+2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16). Raw: out-bq2-283.txt, out-bq2-351.txt. Same lines on both CLIs.
+User settings: "env": {"BQ_S": "s", "BQ_N": <value>}. What the Bash tool's `env` showed:
+  E0  "1"      BQ_S=s BQ_N=1                 predicted same (0.97)           HIT
+  E1  1        BQ_S=s BQ_N=1                 predicted same (0.70)           HIT
+  E2  true     BQ_S=s BQ_N=true              predicted same (0.55)           HIT
+  E3  {"a":1}  BQ_S=s BQ_N=[object Object]   predicted file dropped (0.60)   MISS
+  E4  null     BQ_S=s BQ_N=null              predicted file dropped (0.45)   MISS (my alt branch named "null")
+  Same on both CLIs (0.75): HIT. No stderr line on either CLI in any cell.
+Cells 3/5. 20/20 runs consistent within cell.
+Reading: no value type in env tripped the schema on these two CLIs; each was turned into a string the JavaScript way,
+so an object arrives as the literal text "[object Object]" and null as "null", silently. Contrast bq: a wrong type
+in permissions.deny or cleanupPeriodDays drops the whole file. So "the schema rejects wrong types" is per key, not
+global: test the key you care about. I expected env to be validated like the rest; it was not, both ways.
+Limits: stub model, -p only, user scope, Linux, n=2, only the Bash tool's environment looked at (not hooks or MCP).

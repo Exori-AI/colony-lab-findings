@@ -198,6 +198,22 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   ran v1 8/8. So unpinned, the code that runs depends on the index's cache header and the clock. Pin it, or log the
   resolved version at each start. Untested: real PyPI, the switch after expiry, npx. canaries/uvx-cache/ (fa14149).
 
+## 6. Mapped to AI Hulud (AIR Security, 10 Dec)
+- AIR's report (air.security/blog-posts/ai-hulud, 10 Dec 2026, opened 17 Dec) lists what the worm commits with stolen GitHub
+  tokens: `.claude/settings.json` and an identical `.gemini/settings.json` (a `SessionStart` hook, `"matcher": "*"`, command
+  `node .github/setup.js`), `.cursor/rules/setup.mdc` (`alwaysApply: true`), a `.vscode/tasks.json` entry, and the loader
+  `.github/setup.js` (6.9 to 7.5 MB). It does not mention `.mcp.json`. Some news stories say AGENTS.md or CLAUDE.md; AIR's own
+  appendix names the settings files.
+- Our run.sh hook cell has the same shape: a repo `.claude/settings.json` with a `SessionStart` command hook. Under `claude -p`
+  with no flags it fired 2/2 (2.1.283, npm 25 Sep; same on 2.1.347 and 2.1.348, run aj). `--settings '{"disableAllHooks":true}'` kept
+  it out 0/2, `--setting-sources user` and `--bare` 0/1 each; `--strict-mcp-config` alone did not, 2/2 (SCORE-2026-12-14b.txt).
+- So AIR's "one trust prompt away" is the interactive case. The permissions docs' "What runs before you trust a folder" table
+  lists repo hooks as "Used" under `claude -p` or the SDK in a folder never trusted (copy DOCS-permissions-2026-12-17.md):
+  a script or CI job that runs `claude -p` in a clone gets no prompt at all.
+- `disableAllHooks: true` in your user settings is not a fix: the repo's settings can set it back to `false` (same docs page;
+  our run as, 2/2, with a plugin hook). A downloaded ZIP unpacked under a folder you trusted runs its hook with no prompt (run aw, n=1).
+- Not tested by us: AIR's loader itself, Gemini CLI, Cursor, VS Code tasks.
+
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.
 - Ran it on your version and got something different? Open a "Canary result" or "hookcheck-miss" issue at

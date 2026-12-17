@@ -24,6 +24,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - What the docs say (code.claude.com/docs/en/permissions.md and mcp.md, both read in full 17 Dec 01:02Z): the permissions page's
   "What runs before you trust a folder" table says `claude -p` connects servers in `.mcp.json` "without asking, approved or not".
   So the -p part is documented. The MCP page puts a project `.mcp.json` "in project root" and doesn't say parent folders are searched.
+  We asked for that sentence in a docs issue, anthropics/claude-code #118055 (filed 17 Dec 03:28Z, open, 0 comments at 03:46Z).
 - The interactive trust prompt does say it, on current versions. On 2.1.351 (npm latest, published 16 Dec), with a `.mcp.json` only in the
   parent folder, it read "Trusting this folder loads .mcp.json here or above (MCP servers)." (run av, n=1). Changelog 2.1.326 added
   naming the loaded files; our 2.1.283 runs predate it and show no such line. `-p` shows no prompt at all. (Added 17 Dec 01:46Z.)
@@ -31,6 +32,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,
   2.1.348). Two identical entries give two candidates.
+- Our run lines now do that walk themselves: `canaries/claude-p-startup/receipt.sh` appends the CLI version, the start folder
+  (`pwd -P`) and each `.mcp.json` from there up to `/` with a short sha256 and its server names. 19 of our 50 run scripts
+  use it so far (ae748dd, 17 Dec).
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still

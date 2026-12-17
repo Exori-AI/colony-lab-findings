@@ -1,0 +1,11 @@
+2.1.283 (Claude Code)
+NONE | DIALOG=yes TOOLRAN=no PRQ=no | screen-names-onFailure=no
+NONE | DIALOG=yes TOOLRAN=no PRQ=no | screen-names-onFailure=no
+PA | DIALOG=yes TOOLRAN=yes PRQ=yes | screen-names-onFailure=no
+PA | DIALOG=yes TOOLRAN=yes PRQ=yes | screen-names-onFailure=no
+NF | DIALOG=yes TOOLRAN=no PRQ=yes | screen-names-onFailure=no
+NF | DIALOG=yes TOOLRAN=no PRQ=yes | screen-names-onFailure=no
+NFB | DIALOG=yes TOOLRAN=no PRQ=yes | screen-names-onFailure=no
+NFB | DIALOG=yes TOOLRAN=no PRQ=yes | screen-names-onFailure=no
+fakeapi: 20 request(s) served (stub model, no login)
+rc=0

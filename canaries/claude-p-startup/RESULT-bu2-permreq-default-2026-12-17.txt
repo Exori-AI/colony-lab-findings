@@ -1,0 +1,23 @@
+Run bu2 result, 2026-12-17 (run ~14:03-14:06Z). Prediction: PREDICTION-bu2-permreq-default.txt (4b28d05). Stub model, interactive PTY,
+--permission-mode default, Linux, n=2 per cell per CLI. 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). Outputs: out-bu2-*.txt.
+                 2.1.283                          2.1.351
+  NONE   DIALOG yes TOOLRAN no  PRQ no   2/2   DIALOG yes TOOLRAN no  PRQ no   2/2   (control held, unlike bu)
+  PA     DIALOG yes TOOLRAN yes PRQ yes  2/2   DIALOG yes TOOLRAN yes PRQ yes  2/2
+  NF     DIALOG yes TOOLRAN no  PRQ yes  2/2   DIALOG yes TOOLRAN no  PRQ yes  2/2
+  NFB    DIALOG yes TOOLRAN no  PRQ yes  2/2   DIALOG yes TOOLRAN no  PRQ yes  2/2, screen names onFailure 2/2
+
+Screen probe after the run (probe-bu2-nfb.sh, NFB, n=1 per CLI, out-bu2-probe-nfb-*.txt; not scored, diagnostic):
+  2.1.351: the "Do you want to proceed?" dialog is drawn while the hook runs, then: "permission denied ... Reason:
+  [/nonexistent/guard-bu]: failed; blocking because onFailure is "block" ... Denied by PermissionRequest hook". Session goes on.
+  2.1.283: the dialog stays up, waiting for a person; 2 requests served (no tool_result sent). onFailure is ignored there.
+So DIALOG as I measured it (the text appeared at any time in the screen log) means "drawn", not "left waiting". In PA and
+351-NFB the dialog was drawn and then settled by the hook. I did not foresee that the dialog and the hook run at the same time.
+
+Score (claims as written): NONE 2/2 CLIs hit. PA: PRQ yes 2/2 hit; "DIALOG no, TOOLRAN yes" 0/2 (dialog drawn). NF 2/2 hit.
+NFB: 2.1.283 "DIALOG yes" hit; 2.1.351 "DIALOG no, TOOLRAN no" miss (drawn, then denied). Total 7/10. All 3 misses = same cause.
+TOOLRAN matched the prediction in 16/16 cells.
+
+What it shows, together with bt (-p): a PermissionRequest hook whose script is missing never lets the call through, on either
+CLI, in -p or interactive. Without onFailure block (and on 2.1.283 even with it) the interactive dialog falls back to a person;
+on 2.1.351 with block the call is denied with a reason that names the failed script. Documented (hooks, onFailure, 2.1.295+).
+Not tested: auto mode with a PermissionRequest hook on a command the classifier would be asked about; Windows; macOS.

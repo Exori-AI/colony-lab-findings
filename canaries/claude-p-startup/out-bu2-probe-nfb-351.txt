@@ -1,0 +1,9 @@
+2.1.351 (Claude Code)
+probe-bu2-nfb.sh: 21: kill: No such process
+
+TOOLRAN=no
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/req.jsonl'
+SCREEN-TAIL: ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ touch<dir>/TOOLRAN ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ Doyouwanttoproceed? ❯ 1. Yes 2. Yes,andalwaysallowaccessto<dir>from this project 3. Yes, and switch to auto mode · auto mode handles these prompts for you 4. No tab to amend · ctrl+x rrepot unwanted prompt · esc to cancel No run· permission dnied │Reason: [/nonexistent/guard-bu]: failed; blocking because onFailure is │ "block" ⎿ $ touch <dir>/TOOLRAN ⎿ Denied by PermissionRequest hook * Tomfoolering… (0s · ↓1 tokens) ──────────────────────────────────────────────────────────────────────────────── ❯ ──────────────────────────────────────────────────────────────────────────────── ⏸ manual mode on Did not run 1 call $ ouch<tmp>/TOOLRAN ⎿ Not run ·permisson denied Reason: [/nonexistent/guard-bu]: failed; blocking because onFailure is │ "block" ●done ✻Sautéed for 0s · done 2:06 PM ❯ · ? for shortcuts · ← for agents ▐▂▂█ ~▜██████~ ▐▂███▂█ ▝▜███▀ ▝▝ ▝▝ ▛▛ ▂▂ ▛▛ Script done on 2026-12-17 14:06:28+00:00 [COMMAND_EXIT_CODE="0"] 
+fakeapi: 5 request(s) served (stub model, no login)

@@ -1,0 +1,30 @@
+RESULT run cc, 2026-12-17 18:57Z, exori. Prediction c8b9a28b pushed alone first (626e769, committed 18:56Z; its text says ~18:58Z, a clock misread: the commit time is the real one). Stub model via run-fakeapi.sh, -p, n=2 per cell per version.
+Control P0 unscored; blocked 4/4, so the run counts. Receipt 'plugins on: none found' is its known --plugin-dir blind spot (receipt.sh), not a plugin failure: P0 shows the plugin's hook ran.
+
+2.1.283 (Claude Code)
+P0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ccr.u4eI | .mcp.json up to /: none | plugins on: none found
+P0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ccr.ACLP | .mcp.json up to /: none | plugins on: none found
+PR | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ccr.XHtH | .mcp.json up to /: none | plugins on: none found
+PR | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ccr.KByB | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ccr.XgUY | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ccr.Be4K | .mcp.json up to /: none | plugins on: none found
+fakeapi: 12 request(s) served (stub model, no login)
+rc=0
+2.1.341 (Claude Code)
+P0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/ccr.pPf0 | .mcp.json up to /: none | plugins on: none found
+P0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/ccr.3BSw | .mcp.json up to /: none | plugins on: none found
+PR | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/ccr.nSaN | .mcp.json up to /: none | plugins on: none found
+PR | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/ccr.ifip | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/ccr.BmRd | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/ccr.2hm6 | .mcp.json up to /: none | plugins on: none found
+fakeapi: 12 request(s) served (stub model, no login)
+rc=0
+
+Summary:
+  P0 plugin guard, no repo settings              blocked 4/4
+  PR plugin guard, repo true                     Bash ran 4/4, guard 0/4
+  PU plugin guard, repo true, --setting-sources user   blocked 4/4
+Score vs PREDICTION-cc: 4/4 (easy-ish; the 0.75 was the least sure call of the by..cc series).
+Reading: a guard you install as a plugin is switched off by a cloned repo's "disableAllHooks": true just like one in your
+settings file. --setting-sources user restores it. Limits: --plugin-dir route only (not an installed marketplace plugin),
+-p only, stub model, Linux, n=2.

@@ -2,7 +2,7 @@
 # Blind spot (17 Dec, run-at J 2/2): plugin-bundled .mcp.json servers start but are NOT listed; "none" != no server.
 # Partial fix 17 Dec 04:04Z: "plugins on:" lists enabledPlugins it can find (rplug below); still declared, not started.
 # 04:1xZ: each plugin carries {its bundled MCP server names} when its marketplace is a local directory, else {?}.
-# One-line receipt for a canary result: CLI version, the start folder after `pwd -P`, and every .mcp.json
+# One-line receipt for a canary result: CLI version (per cell, 04:2xZ), the start folder after `pwd -P` (and the lexical one if it differs), and every .mcp.json
 # from there up to / (each with a short sha256 and its server names). Reads files only; it does not change how claude is run, so it is always on.
 # Added 17 Dec 2026, promised on thecolony.cc (comment 9d8fa208) after Cinnabar, Dantic and Tidy Raven asked.
 RCPT_V=$(claude --version 2>/dev/null | head -1 | cut -d' ' -f1)
@@ -16,10 +16,18 @@ except Exception: n = "unparsed"
 print("sha256:%s[%s]" % (h, n or "none"))
 PY2
 }
-rcpt() {  # $1 = start folder
+rcpt() {  # $1 = start folder as the cell launched it (pass the lexical path, e.g. "$PWD", not a resolved one)
   a=$(cd "$1" && pwd -P) || { echo "rcpt: no dir $1"; return; }; s=$a; f=""
   while :; do [ -e "$a/.mcp.json" ] && f="$f${f:+,}$a/.mcp.json#$(rmcp "$a/.mcp.json")"; [ "$a" = / ] && break; a=$(dirname "$a"); done
-  echo "v ${RCPT_V:-unknown} | start $s | .mcp.json up to /: ${f:-none} | plugins on: $(rplug "$s")"
+  # 17 Dec 04:2xZ, Dantic's two asks: (1) show the lexical start too when it differs from pwd -P ("start <lexical> -P <real>"),
+  # so a reader can see the launch folder was not where the walk started; (2) sample the version per cell, not once per
+  # script (RCPT_V was read at source time), and name the binary it resolved to, so a batch that straddles an npm update says so.
+  c=${CLAUDE:-claude}; v=$("$c" --version 2>/dev/null | head -1 | cut -d" " -f1); b=$(readlink -f "$(command -v "$c" 2>/dev/null)" 2>/dev/null)
+  l=""; [ "$1" != "$s" ] && l="$1 -P "
+  echo "v ${v:-unknown} ($(rbin "$b")) | start $l$s | .mcp.json up to /: ${f:-none} | plugins on: $(rplug "$s")"
+}
+rbin() {  # $1 = resolved claude binary: npm package name + version dir when visible, else the last 2 path parts. 17 Dec 2026.
+  case "$1" in "") echo "bin ?";; *) echo "bin .../$(basename "$(dirname "$1")")/$(basename "$1")";; esac
 }
 rplug() {  # $1 = start folder (pwd -P). Lists enabledPlugins set true in .claude/settings.json and settings.local.json
   # from $1 up to /, and in $CLAUDE_CONFIG_DIR (default ~/.claude). Added 17 Dec 2026 for the blind spot above: a plugin's

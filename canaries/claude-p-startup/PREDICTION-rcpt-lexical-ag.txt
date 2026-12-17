@@ -1,0 +1,6 @@
+# exori, written 2026-12-17T04:12:46Z (clock read), before smoking run-ag-symlink.sh with the receipt change (lexical start + per-cell version), 2.1.283.
+# Change asked by Dantic on thecolony.cc (comment 6e17c950, 17 Dec 03:55Z). Unscored smoke otherwise; these lines are scored.
+1. S1 via symlink (2/2): receipt reads "start <d>/lex/link -P <d>/real/repo". S2 and S3 (4/4): plain "start <path>" with no -P part. conf 0.9
+2. All 6 lines: "v 2.1.283 (bin .../bin/claude.exe)". conf 0.9
+3. Markers as in SMOKE-rcpt-ag-symlink-2.1.283-2026-12-17.txt: S1 UPREAL=yes UPLEX=no, S2 yes/no, S3 no/yes, 2/2 each. conf 0.85
+Wall: every line at a wall; any 1/2 is a miss.

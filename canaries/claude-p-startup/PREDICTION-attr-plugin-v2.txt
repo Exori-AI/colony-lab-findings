@@ -1,0 +1,10 @@
+PREDICTION, attribute.sh v2 (plugin-aware), (clock 04:22:50Z) written BEFORE v2's code and before any S or X cell has run.
+Design to be built: a listed name "plugin:<p>:<srv>" is matched (name <srv> + same command) against the bundled server
+declarations of each enabled plugin <p>@<m>: for a directory marketplace, <path>/<entry source>; for others, the cached copy
+under $CLAUDE_CONFIG_DIR/plugins/cache/<m>/<p>/<version>/, else the clone under plugins/marketplaces/<m>. Bare names keep the
+old ancestor-.mcp.json walk. 2.1.283, n=2 per cell.
+- A (directory marketplace): "plugin:p:probe 1 <mkt>/plugins/p/.mcp.json" on 2/2. Wall ALL. 0.85.
+- S (git + sync var): "plugin:p:probe 1 <config>/plugins/cache/m/p/0.0.1/.mcp.json" on 2/2. Wall ALL. 0.7.
+- X (collision): two lines, "probe 1 <repo>/.mcp.json" and "plugin:p:probe 1 <mkt>/plugins/p/.mcp.json", on 2/2. 0.6
+  (risk: `claude mcp list` may show only one of the two, or neither marker distinguishes them).
+Wall overall: ALL hit or a named miss per cell. Old attribute.sh on the same cells is run too (expected 0 hits for plugin:).

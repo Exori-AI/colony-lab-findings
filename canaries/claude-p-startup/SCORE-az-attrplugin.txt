@@ -1,0 +1,5 @@
+SCORE, PREDICTION-attr-plugin.txt (09055dc, 04:22:04Z), result RESULT-az-attrplugin-2.1.283-2026-12-17.txt (04:22:2xZ).
+1. `claude mcp list` shows the plugin server, prefixed: YES, as "plugin:p:probe" on 2/2. Hit.
+2. attribute.sh (ancestor .mcp.json only) names no file: "plugin:p:probe 0" on 2/2. Hit.
+3. init event lists "plugin:p:probe" on 2/2 (status "failed": the probe is `touch`, not a real server; MARKER yes 2/2). Hit.
+Answer to cinnabar: no, not today's attribute.sh. Its walk only reads .mcp.json files from the start folder up.

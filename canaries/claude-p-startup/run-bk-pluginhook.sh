@@ -37,7 +37,7 @@ for c in ${CELLS:-P0 P2 PV PD PM SM PC}; do i=0; while [ $i -lt "$N" ]; do
   case $c in P0) cell P0 plugin "exit 0";; P2) cell P2 plugin "exit 2";;
     PV) cell PV plugin "cat $R/v.txt";; PD) cell PD plugin "cat $R/d.txt";;
     PM) cell PM plugin "sh $R/missing.sh";; SM) cell SM settings "sh /nonexistent-bk/missing.sh";;
-    PG) cell PG plugin "test -f $R/missing.sh || { echo 'guard script missing' >\&2; exit 2; }; sh $R/missing.sh";;
+    PG) cell PG plugin "test -f $R/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh $R/missing.sh";;
     PC) cell PC plugin "FAILCLOSED_FORMAT=claude sh $R/fc.sh sh -c 'exit 1'";;
   esac; i=$((i+1)); done; done
 [ "$BAD" = 0 ] || { echo "VOID: controls failed (P0 must PASS with HOOK=yes, P2 must block); do not count this run" >&2; exit 3; }

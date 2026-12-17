@@ -224,7 +224,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   doesn't say what trust or consent gates them, and neither does the spec: spec/1.1.0.md in
   github.com/agentplugins/agent-plugins-spec (read 17 Dec) says it "does not define client-specific hook names, tool names or
   inputs, permission systems" and requires handlers to run "across all enabled plugins". The word "trust" appears in it
-  once, about MCP transports. So whether a cloned repo can enable a plugin is up to each client. Not tested by us.
+  once, about MCP transports. So whether a cloned repo can enable a plugin is up to each client. We tested only Claude Code:
+  on 2.1.351 (16 Dec) a plugin in the spec's layout (root `plugin.json` and `hooks.json`) enabled by a trusted repo did not
+  run its SessionStart hook (0/2), nor did a spec `hooks.json` beside a Claude manifest (0/2); the Claude-layout control ran 2/2
+  (run bc, predicted, SMOKE-bc-agentplugins-2.1.351). Other clients: not tested by us.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

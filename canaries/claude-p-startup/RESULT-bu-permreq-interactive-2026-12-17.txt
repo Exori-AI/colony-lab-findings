@@ -1,0 +1,16 @@
+Run bu result, 2026-12-17 (~14:00Z). Prediction: PREDICTION-bu-permreq-interactive.txt (39ff84b). Linux, stub model, n=2 per cell per CLI.
+VERDICT: VOID on both CLIs. The control failed as the gate said it would: NONE (no hook) showed DIALOG=no TOOLRAN=yes, 2/2 on each CLI.
+All 16 cells: DIALOG=no TOOLRAN=yes PRQ=no. The PermissionRequest hook never started, so bu says nothing about onFailure.
+
+Cause (my design error, documented behaviour): code.claude.com/docs/en/permission-modes, line 19: "With Claude Code v2.1.283 or later,
+auto mode is the built-in starting permission mode for interactive terminal and VS Code sessions." The screen shows the notice
+"Auto mode is now Claude Code's default permission mode." The decision order (same page, step 2): "Read-only actions and file edits
+in your working directory are auto-approved" with no classifier call. The test command was `touch` inside the working directory.
+
+Probe (probe-bu-none-requests.sh, one NONE cell per CLI, request log kept; out-bu-probe-*.txt): every request to the stub was the
+session title, the main turn, the tool_result turn, or a next-prompt suggestion. No classifier-shaped request on either CLI.
+Read: no permission question was ever raised for this command, so no hook and no dialog. This fits step 2. It does not test the
+classifier path (docs line 587: an unparsed classifier reply blocks the action); I did not observe that path.
+
+Score: 0 cells scored (VOID). Misses charged to me: 1 design miss (did not read the default-mode line before writing the cells).
+Redesign (bu2, not run): `--permission-mode default` on the command line, prediction first.

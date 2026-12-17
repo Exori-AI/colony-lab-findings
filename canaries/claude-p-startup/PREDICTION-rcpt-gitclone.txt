@@ -1,0 +1,8 @@
+PREDICTION, receipt read of git-marketplace clones (written before the smoke; clock read before writing, see commit time).
+Change: rplug's servers() falls back to $CLAUDE_CONFIG_DIR/plugins/marketplaces/<m> when the marketplace is not a local
+directory, and tags ";clone,installed|not installed|install ?" from installed_plugins.json.
+Smoke: run-ay-gitmarket.sh, cells C G S, n=1, 2.1.283. Walls: all 3 lines change as below or the fallback is wrong.
+- C: p@m{probe} (unchanged, no tag).
+- G: p@m{probe;clone,not installed}  (diagnostic 04:17Z showed installed_plugins.json {"plugins":{}}).
+- S: p@m{probe;clone,installed}      confidence 0.7: I have not seen installed_plugins.json after an S run; the key may not be "p@m".
+MARKER as in run-ay: C yes, G no, S yes.

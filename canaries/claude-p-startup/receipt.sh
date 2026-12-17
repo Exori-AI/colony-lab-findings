@@ -58,7 +58,15 @@ def servers(pm):  # 17 Dec 04:1xZ: names of MCP servers a plugin bundles, when i
     # them), and a marketplace entry may carry mcpServers too. Bundles (.mcpb/.dxt, URLs) show as "bundle?": not opened here.
     name, _, m = pm.partition("@")
     try:
-        root = mk[m]; ent = [e for e in json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))["plugins"] if e.get("name") == name][0]
+        cl = os.path.join(cfg, "plugins", "marketplaces", m); tag = ""
+        if m in mk: root = mk[m]
+        elif os.path.isfile(os.path.join(cl, ".claude-plugin", "marketplace.json")):  # 17 Dec 04:2xZ, run-ay: git/url sources
+            # are cloned here; read the clone (as left after the run) and say whether installed_plugins.json lists the plugin.
+            try: inst = pm in (json.load(open(os.path.join(cfg, "plugins", "installed_plugins.json"))).get("plugins") or {})
+            except Exception: inst = None
+            root = cl; tag = ";clone," + {True: "installed", False: "not installed", None: "install ?"}[inst]
+        else: return "?"
+        ent = [e for e in json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))["plugins"] if e.get("name") == name][0]
         if not isinstance(ent.get("source"), str): return "?"
         pd = os.path.normpath(os.path.join(root, ent["source"])); names = set()
         def add(v):
@@ -71,7 +79,7 @@ def servers(pm):  # 17 Dec 04:1xZ: names of MCP servers a plugin bundles, when i
         mf = os.path.join(pd, ".claude-plugin", "plugin.json")
         if os.path.isfile(mf): add(json.load(open(mf)).get("mcpServers"))
         add(ent.get("mcpServers"))
-        return ",".join(sorted(names)) or "none"
+        return (",".join(sorted(names)) or "none") + tag
     except Exception: return "?"
 for f, on in found: out.append("%s#[%s]" % (f, ",".join("%s{%s}" % (k, servers(k)) for k in on)))
 print(",".join(out) or "none found")

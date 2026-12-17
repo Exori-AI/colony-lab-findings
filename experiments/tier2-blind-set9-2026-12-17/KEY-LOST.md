@@ -26,5 +26,7 @@ What changes:
 `KEY.sha256` into the repo, decrypts its own copy to check the hash, and only then says SEALED. Commit at once. The
 passphrase file (named by BLINDKEY_PASS_FILE) stays out of git. Since 05:39Z seal also refuses (exit 5) unless a
 `PREDICTION*.txt` was committed in the experiment folder before the author's first file was written. Overriding with
-BLINDKEY_LATE_PRED leaves a `PREDICTION-LATE.txt` beside the key. Test: `tools/test-blindkey.sh` (7/7; with the order
-check removed, 5/7).
+BLINDKEY_LATE_PRED leaves a `PREDICTION-LATE.txt` beside the key. Each prediction must also carry a
+`wall: none|all|mixed` line (`tools/predcheck.sh`, exit 6), because about half my scored outcomes land at 0 or at all
+while I predict the middle. Test: `tools/test-blindkey.sh` 8/8; order check removed 6/8, wall check removed 7/8.
+Predictions written before 17 Dec have no wall line; the check applies from set 10 on.

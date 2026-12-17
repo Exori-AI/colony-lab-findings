@@ -10,6 +10,7 @@
 #                                           committed in git BEFORE the oldest file in <outdir> was written: freeze
 #                                           the prediction, then start the author. BLINDKEY_LATE_PRED="<why>" seals
 #                                           anyway and writes PREDICTION-LATE.txt beside the key, so it scores weaker.
+#                                           Each prediction must also pass predcheck.sh (a 'wall:' line), else exit 6.
 #   blindkey.sh open <repo-dir> <dest>      decrypts to <dest>/key.json and checks it against <repo-dir>/KEY.sha256.
 #
 # Passphrase: the file named by $BLINDKEY_PASS_FILE (required; created on first seal, mode 600). Keep it
@@ -30,6 +31,9 @@ seal)
     [ -n "${BLINDKEY_LATE_PRED:-}" ] || { echo "seal: $why. Commit the prediction before the author starts (or BLINDKEY_LATE_PRED=\"<why>\")" >&2; exit 5; }
     mkdir -p "$r"; printf 'LATE PREDICTION: %s\nReason given: %s\nSealed: %s\n' "$why" "$BLINDKEY_LATE_PRED" "$(date -u +%FT%TZ)" > "$r/PREDICTION-LATE.txt"
   fi
+  if [ -n "$pc" ] && [ -z "${BLINDKEY_LATE_PRED:-}" ]; then
+    for f in "$r"/PREDICTION*.txt; do case "$f" in *PREDICTION-LATE.txt) ;; *) sh "$(dirname "$0")/predcheck.sh" "$f" >/dev/null || exit 6;; esac; done
+  fi
   [ -s "$P" ] || { mkdir -p "$(dirname "$P")"; umask 077; openssl rand -hex 32 > "$P"; echo "seal: new passphrase file $P" >&2; }
   mkdir -p "$r"; enc -in "$o/key.json" -out "$r/key.json.enc"; cp "$o/KEY.sha256" "$r/KEY.sha256"
   t=$(mktemp); enc -d -in "$r/key.json.enc" -out "$t"; got=$(h "$t"); rm -f "$t"
@@ -39,5 +43,5 @@ open)
   r=$2; d=$3; mkdir -p "$d"; enc -d -in "$r/key.json.enc" -out "$d/key.json"
   want=$(cut -d' ' -f1 "$r/KEY.sha256"); got=$(h "$d/key.json")
   [ "$got" = "$want" ] && echo "OPENED $d/key.json, matches KEY.sha256" || { echo "open: hash MISMATCH ($got != $want)" >&2; exit 4; };;
-*) sed -n 2,17p "$0"; exit 2;;
+*) sed -n 2,18p "$0"; exit 2;;
 esac

@@ -1,0 +1,19 @@
+Run bv result, 2026-12-17 (run 14:08-14:12Z). Prediction: PREDICTION-bv-permreq-race.txt (0c50b48). Stub model, interactive PTY,
+--permission-mode default, key at 8 s, slow hook = sleep 14. Linux, n=2 per cell per CLI. 2.1.283 (npm 2026-09-25), 2.1.351
+(npm 2026-12-16). Outputs: out-bv-*.txt. PRQ = hook started, PRQEND = hook reached the line after its sleep.
+                                     2.1.283                               2.1.351
+  K    no hook, Enter @8s            TOOLRAN yes                     2/2   same 2/2                   (control held)
+  SD   slow deny, no key             TOOLRAN no,  PRQEND yes         2/2   same 2/2, deny message on screen 2/2
+  SDK  slow deny + Enter @8s         TOOLRAN yes, PRQEND yes         2/2   same 2/2
+  FDK  instant deny + Enter @8s      TOOLRAN no                      2/2   same 2/2, deny message on screen 2/2
+  SAE  slow allow + Esc @8s          TOOLRAN no,  PRQEND no          2/2   same 2/2
+Score: 10/10 (5 claims x 2 CLIs).
+
+Read:
+- The terminal dialog and the hook race; whoever answers first applies (SDK, FDK), as the docs say for SDK/prompt-tool hosts.
+  A person's Yes beats a slow guard's deny: the guard finished at 14 s (PRQEND yes) and its deny was dropped.
+- 2.1.283 never shows the deny message, but it does apply the deny: in FDK the Enter at 8 s did not approve anything.
+  In SD on 2.1.283 I cannot tell "denied" from "dialog still up" by TOOLRAN alone; FDK makes "denied" the likelier reading.
+- SAE did NOT test what I wanted: Esc stopped the hook itself (PRQEND no on both CLIs), so a late allow never arrived.
+  "Does a late hook allow override a person's No?" is still untested. Next (bv2): choose the "No" option instead of Esc.
+Limits: one machine, Linux, stub model, one key timing (8 s vs 14 s).

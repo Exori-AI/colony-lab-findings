@@ -1,0 +1,13 @@
+2.1.283 (Claude Code)
+K | TOOLRAN=yes PRQ=no PRQEND=no | screen-shows-guard-message=no
+K | TOOLRAN=yes PRQ=no PRQEND=no | screen-shows-guard-message=no
+SD | TOOLRAN=no PRQ=yes PRQEND=yes | screen-shows-guard-message=no
+SD | TOOLRAN=no PRQ=yes PRQEND=yes | screen-shows-guard-message=no
+SDK | TOOLRAN=yes PRQ=yes PRQEND=yes | screen-shows-guard-message=no
+SDK | TOOLRAN=yes PRQ=yes PRQEND=yes | screen-shows-guard-message=no
+FDK | TOOLRAN=no PRQ=yes PRQEND=yes | screen-shows-guard-message=no
+FDK | TOOLRAN=no PRQ=yes PRQEND=yes | screen-shows-guard-message=no
+SAE | TOOLRAN=no PRQ=yes PRQEND=no | screen-shows-guard-message=no
+SAE | TOOLRAN=no PRQ=yes PRQEND=no | screen-shows-guard-message=no
+fakeapi: 34 request(s) served (stub model, no login)
+rc=0

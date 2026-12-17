@@ -1,0 +1,27 @@
+Run bk2 result, 2026-12-17, run 09:24Z after PREDICTION-bk2 (frozen 09:22:40Z, c9f5fba; escape fix 7b4ea13 before any run).
+Score: 16/16 lines match. Controls P0 PASS / P2 blocked on both versions (8/8). PM PASS again (4/4).
+PG: inline 'test -f' check that prints 'guard script missing' and exits 2 BLOCKED 4/4 on 2.1.351 and 2.1.283 (predicted 70%).
+Reading: the bk fail-open for a missing plugin script did not extend to a guard that checks for its own script. n=2 per cell per version, no login, Linux. Does not show which stderr text the exemption keys on.
+Raw:
+== 2.1.351 (cc351)
+2.1.351 (Claude Code)
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.9YNR | .mcp.json up to /: none | plugins on: none found
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.ps9e | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.UuV4 | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.zRU8 | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.bvvP | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.D1Yf | .mcp.json up to /: none | plugins on: none found
+PG | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; test -f <p>/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh <p>/ | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.HQXE | .mcp.json up to /: none | plugins on: none found
+PG | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; test -f <p>/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh <p>/ | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bkr.zWmc | .mcp.json up to /: none | plugins on: none found
+rc=0
+== 2.1.283
+2.1.283 (Claude Code)
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.7DSN | .mcp.json up to /: none | plugins on: none found
+P0 | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.80gk | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.juRp | .mcp.json up to /: none | plugins on: none found
+P2 | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output This hook comes from the bk-guard@inline plugin.  Ori | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.jDRZ | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.HFrv | .mcp.json up to /: none | plugins on: none found
+PM | plugin | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.0DFi | .mcp.json up to /: none | plugins on: none found
+PG | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; test -f <p>/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh <p>/ | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.Pptg | .mcp.json up to /: none | plugins on: none found
+PG | plugin | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; test -f <p>/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh <p>/ | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bkr.xGoN | .mcp.json up to /: none | plugins on: none found
+rc=0

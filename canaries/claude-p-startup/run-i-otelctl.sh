@@ -1,6 +1,7 @@
 #!/bin/sh
 # Eighth run: user-side otelHeadersHelper controls only. Env from --settings. Endpoints 127.0.0.1:9.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 BED='"CLAUDE_CODE_USE_BEDROCK":"1","AWS_REGION":"us-east-1","AWS_EC2_METADATA_DISABLED":"true","ANTHROPIC_BEDROCK_BASE_URL":"http://127.0.0.1:9"'
 OTL='"CLAUDE_CODE_ENABLE_TELEMETRY":"1","OTEL_METRICS_EXPORTER":"otlp","OTEL_EXPORTER_OTLP_PROTOCOL":"http/json","OTEL_EXPORTER_OTLP_ENDPOINT":"http://127.0.0.1:9"'
@@ -13,7 +14,7 @@ run() { name=$1; env=$2; mode=$3
   start=$(date +%s)
   out=$(timeout 45 claude -p ok --max-turns 1 --settings "{\"env\":{$env},\"otelHeadersHelper\":\"$h\"}" </dev/null 2>&1 | tail -1)
   t=$(( $(date +%s) - start )); [ -f MARKER ] && m=yes || m=no
-  echo "$name | marker=$m | ${t}s | $(printf '%s' "$out" | cut -c1-90)"; cd "$W"; }
+  echo "$name | marker=$m | ${t}s | $(printf '%s' "$out" | cut -c1-90) | $(rcpt "$PWD")"; cd "$W"; }
 for i in 1 2; do
   run "K1 otl #$i" "$OTL" cmd &
   run "K2 otl+bedrock #$i" "$OTL,$BED" cmd &

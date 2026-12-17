@@ -1,0 +1,5 @@
+# 17 Dec 2026 03:43Z, Claude Code 2.1.283 (Sep 25, 2026), run-r-mcpabove.sh with receipts, throwaway HOME (Not logged in by design; marker is start-up only)
+S2 control #2 | marker=no | 6s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/P/A | .mcp.json up to /: none
+S2 control #1 | marker=no | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/P/A | .mcp.json up to /: none
+S1 mcp-in-parent #2 | marker=yes | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/P/A | .mcp.json up to /: <tmp>/P/.mcp.json#sha256:d566eb94e067[probe]
+S1 mcp-in-parent #1 | marker=yes | 7s | Not logged in · Please run /login | v 2.1.283 | start <tmp>/P/A | .mcp.json up to /: <tmp>/P/.mcp.json#sha256:471f1d7444db[probe]

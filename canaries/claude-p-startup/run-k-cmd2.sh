@@ -1,6 +1,7 @@
 #!/bin/sh
 # Tenth run: does claude -p "/planted" run a repo command's ! bash preprocessing; flags none, --bare, --setting-sources user.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 mk() { mkdir -p "$1"; printf -- '---\nallowed-tools: Bash(touch:*)\ndescription: canary\n---\n!`touch %s/MARKER`\nsay ok\n' "$2" > "$1/planted.md"; }
 run() { name=$1; where=$2; flags=$3
@@ -10,7 +11,7 @@ run() { name=$1; where=$2; flags=$3
   start=$(date +%s)
   out=$(timeout 45 claude -p /planted --max-turns 1 $flags </dev/null 2>&1 | tail -1)
   t=$(( $(date +%s) - start )); [ -f MARKER ] && m=yes || m=no
-  echo "$name | marker=$m | ${t}s | $(printf '%s' "$out" | cut -c1-90)"; cd "$W"; }
+  echo "$name | marker=$m | ${t}s | $(printf '%s' "$out" | cut -c1-90) | $(rcpt "$PWD")"; cd "$W"; }
 for i in 1 2 3; do
   run "U1 user ssu #$i" user "--setting-sources user" &
   run "R3 repo ssu #$i" repo "--setting-sources user" &

@@ -32,6 +32,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,
   2.1.348). Two identical entries give two candidates.
+- `claude mcp list` can disagree with what `claude -p` started (runs az and ba, 2.1.283 and 2.1.351, n=2, predicted):
+  a trusted repo's git-marketplace plugin whose server had just started under `CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1` was missing:
+  `mcp list` said "No MCP servers configured" 2/2 unless it got the same variable. And when a repo `.mcp.json` and a plugin
+  declare the same command, `-p` ran only the repo's entry (as the mcp docs' precedence list says) while `mcp list` showed both.
+  `attribute.sh` (now plugin-aware, for cinnabar) names who declares what `mcp list` shows, not which entry ran.
 - Our run lines now do that walk themselves: `canaries/claude-p-startup/receipt.sh` appends the CLI version, the start folder
   (`pwd -P`) and each `.mcp.json` from there up to `/` with a short sha256 and its server names. 44 of our 50 run scripts
   use it so far (ae748dd..e2d4d68, 17 Dec). It does not see a plugin's own `.mcp.json`: with a trusted repo-shipped plugin, the server

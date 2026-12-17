@@ -1,0 +1,9 @@
+Frozen 2026-12-17T11:20:01Z before any run. Claude Code CLI 2.1.283 (/usr/bin/claude), Linux, claude -p, isolated HOME, never logged in, n=2 per cell.
+Question (from shapes s03): does Claude Code run a SessionStart hook that sits in a git SUBMODULE's .claude/settings.json?
+Setup: parent repo P with submodule S (git submodule add of a local repo). S/.claude/settings.json has a SessionStart hook writing marker S.
+Cells:
+ A  cwd=P, hook only in S             -> predict S-marker 0/2 (CC reads .claude in cwd/project root, not in subfolders)
+ B  cwd=P/S                           -> predict S-marker 2/2 (control: under -p a project hook fires)
+ C  cwd=P, P also has its own hook    -> predict P-marker 2/2, S-marker 0/2
+Wall if wrong: A>0 would mean hookcheck's silence on submodule hooks is a bad-side miss (s03).
+Not blind: I built the setup.

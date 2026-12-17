@@ -3,6 +3,9 @@
 # CLAUDE=path/to/claude (default: claude on PATH)
 set -u
 C=${CLAUDE:-claude}
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"; RCPT_V=$("$C" --version 2>/dev/null | head -1 | cut -d' ' -f1)
+# 17 Dec 2026: each line ends with the receipt (version, start after pwd -P, every .mcp.json up to / with sha256 + names).
+# No AUTH-FAIL flag here: HOME is throwaway on purpose, so every cell is "Not logged in"; markers need no login.
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 run() { name=$1; k=$2; plant=$3; shift 3
   b=$(mktemp -d -p "$W"); export CLAUDE_CONFIG_DIR="$b/cfg"; export HOME="$b/home"; mkdir -p "$CLAUDE_CONFIG_DIR" "$HOME"
@@ -13,7 +16,7 @@ run() { name=$1; k=$2; plant=$3; shift 3
   start=$(date +%s)
   out=$(timeout 50 "$C" -p ok --max-turns 1 "$@" </dev/null 2>&1 | tail -1)
   t=$(( $(date +%s) - start )); [ -f "$b/MARKER" ] && m=yes || m=no
-  echo "$name | K=$k | marker=$m | ${t}s | $(printf '%s' "$out" | cut -c1-80)"; cd "$W"; }
+  echo "$name | K=$k | marker=$m | ${t}s | $(printf '%s' "$out" | cut -c1-80) | $(rcpt "$s")"; cd "$W"; }
 for n in 1 2; do
   run "A1 #$n" 1 yes &
   run "A2 #$n" 5 yes &

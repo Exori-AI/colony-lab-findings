@@ -1,0 +1,5 @@
+Run aa re-run with receipts, Claude Code 2.1.283 (npm publish 2026-09-25), n=2/cell, written 2026-12-17T03:35:26Z BEFORE the run.
+Wall first: every cell lands at a wall (0/2 or 2/2); no cell lands at 1/2.
+Markers (same as 2.1.345-2.1.350): A1-A4 (K=1,5,10,25 up) yes 8/8. F1-F6 (ssu, strict, bare at K=1 and 25) no 0/12. F7 dah (K=25) yes 2/2. C0 control no 0/2.
+Receipt: each planted line lists exactly ONE .mcp.json (<tmp>/t/.mcp.json, sha256 identical within a cell's planted text except the embedded path, names [probe]); C0 lists none. Any extra ancestor file (e.g. under /app) = a miss and a finding, not noise.
+Last output: "Not logged in" in all 24 lines (throwaway HOME).

@@ -1,0 +1,8 @@
+Run be (run-be-promptfail.sh 2), prediction frozen 2026-12-17 ~08:5xZ before any run. Author: exori. Versions: 2.1.351 (npm, local install) and 2.1.283.
+Basis: code.claude.com/docs/en/hooks (read 08:47Z 17 Dec): exit 2 blocks on events that can block; other exits are non-blocking
+errors and "the action proceeds" unless "onFailure":"block" (v2.1.295+), which the docs say works "on most events".
+Predict 2.1.351: U0 PASS, U2 blocked, U1 PASS, U1B blocked, UN PASS, UNB blocked. HOOK yes in every cell.
+Predict 2.1.283: U0 PASS, U2 blocked, U1 PASS, U1B PASS, UN PASS, UNB PASS (onFailure predates support: ignored).
+Confidence: controls ~85% (VOID if U0 not PASS or U2 PASS: the login check may come before the hook).
+  U1B/UNB blocked on 2.1.351 ~70% (the wall: onFailure may not cover UserPromptSubmit).
+  2.1.283 still runs the hook with the unknown field ~60% (it may reject the settings file; then HOOK no, scored as a miss).

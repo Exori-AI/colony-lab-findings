@@ -1,0 +1,8 @@
+# Run aq scored 2026-12-17T01:23Z. Prediction 093c93d (01:22Z), result RESULT-aq-2.1.283.txt (run 01:23:01-01:23:22Z). Claude Code 2.1.283, Linux, -p, not logged in, n=2.
+A repo-declared marketplace + enabledPlugins, no flags:      0/2  predicted no  -> RIGHT
+B same + --setting-sources user:                            0/2  predicted no  -> RIGHT
+C positive control, plugin installed at user scope:         2/2  predicted yes -> RIGHT (harness can see a plugin hook fire)
+D C + --setting-sources user:                               2/2  predicted yes (~65%) -> RIGHT
+Reading: on this version, in an untrusted -p run, a clone cannot install-and-enable its own plugin by declaring a marketplace; matches the settings docs.
+An already-installed user plugin's SessionStart hook runs in every repo, and --setting-sources user does not stop it (expected: it's user scope).
+Not tested: trusted folder / interactive session (where the docs say the repo marketplace IS offered), logged-in, other clients of the Agent Plugins spec.

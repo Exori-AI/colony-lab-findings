@@ -1,0 +1,9 @@
+2.1.283 (Claude Code)
+A | <no flags> | MARKER no | install:  | out: Not logged in · Please run /login
+A | <no flags> | MARKER no | install:  | out: Not logged in · Please run /login
+B | --setting-sources user | MARKER no | install:  | out: Not logged in · Please run /login
+B | --setting-sources user | MARKER no | install:  | out: Not logged in · Please run /login
+C | <no flags> | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+C | <no flags> | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+D | --setting-sources user | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+D | --setting-sources user | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login

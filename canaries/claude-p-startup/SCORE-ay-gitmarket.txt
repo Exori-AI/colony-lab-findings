@@ -23,3 +23,7 @@ What this adds for someone cloning a repo:
   repo's plugin is installed and its MCP server starts on that run. The receipt then shows "p@m{?}": it names the plugin but
   cannot name the server, because the manifest lives in the clone, not the repo.
 Not tested: untrusted folders (run-aw covers trust for directory sources), https remotes, headersHelper.
+
+ADDENDUM 2 scored 04:21Z (prediction 663f9c8, 04:21:01Z; runs right after): U (untrusted, sync var set): MARKER 0/2 on 2.1.283,
+0/2 on 2.1.351; no clone in the config dir. Predicted NONE + no clone. Hit. The untrusted -p run did not fetch the marketplace.
+Receipt says p@m{?}: it lists the repo's enable even though nothing was fetched or started (a candidate, as documented).

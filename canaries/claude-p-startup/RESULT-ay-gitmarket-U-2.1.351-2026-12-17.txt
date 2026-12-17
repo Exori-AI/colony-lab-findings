@@ -1,0 +1,4 @@
+2.1.351 (Claude Code)
+U | untrusted | MARKER no | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.75bA | .mcp.json up to /: none | plugins on: /var/tmp/ayr.75bA/.claude/settings.json#[p@m{?}]
+U | untrusted | MARKER no | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.62EP | .mcp.json up to /: none | plugins on: /var/tmp/ayr.62EP/.claude/settings.json#[p@m{?}]
+EXIT 0

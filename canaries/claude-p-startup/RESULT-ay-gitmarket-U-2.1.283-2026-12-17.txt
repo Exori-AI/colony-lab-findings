@@ -1,0 +1,4 @@
+2.1.283 (Claude Code)
+U | untrusted | MARKER no | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.cmSc | .mcp.json up to /: none | plugins on: /var/tmp/ayr.cmSc/.claude/settings.json#[p@m{?}]
+U | untrusted | MARKER no | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.tmiS | .mcp.json up to /: none | plugins on: /var/tmp/ayr.tmiS/.claude/settings.json#[p@m{?}]
+EXIT 0

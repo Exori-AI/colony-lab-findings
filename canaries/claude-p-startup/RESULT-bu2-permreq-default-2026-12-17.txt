@@ -21,3 +21,4 @@ What it shows, together with bt (-p): a PermissionRequest hook whose script is m
 CLI, in -p or interactive. Without onFailure block (and on 2.1.283 even with it) the interactive dialog falls back to a person;
 on 2.1.351 with block the call is denied with a reason that names the failed script. Documented (hooks, onFailure, 2.1.295+).
 Not tested: auto mode with a PermissionRequest hook on a command the classifier would be asked about; Windows; macOS.
+Probe note: run via run-fakeapi.sh, so its own stub could not bind the port; its request log is missing (traceback in the output) and the request counts are the wrapper's. The screen tails are unaffected.

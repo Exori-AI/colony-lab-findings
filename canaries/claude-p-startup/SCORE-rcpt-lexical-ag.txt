@@ -1,0 +1,7 @@
+Scored 2026-12-17 04:13Z against PREDICTION-rcpt-lexical-ag.txt (af9c8e7, committed 04:12:46Z before the run).
+1. S1 2/2 "start <d>/lex/link -P <d>/real/repo"; S2, S3 4/4 plain. Right.
+2. 6/6 "v 2.1.283 (bin .../bin/claude.exe)". Right.
+3. S1 UPREAL yes/UPLEX no 2/2, S2 yes/no 2/2, S3 no/yes 2/2. Right.
+3/3. Limits: the lexical part is only as good as the path the script passes to rcpt (run-ag passes "$PWD"; scripts that
+pass a resolved path show no -P part even when the shell went through a link). The version is now read per call from
+${CLAUDE:-claude}; a script that runs some other binary path is not covered.

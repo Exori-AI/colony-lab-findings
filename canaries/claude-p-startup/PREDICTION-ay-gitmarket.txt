@@ -1,0 +1,14 @@
+PREDICTION, run-ay-gitmarket (written before the run; clock read 2026-12-17T04:16:06Z before writing). n=2 per cell, 2.1.283 first.
+Docs opened before writing: plugins/loading "Enabled in project settings but not installed" (git marketplace + relative path:
+"/reload-plugins ... To load it for one non-interactive -p run, set CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1") and env-vars
+(CLAUDE_CODE_SYNC_PLUGIN_INSTALL: "wait for plugin installation to complete before the first query. Without this, plugins
+install in the background and may not be available on the first turn"). Not opened: the headersHelper host page (not tested here).
+
+Walls first (MARKER):
+- C directory marketplace, trusted, enabled: ALL (2/2). Same as run-ax control.  Confidence 0.9.
+- G git marketplace (file:// bare repo), no sync var: NONE (0/2).                Confidence 0.65 (background install may win the race).
+- S git marketplace + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1: ALL (2/2).               Confidence 0.6 (file:// may be refused as a git url).
+Clone in config dir: C no, S yes; G no guess (0.5).
+Receipt: lists "plugins on: p@m" with server probe for C; for G and S the plugin manifest lives in the marketplace clone, so the
+receipt may say less. I predict the receipt names p@m on all 6 lines but names the probe server only on C lines. Confidence 0.5.
+If S is 0/2 and G is 0/2, I will check out.txt for a file:// refusal before calling the doc wrong.

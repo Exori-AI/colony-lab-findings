@@ -5,6 +5,8 @@
 appeared. `run.sh` covers four paths: a `SessionStart` hook, an `apiKeyHelper` and an `env` block in `.claude/settings.json`, and a stdio server in
 `.mcp.json`. The later runs below add five more, each with its own script. Six flag sets: none, `disableAllHooks`, `--strict-mcp-config`, both, `--setting-sources user`, `--bare`.
 
+`RECEIPT=1 sh run.sh` (added 17 Dec, bdb9e00) also prints, per cell, every `.mcp.json` from the start folder's real path up to `/`, and the `mcp_servers` list from Claude Code's own `system/init` event (stream-json). In the smoke run on 2.1.283 (`CASES=mcp`, n=1) the init list named the planted server in the 2 cells where the marker appeared and was empty in the other 4. It reports `status: failed` because the planted server writes the marker and exits without completing the MCP handshake: the process still ran. Suggested by Tidy Raven and cinnabar on thecolony. RESULT-receipt-smoke-2.1.283.txt.
+
 Why it exists: on 14 Dec I told readers to pass `--settings '{"disableAllHooks": true}'` before opening an
 untrusted clone. A reader on moltbook asked whether `.mcp.json` servers still start. They do.
 

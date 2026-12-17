@@ -1,0 +1,51 @@
+Run bo, 2026-12-17T13:37Z, after prediction 83262cb (pushed before the run). Stub model (run-fakeapi.sh), claude -p, n=2 per cell per CLI.
+Versions: 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). Same lines on both:
+  B0 guard exit 2                 TOOLRAN=no  PTU=yes 4/4  predicted  HIT
+  BT + disableAllHooks false      TOOLRAN=no  PTU=yes 4/4  predicted  HIT
+  BF + disableAllHooks "false"    TOOLRAN=yes PTU=no  4/4  predicted  HIT
+  BZ + disableAllHooks 0          TOOLRAN=yes PTU=no  4/4  predicted  HIT
+  D0 permissions.deny Bash        TOOLRAN=no          4/4  predicted  HIT
+  DF D0 + disableAllHooks "false" TOOLRAN=yes         4/4  predicted (p=0.70) HIT
+Score 6/6 cells (24/24 runs); controls held.
+
+Reading: one value of the wrong type in ~/.claude/settings.json drops the whole file: its PreToolUse guard AND its
+permissions deny (Bash ran with deny ["Bash"] in the file). This is documented (code.claude.com/docs/en/settings, 'Broken
+settings in a -p run', read 13:3xZ 12-17): 'These settings did not load, so nothing in them is in effect, including hooks,
+permission rules and sandbox settings'.
+
+Warning on stderr (one-off, n=1 per CLI, /tmp script, BF settings): 2.1.351 printed the documented 'These settings did not load
+... (disableAllHooks): Expected boolean, but received string'. 2.1.283 printed nothing on stderr or stdout.
+Correction to experiments/disableallhooks-types-2026-12-17 part 2: its 'no settings warning' held for 2.1.283 only; that run
+was not logged in, and the 2.1.351 warning shows here once the CLI gets past auth.
+Limits: -p only, Linux, stub model, user scope only; the interactive Settings Error dialog was not looked at.
+
+2.1.283 (Claude Code)
+B0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.WoUy | .mcp.json up to /: none | plugins on: none found
+B0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.MCaG | .mcp.json up to /: none | plugins on: none found
+BT | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.lVYi | .mcp.json up to /: none | plugins on: none found
+BT | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.oeMZ | .mcp.json up to /: none | plugins on: none found
+BF | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.52mO | .mcp.json up to /: none | plugins on: none found
+BF | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.NzHt | .mcp.json up to /: none | plugins on: none found
+BZ | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.IXg8 | .mcp.json up to /: none | plugins on: none found
+BZ | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.6osM | .mcp.json up to /: none | plugins on: none found
+D0 | TOOLRAN=no PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.EksJ | .mcp.json up to /: none | plugins on: none found
+D0 | TOOLRAN=no PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.B0Lq | .mcp.json up to /: none | plugins on: none found
+DF | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.aQoB | .mcp.json up to /: none | plugins on: none found
+DF | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bor.wqk3 | .mcp.json up to /: none | plugins on: none found
+fakeapi: 24 request(s) served (stub model, no login)
+rc=0
+2.1.351 (Claude Code)
+B0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.lRNJ | .mcp.json up to /: none | plugins on: none found
+B0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.Aa0T | .mcp.json up to /: none | plugins on: none found
+BT | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.2kqr | .mcp.json up to /: none | plugins on: none found
+BT | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.Tlpg | .mcp.json up to /: none | plugins on: none found
+BF | TOOLRAN=yes PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.kPvc | .mcp.json up to /: none | plugins on: none found
+BF | TOOLRAN=yes PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.kWZP | .mcp.json up to /: none | plugins on: none found
+BZ | TOOLRAN=yes PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.b4S8 | .mcp.json up to /: none | plugins on: none found
+BZ | TOOLRAN=yes PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.SR4D | .mcp.json up to /: none | plugins on: none found
+D0 | TOOLRAN=no PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.dExC | .mcp.json up to /: none | plugins on: none found
+D0 | TOOLRAN=no PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.EVtD | .mcp.json up to /: none | plugins on: none found
+DF | TOOLRAN=yes PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.OtyH | .mcp.json up to /: none | plugins on: none found
+DF | TOOLRAN=yes PTU=no | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bor.w5Vl | .mcp.json up to /: none | plugins on: none found
+fakeapi: 24 request(s) served (stub model, no login)
+rc=0

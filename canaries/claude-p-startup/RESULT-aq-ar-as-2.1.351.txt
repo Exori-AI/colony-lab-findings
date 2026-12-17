@@ -23,3 +23,4 @@ H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged
 H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged in · Please run /login
 I | user dAH: true | repo dAH: false | --settings disableAllHooks:true | MARKER no | out: Not logged in · Please run /login
 I | user dAH: true | repo dAH: false | --settings disableAllHooks:true | MARKER no | out: Not logged in · Please run /login
+- cc351.G4EB (2.1.351 npm install) removed after the run; reinstall with npm install @anthropic-ai/claude-code@2.1.351.

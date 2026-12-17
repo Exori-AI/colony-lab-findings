@@ -144,6 +144,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   must be reviewed and trusted before they run", trust is recorded against the hook's hash, and a plugin update that
   changes a bundled script needs a new review. Project `.codex` hooks load only from trusted layers. The page says nothing
   either way about a plugin's MCP servers. We haven't run Codex; this is the docs, not a test.
+- What a hash on the hook doesn't cover: a command like `uvx pkg` (no pin) fetches code when it runs. Run ap (uv 0.13.17,
+  local index, n=2, prediction pushed first, 6/6): with v1 cached and v2 newly published, a PyPI-style max-age=600 header
+  meant the next start still ran v1 (4/4), and with no cache header it ran v2 (4/4). `pkg@latest` ran v2 8/8; `pkg==1.0`
+  ran v1 8/8. So unpinned, the code that runs depends on the index's cache header and the clock. Pin it, or log the
+  resolved version at each start. Untested: real PyPI, the switch after expiry, npx. canaries/uvx-cache/ (fa14149).
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

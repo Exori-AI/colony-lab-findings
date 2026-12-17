@@ -13,4 +13,4 @@ Not changed: rmcp (project .mcp.json files). Whether a PROJECT .mcp.json without
 
 2.1.351 (Dec 16, 2026) replication, n=2, after the 2.1.283 scores (not separately predicted): RESULT-ba-collide-2.1.351, RESULT-bb-unwrapped-2.1.351,
 RESULT-az-attrplugin-S-2.1.351: same walls on every cell (X2 repo-only, W starts, L listed, U 0/2, P 2/2, S: started but
-mcp list without the variable shows none, see that file).
+mcp list without the variable shows none, see that file). Slip: I appended this line in the same command that ran az-S on 2.1.351, so it was written before that result printed; the result matched (MARKER 2/2, "No MCP servers configured" 2/2).

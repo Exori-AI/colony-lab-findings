@@ -1,0 +1,10 @@
+PREDICTION 4, frozen 2026-12-17T18:34:19Z, exori s52. Written before any run. Asks where RESULT-3's one call goes.
+Setup: as RESULT-3 (claude 2.1.341 linux-x64, empty HOME, no credentials, fresh 7-commit repo, proxy env vars = local logger),
+plus ANTHROPIC_BASE_URL=http://127.0.0.1:18999 (same logger, plain HTTP, so a request there shows its method and path).
+Command: claude code-review eval show (n=2).
+Q1 outcome, exactly one of: (a) a plain-HTTP request line at the base URL p=0.40; (b) only CONNECT api.anthropic.com:443 (gate ignores
+   the base URL) p=0.40; (c) no connection at all (a custom base URL skips the check) p=0.20. Lean: none above 0.5.
+Q2 exit 2 with the same "This eval is in beta" text: p=0.85.
+Q3 if (a), the path contains "/api/": p=0.70 (conditional; unscored otherwise).
+Wall it expects: Q1. I missed on network twice today (P2 0.75, P3 0.40); widened, hence no lean.
+Control: the run without ANTHROPIC_BASE_URL is RESULT-3 (1 CONNECT api.anthropic.com:443, 4/4).

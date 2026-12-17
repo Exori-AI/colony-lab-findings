@@ -1,0 +1,6 @@
+CLI 2.1.283 (Claude Code)
+user-only      user=2 repo=0 cli=0 home-used=2/2
+T0-repo-true   user=0 repo=0 cli=0 home-used=2/2
+T1-repo-strtrue user=2 repo=0 cli=0 home-used=2/2
+T2-repo-one    user=2 repo=0 cli=0 home-used=2/2
+T3-repo-strfalse user=0 repo=0 cli=0 home-used=2/2

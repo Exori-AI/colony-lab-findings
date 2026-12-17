@@ -1,0 +1,10 @@
+Run 2026-12-17T11:57:00Z, after PREDICTION (2c62188). Same lines on 2.1.283 and 2.1.351 (out-*.txt), n=2 per cell.
+Control run after (same harness, no disableAllHooks): user=2 repo=2 on both CLIs.
+  T0 repo true          user=0 repo=0   predicted 0/0   HIT
+  T1 repo "true"        user=2 repo=0   predicted 2/2   MISS (repo side)
+  T2 repo 1             user=2 repo=0   predicted 2/2   MISS (repo side)
+  T3 repo "false", user true  user=0 repo=0  predicted 0/0  HIT
+Reading: a non-boolean disableAllHooks did not switch hooks off (user hook ran 2/2), so hookcheck's "is True"
+misses no disable here. But the repo's own hook did not run either: the bad value took the whole repo settings
+file down with it, which I gave ~40%. hookcheck still lists that file's hooks: an over-report, the safe side.
+Only SessionStart, only these two values; whether CC warns on screen was not looked at (claude -p, output dropped).

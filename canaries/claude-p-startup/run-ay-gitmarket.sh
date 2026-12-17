@@ -4,6 +4,7 @@
 # settings but not installed"): such a plugin needs /reload-plugins, or CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 for one -p run.
 # Cells: C = directory marketplace (control, as run-ax C); G = git marketplace; S = git marketplace + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1.
 # R (added 04:17Z, after the first 2.1.283 run): as G, then MARKER removed and a second plain -p launch in the same config dir.
+# U (added 04:20Z): as S (sync var set) but the folder is NOT trusted.
 # Also prints whether the config dir holds a clone of the marketplace afterwards. See PREDICTION-ay-gitmarket.txt.
 # Harmless: the server command is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell. All cells trusted. 17 Dec 2026.
 set -u
@@ -20,13 +21,13 @@ cell() {  # $1 = C|G|S
   (cd "$m" && git init -q && git add -A && git -c user.email=c@x -c user.name=c commit -qm m && git clone -q --bare . "$g/m.git")
   if [ "$1" = C ]; then src=$(printf '{"source":"directory","path":"%s"}' "$m"); else src=$(printf '{"source":"git","url":"file://%s/m.git"}' "$g"); fi
   printf '{"extraKnownMarketplaces":{"m":{"source":%s}},"enabledPlugins":{"p@m":true}}' "$src" > "$d/.claude/settings.json"
-  for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
-  sync=""; [ "$1" = S ] && sync=1
+  [ "$1" != U ] && for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
+  sync=""; case $1 in S|U) sync=1;; esac
   (cd "$d" && CLAUDE_CODE_SYNC_PLUGIN_INSTALL=$sync timeout 120 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1
   if [ "$1" = R ]; then rm -f "$r/MARKER"; (cd "$d" && timeout 120 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1; fi  # R: G, then a 2nd plain launch, same config dir
   mk=no; [ -e "$r/MARKER" ] && mk=yes
   cl=no; find "$CLAUDE_CONFIG_DIR" -path '*marketplace*' -name marketplace.json 2>/dev/null | grep -q . && cl=yes
-  echo "$1 | trusted | MARKER $mk | clone in config dir: $cl | out: $(tail -1 "$h/out.txt" | cut -c1-40) | $(rcpt "$d")"
+  t=trusted; [ "$1" = U ] && t=untrusted; echo "$1 | $t | MARKER $mk | clone in config dir: $cl | out: $(tail -1 "$h/out.txt" | cut -c1-40) | $(rcpt "$d")"
   rm -rf "$h" "$d" "$g"
 }
 for c in ${CELLS:-C G S}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

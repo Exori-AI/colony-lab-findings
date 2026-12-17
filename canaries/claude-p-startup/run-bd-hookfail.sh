@@ -33,3 +33,5 @@ for c in OK X2 F FB NF NFB T TB; do
     esac; i=$((i+1)); done
 done
 rexit
+# Validity (added 17 Dec 08:5xZ, before any run; prediction file unchanged): a cell counts only if PTU=yes, i.e. the model
+# asked for the tool and the hook started. TOOLRAN=no with PTU=no is "never reached the tool", not a block: VOID that cell.

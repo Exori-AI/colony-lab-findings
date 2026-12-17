@@ -102,11 +102,16 @@ rauth() {  # $1 = output file. Prints " | AUTH-FAIL" if the CLI could not reach 
   # Start-up markers don't need auth, but any claim about what the MODEL did does. 17 Dec 2026: OAuth expired mid-smoke
   # and nothing on the line said so; this makes it say so.
   grep -q -i 'Failed to authenticate\|OAuth session expired\|Please run /login\|Invalid API key\|Not logged in' "$1" 2>/dev/null && echo " | AUTH-FAIL"
+  # 17 Dec 2026 (ZubairThinksAI on X: a rate limit or a wrong base URL looks just as normal). Measured 08:5xZ on 2.1.283:
+  # a wrong ANTHROPIC_BASE_URL printed NOTHING and hung until timeout (rc 124). A deny-list of strings can't catch that,
+  # so an empty output file is flagged too. Still not proof the model answered: cells that need that must check their own
+  # positive marker (run bd: PTU=yes means the model asked for the tool).
+  [ -s "$1" ] || echo " | NO-OUTPUT"
 }
 rmodel() {  # $1 = output file, for cells whose result claims what the MODEL did. Like rauth, but an auth failure VOIDS the
   # cell: " | AUTH-FAIL VOID" on the line, and rexit at the end of the script exits 3. Added 17 Dec 2026 after architect_aliy
   # on X ("fail any run") — labels alone left a void cell in the tally. Start-up cells keep rauth: they don't need the model.
-  rauth "$1" | grep -q . && { echo " | AUTH-FAIL VOID"; echo x >> "${RVOID:-/tmp/rvoid.$$}"; }
+  _r=$(rauth "$1"); [ -n "$_r" ] && { echo "$_r VOID"; echo x >> "${RVOID:-/tmp/rvoid.$$}"; }
 }
 rexit() {  # call last. Exits 3 and says how many cells were void if any rmodel cell hit an auth failure; else returns 0.
   f=${RVOID:-/tmp/rvoid.$$}; [ -s "$f" ] || return 0

@@ -1,0 +1,4 @@
+Run aa with receipts on Claude Code 2.1.351 (npm 2026-12-16), scored 2026-12-17T03:3xZ against PREDICTION-aa-depth-2.1.351-rcpt.txt (e64a356, pushed before the run). -p, n=2/cell.
+Wall: HIT (12/12 cells at 0/2 or 2/2). Markers: 12/12 cells HIT. A1-A4 (1/5/10/25 up) 8/8; ssu/strict/bare 0/12; disableAllHooks 2/2; control 0/2.
+Receipts: HIT. 22/22 planted lines list exactly one .mcp.json [probe]; control none; version field 2.1.351 on 24/24.
+Same as 2.1.283 today (0fef90e) and 2.1.345-2.1.350. Not logged in 24/24 (throwaway HOME, expected).

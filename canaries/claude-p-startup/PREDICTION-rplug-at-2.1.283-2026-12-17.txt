@@ -1,0 +1,7 @@
+Prediction for the new "plugins on:" receipt field (rplug, receipt.sh), written 2026-12-17 before any run with it.
+Run: CELLS="V J K L" sh run-at-plugin-mcp.sh 2  (N is $1), Claude Code 2.1.283 (CLI version printed on each line).
+Wall first: ALL. Every cell plants the same project .claude/settings.json with enabledPlugins {"p@m":true}, and rplug reads
+files, not what started, so I expect "plugins on: <d>/.claude/settings.json#[p@m]" on 8 of 8 lines, including V (untrusted, MARKER no)
+and L (--setting-sources user, MARKER no). That is the point and the limit: it names a candidate, it does not say the server started.
+Side predictions (from the 17 Dec smoke, n=2/1): MARKER yes J 2/2; V 0/2; L 0/2; K (--strict-mcp-config) 0/2.
+A miss would be: any line without p@m, or p@m attributed to a file other than <d>/.claude/settings.json.

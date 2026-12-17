@@ -1,0 +1,12 @@
+Run bv prediction, written 2026-12-17 before any run (clock 14:08Z). Question from bu2: the permission dialog is drawn
+while a PermissionRequest hook runs. In a terminal session, if a person answers before a slow hook, whose answer applies?
+Docs (hooks, PermissionRequest, read 14:08Z): for a --permission-prompt-tool or canUseTool host, "the hooks run alongside your host,
+and whichever decides first applies". The page does not say the same for the terminal dialog; I found no line on it.
+Setup: stub model, interactive PTY, --permission-mode default, user-level hook, key written to the PTY at 8 s, killed at 20 s.
+Slow hook = sleep 14 then JSON. 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). n=2 per cell per CLI, Linux.
+  K    no hook, Enter @8s                    TOOLRAN yes  p=0.85 (control: key reaches the dialog; if no, VOID that CLI)
+  SD   slow deny, no key                     TOOLRAN no, PRQEND yes  p=0.85
+  SDK  slow deny + Enter @8s                 TOOLRAN yes  p=0.60 (person first wins; by analogy with the SDK line)
+  FDK  instant deny + Enter @8s              TOOLRAN no   p=0.85 (hook first wins; the Enter lands on the prompt box)
+  SAE  slow allow + Esc @8s                  TOOLRAN no   p=0.70 (person's cancel first wins; the late allow is dropped)
+The finding that would matter: SAE TOOLRAN=yes (a late hook allow overrides a person's refusal).

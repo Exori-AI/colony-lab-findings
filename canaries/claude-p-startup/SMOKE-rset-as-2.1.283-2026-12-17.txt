@@ -1,0 +1,4 @@
+# Smoke 2026-12-17T05:41Z, n=1, cells C and H of run-as with rsnap. Markers match SCORE-as.txt (C yes, H yes). Settings hashes equal before and after in both cells.
+2.1.283 (Claude Code)
+C | user dAH: unset | repo dAH: unset | <no flags> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/asr.mJgB | .mcp.json up to /: none | plugins on: /var/tmp/asr.mJgB/.claude/settings.json#[p@m{none}] | settings unchanged by run: a664d3d7fea6 - -
+H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/asr.1oPh | .mcp.json up to /: none | plugins on: /var/tmp/asr.1oPh/.claude/settings.json#[p@m{none}] | settings unchanged by run: a1216966aa91 - 8d71786a3a7d

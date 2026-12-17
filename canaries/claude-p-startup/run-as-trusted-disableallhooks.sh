@@ -15,6 +15,7 @@ cell() {  # $1 = C|G|H|I
   printf '{"extraKnownMarketplaces":{"m":{"source":{"source":"directory","path":"%s/mkt"}}},"enabledPlugins":{"p@m":true}%s}' "$r" "$extra" > "$d/.claude/settings.json"
   for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
   [ "$1" != C ] && printf '{"disableAllHooks":true}' > "$CLAUDE_CONFIG_DIR/settings.json"
+  rsnap "$d"  # 17 Dec 05:4xZ: receipt shows settings hashes before vs after the run
   if [ "$1" = I ]; then
     (cd "$d" && timeout 90 claude -p ok --max-turns 1 --settings '{"disableAllHooks":true}') </dev/null > "$h/out.txt" 2>&1; fl="--settings disableAllHooks:true"
   else

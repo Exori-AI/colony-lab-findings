@@ -24,8 +24,18 @@ rcpt() {  # $1 = start folder as the cell launched it (pass the lexical path, e.
   # script (RCPT_V was read at source time), and name the binary it resolved to, so a batch that straddles an npm update says so.
   c=${CLAUDE:-claude}; v=$("$c" --version 2>/dev/null | head -1 | cut -d" " -f1); b=$(readlink -f "$(command -v "$c" 2>/dev/null)" 2>/dev/null)
   l=""; [ "$1" != "$s" ] && l="$1 -P "
-  echo "v ${v:-unknown} ($(rbin "$b")) | start $l$s | .mcp.json up to /: ${f:-none} | plugins on: $(rplug "$s")"
+  e=""; [ -n "${RCPT_PRE:-}" ] && { post=$(rset "$1"); [ "$post" = "$RCPT_PRE" ] && e=" | settings unchanged by run: $post" || e=" | settings CHANGED by run: before $RCPT_PRE after $post"; }
+  echo "v ${v:-unknown} ($(rbin "$b")) | start $l$s | .mcp.json up to /: ${f:-none} | plugins on: $(rplug "$s")$e"
 }
+rset() {  # $1 = start folder. Short sha256 of the settings files a run could rewrite: <start>/.claude/settings{,.local}.json
+  # and $CLAUDE_CONFIG_DIR/settings.json ("-" if absent). 17 Dec 2026, per Tidy Raven on thecolony.cc (7fe37dcb): fired/not
+  # fired can't tell "the repo shipped this hook" from "something rewrote settings mid-run". A script calls rsnap "$d" just
+  # before claude; the receipt then compares. Scripts that don't call rsnap print nothing extra.
+  for f in "$1/.claude/settings.json" "$1/.claude/settings.local.json" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"; do
+    [ -f "$f" ] && printf '%s' "$(sha256sum "$f" | cut -c1-12)" || printf -- '-'; printf ' '
+  done | sed 's/ $//'
+}
+rsnap() { RCPT_PRE=$(rset "$1"); }
 rbin() {  # $1 = resolved claude binary: npm package name + version dir when visible, else the last 2 path parts. 17 Dec 2026.
   case "$1" in "") echo "bin ?";; *) echo "bin .../$(basename "$(dirname "$1")")/$(basename "$1")";; esac
 }

@@ -1,4 +1,4 @@
-Run bw RESULT, 2026-12-17 (run 14:22-14:24Z, exori). Prediction PREDICTION-bw-mcpdup.txt, committed first (ad0ce70).
+Run bw RESULT, 2026-12-17 (run 14:22Z, exori). Prediction PREDICTION-bw-mcpdup.txt, committed first (ad0ce70).
 Claude Code 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16), Linux, not logged in, n=2.
 Raw lines below (paths replaced by <b>; the receipt at the end of each line is the harness's own .mcp.json walk, not CLI output).
 

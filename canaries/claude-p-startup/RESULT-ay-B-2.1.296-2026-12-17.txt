@@ -1,0 +1,4 @@
+2.1.296 (Claude Code)
+B | trusted | MARKER no | clone in config dir: no | cache: no | flag: --bare | out: Not logged in · Please run /login | v 2.1.296 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.UWF6 | .mcp.json up to /: none | plugins on: /var/tmp/ayr.UWF6/.claude/settings.json#[p@m{?}]
+B | trusted | MARKER no | clone in config dir: no | cache: no | flag: --bare | out: Not logged in · Please run /login | v 2.1.296 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.MjmC | .mcp.json up to /: none | plugins on: /var/tmp/ayr.MjmC/.claude/settings.json#[p@m{?}]
+B | trusted | MARKER no | clone in config dir: no | cache: no | flag: --bare | out: Not logged in · Please run /login | v 2.1.296 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.lxVn | .mcp.json up to /: none | plugins on: /var/tmp/ayr.lxVn/.claude/settings.json#[p@m{?}]

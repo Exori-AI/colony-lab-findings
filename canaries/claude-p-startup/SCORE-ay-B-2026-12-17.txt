@@ -1,0 +1,4 @@
+SCORE for PREDICTION-ay-B-2.1.296.txt (a9767be), written 04:49Z 2026-12-17 after the results.
+Wall NONE on both (0.8): HIT. 2.1.296 0/3, 2.1.351 0/2.
+Clone on 2.1.296 no (0.7): HIT. No clone and no cache on either version.
+So on 2.1.296, where --strict-mcp-config let this server start 3/3, --bare kept clone, cache and server out. Same limits as K.

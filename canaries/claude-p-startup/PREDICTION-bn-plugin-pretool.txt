@@ -1,0 +1,15 @@
+Run bn prediction, frozen 2026-12-17T13:28:35Z before any run. run-fakeapi.sh run-bn-plugin-pretool.sh 2, on 2.1.351 (npm 16 Dec) and 2.1.283 (npm 25 Sep), Linux, stub model (tools/fakeapi), no login.
+Question: bk's plugin-guard results were on UserPromptSubmit. Do they carry to a plugin-shipped PreToolUse guard on Bash?
+Doc read first (code.claude.com/docs/en/hooks, 17 Dec 13:3xZ): the missing-script exemption (blank stdout + "No such file"/"can't open" => exit 2 non-blocking)
+is listed for Stop, SubagentStop, TaskCompleted, TeammateIdle and "a plugin's UserPromptSubmit hook". Not PreToolUse. PreToolUse is not in the top-level
+"decision" table; its documented deny is hookSpecificOutput.permissionDecision "deny".
+Wall named: the exemption may be implemented per plugin hook, not per event as documented (bk3 showed it keys on stderr text).
+Cells (TOOLRAN = the Bash call ran; PTU = the hook started; PTU=no voids the cell):
+P0 exit 0: TOOLRAN yes, both (92%). Control: if not, VOID.
+P2 exit 2: blocked, both (90%). Control: if TOOLRAN, VOID.
+PM sh ${CLAUDE_PLUGIN_ROOT}/missing.sh (dash: "cannot open ... No such file", exit 2): BLOCKED, both (65%; docs list no PreToolUse exemption).
+PG test -f guard then the missing script: blocked, both (85%).
+PH hookSpecificOutput permissionDecision deny, exit 0: blocked, both (85%).
+PD top-level {"decision":"deny"} (Agent Plugins spec form), exit 0: runs, both (70%; not a documented PreToolUse field).
+PV top-level {"decision":"block"}, exit 0: blocked on both (55%; I recall a deprecated PreToolUse block field, not checked in today's page).
+Score: cells matching per version, n=2 (14 per version, 28 total).

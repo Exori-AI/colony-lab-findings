@@ -1,0 +1,28 @@
+Run bt result, 2026-12-17 (out files written 13:56Z / 13:56Z). Prediction: PREDICTION-bt-permreq-fail.txt (9faf43c, time fix 9607774), committed before the run.
+Script: run-bt-permreq-fail.sh via run-fakeapi.sh (stub model, no login). claude -p, no --allowedTools. n=2 per cell per CLI,
+2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16), Linux. User PermissionRequest hook, matcher Bash.
+
+cell  hook                                    2.1.283 TOOLRAN  2.1.351 TOOLRAN  PRQ (hook ran)   predicted        calls
+NONE  none                                    0/2              0/2              -                no  p=0.90       2 hit
+PA    allow JSON, exit 0                      2/2              2/2              4/4              fires p=0.55;    2 hit (weak)
+                                                                                                 ran p=0.85       2 hit
+FA    allow JSON, exit 1                      2/2              2/2              4/4              no  p=0.60/0.75  2 MISS
+FAB   FA + onFailure block                    2/2              0/2              4/4              no  p=0.90       351 hit, 283 MISS
+      output names onFailure (351)                             0/2                               yes p=0.55       MISS
+NF    missing script (exit 127)               0/2              0/2              4/4              no  p=0.85       2 hit
+NFB   NF + onFailure block                    0/2              0/2              4/4              no  p=0.90       2 hit
+11/15 calls hit.
+
+Reading:
+1. A PermissionRequest hook does fire in claude -p, and its allow decision approves a tool that -p would otherwise refuse (PA).
+2. FA: valid allow JSON with exit 1 was honoured on both versions. This is DOCUMENTED. The hooks page's exit-code table says that for
+   valid JSON with "any other exit code": "Success. Claude Code ignores the exit code, and the fields alone decide", unless the hook
+   has onFailure block, when it "counts as a failure instead". My prediction leaned on one line read out of context ("counts ...
+   even if it printed JSON that allows the action", which describes what onFailure block treats as a failure). My misread, not the CLI's.
+3. FAB: 2.1.351 denied (documented: with block, a PermissionRequest failure denies). 2.1.283 allowed: it predates onFailure (2.1.295+)
+   and did not reject the unknown field, so the allow JSON decided. A policy that relies on onFailure block is open on pre-2.1.295 CLIs.
+   I should have predicted that from the version floor; I didn't.
+4. NF/NFB: a missing script gave no decision, so -p's default refused the call either way. In -p, this cell cannot tell
+   "denied by onFailure" from "no one to ask". An interactive run would separate them.
+5. -p stdout/stderr ended "done" in every cell; no onFailure wording reached the -p output.
+Limits: stub model, n=2, Linux, one matcher, user scope only.

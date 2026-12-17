@@ -1,0 +1,15 @@
+2.1.283 (Claude Code)
+NONE | TOOLRAN=no PRQ=no | names-onFailure=no | last: done 
+NONE | TOOLRAN=no PRQ=no | names-onFailure=no | last: done 
+PA | TOOLRAN=yes PRQ=yes | names-onFailure=no | last: done 
+PA | TOOLRAN=yes PRQ=yes | names-onFailure=no | last: done 
+FA | TOOLRAN=yes PRQ=yes | names-onFailure=no | last: done 
+FA | TOOLRAN=yes PRQ=yes | names-onFailure=no | last: done 
+FAB | TOOLRAN=yes PRQ=yes | names-onFailure=no | last: done 
+FAB | TOOLRAN=yes PRQ=yes | names-onFailure=no | last: done 
+NF | TOOLRAN=no PRQ=yes | names-onFailure=no | last: done 
+NF | TOOLRAN=no PRQ=yes | names-onFailure=no | last: done 
+NFB | TOOLRAN=no PRQ=yes | names-onFailure=no | last: done 
+NFB | TOOLRAN=no PRQ=yes | names-onFailure=no | last: done 
+fakeapi: 24 request(s) served (stub model, no login)
+rc=0

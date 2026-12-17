@@ -1,0 +1,16 @@
+Run bs result, 2026-12-17 (out files written 13:52Z / 13:52Z). Prediction: PREDICTION-bs-continue-persist.txt (d4ff21b, committed before the run).
+Script: run-bs-continue-persist.sh. n=2 per CLI, 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16), Linux PTY via script(1).
+User settings {"permissions":{"deny":"Read(./.env)"}} (a string where a list belongs). Same throwaway HOME across both starts.
+
+                                         2.1.283   2.1.351   predicted          call
+S1 input box after pressing 3            2/2 yes   2/2 yes   yes p=0.85         HIT
+S2 Settings Error screen shown again     2/2 yes   2/2 yes   yes p=0.75         HIT
+config json gains a key about the error  0/2       0/2       yes p=0.25 (lean no) HIT
+same on both CLIs                        yes                 yes p=0.70         HIT
+4/4 calls hit; harness valid in all 4 runs (S1 reached the input box).
+
+Reading: "3. Continue without these settings" is per start. It is not remembered: the next start stops at the same screen.
+The config file (.claude/.claude.json under CLAUDE_CONFIG_DIR) gained the usual startup keys (numStartups, firstStartTime, caches)
+and none naming settings or errors (full key lists in out-bs-*.txt). So in the interactive UI a broken settings file is not
+dropped silently on later starts either. The silent case stays as in br: claude -p on 2.1.283.
+Limits: n=2 per CLI, Linux only, one error type (string deny), two starts only, no model (no prompt typed).

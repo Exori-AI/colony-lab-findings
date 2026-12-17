@@ -1,0 +1,9 @@
+Run bv2 prediction, written 2026-12-17 before any run (clock 14:13Z). bv's SAE cell meant to ask "does a late hook allow
+override a person's No?" but Esc stopped the hook, so no late allow arrived. bv2 presses the dialog's own "No" option instead.
+Same setup as bv (stub, interactive PTY, --permission-mode default, slow hook = sleep 14 then allow JSON, killed at 20 s).
+The "person" reads the screen at 8 s and presses digit 1 (Yes) or the digit printed before "No". n=2 per cell per CLI.
+  KY   no hook, digit 1                     TOOLRAN yes p=0.80 (control: digits select; if no, VOID that CLI)
+  KN   no hook, No digit                    TOOLRAN no, KEY found p=0.85 (screen tail shows a refusal p=0.70)
+  SAN  slow allow + No digit @8s            TOOLRAN no p=0.80 (first answer applies, as in bv SDK/FDK)
+                                            PRQEND yes p=0.50 (does a No stop the hook the way Esc did? no basis either way)
+The finding that would matter: SAN TOOLRAN=yes.

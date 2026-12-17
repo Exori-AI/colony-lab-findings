@@ -1,0 +1,11 @@
+Frozen 2026-12-17 before any run. Claude Code 2.1.283 (/usr/bin/claude) first, then 2.1.351. n=2 per cell, counts out of 2.
+Each layer's hook writes its own tag. Basis: hooks docs say hooks from settings sources are merged; disableAllHooks is one
+value resolved by precedence (cli --settings > project > user); my own runs (user true + repo false = fires 2/2; cli true = 0/2).
+
+Placement cells (no disableAllHooks anywhere): every present layer fires 2/2, absent layers 0.
+  user-only user=2 | repo-only repo=2 | cli-only cli=2 | repo+cli repo=2 cli=2 | repo+user user=2 repo=2 | all3 2/2/2.   p=0.85 all six
+D1 repo true, hooks in all 3:            0/0/0   p=0.6  (wall: if cli's hook survives a repo-level off switch, cli=2)
+D2 repo true + cli false, hooks in all 3: 2/2/2  p=0.7  (wall: cli false may be treated as "unset", giving 0/0/0)
+D3 user true, hooks in all 3:            0/0/0   p=0.75 (wall: repo/cli hooks may ignore a user-level switch)
+D4 repo false + cli true, hooks in all 3: 0/0/0  p=0.85 (matches my earlier cli-flag result)
+Miss on the bad side = a hook fires where I said 0.

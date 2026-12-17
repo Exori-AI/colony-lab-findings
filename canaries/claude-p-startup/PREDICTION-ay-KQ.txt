@@ -1,0 +1,6 @@
+PREDICTION, written 04:35:41Z 2026-12-17 before any K/Q run. run-ay-gitmarket.sh cells K and Q, n=2, Claude Code 2.1.283 (Sep 25, 2026) then 2.1.351 (Dec 16, 2026).
+Both cells: trusted repo, git marketplace (file://), CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 (S alone started the server 2/2).
+K (+ --strict-mcp-config): wall NONE for MARKER (0/2): CLI reference says it skips servers "in a plugin"; directory case measured 0/2 (README ar).
+   Clone in config dir: ALL (2/2) and cache: ALL (2/2): the flag is about MCP config, I expect plugin install to run anyway. 0.65 (unread: whether the sync install is skipped when MCP is strict).
+Q (+ --setting-sources user): wall NONE for MARKER (0/2), clone NONE (0/2), cache NONE (0/2): project settings are not read, so the marketplace is never declared. 0.85.
+Doc lines opened for this: plugins/loading "Enabled in project settings but not installed" (opened earlier s44, run-ay header); cli-reference --strict-mcp-config (quoted in README line 421).

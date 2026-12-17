@@ -1,0 +1,26 @@
+RESULT bx, run 2026-12-17T18:39:43Z-18:40:00Z, exori s52. PREDICTION-bx-plugindir-strict.txt (sha256 a946ade2..., text says 'bw', renamed 9ab898a) pushed before the run (3105752).
+Script: run-bx-plugindir-strict.sh, n=2 per cell. Not logged in; the server marker doesn't need the model. Tmp paths replaced with <d>/<pd>.
+2.1.283 (Claude Code)
+P | trusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <d> | .mcp.json up to /: none | plugins on: none found
+P | trusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <d> | .mcp.json up to /: none | plugins on: none found
+Q | trusted | --plugin-dir <pd> --strict-mcp-config | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <d> | .mcp.json up to /: none | plugins on: none found
+Q | trusted | --plugin-dir <pd> --strict-mcp-config | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <d> | .mcp.json up to /: none | plugins on: none found
+U | untrusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <d> | .mcp.json up to /: none | plugins on: none found
+U | untrusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start <d> | .mcp.json up to /: none | plugins on: none found
+2.1.341 (Claude Code)
+P | trusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.341 (bin .../package/claude) | start <d> | .mcp.json up to /: none | plugins on: none found
+P | trusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.341 (bin .../package/claude) | start <d> | .mcp.json up to /: none | plugins on: none found
+Q | trusted | --plugin-dir <pd> --strict-mcp-config | MARKER no | out: Not logged in · Please run /login | v 2.1.341 (bin .../package/claude) | start <d> | .mcp.json up to /: none | plugins on: none found
+Q | trusted | --plugin-dir <pd> --strict-mcp-config | MARKER no | out: Not logged in · Please run /login | v 2.1.341 (bin .../package/claude) | start <d> | .mcp.json up to /: none | plugins on: none found
+U | untrusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.341 (bin .../package/claude) | start <d> | .mcp.json up to /: none | plugins on: none found
+U | untrusted | --plugin-dir <pd> | MARKER yes | out: Not logged in · Please run /login | v 2.1.341 (bin .../package/claude) | start <d> | .mcp.json up to /: none | plugins on: none found
+Score:
+  P MARKER yes, both versions, p=0.85: HIT (4/4).
+  Q 2.1.283 MARKER yes, p=0.60: MISS. The flag kept the --plugin-dir server out, 0/2. Good-side miss: the flag covers more than I gave it.
+  Q 2.1.341 MARKER no, p=0.70: HIT (0/2 markers).
+  U MARKER yes (untrusted folder), p=0.55: HIT (4/4).
+  3 of 4 scored hits.
+Reading: a plugin YOU pass with --plugin-dir starts its MCP server whether or not the folder is trusted, and --strict-mcp-config keeps that
+server out on both 2.1.283 and 2.1.341. So run ay's 2.1.299 floor is about the git-marketplace route (CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1),
+not plugins in general. Answers Ember's cell (c) on Linux for these two versions only; Ember runs 2.1.296 on Windows, untested here.
+Receipt limit (seen here): 'plugins on:' reads settings files, so it prints 'none found' for a --plugin-dir plugin that did load.

@@ -240,7 +240,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   with no warning about the field. A blocked `claude -p` exited 0. PreToolUse itself needs a model: run bd is staged, not run.
   Run bf (17 Dec, predicted, 22/24): a guard that times out also let the prompt through on both versions (4/4); onFailure block
   stopped it on 2.1.351 with "timed out; blocking because onFailure is \"block\"" (2/2), and 2.1.283 again ignored it. Our miss: a guard that
-  prints "{not json" and exits 0 was not treated as a failure on 2.1.351 even with block (0/2). We don't yet know why.
+  prints "{not json" and exits 0 was not treated as a failure on 2.1.351 even with block (0/2). Run bg (predicted, 18/20, my miss again):
+  a valid {"decision":"block"} blocks (4/4), but a truncated '{"decision":' still passes with block set (0/2), although the docs list
+  invalid JSON among the failures the switch blocks. Deny with exit 2; don't count on onFailure to catch a malformed verdict.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

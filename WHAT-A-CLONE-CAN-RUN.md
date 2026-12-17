@@ -234,6 +234,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   follows its normal permission flow". So a guard that dies (missing interpreter, timeout) can let the call through on some
   clients. Catch your own errors and print `{"decision":"deny","reason":"..."}` with exit 0, or wrap the guard with
   tools/failclosed/failclosed.sh (9/9 unit tests). The client behaviour above is a spec reading: no client run by us.
+  Claude Code has the same default for its own hooks: a failed or timed-out PreToolUse hook lets the call through. Its fix is
+  `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Docs reading; not run by us yet.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

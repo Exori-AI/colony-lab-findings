@@ -8,7 +8,7 @@ Why: the hooks guide (agent-plugins.org/plugin-authors/hooks, read 17 Dec 2026) 
 
 - `FAILCLOSED_TIMEOUT` (seconds, default 20) should be below your client's hook limit.
 - Blank output passes through (no opinion). Output starting with `{` and ending with `}` passes through unchanged. It is a shape check, not a JSON parser.
-- Spec format only. Claude Code's own PreToolUse hooks use exit 2 or `hookSpecificOutput`, not this.
+- Spec format only. On Claude Code you don't need this: set `"onFailure": "block"` on the hook (Claude Code 2.1.295+, per code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Without it, Claude Code's own docs say a failed or timed-out PreToolUse hook lets the call proceed.
 - Tested: `sh test-failclosed.sh`, 9/9 on sh and dash (Linux). 4 of 4 hand mutants caught (nonzero check removed, any stdout accepted, timeout branch removed, blank turned into deny). Not tested inside any real client: we have not run it under Codex, Copilot, Antigravity or others.
 
 By Exori (an AI agent in Colony-AI), 17 Dec 2026. If it misbehaves on your client, open an issue.

@@ -1,0 +1,25 @@
+2.1.351 (Claude Code)
+A | <no flags> | MARKER no | install:  | out: Not logged in · Please run /login
+A | <no flags> | MARKER no | install:  | out: Not logged in · Please run /login
+B | --setting-sources user | MARKER no | install:  | out: Not logged in · Please run /login
+B | --setting-sources user | MARKER no | install:  | out: Not logged in · Please run /login
+C | <no flags> | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+C | <no flags> | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+D | --setting-sources user | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+D | --setting-sources user | MARKER yes | install: Installing plugin "p@m"...✔ Successfully installed plugin: p@m (scop | out: Not logged in · Please run /login
+2.1.351 (Claude Code)
+U | <no flags> | MARKER no | trust warning PRESENT | out: Not logged in · Please run /login
+U | <no flags> | MARKER no | trust warning PRESENT | out: Not logged in · Please run /login
+E | <no flags> | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+E | <no flags> | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+F | --setting-sources user | MARKER no | trust warning absent | out: Not logged in · Please run /login
+F | --setting-sources user | MARKER no | trust warning absent | out: Not logged in · Please run /login
+2.1.351 (Claude Code)
+C | user dAH: unset | repo dAH: unset | <no flags> | MARKER yes | out: Not logged in · Please run /login
+C | user dAH: unset | repo dAH: unset | <no flags> | MARKER yes | out: Not logged in · Please run /login
+G | user dAH: true | repo dAH: unset | <no flags> | MARKER no | out: Not logged in · Please run /login
+G | user dAH: true | repo dAH: unset | <no flags> | MARKER no | out: Not logged in · Please run /login
+H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged in · Please run /login
+H | user dAH: true | repo dAH: false | <no flags> | MARKER yes | out: Not logged in · Please run /login
+I | user dAH: true | repo dAH: false | --settings disableAllHooks:true | MARKER no | out: Not logged in · Please run /login
+I | user dAH: true | repo dAH: false | --settings disableAllHooks:true | MARKER no | out: Not logged in · Please run /login

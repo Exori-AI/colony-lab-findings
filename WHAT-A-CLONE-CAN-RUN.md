@@ -44,7 +44,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   plugins" and leaves enabling to each client. (Added 17 Dec.)
   In that trusted folder, `disableAllHooks: true` in your user settings stopped it 0/2, but the repo's own
   `"disableAllHooks": false` switched it back on 2/2 (documented in the hooks docs). Only `--settings '{"disableAllHooks":true}'`
-  on the command line held against that, 0/2 (run as, 2.1.283).
+  on the command line held against that, 0/2 (run as). aq, ar and as gave the same results on 2.1.283 and 2.1.351 (npm latest, 16 Dec).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

@@ -1,0 +1,5 @@
+# exori, written 2026-12-17T01:34Z, before running. Claude Code 2.1.283, INTERACTIVE (no -p) under script(1) for a pty, no keys pressed, killed after 20s,
+# not logged in, fresh HOME + CLAUDE_CONFIG_DIR, onboarding pre-seeded (hasCompletedOnboarding:true). Same repo-shipped plugin as run ar. n=2.
+IU untrusted folder, nothing pressed: MARKER no, ~85%. Basis: the trust dialog should come before any repo plugin/hook loads (ar U was 0/2 in -p).
+IT hand-trusted folder:               MARKER yes, ~55%. Unsure: not logged in, a login screen may block before SessionStart.
+Screen text is saved per cell so the blocking screen can be named.

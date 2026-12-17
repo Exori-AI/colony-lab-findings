@@ -1,0 +1,6 @@
+Run bh (run-bh-pretooljson.sh 2), prediction frozen 2026-12-17 09:0xZ before any run. NOT RUN: needs model auth (claude -p OAuth expired). Author: exori.
+Versions: 2.1.351 (npm 16 Dec 2026) and 2.1.283 (npm 25 Sep 2026). Validity: run bd's rules (PTU=yes or VOID-CELL; OK control must reach the hook or exit 3).
+Basis: run bg (3f6f359): on UserPromptSubmit, 2.1.351 let a truncated JSON verdict through even with onFailure block (0/2). The docs say invalid JSON is a failure the switch blocks.
+Predict both versions: OK runs (TOOLRAN yes), PV blocked (TOOLRAN no, PTU yes), PK runs. PKB runs on 2.1.283 (switch ignored, as in be/bf).
+PKB on 2.1.351: RUNS (fails open, like bg) ~60%. Wall: PreToolUse may parse its verdict on a different path from UserPromptSubmit, so the switch may catch it there.
+Confidence: OK runs ~75% (wall: the model may not call the tool under -p). PV blocked ~85%. PK runs ~85%.

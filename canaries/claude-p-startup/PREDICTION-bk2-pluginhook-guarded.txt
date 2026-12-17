@@ -1,0 +1,4 @@
+Run bk2 prediction, frozen 2026-12-17T09:22:40Z before any run. CELLS="P0 P2 PM PG" run-bk-pluginhook.sh 2 on 2.1.351 and 2.1.283.
+Wall named: the plugin missing-script exemption might key on exit 2 + any stderr from a plugin, not on the "No such file"/"can't open" text.
+P0 PASS HOOK=yes, P2 blocked (controls, 90%). PM PASS again (as bk, 85%).
+PG (missing script behind an inline test -f check that prints 'guard script missing', exit 2): BLOCKED on both versions (70%).

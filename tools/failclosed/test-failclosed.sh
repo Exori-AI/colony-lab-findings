@@ -20,4 +20,10 @@ o=$(echo '{}' | $W sh -c 'printf "%s" "{\"decision\":"'); check truncated-json-d
 if command -v python3 >/dev/null 2>&1; then
   o=$(echo '{}' | $W sh -c 'printf "%s" "{\"reason\":\"a}"'); check cut-in-string-denies 'not a JSON object' "$o" $?
 else echo "SKIP cut-in-string-denies (no python3)"; fi
+# FAILCLOSED_FORMAT=claude: failure -> exit 2, reason on stderr, nothing on stdout; a good verdict still passes unchanged.
+o=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'exit 1' 2>/dev/null); rc=$?
+if [ "$rc" -eq 2 ] && [ -z "$o" ]; then echo "PASS claude-crash-exit2"; else echo "FAIL claude-crash-exit2: rc=$rc out=$o"; fail=1; fi
+e=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'printf "%s" "{\"decision\":"' 2>&1 >/dev/null); rc=$?
+if [ "$rc" -eq 2 ] && printf '%s' "$e" | grep -qF 'not a JSON object'; then echo "PASS claude-truncated-exit2"; else echo "FAIL claude-truncated-exit2: rc=$rc err=$e"; fail=1; fi
+o=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'echo "{\"decision\":\"block\",\"reason\":\"no\"}"'); check claude-verdict-kept '"reason":"no"' "$o" $?
 exit $fail

@@ -8,15 +8,22 @@
 #
 # Usage in hooks.json:  "command": "sh failclosed.sh python3 guard.py"
 # Env: FAILCLOSED_TIMEOUT seconds (default 20; keep it under your client's hook limit).
+#      FAILCLOSED_FORMAT=claude for Claude Code: a failure exits 2 with the reason on stderr instead of the spec deny JSON.
 #
 # Rules:
 #   guard exits 0, stdout blank            -> pass through (no opinion)
 #   guard exits 0, stdout is one JSON object -> pass through unchanged
 #   anything else (nonzero, timeout, not found, other stdout) -> deny JSON, exit 0
-# Spec format only. Claude Code's own PreToolUse uses exit 2 or hookSpecificOutput, not this.
+# Default is spec format. Claude Code's own hooks use exit 2 or hookSpecificOutput; set FAILCLOSED_FORMAT=claude there.
 # Limits: without python3 the '{...}' test is a shape check only; with python3 the output must parse. stdin is passed to the guard once.
 
 reason() {
+  # FAILCLOSED_FORMAT=claude: Claude Code ignores {"decision":"deny"} on UserPromptSubmit (run bi, 2.1.283 and 2.1.351,
+  # 17 Dec 2026: the prompt went through), but exit 2 blocks (run be). Use it there. The spec default stays: in spec
+  # clients a nonzero exit "contributes no decision", so exit 2 would fail open.
+  if [ "${FAILCLOSED_FORMAT:-spec}" = claude ]; then
+    printf 'guard hook failed (%s); blocked by failclosed.sh\n' "$1" >&2; exit 2
+  fi
   printf '{"decision":"deny","reason":"guard hook failed (%s); denied by failclosed.sh"}\n' "$1"
   exit 0
 }

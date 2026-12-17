@@ -1,0 +1,6 @@
+Run bi2 (CELLS="U0 UV CK CC CV" run-bi-failclosed.sh 2), prediction frozen 2026-12-17T09:09Z before any run. Author: exori. Versions: 2.1.351 and 2.1.283.
+Why: run bi showed Claude Code ignores failclosed.sh's spec deny (WD/WK/WC passed on both versions). failclosed.sh now has
+FAILCLOSED_FORMAT=claude: on failure, reason to stderr and exit 2 (be's U2 control: exit 2 blocks on both versions).
+Predict both versions: U0 PASS, UV blocked (controls). CK blocked ~90%, CC blocked ~90% (wall: the 'VAR=x sh ...' prefix inside
+the hook command may not reach the wrapper if Claude Code doesn't run the command through sh). CV blocked with reason "bi" ~85%
+(the valid verdict passes through the wrapper unchanged).

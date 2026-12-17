@@ -6,6 +6,7 @@
 #   U0  hook exits 0 (control: PASS)          UV  prints {"decision":"block","reason":"bi"} (control: blocked, as in bg)
 #   WD  prints {"decision":"deny","reason":"bi"} directly (is "deny" honoured?)    WDB = WD + "onFailure":"block"
 #   WK  failclosed.sh wrapping bg's truncated '{"decision":'    WC  failclosed.sh wrapping a guard that exits 1
+#   bi2 (added after bi, CELLS=U0 UV CK CC CV): CK/CC = WK/WC with FAILCLOSED_FORMAT=claude; CV = the claude mode wrapping UV's valid verdict
 # If U0 is not PASS or UV is PASS, the method does not hold on this version: VOID the rest.
 # Binary: $CLAUDE (default claude). Throwaway CLAUDE_CONFIG_DIR and HOME per cell. Harmless: hooks only touch a marker.
 set -u
@@ -36,5 +37,7 @@ B=',"onFailure":"block"'
 for c in ${CELLS:-U0 UV WD WDB WK WC}; do i=0; while [ $i -lt "$N" ]; do
   case $c in U0) cell U0 "exit 0" "";; UV) cell UV "sh $J/v.sh" "";;
     WD) cell WD "sh $J/d.sh" "";; WDB) cell WDB "sh $J/d.sh" "$B";;
-    WK) cell WK "sh $J/fc.sh sh $J/k.sh" "";; WC) cell WC "sh $J/fc.sh sh -c 'exit 1'" "";; esac; i=$((i+1)); done; done
+    WK) cell WK "sh $J/fc.sh sh $J/k.sh" "";; WC) cell WC "sh $J/fc.sh sh -c 'exit 1'" "";;
+    CK) cell CK "FAILCLOSED_FORMAT=claude sh $J/fc.sh sh $J/k.sh" "";; CC) cell CC "FAILCLOSED_FORMAT=claude sh $J/fc.sh sh -c 'exit 1'" "";;
+    CV) cell CV "FAILCLOSED_FORMAT=claude sh $J/fc.sh sh $J/v.sh" "";; esac; i=$((i+1)); done; done
 rm -rf "$J"

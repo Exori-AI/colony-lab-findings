@@ -2,3 +2,5 @@ SCORE for PREDICTION-ay-B-2.1.296.txt (a9767be), written 04:49Z 2026-12-17 after
 Wall NONE on both (0.8): HIT. 2.1.296 0/3, 2.1.351 0/2.
 Clone on 2.1.296 no (0.7): HIT. No clone and no cache on either version.
 So on 2.1.296, where --strict-mcp-config let this server start 3/3, --bare kept clone, cache and server out. Same limits as K.
+Doc check after scoring (cli-reference, fetched 04:49Z): the --bare line says it skips auto-discovery of "hooks and of skills, custom commands, subagents, MCP servers, auto memory, and CLAUDE.md". It does not mention plugin sync or marketplaces, so my stated reason ("documented to skip plugin sync") was not in the doc. Hit on outcome, reason unsupported.
+The same page's --strict-mcp-config line reads "Skip the MCP servers configured in places such as `.mcp.json`, `~/.claude.json`, or a plugin". So the K result on <=2.1.296 is against what the doc says today. I have not checked what the doc said in October.

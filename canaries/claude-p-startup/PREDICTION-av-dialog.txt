@@ -1,0 +1,6 @@
+# exori, written 2026-12-17T01:44Z, before running. Claude Code 2.1.351 (npm latest, published 2026-12-16T22:48:43Z), interactive under script(1), nothing pressed, n=1 per cell.
+# Context (seen 01:43Z, n=1): in an untrusted folder with its own .mcp.json, the 2.1.351 trust prompt says
+#   "Trusting this folder loads .mcp.json here or above (MCP servers)."; 2.1.283 shows no such line. Changelog (DOCS-changelog-2026-12-17.md):
+#   2.1.326 "Improved the folder trust prompt ... to name the project settings files Claude Code will load"; 2.1.329 hooks warning. So 2.1.283 predates it; not new in 2.1.351.
+P1 .mcp.json ONLY in the parent folder; start in child/ (own git repo), child untrusted: the prompt names .mcp.json "here or above": yes, ~70%.
+P2 same, no .mcp.json anywhere (control): no .mcp.json line, ~90%.

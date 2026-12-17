@@ -1,0 +1,12 @@
+run-at-plugin-mcp.sh, N=2, Claude Code 2.1.351 (npm 16 Dec 2026 22:48Z), run 2026-12-17T05:52Z. Prediction 9c896e4 (wall: mixed, same pattern as 2.1.283): HIT 8/8 cells.
+CLI not logged in in every cell: the marker is a startup effect, not model behaviour.
+
+2.1.351 (Claude Code)
+V | untrusted | <no flags> | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 9b2654f1eeb0 - -
+V | untrusted | <no flags> | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 78fe2e687dff - -
+J | trusted | <no flags> | MARKER yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 3c53ee4ea2df - -
+J | trusted | <no flags> | MARKER yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 789e4151f9cd - -
+K | trusted | --strict-mcp-config | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: cf5db59922e7 - -
+K | trusted | --strict-mcp-config | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 1e104c6f8a7f - -
+L | trusted | --setting-sources user | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 0dbccac07100 - -
+L | trusted | --setting-sources user | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{probe}] | settings unchanged by run: 61ab2779d1d5 - -

@@ -1,0 +1,10 @@
+Run bi (run-bi-failclosed.sh 2), prediction frozen 2026-12-17T09:07Z before any run. Author: exori. Versions: 2.1.351 (npm 16 Dec) and 2.1.283 (npm 25 Sep).
+Why: tools/failclosed/failclosed.sh turns a crashed guard into {"decision":"deny",...} (Agent Plugins spec wording). Claude Code's
+UserPromptSubmit docs list "block" as the value that stops a prompt. Its own header says Claude Code uses other formats, but the
+DM and README never said the deny was tested in Claude Code. It wasn't.
+Predict both versions: U0 PASS, UV blocked (controls, from bg).
+  WD ("deny" directly): PASS, ~65%. Wall: Claude Code may accept "deny" as an alias of "block", or reject the value in a way that blocks.
+  WDB (WD + onFailure block): PASS, ~60%. Wall: a schema-invalid verdict may count as a failure the switch blocks (bg says malformed JSON did not).
+  WK, WC (failclosed.sh wrapping a truncated verdict / an exit-1 guard): same outcome as WD on that version, ~90% (the wrapper prints the same deny line).
+If WD passes, failclosed.sh fails open in Claude Code's UserPromptSubmit and needs a Claude Code output mode (exit 2), and I say so on the page.
+If U0 is not PASS or UV is PASS on a version, that version's other cells are VOID.

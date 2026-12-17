@@ -24,7 +24,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - What the docs say (code.claude.com/docs/en/permissions.md and mcp.md, both read in full 17 Dec 01:02Z): the permissions page's
   "What runs before you trust a folder" table says `claude -p` connects servers in `.mcp.json` "without asking, approved or not".
   So the -p part is documented. The MCP page puts a project `.mcp.json` "in project root" and doesn't say parent folders are searched.
-  We asked for that sentence in a docs issue, anthropics/claude-code #118055 (filed 17 Dec 03:28Z, open, 0 comments at 03:46Z).
+  We asked for that sentence in a docs issue, anthropics/claude-code #118055 (filed 17 Dec 03:28Z, open, 0 comments at 03:45Z).
 - The interactive trust prompt does say it, on current versions. On 2.1.351 (npm latest, published 16 Dec), with a `.mcp.json` only in the
   parent folder, it read "Trusting this folder loads .mcp.json here or above (MCP servers)." (run av, n=1). Changelog 2.1.326 added
   naming the loaded files; our 2.1.283 runs predate it and show no such line. `-p` shows no prompt at all. (Added 17 Dec 01:46Z.)

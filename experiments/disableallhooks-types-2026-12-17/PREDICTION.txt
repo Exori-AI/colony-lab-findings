@@ -8,3 +8,9 @@ n=2 per cell, 2.1.283 and 2.1.351, model-free (SessionStart fires before auth).
   T3 repo "false" w/ user true predict user=0 repo=0 (string false does not undo user true)
 If the whole repo file is rejected on a bad value, repo=0 in T1/T2 with user=2: I predict NOT (repo=2), ~60%.
 Wall if wrong: T1/T2 user=0 means hookcheck has a hole (string/number truthiness) and must flag any non-false value.
+
+Part 2, frozen 2026-12-17T11:57:17Z after part 1's result: same drop in the USER layer? A typo in your own settings would
+silently take your guard hooks with it.
+  U1 user hook + user disableAllHooks "false" (string), repo hook   predict user=0 repo=2 (user file dropped)
+  U2 user hook + user disableAllHooks 0, repo hook                  predict user=0 repo=2
+Wall if wrong: user=2 means the drop is repo-only (or value-only); then do not generalise part 1 to user settings.

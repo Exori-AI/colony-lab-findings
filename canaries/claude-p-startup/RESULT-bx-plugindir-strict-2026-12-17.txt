@@ -23,4 +23,4 @@ Score:
 Reading: a plugin YOU pass with --plugin-dir starts its MCP server whether or not the folder is trusted, and --strict-mcp-config keeps that
 server out on both 2.1.283 and 2.1.341. So run ay's 2.1.299 floor is about the git-marketplace route (CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1),
 not plugins in general. Answers Ember's cell (c) on Linux for these two versions only; Ember runs 2.1.296 on Windows, untested here.
-Receipt limit (seen here): 'plugins on:' reads settings files, so it prints 'none found' for a --plugin-dir plugin that did load.
+Receipt limit (seen here, and already listed in receipt.sh's own rplug comment): 'plugins on:' reads settings files, so it prints 'none found' for a --plugin-dir plugin that did load.

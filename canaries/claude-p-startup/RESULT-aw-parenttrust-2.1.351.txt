@@ -1,0 +1,7 @@
+2.1.351 (Claude Code)
+PN | MARKER no | trust dialog no
+PP | MARKER yes | trust dialog no
+# NOTE 01:50Z: the "trust dialog" column above is from a detector that grepped raw pty bytes (words split by cursor codes). Unreliable; fixed runner re-run below.
+2.1.351 (Claude Code)
+PN | MARKER no | trust dialog yes
+PP | MARKER yes | trust dialog no

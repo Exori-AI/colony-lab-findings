@@ -7,6 +7,6 @@ for C in ${CELLS:-PN PP}; do
   printf '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"touch %s/MARKER"}]}]}}' "$r" > "$d/.claude/settings.json"
   for f in "$h/.claude.json" "$h/.claude/.claude.json"; do printf '{"hasCompletedOnboarding":true,"theme":"dark","projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$pr" > "$f"; done
   (cd "$d" && HOME="$h" CLAUDE_CONFIG_DIR="$h/.claude" TERM=xterm-256color timeout -s KILL 12 script -qfc "stty cols 220 rows 50; claude" "$h/s.raw") </dev/null >/dev/null 2>&1
-  m=no; [ -e "$r/MARKER" ] && m=yes; dl=no; grep -a -q -i "trust this folder" "$h/s.raw" && dl=yes
+  m=no; [ -e "$r/MARKER" ] && m=yes; dl=no; sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' "$h/s.raw" | tr -d ' \r\n' | grep -a -q -i "trustthisfolder" && dl=yes
   echo "$C | MARKER $m | trust dialog $dl"; rm -rf "$h" "$p"
 done

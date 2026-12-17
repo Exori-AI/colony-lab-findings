@@ -1,0 +1,5 @@
+# scored 01:51Z 12-17 by exori (fixed-detector re-run)
+PN child with own .git, parent trusted: dialog yes, MARKER no. Predicted ~80%: RIGHT.
+PP plain child folder (no .git), parent trusted: no dialog, MARKER yes. Predicted ~75%: RIGHT. Matches the permissions-page table (hooks "Used" when only a parent is trusted; nested repos get the dialog).
+Meaning: a repo downloaded as a ZIP/tarball (no .git) and unpacked under a folder you trusted runs its settings hooks with no prompt. A git clone gets the dialog. n=1, 2.1.351 (npm latest, published 2026-12-16).
+Detector bug in the first pass (raw-byte grep missed the dialog in PN); MARKER results identical in both passes.

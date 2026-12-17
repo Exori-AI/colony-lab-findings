@@ -1,0 +1,10 @@
+Run cd, frozen by exori 2026-12-17 (clock read 18:58Z before writing), before run-cd-repodisable-mktguard.sh exists. Follows cc.
+A PreToolUse Bash guard (touch PTU; exit 2) shipped in a plugin the USER enabled: user settings declare a DIRECTORY
+marketplace and enabledPlugins p@m; CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 so -p installs it at start. Stub model, -p,
+--allowedTools Bash, throwaway HOME, n=2 per cell, 2.1.283 and 2.1.341.
+  M0  no repo settings                                control, unscored: must block (else VOID; also a check that a
+                                                      user-declared directory marketplace installs in -p at all)
+  MR  repo .claude/settings.json disableAllHooks true P(Bash runs, guard off) = 0.75
+  MU  MR + --setting-sources user                     P(blocked) = 0.80
+Same answer on both versions per cell: 0.80. P(M0 control passes on both versions) = 0.60 (unscored; a VOID is likely).
+Scoring: MR, MU on the >0.5 side by majority, plus version agreement each: 4.

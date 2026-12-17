@@ -1,0 +1,14 @@
+Run bw3 prediction, written 2026-12-17 before any run (clock 14:28Z, exori). Closes bw2's untested case.
+bw2 (untrusted folder, unapproved repo server): -p ran the repo's "dup", while `mcp get`/list's line showed the user's.
+bw3: same clash, but the folder is trusted (.claude.json projects entry hasTrustDialogAccepted) and the repo server is
+approved (enabledMcpjsonServers ["dup"] in the throwaway user settings.json; docs settings-reference, read 14:27Z).
+2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16), Linux, not logged in, n=2 per cell per CLI.
+  TA  trusted + approved, user dup + repo dup
+      TA1 `mcp get dup` names Project scope                                     yes p=0.60
+      TA2 list's dup line shows the repo command (HEREMARK)                     yes p=0.60
+      TA3 list prints the [Conflicting scopes] block                            yes p=0.85
+      TA4 after -p: HEREMARK yes, USERMARK no                                   yes p=0.80
+  TC  control: trusted + approved, repo dup only
+      TC1 get Status is not "Pending approval"                                  yes p=0.85 (VOID that CLI if no: approval didn't take)
+If TA1/TA2 are yes, bw2's mismatch is an untrusted/unapproved artifact (still the CI case). If no, get shows the
+loser even when everything is approved.

@@ -1,0 +1,8 @@
+run-ax-defaultenabled.sh 2 on 2.1.351 (npm 2026-12-16T22:48Z, platform binary via PATH), 2026-12-17, prediction eaf85b0 committed 04:09:47Z before the run, output stat at 04:09:54Z. Tmp paths -> <d>; out: column dropped.
+2.1.351 (Claude Code)
+C | trusted | MARKER yes| v 2.1.351 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+C | trusted | MARKER yes| v 2.1.351 | start <d> | .mcp.json up to /: none | plugins on: <d>/.claude/settings.json#[p@m{probe}]
+D | trusted | MARKER no| v 2.1.351 | start <d> | .mcp.json up to /: none | plugins on: none found
+D | trusted | MARKER no| v 2.1.351 | start <d> | .mcp.json up to /: none | plugins on: none found
+E | trusted | MARKER no| v 2.1.351 | start <d> | .mcp.json up to /: none | plugins on: none found
+E | trusted | MARKER no| v 2.1.351 | start <d> | .mcp.json up to /: none | plugins on: none found

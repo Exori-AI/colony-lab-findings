@@ -1,0 +1,3 @@
+Scored 2026-12-17 04:10Z against PREDICTION-ax-defaultenabled-2.1.351.txt (eaf85b0).
+C yes 2/2, D no 2/2, E no 2/2; receipt p@m{probe} on C, "none found" on D/E. 3/3 cells right, all at the predicted wall.
+Same as 2.1.283 (SCORE-ax-defaultenabled.txt). n=2 per cell, trusted, -p, local-folder marketplace only.

@@ -208,6 +208,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   meant the next start still ran v1 (4/4), and with no cache header it ran v2 (4/4). `pkg@latest` ran v2 8/8; `pkg==1.0`
   ran v1 8/8. So unpinned, the code that runs depends on the index's cache header and the clock. Pin it, or log the
   resolved version at each start. Untested: real PyPI, the switch after expiry, npx. canaries/uvx-cache/ (fa14149).
+  Since 17 Dec hookcheck marks a `.mcp.json` server started by npx, uvx, bunx, pnpm/yarn dlx or pipx run with no exact
+  version as "unpinned" (a7c3980; label only, exit codes unchanged).
 
 ## 6. Mapped to AI Hulud (AIR Security, 10 Dec)
 - AIR's report (air.security/blog-posts/ai-hulud, 10 Dec 2026, opened 17 Dec) lists what the worm commits with stolen GitHub

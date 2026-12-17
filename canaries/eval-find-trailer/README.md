@@ -35,3 +35,6 @@ This builds 7 commits on one file:
 
 ## Update 17 Dec 18:2xZ: the other subcommands
 `init`, `show` and `export` (which run no model) are gated the same way: exit 2, and the full message reads "If you have access, sign in to that account, with telemetry on, and not through Bedrock, Vertex, or Foundry." PREDICTION-2.txt (3/3 scorable hits, 1 unscorable) and RESULT-2.txt. Caveat: PREDICTION-2 was frozen locally (sha256 7c46867d) but pushed in the same commit as its result, so this repo alone doesn't prove it came first.
+
+## Update 17 Dec 18:26Z: does the gate call home?
+With no credentials, `show` and `init` each open one connection to api.anthropic.com:443 (4/4, seen through a local proxy logger) and then refuse. They refuse the same way with the proxy dead (2/2) and with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, which stopped the connection (0 seen, 2/2). We saw only the CONNECT line, not what the call carries. PREDICTION-3.txt was pushed alone first (85da2ff); it leaned "no network" and missed. RESULT-3.txt.

@@ -12,7 +12,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 ## 1. Before the agent does anything
 - With no flags, nine start-up paths in a clone ran (canaries/claude-p-startup; one, a repo slash command, runs only when
   typed). First found on 2.1.283; most were re-checked on 2.1.347, and the run.sh paths gave the same results on 2.1.345
-  (stable, 10 Dec) and 2.1.348 (latest, 15 Dec).
+  (stable, 10 Dec) and 2.1.348 (latest, 15 Dec). The run.sh hook case also matched on 2.1.351 (16 Dec), and so did a `.mcp.json`
+  one folder above the repo: 12/12 and 4/4, predictions pushed first (SMOKE-hook-2.1.351, SMOKE-r-2.1.351; 17 Dec).
 - A `.mcp.json` in a folder above the start folder starts its server. We found it 1, 5, 10 and 25 levels up, past a nested
   git root (runs aa and 16, 2.1.348) and one folder above $HOME (run 18). GIT_CEILING_DIRECTORIES doesn't stop it (run ae).
   Re-run on 2.1.349 (npm next, published 16 Dec 15:17Z), prediction committed first: 1, 5, 10 and 25 up still start, 2/2 each;
@@ -74,7 +75,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   `"disableAllHooks": false` switched it back on 2/2 (documented in the hooks docs). Only `--settings '{"disableAllHooks":true}'`
   on the command line held against that, 0/2 (run as). aq, ar and as gave the same results on 2.1.283 and 2.1.351 (npm latest, 16 Dec).
   The same plugin can ship an MCP server instead of a hook: trusted folder, the server started 2/2 with no approval step;
-  `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283).
+  `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283; same 8/8 on 2.1.351, predicted, SMOKE-at-2.1.351).
   But `--strict-mcp-config` does not stop a trusted clone's plugin *hook*: 2/2 fired (run ar2, 2.1.283, predicted). For hooks use `--setting-sources user` or `--settings '{"disableAllHooks":true}'`.
   Interactive sessions behave the same: untrusted, the trust dialog was up and the plugin hook did not run (0/2); trusted, it ran 2/2 before any login (run au, 2.1.283).
   The clone has to enable the plugin itself. A repo that only declares the marketplace folder did not get the plugin's MCP server started, even with `defaultEnabled: true` (0/2, 0/2; control with `enabledPlugins` 2/2; run ax, 2.1.283 and 2.1.351, predicted). Git marketplaces (run ay, 2.1.283 and 2.1.351, n=2, predicted, trusted folder only): the repo's git marketplace is cloned into your config dir on a plain `-p` run, but its plugin's MCP server did not start (0/2, 0/2), and not on a second launch either (0/2, 0/2; I had predicted it would). With `CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1` in your environment it started 2/2, 2/2. In an untrusted folder, even with the variable set, nothing was cloned or started (0/2, 0/2). If your CI sets that variable, a cloned repo's git-marketplace plugin runs. (Added 17 Dec.)

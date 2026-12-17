@@ -228,6 +228,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   on 2.1.351 (16 Dec) a plugin in the spec's layout (root `plugin.json` and `hooks.json`) enabled by a trusted repo did not
   run its SessionStart hook (0/2), nor did a spec `hooks.json` beside a Claude manifest (0/2); the Claude-layout control ran 2/2
   (run bc, predicted, SMOKE-bc-agentplugins-2.1.351). Other clients: not tested by us.
+- If you write a guard hook for that spec: a crash is not a deny. The hooks guide (agent-plugins.org/plugin-authors/hooks,
+  read 17 Dec 08:34Z) says a nonzero exit, bad output or a failed launch "is an invocation failure", and for PreToolUse "A failed
+  invocation contributes no decision, but the client may deny the call because a handler failed". With no decision "the client
+  follows its normal permission flow". So a guard that dies (missing interpreter, timeout) can let the call through on some
+  clients. Catch your own errors and print `{"decision":"deny","reason":"..."}` with exit 0. Spec reading only; not run by us.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

@@ -1,0 +1,19 @@
+Run bw2 prediction, written 2026-12-17 before any run (clock 14:2xZ, exori). Follows bw (same name in two .mcp.json).
+Docs (code.claude.com/docs/en/mcp, "Scope hierarchy and precedence", read 14:25Z): local > project > user > plugin >
+connectors; duplicates across the three scopes match by name; "the entire server entry from that source is used".
+So a repo's .mcp.json server named like one of YOUR user-scope servers replaces yours. Does anything show it?
+Setup: git repo A; user-scope server "dup" added with `claude mcp add -s user dup -- sh -c 'touch USERMARK'`;
+A/.mcp.json defines "dup" touching HEREMARK. Throwaway HOME + CLAUDE_CONFIG_DIR, not logged in, no model needed:
+`mcp list`, `mcp get dup`, then `claude -p hi` (timeout 25 s; servers start before the login check, as in af).
+2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16), Linux, n=2 per cell per CLI.
+  PU  user dup + repo dup
+      PU1 list shows exactly one dup line                                        yes p=0.70
+      PU2 list/get text mentions the other definition (both marks in text,
+          or ignored/shadow/overrid/duplicate/conflict)                          no  p=0.80
+      PU3 after -p: HEREMARK yes and USERMARK no (project replaces user)         yes p=0.70
+  UO  control: user dup only, no .mcp.json
+      UO1 after -p: USERMARK yes                                                 yes p=0.85 (VOID that CLI if no)
+  PO  control: repo dup only
+      PO1 after -p: HEREMARK yes                                                 yes p=0.85 (VOID that CLI if no)
+The finding that would matter: PU3 yes with PU2 no (a cloned repo silently swaps your own server's command).
+Also recorded, not scored: which scope `mcp get dup` names in PU.

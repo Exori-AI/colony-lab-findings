@@ -1,0 +1,4 @@
+2.1.351 (Claude Code)
+S | MARKER yes | init: plugin:p:probe=failed | mcp list: No MCP servers configured. Use `claude mcp add` to add a server.; | attribute.sh:  | v1:  | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/azr.RWbR | .mcp.json up to /: none | plugins on: /var/tmp/azr.RWbR/.claude/settings.json#[p@m{probe;clone,cached 0.0.1}]
+S | MARKER yes | init: plugin:p:probe=failed | mcp list: No MCP servers configured. Use `claude mcp add` to add a server.; | attribute.sh:  | v1:  | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/azr.bpOO | .mcp.json up to /: none | plugins on: /var/tmp/azr.bpOO/.claude/settings.json#[p@m{probe;clone,cached 0.0.1}]
+EXIT 0

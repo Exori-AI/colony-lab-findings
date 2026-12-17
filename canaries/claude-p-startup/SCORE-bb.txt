@@ -1,0 +1,4 @@
+SCORE, PREDICTION-bb.txt (4e5ea02, 04:25:52Z), RESULT-bb-unwrapped-2.1.283-2026-12-17.txt (ended 04:26:01Z).
+- P wrapped: MARKER 2/2. Hit. - U unwrapped project .mcp.json: MARKER 0/2. Hit (a guess with no doc basis, 0.6).
+Receipt on U lines: the file with its hash and [none], which matches: nothing started. So the unwrapped form is a plugin-only
+receipt gap, now fixed (00a15ae); project files are fine as they are.

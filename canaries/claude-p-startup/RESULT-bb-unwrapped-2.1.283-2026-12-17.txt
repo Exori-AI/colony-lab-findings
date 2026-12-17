@@ -1,0 +1,6 @@
+2.1.283 (Claude Code)
+P | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bbr.mmMp | .mcp.json up to /: /var/tmp/bbr.mmMp/.mcp.json#sha256:5d30aa72e5c0[probe] | plugins on: none found
+P | MARKER yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bbr.6u95 | .mcp.json up to /: /var/tmp/bbr.6u95/.mcp.json#sha256:5b39f6d02437[probe] | plugins on: none found
+U | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bbr.5FkB | .mcp.json up to /: /var/tmp/bbr.5FkB/.mcp.json#sha256:4987706947af[none] | plugins on: none found
+U | MARKER no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bbr.TMfV | .mcp.json up to /: /var/tmp/bbr.TMfV/.mcp.json#sha256:f888b8ff04bc[none] | plugins on: none found
+EXIT 0

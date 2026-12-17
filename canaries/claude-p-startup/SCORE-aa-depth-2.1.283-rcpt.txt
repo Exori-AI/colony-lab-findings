@@ -1,0 +1,7 @@
+Run aa re-run with receipts, scored 2026-12-17T03:3xZ against PREDICTION-aa-depth-2.1.283-rcpt.txt (6030a1a, pushed before the run). Claude Code 2.1.283 (npm 2026-09-25), claude -p, n=2/cell, 24 lines.
+Wall call: HIT. All 12 cells at 0/2 or 2/2.
+Markers: 12/12 cells HIT. A1-A4 (1/5/10/25 folders up) 8/8 started; F1-F6 (--setting-sources user, --strict-mcp-config, --bare at 1 and 25 up) 0/12; F7 disableAllHooks 2/2 started; C0 0/2. Same as 2.1.345/.348/.349/.350.
+Receipts: HIT. 22/22 planted lines list exactly one .mcp.json, the planted <b>/t/.mcp.json [probe]; C0 2/2 list none. So nothing above the work dir (up to /) added a server file.
+NOT SCORED: my line "sha256 identical within a cell" was wrong as written. Each file embeds its own tmp path, so every hash differs. Hashes pin the input per line; they don't compare across lines.
+Last output: "Not logged in" 24/24 (throwaway HOME, expected).
+Caveat: 2.1.283 only; no 2.1.351 binary on disk this run.

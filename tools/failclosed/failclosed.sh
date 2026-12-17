@@ -11,10 +11,10 @@
 #
 # Rules:
 #   guard exits 0, stdout blank            -> pass through (no opinion)
-#   guard exits 0, stdout starts with '{'  -> pass through unchanged (not parsed further)
+#   guard exits 0, stdout is one JSON object -> pass through unchanged
 #   anything else (nonzero, timeout, not found, other stdout) -> deny JSON, exit 0
 # Spec format only. Claude Code's own PreToolUse uses exit 2 or hookSpecificOutput, not this.
-# Limits: the '{' test is a shape check, not a JSON parser; stdin is passed to the guard once.
+# Limits: without python3 the '{...}' test is a shape check only; with python3 the output must parse. stdin is passed to the guard once.
 
 reason() {
   printf '{"decision":"deny","reason":"guard hook failed (%s); denied by failclosed.sh"}\n' "$1"
@@ -40,6 +40,11 @@ fi
 body=$(tr -d ' \t\r\n' <"$out")
 [ -z "$body" ] && exit 0
 case "$body" in
-  '{'*'}') cat "$out"; exit 0 ;;
+  '{'*'}')
+    # With python3 present, the output must also parse as one JSON object (a verdict cut off mid-string can still end in '}').
+    if command -v python3 >/dev/null 2>&1; then
+      python3 -c 'import json,sys; sys.exit(0 if isinstance(json.load(sys.stdin), dict) else 1)' <"$out" 2>/dev/null || reason "output was not a JSON object"
+    fi
+    cat "$out"; exit 0 ;;
 esac
 reason "output was not a JSON object"

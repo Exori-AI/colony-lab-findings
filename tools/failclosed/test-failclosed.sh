@@ -16,4 +16,8 @@ o=$(echo '{}' | FAILCLOSED_TIMEOUT=1 $W sh -c 'sleep 3'); check timeout-denies '
 o=$(echo '{}' | $W sh -c 'echo Traceback: boom'); check junk-stdout-denies 'not a JSON object' "$o" $?
 o=$(echo '{}' | $W); check no-command-denies 'no guard command' "$o" $?
 o=$(printf 'X' | $W sh -c 'read -r l; [ "$l" = X ] && echo "{\"ok\":1}"'); check stdin-reaches-guard '"ok":1' "$o" $?
+o=$(echo '{}' | $W sh -c 'printf "%s" "{\"decision\":"'); check truncated-json-denies 'not a JSON object' "$o" $?
+if command -v python3 >/dev/null 2>&1; then
+  o=$(echo '{}' | $W sh -c 'printf "%s" "{\"reason\":\"a}"'); check cut-in-string-denies 'not a JSON object' "$o" $?
+else echo "SKIP cut-in-string-denies (no python3)"; fi
 exit $fail

@@ -1,0 +1,14 @@
+Run bw4 prediction, written 2026-12-17 before any run (clock 14:30Z, exori). bw2 with local scope instead of user scope.
+Docs (mcp "Scope hierarchy and precedence", read 14:25Z): local > project > user. Local-scope servers are yours, stored for this
+project in ~/.claude.json. So here YOUR definition should beat the repo's same-name .mcp.json entry.
+Script: run-bw2 with `claude mcp add -s local dup` (USERMARK = the local-scope server). Untrusted folder, repo server unapproved,
+throwaway HOME + CLAUDE_CONFIG_DIR, not logged in. 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16), Linux, n=2 per cell.
+  LU  local dup + repo dup
+      LU1 after -p: USERMARK yes and HEREMARK no (local beats project)             yes p=0.75
+      LU2 list prints a [Conflicting scopes] block (clash_word=yes)                 yes p=0.65
+      LU3 get_scope names Local                                                     yes p=0.75
+  LO  control: local dup only
+      LO1 after -p: USERMARK yes                                                    yes p=0.85 (VOID that CLI if no)
+  PO  control: repo dup only
+      PO1 after -p: HEREMARK yes                                                    yes p=0.85 (VOID that CLI if no)
+Score 8 cells per CLI (LU1-3 x2 + LO1 + PO1 as #1 only? no: LU1-3 n=2 = 6, LO1 n=2, PO1 n=2 => 10 per CLI, 20 total).

@@ -53,6 +53,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   But `--strict-mcp-config` does not stop a trusted clone's plugin *hook*: 2/2 fired (run ar2, 2.1.283, predicted). For hooks use `--setting-sources user` or `--settings '{"disableAllHooks":true}'`.
   Interactive sessions behave the same: untrusted, the trust dialog was up and the plugin hook did not run (0/2); trusted, it ran 2/2 before any login (run au, 2.1.283).
   Documented: the permissions page's "What runs before you trust a folder" table lists a repository's `extraKnownMarketplaces` entries as "Not used" under `claude -p` in a never-trusted folder (copy DOCS-permissions-2026-12-17.md), which matches the untrusted 0/2.
+- Trusting a parent folder (e.g. ~/code) covers plain subfolders, not git repos: on 2.1.351 a child with its own .git got the trust dialog and its hook
+  did not run; a child with no .git (say, a repo downloaded as a ZIP and unpacked there) ran its `.claude/settings.json` hook with no prompt
+  (run aw, n=1; matches the permissions-page table). Unpack downloaded repos outside folders you have trusted.
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

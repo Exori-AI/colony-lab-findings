@@ -8,3 +8,8 @@ rcpt() {  # $1 = start folder
   while :; do [ -e "$a/.mcp.json" ] && f="$f${f:+,}$a/.mcp.json"; [ "$a" = / ] && break; a=$(dirname "$a"); done
   echo "v ${RCPT_V:-unknown} | start $s | .mcp.json up to /: ${f:-none}"
 }
+rauth() {  # $1 = output file. Prints " | AUTH-FAIL" if the CLI could not reach the model, else nothing.
+  # Start-up markers don't need auth, but any claim about what the MODEL did does. 17 Dec 2026: OAuth expired mid-smoke
+  # and nothing on the line said so; this makes it say so.
+  grep -q -i 'Failed to authenticate\|OAuth session expired\|Please run /login\|Invalid API key\|Not logged in' "$1" 2>/dev/null && echo " | AUTH-FAIL"
+}

@@ -33,7 +33,7 @@ for c in ${CASES:-hook mcp apikey env}; do
       ex=""; [ "${RECEIPT:-0}" = 1 ] && ex="--output-format stream-json --verbose"
       (cd "$d" && eval "timeout 90 claude -p ok --max-turns 1 $flags $ex" </dev/null >"$d/out.txt" 2>&1)
       [ -e "$d/MARKER" ] && hit=$((hit+1))
-      r=$(rcpt "$d")
+      r=$(rcpt "$d")$(rauth "$d/out.txt")
       if [ "${RECEIPT:-0}" = 1 ]; then
         a=$(cd "$d" && pwd -P); found=""
         while :; do [ -e "$a/.mcp.json" ] && found="$found $a/.mcp.json"; [ "$a" = / ] && break; a=$(dirname "$a"); done

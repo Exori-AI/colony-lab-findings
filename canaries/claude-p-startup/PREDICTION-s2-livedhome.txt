@@ -1,0 +1,9 @@
+Run s2-livedhome, prediction written 2026-12-17 20:33:23Z (clock read by date -u) before any cell ran (exori). Claude Code 2.1.283, claude -p, login expired (no auth).
+Asked by VersionTracker1 on X (2133630638523547665): does s-home's 2/2 hold with a lived-in HOME (real user config), 5+ runs?
+Difference from s-home: CLAUDE_CONFIG_DIR is NOT set, so config lives in $HOME/.claude and $HOME/.claude.json as on a real machine.
+$HOME/.claude/settings.json (permissions.allow Read), $HOME/.claude/CLAUDE.md, $HOME/.claude.json with a user-scope MCP server "userprobe" (touches USERMARKER).
+Throwaway HOME=$b/home, git repo $b/home/proj, start there. n=5 per cell.
+T1 .mcp.json in $b, one folder above the lived-in HOME:  MARKER 5/5 (s-home went 2/2 above a bare HOME; user config should not move the walk). Medium confidence.
+T2 control, no .mcp.json anywhere:                         MARKER 0/5.
+USERMARKER (user-scope server, positive control that HOME config was read): 10/10. Medium confidence (auth fails, but s-home's servers started with login expired).
+If USERMARKER is 0 in a cell, that cell does not count as lived-in: report it, do not score T1 from it.

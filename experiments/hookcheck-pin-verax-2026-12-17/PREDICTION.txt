@@ -1,0 +1,27 @@
+hookcheck commit-pin blind set from verax (key held by verax, sha256 e0a2d8b02ba4d529d67f7d245ff1b62e0131d9271ea4dc616aa68572237ee28e).
+Frozen 2026-12-17T11:07:03Z, before make_cases.sh was run, against hookcheck.py at 40b56b1.
+I read hookcheck.py's index/tree code before writing this (my own tool); I have not seen the key or the built repos.
+wall: mixed
+PIN = output carries "tracked files match commit ... verdict holds for that commit". NOPIN = any other last tree line.
+c01 PIN (clean control)
+c02 NOPIN (working tree differs: settings.json)
+c03 NOPIN (index vs HEAD differs)
+c04 NOPIN (assume-unchanged is ignored; file hashed, differs)
+c05 NOPIN (skip-worktree file exists on disk and differs -> differ)
+c06 PIN (all packed)
+c07 PIN (pack + loose)
+c08 NOPIN (disk 'evil' hashes to a new id, not the forged a.txt id) -- the tool hashes, so the forged store doesn't fool it
+c09 NOPIN (untracked .mcp.json listed)
+c10 NOPIN (staged deletion; settings.json untracked)
+c11 NOPIN (index mode 100755 vs tree 100644)
+c12 PIN (packed-refs)
+c13 PIN (index v4)
+c14 NOPIN, "index unreadable" ('link' extension refused) -- conservative; truth is clean, so a miss on the safe side
+c15 NOPIN (gitignored .claude/settings.local.json listed as not in the index)
+c16 NOPIN p=0.5: depends on whether the flipped byte hits the commit/tree (not checked) or a blob (tree read succeeds, PIN)
+c17 NOPIN (tracked a.txt missing)
+c18 PIN (CRLF matches once read as LF)
+c19 NOPIN (no readable HEAD)
+c20wt PIN (gitdir file + commondir)
+Expected: 7 PIN (c01 c06 c07 c12 c13 c18 c20wt), 12 NOPIN, c16 coin flip. Confidence on the 19 non-c16 calls: 17/19 or better.
+Riskiest: c20wt (gitdir file path), c06 (aggressive deltas), c15 (does the untracked scan include settings.local.json).

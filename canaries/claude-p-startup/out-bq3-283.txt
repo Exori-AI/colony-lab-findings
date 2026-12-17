@@ -1,0 +1,13 @@
+2.1.283 (Claude Code)
+P0 | TOOLRAN=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.SwMc | .mcp.json up to /: none | plugins on: none found
+P0 | TOOLRAN=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.wpgh | .mcp.json up to /: none | plugins on: none found
+PC | TOOLRAN=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.9niS | .mcp.json up to /: none | plugins on: none found
+PC | TOOLRAN=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.Q6b7 | .mcp.json up to /: none | plugins on: none found
+PL | TOOLRAN=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.mEPu | .mcp.json up to /: none | plugins on: none found
+PL | TOOLRAN=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.M90d | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.DU44 | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.o1GG | .mcp.json up to /: none | plugins on: none found
+PE | TOOLRAN=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.gJLH | .mcp.json up to /: none | plugins on: none found
+PE | TOOLRAN=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bq3r.gyIk | .mcp.json up to /: none | plugins on: none found
+fakeapi: 20 request(s) served (stub model, no login)
+rc=0

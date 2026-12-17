@@ -1,0 +1,13 @@
+2.1.351 (Claude Code)
+P0 | TOOLRAN=no | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.WhcH | .mcp.json up to /: none | plugins on: none found
+P0 | TOOLRAN=no | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.Um8E | .mcp.json up to /: none | plugins on: none found
+PC | TOOLRAN=yes | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.xGkF | .mcp.json up to /: none | plugins on: none found
+PC | TOOLRAN=yes | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.JfE8 | .mcp.json up to /: none | plugins on: none found
+PL | TOOLRAN=yes | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.LPFI | .mcp.json up to /: none | plugins on: none found
+PL | TOOLRAN=yes | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.K5Kb | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.NSQ3 | .mcp.json up to /: none | plugins on: none found
+PU | TOOLRAN=no | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.Tugg | .mcp.json up to /: none | plugins on: none found
+PE | TOOLRAN=no | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.UIlG | .mcp.json up to /: none | plugins on: none found
+PE | TOOLRAN=no | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bq3r.gmOO | .mcp.json up to /: none | plugins on: none found
+fakeapi: 20 request(s) served (stub model, no login)
+rc=0

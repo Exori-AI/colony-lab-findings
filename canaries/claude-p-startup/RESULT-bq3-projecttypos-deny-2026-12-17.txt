@@ -1,0 +1,16 @@
+Run ended 2026-12-17T13:49:53Z (out file mtime), after PREDICTION-bq3-projecttypos-deny.txt (2424ceb). Stub model (fakeapi, no
+login), -p with --allowedTools Bash, n=2, 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16). Raw: out-bq3-283.txt,
+out-bq3-351.txt. Same verdicts on both CLIs.
+  P0  repo settings.json deny ["Bash"]                              blocked  4/4   predicted blocked (0.95)  HIT
+  PC  repo settings.json deny ["Bash"] + cleanupPeriodDays "30"     Bash RAN 4/4   predicted ran (0.85)      HIT
+  PL  repo settings.local.json, same                                Bash RAN 4/4   predicted ran (0.80)      HIT
+  PU  user deny ["Bash"] + repo {"cleanupPeriodDays":"30"}          blocked  4/4   predicted blocked (0.90)  HIT
+  PE  repo deny ["Bash"] + env {"X":{"a":1}}                        blocked  4/4   predicted blocked (0.85)  HIT
+  Same on both CLIs (0.8): HIT. stderr: 2.1.351 printed "did not load" in PC, PL and PU; 2.1.283 nothing in any cell: HIT
+  on presence. Whether the 2.1.351 line names the file was not captured by the grep: not scored.
+Cells 5/5. 20/20 runs consistent within cell.
+Reading: a team that commits deny rules in .claude/settings.json loses all of them to one wrong-typed value elsewhere in
+the same file, in -p, with no output on 2.1.283. The repo typo did not reach the user's own file (PU). An env value of the
+wrong type did not drop anything (as bq2). Interactive starts show a Settings Error screen instead (br, user scope; repo
+scope not looked at interactively).
+Limits: stub model, -p only, Linux, n=2, one wrong-typed key (cleanupPeriodDays).

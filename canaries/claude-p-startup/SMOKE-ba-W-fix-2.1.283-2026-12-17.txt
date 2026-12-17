@@ -1,0 +1,4 @@
+2.1.283 (Claude Code)
+W | MARKER yes | init: plugin:p:probe=failed | mcp list: plugin:p:probe: sh -c touch /var/tmp/azr.ECi1/MARKER - ✘ Failed to connect — CONNECTION_CLOSED: Connection closed; | attribute.sh: plugin:p:probe 1 /var/tmp/azh.hxrw/mkt/plugins/p/.mcp.json; | v1: plugin:p:probe 0 ; | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/azr.ECi1 | .mcp.json up to /: none | plugins on: /var/tmp/azr.ECi1/.claude/settings.json#[p@m{probe}]
+A | MARKER yes | init: plugin:p:probe=failed | mcp list: plugin:p:probe: sh -c touch /var/tmp/azr.B4rM/MARKER - ✘ Failed to connect — CONNECTION_CLOSED: Connection closed; | attribute.sh: plugin:p:probe 1 /var/tmp/azh.uc3M/mkt/plugins/p/.mcp.json; | v1: plugin:p:probe 0 ; | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/azr.B4rM | .mcp.json up to /: none | plugins on: /var/tmp/azr.B4rM/.claude/settings.json#[p@m{probe}]
+EXIT 0

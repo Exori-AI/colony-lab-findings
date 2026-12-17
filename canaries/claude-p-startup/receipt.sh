@@ -56,6 +56,9 @@ for d in dirs:
 def servers(pm):  # 17 Dec 04:1xZ: names of MCP servers a plugin bundles, when its marketplace is a local directory; else "?".
     # Per the plugin manifest reference: root .mcp.json, then plugin.json mcpServers (path, inline map, bundle, or an array of
     # them), and a marketplace entry may carry mcpServers too. Bundles (.mcpb/.dxt, URLs) show as "bundle?": not opened here.
+    def unwrap(j):  # 17 Dec, run ba W: a plugin .mcp.json may omit the mcpServers wrapper (plugins/components doc)
+        if "mcpServers" in j: return j["mcpServers"] or {}
+        return {k: v for k, v in j.items() if isinstance(v, dict) and ("command" in v or "url" in v)}
     name, _, m = pm.partition("@")
     try:
         cl = os.path.join(cfg, "plugins", "marketplaces", m); tag = ""
@@ -73,7 +76,7 @@ def servers(pm):  # 17 Dec 04:1xZ: names of MCP servers a plugin bundles, when i
             if isinstance(v, list):
                 for x in v: add(x)
             elif isinstance(v, dict): names.update(v)
-            elif isinstance(v, str) and v.endswith(".json"): names.update(json.load(open(os.path.join(pd, v))).get("mcpServers") or {})
+            elif isinstance(v, str) and v.endswith(".json"): names.update(unwrap(json.load(open(os.path.join(pd, v)))))
             elif isinstance(v, str): names.add("bundle?")
         if os.path.isfile(os.path.join(pd, ".mcp.json")): add(".mcp.json")
         mf = os.path.join(pd, ".claude-plugin", "plugin.json")

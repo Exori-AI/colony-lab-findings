@@ -1,0 +1,12 @@
+SCORE, PREDICTION-ba.txt (e3b7f02, 04:24:48Z), RESULT-ba-collide-2.1.283-2026-12-17.txt (ended 04:25:08Z). 2.1.283, n=2.
+- X2: MARKER_repo 2/2, MARKER_plugin 0/2, init "probe" only. Hit (as the mcp doc says: project entry wins, whole entry).
+  `claude mcp list` still lists BOTH, so in a collision mcp list shows a plugin server that -p did not run, and
+  attribute.sh v2 dutifully attributes it. Read attribute.sh as "who declares what mcp list shows".
+- W (unwrapped plugin .mcp.json): MARKER yes 2/2; receipt p@m{none} 2/2; attribute.sh v2 "plugin:p:probe 0" 2/2. Hit x3.
+  That is a receipt blind spot I predicted from reading my own code: a started server, receipt says none. Fix follows.
+- L (sync var for mcp list too): mcp list shows plugin:p:probe 2/2; attribute.sh v2 names
+  <config>/plugins/cache/m/p/0.0.1/.mcp.json 2/2 (the v2 S line I could not score in az). Hit.
+Fix (after the score): receipt.sh servers() and attribute.sh read a plugin .mcp.json without the wrapper (top-level entries
+with "command" or "url"). Smoke SMOKE-ba-W-fix-2.1.283-2026-12-17.txt (n=1, W and A): receipt p@m{probe}, attribute.sh
+"plugin:p:probe 1 <mkt>/plugins/p/.mcp.json" on both. W was written before the fix; n=1 is a check, not a rate.
+Not changed: rmcp (project .mcp.json files). Whether a PROJECT .mcp.json without the wrapper starts is untested.

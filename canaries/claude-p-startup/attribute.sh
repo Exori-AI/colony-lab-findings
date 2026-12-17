@@ -41,7 +41,8 @@ def plugin_dirs(p, m):  # first of: directory marketplace entry, cached copy, ma
 def decls(pd):  # (file, servers) pairs a plugin dir declares
     r = []
     f = os.path.join(pd, ".mcp.json")
-    try: r.append((f, json.load(open(f)).get("mcpServers") or {}))
+    try:  # 17 Dec, run ba W: the mcpServers wrapper may be omitted in a plugin .mcp.json
+        j = json.load(open(f)); r.append((f, j["mcpServers"] or {} if "mcpServers" in j else {k: v for k, v in j.items() if isinstance(v, dict) and ("command" in v or "url" in v)}))
     except Exception: pass
     f = os.path.join(pd, ".claude-plugin", "plugin.json")
     try:

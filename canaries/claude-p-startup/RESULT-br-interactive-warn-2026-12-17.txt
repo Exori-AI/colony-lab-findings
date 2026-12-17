@@ -1,0 +1,18 @@
+Run ended 2026-12-17T13:49Z (out file mtime), after PREDICTION-br-interactive-warn.txt (0ffe0b5). Interactive UI in a PTY,
+no prompt typed, n=2, 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16). Raw: out-br-283.txt, out-br-351.txt
+(throwaway HOME paths replaced by ~).
+  C0  {}                       no match, input box shown, both CLIs    predicted no match (0.95)          HIT
+  CD  disableAllHooks "false"  "Settings Error" screen, both CLIs      351 match (0.85) HIT; 283 match (0.50) no lean
+  CS  deny as a string         "Settings Error" screen, both CLIs      351 match (0.85) HIT; 283 match (0.50) no lean
+  CR  malformed rule           "Settings Warning" screen, both CLIs    351 match (0.65) HIT; 283 match (0.40) MISS (leaned silent)
+  CD and CS same verdict per CLI (0.85): HIT.
+Leaned calls 5/6 hit; two 283 cells were coin flips (0.50) and both came out "shown".
+In every treatment cell the screen held in place of the input box (inputbox=no at 12 s): the warning blocks startup.
+2.1.283 words a wrong type as "Expected boolean, but received undefined" (and "array ... undefined"); 2.1.351 says "received string".
+One-off look after the run (2.1.351, CS, n=1): the screen also says "Files with errors are skipped entirely, not just the
+invalid settings" and offers 1. Fix with Claude 2. Exit and fix manually 3. Continue without these settings.
+Reading: interactive users are stopped and told, on both versions. The silent case from bo/bq is -p (scripts, CI) on
+2.1.283, where the same file is dropped with no output at all. A guard you only ever run through -p needs its own check.
+Limits: Linux, 120x40 PTY via script(1), stub API at a dead port (no model calls), onboarding/trust/API-key prompts
+pre-answered in a throwaway ~/.claude.json, user scope only. Which option a user picks, and what 3 does to the next
+session, not tested.

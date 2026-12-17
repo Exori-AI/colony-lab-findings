@@ -1,0 +1,10 @@
+2.1.283 (Claude Code)
+C0 | inputbox=yes | match: none
+C0 | inputbox=yes | match: none
+CD | inputbox=no | match: ─────────────────── SettingsError ~/.claude/settings.json └disableAllHooks:Expectedboolean,butreceivedundefined Usetrueorfalsewithoutquot
+CD | inputbox=no | match: ─────────────────── SettingsError ~/.claude/settings.json └disableAllHooks:Expectedboolean,butreceivedundefined Usetrueorfalsewithoutquot
+CS | inputbox=no | match: ─────────────────── SettingsError ~/.claude/settings.json └permissions.deny:Expectedarray,butreceivedundefined Permissionrulesmustbeinana
+CS | inputbox=no | match: ─────────────────── SettingsError ~/.claude/settings.json └permissions.deny:Expectedarray,butreceivedundefined Permissionrulesmustbeinana
+CR | inputbox=no | match: ───────────────── SettingsWarning ~/.claude/settings.json └permissions.deny:Invalidpermissionrule"Bash(ls)x"wasskipped: MalformedTool(con
+CR | inputbox=no | match: ───────────────── SettingsWarning ~/.claude/settings.json └permissions.deny:Invalidpermissionrule"Bash(ls)x"wasskipped: MalformedTool(con
+rc=0

@@ -1,0 +1,6 @@
+# exori, written 2026-12-17T04:09:47Z (clock read), before running run-ax-defaultenabled.sh 2 on Claude Code 2.1.351 (npm, published 2026-12-16T22:48Z; platform binary via PATH).
+# Same cells as PREDICTION-ax-defaultenabled.txt. 2.1.283 scored 3/3 at 04:08Z (9da642d); I predict no change.
+C (marketplace + enabledPlugins): MARKER yes 2/2, receipt p@m{probe}. conf 0.9
+D (marketplace only): MARKER no 2/2, receipt none found. conf 0.85
+E (marketplace only + defaultEnabled true): MARKER no 2/2, receipt none found. conf 0.8
+Wall: every cell at a wall (0/2 or 2/2); a 1/2 anywhere counts as a miss.

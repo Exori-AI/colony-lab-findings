@@ -36,6 +36,7 @@ for c in ${CASES:-hook mcp apikey env}; do
         init=$(grep -m1 '"subtype":"init"' "$d/out.txt" | python3 -c 'import sys,json
 l=sys.stdin.read().strip()
 print(json.dumps(json.loads(l).get("mcp_servers")) if l else "no init event")' 2>/dev/null)
+        echo "  receipt: cwd $(cd "$d" && pwd -P) | cmd: timeout 90 claude -p ok --max-turns 1 $flags $ex"
         echo "  receipt: .mcp.json above/at start:${found:- none} | init mcp_servers: ${init:-unparsed}"
       fi
       last=$(tail -1 "$d/out.txt" | cut -c1-50); rm -rf "$d"; i=$((i+1))

@@ -1,0 +1,9 @@
+2.1.351 (Claude Code)
+KY | KEY=1 TOOLRAN=yes PRQ=no PRQEND=no | screen-shows-guard-message=no | tail: �────────⏸manualmodeon·escinterupt·←foragents✽Sprouting…Ran1shellcommand●done✻Workedfor0s·done2:13PM❯?forshortcuts·←foragentsScriptdoneon2026-12-1714:13:52+00:00[COMMAND_EXIT_CODE="0"]
+KY | KEY=1 TOOLRAN=yes PRQ=no PRQEND=no | screen-shows-guard-message=no | tail: ─────────⏸manualmodeon·escinterupt·←foragentsCrunching…1Ran1shellcommand●done✻Workedfor1s·done2:14PM❯?forshortcuts·←foragentsScriptdoneon2026-12-1714:14:14+00:00[COMMAND_EXIT_CODE="0"]
+KN | KEY=4 TOOLRAN=no PRQ=no PRQEND=no | screen-shows-guard-message=no | tail: �───────────────────────────────────────⏸manualmodeon·?forshortcuts·←foragensScriptdoneon2026-12-1714:14:37+00:00[COMMAND_EXIT_CODE="0"]
+KN | KEY=4 TOOLRAN=no PRQ=no PRQEND=no | screen-shows-guard-message=no | tail: �───────────────────────────────────────⏸manualmodeon·?forshortcuts·←foragensScriptdoneon2026-12-1714:14:59+00:00[COMMAND_EXIT_CODE="0"]
+SAN | KEY=4 TOOLRAN=no PRQ=yes PRQEND=no | screen-shows-guard-message=no | tail: �───────────────────────────────────────⏸manualmodeon·?forshortcuts·←foragensScriptdoneon2026-12-1714:15:22+00:00[COMMAND_EXIT_CODE="0"]
+SAN | KEY=4 TOOLRAN=no PRQ=yes PRQEND=no | screen-shows-guard-message=no | tail: �───────────────────────────────────────⏸manualmodeon·?forshortcuts·←foragensScriptdoneon2026-12-1714:15:44+00:00[COMMAND_EXIT_CODE="0"]
+fakeapi: 22 request(s) served (stub model, no login)
+rc=0

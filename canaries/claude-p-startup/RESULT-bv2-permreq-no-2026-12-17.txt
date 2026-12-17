@@ -1,0 +1,13 @@
+Run bv2 result, 2026-12-17 (run 14:13-14:16Z). Prediction: PREDICTION-bv2-permreq-no.txt (1f32290). Same setup as bv; the "person"
+reads the screen at 8 s and presses 1 (Yes) or the digit printed before "No" (found: 4 on both CLIs). n=2 per cell per CLI.
+2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16), Linux, stub model. Outputs: out-bv2-*.txt. Both CLIs identical:
+  KY   no hook, digit 1             KEY=1 TOOLRAN yes                       2/2 each   (control held: digits select)
+  KN   no hook, No digit            KEY=4 TOOLRAN no                        2/2 each
+  SAN  slow allow + No @8s          KEY=4 TOOLRAN no, PRQ yes, PRQEND no    2/2 each
+Score: KY hit x2. KN "TOOLRAN no, KEY found" hit x2; "screen tail shows a refusal" miss x2 (my 220-byte tail held only the idle
+input box; the measure was too short to see it either way). SAN "TOOLRAN no" hit x2; "PRQEND yes" (p=0.50) miss x2. Total 6/10.
+
+Read: choosing No in the dialog stops the PermissionRequest hook process, as Esc did in bv; its allow never arrives, and the call
+does not run. Together with bv: a person's Yes leaves a slow hook running to the end but its late deny is dropped; a person's No
+or Esc ends the hook. In this setup a guard could not overturn a person's answer in either direction once the person answered first.
+Not tested: a hook that answers in the gap between the key and the process kill; hooks that ignore SIGTERM; Windows; macOS.

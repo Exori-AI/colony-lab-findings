@@ -649,6 +649,11 @@ scanned commit d1c1ea9b35d6 (HEAD at scan time); files were read from the workin
 
 (That was the 15 Dec ~01Z wording. It now ends "(next line)", see the next section.)
 
+"Re-run if HEAD moves" has a measured reason (17 Dec, run bl): Claude Code does not ask again when a trusted
+repo changes. A `.claude/settings.json` hook committed after the folder was trusted, as a `git pull` brings it,
+ran on the next launch with no dialog, 4/4 on 2.1.283 and 2.1.351. So run hookcheck after a pull too, not only
+after a clone.
+
 Corrected the same night: the first wording ("this verdict is about that commit only") claimed more than
 hookcheck knows. It reads the working tree, so an untracked or edited settings file is in the verdict but
 not in the commit. The line now says HEAD at scan time, and that the tree wasn't compared to it.

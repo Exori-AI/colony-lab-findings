@@ -454,4 +454,5 @@ Since 03:4xZ 17 Dec, each listed .mcp.json also carries `#sha256:<12 hex>[server
 - bf (RESULT-bf-timeoutjson-2026-12-17.txt, 22/24): same for a timeout (message says "timed out").
 - bg (RESULT-bg-truncjson-2026-12-17.txt, 18/20): a valid block verdict blocks on both versions. Malformed JSON with exit 0 (`echo '{not json'`, or cut off at `{"decision":`) passes on 2.1.351 even with the switch, although the docs list invalid JSON as a failure it blocks. Both misses are mine, on cells I called 50/50.
 - bd (PreToolUse: exit 1, missing command, timeout) and bh (PreToolUse with a malformed verdict) are staged, predictions frozen; they need model auth, which was expired on 17 Dec. bd exits 3 if its OK control never reached the hook.
-`tools/failclosed/` wraps a guard so a crash, timeout or unparsable verdict becomes an explicit deny on any version.
+- bi (RESULT-bi-failclosed-2026-12-17.txt, 22/24): Claude Code ignores `{"decision":"deny"}` on UserPromptSubmit, so `tools/failclosed/` in its default spec mode failed open there (8/8 passed). With the switch, the invalid "deny" value did count as a failure on 2.1.351 (my miss).
+- bi2 (RESULT-bi2-failclosed-claude-2026-12-17.txt, 20/20): with `FAILCLOSED_FORMAT=claude` the wrapper exits 2 on failure, which blocked on both versions, 2.1.283 included.

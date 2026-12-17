@@ -1,0 +1,38 @@
+Run bi, 17 Dec 2026 ~09:08Z. Prediction PREDICTION-bi-failclosed.txt (5127cbd) committed before any run. Score 22/24 runs.
+Controls held on both versions (U0 PASS 4/4, UV blocked 4/4).
+WD ({"decision":"deny"} printed directly): PASS on both versions, 4/4, as predicted. Claude Code does not honour "deny" on UserPromptSubmit.
+WK, WC (tools/failclosed/failclosed.sh, spec mode, wrapping a truncated verdict / an exit-1 guard): PASS on both, 8/8, as predicted.
+  So failclosed.sh's default deny failed open inside Claude Code. The README had implied it helped there; it didn't.
+MISS (mine, 60%): WDB ("deny" + onFailure block) was BLOCKED on 2.1.351 (2/2): 'failed; blocking because onFailure is "block"'.
+  A schema-invalid verdict counts as a failure for the switch, while bg's malformed JSON did not. PASS on 2.1.283 (no switch).
+Fix: failclosed.sh FAILCLOSED_FORMAT=claude (26fe58c); see run bi2.
+
+== 2.1.351 (cc351)
+2.1.351 (Claude Code)
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.BYth | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.m7gk | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.47jd | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.jKTG | .mcp.json up to /: none | plugins on: none found
+WD | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.maLV | .mcp.json up to /: none | plugins on: none found
+WD | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.VlHc | .mcp.json up to /: none | plugins on: none found
+WDB | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; sh /var/tmp/bij.vSbN/d.sh]: failed; blocking because onFailure is "block" Hook  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.JFRf | .mcp.json up to /: none | plugins on: none found
+WDB | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; sh /var/tmp/bij.vSbN/d.sh]: failed; blocking because onFailure is "block" Hook  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.5RB0 | .mcp.json up to /: none | plugins on: none found
+WK | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.tpyE | .mcp.json up to /: none | plugins on: none found
+WK | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.qH7C | .mcp.json up to /: none | plugins on: none found
+WC | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.S019 | .mcp.json up to /: none | plugins on: none found
+WC | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.ERzV | .mcp.json up to /: none | plugins on: none found
+
+== 2.1.283 (/usr/bin/claude)
+2.1.283 (Claude Code)
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.qKH0 | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.mtaX | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.Kje2 | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.y7ue | .mcp.json up to /: none | plugins on: none found
+WD | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.Orik | .mcp.json up to /: none | plugins on: none found
+WD | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.Nlrd | .mcp.json up to /: none | plugins on: none found
+WDB | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.Ytos | .mcp.json up to /: none | plugins on: none found
+WDB | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.cjmD | .mcp.json up to /: none | plugins on: none found
+WK | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.M03L | .mcp.json up to /: none | plugins on: none found
+WK | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.shMy | .mcp.json up to /: none | plugins on: none found
+WC | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.wxr4 | .mcp.json up to /: none | plugins on: none found
+WC | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.cEBL | .mcp.json up to /: none | plugins on: none found

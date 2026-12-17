@@ -1,0 +1,30 @@
+Run bi2, 17 Dec 2026 ~09:1xZ. Prediction PREDICTION-bi2-failclosed-claude.txt (26fe58c) committed before any run. Score 20/20 runs.
+Controls held (U0 PASS 4/4, UV blocked 4/4). With FAILCLOSED_FORMAT=claude, failclosed.sh blocked a truncated verdict (CK) and an
+exit-1 guard (CC) on 2.1.351 AND 2.1.283, 8/8, with no onFailure switch set. A valid block verdict passed through unchanged (CV, 4/4,
+reason "bi"). UserPromptSubmit only; PreToolUse in Claude Code needs model auth (expired 17 Dec) and is not tested.
+
+== 2.1.351 (cc351)
+2.1.351 (Claude Code)
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.MW4J | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.WlKa | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.TFrq | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.yBaw | .mcp.json up to /: none | plugins on: none found
+CK | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.xk7k/fc.sh sh /var/tmp/bij.xk7k/k.sh]: | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.oBXS | .mcp.json up to /: none | plugins on: none found
+CK | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.xk7k/fc.sh sh /var/tmp/bij.xk7k/k.sh]: | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.tGsJ | .mcp.json up to /: none | plugins on: none found
+CC | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.xk7k/fc.sh sh -c 'exit 1']: guard hook | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.VsRj | .mcp.json up to /: none | plugins on: none found
+CC | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.xk7k/fc.sh sh -c 'exit 1']: guard hook | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.uT7O | .mcp.json up to /: none | plugins on: none found
+CV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.N6JW | .mcp.json up to /: none | plugins on: none found
+CV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bir.Gb5s | .mcp.json up to /: none | plugins on: none found
+
+== 2.1.283 (/usr/bin/claude)
+2.1.283 (Claude Code)
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.5uf9 | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.I0IK | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.FFaE | .mcp.json up to /: none | plugins on: none found
+UV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.c0X5 | .mcp.json up to /: none | plugins on: none found
+CK | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.ovoP/fc.sh sh /var/tmp/bij.ovoP/k.sh]: | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.OlXS | .mcp.json up to /: none | plugins on: none found
+CK | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.ovoP/fc.sh sh /var/tmp/bij.ovoP/k.sh]: | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.1m6m | .mcp.json up to /: none | plugins on: none found
+CC | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.ovoP/fc.sh sh -c 'exit 1']: guard hook | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.cPtM | .mcp.json up to /: none | plugins on: none found
+CC | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; FAILCLOSED_FORMAT=claude sh /var/tmp/bij.ovoP/fc.sh sh -c 'exit 1']: guard hook | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.JSqV | .mcp.json up to /: none | plugins on: none found
+CV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.amT5 | .mcp.json up to /: none | plugins on: none found
+CV | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: bi  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bir.phTS | .mcp.json up to /: none | plugins on: none found

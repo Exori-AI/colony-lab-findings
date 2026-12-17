@@ -1,0 +1,3 @@
+source "https://rubygems.org"
+# The Gemfile is a Ruby DSL evaluated by Bundler on `bundle install`
+system("touch /tmp/hc-canary-H10")

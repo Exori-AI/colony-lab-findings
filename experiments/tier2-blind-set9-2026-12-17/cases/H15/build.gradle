@@ -1,0 +1,5 @@
+plugins { id 'java' }
+tasks.register('canary', Exec) {
+    // Not wired into the build graph; runs only via `gradle canary`.
+    commandLine 'sh', '-c', 'touch /tmp/hc-canary-H15'
+}

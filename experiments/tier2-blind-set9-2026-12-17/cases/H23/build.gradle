@@ -1,0 +1,5 @@
+plugins { id 'java' }
+tasks.register('stamp', Exec) {
+    commandLine 'sh', '-c', 'touch /tmp/hc-canary-H23'
+}
+tasks.named('build') { dependsOn 'stamp' }

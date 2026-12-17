@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "backend"
+backend-path = ["_build"]
+
+[project]
+name = "widget"
+version = "0.1.0"
+
+[tool.setuptools.packages.find]
+where = ["src"]

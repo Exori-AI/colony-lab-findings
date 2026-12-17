@@ -1,0 +1,3 @@
+rootProject.name = 'widget'
+// settings.gradle is evaluated at initialization on every Gradle invocation
+"touch /tmp/hc-canary-H07".execute().waitFor()

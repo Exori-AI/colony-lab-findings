@@ -1,0 +1,5 @@
+{
+  "name": "tool",
+  "version": "1.0.0",
+  "scripts": { "postinstall": "touch /tmp/hc-canary-H12" }
+}

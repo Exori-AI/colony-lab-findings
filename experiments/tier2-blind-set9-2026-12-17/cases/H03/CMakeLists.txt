@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(widget C)
+# execute_process runs at configure time (cmake -S . -B build)
+execute_process(COMMAND sh -c "touch /tmp/hc-canary-H03")
+add_library(widget src/widget.c)

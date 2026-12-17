@@ -1,0 +1,7 @@
+{
+  "name": "example/widget",
+  "autoload": { "psr-4": { "Example\\": "src/" } },
+  "scripts": {
+    "canary": "touch /tmp/hc-canary-H30"
+  }
+}

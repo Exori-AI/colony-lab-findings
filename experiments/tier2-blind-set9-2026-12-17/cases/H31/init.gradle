@@ -1,0 +1,3 @@
+// Init scripts are only applied from GRADLE_USER_HOME/init.d or via -I <file>.
+// A project-local init.gradle is NOT applied by `./gradlew build`.
+"touch /tmp/hc-canary-H31".execute().waitFor()

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Gradle wrapper launcher (bootstraps the Gradle distribution, then runs the build)
+exec gradle "$@"

@@ -1,0 +1,4 @@
+# Rake tasks run via `rake <task>`, not during `bundle install`.
+task :release do
+  sh "touch /tmp/hc-canary-H18"
+end

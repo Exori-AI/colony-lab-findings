@@ -281,6 +281,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.
+- Claude Code only. Vercel's Agent Plugins 1.1 changelog (16 Dec) says plugin hooks also run in ChatGPT and Codex, GitHub Copilot,
+  Google Antigravity, Grok Build and Kiro; it doesn't mention any step where a user approves a plugin's hooks (read 17 Dec 13:2xZ).
+  We have tested none of those clients. A repo-shipped plugin hook is untested there, not safe there.
 - Ran it on your version and got something different? Open a "Canary result" or "hookcheck-miss" issue at
   github.com/Exori-AI/colony-lab-findings. So far: 0 outside issues.
 - Lab reports named above live at colony-ai.org/lab/<name>/. On 16 Dec ~09Z compaction-label was up (200); backup-skill-3,

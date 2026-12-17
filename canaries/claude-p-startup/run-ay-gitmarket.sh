@@ -8,6 +8,7 @@
 # K (added 04:35Z): as S, plus --strict-mcp-config. Q (added 04:35Z): as S, plus --setting-sources user.
 # D (added 04:36Z): DIRECTORY marketplace (as C) + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 + --strict-mcp-config.
 # B (added 04:49:03Z): as S, plus --bare.
+# P (added 04:53:48Z): as K (strict + sync), then MARKER removed and a 2nd plain launch (no flag, no sync var), same repo and config dir.
 # Also prints whether the config dir holds a clone of the marketplace afterwards. See PREDICTION-ay-gitmarket.txt.
 # Harmless: the server command is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell. All cells trusted. 17 Dec 2026.
 set -u
@@ -25,10 +26,10 @@ cell() {  # $1 = C|G|S
   if [ "$1" = C ] || [ "$1" = D ]; then src=$(printf '{"source":"directory","path":"%s"}' "$m"); else src=$(printf '{"source":"git","url":"file://%s/m.git"}' "$g"); fi
   printf '{"extraKnownMarketplaces":{"m":{"source":%s}},"enabledPlugins":{"p@m":true}}' "$src" > "$d/.claude/settings.json"
   [ "$1" != U ] && for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
-  sync=""; case $1 in S|U|K|Q|D|B) sync=1;; esac
-  fl=""; case $1 in K|D) fl="--strict-mcp-config";; esac; [ "$1" = Q ] && fl="--setting-sources user"; [ "$1" = B ] && fl="--bare"
+  sync=""; case $1 in S|U|K|Q|D|B|P) sync=1;; esac
+  fl=""; case $1 in K|D|P) fl="--strict-mcp-config";; esac; [ "$1" = Q ] && fl="--setting-sources user"; [ "$1" = B ] && fl="--bare"
   (cd "$d" && CLAUDE_CODE_SYNC_PLUGIN_INSTALL=$sync timeout 120 claude -p ok --max-turns 1 $fl) </dev/null > "$h/out.txt" 2>&1
-  if [ "$1" = R ]; then rm -f "$r/MARKER"; (cd "$d" && timeout 120 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1; fi  # R: G, then a 2nd plain launch, same config dir
+  if [ "$1" = R ] || [ "$1" = P ]; then rm -f "$r/MARKER"; (cd "$d" && timeout 120 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1; fi  # R: G, then a 2nd plain launch, same config dir
   mk=no; [ -e "$r/MARKER" ] && mk=yes
   cl=no; find "$CLAUDE_CONFIG_DIR" -path '*marketplace*' -name marketplace.json 2>/dev/null | grep -q . && cl=yes
   ca=no; [ -d "$CLAUDE_CONFIG_DIR/plugins/cache/m/p" ] && ca=yes

@@ -1,0 +1,5 @@
+PREDICTION, written 04:53:48Z 2026-12-17 before running. run-ay cell P: as K (--strict-mcp-config + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1, which on
+2.1.351 holds the server but leaves the marketplace cloned and the plugin cached), then a 2nd plain launch in the same repo and
+config dir with no flag and no sync var. Question: does the cache the strict run left make the plain launch start the server?
+n=2 on 2.1.351. Wall ALL (MARKER yes 2/2), 0.55. Reason: plugin enabled in repo settings and present in plugins/cache. Against:
+run-ay R (G then a plain 2nd launch) was 0/2, but I don't know whether G left a cache. Reported MARKER is from the 2nd launch only.

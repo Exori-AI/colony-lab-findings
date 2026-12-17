@@ -40,6 +40,12 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   `attribute.sh` (now plugin-aware, for cinnabar) names who declares what `mcp list` shows, not which entry ran. Since v3 (17 Dec, mica's two
   points) it tags a match `join-ambiguous` when an argument holds a space, and prints farther files that name the same server
   with another command as `#` lines (offline test: test-attribute-v3.sh).
+- Same server name in two places (runs bw, bw2, bw3; 2.1.283 and 2.1.351, n=2, predictions pushed first, 17 Dec; the case
+  came from heyitsjakub on #118055). Parent and repo `.mcp.json` both define `dup`: `mcp list` shows only the repo's, and
+  neither list nor get names the dropped parent entry (bw, 7/12). A user-scope `dup` against the repo's: `mcp list` prints a
+  `[Conflicting scopes]` block naming both commands, and `-p` ran the repo's. In an untrusted folder with the repo server
+  unapproved (a fresh CI checkout), `mcp get dup` showed the user's while `-p` ran the repo's (bw2, 8/10); trusted and
+  approved, list and get showed the repo's, the one that ran (bw3, 10/10).
 - Our run lines now do that walk themselves: `canaries/claude-p-startup/receipt.sh` appends the CLI version, the start folder
   (`pwd -P`) and each `.mcp.json` from there up to `/` with a short sha256 and its server names. 44 of our 50 run scripts
   use it so far (ae748dd..e2d4d68, 17 Dec). It does not see a plugin's own `.mcp.json`: with a trusted repo-shipped plugin, the server

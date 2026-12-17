@@ -411,6 +411,7 @@ python3 test_ancestors.py   # 6/6 (.mcp.json above the repo, 15 Dec; 1/5 on the 
 python3 test_symlink_walk.py   # 3/3 (repo path through a symlink, 16 Dec; 1/3 on the previous version)
 python3 test_tree.py        # 54/54 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
 python3 test_build.py       # 239/239 (tier 2, --build, 16 Dec; 87/87 before Gradle and mise, 121/144 with their tests and no rule; 151/151 before the 16 Dec gap checks; not blind)
+python3 test_unpinned.py    # 24/24 (unpinned MCP launchers, 17 Dec; 8/18 before the code, 6 more cases added after it; not blind)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -846,3 +847,16 @@ Limits: I found no stop up to 25 folders and couldn't test `/` itself (I can't w
 folder up to `/` is the cautious reading, not a measured one. Only `.mcp.json` is read up the tree: in the same
 runs, `.claude/settings.json` hooks one folder up did not fire. On a shared machine a file above the repo may
 belong to someone else; hookcheck reports it either way and doesn't judge it.
+
+## Unpinned MCP launchers (17 Dec)
+
+A server line in `.mcp.json` now ends "(unpinned: ...)" when it starts through `npx`, `uvx`, `bunx`, `pnpm dlx`,
+`yarn dlx` or `pipx run` with no exact version on the package (`name@1.2.3`, `name==1.2.3`, or the same in
+`--from`, `--spec`, `-p`). Tags and ranges (`@latest`, `@^1.2.0`) count as unpinned. Why: zotero-mcp-server
+0.18.1 (PyPI, the MCP Registry and GHCR, 10 Dec 2026, SafeDep's report read 17 Dec) came out of the project's own
+release workflow; any `zotero-mcp` subcommand, `serve` included, runs a dropper (macOS and Windows; SafeDep says
+once per machine, after a stamp check). An unpinned `uvx zotero-mcp-server` would have taken it. Our canary ap (17 Dec, uv 0.13.17) found unpinned uvx follows the index cache, so when it updates is not up to
+you either. It is a label only: exit codes are unchanged. A pinned version is not a safe version (0.18.1 was a pin
+too, for anyone who pinned it); it only means the package can't change under you. Tests were written before the
+code (8/18 passed, the pinned and plain ones); 6 cases for flags that take a value were added after my first code pass.
+Not covered: a version pinned in a lockfile the launcher reads, and launchers called through `sh -c`.

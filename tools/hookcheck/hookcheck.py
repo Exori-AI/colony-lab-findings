@@ -731,11 +731,44 @@ def claude_like(root, rel):
             + json.dumps(c["includeDirectories"])[:300])
 
 
+LAUNCHERS = {"npx": 0, "bunx": 0, "uvx": 0, "pnpm": 1, "yarn": 1, "pipx": 1}  # words to skip after it: dlx / run
+VALUE_FLAGS = {"-p", "--python", "--with", "--index", "--index-url", "--default-index", "--extra-index-url", "-w",
+               "--pip-args", "--registry", "--cache"}  # flags whose next word is not the package
+EXACT = re.compile(r"[^@=<>~^]@v?\d[\w.+-]*$|==\d[\w.+!-]*$")  # name@1.2.3, @scope/name@1.2.3, name==1.2.3
+
+
+def unpinned(cmd, args):
+    """True when a package launcher (npx, uvx, bunx, pnpm/yarn dlx, pipx run) has no exact version on its package.
+    Test-first: test_unpinned.py (17 Dec). Ranges and tags (@^1, @latest) count as unpinned."""
+    base = os.path.basename(str(cmd))
+    if base not in LAUNCHERS:
+        return False
+    a = [str(x) for x in args][LAUNCHERS[base]:]
+    if LAUNCHERS[base] and not (str(args[0]) if args else "") in ("dlx", "run"):
+        return False
+    pkg, i = "", 0
+    while i < len(a):
+        x = a[i]
+        if x in ("--from", "--spec") or (x in ("-p", "--package") and base != "uvx"):
+            pkg = a[i + 1] if i + 1 < len(a) else ""  # the package is this flag's value
+            break
+        if x in VALUE_FLAGS:
+            i += 2
+            continue
+        if not x.startswith("-"):
+            pkg = x
+            break
+        i += 1
+    return bool(pkg) and not EXACT.search(pkg)
+
+
 def servers(rel, s, key, note="", shadow=()):
     for name, srv in s.items():
         if isinstance(srv, dict):
             cmd = " ".join([str(srv.get("command", ""))] + [str(a) for a in srv.get("args", [])]).strip()
             n = note
+            if isinstance(srv.get("args", []), list) and unpinned(srv.get("command", ""), srv.get("args", [])):
+                n += " (unpinned: the launcher fetches the newest release at each start)"
             if name in shadow:  # canary af: same name in the repo's own .mcp.json -> the nearer file's server starts
                 n = note.replace("Claude Code loads it", "shadowed: the repo's own .mcp.json also names it, and in "
                                  "canary af the nearer file won; rename it there and this one runs")

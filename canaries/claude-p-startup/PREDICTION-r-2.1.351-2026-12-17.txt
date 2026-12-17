@@ -1,0 +1,5 @@
+Prediction (frozen 2026-12-17T05:53:14Z, before any 2.1.351 run of run-r-mcpabove.sh; 2 of each cell):
+wall: mixed
+Claude Code 2.1.351 (16 Dec 2026) still starts a .mcp.json in the folder ABOVE the git repo you start in: S1 marker yes 2/2, S2 control no 2/2.
+Why it might differ: nothing in the 2.1.347-2.1.351 CHANGELOG names parent-folder .mcp.json, so I expect no change.
+If S1 gives 0/2, the parent-folder finding no longer holds on current Claude Code.

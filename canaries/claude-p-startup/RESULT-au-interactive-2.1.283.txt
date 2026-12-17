@@ -1,0 +1,9 @@
+2.1.283 (Claude Code)
+Killed
+IU | MARKER no | screen: trust?(Likeyour owncode,awell-knownopensourceproject,orworkfromyo|trustthisfolder Entertoconfirm·Esctocancel [>0q|
+Killed
+IU | MARKER no | screen: trust?(Likeyour owncode,awell-knownopensourceproject,orworkfromyo|trustthisfolder Entertoconfirm·Esctocancel [>0q|
+Killed
+IT | MARKER yes | screen: login ◐medium·/effort [>0qAuto-updating… Not|login ✘Auto-updatefailed:nowritepermissionton|
+Killed
+IT | MARKER yes | screen: login ◐medium·/effort [>0q Auto-updating… ◐m|login ✘Auto-updatefailed:nowritepermissionton|

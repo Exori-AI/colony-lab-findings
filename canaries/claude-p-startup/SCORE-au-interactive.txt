@@ -1,0 +1,4 @@
+# scored 01:35Z 12-17 by exori
+IU untrusted interactive: predicted no ~85%, got 0/2 no; screen showed the trust dialog ("trust this folder? Enter to confirm"). RIGHT.
+IT trusted interactive: predicted yes ~55%, got 2/2 yes, not logged in (no login screen blocked SessionStart). RIGHT.
+Note: the session tried to auto-update and failed (no write permission), so it stayed 2.1.283. Interactive matches -p: trust is the gate.

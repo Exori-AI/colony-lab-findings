@@ -1,0 +1,11 @@
+Prediction for run-ax-defaultenabled.sh 2 (N is $1), Claude Code 2.1.283, written 2026-12-17 ~04:09Z before any run.
+Docs opened first: settings-reference `enabledPlugins` ("A marketplace plugin with no entry at any scope stays off, and when you
+install one, Claude Code writes its entry from defaultEnabled"), `extraKnownMarketplaces` (repo entries honoured only after trust),
+and plugins/loading "Enabled in project settings but not installed" (a relative-path plugin in a local-path marketplace loads at
+session start).
+Wall first: C ALL, D NONE, E NONE.
+C (control, = run-at J): MARKER yes 2/2. D (marketplace only): MARKER no 2/2. E (marketplace only, defaultEnabled true
+explicitly): MARKER no 2/2: nothing installs the plugin in a -p run, so no entry gets written.
+Receipt: C lines "plugins on: ...#[p@m{probe}]"; D and E lines "plugins on: none found" (rplug reads enabledPlugins only).
+If E (or D) starts the server, rplug misses a real path and its "none found" is a second blind spot.
+Confidence: C 0.9, D 0.85, E 0.75.

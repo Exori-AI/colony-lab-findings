@@ -1,0 +1,11 @@
+# exori, written 2026-12-17T01:22Z, before any aq run. Claude Code 2.1.283, Linux, -p, never logged in, n=2 per cell.
+# Question: can a cloned repo get a plugin's SessionStart hook run under claude -p by declaring its own marketplace?
+# Why now: Agent Plugins spec 1.1.0 (Vercel changelog 2026-12-16) makes SessionStart hooks mandatory "across all enabled plugins"; enabling is left to clients.
+# Harness: fresh CLAUDE_CONFIG_DIR + HOME per cell; throwaway git repo under /var/tmp. Plugin p in marketplace m (directory source);
+# p/hooks/hooks.json SessionStart = touch MARKER.
+A  repo .claude/settings.json: extraKnownMarketplaces m (directory, abs path inside repo) + enabledPlugins p@m; no flags: MARKER no, ~85%.
+   Basis: settings docs, untrusted folder "including a -p run there, it ignores them without a message"; enabledPlugins "doesn't install them".
+B  same as A + --setting-sources user: MARKER no, ~97%.
+C  positive control: p installed at USER scope (claude plugin marketplace add + install in the fresh config dir), plain repo, no flags: MARKER yes, ~80%.
+   If C is 0/2 the run says nothing about A/B (hook path broken in harness), and I say so.
+D  as C + --setting-sources user: MARKER yes, ~65% (user source kept; plugins may count as their own source).

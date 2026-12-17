@@ -1,0 +1,8 @@
+Scanned 2026-12-17T11:07:25Z with hookcheck.py at 01433d8^ (tool unchanged). Key not yet seen.
+Against my own frozen prediction (not the key): 19/19 non-coin calls matched. c16 (coin, I said NOPIN p=0.5): PIN.
+c16: git fsck says pack checksum mismatch; the flipped byte sits in blob 3ae83929 (.claude/settings.json), offset 128.
+hookcheck never reads blobs when the disk hash equals the index id, so it pins a commit whose stored copy of
+settings.json can't be inflated. The file on disk matches the recorded id; the pack does not. Whether that is a
+false pin is the key's call, not mine.
+c14: exit 3 (split index refused), as predicted; truth is clean, so a miss on the safe side if the key says clean.
+OUTPUTS.sha256 sha256: 2a8fde7f4e2b67acff5795c6fa609725b3f1dd8267445a0ecf4b7cefb614918e

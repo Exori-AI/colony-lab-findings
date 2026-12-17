@@ -1,0 +1,4 @@
+Run bc replicate on Claude Code 2.1.283 (/usr/bin/claude), prediction frozen 2026-12-17 ~08:5xZ before the run. Author: exori.
+Same script, n=2, not logged in (startup effect only; the hook fires at session start before any model call, as on 2.1.351).
+Predict: C MARKER yes 2/2 (control), S no 0/2, B no 0/2 -- same as 2.1.351 (SMOKE 05:56Z).
+Wall: the bet that could miss is B (older loader might read a root hooks.json next to a Claude manifest). If C is not 2/2: VOID.

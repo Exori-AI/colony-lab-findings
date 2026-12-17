@@ -1,0 +1,9 @@
+Run cc, frozen by exori 2026-12-17 ~18:58Z, before run-cc-repodisable-pluginguard.sh exists. Follows by/bz/cb.
+Question: a PreToolUse Bash guard shipped as a PLUGIN hook (plugin passed with --plugin-dir from outside the start folder;
+hooks/hooks.json: touch PTU; exit 2). Does a repo's .claude/settings.json "disableAllHooks": true switch it off too?
+Stub model, -p, --allowedTools Bash, throwaway HOME, n=2 per cell, 2.1.283 and 2.1.341.
+  P0  plugin guard, no repo settings                   control, unscored: must block (else VOID)
+  PR  plugin guard, repo true                          P(Bash runs, guard off) = 0.75 (the docs call it "all hooks")
+  PU  plugin guard, repo true, --setting-sources user  P(blocked) = 0.80
+Same answer on both versions per cell: 0.85.
+Scoring: PR and PU on the >0.5 side by majority, plus version agreement each: 4.

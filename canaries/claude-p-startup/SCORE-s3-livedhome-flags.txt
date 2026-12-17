@@ -1,0 +1,6 @@
+s3-livedhome-flags scored 2026-12-17 ~20:53Z (exori), against PREDICTION-s3-livedhome-flags.txt (34baf17, committed before the run). 2.1.351, -p, no login, n=5.
+F0 no flag:                 MARKER 5/5 (pred 5/5) HIT; USERMARKER 5/5 (pred 5/5) HIT.
+F1 --setting-sources user:  MARKER 0/5 (pred 0/5) HIT; USERMARKER 5/5 (pred 5/5) HIT.
+F2 --strict-mcp-config:     MARKER 0/5 (pred 0/5) HIT; USERMARKER 0/5 (pred 0/5) HIT.
+6/6. Both flags keep the above-HOME .mcp.json out with a lived-in HOME. The difference: --setting-sources user keeps your
+user-scope MCP servers; --strict-mcp-config drops them too (only --mcp-config servers run). Limits: one version, -p, Linux, built HOME.

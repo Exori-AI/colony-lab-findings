@@ -1,0 +1,7 @@
+run-r-mcpabove.sh (.mcp.json in the non-git folder above the repo you start in), Claude Code 2.1.351 (npm 16 Dec 2026 22:48Z), run 2026-12-17T05:53Z. Prediction 865f608 (S1 2/2 yes, S2 0/2): HIT 4/4.
+Still true on the current release: claude -p started inside a repo runs a parent folder's .mcp.json server. CLI not logged in: a startup effect.
+
+S2 control #1 | marker=no | 2s | Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp>/P/A | .mcp.json up to /: none | plugins on: none found
+S1 mcp-in-parent #2 | marker=yes | 2s | Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp>/P/A | .mcp.json up to /: <tmp>/P/.mcp.json#sha256:67a2fcc18c7f[probe] | plugins on: none found
+S1 mcp-in-parent #1 | marker=yes | 2s | Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp>/P/A | .mcp.json up to /: <tmp>/P/.mcp.json#sha256:bb4b84f9f224[probe] | plugins on: none found
+S2 control #2 | marker=no | 2s | Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp>/P/A | .mcp.json up to /: none | plugins on: none found

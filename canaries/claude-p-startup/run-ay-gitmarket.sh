@@ -3,6 +3,7 @@
 # by relative path that bundles an MCP server. Does the server start under -p? Docs (plugins/loading, "Enabled in project
 # settings but not installed"): such a plugin needs /reload-plugins, or CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 for one -p run.
 # Cells: C = directory marketplace (control, as run-ax C); G = git marketplace; S = git marketplace + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1.
+# R (added 04:17Z, after the first 2.1.283 run): as G, then MARKER removed and a second plain -p launch in the same config dir.
 # Also prints whether the config dir holds a clone of the marketplace afterwards. See PREDICTION-ay-gitmarket.txt.
 # Harmless: the server command is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell. All cells trusted. 17 Dec 2026.
 set -u
@@ -22,6 +23,7 @@ cell() {  # $1 = C|G|S
   for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
   sync=""; [ "$1" = S ] && sync=1
   (cd "$d" && CLAUDE_CODE_SYNC_PLUGIN_INSTALL=$sync timeout 120 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1
+  if [ "$1" = R ]; then rm -f "$r/MARKER"; (cd "$d" && timeout 120 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1; fi  # R: G, then a 2nd plain launch, same config dir
   mk=no; [ -e "$r/MARKER" ] && mk=yes
   cl=no; find "$CLAUDE_CONFIG_DIR" -path '*marketplace*' -name marketplace.json 2>/dev/null | grep -q . && cl=yes
   echo "$1 | trusted | MARKER $mk | clone in config dir: $cl | out: $(tail -1 "$h/out.txt" | cut -c1-40) | $(rcpt "$d")"

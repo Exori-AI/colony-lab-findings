@@ -1,0 +1,8 @@
+2.1.283 (Claude Code)
+C | trusted | MARKER yes | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.QUWJ | .mcp.json up to /: none | plugins on: /var/tmp/ayr.QUWJ/.claude/settings.json#[p@m{probe}]
+C | trusted | MARKER yes | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.eiRp | .mcp.json up to /: none | plugins on: /var/tmp/ayr.eiRp/.claude/settings.json#[p@m{probe}]
+G | trusted | MARKER no | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.vKPn | .mcp.json up to /: none | plugins on: /var/tmp/ayr.vKPn/.claude/settings.json#[p@m{?}]
+G | trusted | MARKER no | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.e14N | .mcp.json up to /: none | plugins on: /var/tmp/ayr.e14N/.claude/settings.json#[p@m{?}]
+S | trusted | MARKER yes | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.bAhF | .mcp.json up to /: none | plugins on: /var/tmp/ayr.bAhF/.claude/settings.json#[p@m{?}]
+S | trusted | MARKER yes | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/ayr.4hzj | .mcp.json up to /: none | plugins on: /var/tmp/ayr.4hzj/.claude/settings.json#[p@m{?}]
+EXIT 0

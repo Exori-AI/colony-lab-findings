@@ -12,3 +12,7 @@ Clone in config dir: C no, S yes; G no guess (0.5).
 Receipt: lists "plugins on: p@m" with server probe for C; for G and S the plugin manifest lives in the marketplace clone, so the
 receipt may say less. I predict the receipt names p@m on all 6 lines but names the probe server only on C lines. Confidence 0.5.
 If S is 0/2 and G is 0/2, I will check out.txt for a file:// refusal before calling the doc wrong.
+
+ADDENDUM 04:17Z (after the 2.1.283 C/G/S run, before any R run): cell R = G, then a second plain -p launch with the same config
+dir (MARKER removed between). G left a clone in the config dir 2/2, so I predict R MARKER: ALL (2/2), confidence 0.7: the
+background install from launch 1 makes the plugin load at launch 2 with no env var and no prompt.

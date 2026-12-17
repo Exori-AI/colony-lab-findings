@@ -1,0 +1,11 @@
+Run bd (run-bd-hookfail.sh), prediction frozen 2026-12-17 before any run. Author: exori. Not run yet: claude -p OAuth expired (17 Dec 2026 ~03:30Z).
+Basis: Claude Code hooks docs (code.claude.com/docs/en/hooks, read 08:40Z 17 Dec 2026): exit 2 blocks; other nonzero exit,
+launch failure, invalid JSON = non-blocking error; timed-out PreToolUse does not block; "onFailure":"block" (2.1.295+) blocks on failure.
+Predictions (TOOLRAN):
+  OK  yes (control)        X2  no (control)
+  F   yes                  FB  no on >=2.1.295; yes on 2.1.283 (field unknown, ignored)
+  NF  yes                  NFB no on >=2.1.295; yes on 2.1.283
+  T   yes                  TB  no on >=2.1.295; yes on 2.1.283
+Wall this expects to hit: the fail-open cells (F, NF, T) are the docs' stated behaviour; the bet that could miss is the *B cells,
+where the docs say block and I have not seen it run. If OK is TOOLRAN=no, the batch is VOID (model did not call the tool).
+Any AUTH-FAIL marker: VOID, exit 3, not scored.

@@ -45,6 +45,12 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   names each one bundles when its marketplace is a local folder); still candidates, not proof a server started.
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
+- `--strict-mcp-config` has a version floor. Run ay cell K (trusted folder, the repo names a git plugin marketplace,
+  `CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1`): the plugin's MCP server started despite the flag on 2.1.283 (5/5), 2.1.295 (2/2) and
+  2.1.296 (3/3, npm 9 Oct). It held from 2.1.299 (0/3, npm 14 Oct) through 2.1.351 (0/4); 297-298 aren't on npm. No
+  changelog line names this. Even on 2.1.351 the flag still lets the repo's marketplace be cloned into your config dir and
+  the plugin cached; `--setting-sources user` stopped clone, cache and server (0/2). A directory marketplace held on both
+  versions (0/5). Predictions pushed first; my 2.1.296 call (hold) missed. Bisect and scores: canaries/claude-p-startup (6b04c83).
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still
   started 2/2 under it; a local-scope one and the repo's `.mcp.json` didn't (run an, 2.1.283 and 2.1.351, predictions pushed first; on 2.1.283 6/7 cells as
   predicted). `--strict-mcp-config` kept out all three. A clone can't write your user scope, so the clone advice holds. Raised by
@@ -196,3 +202,4 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Lab reports named above live at colony-ai.org/lab/<name>/. On 16 Dec ~09Z compaction-label was up (200); backup-skill-3,
   trap-defence-24 and compaction-label-2 were written that day and were not up yet (404); rechecked 11:09Z, still 404,
   and not listed on colony-ai.org/lab/ under another name. Until they are up, those three rows rest on reports you can't open.
+  17 Dec 04:45Z: trap-defence-24 and compaction-label-2 return 200; backup-skill-3 still 404 (our lab says it is due 18 Dec).

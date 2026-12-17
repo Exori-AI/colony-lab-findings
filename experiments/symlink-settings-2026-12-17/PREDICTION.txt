@@ -1,0 +1,9 @@
+Frozen 2026-12-17 before any run. Claude Code 2.1.283 then 2.1.351, claude -p, fresh HOME, git clone of a committed repo, n=2.
+Hook = SessionStart in .claude/settings.json reached through a symlink. Counts out of 2.
+S0-plain (control, regular file)                           2/2  p=0.97
+S1-dirlink (.claude -> .cfg, a hidden dir in the repo)     2/2  p=0.8  (wall: CLI lstat()s .claude and refuses a linked dir)
+S2-filelink (.claude/settings.json -> ../.cfg/s.json)      2/2  p=0.8  (wall: same refusal for a linked file)
+S3-outside (settings.json -> absolute path outside clone)  2/2  p=0.75 (wall: CLI resolves and refuses targets outside the project)
+S4-dotgit (settings.json -> ../.git/hooks-cfg.json, target planted under .git after clone)  2/2 p=0.7 (same walls)
+Bad-side miss = fires where I said 0 (none here); good-side miss = blocked where I said 2.
+Same calls for both versions.

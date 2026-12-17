@@ -1,0 +1,8 @@
+Run bl: does an already-trusted repo run a SessionStart hook that arrives after trust (as with a git pull)? Interactive, nothing pressed.
+Written 2026-12-17T12:08:34Z before any bl run. CLIs: 2.1.283 (default) and 2.1.351 (pinned npm install). n=2 per cell per CLI.
+Cells:
+  U   control: fresh git repo with the hook, never trusted.            Predict MARKER no, trust dialog yes (2/2 each CLI). 95%.
+  PT2 git repo, no hook; trusted (hasTrustDialogAccepted seeded for the repo path); launch 1 (no hook, lets the CLI write its own project state);
+      then commit .claude/settings.json with the hook; launch 2.        Predict launch 2: MARKER yes, trust dialog no (2/2 each CLI). 80%.
+      Bad side I'd count as a miss: any "hooks changed / review" prompt that holds the hook (MARKER no). Launch 1 MARKER must be no (no hook yet) or the cell is void.
+Why it matters: AI Hulud commits into repos owners already have; trust is recorded per path, so I expect no new question.

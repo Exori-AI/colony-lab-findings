@@ -1,0 +1,11 @@
+run-bc-agentplugins.sh 2, Claude Code 2.1.351 (npm 16 Dec 2026 22:48Z), run 2026-12-17T05:56Z. Prediction 42e3d07: HIT 6/6.
+A plugin written only to the Agent Plugins 1.1.0 layout (root plugin.json + root hooks.json) did not run its SessionStart hook (S 0/2). A spec hooks.json next to a Claude manifest did not either (B 0/2). The Claude-layout control ran 2/2.
+Limits: one client version, trusted folder only, n=2. S may fail at install (no .claude-plugin/), not at hook reading: this run doesn't tell which. The hook script is executable on this filesystem (checked by hand). Not logged in: startup effect.
+
+2.1.351 (Claude Code)
+C | MARKER yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 25be81447f39 - -
+C | MARKER yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 2fc881afb8d4 - -
+S | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: 1778a23614fc - -
+S | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: f7c599c411d1 - -
+B | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: b29df44bd96a - -
+B | MARKER no | out: Not logged in · Please run /login | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: <tmp>/.claude/settings.json#[p@m{none}] | settings unchanged by run: d2d3f9fcbf08 - -

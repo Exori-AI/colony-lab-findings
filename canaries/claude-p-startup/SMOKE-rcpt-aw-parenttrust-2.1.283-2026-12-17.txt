@@ -1,0 +1,7 @@
+SMOKE (unscored, n=1 per cell; aw runs each cell once by design) of run-aw-parenttrust.sh with the receipt added, 2.1.283, 2026-12-17 04:10:28-04:11:13Z. Tmp paths -> <d>. Markers match the earlier results for this script.
+2.1.283 (Claude Code)
+Killed
+PN | MARKER no | trust dialog yes | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+Killed
+PP | MARKER yes | trust dialog no | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+EXIT 0

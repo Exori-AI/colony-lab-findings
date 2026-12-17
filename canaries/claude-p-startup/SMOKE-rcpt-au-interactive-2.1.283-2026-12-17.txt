@@ -1,0 +1,7 @@
+SMOKE (unscored, n=1 per cell; aw runs each cell once by design) of run-au-interactive.sh with the receipt added, 2.1.283, 2026-12-17 04:10:28-04:11:13Z. Tmp paths -> <d>. Markers match the earlier results for this script.
+2.1.283 (Claude Code)
+Killed
+IU | MARKER no | screen: trust?(Likeyour owncode,awell-knownopensourceproject,orworkfromyo|trustthisfolder Entertoconfirm·Esctocancel [>0q| | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>#[p@m{none}]
+Killed
+IT | MARKER yes | screen: login ◐medium·/effort [>0q Auto-updating… ◐m|login ✘Auto-updatefailed:nowritepermissionton| | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: <d>#[p@m{none}]
+EXIT 0

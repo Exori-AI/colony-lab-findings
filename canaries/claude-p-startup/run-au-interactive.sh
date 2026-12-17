@@ -2,6 +2,7 @@
 # Run au: run ar's repo-shipped plugin, but an interactive session (pty via script(1)), nothing pressed, 20s. See PREDICTION-au-interactive.txt.
 # Harmless: the only hook is `touch MARKER`. Fresh CLAUDE_CONFIG_DIR and HOME per cell.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 N=${1:-2}; W=${WORK:-/var/tmp}
 claude --version
 cell() {  # $1 = IU|IT
@@ -16,7 +17,7 @@ cell() {  # $1 = IU|IT
   (cd "$d" && TERM=xterm-256color timeout -s KILL 20 script -qfc "claude" "$h/screen.raw") </dev/null >/dev/null 2>&1
   m=no; [ -e "$r/MARKER" ] && m=yes
   s=$(sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g; s/\x1b[]()][^\x07]*\x07\{0,1\}//g' "$h/screen.raw" | tr -s ' \r\n' ' ' | grep -o -i -E 'trust[^.]{0,60}|log ?in[^.]{0,40}|select login[^.]{0,40}' | head -3 | tr '\n' '|')
-  echo "$1 | MARKER $m | screen: ${s:-<no trust/login text>}"
+  echo "$1 | MARKER $m | screen: ${s:-<no trust/login text>} | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-IU IT}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

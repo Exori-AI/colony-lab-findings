@@ -1,0 +1,15 @@
+SMOKE (unscored, n=1 per cell; aw runs each cell once by design) of run-fsmonitor-trace.sh with the receipt added, 2.1.283, 2026-12-17 04:10:28-04:11:13Z. Tmp paths -> <d>. Markers match the earlier results for this script.
+control: plain git status with the same env
+warning: Empty last update token.
+MARKER
+control MARKER=yes
+Not logged in · Please run /login
+claude MARKER=no | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+--- TRACE argv ---
+04:10:33.273723 git.c:479               trace: built-in: git status --short --ignore-submodules=dirty
+04:10:33.274353 git.c:479               trace: built-in: git log --oneline -n 5
+04:10:33.378058 git.c:479               trace: built-in: git config user.name
+--- T2 child_start/def_param ---
+--- GIT_CONFIG* in hook env (if it ran) ---
+no ENVDUMP
+EXIT 0

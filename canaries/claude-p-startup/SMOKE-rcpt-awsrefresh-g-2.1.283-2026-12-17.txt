@@ -1,0 +1,6 @@
+SMOKE (unscored, n=1 per cell; aw runs each cell once by design) of run-awsrefresh-g.sh with the receipt added, 2.1.283, 2026-12-17 04:10:28-04:11:13Z. Tmp paths -> <d>. Markers match the earlier results for this script.
+2.1.283 (Claude Code)
+C | mode=settings | marker=yes | 9s | API Error: Could not load AWS credentials · Could not load credentials from any providers. Check or refresh y | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+B | mode=repo | marker=no | 45s |  | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+A | mode=repo | marker=no | 45s |  | v 2.1.283 | start <d> | .mcp.json up to /: none | plugins on: none found
+EXIT 0

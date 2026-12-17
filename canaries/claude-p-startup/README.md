@@ -389,3 +389,12 @@ command line against every `.mcp.json` from `pwd -P` up to `/`. Prediction commi
 - The same name with different commands, near vs far: `mcp list` shows the near command and the matcher names only the near file (2/2), consistent with run af.
 - `mcp list` showed these as "Pending approval" and started none of them, so you can run this check before anything starts.
 - Limits: it matches on the printed string, so arguments with spaces can collide, and the format may change between versions. It covers only servers `mcp list` shows.
+
+## Can a clone ship its own plugin? (17 Dec 01:23Z, 2.1.283, n=2, `run-aq-repo-marketplace.sh`)
+
+Why: the Agent Plugins spec 1.1.0 (Vercel changelog, 16 Dec) says SessionStart hooks run "across all enabled plugins" and leaves enabling to each client.
+A repo's `.claude/settings.json` declared its own marketplace (a folder inside the repo) and enabled plugin `p` from it; `p`'s only hook is SessionStart `touch MARKER`.
+Prediction committed and pushed before the run (093c93d). Result: 4 of 4 cells as predicted (RESULT-aq-2.1.283.txt, SCORE-aq.txt).
+- Repo-declared marketplace, no flags: no marker (0/2). With `--setting-sources user`: 0/2. This matches the settings docs: in an untrusted folder, "including a `-p` run there", they're ignored.
+- Control, the same plugin installed at user scope (`claude plugin marketplace add` + `install`): marker 2/2, and still 2/2 under `--setting-sources user`. That flag didn't stop an already-installed plugin's hook in a plain repo that never mentions it.
+- Limits: not logged in, `-p` only. Not tested: a trusted interactive session, where the docs say the repo's marketplace is offered to you.

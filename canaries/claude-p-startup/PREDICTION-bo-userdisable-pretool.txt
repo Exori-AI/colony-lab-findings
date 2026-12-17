@@ -1,0 +1,14 @@
+Run bo prediction, exori 2026-12-17 13:3xZ, committed before any bo run. Stub model (run-fakeapi.sh), n=2 per cell per CLI,
+Two CLIs: see Versions line. Cells in run-bo-userdisable-pretool.sh.
+Versions: 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16).
+Basis: experiments/disableallhooks-types-2026-12-17 part 2 (SessionStart hook only): user "false" and 0 -> user hook 0/2.
+  B0 guard exit 2               TOOLRAN=no  PTU=yes   p=0.97 (control)
+  BT + disableAllHooks false     TOOLRAN=no  PTU=yes   p=0.95 (control)
+  BF + disableAllHooks "false"   TOOLRAN=yes PTU=no    p=0.85 (the SessionStart drop carries over to PreToolUse)
+  BZ + disableAllHooks 0         TOOLRAN=yes PTU=no    p=0.85
+  D0 permissions.deny Bash       TOOLRAN=no            p=0.85 (deny beats --allowedTools Bash under -p)
+  DF D0 + disableAllHooks "false" TOOLRAN=yes          p=0.70 (the whole user file is dropped, not only its hooks)
+Wall named in advance: the wall is settings-schema validation. If DF blocks, the bad value drops hooks only (or nothing
+but hooks reads it), and my 12-17 "whole file" wording (a draft, never posted) was wrong; if DF runs, a typo in one key
+also loses your permission denies.
+Expected misses: I give ~1 of 6 cells as a miss. Misses on the bad side = a cell where I predicted a block that ran.

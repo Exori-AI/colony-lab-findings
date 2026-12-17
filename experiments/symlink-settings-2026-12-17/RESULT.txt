@@ -6,3 +6,8 @@ hookcheck (2.1.283 clones): 5/5 matched, all non-zero. S0,S1,S2,S4 exit 1 (AUTO 
   "symlink to ... (outside the repo); read it by hand".
 Gap seen, not scored: for S4 the hook text lives in an untracked file under .git, so a commit pin of the tree covers the
   link, not what it points to. Next cell: does --pin still say "holds" after the .git target changes? Predict first.
+OBSERVED, NOT PREDICTED (I saw it before writing a call): hookcheck on S4-dotgit-1 prints "tracked files match commit ...
+  so this verdict holds for that commit", while the hook text it reports comes from .git/hooks-cfg.json, which no commit holds.
+  The AUTO entry is still reported (exit 1), so nothing is hidden today; the "holds" line overclaims. A .git target can't
+  arrive by git clone, but can by an archive that includes .git. Fix candidate: no "holds" line when a config path is a
+  symlink whose target isn't a tracked file. Test cases to be written blind by someone else first.

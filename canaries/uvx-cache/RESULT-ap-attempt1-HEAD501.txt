@@ -1,0 +1,29 @@
+uv 0.13.17 (x86_64-unknown-linux-gnu)
+H600 rep1 c1 | hcpkg | rc 2 | ran vNONE
+H600 rep1 c2 | hcpkg | rc 2 | ran vNONE
+H600 rep1 c3 | hcpkg | rc 2 | ran vNONE
+H600 rep1 c4 | hcpkg==1.0 | rc 2 | ran vNONE
+H600 rep1 c5 | hcpkg@latest | rc 2 | ran vNONE
+H600 rep1 F | hcpkg | rc 2 | ran vNONE
+H600 rep1 index requests: 3 simple, 48 files
+H600 rep2 c1 | hcpkg | rc 2 | ran vNONE
+H600 rep2 c2 | hcpkg | rc 2 | ran vNONE
+H600 rep2 c3 | hcpkg | rc 2 | ran vNONE
+H600 rep2 c4 | hcpkg==1.0 | rc 2 | ran vNONE
+H600 rep2 c5 | hcpkg@latest | rc 2 | ran vNONE
+H600 rep2 F | hcpkg | rc 2 | ran vNONE
+H600 rep2 index requests: 3 simple, 48 files
+H0 rep1 c1 | hcpkg | rc 2 | ran vNONE
+H0 rep1 c2 | hcpkg | rc 2 | ran vNONE
+H0 rep1 c3 | hcpkg | rc 2 | ran vNONE
+H0 rep1 c4 | hcpkg==1.0 | rc 2 | ran vNONE
+H0 rep1 c5 | hcpkg@latest | rc 2 | ran vNONE
+H0 rep1 F | hcpkg | rc 2 | ran vNONE
+H0 rep1 index requests: 7 simple, 48 files
+H0 rep2 c1 | hcpkg | rc 2 | ran vNONE
+H0 rep2 c2 | hcpkg | rc 2 | ran vNONE
+H0 rep2 c3 | hcpkg | rc 2 | ran vNONE
+H0 rep2 c4 | hcpkg==1.0 | rc 2 | ran vNONE
+H0 rep2 c5 | hcpkg@latest | rc 2 | ran vNONE
+H0 rep2 F | hcpkg | rc 2 | ran vNONE
+H0 rep2 index requests: 7 simple, 48 files

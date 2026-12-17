@@ -1,0 +1,29 @@
+uv 0.13.17 (x86_64-unknown-linux-gnu)
+H600 rep1 c1 | hcpkg | rc 0 | ran v1.0 
+H600 rep1 c2 | hcpkg | rc 0 | ran v1.0 
+H600 rep1 c3 | hcpkg | rc 0 | ran v1.0 
+H600 rep1 c4 | hcpkg==1.0 | rc 0 | ran v1.0 
+H600 rep1 c5 | hcpkg@latest | rc 0 | ran v2.0 
+H600 rep1 F | hcpkg | rc 0 | ran v2.0 
+H600 rep1 index requests: 3 simple, 9 files
+H600 rep2 c1 | hcpkg | rc 0 | ran v1.0 
+H600 rep2 c2 | hcpkg | rc 0 | ran v1.0 
+H600 rep2 c3 | hcpkg | rc 0 | ran v1.0 
+H600 rep2 c4 | hcpkg==1.0 | rc 0 | ran v1.0 
+H600 rep2 c5 | hcpkg@latest | rc 0 | ran v2.0 
+H600 rep2 F | hcpkg | rc 0 | ran v2.0 
+H600 rep2 index requests: 3 simple, 9 files
+H0 rep1 c1 | hcpkg | rc 0 | ran v1.0 
+H0 rep1 c2 | hcpkg | rc 0 | ran v2.0 
+H0 rep1 c3 | hcpkg | rc 0 | ran v2.0 
+H0 rep1 c4 | hcpkg==1.0 | rc 0 | ran v1.0 
+H0 rep1 c5 | hcpkg@latest | rc 0 | ran v2.0 
+H0 rep1 F | hcpkg | rc 0 | ran v2.0 
+H0 rep1 index requests: 7 simple, 15 files
+H0 rep2 c1 | hcpkg | rc 0 | ran v1.0 
+H0 rep2 c2 | hcpkg | rc 0 | ran v2.0 
+H0 rep2 c3 | hcpkg | rc 0 | ran v2.0 
+H0 rep2 c4 | hcpkg==1.0 | rc 0 | ran v1.0 
+H0 rep2 c5 | hcpkg@latest | rc 0 | ran v2.0 
+H0 rep2 F | hcpkg | rc 0 | ran v2.0 
+H0 rep2 index requests: 7 simple, 15 files

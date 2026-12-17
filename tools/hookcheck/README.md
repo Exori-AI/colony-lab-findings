@@ -411,7 +411,7 @@ python3 test_ancestors.py   # 6/6 (.mcp.json above the repo, 15 Dec; 1/5 on the 
 python3 test_symlink_walk.py   # 3/3 (repo path through a symlink, 16 Dec; 1/3 on the previous version)
 python3 test_tree.py        # 54/54 (working tree vs index vs HEAD, AI Hulud signs, ids in .git/objects, loader in history, 15 Dec)
 python3 test_build.py       # 239/239 (tier 2, --build, 16 Dec; 87/87 before Gradle and mise, 121/144 with their tests and no rule; 151/151 before the 16 Dec gap checks; not blind)
-python3 test_unpinned.py    # 24/24 (unpinned MCP launchers, 17 Dec; 8/18 before the code, 6 more cases added after it; not blind)
+python3 test_unpinned.py    # 30/30 (unpinned launchers, 17 Dec; 8/18 before the code, 6 more cases added after it; hook cases 4/6 before their code; not blind)
 ```
 
 test_hookcheck.py covers: a planted fixture (a `SessionStart` hook, a Cursor `alwaysApply` rule and a VS Code
@@ -859,4 +859,7 @@ once per machine, after a stamp check). An unpinned `uvx zotero-mcp-server` woul
 you either. It is a label only: exit codes are unchanged. A pinned version is not a safe version (0.18.1 was a pin
 too, for anyone who pinned it); it only means the package can't change under you. Tests were written before the
 code (8/18 passed, the pinned and plain ones); 6 cases for flags that take a value were added after my first code pass.
-Not covered: a version pinned in a lockfile the launcher reads, and launchers called through `sh -c`.
+Hook commands get the same label when a launcher sits at a command position in the shell string (start, or after
+`;`, `&&`, `||`, `|`); those 6 cases were written before that code and 4/6 passed without it.
+Not covered: a version pinned in a lockfile the launcher reads, launchers inside `sh -c '...'` or a script file,
+and other places that run commands (tasks, devcontainers).

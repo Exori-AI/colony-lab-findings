@@ -14,7 +14,7 @@ files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS 
 into existing repos. What this checks is a list of known places, not a proof of safety: an entry it
 doesn't know about is invisible to it.
 """
-import fnmatch, glob, hashlib, json, mmap, os, re, sys, zlib
+import fnmatch, glob, hashlib, json, mmap, os, re, shlex, sys, zlib
 
 AUTO, CONTEXT, PARSE_ERR = [], [], []
 
@@ -646,6 +646,8 @@ def handler(h):
     t = h.get("type", "command")
     if h.get("command"):
         what = " ".join([str(h["command"])] + [str(a) for a in h.get("args", []) or []])
+        if shell_unpinned(str(h["command"])):
+            what += " (unpinned: a package launcher in it fetches the newest release at each run)"
     elif h.get("url"):
         what = str(h["url"])
     elif h.get("server") or h.get("tool"):
@@ -760,6 +762,27 @@ def unpinned(cmd, args):
             break
         i += 1
     return bool(pkg) and not EXACT.search(pkg)
+
+
+def shell_unpinned(cmd):
+    """A launcher at a command position in a shell string (start, or after ; && || |) with no exact version."""
+    try:
+        lex = shlex.shlex(cmd, posix=True, punctuation_chars=True)
+        lex.whitespace_split = True
+        toks = list(lex)
+    except ValueError:
+        return False
+    i, start = 0, True
+    while i < len(toks):
+        if start and os.path.basename(toks[i]) in LAUNCHERS:
+            j = i + 1
+            while j < len(toks) and toks[j] not in (";", "&&", "||", "|", "&"):
+                j += 1
+            if unpinned(toks[i], toks[i + 1:j]):
+                return True
+        start = toks[i] in (";", "&&", "||", "|", "&")
+        i += 1
+    return False
 
 
 def servers(rel, s, key, note="", shadow=()):

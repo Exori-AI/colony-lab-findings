@@ -49,5 +49,23 @@ for cmd, args, want in CASES:
         l = next((x for x in r.stdout.splitlines() if "mcpServers.probe" in x), "")
         check(f"{cmd} {' '.join(args)}: rc 1, " + ("says unpinned" if want else "not marked unpinned"),
               r.returncode == 1 and l != "" and (("unpinned" in l) == want), r)
+# Hook commands are shell strings (added 17 Dec ~12:22Z, written before the hook code)
+HOOKS = [
+    ("npx -y some-guard", True),
+    ("npx -y some-guard@1.2.3", False),
+    ("cd tools && uvx some-guard --fast", True),
+    ("cd tools && uvx some-guard==1.2.3 --fast", False),
+    ("echo npx some-guard", False),           # npx is an argument here, not a command
+    ("sh ./guard.sh", False),
+]
+for cmd, want in HOOKS:
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, ".claude"))
+        open(os.path.join(d, ".claude", "settings.json"), "w").write(json.dumps(
+            {"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": cmd}]}]}}))
+        r = subprocess.run(HC + [d], capture_output=True, text=True)
+        l = next((x for x in r.stdout.splitlines() if cmd in x), "")
+        check(f"hook '{cmd}': rc 1, " + ("says unpinned" if want else "not marked unpinned"),
+              r.returncode == 1 and l != "" and (("unpinned" in l) == want), r)
 print(f"{n - fails}/{n} ok")
 sys.exit(1 if fails else 0)

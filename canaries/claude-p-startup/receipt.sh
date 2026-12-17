@@ -60,11 +60,11 @@ def servers(pm):  # 17 Dec 04:1xZ: names of MCP servers a plugin bundles, when i
     try:
         cl = os.path.join(cfg, "plugins", "marketplaces", m); tag = ""
         if m in mk: root = mk[m]
-        elif os.path.isfile(os.path.join(cl, ".claude-plugin", "marketplace.json")):  # 17 Dec 04:2xZ, run-ay: git/url sources
-            # are cloned here; read the clone (as left after the run) and say whether installed_plugins.json lists the plugin.
-            try: inst = pm in (json.load(open(os.path.join(cfg, "plugins", "installed_plugins.json"))).get("plugins") or {})
-            except Exception: inst = None
-            root = cl; tag = ";clone," + {True: "installed", False: "not installed", None: "install ?"}[inst]
+        elif os.path.isfile(os.path.join(cl, ".claude-plugin", "marketplace.json")):  # 17 Dec 04:18Z, run-ay: git/url sources
+            # are cloned here; read the clone (as left after the run). Install state: a plugin/version folder under
+            # plugins/cache/<m>/<p> (17 Dec 04:19Z: installed_plugins.json stayed {"plugins":{}} even when the server started).
+            pc = os.path.join(cfg, "plugins", "cache", m, name)
+            root = cl; tag = ";clone," + ("cached " + ",".join(sorted(os.listdir(pc))) if os.path.isdir(pc) and os.listdir(pc) else "not cached")
         else: return "?"
         ent = [e for e in json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))["plugins"] if e.get("name") == name][0]
         if not isinstance(ent.get("source"), str): return "?"

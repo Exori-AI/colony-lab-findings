@@ -1,0 +1,8 @@
+SCORE, PREDICTION-rcpt-gitclone.txt (0710266), smoke SMOKE-rcpt-gitclone-ay-2.1.283-2026-12-17.txt (04:18:4xZ).
+- C p@m{probe}: hit. G {probe;clone,not installed}: hit. S {probe;clone,installed}: MISS. It printed "not installed" while
+  MARKER said the server started. One diagnostic S run: installed_plugins.json stays {"version":2,"plugins":{}}; the plugin
+  is copied to plugins/cache/m/p/0.0.1/. So installed_plugins.json is the wrong witness for this path.
+- Fix: the tag now reads plugins/cache/<m>/<p>: ";clone,cached <versions>" or ";clone,not cached".
+  The re-smoke below is a regression check on cases I have already seen, NOT a score of the fix.
+- Re-smoke 2.1.283 (04:19:0xZ) and 2.1.351: C {probe}, G {probe;clone,not cached} with MARKER no, S {probe;clone,cached 0.0.1} with MARKER yes, on both.
+- Slip: the code comment first said 04:2xZ for a 04:18Z edit (clock not read); corrected.

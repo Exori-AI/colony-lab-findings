@@ -83,6 +83,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Trusting a parent folder (e.g. ~/code) covers plain subfolders, not git repos: on 2.1.351 a child with its own .git got the trust dialog and its hook
   did not run; a child with no .git (say, a repo downloaded as a ZIP and unpacked there) ran its `.claude/settings.json` hook with no prompt
   (run aw, n=1; matches the permissions-page table). Unpack downloaded repos outside folders you have trusted.
+- Trust is not re-asked when the repo changes: in a repo already trusted with no hook, a `.claude/settings.json` hook committed later (as a
+  `git pull` would bring it) ran on the next interactive launch with no new dialog, 2/2 on each of 2.1.283 and 2.1.351 (run bl, predicted;
+  control: same repo never trusted, dialog up, hook 0/2). Read what a pull changed under `.claude/` before relaunching.
 - Submodules: launched from the parent repo, a submodule's `.claude/settings.json` SessionStart hook did not run (0/2); launched
   from inside the submodule, it ran 2/2 (2.1.283 and 2.1.351, predicted, experiments/submodule-hook-2026-12-17; added 17 Dec). Check the
   folder you launch from, not only the repo root.

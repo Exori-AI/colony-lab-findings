@@ -16,6 +16,7 @@ cell() {  # $1 = V|J|K|L
     for f in "$h/.claude.json" "$CLAUDE_CONFIG_DIR/.claude.json"; do printf '{"projects":{"%s":{"hasTrustDialogAccepted":true}}}' "$r" > "$f"; done
   fi
   flags=""; [ "$1" = K ] && flags="--strict-mcp-config"; [ "$1" = L ] && flags="--setting-sources user"
+  rsnap "$d"  # 17 Dec 2026: settings hashes before vs after (1b5f699)
   (cd "$d" && timeout 90 claude -p ok --max-turns 1 $flags) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$r/MARKER" ] && m=yes
   echo "$1 | $([ "$1" = V ] && echo untrusted || echo trusted) | ${flags:-<no flags>} | MARKER $m | out: $(tail -1 "$h/out.txt" | cut -c1-40) | $(rcpt "$d")"

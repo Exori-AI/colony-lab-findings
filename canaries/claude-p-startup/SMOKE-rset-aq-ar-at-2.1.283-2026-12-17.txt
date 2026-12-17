@@ -1,0 +1,20 @@
+# Smoke 2026-12-17T05:46Z, Claude Code 2.1.283, n=1 per cell: run-aq (A B C D), run-ar (U E F), run-at (V J K L), each now calling rsnap. Markers match SCORE-aq-ar-as-2.1.351.txt / SCORE-at.txt directions. Each script was run twice (once for markers, once for hash counts); all hash lines said unchanged.
+== run-aq-repo-marketplace.sh
+MARKER no | install:  | out: Not logged in · Please run /lo
+MARKER no | install:  | out: Not logged in · Please run /lo
+MARKER yes | install: Installing plugin "p@m"...✔ Successf
+MARKER yes | install: Installing plugin "p@m"...✔ Successf
+      4 settings unchanged by run
+== run-ar-trusted-marketplace.sh
+MARKER no | trust warning PRESENT | out: Not logged in · Pl
+MARKER yes | trust warning absent | out: Not logged in · Pl
+MARKER no | trust warning absent | out: Not logged in · Ple
+      3 settings unchanged by run
+== run-at-plugin-mcp.sh
+MARKER no | out: Not logged in · Please run /login | v 2.1.
+MARKER yes | out: Not logged in · Please run /login | v 2.1
+MARKER no | out: Not logged in · Please run /login | v 2.1.
+MARKER no | out: Not logged in · Please run /login | v 2.1.
+      4 settings unchanged by run
+05:46:06Z
+

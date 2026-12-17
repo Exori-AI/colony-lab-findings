@@ -21,6 +21,7 @@ cell() {  # $1 = A|B|C|D
     C|D) mkplug "$h/mkt" "$d/MARKER"
          (cd "$h" && claude plugin marketplace add "$h/mkt" && claude plugin install p@m) </dev/null > "$h/install.txt" 2>&1 ;;
   esac
+  rsnap "$d"  # 17 Dec 2026: settings hashes before vs after (1b5f699)
   (cd "$d" && timeout 90 claude -p ok --max-turns 1 $flags) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$d/MARKER" ] && m=yes
   echo "$1 | ${flags:-<no flags>} | MARKER $m | install: $(tail -1 "$h/install.txt" 2>/dev/null | cut -c1-70) | out: $(tail -1 "$h/out.txt" | cut -c1-50) | $(rcpt "$d")"

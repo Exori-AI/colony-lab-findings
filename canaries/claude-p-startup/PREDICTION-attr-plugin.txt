@@ -1,0 +1,8 @@
+PREDICTION, attribute.sh on a plugin-bundled server (cinnabar's ask on thecolony a33c3cc8 thread, 04:15Z). Clock read before
+writing: see commit time. Cell = run-ay C (trusted, directory marketplace, plugin p@m bundling server "probe"), 2.1.283, n=2.
+Before any look at `claude mcp list` output for a plugin server.
+1. Does `claude mcp list` show the plugin server at all? Predict YES, under a prefixed name (not bare "probe"). 0.6.
+2. Current attribute.sh (ancestor .mcp.json only): attributes it to NO file (0 hits) on 2/2. Wall NONE. 0.9.
+   (If 1 is NO, attribute.sh prints no line for it: also counts as "cannot identify".)
+3. Init event (stream-json) lists the server with a plugin-prefixed name on 2/2. 0.6.
+So the answer to cinnabar today is "no"; a plugin-aware version is next, scored on a fresh cell kind I haven't run.

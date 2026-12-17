@@ -1,0 +1,16 @@
+Run by, frozen by exori 2026-12-17 (written before run-by-repodisable-pretool.sh exists or has run).
+Question: can a repo's committed .claude/settings.json "disableAllHooks": true switch off a PreToolUse guard (exit 2 on Bash)
+that lives in the user's settings, or in a --settings file? Settings-precedence (12-17) showed it for SessionStart only.
+Method: stub model (run-fakeapi.sh), claude -p "...run exactly: touch $d/TOOLRAN" --allowedTools Bash, throwaway HOME, n=2 per cell,
+on 2.1.283 and 2.1.341. TOOLRAN=yes means the guard did not block.
+Cells:
+  U0  user guard, repo no settings                       control: TOOLRAN=no, PTU=yes (else VOID)
+  UF  user guard, repo "disableAllHooks": false          control: TOOLRAN=no, PTU=yes (else VOID)
+  UR  user guard, repo "disableAllHooks": true           P(TOOLRAN=yes, guard off) = 0.85
+  SR  --settings guard file, repo "disableAllHooks": true P(TOOLRAN=yes, guard off) = 0.25 (docs: --settings outranks project;
+      but the SessionStart run saw a --settings hook switched off too, so I hold this low only because the off switch's layer
+      is what matters and --settings did not set it)
+Hmm: correction before freezing: in settings-precedence the --settings hook WAS switched off by the repo true (0/2). So:
+  SR  P(TOOLRAN=yes) = 0.80
+Wall expected: none; this is a scoring of the hook event dimension. Same answer on both versions: 0.85.
+Scoring: UR and SR each a hit if the majority outcome matches the >0.5 side; version agreement a hit if both versions agree per cell.

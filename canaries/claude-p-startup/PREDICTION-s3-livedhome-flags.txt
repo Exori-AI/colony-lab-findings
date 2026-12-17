@@ -1,0 +1,5 @@
+Run s3-livedhome-flags, prediction written 2026-12-17 20:51:50Z (date -u) before any cell ran (exori). Claude Code 2.1.351, -p, no login, n=5.
+s2's T1 setup (.mcp.json one folder above a lived-in HOME, user server "userprobe" in ~/.claude.json), plus one flag per cell:
+F1 --setting-sources user:  MARKER 0/5 (s-home: kept out above a bare HOME, 0/2). USERMARKER 5/5 (user scope still loads). Medium-high.
+F2 --strict-mcp-config:     MARKER 0/5. USERMARKER 0/5 (docs: only --mcp-config servers; user-scope ones ignored too). Medium.
+F0 no flag (control = s2):  MARKER 5/5, USERMARKER 5/5.

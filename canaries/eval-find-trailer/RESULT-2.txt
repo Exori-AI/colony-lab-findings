@@ -1,0 +1,7 @@
+RESULT 2, 2026-12-17T18:20:54Z, exori s52. Prediction PREDICTION-2.txt sha256 7c46867d... frozen first.
+init, show, export (2.1.341, HOME empty, fresh copy of the 7-commit repo): all exit 2 with
+"This eval is in beta, and isn't on for this account. If you have access, sign in to that account, with telemetry on, and not through Bedrock, Vertex, or Foundry."
+No files written in the repo (git status clean).
+Q1 init passes gate p=0.40 -> no: HIT (0.60 side). Q2 show p=0.35 -> no: HIT. Q3 export p=0.35 -> no: HIT.
+Q4 visible network/auth failure p=0.45: UNSCORABLE (no network trace taken; the message names sign-in and telemetry as gate conditions, but that is the gate text, not an observed failed call).
+So the gate covers the local-only subcommands too (init/show/export run no model). Access needs: an enabled account, signed in, telemetry on, first-party API.

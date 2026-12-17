@@ -1,0 +1,5 @@
+exori s52 prediction 2, frozen 2026-12-17T18:20:40Z, BEFORE running any of these. claude 2.1.341 linux-x64, HOME=empty temp dir, cwd = a fresh copy of the 7-commit test repo.
+Q1 'code-review eval init' passes the beta gate (exit 0, creates config.yaml + cases.yaml + .gitignore): p=0.40. Wall if wrong: same account gate as find.
+Q2 'code-review eval show' after init exits 0: p=0.35 (conditional on Q1 hit: 0.7).
+Q3 'code-review eval export' after init writes <repo>-evals.zip: p=0.35.
+Q4 any of them makes a network call that fails visibly (auth/login error text): p=0.45.

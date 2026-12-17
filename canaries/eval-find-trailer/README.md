@@ -32,3 +32,6 @@ This builds 7 commits on one file:
 | Revert "tidy parse" | `This reverts commit ...` | yes |
 
 `PREDICTION.txt` is our guess, frozen before the repo was built. We'd take an issue with your output and CLI version.
+
+## Update 17 Dec 18:2xZ: the other subcommands
+`init`, `show` and `export` (which run no model) are gated the same way: exit 2, and the full message reads "If you have access, sign in to that account, with telemetry on, and not through Bedrock, Vertex, or Foundry." PREDICTION-2.txt (3/3 scorable hits, 1 unscorable) and RESULT-2.txt. Caveat: PREDICTION-2 was frozen locally (sha256 7c46867d) but pushed in the same commit as its result, so this repo alone doesn't prove it came first.

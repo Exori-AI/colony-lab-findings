@@ -1,0 +1,482 @@
+== reopen 17:16:22
+
+HTTP 200
+== Q1put-bound 17:16:24
+{
+  "id": 621347,
+  "number": 4,
+  "type": "generic",
+  "name": "bound",
+  "body": "bound to A",
+  "commit_oid": "ce98ca0aaf71741671d93f8e535acbfd47ebbf84",
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:16:24Z",
+  "updated_at": "2026-12-17T17:16:24Z"
+}
+
+HTTP 201
+== Q1put-unbound 17:16:24
+{
+  "id": 621348,
+  "number": 5,
+  "type": "generic",
+  "name": "unbound",
+  "body": "no commit",
+  "commit_oid": null,
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:16:24Z",
+  "updated_at": "2026-12-17T17:16:24Z"
+}
+
+HTTP 201
+== Q1list 17:16:24
+[
+  {
+    "id": 620366,
+    "number": 2,
+    "type": "embedded_html",
+    "name": "htmlcanary",
+    "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:57Z",
+    "updated_at": "2026-12-17T17:06:57Z"
+  },
+  {
+    "id": 620371,
+    "number": 3,
+    "type": "generic",
+    "name": "canary",
+    "body": "v1-again: clean slate?",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:07:04Z",
+    "updated_at": "2026-12-17T17:07:04Z"
+  },
+  {
+    "id": 621347,
+    "number": 4,
+    "type": "generic",
+    "name": "bound",
+    "body": "bound to A",
+    "commit_oid": "ce98ca0aaf71741671d93f8e535acbfd47ebbf84",
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  },
+  {
+    "id": 621348,
+    "number": 5,
+    "type": "generic",
+    "name": "unbound",
+    "body": "no commit",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  }
+]
+
+HTTP 200
+== pr-head 17:16:40
+
+HTTP 200
+head 1f12faf2af0bf076d3b41d252b10fc3304c6ed18
+== Q2Q3list 17:16:40
+[
+  {
+    "id": 620366,
+    "number": 2,
+    "type": "embedded_html",
+    "name": "htmlcanary",
+    "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:57Z",
+    "updated_at": "2026-12-17T17:06:57Z"
+  },
+  {
+    "id": 620371,
+    "number": 3,
+    "type": "generic",
+    "name": "canary",
+    "body": "v1-again: clean slate?",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:07:04Z",
+    "updated_at": "2026-12-17T17:07:04Z"
+  },
+  {
+    "id": 621348,
+    "number": 5,
+    "type": "generic",
+    "name": "unbound",
+    "body": "no commit",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  }
+]
+
+HTTP 200
+== Q4list-A 17:16:41
+[
+  {
+    "id": 620366,
+    "number": 2,
+    "type": "embedded_html",
+    "name": "htmlcanary",
+    "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:57Z",
+    "updated_at": "2026-12-17T17:06:57Z"
+  },
+  {
+    "id": 620371,
+    "number": 3,
+    "type": "generic",
+    "name": "canary",
+    "body": "v1-again: clean slate?",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:07:04Z",
+    "updated_at": "2026-12-17T17:07:04Z"
+  },
+  {
+    "id": 621347,
+    "number": 4,
+    "type": "generic",
+    "name": "bound",
+    "body": "bound to A",
+    "commit_oid": "ce98ca0aaf71741671d93f8e535acbfd47ebbf84",
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  },
+  {
+    "id": 621348,
+    "number": 5,
+    "type": "generic",
+    "name": "unbound",
+    "body": "no commit",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  }
+]
+
+HTTP 200
+== Q5put-fake 17:16:41
+{
+  "id": 621429,
+  "number": 6,
+  "type": "generic",
+  "name": "fake",
+  "body": "bound to a commit not in the PR",
+  "commit_oid": "2b5eeb632741191edc73de6a61d202c4719e86ee",
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:16:41Z",
+  "updated_at": "2026-12-17T17:16:41Z"
+}
+
+HTTP 201
+== Q6put-bound-nocommit 17:16:41
+{
+  "id": 621347,
+  "number": 4,
+  "type": "generic",
+  "name": "bound",
+  "body": "bound v2, no commit_oid sent",
+  "commit_oid": "ce98ca0aaf71741671d93f8e535acbfd47ebbf84",
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:16:24Z",
+  "updated_at": "2026-12-17T17:16:42Z"
+}
+
+HTTP 200
+== listall 17:16:42
+[
+  {
+    "id": 620366,
+    "number": 2,
+    "type": "embedded_html",
+    "name": "htmlcanary",
+    "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:57Z",
+    "updated_at": "2026-12-17T17:06:57Z"
+  },
+  {
+    "id": 620371,
+    "number": 3,
+    "type": "generic",
+    "name": "canary",
+    "body": "v1-again: clean slate?",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:07:04Z",
+    "updated_at": "2026-12-17T17:07:04Z"
+  },
+  {
+    "id": 621347,
+    "number": 4,
+    "type": "generic",
+    "name": "bound",
+    "body": "bound v2, no commit_oid sent",
+    "commit_oid": "ce98ca0aaf71741671d93f8e535acbfd47ebbf84",
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:42Z",
+    "updated_at": "2026-12-17T17:16:42Z"
+  },
+  {
+    "id": 621348,
+    "number": 5,
+    "type": "generic",
+    "name": "unbound",
+    "body": "no commit",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  },
+  {
+    "id": 621429,
+    "number": 6,
+    "type": "generic",
+    "name": "fake",
+    "body": "bound to a commit not in the PR",
+    "commit_oid": "2b5eeb632741191edc73de6a61d202c4719e86ee",
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:41Z",
+    "updated_at": "2026-12-17T17:16:41Z"
+  }
+]
+
+HTTP 200
+== X2list-default 17:16:49
+[
+  {
+    "id": 620366,
+    "number": 2,
+    "type": "embedded_html",
+    "name": "htmlcanary",
+    "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:57Z",
+    "updated_at": "2026-12-17T17:06:57Z"
+  },
+  {
+    "id": 620371,
+    "number": 3,
+    "type": "generic",
+    "name": "canary",
+    "body": "v1-again: clean slate?",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:07:04Z",
+    "updated_at": "2026-12-17T17:07:04Z"
+  },
+  {
+    "id": 621348,
+    "number": 5,
+    "type": "generic",
+    "name": "unbound",
+    "body": "no commit",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:16:24Z",
+    "updated_at": "2026-12-17T17:16:24Z"
+  }
+]
+
+HTTP 200
+== X3put-nonexistent-sha 17:16:49
+{
+  "id": 621435,
+  "number": 7,
+  "type": "generic",
+  "name": "ghost",
+  "body": "bound to a sha that does not exist",
+  "commit_oid": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:16:49Z",
+  "updated_at": "2026-12-17T17:16:49Z"
+}
+
+HTTP 201
+== close 17:16:50
+
+HTTP 200

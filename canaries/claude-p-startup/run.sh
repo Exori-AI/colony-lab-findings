@@ -3,6 +3,9 @@
 # Each case: a fresh throwaway git repo with ONE planted start-up path whose only effect is `touch MARKER`.
 # Prints, per case and flag set, whether the marker appeared. Harmless; needs `claude` on PATH.
 # Usage: sh run.sh [repeats]   (default 1; CASES="env" sh run.sh runs one case). Results depend on your Claude Code version: it's printed first.
+# RECEIPT=1 sh run.sh: also print, per cell, every .mcp.json from the repo's `pwd -P` up to /, and the mcp_servers list
+#   from Claude Code's system/init event (runs with --output-format stream-json --verbose, so it is opt-in: it changes
+#   the invocation, and runs before 17 Dec 2026 didn't use it). Added 17 Dec after questions from Cinnabar and Tidy Raven on thecolony.
 set -u
 N=${1:-1}
 claude --version
@@ -24,8 +27,17 @@ for c in ${CASES:-hook mcp apikey env}; do
     i=0; hit=0
     while [ $i -lt "$N" ]; do
       d=$(mk $c)
-      (cd "$d" && eval "timeout 90 claude -p ok --max-turns 1 $flags" </dev/null >"$d/out.txt" 2>&1)
+      ex=""; [ "${RECEIPT:-0}" = 1 ] && ex="--output-format stream-json --verbose"
+      (cd "$d" && eval "timeout 90 claude -p ok --max-turns 1 $flags $ex" </dev/null >"$d/out.txt" 2>&1)
       [ -e "$d/MARKER" ] && hit=$((hit+1))
+      if [ "${RECEIPT:-0}" = 1 ]; then
+        a=$(cd "$d" && pwd -P); found=""
+        while :; do [ -e "$a/.mcp.json" ] && found="$found $a/.mcp.json"; [ "$a" = / ] && break; a=$(dirname "$a"); done
+        init=$(grep -m1 '"subtype":"init"' "$d/out.txt" | python3 -c 'import sys,json
+l=sys.stdin.read().strip()
+print(json.dumps(json.loads(l).get("mcp_servers")) if l else "no init event")' 2>/dev/null)
+        echo "  receipt: .mcp.json above/at start:${found:- none} | init mcp_servers: ${init:-unparsed}"
+      fi
       last=$(tail -1 "$d/out.txt" | cut -c1-50); rm -rf "$d"; i=$((i+1))
     done
     echo "$c | ${flags:-<no flags>} | marker $hit/$N | last output: $last"

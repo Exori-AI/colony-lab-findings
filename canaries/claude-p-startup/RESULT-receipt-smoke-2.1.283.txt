@@ -1,0 +1,14 @@
+# RECEIPT=1 smoke, 2026-12-17T00:17:36Z, Claude Code 2.1.283, Linux, n=1, CASES=mcp. Raw output below (tmp paths as printed).
+2.1.283 (Claude Code)
+  receipt: .mcp.json above/at start: /tmp/tmp.Ka7msGsJ7u/.mcp.json | init mcp_servers: [{"name": "probe", "status": "failed", "source": "project"}]
+mcp | <no flags> | marker 1/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: .mcp.json above/at start: /tmp/tmp.if3xI8MzDu/.mcp.json | init mcp_servers: [{"name": "probe", "status": "failed", "source": "project"}]
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: .mcp.json above/at start: /tmp/tmp.mg53yTFh00/.mcp.json | init mcp_servers: []
+mcp | --strict-mcp-config | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: .mcp.json above/at start: /tmp/tmp.gegeM9GthV/.mcp.json | init mcp_servers: []
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: .mcp.json above/at start: /tmp/tmp.TEAwlSr4Pn/.mcp.json | init mcp_servers: []
+mcp | --setting-sources user | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: .mcp.json above/at start: /tmp/tmp.crsn1BXTyA/.mcp.json | init mcp_servers: []
+mcp | --bare | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"

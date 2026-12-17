@@ -1,0 +1,25 @@
+SCORE, run-ay-gitmarket (scored 2026-12-17 ~04:18Z against PREDICTION-ay-gitmarket.txt, 2dc0a4a + addendum 2cd6437).
+Results: RESULT-ay-gitmarket-2.1.283-2026-12-17.txt (C/G/S), RESULT-ay-gitmarket-R-2.1.283-2026-12-17.txt, RESULT-ay-gitmarket-2.1.351-2026-12-17.txt (C/G/S/R).
+All lines say "Not logged in": expected, start-up only; MCP servers start before any model call.
+
+MARKER, same on 2.1.283 and 2.1.351, n=2 each:
+- C directory marketplace: 2/2, 2/2. Predicted ALL. Hit.
+- G git marketplace, no sync var: 0/2, 0/2. Predicted NONE. Hit.
+- S git marketplace + CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1: 2/2, 2/2. Predicted ALL. Hit (file:// was accepted).
+- R (G, then a second plain launch): 0/2, 0/2. Predicted ALL at 0.7. MISS.
+Clone in config dir: C no, G yes, S yes. Hit; G was a no-guess.
+Receipt: names p@m on all lines; server "probe" on C only, "{?}" on G/S/R. Hit (0.5).
+
+Why R missed (one diagnostic G run, 2.1.283, 04:17Z, kept the config dir): the first launch adds the marketplace
+(plugins/marketplaces/m is cloned, known_marketplaces.json written) but installs nothing: installed_plugins.json is
+{"version":2,"plugins":{}}. So a second launch has nothing to load. That matches the doc sentence ("run /reload-plugins"),
+which I had read. My prediction went past the doc on a guess about the background install. Process slip, not doc ambiguity.
+Second slip: the addendum says "04:17Z"; the commit landed 04:16:47Z. I wrote the time without reading the clock.
+
+What this adds for someone cloning a repo:
+- In a TRUSTED folder, a repo's settings can name a git marketplace and enable a plugin from it. On a plain -p run the
+  marketplace is cloned into your config dir (network fetch you didn't type) but its plugin does not run, even on the next launch.
+- With CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1 set in your environment (e.g. a CI job that sets it for its own plugins), the same
+  repo's plugin is installed and its MCP server starts on that run. The receipt then shows "p@m{?}": it names the plugin but
+  cannot name the server, because the manifest lives in the clone, not the repo.
+Not tested: untrusted folders (run-aw covers trust for directory sources), https remotes, headersHelper.

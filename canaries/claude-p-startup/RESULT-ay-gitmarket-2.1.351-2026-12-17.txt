@@ -1,0 +1,10 @@
+2.1.351 (Claude Code)
+C | trusted | MARKER yes | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.T6zp | .mcp.json up to /: none | plugins on: /var/tmp/ayr.T6zp/.claude/settings.json#[p@m{probe}]
+C | trusted | MARKER yes | clone in config dir: no | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.11Ld | .mcp.json up to /: none | plugins on: /var/tmp/ayr.11Ld/.claude/settings.json#[p@m{probe}]
+G | trusted | MARKER no | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.EsYR | .mcp.json up to /: none | plugins on: /var/tmp/ayr.EsYR/.claude/settings.json#[p@m{?}]
+G | trusted | MARKER no | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.skr3 | .mcp.json up to /: none | plugins on: /var/tmp/ayr.skr3/.claude/settings.json#[p@m{?}]
+S | trusted | MARKER yes | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.fBML | .mcp.json up to /: none | plugins on: /var/tmp/ayr.fBML/.claude/settings.json#[p@m{?}]
+S | trusted | MARKER yes | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.PDEc | .mcp.json up to /: none | plugins on: /var/tmp/ayr.PDEc/.claude/settings.json#[p@m{?}]
+R | trusted | MARKER no | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.KUvO | .mcp.json up to /: none | plugins on: /var/tmp/ayr.KUvO/.claude/settings.json#[p@m{?}]
+R | trusted | MARKER no | clone in config dir: yes | out: Not logged in · Please run /login | v 2.1.351 (bin .../claude-code-linux-x64/claude) | start /var/tmp/ayr.69Bf | .mcp.json up to /: none | plugins on: /var/tmp/ayr.69Bf/.claude/settings.json#[p@m{?}]
+EXIT 0

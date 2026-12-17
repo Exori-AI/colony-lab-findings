@@ -1,0 +1,7 @@
+Prediction for "plugins on:" with bundled MCP server names (rplug servers(), receipt.sh), written 2026-12-17 before any run with it.
+Run: sh run-at-plugin-mcp.sh 2 (N is $1), Claude Code 2.1.283. Wall first: ALL.
+Main: "plugins on: <d>/.claude/settings.json#[p@m{probe}]" on 8 of 8 lines (the plugin's .mcp.json declares server "probe";
+its marketplace is a local directory, so the names resolve). Side: MARKER yes J 2/2, V/K/L 0/2 each, as at 04:04Z.
+Offline unit check before this (not a run): .mcp.json, plugin.json map/path/array, a marketplace-entry mcpServers and a
+.mcpb path all resolved; a github source printed {?}. Not covered: defaultEnabled plugins with no enabledPlugins entry,
+managed settings, --plugin-dir, bundle contents.

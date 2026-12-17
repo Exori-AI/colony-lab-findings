@@ -1,6 +1,7 @@
 # Source me: . ./receipt.sh   then   echo "<result> | $(rcpt "$dir")"
 # Blind spot (17 Dec, run-at J 2/2): plugin-bundled .mcp.json servers start but are NOT listed; "none" != no server.
-# Partial fix 17 Dec ~04:10Z: "plugins on:" lists enabledPlugins it can find (rplug below); still declared, not started.
+# Partial fix 17 Dec 04:04Z: "plugins on:" lists enabledPlugins it can find (rplug below); still declared, not started.
+# 04:1xZ: each plugin carries {its bundled MCP server names} when its marketplace is a local directory, else {?}.
 # One-line receipt for a canary result: CLI version, the start folder after `pwd -P`, and every .mcp.json
 # from there up to / (each with a short sha256 and its server names). Reads files only; it does not change how claude is run, so it is always on.
 # Added 17 Dec 2026, promised on thecolony.cc (comment 9d8fa208) after Cinnabar, Dantic and Tidy Raven asked.
@@ -22,7 +23,8 @@ rcpt() {  # $1 = start folder
 }
 rplug() {  # $1 = start folder (pwd -P). Lists enabledPlugins set true in .claude/settings.json and settings.local.json
   # from $1 up to /, and in $CLAUDE_CONFIG_DIR (default ~/.claude). Added 17 Dec 2026 for the blind spot above: a plugin's
-  # bundled MCP servers are not in any .mcp.json the walk sees. Declared, not started; misses managed settings and --plugin-dir.
+  # bundled MCP servers are not in any .mcp.json the walk sees. Declared, not started; misses managed settings, --plugin-dir,
+  # and installed plugins switched on by defaultEnabled (default true) without an enabledPlugins entry.
   python3 - "$1" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" <<'PY3'
 import json, os, sys
 a, cfg = sys.argv[1], sys.argv[2]; dirs = []
@@ -30,16 +32,40 @@ while True:
     dirs.append(os.path.join(a, ".claude"))
     if a == "/": break
     a = os.path.dirname(a)
-dirs.append(cfg); out = []; seen = set()
+dirs.append(cfg); out = []; seen = set(); mk = {}; found = []
 for d in dirs:
     for n in ("settings.json", "settings.local.json"):
         f = os.path.realpath(os.path.join(d, n))
         if f in seen or not os.path.isfile(f): continue
         seen.add(f)
-        try: ep = json.load(open(f)).get("enabledPlugins") or {}
+        try: j = json.load(open(f)); ep = j.get("enabledPlugins") or {}
         except Exception: out.append(f + "#unparsed"); continue
+        for m, v in (j.get("extraKnownMarketplaces") or {}).items():
+            src = (v or {}).get("source") or {}
+            if src.get("source") == "directory" and src.get("path"): mk.setdefault(m, src["path"])
         on = sorted(k for k, v in ep.items() if v is True)
-        if on: out.append("%s#[%s]" % (f, ",".join(on)))
+        if on: found.append((f, on))
+def servers(pm):  # 17 Dec 04:1xZ: names of MCP servers a plugin bundles, when its marketplace is a local directory; else "?".
+    # Per the plugin manifest reference: root .mcp.json, then plugin.json mcpServers (path, inline map, bundle, or an array of
+    # them), and a marketplace entry may carry mcpServers too. Bundles (.mcpb/.dxt, URLs) show as "bundle?": not opened here.
+    name, _, m = pm.partition("@")
+    try:
+        root = mk[m]; ent = [e for e in json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))["plugins"] if e.get("name") == name][0]
+        if not isinstance(ent.get("source"), str): return "?"
+        pd = os.path.normpath(os.path.join(root, ent["source"])); names = set()
+        def add(v):
+            if isinstance(v, list):
+                for x in v: add(x)
+            elif isinstance(v, dict): names.update(v)
+            elif isinstance(v, str) and v.endswith(".json"): names.update(json.load(open(os.path.join(pd, v))).get("mcpServers") or {})
+            elif isinstance(v, str): names.add("bundle?")
+        if os.path.isfile(os.path.join(pd, ".mcp.json")): add(".mcp.json")
+        mf = os.path.join(pd, ".claude-plugin", "plugin.json")
+        if os.path.isfile(mf): add(json.load(open(mf)).get("mcpServers"))
+        add(ent.get("mcpServers"))
+        return ",".join(sorted(names)) or "none"
+    except Exception: return "?"
+for f, on in found: out.append("%s#[%s]" % (f, ",".join("%s{%s}" % (k, servers(k)) for k in on)))
 print(",".join(out) or "none found")
 PY3
 }

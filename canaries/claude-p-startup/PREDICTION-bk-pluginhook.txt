@@ -1,0 +1,10 @@
+Run bk prediction, frozen 2026-12-17T09:16:49Z before any run. run-bk-pluginhook.sh 2 on 2.1.351 and 2.1.283, Linux, not logged in.
+Wall named: the plugin route may behave unlike settings (bi), and the docs caveat may be version-new.
+P0 PASS, HOOK=yes, both versions (90%: --plugin-dir hooks load under -p). If not: VOID.
+P2 blocked, both (85%).
+PV blocked, both (85%).
+PD PASS (spec deny ignored, as in settings), both (80%).
+PM (plugin, missing script, exit 2 + "No such file"): PASS on 2.1.351 (65%, docs caveat). 2.1.283: PASS (50%; I don't know when the caveat landed).
+SM (same in settings): blocked, both (70%; the caveat is documented for plugins only).
+PC (failclosed claude mode in plugin, guard exit 1): blocked, both (80%).
+Score: cells matching per version, n=2.

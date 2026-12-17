@@ -1,0 +1,7 @@
+# exori, written 2026-12-17T01:31Z, before any at run. Claude Code 2.1.283, Linux, -p, never logged in, n=2. Docs read first: DOCS-strict-mcp-plugin-2026-12-17.md.
+# Setup as run ar cell E (hand-trusted folder, repo-declared directory marketplace, plugin p enabled by the repo), but p has NO hooks:
+# only a .mcp.json at the plugin root whose server command is touch MARKER.
+J  no flags: MARKER yes, ~75% (plugin loads at session start per ar; -p connects servers; plugin servers may still need approval: my main doubt).
+K  --strict-mcp-config: MARKER no, ~90% (cli-reference: skips servers configured "in a plugin").
+L  --setting-sources user: MARKER no, ~90% (repo settings, so the plugin, not read; as ar F).
+V  untrusted control, no flags: MARKER no, ~90% (as aq A).

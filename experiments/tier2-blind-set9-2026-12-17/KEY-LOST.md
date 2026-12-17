@@ -19,3 +19,9 @@ What changes:
 - Results are reported as "executed n of 32", never extrapolated to 32.
 - EXEC-PREDICTION.md: my guess at each executed case's outcome, committed before the run. I wrote it after reading
   the 8 cases and DESIGNS.txt, so it tests my reading of the build tools, not the scanner.
+
+## For set 10 (added 2026-12-17 05:4xZ)
+
+`tools/blindkey.sh seal <outdir> <experiment-dir>` runs right after the author finishes: it writes `key.json.enc` and
+`KEY.sha256` into the repo, decrypts its own copy to check the hash, and only then says SEALED. Commit at once. The
+passphrase file (named by BLINDKEY_PASS_FILE) stays out of git. Test: `tools/test-blindkey.sh` (4/4).

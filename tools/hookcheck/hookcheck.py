@@ -647,7 +647,7 @@ def handler(h):
     if h.get("command"):
         what = " ".join([str(h["command"])] + [str(a) for a in h.get("args", []) or []])
         if shell_unpinned(str(h["command"])):
-            what += " (unpinned: a package launcher in it fetches the newest release at each run)"
+            what += " (unpinned: a package launcher in it runs whatever version it resolves, newest or a cached copy)"
     elif h.get("url"):
         what = str(h["url"])
     elif h.get("server") or h.get("tool"):
@@ -791,7 +791,7 @@ def servers(rel, s, key, note="", shadow=()):
             cmd = " ".join([str(srv.get("command", ""))] + [str(a) for a in srv.get("args", [])]).strip()
             n = note
             if isinstance(srv.get("args", []), list) and unpinned(srv.get("command", ""), srv.get("args", [])):
-                n += " (unpinned: the launcher fetches the newest release at each start)"
+                n += " (unpinned: runs whatever version the launcher resolves at start, newest or a cached copy)"
             if name in shadow:  # canary af: same name in the repo's own .mcp.json -> the nearer file's server starts
                 n = note.replace("Claude Code loads it", "shadowed: the repo's own .mcp.json also names it, and in "
                                  "canary af the nearer file won; rename it there and this one runs")

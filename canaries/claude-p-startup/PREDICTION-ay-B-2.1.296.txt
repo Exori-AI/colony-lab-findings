@@ -1,0 +1,5 @@
+PREDICTION, written 04:49:03Z 2026-12-17 before running. run-ay cell B (as K but --bare instead of --strict-mcp-config): trusted folder,
+git marketplace, CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1, --bare. n=3 on 2.1.296 (the last version where K leaked 3/3) and n=2 on 2.1.351.
+Wall NONE on both (MARKER 0), 0.8: --bare is documented to skip plugin sync and project settings discovery. I have NOT opened
+the --bare doc line this session, so this rests on memory; that lowers it from 0.9.
+Clone in config dir on 2.1.296: no, 0.7.

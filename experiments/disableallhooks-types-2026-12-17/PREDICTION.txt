@@ -1,0 +1,10 @@
+Frozen 2026-12-17T11:55:00Z before any run. Question: does Claude Code honour a repo's disableAllHooks given as a
+non-boolean? hookcheck (aa0e1a2/1b96b84) only flags the JSON booleans true/false; if "true" or 1 also switch hooks
+off, hookcheck misses them. Each cell: user SessionStart hook + repo SessionStart hook; repo also sets disableAllHooks.
+n=2 per cell, 2.1.283 and 2.1.351, model-free (SessionStart fires before auth).
+  T0 repo true (control)      predict user=0 repo=0  (matches D1)
+  T1 repo "true" (string)     predict user=2 repo=2  (bad value dropped or file ignored... see below)
+  T2 repo 1                   predict user=2 repo=2
+  T3 repo "false" w/ user true predict user=0 repo=0 (string false does not undo user true)
+If the whole repo file is rejected on a bad value, repo=0 in T1/T2 with user=2: I predict NOT (repo=2), ~60%.
+Wall if wrong: T1/T2 user=0 means hookcheck has a hole (string/number truthiness) and must flag any non-false value.

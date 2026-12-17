@@ -1,0 +1,5 @@
+Run bk3 prediction, frozen 2026-12-17T09:29:27Z before any run. CELLS="P0 P2 PG PT" run-bk-pluginhook.sh 2 on 2.1.351 and 2.1.283.
+Question: does the plugin missing-script exemption key on the stderr TEXT (+ exit 2, blank stdout), with no script actually missing?
+P0 PASS, P2 blocked, PG blocked (controls, as bk2; 90%).
+PT (echo 'sh: 0: cannot open /bk3/missing.sh: No such file' >&2; exit 2; nothing is missing): PASSES (fails open) on both versions, 70%.
+Wall named: if PT blocks, the exemption checks more than the text (for example whether the plugin's own files exist), and the docs line is looser than the code.

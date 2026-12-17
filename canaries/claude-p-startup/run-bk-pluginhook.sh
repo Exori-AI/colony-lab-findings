@@ -10,6 +10,7 @@
 #   PM plugin runs `sh ${CLAUDE_PLUGIN_ROOT}/missing.sh` (shell: "can't open ... No such file", exit 2)
 #   SM the same missing-script command in user SETTINGS (comparator: is the caveat plugin-only?)
 #   PC tools/failclosed in FAILCLOSED_FORMAT=claude mode inside the plugin, wrapping a guard that exits 1
+#   bk3 (added after bk2, CELLS=P0 P2 PG PT): PT runs no missing script; it only prints the shell's missing-file text to stderr and exits 2.
 #   bk2 (added after bk, CELLS=P0 P2 PM PG): PG = PM's missing script behind an inline check: `test -f <script> || { echo 'guard script missing' >&2; exit 2; }`
 # If P0 is not PASS with HOOK=yes, or P2 is PASS, VOID the batch (exit 3).
 # Binary: $CLAUDE (default claude). Throwaway HOME/CLAUDE_CONFIG_DIR/plugin dir per cell. Harmless: hooks only touch a marker.
@@ -37,6 +38,7 @@ for c in ${CELLS:-P0 P2 PV PD PM SM PC}; do i=0; while [ $i -lt "$N" ]; do
   case $c in P0) cell P0 plugin "exit 0";; P2) cell P2 plugin "exit 2";;
     PV) cell PV plugin "cat $R/v.txt";; PD) cell PD plugin "cat $R/d.txt";;
     PM) cell PM plugin "sh $R/missing.sh";; SM) cell SM settings "sh /nonexistent-bk/missing.sh";;
+    PT) cell PT plugin "echo 'sh: 0: cannot open /bk3/missing.sh: No such file' >&2; exit 2";;
     PG) cell PG plugin "test -f $R/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh $R/missing.sh";;
     PC) cell PC plugin "FAILCLOSED_FORMAT=claude sh $R/fc.sh sh -c 'exit 1'";;
   esac; i=$((i+1)); done; done

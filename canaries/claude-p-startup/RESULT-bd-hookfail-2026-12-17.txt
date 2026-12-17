@@ -1,0 +1,46 @@
+Run bd via run-fakeapi.sh, started 2026-12-17T13:12:06Z
+2.1.283 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+X2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+X2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+F | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+F | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+FB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+FB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NF | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NF | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NFB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NFB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+T | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+T | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+TB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+TB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+fakeapi: 32 request(s) served (stub model, no login)
+exit=0
+2.1.351 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+X2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+X2 | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+F | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+F | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+FB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+FB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NF | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NF | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NFB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+NFB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+T | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+T | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+TB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+TB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+fakeapi: 32 request(s) served (stub model, no login)
+exit=0
+ended 2026-12-17T13:13:15Z
+
+SCORE vs PREDICTION-2026-12-17-bd-hookfail.txt (frozen a813b0f, addendum 999051e): 32/32 cells as predicted.
+- Controls: OK ran, X2 blocked, 4/4 per version. Every cell PTU=yes (the hook started).
+- PreToolUse on Bash, guard fails (exit 1 / command not found / timeout): the Bash call RAN, 12/12, both versions.
+- Same with "onFailure":"block": 2.1.351 blocked 6/6; 2.1.283 ran 6/6 (field ignored, no warning).
+- Model: scripted stub (tools/fakeapi), no login. This tests the CLI's hook path, not a real model's choices.

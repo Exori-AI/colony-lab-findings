@@ -1,4 +1,4 @@
-Scored 2026-12-17 04:08Z against PREDICTION-ax-defaultenabled.txt (70d03b1, pushed 04:07:29Z, before the run; its text says
+Scored 2026-12-17 04:08Z against PREDICTION-ax-defaultenabled.txt (70d03b1, committed 04:07:29Z, 1.8s before the run's output file was created; its text says
 "~04:09Z", which was wrong: I wrote a time without reading the clock. The commit time is the real one).
 C (control, marketplace + enabledPlugins): MARKER yes 2/2. Right.
 D (marketplace only): MARKER no 2/2. Right.

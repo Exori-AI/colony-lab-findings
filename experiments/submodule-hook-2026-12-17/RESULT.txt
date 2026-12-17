@@ -6,3 +6,6 @@ C S-marker=0 P-marker=2   (predicted P 2/2, S 0/2)  hit
 Reading: launched from the parent, Claude Code did not run the submodule's SessionStart hook. hookcheck's silence on
 submodule hooks (shapes s03) is therefore not a miss for a launch from the root. But cd into the submodule and launch
 there, and its hook ran 2/2: scan the folder you launch from, not just the repo root.
+
+2.1.351 (npm, published 2026-12-16T22:48:43Z), run finished 11:24:34Z, same run.sh, n=2:
+A S=0 P=0 | B S=2 P=0 | C S=0 P=2. 6/6 as predicted (ca1416e). Same on both versions.

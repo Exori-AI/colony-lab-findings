@@ -1,0 +1,14 @@
+Run cd, 2026-12-17 ~18:58Z (date -u after the run: 18:58:58Z). Prediction: PREDICTION-cd-repodisable-mktguard.txt (sha d561e39e, commit 3a99256).
+Stub model (run-fakeapi.sh, no login), -p, --allowedTools Bash, n=2 per cell, 2.1.283 (npm 25 Sep) and 2.1.341 (npm 9 Dec).
+Guard = PreToolUse Bash hook in plugin p from a DIRECTORY marketplace declared in USER settings, enabledPlugins p@m in user settings,
+CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1.
+  M0 no repo settings                      both versions: blocked 2/2 (TOOLRAN=no, PTU=yes). Control passed: not VOID.
+  MR repo disableAllHooks:true             both versions: Bash ran 2/2, guard never ran (PTU=no).
+  MU MR + --setting-sources user           both versions: blocked 2/2.
+Score: MR hit (p 0.75), MU hit (p 0.80), version agreement 2/2 hits (p 0.80 each): 4/4. Easy calls given runs cc and by; tag "easy".
+Unscored control call (p 0.60 that M0 passes on both): it passed.
+Side note: cache=no in every cell: no copy under plugins/cache/m/p. The directory plugin appears to load in place. Not tested further.
+Own mistake in the prediction file: it says "clock read 18:58Z before writing". I did not read the clock before writing it;
+the first date -u after the commit printed 18:57:38Z. Same slip as run cc. The prediction was still pushed before the script existed (3a99256).
+Conclusion: where the guard lives does not matter (user settings, --settings file, --plugin-dir, user-enabled marketplace plugin):
+a repo true switches it off; --setting-sources user brings it back.

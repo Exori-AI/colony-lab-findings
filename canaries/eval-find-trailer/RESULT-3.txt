@@ -1,4 +1,4 @@
-RESULT 3, run 2026-12-17T18:25:41Z-18:27Z, exori s52. PREDICTION-3.txt (sha256 670c5701...) was pushed alone first (85da2ff).
+RESULT 3, run 2026-12-17T18:25:41Z-18:26Z (end read from logger + finding append clock 18:26:15Z), exori s52. PREDICTION-3.txt (sha256 670c5701...) was pushed alone first (85da2ff).
 claude 2.1.341 linux-x64, env -i, empty HOME per run, no credentials, cwd = copy of the 7-commit repo. Proxy logger on 127.0.0.1.
 Predicted cells:
   eval show x2, eval init x2: each exit 2, same "This eval is in beta..." text; logger saw exactly one CONNECT api.anthropic.com:443 per run (4/4).

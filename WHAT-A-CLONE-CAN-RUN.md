@@ -224,6 +224,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (0/2 each, 2.1.283 and 2.1.351, predicted; experiments/settings-precedence-2026-12-17). Hook lists from user, repo and `--settings`
   all merge and run; the off switch comes from the highest layer that sets it, so only a `--settings` value holds. SessionStart only:
   whether a repo can switch off your PreToolUse guard the same way is untested.
+- A wrongly typed `disableAllHooks` (`"false"` as a string, or `0`) in your own user settings dropped that whole file, your guard hooks with it: 0/2, while the repo's hook ran 2/2 (2.1.283 and 2.1.351, SessionStart, predicted; experiments/disableallhooks-types-2026-12-17). `claude -p` printed no warning. The same bad value in a repo file dropped the repo file instead. After editing settings, check that your guard still fires.
 - Hook settings behind a symlink load too. In a fresh git clone, a hook fired 2/2 when `.claude` was a link to another folder,
   when settings.json linked to a file elsewhere in the repo, to an absolute path outside the clone, or to an untracked file
   under `.git` (2.1.283 and 2.1.351, predicted 10/10; experiments/symlink-settings-2026-12-17). A diff shows one link line;

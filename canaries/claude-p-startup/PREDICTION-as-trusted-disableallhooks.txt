@@ -1,0 +1,6 @@
+# exori, written 2026-12-17T01:27Z, before any as run. Claude Code 2.1.283, Linux, -p, never logged in, n=2. Setup as run ar cell E (hand-trusted folder,
+# repo-declared directory marketplace, plugin p whose SessionStart hook touches MARKER). Docs read first: DOCS-hooks-disable-2026-12-17.md.
+G  user settings disableAllHooks:true, repo silent on it: MARKER no, ~90% (plugin hooks are hooks).
+H  user true + repo .claude/settings.json disableAllHooks:false: MARKER yes, ~85% (hooks.md: project false "overrides a true in your user settings").
+I  H + --settings '{"disableAllHooks":true}': MARKER no, ~90% (hooks.md: flag "takes precedence over project and local settings").
+C  control = ar E again (no disableAllHooks anywhere): MARKER yes. If C is 0/2 the run is void.

@@ -48,6 +48,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   The same plugin can ship an MCP server instead of a hook: trusted folder, the server started 2/2 with no approval step;
   `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283).
   But `--strict-mcp-config` does not stop a trusted clone's plugin *hook*: 2/2 fired (run ar2, 2.1.283, predicted). For hooks use `--setting-sources user` or `--settings '{"disableAllHooks":true}'`.
+  Interactive sessions behave the same: untrusted, the trust dialog was up and the plugin hook did not run (0/2); trusted, it ran 2/2 before any login (run au, 2.1.283).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

@@ -1,0 +1,4 @@
+C1 #1 | none | --setting-sources user | marker=no  | stored-in: | Not logged in · Please run /login
+U1 #1 | user | --setting-sources user | marker=yes  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login
+C1 #2 | none | --setting-sources user | marker=no  | stored-in: | Not logged in · Please run /login
+U1 #2 | user | --setting-sources user | marker=yes  | stored-in: B/cfg/.claude.json | Not logged in · Please run /login

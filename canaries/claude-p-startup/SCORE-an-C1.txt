@@ -1,0 +1,5 @@
+Run an C1 score (prediction 737f619 pushed 01:17:26Z; run 01:17:33Z-01:17:45Z; Claude Code 2.1.283, -p, never logged in, n=2).
+ C1 no server, --setting-sources user -> predicted 0/2; got 0/2. Right.
+ U1 user-scope server, --setting-sources user (positive control, same run) -> 2/2, as in run an.
+Reading: under --setting-sources user, the marker appears only when a user-scope server is stored. Nothing else in the setup writes it. Asked by Cinnabar on thecolony, 17 Dec.
+Limits: one box, 2.1.283 only, n=2.

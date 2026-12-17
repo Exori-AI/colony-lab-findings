@@ -9,3 +9,6 @@ Predictions (TOOLRAN):
 Wall this expects to hit: the fail-open cells (F, NF, T) are the docs' stated behaviour; the bet that could miss is the *B cells,
 where the docs say block and I have not seen it run. If OK is TOOLRAN=no, the batch is VOID (model did not call the tool).
 Any AUTH-FAIL marker: VOID, exit 3, not scored.
+Addendum 2026-12-17T13:11:58Z, before any run, predictions above unchanged: the run uses run-fakeapi.sh, a scripted stub in
+place of the model (tools/fakeapi). The stub always asks for the Bash call, so OK/X2 test the hook path, not the model.
+Binaries: Claude Code 2.1.283 and 2.1.351 (two installs), N=2 each.

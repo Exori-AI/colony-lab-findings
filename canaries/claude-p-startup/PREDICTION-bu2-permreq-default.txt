@@ -1,0 +1,10 @@
+Run bu2 prediction, written 2026-12-17 before any run (clock 14:02Z). bu was VOID: auto mode is the interactive default on
+2.1.283+ and auto-approves edits in the working directory, so no permission request and no hook. bu2 = bu plus
+--permission-mode default on the command line. Everything else as bu (stub, PTY, 18 s idle, n=2, 2.1.283 npm 2026-09-25,
+2.1.351 npm 2026-12-16). DIALOG = "Do you want" on screen, TOOLRAN = touch happened, PRQ = hook started.
+  NONE  no hook                       DIALOG yes, TOOLRAN no   p=0.75 (control; if DIALOG=no: VOID that CLI. Risk: default mode may
+                                      still auto-allow touch as a working-dir edit; I have not opened a line that says it won't)
+  PA    allow JSON, exit 0            PRQ yes p=0.80; DIALOG no, TOOLRAN yes p=0.80
+  NF    missing script                PRQ yes; DIALOG yes, TOOLRAN no p=0.70 (failure = no decision, dialog shows)
+  NFB   NF + onFailure block          2.1.351: DIALOG no, TOOLRAN no p=0.65 (docs: block denies, 2.1.295+)
+                                      2.1.283: DIALOG yes p=0.75 (field predates the CLI)

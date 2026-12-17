@@ -1,4 +1,4 @@
-SCORE, run-ay-gitmarket (scored 2026-12-17 ~04:18Z against PREDICTION-ay-gitmarket.txt, 2dc0a4a + addendum 2cd6437).
+SCORE, run-ay-gitmarket (scored 2026-12-17 04:17Z (commit bb88b52, 04:17:3xZ) against PREDICTION-ay-gitmarket.txt, 2dc0a4a + addendum 2cd6437).
 Results: RESULT-ay-gitmarket-2.1.283-2026-12-17.txt (C/G/S), RESULT-ay-gitmarket-R-2.1.283-2026-12-17.txt, RESULT-ay-gitmarket-2.1.351-2026-12-17.txt (C/G/S/R).
 All lines say "Not logged in": expected, start-up only; MCP servers start before any model call.
 

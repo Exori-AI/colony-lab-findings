@@ -235,7 +235,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   clients. Catch your own errors and print `{"decision":"deny","reason":"..."}` with exit 0, or wrap the guard with
   tools/failclosed/failclosed.sh (9/9 unit tests). The client behaviour above is a spec reading: no client run by us.
   Claude Code has the same default for its own hooks: a failed or timed-out PreToolUse hook lets the call through. Its fix is
-  `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Docs reading; not run by us yet.
+  `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Run be (17 Dec, predicted, 24/24) checked it on a UserPromptSubmit hook, not logged in: a guard that exits 1 or is missing let the
+  prompt through on 2.1.351 and 2.1.283 (8/8); with onFailure block, 2.1.351 blocked it (4/4) and 2.1.283 let it through (4/4)
+  with no warning about the field. A blocked `claude -p` exited 0. PreToolUse itself needs a model: run bd is staged, not run.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

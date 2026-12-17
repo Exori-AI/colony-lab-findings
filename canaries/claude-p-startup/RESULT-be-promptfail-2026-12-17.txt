@@ -1,0 +1,36 @@
+run-be-promptfail.sh 2 on Claude Code 2.1.351 (npm 16 Dec 2026) and 2.1.283, run 2026-12-17T08:47:29-08:48:05Z, not logged in. Prediction b274c09: HIT 24/24 cells (controls held: U0 passed, U2 blocked).
+A UserPromptSubmit guard that exits 1, or whose command is missing (shell exit 127), let the prompt through on both versions (U1 4/4, UN 4/4).
+With "onFailure":"block": blocked on 2.1.351 (U1B 2/2, UNB 2/2, message 'failed; blocking because onFailure is "block"');
+on 2.1.283 the same settings let the prompt through (U1B 2/2, UNB 2/2) and printed no warning about the field (the docs say v2.1.295+).
+Side note: a prompt blocked by the hook exited rc 0 under -p (U2 4/4 on both versions; U1B, UNB on 2.1.351); a script that checks only the exit code reads a block as success.
+Limits: UserPromptSubmit only, not PreToolUse (that needs a model: run bd, staged). n=2 per cell per version. Linux. Receipts per line.
+
+Thu Dec 17 08:47:29 UTC 2026
+2.1.351 (Claude Code)
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1B | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 1]: failed; blocking because onFailure is "block" No stderr output  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1B | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 1]: failed; blocking because onFailure is "block" No stderr output  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UN | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UN | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UNB | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; /nonexistent/guard-be]: failed; blocking because onFailure is "block" /bin/sh:  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UNB | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; /nonexistent/guard-be]: failed; blocking because onFailure is "block" /bin/sh:  | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+Thu Dec 17 08:47:41 UTC 2026
+2.1.283 (Claude Code)
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U0 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U2 | HOOK yes | PASS no | rc 0 | out: UserPromptSubmit operation blocked by hook: [touch <h>/HOOK; exit 2]: No stderr output  Original prompt: ok  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1 | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1B | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+U1B | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UN | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UN | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UNB | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+UNB | HOOK yes | PASS yes | rc 1 | out: Not logged in · Please run /login  | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found
+Thu Dec 17 08:48:05 UTC 2026

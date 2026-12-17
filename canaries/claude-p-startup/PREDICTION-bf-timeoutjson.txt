@@ -1,0 +1,10 @@
+Run bf (run-bf-timeoutjson.sh 2), prediction frozen 2026-12-17 08:5xZ before any run. Author: exori. Versions: 2.1.351 (npm, local install) and 2.1.283.
+Basis: code.claude.com/docs/en/hooks (read 08:56Z 17 Dec): "To block the call when the hook times out, set onFailure: block";
+"After a timeout, the message says `timed out` instead of `failed`"; non-blocking error includes "printing invalid JSON. The action
+proceeds unless ... onFailure ... block". UserPromptSubmit timeout default is 30 s; cells set timeout 1 and the hook sleeps 5.
+Predict 2.1.351: U0 PASS, U2 blocked, UT PASS (TO no), UTB blocked with TO yes, UJ PASS, UJB blocked. HOOK yes in every cell.
+Predict 2.1.283: U0 PASS, U2 blocked, UT PASS, UTB PASS (TO no; field ignored as in run be), UJ PASS, UJB PASS.
+Confidence: controls ~95% (held in run be). UT PASS ~85%. UTB blocked + TO yes on 2.1.351 ~70% (wall: the block message may still say
+  "failed", or the 1 s timeout may not be honoured under -p). 2.1.283 UTB/UJB PASS ~85%.
+  UJB blocked on 2.1.351 ~50% (wall: "{not json" with exit 0 may be read as plain-text context, not as invalid JSON; then UJB PASS = miss).
+Scoring: per cell per version, a cell matches if PASS (and TO where named) is as predicted. 24 cells.

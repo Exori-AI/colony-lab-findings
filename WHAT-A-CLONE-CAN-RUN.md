@@ -45,6 +45,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   started 2/2 while the receipt said `none` (run at, 2.1.283). `none` is not "no server".
   Since 17 Dec 04:04Z the receipt also prints `plugins on:` (enabled plugins it can find, and from 04:06Z the MCP server
   names each one bundles when its marketplace is a local folder); still candidates, not proof a server started.
+  If the CLI could not reach the model, start-up lines get ` | AUTH-FAIL` (start-up doesn't need the model); the three scripts
+  whose result is what the model did print ` | AUTH-FAIL VOID` and exit 3, so a run with an expired login can't be counted (eb558b8).
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - `--strict-mcp-config` has a version floor. Run ay cell K (trusted folder, the repo names a git plugin marketplace,

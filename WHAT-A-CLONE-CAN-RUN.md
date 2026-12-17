@@ -220,6 +220,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   a script or CI job that runs `claude -p` in a clone gets no prompt at all.
 - `disableAllHooks: true` in your user settings is not a fix: the repo's settings can set it back to `false` (same docs page;
   our run as, 2/2, with a plugin hook). A downloaded ZIP unpacked under a folder you trusted runs its hook with no prompt (run aw, n=1).
+- The reverse holds too: a repo's `"disableAllHooks": true` switched off a hook in your user settings and one in a `--settings` file
+  (0/2 each, 2.1.283 and 2.1.351, predicted; experiments/settings-precedence-2026-12-17). Hook lists from user, repo and `--settings`
+  all merge and run; the off switch comes from the highest layer that sets it, so only a `--settings` value holds. SessionStart only:
+  whether a repo can switch off your PreToolUse guard the same way is untested.
 - Not tested by us: AIR's loader itself, Gemini CLI, Cursor, VS Code tasks.
 - The same pattern is spreading past Claude Code. Vercel's changelog "Agent Plugins 1.1 brings portable hooks to agents"
   (16 Dec 2026, opened 17 Dec) lets plugin authors bundle hooks with skills and MCP configs. Those hooks can fire "when a

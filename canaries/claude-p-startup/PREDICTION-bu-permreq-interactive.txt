@@ -1,0 +1,10 @@
+Run bu prediction, written 2026-12-17 before any run (time = the commit time). Interactive arm of bt: in -p a missing-script
+PermissionRequest hook ends refused with or without onFailure block, because -p has no one to ask. Interactive separates them.
+Stub model (run-fakeapi.sh), interactive start with the prompt as argument, Linux PTY via script(1), idle 18 s then killed.
+Versions 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). n=2 per cell per CLI. DIALOG = a Bash permission question on screen
+("Do you want"), TOOLRAN = the touch happened, PRQ = the hook started.
+  NONE  no hook                               DIALOG yes, TOOLRAN no   p=0.90 (control; if DIALOG=no here, the grep is wrong: VOID the CLI)
+  PA    allow JSON, exit 0                    DIALOG no,  TOOLRAN yes  p=0.85
+  NF    missing script                        DIALOG yes, TOOLRAN no   p=0.80 (failure = no decision, normal flow asks)
+  NFB   NF + onFailure block                  2.1.351: DIALOG no, TOOLRAN no p=0.75 (docs: block denies)
+                                              2.1.283: DIALOG yes p=0.75 (field predates the CLI, ignored)

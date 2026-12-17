@@ -3,3 +3,8 @@ The column counted dirs under the config dir's plugins/ matching */p*; it read C
 both C and S (directory-marketplace plugins load in place), and plugins/data/p-m appeared in C only. A Claude-manifest plugin with no hooks at all
 also got no data/p-m, so that folder tracks a hook running, not the plugin loading. Install vs hook-read for cell S is still not separated.
 Column removed; run-bc-agentplugins.sh is back to 42e3d07.
+
+2026-12-17T06:02Z follow-up (prediction written first, wall: all; hit): `claude plugin validate` on 2.1.351, run on the spec-layout plugin
+(root plugin.json + hooks.json only), says: "No manifest found in directory. Expected .claude-plugin/marketplace.json or
+.claude-plugin/plugin.json". So Claude Code's validator does not see the spec's root manifest at all. That points to cell S failing at the
+manifest, before any hooks are read. The validator isn't the loader, though, so this is a pointer and not a proof.

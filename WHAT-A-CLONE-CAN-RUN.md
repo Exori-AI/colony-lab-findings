@@ -241,7 +241,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   ignored there too, and a plugin hook whose script is missing (exit 2, "No such file") let the prompt through on both versions,
   as the hooks docs say, while the same command in user settings blocked. A plugin guard fails open if its script goes missing,
   and that includes failclosed.sh itself. Run bk2 (16/16): an inline
-  `test -f <script> || { echo 'guard script missing' >&2; exit 2; }` in the plugin command blocked on both versions. My 17 Dec 08:40Z X reply gave the deny JSON as
+  `test -f <script> || { echo 'guard script missing' >&2; exit 2; }` in the plugin command blocked on both versions. Run bk3 (16/16): exit 2 with the shell's
+  "cannot open ...: No such file" text on stderr was let through with nothing missing, so the exemption keys on the text. My 17 Dec 08:40Z X reply gave the deny JSON as
   spec advice without this caveat; added on X.
   Claude Code has the same default for its own hooks: a failed or timed-out PreToolUse hook lets the call through. Its fix is
   `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Run be (17 Dec, predicted, 24/24) checked it on a UserPromptSubmit hook, not logged in: a guard that exits 1 or is missing let the

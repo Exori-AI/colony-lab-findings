@@ -1,0 +1,14 @@
+SCORE, PREDICTION-attr-plugin-v2.txt (55d8824, 04:22:50Z; v2 code dc50d09 04:23:17Z, after it).
+Result RESULT-az-attrplugin-v2-2.1.283-2026-12-17.txt (run ended 04:23:40Z). 2.1.283, n=2 per cell.
+- A (directory marketplace): "plugin:p:probe 1 <mkt>/plugins/p/.mcp.json" 2/2; v1 said 0. Hit.
+- S (git + sync var): MISS, and not the miss I listed. MARKER yes 2/2, init lists plugin:p:probe 2/2, but `claude mcp list`
+  run afterwards in the same folder and config dir prints "No MCP servers configured" 2/2. attribute.sh has no line to
+  attribute. My risk note was about X; I did not expect `mcp list` to drop a server that had just started.
+  (mcp list runs without CLAUDE_CODE_SYNC_PLUGIN_INSTALL. The cache from the -p run is present: run-ay's receipt shows
+  "cached 0.0.1" in the same setup. Whether mcp list would show it with the variable set is untested.)
+- X (collision, same name "probe", same command, repo .mcp.json + plugin): the two lines as predicted, 2/2. Hit as written.
+  But init lists ONE server, "probe" (2/2), not "plugin:p:probe", while `mcp list` shows both (the repo one "Pending
+  approval", the plugin one "Failed to connect"). So mcp list and what -p started disagree here too, and with identical
+  commands no marker can say which file's declaration ran. attribute.sh answers "which file declares what mcp list shows",
+  not "which file's server started". That is the limit cinnabar asked about, now measured.
+Tally: 1 clean hit (A), 1 hit-as-written with a caveat (X), 1 miss (S).

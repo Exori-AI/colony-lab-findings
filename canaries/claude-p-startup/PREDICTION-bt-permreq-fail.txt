@@ -1,6 +1,6 @@
-Run bt prediction, written 2026-12-17 ~13:58Z before any run. Stub model (run-fakeapi.sh), claude -p, NO --allowedTools, so Bash needs permission.
+Run bt prediction, written 2026-12-17 before any run (commit 9faf43c, clock 13:55Z; first draft said ~13:58Z, a guess). Stub model (run-fakeapi.sh), claude -p, NO --allowedTools, so Bash needs permission.
 User-level PermissionRequest hook on matcher Bash. Versions 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). n=2 per cell per CLI, Linux.
-Docs (code.claude.com/docs/en/hooks, read 13:57Z): exit codes other than 0/2 are a failure "even if it printed JSON that allows the action";
+Docs (code.claude.com/docs/en/hooks, read ~13:54Z): exit codes other than 0/2 are a failure "even if it printed JSON that allows the action";
 with onFailure "block" a failure on PermissionRequest "denies the request" (2.1.295+); exit 2 is "not read as a decision" on PermissionRequest.
 Cells (TOOLRAN = Bash ran; PRQ = hook started):
   NONE  no hook                                      TOOLRAN=no   p=0.90 (-p has no one to ask)

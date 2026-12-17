@@ -1,0 +1,20 @@
+Run 2026-12-17T13:41Z, after PREDICTION-bq-usertypos-pretool.txt (21c7c87). fakeapi stub model (no login), n=2 per cell,
+2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16). Raw: out-bq-283.txt, out-bq-351.txt.
+Each cell: ~/.claude/settings.json = PreToolUse exit-2 guard on Bash + one extra entry. Same verdicts on both CLIs.
+
+  Q0 guard only                     blocked  4/4   predicted blocked (0.97)   HIT
+  QS deny as a string               Bash RAN 4/4   predicted dropped (0.65)   HIT
+  QR malformed rule "Bash(ls) x"    blocked  4/4   predicted holds   (0.85)   HIT
+  QE env value a number (1)         blocked  4/4   predicted dropped (0.55)   MISS
+  QC cleanupPeriodDays "30"         Bash RAN 4/4   predicted dropped (0.90)   HIT
+  QH unknown hook event PreToolUseX blocked  4/4   predicted holds   (0.80)   HIT
+  stderr: 2.1.351 "did not load" on QS/QC, "were skipped" on QR/QH, nothing on QE  predicted shows (0.7)  HIT
+          2.1.283 nothing on any cell                                            predicted silent (0.7) HIT
+Cells 5/6, stderr 2/2. 24/24 runs consistent within cell.
+
+Reading: two settings typos that look harmless (a deny written as a string, a number written in quotes, the docs' own
+example of a Settings Error) take the whole user file down, the PreToolUse guard with it; Bash ran.
+Malformed rules and unknown hook events only lose themselves, as documented. A number in env was accepted with no
+warning (my miss: I gave it 0.55 to drop); whether the value reached the child env as "1" was not checked.
+On 2.1.283 none of this is visible in -p; on 2.1.351 the two kinds are told apart on stderr.
+Limits: stub model, -p mode only, user scope only, Linux, n=2. Interactive UI not looked at.

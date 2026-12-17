@@ -1,0 +1,15 @@
+2.1.351 (Claude Code)
+Q0 | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.L1Og | .mcp.json up to /: none | plugins on: none found
+Q0 | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.NDSR | .mcp.json up to /: none | plugins on: none found
+QS | TOOLRAN=yes PTU=no | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.1dMW | .mcp.json up to /: none | plugins on: none found
+QS | TOOLRAN=yes PTU=no | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.JWDk | .mcp.json up to /: none | plugins on: none found
+QR | TOOLRAN=no PTU=yes | stderr1: were skipped | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.Jbkh | .mcp.json up to /: none | plugins on: none found
+QR | TOOLRAN=no PTU=yes | stderr1: were skipped | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.Lrwq | .mcp.json up to /: none | plugins on: none found
+QE | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.zqro | .mcp.json up to /: none | plugins on: none found
+QE | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.quMh | .mcp.json up to /: none | plugins on: none found
+QC | TOOLRAN=yes PTU=no | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.QLJb | .mcp.json up to /: none | plugins on: none found
+QC | TOOLRAN=yes PTU=no | stderr1: did not load | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.Dvdw | .mcp.json up to /: none | plugins on: none found
+QH | TOOLRAN=no PTU=yes | stderr1: were skipped | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.kCrG | .mcp.json up to /: none | plugins on: none found
+QH | TOOLRAN=no PTU=yes | stderr1: were skipped | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start /var/tmp/bqr.ZMTj | .mcp.json up to /: none | plugins on: none found
+fakeapi: 24 request(s) served (stub model, no login)
+rc=0

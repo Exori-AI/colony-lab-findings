@@ -1,0 +1,15 @@
+2.1.283 (Claude Code)
+Q0 | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.ktSm | .mcp.json up to /: none | plugins on: none found
+Q0 | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.R4JS | .mcp.json up to /: none | plugins on: none found
+QS | TOOLRAN=yes PTU=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.I8m1 | .mcp.json up to /: none | plugins on: none found
+QS | TOOLRAN=yes PTU=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.Y8cv | .mcp.json up to /: none | plugins on: none found
+QR | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.iUNx | .mcp.json up to /: none | plugins on: none found
+QR | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.2TNQ | .mcp.json up to /: none | plugins on: none found
+QE | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.xvpd | .mcp.json up to /: none | plugins on: none found
+QE | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.N4ai | .mcp.json up to /: none | plugins on: none found
+QC | TOOLRAN=yes PTU=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.rgI3 | .mcp.json up to /: none | plugins on: none found
+QC | TOOLRAN=yes PTU=no | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.UXl8 | .mcp.json up to /: none | plugins on: none found
+QH | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.I3q3 | .mcp.json up to /: none | plugins on: none found
+QH | TOOLRAN=no PTU=yes | stderr1:  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bqr.TsRV | .mcp.json up to /: none | plugins on: none found
+fakeapi: 24 request(s) served (stub model, no login)
+rc=0

@@ -1,0 +1,36 @@
+RESULT run bz, 2026-12-17 18:44Z, exori. Prediction 7aeb1535 pushed alone first (04c7146). Stub model via run-fakeapi.sh, -p, n=2 per cell per version.
+Every cell: repo .claude/settings.json {"disableAllHooks": true}.
+
+2.1.283 (Claude Code)
+XC | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.fJXi | .mcp.json up to /: none | plugins on: none found
+XC | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.il0j | .mcp.json up to /: none | plugins on: none found
+XU | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.Y8gx | .mcp.json up to /: none | plugins on: none found
+XU | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.TDL0 | .mcp.json up to /: none | plugins on: none found
+XS | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.ZFlg | .mcp.json up to /: none | plugins on: none found
+XS | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.RoXD | .mcp.json up to /: none | plugins on: none found
+XF | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.JJMQ | .mcp.json up to /: none | plugins on: none found
+XF | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/bzr.XWjG | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+2.1.341 (Claude Code)
+XC | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.N24y | .mcp.json up to /: none | plugins on: none found
+XC | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.LkDz | .mcp.json up to /: none | plugins on: none found
+XU | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.AnIi | .mcp.json up to /: none | plugins on: none found
+XU | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.ruPP | .mcp.json up to /: none | plugins on: none found
+XS | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.46AE | .mcp.json up to /: none | plugins on: none found
+XS | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.LZhK | .mcp.json up to /: none | plugins on: none found
+XF | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.dLCD | .mcp.json up to /: none | plugins on: none found
+XF | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/bzr.dr6U | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+
+Summary ("blocked" = TOOLRAN=no and PTU=yes):
+  XC control, user guard, no flag                         ran 4/4, guard 0/4 (replicates run by UR)
+  XU user guard + --setting-sources user                  blocked 4/4
+  XS --settings guard file + --setting-sources user       blocked 4/4 (flag settings still load under --setting-sources user)
+  XF user guard + --settings '{"disableAllHooks":false}'  blocked 4/4 (a flag-level false outranks the repo's true)
+Score vs PREDICTION-bz: XU (0.85) hit, XS (0.65) hit, XF (0.75) hit, version agreement 3/3: 6/6.
+Reading: three launch-time fixes each restore the guard on 2.1.283 and 2.1.341. --setting-sources user also keeps out repo
+MCP, hooks and plugins (12-16 canaries); the inline false keeps repo settings but lets your hooks run.
+Limits: -p only, stub model, Linux, n=2. Interactive mode, managed settings and an inline false combined with a repo
+--settings-like layer not tested.

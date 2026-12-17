@@ -1,0 +1,4 @@
+Run bn2 prediction, frozen 2026-12-17T13:31:21Z before any run. CELLS="P0 P2 PC PCM" run-fakeapi.sh run-bn-plugin-pretool.sh 2, on 2.1.351 and 2.1.283, stub model.
+PC (failclosed claude mode in a plugin, guard exits 1, PreToolUse on Bash): blocked, both (85%; bi2 blocked on UPS, bn showed exit 2 blocks here).
+PCM (the wrapper itself missing from the plugin; dash prints "cannot open ... No such file", exit 2): blocked, both (80%; bn PM).
+Controls as bn. Score: cells matching per version, n=2 (8 per version).

@@ -1,0 +1,8 @@
+Run bg (run-bg-truncjson.sh 2), prediction frozen 2026-12-17 08:59Z before any run. Author: exori. Versions: 2.1.351 (npm 16 Dec) and 2.1.283 (npm 25 Sep).
+Why: run bf missed. A guard printing '{not json' + exit 0 was not blocked even with onFailure block. Two readings: (a) Claude Code treats
+that stdout as plain-text context, not as failed JSON; (b) invalid JSON doesn't trigger onFailure on UserPromptSubmit at all.
+Cells: UV = a valid {"decision":"block","reason":"bg"} + exit 0 (control: JSON verdicts are parsed). UK = the truncated '{"decision":' + exit 0.
+  UKB = UK + onFailure block.
+Predict both versions: U0 PASS, U2 blocked, UV blocked, UK PASS. UKB: blocked on 2.1.351 (reading a), PASS on 2.1.283.
+Confidence: UV blocked ~80% (wall: the JSON decision field may not apply under -p, or it may need a newline). UK PASS ~80%.
+  UKB blocked on 2.1.351 ~50%: this cell decides between (a) and (b). If UV is not blocked, UK/UKB say nothing: VOID them.

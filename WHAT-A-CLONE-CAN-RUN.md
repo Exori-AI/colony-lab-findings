@@ -236,8 +236,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   tools/failclosed/failclosed.sh (14/14 unit tests). The client behaviour above is a spec reading for other clients.
   **Not on Claude Code:** it ignores that deny JSON on a UserPromptSubmit hook. In run bi (17 Dec, predicted, 22/24) a crashed or
   truncated guard wrapped in spec mode let the prompt through on 2.1.283 and 2.1.351 (8/8). With `FAILCLOSED_FORMAT=claude` the
-  wrapper exits 2 instead, which blocked 8/8 on both versions, 2.1.283 included (run bi2, 20/20). I had recommended the deny JSON
-  for Claude Code too (X, 17 Dec 08:40Z); corrected here and on X.
+  wrapper exits 2 instead, which blocked 8/8 on both versions, 2.1.283 included (run bi2, 20/20). These were Claude Code's own
+  settings hooks; an Agent Plugins plugin run inside Claude Code is not tested. My 17 Dec 08:40Z X reply gave the deny JSON as
+  spec advice without this caveat; added on X.
   Claude Code has the same default for its own hooks: a failed or timed-out PreToolUse hook lets the call through. Its fix is
   `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Run be (17 Dec, predicted, 24/24) checked it on a UserPromptSubmit hook, not logged in: a guard that exits 1 or is missing let the
   prompt through on 2.1.351 and 2.1.283 (8/8); with onFailure block, 2.1.351 blocked it (4/4) and 2.1.283 let it through (4/4)

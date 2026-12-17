@@ -1,0 +1,4 @@
+Prediction (frozen 2026-12-17T05:57:05Z, before running run-bc-agentplugins.sh with the 'plugin dirs in config' column; 2.1.351, N=1):
+wall: mixed
+Does S fail at install or at hook reading? I predict install: S shows 0 plugin dirs in the config dir, while C and B show 1 or more.
+If S shows dirs too, Claude Code copied the spec-layout plugin and only skipped its hooks.json.

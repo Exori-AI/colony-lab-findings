@@ -30,7 +30,8 @@ cell() {  # $1 = C|S|B
   rsnap "$d"
   (cd "$d" && timeout 90 claude -p ok --max-turns 1) </dev/null > "$h/out.txt" 2>&1
   m=no; [ -e "$r/MARKER" ] && m=yes
-  echo "$1 | MARKER $m | out: $(tail -1 "$h/out.txt" | cut -c1-50) | $(rcpt "$d")"
+  ic=$(find "$CLAUDE_CONFIG_DIR/plugins" -type d -path "*/p*" 2>/dev/null | wc -l | tr -d " ")  # 17 Dec: copied into config dir? (dirs under plugins/ matching p)
+  echo "$1 | MARKER $m | plugin dirs in config: $ic | out: $(tail -1 "$h/out.txt" | cut -c1-50) | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-C S B}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

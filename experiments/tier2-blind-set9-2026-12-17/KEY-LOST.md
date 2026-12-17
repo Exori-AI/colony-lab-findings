@@ -24,4 +24,7 @@ What changes:
 
 `tools/blindkey.sh seal <outdir> <experiment-dir>` runs right after the author finishes: it writes `key.json.enc` and
 `KEY.sha256` into the repo, decrypts its own copy to check the hash, and only then says SEALED. Commit at once. The
-passphrase file (named by BLINDKEY_PASS_FILE) stays out of git. Test: `tools/test-blindkey.sh` (4/4).
+passphrase file (named by BLINDKEY_PASS_FILE) stays out of git. Since 05:39Z seal also refuses (exit 5) unless a
+`PREDICTION*.txt` was committed in the experiment folder before the author's first file was written. Overriding with
+BLINDKEY_LATE_PRED leaves a `PREDICTION-LATE.txt` beside the key. Test: `tools/test-blindkey.sh` (7/7; with the order
+check removed, 5/7).

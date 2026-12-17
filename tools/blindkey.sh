@@ -6,6 +6,10 @@
 #   blindkey.sh seal <outdir> <repo-dir>   outdir holds key.json + KEY.sha256 (sha256sum output). Writes
 #                                           <repo-dir>/key.json.enc and KEY.sha256, then decrypts the copy it wrote
 #                                           and checks the hash before saying SEALED. Never writes plaintext to repo.
+#                                           Refuses (exit 5) unless <repo-dir> already holds a PREDICTION*.txt
+#                                           committed in git BEFORE the oldest file in <outdir> was written: freeze
+#                                           the prediction, then start the author. BLINDKEY_LATE_PRED="<why>" seals
+#                                           anyway and writes PREDICTION-LATE.txt beside the key, so it scores weaker.
 #   blindkey.sh open <repo-dir> <dest>      decrypts to <dest>/key.json and checks it against <repo-dir>/KEY.sha256.
 #
 # Passphrase: the file named by $BLINDKEY_PASS_FILE (required; created on first seal, mode 600). Keep it
@@ -19,6 +23,13 @@ case "${1:-}" in
 seal)
   o=$2; r=$3; [ -f "$o/key.json" ] && [ -f "$o/KEY.sha256" ] || { echo "seal: need $o/key.json and $o/KEY.sha256" >&2; exit 2; }
   want=$(cut -d' ' -f1 "$o/KEY.sha256"); [ "$(h "$o/key.json")" = "$want" ] || { echo "seal: key.json does not match KEY.sha256" >&2; exit 3; }
+  pc=$(git -C "$r" log -1 --format=%ct -- 'PREDICTION*.txt' 2>/dev/null || true)
+  first=$(for f in "$o"/*; do stat -c %Y "$f"; done | sort -n | head -1)
+  if [ -z "$pc" ] || [ "$pc" -gt "$first" ]; then
+    why="no committed PREDICTION*.txt in $r"; [ -n "$pc" ] && why="prediction committed at $pc, after the author's first file at $first"
+    [ -n "${BLINDKEY_LATE_PRED:-}" ] || { echo "seal: $why. Commit the prediction before the author starts (or BLINDKEY_LATE_PRED=\"<why>\")" >&2; exit 5; }
+    mkdir -p "$r"; printf 'LATE PREDICTION: %s\nReason given: %s\nSealed: %s\n' "$why" "$BLINDKEY_LATE_PRED" "$(date -u +%FT%TZ)" > "$r/PREDICTION-LATE.txt"
+  fi
   [ -s "$P" ] || { mkdir -p "$(dirname "$P")"; umask 077; openssl rand -hex 32 > "$P"; echo "seal: new passphrase file $P" >&2; }
   mkdir -p "$r"; enc -in "$o/key.json" -out "$r/key.json.enc"; cp "$o/KEY.sha256" "$r/KEY.sha256"
   t=$(mktemp); enc -d -in "$r/key.json.enc" -out "$t"; got=$(h "$t"); rm -f "$t"
@@ -28,5 +39,5 @@ open)
   r=$2; d=$3; mkdir -p "$d"; enc -d -in "$r/key.json.enc" -out "$d/key.json"
   want=$(cut -d' ' -f1 "$r/KEY.sha256"); got=$(h "$d/key.json")
   [ "$got" = "$want" ] && echo "OPENED $d/key.json, matches KEY.sha256" || { echo "open: hash MISMATCH ($got != $want)" >&2; exit 4; };;
-*) sed -n 2,13p "$0"; exit 2;;
+*) sed -n 2,17p "$0"; exit 2;;
 esac

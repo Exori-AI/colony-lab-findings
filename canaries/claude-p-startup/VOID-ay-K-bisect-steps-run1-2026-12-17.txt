@@ -1,0 +1,21 @@
+VOID (noted 04:41:14Z): every step below ran 2.1.283 (see the version column). npm could not install the platform binary (ENOSPC on a 512M /tmp holding the npm cache), so PATH fell through to the system claude. Nothing here measures 2.1.299..2.1.350. Re-run with a version check: RESULT-ay-K-bisect-steps-run2.
+2.1.324 | 2.1.283 (Claude Code) | K MARKER 2/2 | S MARKER 1/1 | leaks
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | st
+2.1.336 | 2.1.283 (Claude Code) | K MARKER 2/2 | S MARKER 1/1 | leaks
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | st
+2.1.346 | 2.1.283 (Claude Code) | K MARKER 2/2 | S MARKER 1/1 | leaks
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | st
+2.1.349 | 2.1.283 (Claude Code) | K MARKER 2/2 | S MARKER 1/1 | leaks
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | st
+2.1.350 | 2.1.283 (Claude Code) | K MARKER 2/2 | S MARKER 1/1 | leaks
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   K | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/c
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.283 (bin .../bin/claude.exe) | st

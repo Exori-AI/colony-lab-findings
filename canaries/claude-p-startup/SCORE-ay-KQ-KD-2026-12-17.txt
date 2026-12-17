@@ -1,0 +1,5 @@
+SCORE for PREDICTION-ay-KQ.txt (10f9685) and PREDICTION-ay-KD.txt (2b65595), written 04:45Z 2026-12-17.
+KQ: K MARKER NONE on 2.1.283: MISS (2/2 started). K NONE on 2.1.351: HIT (0/2). Q NONE, no clone, no cache, both versions: HIT.
+KD: K ALL 3/3 on 2.1.283: HIT. D (directory marketplace + sync + strict) NONE on 2.1.283 (0/3): HIT. 2.1.351 K and D NONE: HIT.
+Control: RESULT-at-K-control-2.1.283 (J 2/2 started, K 0/2 with the same state, run-at) shows the leak is specific to the git-marketplace sync path, not to strict in general.
+On 2.1.351 K still clones the repo's git marketplace into the config dir and fills the plugin cache; only --setting-sources user (Q) stopped clone, cache and server.

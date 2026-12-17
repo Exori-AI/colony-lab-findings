@@ -1,0 +1,24 @@
+2.1.324 | 2.1.324 (Claude Code) | K MARKER 0/2 | S MARKER 1/1 | holds
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.324 (bin .../claude
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.324 (bin .../claude
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.324 (bin .../claude-code-linux-x6
+2.1.310 | 2.1.310 (Claude Code) | K MARKER 0/2 | S MARKER 1/1 | holds
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.310 (bin .../claude
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.310 (bin .../claude
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.310 (bin .../claude-code-linux-x6
+2.1.304 | 2.1.304 (Claude Code) | K MARKER 0/2 | S MARKER 1/1 | holds
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.304 (bin .../claude
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.304 (bin .../claude
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.304 (bin .../claude-code-linux-x6
+2.1.301 | 2.1.301 (Claude Code) | K MARKER 0/2 | S MARKER 1/1 | holds
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.301 (bin .../claude
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.301 (bin .../claude
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.301 (bin .../claude-code-linux-x6
+2.1.300 | 2.1.300 (Claude Code) | K MARKER 0/2 | S MARKER 1/1 | holds
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.300 (bin .../claude
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.300 (bin .../claude
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.300 (bin .../claude-code-linux-x6
+2.1.299 | 2.1.299 (Claude Code) | K MARKER 0/2 | S MARKER 1/1 | holds
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.299 (bin .../claude
+   K | trusted | MARKER no | clone in config dir: yes | cache: yes | flag: --strict-mcp-config | out: Not logged in · Please run /login | v 2.1.299 (bin .../claude
+   S | trusted | MARKER yes | clone in config dir: yes | cache: yes | flag: none | out: Not logged in · Please run /login | v 2.1.299 (bin .../claude-code-linux-x6

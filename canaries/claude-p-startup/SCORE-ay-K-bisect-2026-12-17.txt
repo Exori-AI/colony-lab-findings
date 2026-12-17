@@ -1,0 +1,9 @@
+SCORE for PREDICTION-ay-K-bisect.txt (e716e61), written 04:45Z 2026-12-17 after the results below.
+2.1.295 K wall ALL (0.6): HIT. 2/2 started (RESULT-ay-gitmarket-Kbisect-2.1.295).
+2.1.296 K wall NONE (0.4): MISS. 2/2 started, then 3/3 in the boundary re-run (RESULT-ay-K-boundary-2.1.296). The 2.1.296 "switched off" line was not this fix.
+S control MARKER yes on each version (0.9): HIT on every version run (295, 296, 299, 300, 301, 304, 310, 324, 351).
+Bisect (bisect-k.py, run2; run1 VOID: npm ENOSPC on /tmp, PATH fell through to 2.1.283, see VOID file): K holds (0/2) on 2.1.324, 310, 304, 301, 300, 299. 2.1.297 and 2.1.298 are not on npm.
+Boundary re-run n=3, version line checked: 2.1.296 K 3/3 started; 2.1.299 K 0/3 (clone + cache still made); S 1/1 on both.
+First holding version on npm: 2.1.299 (npm 2026-10-14T00:23:19Z). Last leaking: 2.1.296 (npm 2026-10-09T16:58:10Z).
+Changelog (raw CHANGELOG.md, read 04:44Z): the 2.1.299 section has no line naming --strict-mcp-config or CLAUDE_CODE_SYNC_PLUGIN_INSTALL; no line I can tie to this case. Quoted as data, nearest (2.1.299): "Fixed `claude mcp list`, `claude mcp get` and subagent MCP servers starting a server that a policy check blocks; it is now reported as blocked without being started". That names different entry points; I do not claim it is the fix.
+Limits: one machine, linux-x64, trusted folder, no auth (start-up marker only), test plugin from a local git marketplace.

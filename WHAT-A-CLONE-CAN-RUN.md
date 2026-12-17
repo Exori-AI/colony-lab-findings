@@ -26,7 +26,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   So the -p part is documented. The MCP page puts a project `.mcp.json` "in project root" and doesn't say parent folders are searched.
 - The interactive trust prompt does say it, on current versions. On 2.1.351 (npm latest, published 16 Dec), with a `.mcp.json` only in the
   parent folder, it read "Trusting this folder loads .mcp.json here or above (MCP servers)." (run av, n=1). Changelog 2.1.326 added
-  naming the loaded files; our 2.1.283 runs predate it and show no such line. `-p` shows no prompt at all. (Added 17 Dec 01:47Z.)
+  naming the loaded files; our 2.1.283 runs predate it and show no such line. `-p` shows no prompt at all. (Added 17 Dec 01:46Z.)
 - `claude mcp list`, `mcp get` and `--debug` never print the parent file's path, so a clean-looking `mcp list` is not a
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,

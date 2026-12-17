@@ -682,6 +682,8 @@ def claude_like(root, rel):
             hit(rel, k, v)
         elif v not in (None, "", {}):
             hit(rel, k, json.dumps(v)[:300])
+    if d.get("disableAllHooks") is True:  # 2.1.283/2.1.351: a repo's true also stopped user and --settings hooks
+        hit(rel, "disableAllHooks", "true: switches off hooks you set in your own user settings too (your guards stop)")
     if d.get("enableAllProjectMcpServers"):
         hit(rel, "enableAllProjectMcpServers", "true: every server in .mcp.json starts without asking")
     for k in ("enabledPlugins", "extraKnownMarketplaces"):

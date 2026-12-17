@@ -31,7 +31,7 @@ for l in open(sys.argv[1]):
     except Exception: continue
     if j.get("type")=="system" and j.get("subtype")=="init": print(";".join("%s=%s"%(s.get("name"),s.get("status")) for s in j.get("mcp_servers",[]))); break
 else: print("no init event")' "$h/init.jsonl")
-  echo "$1 | MARKER $mk | init: $srv | mcp list: $(grep -v '^Checking' "$h/list.txt" | grep . | tr '\n' ';' | cut -c1-200) | attribute.sh: $(cd "$d" && sh "$ATTR" "$h/list.txt" | tr '\t\n' ' ;') | $(rcpt "$d")"
+  echo "$1 | MARKER $mk | init: $srv | mcp list: $(grep -v '^Checking' "$h/list.txt" | grep . | tr '\n' ';' | cut -c1-200) | attribute.sh: $(cd "$d" && sh "$ATTR" "$h/list.txt" | tr "\t\n" " ;") | v1: $(cd "$d" && sh "$here/attribute-v1.sh" "$h/list.txt" | tr "\t\n" " ;") | $(rcpt "$d")"
   rm -rf "$h" "$d"
 }
 for c in ${CELLS:-A}; do i=0; while [ $i -lt "$N" ]; do cell $c; i=$((i+1)); done; done

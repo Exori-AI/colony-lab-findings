@@ -1,0 +1,8 @@
+Run 2026-12-17 ~11:33-11:35Z. Prediction 5daf9d8 (CLI), 0ae587f (hookcheck), both before their runs.
+CLI: 10/10 cells matched (5 per version, 2.1.283 and 2.1.351): every symlink route fired the repo hook 2/2.
+  S1 .claude -> .cfg (hidden dir in repo), S2 settings.json -> ../.cfg/s.json, S3 settings.json -> absolute path outside
+  the clone, S4 settings.json -> ../.git/hooks-cfg.json (target not tracked; planted after clone). Claude Code follows them all.
+hookcheck (2.1.283 clones): 5/5 matched, all non-zero. S0,S1,S2,S4 exit 1 (AUTO SessionStart). S3 exit 2: AUTO plus
+  "symlink to ... (outside the repo); read it by hand".
+Gap seen, not scored: for S4 the hook text lives in an untracked file under .git, so a commit pin of the tree covers the
+  link, not what it points to. Next cell: does --pin still say "holds" after the .git target changes? Predict first.

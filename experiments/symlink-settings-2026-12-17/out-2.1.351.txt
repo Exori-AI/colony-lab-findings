@@ -1,0 +1,6 @@
+CLI 2.1.351 (Claude Code)
+S0-plain     fired=2/2 home-used=2/2 link=none
+S1-dirlink   fired=2/2 home-used=2/2 link=.cfg
+S2-filelink  fired=2/2 home-used=2/2 link=../.cfg/s.json
+S3-outside   fired=2/2 home-used=2/2 link=<W>/outside/s.json
+S4-dotgit    fired=2/2 home-used=2/2 link=../.git/hooks-cfg.json

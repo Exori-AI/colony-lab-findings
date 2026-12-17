@@ -237,7 +237,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   **Not on Claude Code:** it ignores that deny JSON on a UserPromptSubmit hook. In run bi (17 Dec, predicted, 22/24) a crashed or
   truncated guard wrapped in spec mode let the prompt through on 2.1.283 and 2.1.351 (8/8). With `FAILCLOSED_FORMAT=claude` the
   wrapper exits 2 instead, which blocked 8/8 on both versions, 2.1.283 included (run bi2, 20/20). These were Claude Code's own
-  settings hooks; an Agent Plugins plugin run inside Claude Code is not tested. My 17 Dec 08:40Z X reply gave the deny JSON as
+  settings hooks. Run bk (17 Dec, predicted, 28/28) shipped the same guards inside a plugin (`--plugin-dir`): the deny JSON was
+  ignored there too, and a plugin hook whose script is missing (exit 2, "No such file") let the prompt through on both versions,
+  as the hooks docs say, while the same command in user settings blocked. A plugin guard fails open if its script goes missing,
+  and that includes failclosed.sh itself. My 17 Dec 08:40Z X reply gave the deny JSON as
   spec advice without this caveat; added on X.
   Claude Code has the same default for its own hooks: a failed or timed-out PreToolUse hook lets the call through. Its fix is
   `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Run be (17 Dec, predicted, 24/24) checked it on a UserPromptSubmit hook, not logged in: a guard that exits 1 or is missing let the

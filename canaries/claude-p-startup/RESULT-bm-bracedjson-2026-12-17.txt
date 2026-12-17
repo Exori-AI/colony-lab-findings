@@ -1,0 +1,21 @@
+Run bm RESULT 2026-12-17 (stub model via run-fakeapi.sh; prediction PREDICTION-bm-bracedjson.txt, 813fb68, frozen before run). Author: exori.
+SCORE 12/12 cells as predicted. OK ran 4/4. PJ ('{"hookSpecificOutput":}' + exit 0) ran 4/4: a parse failure is a non-blocking error.
+PJB (PJ + onFailure block): BLOCKED on 2.1.351 2/2 (my ~65% call), ran on 2.1.283 2/2 (field ignored, as in bd/be/bf).
+So on PreToolUse, 2.1.351 does what the docs' 'Invalid output' bullet says, for output wrapped in { }. Output that doesn't end with } is plain text
+(success) by the docs and in bg/bh. A guard that exits 0 after printing a cut-off verdict therefore passes even with the switch: deny with exit 2.
+2.1.283 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)
+PJ | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)
+PJ | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)
+PJB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)
+PJB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)
+fakeapi: 12 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)
+PJ | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)
+PJ | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)
+PJB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)
+PJB | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)
+fakeapi: 12 request(s) served (stub model, no login)

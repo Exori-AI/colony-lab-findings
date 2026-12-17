@@ -1,0 +1,25 @@
+Run bh RESULT 2026-12-17 (stub model via run-fakeapi.sh; prediction PREDICTION-bh-pretooljson.txt, 4e9154f + addendum 5435ecd). Author: exori.
+SCORE 16/16 cells as predicted. OK ran 4/4, PV (valid deny) blocked 4/4, PK (truncated '{"hookSpecificOutput":') ran 4/4, PKB (PK + onFailure block) ran 4/4,
+incl. 2.1.351 (my ~60% call). But the call was right for a wrong reason: the hooks page says stdout that starts with { and does not end with }
+is plain text, i.e. a success, so PKB passing is documented behaviour, not a gap (read 13:2xZ). My basis line ('the docs say invalid JSON is a
+failure the switch blocks') misread the page, and so did bg's write-up. Run bm tests the braced case the docs do call a parse failure.
+2.1.283 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PKB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PKB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PKB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+PKB | TOOLRAN=yes PTU=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe)| .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)

@@ -265,12 +265,19 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   Claude Code has the same default for its own hooks: a failed or timed-out PreToolUse hook lets the call through. Its fix is
   `"onFailure": "block"` on the hook (2.1.295+; code.claude.com/docs/en/hooks, read 17 Dec 08:40Z). Run be (17 Dec, predicted, 24/24) checked it on a UserPromptSubmit hook, not logged in: a guard that exits 1 or is missing let the
   prompt through on 2.1.351 and 2.1.283 (8/8); with onFailure block, 2.1.351 blocked it (4/4) and 2.1.283 let it through (4/4)
-  with no warning about the field. A blocked `claude -p` exited 0. PreToolUse itself needs a model: run bd is staged, not run.
+  with no warning about the field. A blocked `claude -p` exited 0. PreToolUse: see bd below.
   Run bf (17 Dec, predicted, 22/24): a guard that times out also let the prompt through on both versions (4/4); onFailure block
   stopped it on 2.1.351 with "timed out; blocking because onFailure is \"block\"" (2/2), and 2.1.283 again ignored it. Our miss: a guard that
   prints "{not json" and exits 0 was not treated as a failure on 2.1.351 even with block (0/2). Run bg (predicted, 18/20, my miss again):
-  a valid {"decision":"block"} blocks (4/4), but a truncated '{"decision":' still passes with block set (0/2), although the docs list
-  invalid JSON among the failures the switch blocks. Deny with exit 2; don't count on onFailure to catch a malformed verdict.
+  a valid {"decision":"block"} blocks (4/4), but a truncated '{"decision":' still passes with block set (0/2).
+  Correction (17 Dec 13:2xZ): I wrote here that this went against the docs. It doesn't. The hooks page says stdout that starts with `{`
+  and doesn't end with `}` is plain text, a success; '{not json' and '{"decision":' are both that. Only `{...}` that fails to parse is a
+  failure. Run bm (PreToolUse, stub model, predicted 12/12): '{"hookSpecificOutput":}' with block set was blocked on 2.1.351 (2/2), ran
+  on 2.1.283 (2/2). Run bh: the unbraced truncated verdict ran with block set on both (4/4), as documented. So a guard that exits 0 after
+  printing a cut-off verdict still passes. Deny with exit 2.
+  PreToolUse runs bd and bh/bm used a scripted stand-in for the model (tools/fakeapi), so they test the CLI's hook path, not model choices.
+  bd (predicted 32/32): a guard that exits 1, is missing or times out let the Bash call run (12/12 across both versions); with block set,
+  2.1.351 blocked 6/6 and 2.1.283 ran 6/6 with no warning.
 
 ## Limits
 - Single tester, Linux, `-p` mode, small n. Sections 3-4 rely on other people's and our lab's reports; we name each one.

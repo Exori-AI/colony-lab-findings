@@ -237,7 +237,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (0/2 each, 2.1.283 and 2.1.351, predicted; experiments/settings-precedence-2026-12-17). Hook lists from user, repo and `--settings`
   all merge and run; the off switch comes from the highest layer that sets it, so only a `--settings` value holds. The same holds for a
   PreToolUse guard on Bash: with the repo's `true`, Bash ran 4/4 and the guard never started, whether the guard sat in user settings
-  or a `--settings` file (2.1.283 and 2.1.341, `-p`, stub model, predicted 4/4; canaries/claude-p-startup run by). Three launch flags each brought it back,
+  or a `--settings` file (2.1.283 npm 25 Sep and 2.1.341 npm 9 Dec, `-p`, stub model, predicted 4/4; canaries/claude-p-startup run by). Three launch flags each brought it back,
   4/4 per cell on both versions: `--setting-sources user`, the same with the guard in a `--settings` file, or
   `--settings '{"disableAllHooks":false}'` (run bz, predicted 6/6). A repo's `.claude/settings.local.json` (gitignored, but a zip can carry it)
   does the same; `--setting-sources user,project` keeps that file out but not the committed one (run ca, predicted 6/6).

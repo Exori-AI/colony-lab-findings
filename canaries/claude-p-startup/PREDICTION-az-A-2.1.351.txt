@@ -1,0 +1,5 @@
+PREDICTION, written 04:29:11Z 2026-12-17 before the run. run-az-attrplugin.sh cell A only, Claude Code 2.1.351 (npm 2026-12-16T22:48:43Z), n=2.
+Wall: ALL (same as 2.1.283 A).
+- MARKER yes 2/2; init lists plugin:p:probe 2/2.
+- attribute.sh v2: "plugin:p:probe 1 <mkt>/plugins/p/.mcp.json" 2/2. v1: "plugin:p:probe 0" 2/2.
+Confidence 0.85. Risk: 2.1.351 could name plugin servers differently in mcp list.

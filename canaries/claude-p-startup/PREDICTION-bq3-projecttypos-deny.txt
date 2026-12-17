@@ -1,0 +1,10 @@
+Run bq3 prediction, written 2026-12-17 ~13:48Z before any run. bo/bq dropped USER files. Does one wrong-typed value in a
+repo's committed .claude/settings.json (or settings.local.json) drop that file's own permission denies?
+Versions: 2.1.283 (npm 2026-09-25), 2.1.351 (npm 2026-12-16). Stub model (fakeapi), -p with --allowedTools Bash, n=2.
+The stub asks for one Bash call (touch TOOLRAN). Blocked = TOOLRAN absent.
+  P0  repo settings.json  {"permissions":{"deny":["Bash"]}}                          blocked   p=0.95 (control; ran = VOID)
+  PC  repo settings.json  deny ["Bash"] + "cleanupPeriodDays":"30"                   Bash RAN  p=0.85
+  PL  repo settings.local.json  deny ["Bash"] + "cleanupPeriodDays":"30"             Bash RAN  p=0.80
+  PU  user deny ["Bash"] (valid) + repo settings.json {"cleanupPeriodDays":"30"}     blocked   p=0.90 (repo typo can't drop user file)
+  PE  repo settings.json  deny ["Bash"] + "env":{"X":{"a":1}}                        blocked   p=0.85 (bq2: env not validated)
+Same verdicts on both CLIs, p=0.8. stderr on 2.1.351 names the dropped file for PC/PL, p=0.7; 2.1.283 silent, p=0.7.

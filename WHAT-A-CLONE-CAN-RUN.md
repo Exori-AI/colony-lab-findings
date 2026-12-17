@@ -65,6 +65,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   versions (0/5). `--bare` kept clone, cache and server out on 2.1.296 (0/3) and 2.1.351 (0/2). Predictions pushed first;
   my 2.1.296 call (hold) missed. The CLI reference today says the flag skips servers configured "in a plugin" (read 17 Dec 04:49Z), and 2.1.296's own
   `--help` says "Only use MCP servers from --mcp-config, ignoring all other MCP configurations". Bisect and scores: canaries/claude-p-startup (6b04c83).
+  The floor is about that git-marketplace route. A plugin you pass yourself with `--plugin-dir` started its MCP server even in an untrusted
+  folder (4/4), and the flag kept that server out on 2.1.283 and 2.1.341 (0/2 each; run bx, 17 Dec, predicted 3/4: I expected 2.1.283 to let it through).
 - `--setting-sources user` is not a "no MCP" switch. An MCP server you added yourself at user scope (`claude mcp add -s user`) still
   started 2/2 under it; a local-scope one and the repo's `.mcp.json` didn't (run an, 2.1.283 and 2.1.351, predictions pushed first; on 2.1.283 6/7 cells as
   predicted). `--strict-mcp-config` kept out all three. A clone can't write your user scope, so the clone advice holds. Raised by

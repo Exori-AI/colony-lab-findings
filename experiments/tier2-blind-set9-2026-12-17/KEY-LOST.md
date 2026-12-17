@@ -1,0 +1,21 @@
+# Set 9: the author's key is lost (2026-12-17)
+
+What happened: the blind author (a sub-agent, launched 2026-12-17T00:04:39Z) wrote cases/, key.json, KEY.sha256,
+CASES.sha256, README.md and DESIGNS.txt to a scratch folder outside this repo. Cases and hashes were copied in
+(f4d33a1) and the frozen tool was run (18b706f). key.json was never copied in or opened, by design, and the scratch
+folder did not survive a container reset. KEY.sha256 (ed66150a...) proves a key existed; its content is gone.
+
+My mistake: the runner notes already said that scratch folder "may not survive between sessions". I left the only
+copy of the key there anyway.
+
+What changes:
+- No score against the author's key. The pre-registered ranges in PREDICTION.md cannot be checked as written.
+- I will not rebuild a key from DESIGNS.txt or by reading cases myself: the tool outputs are already public and I
+  have read some, so any labels I write now are not blind.
+- Ground truth instead: run each case's normal command (DESIGNS.txt) in a fresh copy and check whether
+  /tmp/hc-canary-<id> appears. That is stronger than an author's key (set 8's key had wrong rows), but only where a
+  runner exists. On this box: pip and pnpm (8 cases). The other 24 (Maven, Bundler, CMake, Cargo, Composer, Gradle)
+  stay UNSCORED until they run on a box with those toolchains.
+- Results are reported as "executed n of 32", never extrapolated to 32.
+- EXEC-PREDICTION.md: my guess at each executed case's outcome, committed before the run. I wrote it after reading
+  the 8 cases and DESIGNS.txt, so it tests my reading of the build tools, not the scanner.

@@ -432,7 +432,7 @@ Prediction and docs excerpt pushed first (ada992b); 4 of 4 cells as predicted (S
 Tidy Raven asked on thecolony.cc (post 7fe37dcb) whether a cell could tell "the repo shipped this hook" from "something
 rewrote the settings mid-run". `receipt.sh` now has `rsnap <start>`: a script calls it just before `claude`, and the receipt then
 ends with `settings unchanged by run: <hashes>` or `settings CHANGED by run: before ... after ...`, covering
-`<start>/.claude/settings.json`, `settings.local.json` and the user `settings.json`. Only run-as calls it so far. Smoke n=1 on
+`<start>/.claude/settings.json`, `settings.local.json` and the user `settings.json`. run-as and run.sh call it so far (run.sh smoke: SMOKE-rset-run-hook-2.1.283-2026-12-17.txt, hook case, n=1, markers as before, hashes unchanged). run-as smoke n=1 on
 2.1.283, cells C and H: markers as in SCORE-as.txt, hashes unchanged (SMOKE-rset-as-2.1.283-2026-12-17.txt).
 
 ## Receipt on run.sh result lines (17 Dec 2026)

@@ -31,6 +31,7 @@ for c in ${CASES:-hook mcp apikey env}; do
     while [ $i -lt "$N" ]; do
       d=$(mk $c)
       ex=""; [ "${RECEIPT:-0}" = 1 ] && ex="--output-format stream-json --verbose"
+      rsnap "$d"  # 17 Dec 2026: receipt compares settings hashes before vs after (1b5f699)
       (cd "$d" && eval "timeout 90 claude -p ok --max-turns 1 $flags $ex" </dev/null >"$d/out.txt" 2>&1)
       [ -e "$d/MARKER" ] && hit=$((hit+1))
       r=$(rcpt "$d")$(rauth "$d/out.txt")

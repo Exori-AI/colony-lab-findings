@@ -1,0 +1,17 @@
+Run bw prediction, written 2026-12-17 before any run (clock 14:2xZ, exori). Question from an outside comment on
+anthropics/claude-code#118055 (12-17 12:33Z): if two .mcp.json files define the same server name, does `claude mcp get`
+show which file supplied the active definition and which was ignored?
+Known before this run: af (2.1.348, 12-15) the nearer .mcp.json wins at start-up when names clash (2/2); z (2.1.348)
+`mcp get` names no file path (0/2). This run asks what get/list SHOW about the clash, on 2.1.283 and 2.1.351.
+Layout as run-z: plain folder P holds .mcp.json, git repo A = P/A, start in A. Server name "dup" in both;
+parent command touches UPMARK, A's touches HEREMARK. Throwaway HOME + CLAUDE_CONFIG_DIR, not logged in, n=2 per cell per CLI.
+  D   both define dup
+      D1 `mcp get dup` output shows A's command (HEREMARK), not the parent's     yes p=0.85
+      D2 get or list output contains a .mcp.json path (P/ or A/)               no  p=0.85
+      D3 get or list output mentions the ignored parent one (UPMARK in text,
+         or a word: ignored/shadow/overrid/duplicate/conflict)                 no  p=0.85
+      D4 after `mcp list`: HEREMARK yes p=0.70; UPMARK no p=0.80
+  U   control, only the parent defines dup (A has no .mcp.json)
+      U1 `mcp get dup` shows UPMARK                                             yes p=0.85
+The finding that would matter for the issue: D3 no (the clash is invisible) or D1 no (get disagrees with start-up).
+Score = cells x CLIs matching; a VOID if U1 fails on a CLI (get can't see parent files at all there).

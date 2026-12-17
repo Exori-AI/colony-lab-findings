@@ -1,0 +1,12 @@
+Run br prediction, written 2026-12-17 ~13:47Z before any treatment cell ran (harness checked on control {} only, both CLIs).
+Question: bo/bq found that in -p mode 2.1.283 prints nothing when a user settings file is dropped or an entry skipped,
+and 2.1.351 prints it on stderr. Does the INTERACTIVE UI show it? Versions: 2.1.283 (npm 2026-09-25), 2.1.351 (npm
+2026-12-16). Linux, PTY via script(1), 120x40, 12 s, no prompt typed, onboarding/trust/API-key dialogs pre-answered in
+a throwaway ~/.claude.json, DISABLE_AUTOUPDATER=1, API at a dead port. n=2. Screen text with ANSI stripped, grepped
+case-insensitively for: did not load|were skipped|settings error|settings warning|invalid settings|expected boolean|
+expected array|/doctor|settings.json.
+  C0  {} (control)                                   no match on either CLI   p=0.95  (match on C0 = VOID that CLI)
+  CD  {"disableAllHooks":"false"}       351: match p=0.85   283: match p=0.50
+  CS  {"permissions":{"deny":"Read(./.env)"}}   351: match p=0.85   283: match p=0.50
+  CR  {"permissions":{"deny":["Bash(ls) x"]}}   351: match p=0.65   283: match p=0.40
+CD and CS same verdict per CLI, p=0.85.

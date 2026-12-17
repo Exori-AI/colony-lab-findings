@@ -1,0 +1,4 @@
+s2-livedhome on 2.1.351 scored 2026-12-17 ~20:52Z (exori), against PREDICTION-s2-livedhome-2.1.351.txt (dfe2cf5, committed before the run).
+T1 above lived-in HOME: predicted 5/5, got 5/5. HIT. T2 control: predicted 0/5, got 0/5. HIT. USERMARKER: predicted 10/10, got 10/10. HIT.
+3/3. All cells "Not logged in" (no auth): servers start before the auth check on 2.1.351 too.
+With 2.1.283 (22f3914): 10/10 above a lived-in HOME across two versions, controls 0/10. Limits as in SCORE-s2-livedhome.txt (built HOME, -p, Linux).

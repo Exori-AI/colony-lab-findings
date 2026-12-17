@@ -1,0 +1,37 @@
+RESULT run ca, 2026-12-17 18:46Z, exori. Prediction 9e798c7e pushed alone first (8c029fa). Stub model via run-fakeapi.sh, -p, n=2 per cell per version.
+Control U0 was added to the script after the freeze (not scored); it blocked 4/4, so the run counts.
+
+2.1.283 (Claude Code)
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.5xl9 | .mcp.json up to /: none | plugins on: none found
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.UbTQ | .mcp.json up to /: none | plugins on: none found
+LC | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.s4Jp | .mcp.json up to /: none | plugins on: none found
+LC | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.5BDr | .mcp.json up to /: none | plugins on: none found
+LP | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.cbbc | .mcp.json up to /: none | plugins on: none found
+LP | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.E96M | .mcp.json up to /: none | plugins on: none found
+PP | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.Sefs | .mcp.json up to /: none | plugins on: none found
+PP | TOOLRAN=yes PTU=no | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/car.cENC | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+2.1.341 (Claude Code)
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.bBHv | .mcp.json up to /: none | plugins on: none found
+U0 | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.bPNs | .mcp.json up to /: none | plugins on: none found
+LC | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.z4MC | .mcp.json up to /: none | plugins on: none found
+LC | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.ETpD | .mcp.json up to /: none | plugins on: none found
+LP | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.GSSl | .mcp.json up to /: none | plugins on: none found
+LP | TOOLRAN=no PTU=yes | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.a7LI | .mcp.json up to /: none | plugins on: none found
+PP | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.MFfE | .mcp.json up to /: none | plugins on: none found
+PP | TOOLRAN=yes PTU=no | last: done  | v 2.1.341 (bin .../package/claude) | start /var/tmp/car.8d2h | .mcp.json up to /: none | plugins on: none found
+fakeapi: 16 request(s) served (stub model, no login)
+rc=0
+
+Summary:
+  U0 control (no repo settings)                                       blocked 4/4
+  LC repo .claude/settings.local.json true                            Bash ran 4/4, guard 0/4
+  LP same + --setting-sources user,project                            blocked 4/4 (local layer kept out)
+  PP repo .claude/settings.json true + --setting-sources user,project Bash ran 4/4, guard 0/4 (project layer is in)
+Score vs PREDICTION-ca: LC, LP, PP hits; version agreement 3/3: 6/6. Easy calls, like by and bz: don't read the 16/16 across
+by/bz/ca as calibration.
+Reading: a settings.local.json that arrives with a repo (zip, or committed despite the gitignore) switches off your guard as
+the committed file does. --setting-sources user,project keeps the local file out but lets the committed one in, so only
+--setting-sources user (run bz) or an inline --settings false covers both.
+Limits: -p only, stub model, Linux, n=2.

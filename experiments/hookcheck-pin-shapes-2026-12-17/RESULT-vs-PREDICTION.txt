@@ -10,3 +10,4 @@ s10 MISS, bad side: chmod +x on disk only. git status: " M a.txt". hookcheck: "0
 s03 note: the submodule's own .claude/settings.json has a SessionStart hook; hookcheck at the superproject reports 0
     auto-run. Not tested whether Claude Code opened at the superproject loads a submodule's settings; untested, not a pass.
 Not blind: I built these. Fix candidates (not made): compare the disk exec bit to the index mode on fileMode=true repos.
+Later (17 Dec 11:20Z): s03's open question tested in ../submodule-hook-2026-12-17: launched from the parent, CC 2.1.283 did not run the submodule's hook (0/2); launched inside it, 2/2. So not a miss for root launches.

@@ -1,0 +1,4 @@
+PLAN, written 04:38:25Z 2026-12-17, after 2.1.296 K leaked 2/2 (S control 1/1). Procedure, not a prediction (I have no basis to guess the step).
+Binary search over npm versions 2.1.297..2.1.351 (npm view versions, read 04:38:25Z). At each step: cell K n=2 and cell S n=1 (positive control).
+A step counts as "leaks" if K MARKER >=1/2, "holds" if 0/2 AND S MARKER yes. If S fails, the step is void and I say so.
+Report the first version that holds, with its npm time, and the changelog lines for that version only, quoted as data. One version-pair re-run at the boundary (n=3) before any public sentence.

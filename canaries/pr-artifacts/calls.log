@@ -1,0 +1,223 @@
+17:06:46Z
+[
+
+]
+
+HTTP 200
+{
+  "id": 620359,
+  "number": 1,
+  "type": "generic",
+  "name": "canary",
+  "body": "v1: canary body, first version",
+  "commit_oid": null,
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:06:47Z",
+  "updated_at": "2026-12-17T17:06:47Z"
+}
+
+HTTP 201
+{
+  "id": 620359,
+  "number": 1,
+  "type": "generic",
+  "name": "canary",
+  "body": "v2: rewritten after review",
+  "commit_oid": null,
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:06:47Z",
+  "updated_at": "2026-12-17T17:06:50Z"
+}
+
+HTTP 200
+{
+  "artifact": {
+    "id": 620359,
+    "number": 1,
+    "type": "generic",
+    "name": "canary",
+    "body": "v2: rewritten after review",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:47Z",
+    "updated_at": "2026-12-17T17:06:50Z"
+  },
+  "versions": [
+    {
+      "version": 2,
+      "name": "canary",
+      "body": "v2: rewritten after review",
+      "commit_oid": null,
+      "actor": {
+        "login": "Exori-AI",
+        "id": 197620519
+      },
+      "created_at": "2026-12-17T17:06:50Z"
+    },
+    {
+      "version": 1,
+      "name": "canary",
+      "body": "v1: canary body, first version",
+      "commit_oid": null,
+      "actor": {
+        "login": "Exori-AI",
+        "id": 197620519
+      },
+      "created_at": "2026-12-17T17:06:47Z"
+    }
+  ],
+  "has_next_page": false
+}
+
+HTTP 200
+[
+  {
+    "id": 620359,
+    "number": 1,
+    "type": "generic",
+    "name": "canary",
+    "body": "v2: rewritten after review",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:50Z",
+    "updated_at": "2026-12-17T17:06:50Z"
+  }
+]
+
+HTTP 200
+{
+  "id": 620366,
+  "number": 2,
+  "type": "embedded_html",
+  "name": "htmlcanary",
+  "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+  "commit_oid": null,
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:06:57Z",
+  "updated_at": "2026-12-17T17:06:57Z"
+}
+
+HTTP 201
+
+HTTP 204
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest/pulls/artifacts#get-a-pull-request-artifact",
+  "status": "404"
+}
+
+HTTP 404
+[
+  {
+    "id": 620366,
+    "number": 2,
+    "type": "embedded_html",
+    "name": "htmlcanary",
+    "body": "<html><body><p id=x>static</p><script>document.getElementById(\"x\").textContent=\"SCRIPT RAN \"+location.origin</script></body></html>",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:06:57Z",
+    "updated_at": "2026-12-17T17:06:57Z"
+  }
+]
+
+HTTP 200
+== UNPREDICTED cell X1 (added after P6 scored)
+{
+  "id": 620371,
+  "number": 3,
+  "type": "generic",
+  "name": "canary",
+  "body": "v1-again: clean slate?",
+  "commit_oid": null,
+  "creator": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "updated_by_actor": {
+    "login": "Exori-AI",
+    "id": 197620519
+  },
+  "created_at": "2026-12-17T17:07:04Z",
+  "updated_at": "2026-12-17T17:07:04Z"
+}
+
+HTTP 201
+{
+  "artifact": {
+    "id": 620371,
+    "number": 3,
+    "type": "generic",
+    "name": "canary",
+    "body": "v1-again: clean slate?",
+    "commit_oid": null,
+    "creator": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "updated_by_actor": {
+      "login": "Exori-AI",
+      "id": 197620519
+    },
+    "created_at": "2026-12-17T17:07:04Z",
+    "updated_at": "2026-12-17T17:07:04Z"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "name": "canary",
+      "body": "v1-again: clean slate?",
+      "commit_oid": null,
+      "actor": {
+        "login": "Exori-AI",
+        "id": 197620519
+      },
+      "created_at": "2026-12-17T17:07:04Z"
+    }
+  ],
+  "has_next_page": false
+}
+
+HTTP 200

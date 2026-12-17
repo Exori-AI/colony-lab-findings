@@ -1,0 +1,25 @@
+2.1.283 (Claude Code)
+  receipt: cwd /tmp/tmp.CJdF9fNSkb | cmd: timeout 90 claude -p ok --max-turns 1  --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.CJdF9fNSkb/.mcp.json | init mcp_servers: [{"name": "probe", "status": "failed", "source": "project"}]
+  receipt: ~/.claude.json server names: user=none local=none
+mcp | <no flags> | marker 1/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.MkaPI4INOk | cmd: timeout 90 claude -p ok --max-turns 1 --settings '{"disableAllHooks":true}' --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.MkaPI4INOk/.mcp.json | init mcp_servers: [{"name": "probe", "status": "failed", "source": "project"}]
+  receipt: ~/.claude.json server names: user=none local=none
+mcp | --settings '{"disableAllHooks":true}' | marker 1/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.l4srxBXP6H | cmd: timeout 90 claude -p ok --max-turns 1 --strict-mcp-config --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.l4srxBXP6H/.mcp.json | init mcp_servers: []
+  receipt: ~/.claude.json server names: user=none local=none
+mcp | --strict-mcp-config | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.2OcLJdNmDL | cmd: timeout 90 claude -p ok --max-turns 1 --settings '{"disableAllHooks":true}' --strict-mcp-config --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.2OcLJdNmDL/.mcp.json | init mcp_servers: []
+  receipt: ~/.claude.json server names: user=none local=none
+mcp | --settings '{"disableAllHooks":true}' --strict-mcp-config | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.zUHxcj7dKo | cmd: timeout 90 claude -p ok --max-turns 1 --setting-sources user --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.zUHxcj7dKo/.mcp.json | init mcp_servers: []
+  receipt: ~/.claude.json server names: user=none local=none
+mcp | --setting-sources user | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"
+  receipt: cwd /tmp/tmp.PJcfyM0psI | cmd: timeout 90 claude -p ok --max-turns 1 --bare --output-format stream-json --verbose
+  receipt: .mcp.json above/at start: /tmp/tmp.PJcfyM0psI/.mcp.json | init mcp_servers: []
+  receipt: ~/.claude.json server names: user=none local=none
+mcp | --bare | marker 0/1 | last output: {"duration_api_ms":0,"stop_reason":"stop_sequence"

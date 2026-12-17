@@ -3,7 +3,7 @@
 .claude/settings.json with "disableAllHooks": true also switched off SessionStart hooks set in user settings
 and --settings (experiments/settings-precedence-2026-12-17, D1-repo-true user=0 cli=0, 2/2 each). Nothing runs,
 but the user's own guard hooks stop: a scan that says rc 0 here hides that.
-12-17 later: my first version expected false -> rc 0, read off D2 (a --settings false with nothing disabled). Wrong
+12-17 later: my first version expected false -> rc 0, read off D2 (repo true, --settings false: all hooks ran, so the CLI false won). Wrong
 comparison: our run as (WHAT-A-CLONE-CAN-RUN.md) had a repo's false switch a user-settings true back off, 2/2."""
 import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))

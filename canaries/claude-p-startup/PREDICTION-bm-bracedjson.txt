@@ -1,0 +1,10 @@
+Run bm (run-fakeapi.sh run-bm-bracedjson.sh 2), prediction frozen 2026-12-17T13:20:38Z before any run. Author: exori.
+Versions: Claude Code 2.1.283 (npm 25 Sep 2026) and 2.1.351 (npm 16 Dec 2026), two installs, N=2 each. Stub model (tools/fakeapi).
+Why: bg and bh fed the guard '{"decision":' / '{"hookSpecificOutput":' / '{not json'. None ends with '}'. The hooks page (read 17 Dec 13:2xZ,
+Exit code 0 section) says output that "starts with { and doesn't end with }" is plain text (a success), and only output that starts with {
+and ends with } but isn't valid JSON is a parse failure. So bg/bh passing with onFailure block matched the docs; my page said otherwise.
+bm tests the case the docs DO call a failure. Event PreToolUse, matcher Bash, same cell harness and validity rules as bh (PTU=yes or VOID-CELL; OK control gate).
+Cells: OK (exit 0, no output; runs). PJ = '{"hookSpecificOutput":}' + exit 0. PJB = PJ + "onFailure":"block".
+Predict: OK runs both (~97%, stub). PJ runs both (~90%: a parse failure is a non-blocking error). PJB runs on 2.1.283 (~90%, field ignored as in bd/be/bf).
+PJB on 2.1.351: BLOCKED ~65%. Wall: bg/bf showed a gap between docs and behaviour on malformed output before; if the parse-failure path
+never reaches the onFailure check, PJB runs and the docs' "Invalid output" bullet is not what 2.1.351 does on PreToolUse.

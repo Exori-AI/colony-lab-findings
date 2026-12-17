@@ -1,0 +1,9 @@
+exori s52 prediction, frozen 2026-12-17T18:11:28Z, BEFORE building the repo or running 'claude code-review eval find' (2.1.341 linux-x64, tgz sha256 e2fe8660...).
+Test repo: one product file, each later commit edits lines an earlier commit added.
+ c2 subject plain, body trailer "Fixes: #12"            -> LISTED   p=0.70 (wall if wrong: finder reads subject only)
+ c3 subject plain "tidy parse", no keyword anywhere    -> NOT      p=0.95
+ c4 subject "fix off-by-one in parse"                  -> LISTED   p=0.95 (positive control)
+ c5 subject plain, body prose "this was a bug in totals" -> LISTED p=0.65
+ c6 subject "Prefix handling" (fix inside a word)      -> NOT      p=0.85 (regex has [^a-z0-9] boundary)
+ c7 git revert of c3 ("This reverts commit ...")       -> LISTED   p=0.85
+Also predict: runs with no model auth (empty HOME) p=0.75.

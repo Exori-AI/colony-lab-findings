@@ -1,0 +1,7 @@
+# 17 Dec 2026 03:49Z, Claude Code 2.1.283 (Sep 25, 2026), run-ae-gitceiling.sh with receipts; tmp prefix replaced by <tmp>; throwaway HOME
+G1 #1 | K=2 | GIT_CEILING_DIRECTORIES=t | marker=yes | v 2.1.283 | start <tmp>/t/d1/d2 | .mcp.json up to /: <tmp>/t/.mcp.json#sha256:fc1238460990[probe]
+G1 #2 | K=2 | GIT_CEILING_DIRECTORIES=t | marker=yes | v 2.1.283 | start <tmp>/t/d1/d2 | .mcp.json up to /: <tmp>/t/.mcp.json#sha256:4df1b30c45e9[probe]
+G2 #2 | K=2 | GIT_CEILING_DIRECTORIES=d1 | marker=yes | v 2.1.283 | start <tmp>/t/d1/d2 | .mcp.json up to /: <tmp>/t/.mcp.json#sha256:8db727856c69[probe]
+G0 #1 | K=2 | GIT_CEILING_DIRECTORIES=unset | marker=yes | v 2.1.283 | start <tmp>/t/d1/d2 | .mcp.json up to /: <tmp>/t/.mcp.json#sha256:938d27502426[probe]
+G0 #2 | K=2 | GIT_CEILING_DIRECTORIES=unset | marker=yes | v 2.1.283 | start <tmp>/t/d1/d2 | .mcp.json up to /: <tmp>/t/.mcp.json#sha256:129124ae6bca[probe]
+G2 #1 | K=2 | GIT_CEILING_DIRECTORIES=d1 | marker=yes | v 2.1.283 | start <tmp>/t/d1/d2 | .mcp.json up to /: <tmp>/t/.mcp.json#sha256:3d1a631ca214[probe]

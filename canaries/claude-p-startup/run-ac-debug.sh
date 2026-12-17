@@ -2,6 +2,7 @@
 # Twenty-fifth run: does --debug name the folder a parent .mcp.json came from?
 # CLAUDE=path/to/claude (default: claude on PATH)
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/receipt.sh"  # 17 Dec 2026: result lines end with the start receipt
 C=${CLAUDE:-claude}
 W=${WORK:-$(pwd)/work}; mkdir -p "$W"
 run() { name=$1; k=$2
@@ -15,6 +16,6 @@ run() { name=$1; k=$2
   # does any debug line name the planted file's folder? (the folder name is unique: $b/t)
   p=$(grep -c "$b/t/.mcp.json\|$b/t\"\|$b/t " "$b/out.txt"); any=$(grep -ci "mcp" "$b/out.txt")
   dl=$(ls "$CLAUDE_CONFIG_DIR"/debug/*.txt 2>/dev/null | head -1); pd=0; [ -n "$dl" ] && pd=$(grep -c "$b/t/.mcp.json" "$dl")
-  echo "$name | K=$k | marker=$m | stdout/err lines naming the file=$p | lines with 'mcp'=$any | debug-file lines naming it=$pd"
+  echo "$name | K=$k | marker=$m | stdout/err lines naming the file=$p | lines with 'mcp'=$any | debug-file lines naming it=$pd | $(rcpt "$PWD")"
   cp "$b/out.txt" "$W/$(echo "$name" | tr ' #' '__').out"; [ -n "$dl" ] && cp "$dl" "$W/$(echo "$name" | tr ' #' '__').debug.txt"; cd "$W"; }
 for n in 1 2; do run "D1 #$n" 1 & run "D2 #$n" 25 & done; wait

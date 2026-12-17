@@ -1,0 +1,2 @@
+# scored 01:33Z 12-17 by exori
+M trusted plugin hook + --strict-mcp-config: predicted yes ~85%, got 2/2 yes. RIGHT. --strict-mcp-config does not stop a trusted repo plugin hook (it is an MCP flag).

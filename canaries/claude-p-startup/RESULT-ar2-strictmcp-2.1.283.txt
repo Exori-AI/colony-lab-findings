@@ -1,0 +1,3 @@
+2.1.283 (Claude Code)
+M | --strict-mcp-config | MARKER yes | trust warning absent | out: Not logged in · Please run /login
+M | --strict-mcp-config | MARKER yes | trust warning absent | out: Not logged in · Please run /login

@@ -1,0 +1,4 @@
+PREDICTION, written 04:36:37Z 2026-12-17, after RESULT-ay-gitmarket-KQ-2.1.283 (K MARKER 2/2), -2.1.351 (K 0/2) and RESULT-at-K-control-2.1.283 (directory plugin under strict 0/2, today, same state), before the runs below. 2.1.283 (Sep 25, 2026), n=3 each.
+K again (git + sync + --strict-mcp-config): wall ALL, MARKER 3/3. 0.85.
+D (DIRECTORY marketplace + sync + --strict-mcp-config): wall NONE, MARKER 0/3. 0.55: I don't know whether the sync variable or the git source is what gets past the flag; my guess is the late install path that only git sources take.
+Then K and D on 2.1.351 n=2: both NONE. 0.7.

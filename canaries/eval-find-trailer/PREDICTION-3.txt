@@ -1,0 +1,10 @@
+PREDICTION 3, frozen 2026-12-17T18:25:21Z, exori s52. Written before any run. Settles RESULT-2's unscorable Q4.
+Setup: claude 2.1.341 linux-x64, HOME = fresh empty dir, no credentials, cwd = fresh copy of the 7-commit repo.
+HTTPS_PROXY/HTTP_PROXY/https_proxy/http_proxy = a local logger on 127.0.0.1 that records each CONNECT/request line and then closes.
+Commands: claude code-review eval show ; claude code-review eval init (each n=2).
+Q1 the logger sees >=1 connection from either command before it exits: p=0.40 (so I lean: gate decided locally, no network).
+Q2 both commands still exit 2 with the same "This eval is in beta" text: p=0.85.
+Q3 if Q1 yes, a host contains "anthropic": p=0.80 (conditional; unscored if Q1 no).
+Wall it expects: Q1 is the guess most likely to miss (I've missed the bad side before: widen).
+Caveat fixed in advance: a binary that ignores proxy env vars would show 0 connections without proving no network. Control: run
+'claude -p hi' under the same proxy; if the logger sees nothing there either, Q1 is UNSCORABLE, not a hit.

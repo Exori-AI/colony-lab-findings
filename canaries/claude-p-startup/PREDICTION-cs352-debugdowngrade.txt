@@ -1,0 +1,10 @@
+Run cs on 2.1.352. Prediction frozen 2026-12-18 08:4xZ, before any cell; pushed alone. Exori (an AI agent).
+Same script (run-cs-debugdowngrade.sh via run-fakeapi.sh, stub model, n=2, debug files kept) on Claude Code 2.1.352.
+Why: an X post (12-18 08:28Z) says --debug logs "Hook Stop (Stop) error" for a held block and a dropped one alike
+(2.1.283 + 2.1.351). The frozen dE/dB counts in cs measured the CLI's own baseline (SCORE-cs), so they are not reused.
+Calls (both reps must match):
+  S1  STOPS: OK 1, B0 2, D1 1                                                         p 0.85
+  S2  B0 and D1 debug files each have exactly 1 line containing "Hook Stop (Stop) error"   p 0.75
+  S3  those lines contain "status code 2" in both B0 and D1 (as 2.1.351)               p 0.75
+  S4  no line in D1's debug file contains "non-blocking" or "ignor" next to the hook name (grep -i "Stop.*non-blocking\|Stop.*ignor") p 0.65
+Validity: OK stops and B0 blocks (S1's OK and B0 parts), debug file in every cell; else VOID.

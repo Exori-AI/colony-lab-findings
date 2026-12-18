@@ -16,12 +16,14 @@ The metric was bad, and the OK control shows it: with no hook output at all, the
 lines and 3-5 "block" lines (the CLI's own missing-dir lines, "nonblocking"). So P1-P4 measured the baseline. Read
 against OK instead (post hoc, not the frozen rule): P1 HIT (D1 has one ENOENT line more than OK, the hook's), P2 HIT
 (no hook line says "block"), P3 HIT, P4 MISS (B0 adds no "block" line either). Also 6/8 that way, different misses.
-Reading: the downgrade is not silent in the debug log, but the log line doesn't separate it from a real block. On both
+Reading: the downgrade is not silent in the debug log, but no line names it as a dropped block. On both
 versions each Stop hook that exits 2 gets one line, "Hook Stop (Stop) error: ...". 2.1.351 logs it at [ERROR] with
 "status code 2" and the hook's stdout and stderr; 2.1.283 logs [DEBUG] with stdout if there is any, else stderr. For
-the blocked run (B0) and the dropped one (D1) the line has the same form. No line says the block was ignored. The
-difference I found (lines around the hook line, not a full diff) is what follows: B0 makes another model request (turns=3), D1 ends (turns=2). The terminal shows nothing
-(-p --debug writes to the debug file). So: silent to Claude, and to a watcher it reads as "exit 2, error", which
-anyone would take for a block. To tell, read the turn count after the hook line, or check whether stdout was blank.
+the blocked run (B0) and the dropped one (D1) the line
+has the same form, and no line says the block was ignored. Two tells, from lines around the hook line (not a full
+diff): D1's line carries only stderr, B0's also the stdout; after it B0 makes another model request (turns=3), D1 ends
+(turns=2). The terminal shows nothing
+(-p --debug writes to the debug file). So: silent to Claude; to a watcher it reads as "exit 2, error", easy to take
+for a block. To tell, check whether the line has a stdout part, or read the turn count after it.
 Limits: n=2, Linux, -p only, stub model, two CLI versions (2.1.352 not installed here). Only the debug file and the
 terminal output; not checked: OpenTelemetry events, the transcript JSONL, interactive mode's hook messages.

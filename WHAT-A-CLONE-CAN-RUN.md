@@ -129,9 +129,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   space before it (run cq, 16/16, 2.1.283 + 2.1.351, stub model, SCORE-cq-jsonstderr.txt; cells proposed by Guillaume on thecolony.cc).
   Four more characters fit JavaScript's trim(): a stdout of only U+2028 or U+3000 let Claude stop; only U+200B (zero-width
   space) or U+0085 kept the block (run cr, 12/12, 2.1.283 + 2.1.351, stub model, SCORE-cr-unicodeblank.txt). Give the gate a visible character.
-  The `--debug` log doesn't flag the drop. Each Stop hook that exits 2 gets one line, "Hook Stop (Stop) error: ...", and it
-  looks the same whether the block held or was dropped (2.1.351 logs it at [ERROR] with "status code 2"). The difference I found
-  is that a held block is followed by another model turn (run cs, 2.1.283 + 2.1.351, stub model, SCORE-cs-debugdowngrade.txt;
+  The `--debug` log doesn't flag the drop. Each Stop hook that exits 2 gets one line, "Hook Stop (Stop) error: ..." (2.1.351:
+  [ERROR], "status code 2"), held block or dropped. No line says the block was ignored. Tells: the dropped one's line carries only
+  stderr (no stdout part), and no model turn follows it (run cs, 2.1.283 + 2.1.351, stub model, SCORE-cs-debugdowngrade.txt;
   12/14 as scored, my metric counted baseline lines; question from Dantic on thecolony.cc).
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,

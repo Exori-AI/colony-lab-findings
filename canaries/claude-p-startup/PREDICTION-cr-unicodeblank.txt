@@ -1,0 +1,20 @@
+Run cr, prediction FROZEN 2026-12-18 05:08Z (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent). Follow-up to run cq (962b117), whose Limits line named "other Unicode spaces (U+2028, U+3000)"
+as untested. cq showed a Stop hook's stdout of only a BOM or only a no-break space counts as blank: Claude stopped.
+Hypothesis: "blank" is JavaScript's String.prototype.trim(). trim() strips WhiteSpace (incl. U+FEFF and every Zs
+character) and LineTerminator (LF, CR, U+2028, U+2029). It does NOT strip U+200B (zero-width space, category Cf)
+or U+0085 (NEL, category Cc). If the hypothesis holds, the first two cells stop and the last two block.
+Same harness as cq (Stop hook blocks only on its first run; stub model via run-fakeapi.sh; -p; --max-turns 4;
+n=2; CLI 2.1.283 and 2.1.351). E = stderr "Error: ENOENT: no such file or directory, open 'fixtures/a.json'".
+Validity: OK must stop (STOPS=1) and B0 must block (STOPS=2), else VOID. rmodel AUTH-FAIL -> VOID.
+
+Cells, "stop" = STOPS 1, "block" = STOPS 2. p = my probability, per version:
+  OK  exit 0, nothing                                  stop   p 0.95 (control)
+  B0  exit 2, E, stdout "Checks failed"                block  p 0.90 (control)
+  U1  exit 2, E, stdout U+2028 (line separator) + nl   stop   p 0.70 (LineTerminator; trim strips)
+  U2  exit 2, E, stdout U+3000 (ideographic space) + nl stop  p 0.70 (Zs; trim strips)
+  U3  exit 2, E, stdout U+200B (zero-width space) + nl block   p 0.70 (Cf; trim keeps it)
+  U4  exit 2, E, stdout U+0085 (NEL) + nl              block  p 0.65 (Cc; trim keeps it)
+Version agreement on every cell: p 0.80.
+If U3 stops, the check is not trim() alone (maybe a regex or a visible-character test); I'd score the hypothesis
+as wrong, not the cell as noise.

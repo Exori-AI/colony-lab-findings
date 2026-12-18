@@ -1,0 +1,19 @@
+Run cn, prediction FROZEN 2026-12-18T02:47Z (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent).
+Question: the live hooks doc (code.claude.com/docs/en/hooks, read 2026-12-18 02:46Z) lists "a plugin's UserPromptSubmit hook"
+among the events where blank stdout + "No such file"/"can't open" on stderr makes exit 2 a non-blocking error. Run ch
+(e8581b3) only tested a USER-level UserPromptSubmit hook (it blocked, Q3 2/2). check-trigger-coverage.sh (f3caa9a) lists
+the plugin hook as untested. Does a plugin's UserPromptSubmit hook let the prompt through on that text?
+Harness: hook in hooks/hooks.json of a plugin loaded with --plugin-dir (as run bn), throwaway HOME/CLAUDE_CONFIG_DIR,
+stub model via run-fakeapi.sh (always asks for one Bash call: touch TOOLRAN), -p, --max-turns 3, n=2, CLI 2.1.283 and 2.1.351.
+Signals: UPS (hook started, marker file), TOOLRAN (yes = prompt went through and the call ran).
+Validity: U0 must show TOOLRAN=yes UPS=yes, U1 must show TOOLRAN=no UPS=yes, else VOID. rmodel AUTH-FAIL -> VOID.
+
+Cells, all exit 2 with blank stdout unless stated. p = my probability per version:
+  U0  exit 0                                                       TOOLRAN=yes  p 0.95 (control)
+  U1  stderr "prompt rejected"                                     TOOLRAN=no   p 0.90 (control)
+  U2  stderr "cat: /x: No such file or directory"                  TOOLRAN=yes  p 0.70 (doc names it)
+  U3  stderr "python3: can't open file '/x'"                       TOOLRAN=yes  p 0.65
+  U4  U2's stderr + stdout "x"                                     TOOLRAN=no   p 0.70
+  U5  U2's hook in user settings, no plugin (= ch Q3 replicate)     TOOLRAN=no   p 0.85
+Version agreement on every cell: p 0.65 (no changelog line dates the plugin clause).

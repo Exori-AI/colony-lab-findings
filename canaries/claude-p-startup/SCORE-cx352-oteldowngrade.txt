@@ -5,7 +5,9 @@ Validity: OK stopped, B0 blocked, a Stop hook_execution_complete event in every 
   DE  STOPS 1, nb 0, nn 1     HIT
   DB  STOPS 1, nb 0, nn 1     HIT
   J0  STOPS 2, nb 1, nn 0     HIT
-Score 5/5. On 2.1.352 OTel still names the drop: dropped blocks log num_non_blocking_error 1 and num_blocking 0.
+Score 5/5. On 2.1.352 dropped blocks still log num_non_blocking_error 1 and num_blocking 0. That is not a drop signal
+by itself: a hook that simply exits 1 logs the same event (run cy, not re-run on 2.1.352). Corrected 08:47Z; the first
+version of this line said "OTel still names the drop".
 Same day, same CLI: cj 4/4, cz 5/5, cs 4/4, cu 5/5, cv 5/5, cx 5/5 (28/28). With stub-model cells that only repeat a
 known result, a full hit rate is expected; it says 2.1.352 didn't change these paths, nothing more.
 Limits: stub model, Linux, n=2, console exporter only.

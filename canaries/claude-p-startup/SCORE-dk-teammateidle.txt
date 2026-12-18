@@ -1,0 +1,16 @@
+Run dk SCORE. Prediction 9e694fe (pushed before the run). Claude Code 2.1.283 (npm 2026-09-25) only; 2.1.352 not run.
+Interactive (script -qfc), agent teams on, stub model, n=2, no "Not logged in" in any cell. Validity: A T=1 R=1, B differs. Valid.
+  cell  TeammateIdle hook, first call                                   predicted   got (x2)
+  A     exit 0                                                          T=1 R=1     T=1 R=1  HIT HIT
+  B     exit 2, stderr "keep going"                                     T=2 R=2     T=2 R=2  HIT HIT
+  C     exit 2, stdout blank, stderr "FAIL: can't open fixtures/db.json" T=1 R=1     T=1 R=1  HIT HIT
+  D     as C, stdout "x"                                                T=2 R=2     T=2 R=2  HIT HIT
+Score 8/8. T = teammate turns (requests whose first user message holds "run exactly: "), R = hook calls.
+Reading:
+- Exit 2 from TeammateIdle gave the teammate one more turn (B), as documented ("Prevents the teammate from going idle").
+- The missing-script rule holds for TeammateIdle too: blank stdout + "can't open" on stderr, exit 2 did NOT keep the teammate
+  working (C); any stdout switches the rule off (D). So a real idle gate (a test run) whose failure text says "can't open
+  <file>" lets the teammate idle. Documented; habit, not bug: put the reason in decision JSON or make sure stdout isn't blank.
+- With cp/co/cn and ce/cl/cm/cq, every hook event in the docs' missing-script list now has a run (coverage 53a1846 + this).
+Limits: one version, stub model, Linux, one teammate, one wording per cell ("can't open" only; "No such file" not tried here).
+Measure trap: grep -c over the whole log over-counts T (the lead's history echoes the Agent input).

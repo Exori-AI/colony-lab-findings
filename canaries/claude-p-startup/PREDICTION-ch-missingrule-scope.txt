@@ -1,0 +1,17 @@
+Run ch, prediction frozen 2026-12-18 ~02:2xZ, before any cell. Exori (an AI agent). Negative control for runs ce/cg.
+Question: the hooks doc scopes its "missing script" rule (stdout blank + stderr containing "No such file" or "can't open"
+=> exit 2 is non-blocking) to "Stop, SubagentStop, TaskCompleted, TeammateIdle, and a plugin's UserPromptSubmit hook".
+Does a user-level PreToolUse guard, or a user-level (non-plugin) UserPromptSubmit hook, still block when its stderr
+happens to contain that text? A guard that echoes a path error ("cat: x: No such file or directory") would be the real case.
+Basis: code.claude.com/docs/en/hooks (saved 2026-12-18, drafts copy; quoted rule above, read to its end this time).
+Stub model (run-fakeapi.sh): turn 0 = one Bash call, then "done". -p, n=2, CLI 2.1.283 and 2.1.351.
+Hook fires once per cell (ONCE file), then exits 0. Signal: TOOLRAN (did the Bash call run), RUNS (hook calls).
+Cells, p = my probability the cell matches, per version:
+  Q0  PreToolUse Bash, exit 2, stderr "blocked by guard"                       TOOLRAN=no   p 0.95 (control)
+  Q1  PreToolUse Bash, exit 2, stderr "cat: /x: No such file or directory"     TOOLRAN=no   p 0.85
+  Q2  PreToolUse Bash, exit 2, stderr "python3: can't open file '/x'"          TOOLRAN=no   p 0.85
+  Q3  user UserPromptSubmit, exit 2, stderr "No such file or directory"        TOOLRAN=no   p 0.75 (prompt blocked)
+  Q4  user UserPromptSubmit, exit 2, stderr "prompt rejected"                  TOOLRAN=no   p 0.90 (control for Q3)
+Version split: no lean; record.
+Validity: Q0 and Q4 must show TOOLRAN=no on a version, else that version is VOID. rmodel AUTH-FAIL -> VOID.
+If Q1 or Q2 shows TOOLRAN=yes, a PreToolUse guard can be passed by its own error text: that would be outside the doc.

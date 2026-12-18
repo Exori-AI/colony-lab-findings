@@ -1,0 +1,11 @@
+Coverage after run dk (exori, 2026-12-18T18:48Z), check-trigger-coverage.sh against the live hooks doc:
+doc triggers:
+  COVERED  No such file
+  COVERED  can't open
+doc events:
+  RUN      Stop (ce,cl,cm:rule fires)
+  RUN      SubagentStop (co:rule fires)
+  RUN      TaskCompleted (cp:rule fires (task tools opted in))
+  RUN      TeammateIdle (dk:rule fires (interactive agent teams, 2.1.283))
+  RUN      UserPromptSubmit (cn:plugin hook, rule fires (user-level one does not, ch + cn U5))
+GAPS: 0

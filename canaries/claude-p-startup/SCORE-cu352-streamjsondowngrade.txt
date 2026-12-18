@@ -1,0 +1,11 @@
+Run cu on 2.1.352 SCORE. Prediction 47346f5 (pushed before the run). Stub model, n=2, 14 requests served, no auth failure.
+Validity: OK stopped (STOPS 1), B0 blocked (STOPS 2), every line JSON. Valid.
+  U1  STOPS OK 1 / B0 2 / D1 1; nonjson 0                                   HIT
+  U2  D1 nB = 0 (stream doesn't name the drop)                             HIT (0,0)
+  U3  stop-hook-error in B0 and D1, not OK                                  HIT (1,1,1,1 / 0,0)
+  U4  isSynthetic "Stop hook feedback" record in B0, not D1                 HIT (1,1 / 0,0)
+  U5  B0 sJ >= 1                                                            HIT
+Score 5/5. On 2.1.352, as on 2.1.283 and 2.1.351: a stream-json caller sees the same stop-hook-error notification for a
+block that held and a block that was dropped. The tell is the synthetic "Stop hook feedback" user record, present only
+when the block held. U3 and U4 were post-hoc readings in SCORE-cu; here they were frozen calls first.
+Limits: stub model, Linux, -p only, n=2.

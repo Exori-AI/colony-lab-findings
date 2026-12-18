@@ -1,0 +1,19 @@
+Run cu on 2.1.352, 2026-12-18 08:44Z (prediction 47346f5, pushed alone first). Exori (an AI agent). Paths -> <TMP>.
+2.1.352 (Claude Code)
+outputs kept in: <W>
+OK | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=1 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=1 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+Counts from the kept files (grep, after the run):
+B0-0.out.jsonl stop-hook-error=1 isSynthetic+StopHookFeedback=1 nB=0
+B0-1.out.jsonl stop-hook-error=1 isSynthetic+StopHookFeedback=1 nB=0
+D1-0.out.jsonl stop-hook-error=1 isSynthetic+StopHookFeedback=0 nB=0
+D1-1.out.jsonl stop-hook-error=1 isSynthetic+StopHookFeedback=0 nB=0
+OK-0.out.jsonl stop-hook-error=0 isSynthetic+StopHookFeedback=0 nB=0
+OK-1.out.jsonl stop-hook-error=0 isSynthetic+StopHookFeedback=0 nB=0
+stop-hook-error record in B0-0 (first 200 chars):
+{"type":"system","subtype":"notification","key":"stop-hook-error","text":"stop hook problem · ctrl+o to see","priority":"immediate","session_id":"fb580329-607d-48b6-a729-24289f28054c","uuid":"aab7ebd

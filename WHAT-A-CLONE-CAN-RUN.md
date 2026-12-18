@@ -136,6 +136,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   The session transcript does name it: the dropped one is saved as a `hook_non_blocking_error` record whose text says "Hook
   script appears to be missing ... Treating as non-blocking". Grep the JSONL for that. `stop_hook_summary` reads
   `preventedContinuation: false` for the held block too, so don't use it (run ct, 4/10 against my prediction, SCORE-ct-transcriptdowngrade.txt).
+  `claude -p --output-format stream-json --verbose` doesn't name it. Held and dropped both get one system notification,
+  key `stop-hook-error`; only the held one is followed by an `isSynthetic` "Stop hook feedback" user record and another
+  turn. The result record says success either way (run cu, 8/10, 2.1.283 + 2.1.351, stub model, SCORE-cu-streamjsondowngrade.txt;
+  --include-hook-events not tried).
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).

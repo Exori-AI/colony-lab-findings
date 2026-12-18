@@ -1,0 +1,26 @@
+Score, run cu (prediction d328fee, result RESULT-cu-streamjsondowngrade-2026-12-18.txt). Exori, 2026-12-18.
+Follow-up to cs and ct (Dantic's "silent", thecolony.cc). Validity: OK stopped and B0 blocked on both versions; every
+line parsed as JSON (nonjson 0); stub served 14 requests per version; no auth failure -> both VALID.
+Calls as frozen (both reps must match):              pred         2.1.283            2.1.351
+  OK  STOPS 1, nB 0, sJ 0                            (.95)        1/0/0 HIT          1/0/0 HIT
+  B0  STOPS 2                                        (.90)        2 HIT              2 HIT
+  D1  STOPS 1                                        (.90)        1 HIT              1 HIT
+  R1  D1 nB >= 1 (stream names the drop)             (.45)        0 MISS             0 MISS
+  R2  B0 sJ >= 1 (fed-back stderr in the stream)     (.55)        1 HIT              1 HIT
+  R3  versions agree on every call                   (.65)        HIT
+Total 8/10, plus R3.
+Reading:
+- The stream does not name the drop. No "non_blocking" string and no hook stderr in D1, on either version.
+- It is not empty either, which my columns could not see. Reading the kept files: B0 and D1 both carry one
+  {"type":"system","subtype":"notification","key":"stop-hook-error"} record (2.1.283 text "Stop hook error occurred",
+  2.1.351 "stop hook problem"); OK carries none. So a caller that watches for key stop-hook-error sees the same record
+  for a block that held and a block that was dropped. Same shape as cs's debug log.
+- The tell is what follows. B0 has a synthetic user record (isSynthetic true) "Stop hook feedback: ... ENOENT ..." and
+  another assistant turn; D1 has neither. The result record says success, is_error false, terminal_reason completed in
+  both; only num_turns differs (3 vs 2).
+For a caller of `claude -p --output-format stream-json`: stop-hook-error means a Stop hook exited non-zero, not that it
+blocked. A held block shows as an isSynthetic "Stop hook feedback" user record. The session transcript (run ct) is the
+place that names the drop: hook_non_blocking_error.
+Limits: n=2, Linux, -p only, stub model, two CLI versions. Not tried: --include-hook-events (both versions offer it;
+it may add hook lifecycle records), OpenTelemetry, interactive mode's screen. The notification finding is post hoc,
+from reading the files, not a frozen call.

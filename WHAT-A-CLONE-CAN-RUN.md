@@ -109,6 +109,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   `onFailure: "block"` doesn't help: the hooks doc says it has no effect on Stop, and the runs agree (ce, cg; it does block on
   PreToolUse, cg2, 2.1.351 + 2.1.352). What held: exit 0 with `{"decision":"block","reason":...}` on stdout, or any stdout line.
   I predicted onFailure would hold and missed 3 cells: the doc line was in my own snapshot, unread (SCORE-ce-cg-cg2.txt, 752a356; added 18 Dec).
+  The rule stays in the events the doc names: a user PreToolUse guard or user UserPromptSubmit hook with the same stderr
+  text still blocked, 10/10 calls on both versions (run ch, SCORE-ch-missingrule-scope.txt, e8581b3). Plugin UserPromptSubmit: untested.
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

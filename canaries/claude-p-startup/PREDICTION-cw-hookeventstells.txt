@@ -1,0 +1,26 @@
+Run cw, prediction FROZEN 2026-12-18 05:2xZ (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent). Tests my own rule from run cv (c716239): "a Stop hook_response with exit_code 2, blank stdout, and
+no 'Stop hook feedback' record after it = a block that didn't hold". cv read that from 3 cells. Two cells from run cq
+(962b117, Guillaume's) can break it:
+  J0 = cq's G2: stdout {"decision":"block","reason":"tests failed"}, ENOENT stderr, exit 0. Blocked in cq.
+  DB = cq's G3: stdout only a BOM + newline, ENOENT stderr, exit 2. Claude stopped in cq (BOM counts as blank).
+Same harness as cv (--output-format stream-json --verbose --include-hook-events, -p, stub model, n=2, 2.1.283 and
+2.1.351). Controls OK (exit 0) and B0 (stdout "Checks failed", ENOENT stderr, exit 2).
+Columns: STOPS; fb = lines with "Stop hook feedback"; from the FIRST Stop hook_response record: ex = exit_code,
+oc = outcome, sE = 1 if its stdout field is exactly "" else 0. Outputs kept; I read them before scoring.
+Validity: OK STOPS=1, B0 STOPS=2 with fb>=1, every line JSON, else VOID. AUTH-FAIL -> VOID.
+
+Calls, both reps, per version (p = my probability):
+  OK  STOPS 1                                                           p 0.95 (control)
+  B0  STOPS 2, fb >= 1                                                  p 0.90 (control)
+  J0  STOPS 2 (cq replicates)                                           p 0.90
+  DB  STOPS 1 (cq replicates)                                           p 0.85
+  W1  J0 ex 0                                                           p 0.85
+  W2  J0 fb >= 1 (a JSON block also gets a feedback record)             p 0.60
+  W3  DB sE 0 (the BOM survives in the stdout field: "blank stdout" fails as a tell on the raw field) p 0.75
+  W4  DB fb 0 ("no feedback record" holds as the tell)                  p 0.85
+  W5  J0 oc "success"                                                   p 0.55
+  W6  versions agree on every call                                      p 0.60
+Score: OK, B0, J0, DB, W1-W5 per version (18) + W6.
+If W3 hits, cv's page line and SCORE need a correction: drop "blank stdout", keep "no feedback record".
+If W2 misses, "no feedback record" can't tell a JSON block from a drop either, and the rule needs exit_code too.

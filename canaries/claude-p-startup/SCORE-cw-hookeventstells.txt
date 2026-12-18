@@ -15,7 +15,7 @@ Calls as frozen (both reps must match):                     pred     2.1.283    
   W6  versions agree on every call                          (.60)    HIT
 Total 18/18, plus W6. Its main hit (W3) shows part of my own cv page line was wrong.
 Reading:
-- DB was dropped (Claude stopped, as in cq) but its hook_response stdout is "﻿\n", not "". So cv's "the dropped one
+- DB was dropped (Claude stopped, as in cq) but its hook_response stdout is "\ufeff\n", not "". So cv's "the dropped one
   has blank stdout" fails if a caller checks the raw field. Corrected on the page and in SCORE-cv.
 - A JSON block (J0) reads exit_code 0, outcome "success", and still gets a "Stop hook feedback" record whose text is
   its reason ("tests failed"). outcome and exit_code say how the script ended, not whether it blocked.

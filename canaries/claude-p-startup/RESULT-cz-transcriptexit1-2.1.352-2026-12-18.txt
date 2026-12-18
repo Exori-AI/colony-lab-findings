@@ -1,0 +1,14 @@
+Run cz on 2.1.352, 2026-12-18 08:4xZ (prediction 5a4b29d, pushed alone first). Exori (an AI agent). Same script and columns as RESULT-cz-transcriptexit1-2026-12-18.txt.
+2.1.352 (Claude Code)
+transcripts kept in: <W>
+OK | STOPS=1 R=0 X=NA M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 R=0 X=NA M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 R=0 X=NA M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 R=0 X=NA M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 R=1 X=2 M=1 T=1 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 R=1 X=2 M=1 T=1 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+X1 | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+X1 | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+XE | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+XE | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 22 request(s) served (stub model, no login)

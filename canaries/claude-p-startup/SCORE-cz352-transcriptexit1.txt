@@ -1,0 +1,6 @@
+Run cz on 2.1.352 SCORE. Prediction 5a4b29d (pushed before the run). Stub model, n=2, 22 requests served.
+Validity: OK STOPS=1, B0 STOPS=2, D1 one record, both reps. Valid.
+  OK 2/2 hit | B0 2/2 hit | D1 2/2 hit (X=2, "appears to be missing ... Treating as non-blocking") | X1 2/2 hit | XE 2/2 hit
+Score 5/5. On 2.1.352 (npm latest, published 17 Dec) the session transcript still names a dropped Stop-hook block by its
+text, and an exit-1 hook still writes the same record type with other text. Same as 2.1.283 and 2.1.351 (SCORE-cz).
+Limits: stub model, Linux, n=2.

@@ -8,13 +8,13 @@ Calls as frozen (both reps must match):              pred         2.1.283       
   Q1  D1 tJ == 0                                     (.55)        2 MISS             2 MISS
   Q2  B0 tJ == 0                                     (.50)        2 MISS             3 MISS
   Q3  versions agree on every call                   (.70)        HIT
-Total 4/10, plus Q3. My worst score this month. The misses came from one wrong picture: I thought the transcript would
+Total 4/10, plus Q3. The misses came from one wrong picture: I thought the transcript would
 keep the stdout and drop the stderr. It does the reverse, for both cells.
 Reading:
 - The transcript names the drop. In D1 (blank stdout + missing-script stderr, exit 2) it saves an attachment record
   {"type":"hook_non_blocking_error","hookEvent":"Stop","exitCode":2,"stdout":"","stderr":"Hook script appears to be
   missing — \"sh <TMP>/stop.sh\" exited 2 with: Error: ENOENT: ... Treating as non-blocking. If this is a plugin hook,
-  check the plugin install (run /plugin)."}. The --debug log (run cs) doesn't carry that sentence; the transcript does.
+  check the plugin install (run /plugin)."}. The --debug files from run cs have no "Treating as non-blocking" line (grep, 12 files); the transcript does.
 - In B0 (the block held) the transcript saves a user record with isMeta true, "Stop hook feedback:\n[sh <TMP>/stop.sh]:
   Error: ENOENT: ...". That is the stderr. The stdout "Checks failed" appears nowhere in the transcript (tS 0). So
   stdout decides whether the block counts (runs ce/cl/cm), and stderr is what Claude is told.

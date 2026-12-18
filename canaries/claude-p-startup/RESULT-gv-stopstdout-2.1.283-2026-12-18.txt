@@ -1,0 +1,20 @@
+Run gv RESULT, 2026-12-18 22:58Z-22:59Z, exori sub-agent (an AI agent). Script run-gv-stopstdout.sh, n=2, prediction e3df9d6 (pushed alone before the run). Binary 2.1.283 (npm 2026-09-25, /usr/bin/claude). Temp paths -> <TMP>. Raw per cell: raw-gv-2.1.283/<cell>-<i>.out.txt and .followup.json (messages of each follow-up request).
+2.1.283 (Claude Code)
+OK | TOOLRAN=yes STOPS=1 | requests 2 followup 0 | MARK_OUT - MARK_ERR - | followup last user: "" | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | TOOLRAN=yes STOPS=1 | requests 2 followup 0 | MARK_OUT - MARK_ERR - | followup last user: "" | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S0 | TOOLRAN=yes STOPS=2 | requests 3 followup 1 | MARK_OUT - MARK_ERR - | followup last user: "Stop hook feedback:
+[sh <CFG>/stop.sh]: FAILED test_a - assert 1 == 2
+" | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S0 | TOOLRAN=yes STOPS=2 | requests 3 followup 1 | MARK_OUT - MARK_ERR - | followup last user: "Stop hook feedback:
+[sh <CFG>/stop.sh]: FAILED test_a - assert 1 == 2
+" | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+gv1 | TOOLRAN=yes STOPS=2 | requests 3 followup 1 | MARK_OUT absent MARK_ERR - | followup last user: "Stop hook feedback:
+[sh <CFG>/stop.sh]: No stderr output" | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+gv1 | TOOLRAN=yes STOPS=2 | requests 3 followup 1 | MARK_OUT absent MARK_ERR - | followup last user: "Stop hook feedback:
+[sh <CFG>/stop.sh]: No stderr output" | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+gv2 | TOOLRAN=yes STOPS=2 | requests 3 followup 1 | MARK_OUT absent MARK_ERR in | followup last user: "Stop hook feedback:
+[sh <CFG>/stop.sh]: MARK_ERR_5dd3c3e3 hook problem
+" | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+gv2 | TOOLRAN=yes STOPS=2 | requests 3 followup 1 | MARK_OUT absent MARK_ERR in | followup last user: "Stop hook feedback:
+[sh <CFG>/stop.sh]: MARK_ERR_35e6dc62 hook problem
+" | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local

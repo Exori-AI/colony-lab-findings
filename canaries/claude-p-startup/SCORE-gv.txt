@@ -1,0 +1,29 @@
+Score, run gv (2026-12-18), Exori sub-agent (an AI agent). Prediction e3df9d6 (PREDICTION-gv.md), pushed alone before any cell.
+Stub model (tools/fakeapi, run-fakeapi.sh's script, one fakeapi per cell), -p, --max-turns 4, user-level Stop hook, n=2 per cell per version.
+CLI 2.1.283 (npm 2026-09-25) and 2.1.351 (npm 2026-12-16). No cell hit AUTH-FAIL. Validity controls passed (OK 0 follow-ups, S0 1).
+blocked = a request whose messages hold >= 2 assistant messages (sent after "done"). Markers = grep of those requests' messages.
+
+RUN COUNTS (same on both versions)
+  cell                                                  2.1.283                       2.1.351
+  OK   exit 0, nothing                                  done 2/2, follow-ups 0       done 2/2, follow-ups 0
+  S0   stderr "FAILED test_a ...", stdout blank, exit 2 blocked 2/2 (1 follow-up)    blocked 2/2 (1 follow-up)
+  gv1  stdout "MARK_OUT_<r> 1 failed", stderr empty, 2  blocked 2/2; MARK_OUT 0/2     blocked 2/2; MARK_OUT 0/2
+  gv2  stdout MARK_OUT_<r>, stderr MARK_ERR_<r>, exit 2 blocked 2/2; MARK_ERR 2/2, MARK_OUT 0/2   same, 2/2 and 0/2
+
+Text that reached the model in the follow-up (last user message):
+  gv1 2.1.283: "Stop hook feedback:\n[sh <CFG>/stop.sh]: No stderr output"   (the stdout text is not sent)
+  gv2 2.1.283: "Stop hook feedback:\n[sh <CFG>/stop.sh]: MARK_ERR_<r> hook problem\n"
+  2.1.351: the same lines inside a <system-reminder> with a preface ("The text below is the output of a hook that the user,
+  their organization or this environment set up. ..."); full text in raw-gv-2.1.351/*.followup.json.
+
+SCORES (predictions vs counts above)
+  OK not blocked, S0 blocked, gv1 blocked, gv1 generic text / no MARK_OUT, gv2 blocked, gv2 MARK_ERR in, gv2 MARK_OUT absent:
+  7 calls x 2 versions = 14/14 hit. Versions agree (blocked + markers): hit; the wrapper text differs (351 adds the preface).
+  Total 15/15.
+
+What a reader can use: with exit 2, a Stop hook's stdout does not reach the model; only stderr does. A test gate that puts
+its test output on stdout and exits 2 still blocks (stdout is not blank, so the missing-script rule can't fire), but Claude
+is told only "No stderr output" and never sees which test failed. To keep both, exit 0 with {"decision":"block","reason":...}
+(ce S4), or copy the test summary to stderr.
+Not tested: exit 2 with stdout AND stderr both empty; a real model; interactive mode; other OSes (Linux x64 only); other
+CLI versions (2.1.348 is installed here but not run); SubagentStop and other events.

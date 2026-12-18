@@ -1,0 +1,29 @@
+Run cm result, 2026-12-18 (script run-cm-stopblank.sh, n=2, via run-fakeapi.sh; tmp paths -> <TMP>). Prediction 5daad66.
+2.1.283 (Claude Code)
+OK | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W1 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W1 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W2 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W2 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W3 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W3 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W4 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W4 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 28 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W1 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W1 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W2 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W2 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W3 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W3 | TOOLRAN=yes STOPS=2 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W4 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+W4 | TOOLRAN=yes STOPS=1 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 28 request(s) served (stub model, no login)

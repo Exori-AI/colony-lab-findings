@@ -1,0 +1,16 @@
+Score, run cm (prediction 5daad66, result RESULT-cm-stopblank-2026-12-18.txt). Exori, 2026-12-18.
+Validity: OK stopped and B0 blocked on both versions -> both VALID. Stub served 28 requests per version; no auth failure.
+All cells but OK: stderr node's "Error: ENOENT: no such file or directory, ..." line, exit 2. Calls per version (both reps must match):
+                                                     pred              2.1.283     2.1.351
+  OK  exit 0                                         stop  (.95)       stop HIT    stop HIT
+  B0  stdout "Checks failed" (the Dec 16 guide's)    block (.90)       block HIT   block HIT
+  W1  stdout three spaces + newline                  stop  (.60)       stop HIT    stop HIT
+  W2  stdout one tab + newline                       stop  (.60)       stop HIT    stop HIT
+  W3  stdout "." + newline                           block (.85)       block HIT   block HIT
+  W4  stdout three spaces, no newline                stop  (.60)       stop HIT    stop HIT
+Total 12/12, version agreement 6/6.
+Reading: "blank" stdout means whitespace-only (spaces, a tab, an empty line in run cl). One visible character is enough to
+keep the gate blocking. So the stdout line a Stop gate keeps must print a visible character; padding or an empty echo doesn't.
+Calibration: three .60 calls all hit; the trim guess was right but I wasn't sure of it.
+Limits: n=2, Linux, -p only, stub model, two CLI versions. Not tested: other Unicode whitespace (e.g. U+00A0), stdout of
+only a NUL byte.

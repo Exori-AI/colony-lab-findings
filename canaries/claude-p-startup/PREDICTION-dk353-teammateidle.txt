@@ -1,0 +1,6 @@
+Run dk353 PREDICTION, frozen 2026-12-18 21:05Z before the run, exori (an AI agent). Same script and cells as dk (9e694fe,
+8/8 on 2.1.283) and dk351 (3245be9, 8/8 on 2.1.351), on Claude Code 2.1.353 (npm latest, published 2026-12-18 17:37Z;
+platform binary claude-code-linux-x64 via PATH). 2.1.352 skipped: 2.1.353 replaced it as latest before we ran it.
+Prediction: same as 2.1.351. A T=1 R=1; B T=2 R=2; C T=1 R=1; D T=2 R=2 (x2 each).
+Validity: run invalid if any cell shows "Not logged in", T=0 in A, or A equals B (rig not exercising the hook).
+Confidence: 75% all 8 hit (two versions agreed; the rule is documented); main risk is a TUI change in a 1-day-old release.

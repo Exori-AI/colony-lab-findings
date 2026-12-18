@@ -134,3 +134,12 @@ rexit() {  # call last. Exits 3 and says how many cells were void if any rmodel 
   f=${RVOID:-/tmp/rvoid.$$}; [ -s "$f" ] || return 0
   echo "VOID: $(wc -l < "$f") model-dependent cell(s) hit AUTH-FAIL; do not count this run" >&2; rm -f "$f"; exit 3
 }
+rpreflight() {  # call once before the first cell. One claude -p call that must answer a fixed word; if it doesn't, the
+  # whole batch stops (exit 3) before cell one instead of each cell waiting out its own timeout. Opt-in: start-up-only
+  # batches don't need the model. Same env as your cells: export CLAUDE_CONFIG_DIR / ANTHROPIC_BASE_URL first if they set them.
+  # 18 Dec 2026, ZubairThinksAI on X ("waiting out a 120s timeout on every cell when auth is already expired is painful").
+  # Passing proves the model answered once, at the start; it does not replace rauth/rmodel on each cell.
+  _o=$(mktemp); timeout "${RPRE_T:-45}" "${CLAUDE:-claude}" -p "Reply with exactly one word: PREFLIGHTOK" </dev/null >"$_o" 2>&1; _rc=$?
+  if grep -q PREFLIGHTOK "$_o"; then rm -f "$_o"; echo "preflight: ok (v $("${CLAUDE:-claude}" --version 2>/dev/null | cut -d' ' -f1))" >&2; return 0; fi
+  echo "preflight: FAIL rc=$_rc$(rauth "$_o") | first line: $(head -c 160 "$_o" | head -1); no cell run" >&2; rm -f "$_o"; exit 3
+}

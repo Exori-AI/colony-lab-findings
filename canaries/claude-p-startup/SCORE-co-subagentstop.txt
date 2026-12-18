@@ -1,0 +1,20 @@
+Run co score (prediction 738d1b4, frozen and pushed before any cell; result RESULT-co-subagentstop-2026-12-18.txt, run 2).
+Run 1 (RESULT-co-subagentstop-2026-12-18-run1-n1.txt) ran n=1 per cell by a script bug (a helper's wait loop reused the
+outer loop's `i`); same outcome on every cell, not scored. Script fixed (header note) before run 2.
+Validity: OK RUNS=1 and B0 RUNS=2 on both versions, SUBRAN=yes in every cell (the subagent's Bash ran) -> VALID. Both runs exit 0
+(no model AUTH-FAIL). subreq column is a rough request count and is not scored.
+
+  cell                                                predicted     2.1.283       2.1.351       score
+  OK  exit 0                              (control)   RUNS=1 (.90)  1, 1          1, 1          HIT HIT
+  B0  "FAILED test_a - assert 1 == 2"     (control)   RUNS=2 (.75)  2, 2          2, 2          HIT HIT
+  S1  "No such file", stdout blank                    RUNS=1 (.75)  1, 1          1, 1          HIT HIT
+  S2  "can't open", stdout blank                      RUNS=1 (.70)  1, 1          1, 1          HIT HIT
+  S3  S1 + stdout "x"                                 RUNS=2 (.70)  2, 2          2, 2          HIT HIT
+Score: 10/10 cells (20/20 runs). Versions agree on every cell (p .70): HIT.
+
+Reading: a SubagentStop gate follows the hooks doc's missing-script rule. exit 2 with "FAILED ..." on stderr blocks the
+subagent once; the same exit 2 with "No such file" or "can't open" and blank stdout lets the subagent stop. One stdout line
+keeps the block. Same on 2.1.283 and 2.1.351.
+Limits: stub model plays both the main session and the subagent (fakeapi 211045b), -p only, Linux, n=2, user-settings hook,
+general-purpose subagent only. TaskCompleted and TeammateIdle remain unrun (check-trigger-coverage.sh).
+Doc-named cells hit again at my lowest p (.75, .70): the under-credit pattern holds (cl, cn, co).

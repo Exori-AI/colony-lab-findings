@@ -1,0 +1,12 @@
+check-trigger-coverage.sh against the live hooks doc, 2026-12-18T02:53:35Z (after runs cn, co):
+doc triggers:
+  COVERED  No such file
+  COVERED  can't open
+doc events:
+  RUN      Stop (ce,cl,cm:rule fires)
+  RUN      SubagentStop (co:rule fires)
+  NO RUN   TaskCompleted
+  NO RUN   TeammateIdle
+  RUN      UserPromptSubmit (cn:plugin hook, rule fires (user-level one does not, ch + cn U5))
+GAPS: 2
+exit=1

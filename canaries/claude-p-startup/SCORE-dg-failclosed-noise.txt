@@ -1,0 +1,19 @@
+Run dg SCORE. Prediction 96adf5a (pushed before the run). Stub model, n=2, 24 requests served per version, no auth failure.
+Claude Code 2.1.283 (npm 2026-09-25) and 2.1.352 (npm 2026-12-17). Validity: OK ran the call, PV blocked it, PTU=yes in
+every cell, on both versions. Valid.
+  cell  Bash guard (PreToolUse)                                  call          2.1.283   2.1.352
+  OK    exits 0, no output (unwrapped)                           TOOLRAN=yes   HIT       HIT
+  PV    valid deny JSON (unwrapped)                              TOOLRAN=no    HIT       HIT
+  WP    valid deny JSON, wrapped                                 TOOLRAN=no    HIT       HIT
+  WL    log line + deny JSON, wrapped                            TOOLRAN=no    HIT       HIT
+  WT    deny JSON + trailing line, wrapped                       TOOLRAN=no    HIT       HIT
+  WE    deny JSON on stderr only, wrapped                        TOOLRAN=yes   HIT       HIT
+  V     versions agree                                                         HIT
+Score 12/12, plus V.
+Reading:
+- Wrapped in tools/failclosed/failclosed.sh with FAILCLOSED_FORMAT=claude, the guards that failed open in run df
+  (log line before or after the deny JSON) blocked: the wrapper sees stdout that is not one JSON object and exits 2.
+  A valid verdict passes through unchanged and still denies (WP).
+- Gap, as the wrapper's code says: it discards the guard's stderr and treats blank stdout as "no opinion", so a guard
+  that writes its deny only to stderr still lets the call run (WE). The wrapper can't tell that from a guard that allows.
+Limits: stub model, Linux, -p only, n=2, settings hooks only (no plugin), Bash matcher only.

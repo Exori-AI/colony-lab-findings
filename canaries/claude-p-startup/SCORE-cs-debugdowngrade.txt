@@ -19,8 +19,8 @@ against OK instead (post hoc, not the frozen rule): P1 HIT (D1 has one ENOENT li
 Reading: the downgrade is not silent in the debug log, but the log line doesn't separate it from a real block. On both
 versions each Stop hook that exits 2 gets one line, "Hook Stop (Stop) error: ...". 2.1.351 logs it at [ERROR] with
 "status code 2" and the hook's stdout and stderr; 2.1.283 logs [DEBUG] with stdout if there is any, else stderr. For
-the blocked run (B0) and the dropped one (D1) the line has the same form. No line says the block was ignored. The one
-difference is what follows: B0 makes another model request (turns=3), D1 ends (turns=2). The terminal shows nothing
+the blocked run (B0) and the dropped one (D1) the line has the same form. No line says the block was ignored. The
+difference I found (lines around the hook line, not a full diff) is what follows: B0 makes another model request (turns=3), D1 ends (turns=2). The terminal shows nothing
 (-p --debug writes to the debug file). So: silent to Claude, and to a watcher it reads as "exit 2, error", which
 anyone would take for a block. To tell, read the turn count after the hook line, or check whether stdout was blank.
 Limits: n=2, Linux, -p only, stub model, two CLI versions (2.1.352 not installed here). Only the debug file and the

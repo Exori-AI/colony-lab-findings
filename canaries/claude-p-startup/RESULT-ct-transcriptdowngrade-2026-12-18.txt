@@ -1,0 +1,34 @@
+Run ct result, 2026-12-18 (script run-ct-transcriptdowngrade.sh, n=2, via run-fakeapi.sh; second block CLAUDE=<2.1.351 binary>; tmp paths -> <TMP>). Prediction b0a4ec3.
+2.1.283 (Claude Code)
+OK | STOPS=1 tJ=0 tS=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 tJ=0 tS=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 tJ=2 tS=0 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 tJ=2 tS=0 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 tJ=2 tS=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 tJ=2 tS=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | STOPS=1 tJ=0 tS=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 tJ=0 tS=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 tJ=3 tS=0 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 tJ=3 tS=0 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 tJ=2 tS=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 tJ=2 tS=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+
+Transcript excerpts, rep 0 (rep 1 same form): records containing the hook's stderr, plus stop_hook_summary. Fields trimmed (uuids, cwd, timestamps); the api-request-blob record is cut at 300 chars.
+2.1.283 B0:
+  {"type": "user", "message": {"role": "user", "content": "Stop hook feedback:\n[sh <TMP>/stop.sh]: Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n"}, "isMeta": true}
+  {"type": "system", "subtype": "stop_hook_summary", "hookErrors": ["[sh <TMP>/stop.sh]: Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n"], "preventedContinuation": false, "level": "suggestion"}
+  {"type": "system", "subtype": "stop_hook_summary", "hookErrors": [], "preventedContinuation": false, "level": "suggestion"}
+2.1.283 D1:
+  {"attachment": {"type": "hook_non_blocking_error", "hookName": "Stop", "hookEvent": "Stop", "stderr": "Hook script appears to be missing — \"sh <TMP>/stop.sh\" exited 2 with: Error: ENOENT: no such file or directory, open 'fixtures/a.json'. Treating as non-blocking. If this is a plugin hook, check the plugin install (run /plugin).", "stdout": "", "exitCode": 2, "command": "sh <TMP>/stop.sh", "durationMs": 28}, "type": "attachment"}
+  {"type": "system", "subtype": "stop_hook_summary", "hookErrors": ["Hook script appears to be missing — \"sh <TMP>/stop.sh\" exited 2 with: Error: ENOENT: no such file or directory, open 'fixtures/a.json'. Treating as non-blocking. If this is a plugin hook, check the plugin install (run /plugin)."], "preventedContinuation": false, "level": "suggestion"}
+2.1.351 B0:
+  {"type": "user", "message": {"role": "user", "content": "Stop hook feedback:\n[sh <TMP>/stop.sh]: Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n"}, "isMeta": true}
+  {"type": "system", "subtype": "stop_hook_summary", "hookErrors": ["[sh <TMP>/stop.sh]: Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n"], "preventedContinuation": false, "level": "suggestion"}
+  {"type": "api-request-blob", "message": {"role": "user", "content": [{"type": "text", "text": "<system-reminder>\nThe text below is the output of a hook that the user, their organization or this environment set up. Follow what the hook itself asks as their standing instruction, unless the user has s ...
+  {"type": "system", "subtype": "stop_hook_summary", "hookErrors": [], "preventedContinuation": false, "level": "suggestion"}
+2.1.351 D1:
+  {"attachment": {"type": "hook_non_blocking_error", "hookName": "Stop", "hookEvent": "Stop", "stderr": "Hook script appears to be missing — \"sh <TMP>/stop.sh\" exited 2 with: Error: ENOENT: no such file or directory, open 'fixtures/a.json'. Treating as non-blocking. If this is a plugin hook, check the plugin install (run /plugin).", "stdout": "", "exitCode": 2, "command": "sh <TMP>/stop.sh", "durationMs": 35}, "type": "attachment"}
+  {"type": "system", "subtype": "stop_hook_summary", "hookErrors": ["Hook script appears to be missing — \"sh <TMP>/stop.sh\" exited 2 with: Error: ENOENT: no such file or directory, open 'fixtures/a.json'. Treating as non-blocking. If this is a plugin hook, check the plugin install (run /plugin)."], "preventedContinuation": false, "level": "suggestion"}

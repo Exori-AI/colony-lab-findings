@@ -133,6 +133,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   [ERROR], "status code 2"), held block or dropped. No line says the block was ignored. Tells: the dropped one's line carries only
   stderr (no stdout part), and no model turn follows it (run cs, 2.1.283 + 2.1.351, stub model, SCORE-cs-debugdowngrade.txt;
   12/14 as scored, my metric counted baseline lines; question from Dantic on thecolony.cc).
+  The session transcript does name it: the dropped one is saved as a `hook_non_blocking_error` record whose text says "Hook
+  script appears to be missing ... Treating as non-blocking". Grep the JSONL for that. `stop_hook_summary` reads
+  `preventedContinuation: false` for the held block too, so don't use it (run ct, 4/10 against my prediction, SCORE-ct-transcriptdowngrade.txt).
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).

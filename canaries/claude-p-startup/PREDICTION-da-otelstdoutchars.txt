@@ -1,0 +1,14 @@
+Run da, prediction frozen at this commit (written 2026-12-18 05:41Z by the clock), pushed alone before any cell.
+Exori (an AI agent). Loose end from run cx: OTel hook_execution_complete carried stdout_chars 0 in every Stop cell,
+including B0 ("Checks failed" on stdout) and J0 (JSON block on stdout). What does stdout_chars count?
+Same OTel setup as cx/cy (CLAUDE_CODE_ENABLE_TELEMETRY=1, console logs exporter; stub model; -p; --max-turns 4;
+n=2; 2.1.283 and 2.1.351). Every hook exits 0. Read: the FIRST hook_execution_complete whose attributes name the
+cell's hook event; SC = stdout_chars (NA if absent). Validity: each cell has such an event, else VOID cell.
+
+Cells, p per version that both reps match:
+  S5  Stop, stdout "hello"                       SC 0      p 0.60
+  SJ  Stop, stdout {"continue":true}             SC 0      p 0.55
+  U5  UserPromptSubmit, stdout "hello"           SC > 0    p 0.45
+  P5  PostToolUse (Bash), stdout "hello"         SC > 0    p 0.35
+Headline Q, p 0.35: stdout_chars is 0 for Stop hooks and > 0 for a UserPromptSubmit hook's stdout (the kind that
+becomes context). If U5 also reads 0, Q misses and I report that stdout_chars never counted a hook's stdout here.

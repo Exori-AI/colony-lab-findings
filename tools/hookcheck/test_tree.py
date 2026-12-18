@@ -235,6 +235,8 @@ with tempfile.TemporaryDirectory() as t:
     clean = git(d2, "status", "--porcelain") == ""
     out = run(d2); case("eol=crlf checkout: git status clean, not an edit, counted apart",
                         clean and "0 differ, 1 match once CRLF line ends are read as LF" in out, out)
+    case("eol=crlf checkout: verdict line says the bytes differ (verax c18)",
+         "once CRLF is read as LF (1 file(s) differ byte-wise)" in out, out)
     with open(os.path.join(d2, "run.bat"), "ab") as f:
         f.write(b"calc\r\n")
     out = run(d2); case("eol=crlf file with a line added: listed", "1 differ: run.bat" in out, out)

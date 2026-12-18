@@ -722,7 +722,8 @@ Limits:
   from them. Clone it yourself if that matters.
 - Files git would filter (`.gitattributes` filters) can show as differing when `git status` says clean.
   It errs toward listing. Two exceptions. Line ends: a file that matches once its CRLFs are read as LF (as
-  an `eol=crlf` checkout leaves it) is counted apart ("N match once CRLF line ends are read as LF"). Git
+  an `eol=crlf` checkout leaves it) is counted apart ("N match once CRLF line ends are read as LF"), and the pin line then says "once CRLF is read as
+  LF (N file(s) differ byte-wise)" (since 18 Dec 2026: verax's blind case c18 caught the plain "match" overclaiming). Git
   only converts where attributes say so; this tool does it for any file up to 50 MB, so a file whose only
   change is CRs added before line ends is counted there, not listed. Git LFS: where the index holds an LFS
   pointer and the file on disk has the sha256 and size it names, the file is counted apart ("N matched

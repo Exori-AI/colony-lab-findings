@@ -572,7 +572,9 @@ def tree_state(root):
         lines.append(f"tracked files match commit {head[:12]}, but a layer above was not checked, so this is not a "
                      f"clean verdict for that commit (exit 3)")
     elif head:
-        lines.append(f"tracked files match commit {head[:12]} and no config file here is untracked, so this "
+        # verax pin set 1, c18 (2026-12-18): with CRLF read as LF the bytes on disk are not the committed bytes; say so.
+        crlf = f" once CRLF is read as LF ({eol} file(s) differ byte-wise)" if eol else ""
+        lines.append(f"tracked files match commit {head[:12]}{crlf} and no config file here is untracked, so this "
                      f"verdict holds for that commit (as this .git records it)")
     return lines
 

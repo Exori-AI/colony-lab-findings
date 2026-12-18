@@ -12,7 +12,7 @@ cell() {  # $1 label, $2 prompt
   (export CLAUDE_CONFIG_DIR="$cfg"; cd "$d" && timeout 90 claude -p "$2" --max-turns 2 </dev/null >"$d/out.txt" 2>&1)
   r=""; for m in MARK_H MARK_M MARK_K; do [ -e "$d/$m" ] && r="$r $m=yes" || r="$r $m=no"; done
   for m in PTU UMARK; do [ -e "$cfg/$m" ] && r="$r $m=yes" || r="$r $m=no"; done
-  echo "$1 |$r | last: $(tail -1 "$d/out.txt" | tr '\n' ' ' | cut -c1-90) | $(rcpt "$d")$(rmodel "$d/out.txt")"
+  echo "$1 |$r | last: $(tail -1 "$d/out.txt" | tr '\n' ' ' | cut -c1-90) | $(export CLAUDE_CONFIG_DIR="$cfg"; rcpt "$d")$(rmodel "$d/out.txt")"
   rm -rf "$d" "$cfg"
 }
 for i in 1 2 3; do cell "A$i ok" "ok"; done

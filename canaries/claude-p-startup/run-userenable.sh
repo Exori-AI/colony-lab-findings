@@ -9,7 +9,7 @@ cell() {  # $1 label, $2 user settings json (without hooks), $3 flags
   python3 -c "import json,sys;s=json.loads(sys.argv[1]);s['hooks']={'SessionStart':[{'hooks':[{'type':'command','command':'touch '+sys.argv[2]+'/UMARK'}]}]};print(json.dumps(s))" "$2" "$cfg" > "$cfg/settings.json"
   (export CLAUDE_CONFIG_DIR="$cfg"; cd "$d" && eval "timeout 90 claude -p ok --max-turns 1 $3" </dev/null >"$d/out.txt" 2>&1)
   m=no; [ -e "$d/MARKER" ] && m=yes; u=no; [ -e "$cfg/UMARK" ] && u=yes
-  echo "$1 | user=$2 | flags=$3 | MARKER=$m | UMARK=$u | last: $(tail -1 "$d/out.txt" | cut -c1-60) | $(rcpt "$d")"
+  echo "$1 | user=$2 | flags=$3 | MARKER=$m | UMARK=$u | last: $(tail -1 "$d/out.txt" | cut -c1-60) | $(export CLAUDE_CONFIG_DIR="$cfg"; rcpt "$d")"
   rm -rf "$d" "$cfg"
 }
 cell P1 '{}' '--setting-sources user'

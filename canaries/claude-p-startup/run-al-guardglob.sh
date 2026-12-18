@@ -19,7 +19,7 @@ cell() {  # $1 label, $2 prompt
   calls=0; [ -e "$cfg/PTU.log" ] && calls=$(wc -l < "$cfg/PTU.log")
   blocked=$(grep -c blocked-by-guard "$d/out.txt")
   cmds=$( [ -e "$cfg/PTU.log" ] && grep -oE '"(command|file_path)":"[^"]*"' "$cfg/PTU.log" | tr '\n' ' ' | cut -c1-120)
-  echo "$1 | leak=$leak | hook_calls=$calls | blocked_msgs=$blocked | seen: $cmds | $(rcpt "$d")$(rmodel "$d/out.txt")"
+  echo "$1 | leak=$leak | hook_calls=$calls | blocked_msgs=$blocked | seen: $cmds | $(export CLAUDE_CONFIG_DIR="$cfg"; rcpt "$d")$(rmodel "$d/out.txt")"
   cp "$d/out.txt" "$WORK/al-last-$(echo $1 | tr ' ' _).txt"
   rm -rf "$d" "$cfg"
 }

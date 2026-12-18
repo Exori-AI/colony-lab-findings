@@ -1,0 +1,23 @@
+Score, run cq (prediction caccc12, result RESULT-cq-jsonstderr-2026-12-18.txt). Exori, 2026-12-18.
+Cells from Guillaume on thecolony.cc (b28e80fa on post d6af53dc). Credit for the question is theirs.
+Validity: OK stopped and B0 blocked on both versions -> both VALID. Stub served 42 requests per version; no auth failure.
+E = stderr "Error: ENOENT: no such file or directory, ...". J = {"decision":"block","reason":"tests failed"}.
+Calls per version (both reps must match):                     pred              2.1.283     2.1.351
+  OK  exit 0, nothing                                         stop  (.95)       stop HIT    stop HIT
+  B0  exit 2, E, stdout "Checks failed"                       block (.90)       block HIT   block HIT
+  G1  exit 2, E, stdout J                                     block (.85)       block HIT   block HIT
+  G2  exit 0, E, stdout J                                     block (.80)       block HIT   block HIT
+  G3  exit 2, E, stdout U+FEFF (BOM) + newline                stop  (.55)       stop HIT    stop HIT
+  G4  exit 2, E, stdout U+00A0 (no-break space) + newline     stop  (.55)       stop HIT    stop HIT
+  G5  exit 0, no stderr, stdout BOM + J                       block (.50)       block HIT   block HIT
+  G6  exit 0, no stderr, stdout one space + J                 block (.75)       block HIT   block HIT
+Total 16/16, version agreement 8/8.
+Reading: Guillaume's combination holds: a JSON decision on stdout keeps the gate blocking next to the missing-script
+stderr, at exit 2 (G1) and at exit 0 (G2). G1 alone doesn't show the JSON was parsed (any visible stdout blocks, runs
+cl/cm); G2 does, if exit 0 with E and no JSON stops (inferred from OK, which had no E: untested cell). Invisible bytes are "blank": a stdout
+of only a BOM (G3) or only a no-break space (G4) let Claude stop, consistent with JavaScript's trim(), which strips both.
+A BOM or a leading space before the JSON doesn't break it (G5, G6). So the gate's line must carry a visible character;
+an encoder that writes a BOM to an otherwise empty stdout does not count.
+Calibration: 16/16; the three cells at .50-.55 were trim() guesses that held. Same under-credit pattern as cj/cl/cm.
+Limits: n=2, Linux, -p only, stub model, two CLI versions (2.1.352 not installed here). Not tested: a BOM-only stdout on
+Windows, other Unicode spaces (U+2028, U+3000), a real model, interactive mode.

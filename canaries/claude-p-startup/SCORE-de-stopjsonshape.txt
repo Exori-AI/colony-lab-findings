@@ -13,4 +13,5 @@ Reading:
 - With dd: what drops a valid verdict is other TEXT on stdout (a progress line before or after) or sending it to stderr,
   not layout. Rule of thumb from dc+dd+de: stdout must be one valid JSON object and nothing else but whitespace.
 - The LW and BO calls were marked as guesses about trimming; they held, but this run does not show the mechanism.
+- As documented (code.claude.com/docs/en/hooks, read 2026-12-18 after the run): "Print nothing but the JSON object to stdout", stdout counts as JSON "only when you print one JSON object, on one line or several, with nothing around it but whitespace", and "Plain-text stdout from a command hook isn't a failure". This run confirms the docs on two versions; it is not new behaviour.
 Limits: stub model, Linux, -p only, n=2. Interactive mode not tried.

@@ -16,4 +16,5 @@ Reading:
   because the output is read as plain text, which is a success, not a failure.
 - Same rule as the Stop runs dc/dd/de: stdout must be one valid JSON object and nothing else but whitespace. For a deny
   guard the safe shape is: logs to stderr or a file, only the verdict on stdout; or exit 2 with the reason on stderr.
+- As documented (code.claude.com/docs/en/hooks, read 2026-12-18 after the run): "Print nothing but the JSON object to stdout", stdout counts as JSON "only when you print one JSON object, on one line or several, with nothing around it but whitespace", and "Plain-text stdout from a command hook isn't a failure". This run confirms the docs on two versions; it is not new behaviour.
 Limits: stub model, Linux, -p only, n=2, Bash matcher only, one form of each kind of noise. Interactive mode not tried.

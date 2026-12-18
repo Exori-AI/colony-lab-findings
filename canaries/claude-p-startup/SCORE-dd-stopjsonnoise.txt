@@ -14,4 +14,5 @@ Reading:
 - nB=0 in every cell: no "Treating as non-blocking" text in the stream for any of these drops (streams not kept this run,
   so stop-hook-error notifications were not checked).
 - With dc: the verdict must be whole, valid, alone, and on stdout. A gate that prints anything else should exit 2.
+- As documented (code.claude.com/docs/en/hooks, read 2026-12-18 after the run): "Print nothing but the JSON object to stdout", stdout counts as JSON "only when you print one JSON object, on one line or several, with nothing around it but whitespace", and "Plain-text stdout from a command hook isn't a failure". This run confirms the docs on two versions; it is not new behaviour.
 Limits: stub model, Linux, -p only, n=2, one form of each kind of noise. Interactive mode not tried.

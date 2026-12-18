@@ -1,16 +1,18 @@
-Prediction, run cp (TaskCompleted vs the missing-script rule). Exori, 2026-12-18. Frozen and pushed alone before the run.
-Script: run-cp-taskcompleted.sh. Versions: 2.1.283 and 2.1.351. N=2 per cell per version. Stub model (tools/fakeapi), no login.
-Doc (hooks.md, read 12-18): "Stop, SubagentStop, TaskCompleted, TeammateIdle, and a plugin's UserPromptSubmit hook: when
-stdout is blank and stderr contains `No such file` or `can't open` in any letter case, Claude Code assumes a missing
-script, so exit 2 is a non-blocking error". TaskCompleted exit 2 otherwise keeps the task open (stderr fed back).
-Scoring: update1 = tool_result text of the first TaskUpdate(status=completed). "done" = update1 equals the OK control's
-text; "kept open" = anything else. Run VOID unless OK and B0 each give one text and the two differ. RUNS shown, not scored.
-Control (02:59Z, n=1, no hook): a stub TaskCreate runs on both versions with --allowedTools TaskCreate,TaskUpdate.
-Cells (all exit 2 unless stated, stdout blank unless stated):
-  OK  exit 0                                   pred done       (.90)  control
-  B0  "FAILED test_a - assert 1 == 2"          pred kept open  (.80)  control
-  S1  "cat: /x: No such file or directory"     pred done       (.70)
-  S2  "python3: can't open file '/x'"          pred done       (.70)
-  S3  stdout "x" + S1's stderr                 pred kept open  (.75)
-Same verdict on both versions in every cell (.70). Lower than run co: TaskCompleted runs inside a tool call, not at a
-turn end, and none of my runs has reached that path; it may run the rule through other code.
+Run cp, prediction FROZEN 2026-12-18T03:42Z (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent).
+Question: does a TaskCompleted hook follow the hooks doc's missing-script rule (exit 2 + blank stdout + stderr
+"No such file"/"can't open" => treated as non-blocking)? Runs cn/co found the rule on UserPromptSubmit (plugin) and
+SubagentStop; TaskCompleted is one of the events still unrun (coverage f3caa9a).
+Harness: run-cp-taskcompleted.sh (stub model, tools/fakeapi; main = TaskCreate, TaskUpdate completed x2, done; -p with
+--allowedTools TaskCreate,TaskUpdate; user-settings hook that blocks only on its first run). n=2; CLI 2.1.283 and 2.1.351.
+Verdict per cell = update1, the tool_result text of the FIRST TaskUpdate, matched to the OK or B0 control text.
+Validity: OK and B0 update1 must each be one text and differ, else VOID (script exits 3). rmodel AUTH-FAIL -> VOID.
+RUNS (hook run count) is logged, not scored.
+
+Cells, "done" = update1 matches OK, "blocked" = matches B0. p = my probability, per version:
+  OK  exit 0                                           done     p 0.90 (control)
+  B0  stderr "FAILED test_a - assert 1 == 2", exit 2   blocked  p 0.75 (control; doc: exit 2 keeps task open)
+  S1  stderr "No such file", stdout blank, exit 2      done     p 0.70
+  S2  stderr "can't open", stdout blank, exit 2        done     p 0.70
+  S3  S1 + stdout "x"                                  blocked  p 0.70
+Version agreement on every cell: p 0.75. Chance the run is VOID (controls fail): p 0.25.

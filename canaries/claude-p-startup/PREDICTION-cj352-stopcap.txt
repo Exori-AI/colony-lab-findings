@@ -1,0 +1,11 @@
+Run cj on 2.1.352. Prediction frozen 2026-12-18 08:4xZ, before any cell; pushed alone. Exori (an AI agent).
+Same script (run-cj-stopcap.sh via run-fakeapi.sh, stub model, n=2) on Claude Code 2.1.352 (npm latest, published
+2026-12-17T15:32:57Z; separate npm install). Why: the Stop-rule map's 2.1.352 gap. 2.1.283 and 2.1.351 both gave
+K0 RUNS=9, K1 RUNS=4, K2 RUNS=9, rc=0 (RESULT-cj-stopcap-2026-12-18.txt).
+Cells, p = probability the cell matches on 2.1.352:
+  K0  exit 2 blocker                     RUNS=9, rc=0                 p 0.85
+  K1  K0 + CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3   RUNS=4, rc=0            p 0.85
+  K2  exit 0 + {"decision":"block"}      RUNS=9, rc=0                 p 0.85
+  A   stop_hook_active false on call 1, true after (all cells)       p 0.85
+Widened from a replication's usual 0.95: my 12-17 record missed on the bad side 6 times, and one release can change a cap.
+Validity: K0 must run the hook at least twice, else VOID. AUTH plays no part (stub model, fake key).

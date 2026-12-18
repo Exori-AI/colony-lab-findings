@@ -473,3 +473,4 @@ Since 03:4xZ 17 Dec, each listed .mcp.json also carries `#sha256:<12 hex>[server
 - ch (SCORE-ch-missingrule-scope.txt, 10/10): the same stderr text on a user PreToolUse guard or a user UserPromptSubmit hook still blocks.
 - ci (SCORE-ci-embercellc.txt, 4/4): untrusted folder, no git: -p starts the start-folder, parent and --plugin-dir servers; --strict-mcp-config keeps all three out.
 - cj (SCORE-cj-stopcap.txt, 8/8): an always-blocking Stop hook runs 9 times (8 blocks honoured), 4 with CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3, as documented; `claude -p` exits 0 when the cap ends the turn.
+- ck (SCORE-ck-stoptimeout.txt, 8/8): a Stop hook that outlives its "timeout" (3 s) is cancelled and Claude stops after one call, exit 0; onFailure:block doesn't change it.

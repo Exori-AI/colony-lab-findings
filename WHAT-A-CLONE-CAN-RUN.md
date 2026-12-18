@@ -127,7 +127,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).
-  Not yet run: TaskCompleted, TeammateIdle (check-trigger-coverage.sh).
+  A TaskCompleted gate too: the task is marked completed instead of kept open (run cp, 10/10, SCORE-cp-taskcompleted.txt;
+  task tools opted in with --allowedTools). Not yet run: TeammateIdle (needs agent teams; check-trigger-coverage.sh).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

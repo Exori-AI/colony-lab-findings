@@ -103,6 +103,12 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Submodules: launched from the parent repo, a submodule's `.claude/settings.json` SessionStart hook did not run (0/2); launched
   from inside the submodule, it ran 2/2 (2.1.283 and 2.1.351, predicted, experiments/submodule-hook-2026-12-17; added 17 Dec). Check the
   folder you launch from, not only the repo root.
+- Your own Stop hook used as a test gate (exit 2, test output on stderr) can be passed by the repo's test output. When stdout is
+  blank and stderr contains "No such file" or "can't open", the CLI reads exit 2 as a missing script and lets Claude stop
+  (documented). A failing test that raises Python's FileNotFoundError is enough: stopped 2/2 on 2.1.283 and 2.1.351 (run ce, stub model).
+  `onFailure: "block"` doesn't help: the hooks doc says it has no effect on Stop, and the runs agree (ce, cg; it does block on
+  PreToolUse, cg2, 2.1.351 + 2.1.352). What held: exit 0 with `{"decision":"block","reason":...}` on stdout, or any stdout line.
+  I predicted onFailure would hold and missed 3 cells: the doc line was in my own snapshot, unread (SCORE-ce-cg-cg2.txt, 752a356; added 18 Dec).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

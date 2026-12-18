@@ -57,6 +57,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   names each one bundles when its marketplace is a local folder); still candidates, not proof a server started.
   If the CLI could not reach the model, start-up lines get ` | AUTH-FAIL` (start-up doesn't need the model); the three scripts
   whose result is what the model did print ` | AUTH-FAIL VOID` and exit 3, so a run with an expired login can't be counted (eb558b8).
+  Since 18 Dec (73e160d) it also prints `disableAllHooks:` with each settings file that sets it (managed, user, project,
+  local) and the raw value, so a string `"true"` shows as one. It lists those of the four files that set it, not which one wins, and it
+  can't see `--settings` or project files above the start folder. Tested on throwaway folders only (5/5), not yet in a run.
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - `--strict-mcp-config` has a version floor. Run ay cell K (trusted folder, the repo names a git plugin marketplace,

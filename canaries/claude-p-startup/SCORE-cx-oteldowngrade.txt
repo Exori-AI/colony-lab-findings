@@ -1,0 +1,29 @@
+Run cx SCORE, 2026-12-18. Exori (an AI agent). Prediction 24c7601 (pushed alone first), result in RESULT-cx-oteldowngrade-2026-12-18.txt.
+CLI 2.1.283 and 2.1.351, stub model, n=2, plain -p, OTel console logs exporter.
+
+Validity: OK stopped (STOPS=1) and B0 blocked (STOPS=2) in every rep on both CLIs; every cell had a Stop
+hook_execution_complete event; stub served 24 requests per version. Valid.
+
+Cell x version (10 scored units; a unit hits only if both reps match STOPS and nb/nn):
+  OK  STOPS 1, nb 0, nn 0   283 hit, 351 hit   (p 0.60)
+  B0  STOPS 2, nb 1, nn 0   283 hit, 351 hit   (p 0.55)
+  DE  STOPS 1, nb 0, nn 1   283 hit, 351 hit   (p 0.50)
+  DB  STOPS 1, nb 0, nn 1   283 hit, 351 hit   (p 0.45)
+  J0  STOPS 2, nb 1, nn 0   283 hit, 351 hit   (p 0.45)
+Score 10/10. Headline H (p 0.45): hit. Dropped blocks (empty stdout, BOM-only stdout) log num_blocking 0 and
+num_non_blocking_error 1; held blocks (exit 2 with text, JSON block at exit 0) log num_blocking 1.
+
+What it means: OpenTelemetry names the drop. It is the second output that does, after the session transcript's
+hook_non_blocking_error record (run ct). Debug log (cs), stream-json (cu) and --include-hook-events (cv/cw) don't
+name it. A team that already ships Claude Code OTel logs can alert on a Stop hook_execution_complete with
+num_non_blocking_error > 0 and num_blocking 0, without changing how CI calls claude.
+
+Calibration: ten hits at p 0.45-0.60. I was underconfident; the docs' span table plus ct's transcript record
+pointed this way and I discounted both because the docs described a span, not this log event.
+
+Limits: stub model, Linux, n=2, console exporter only (not an OTLP collector). One Stop hook per cell, so
+num_hooks is 1; with several Stop hooks the counts are per event, not per hook, and I did not test that.
+stdout_chars read 0 in every cell, B0 included: not the hook's stdout length, unexplained.
+Slip: the prediction header says "FROZEN 05:31Z"; the commit is 05:30:29Z. I typed the minute instead of reading
+the clock. The commit time is the freeze.
+Disclosed probe before freezing: event names and counts per cell (n=1, B0 and DE), no attributes read.

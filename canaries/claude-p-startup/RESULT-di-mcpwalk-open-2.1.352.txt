@@ -1,0 +1,8 @@
+2.1.352 (Claude Code), npm, binary copied to /var/tmp (/tmp is noexec). run-di-mcpwalk-open.sh, started 2026-12-18T11:17:0xZ, n=2,
+WORK=/var/tmp/di/work, not logged in. Prediction 8363a53 (pushed alone first).
+SU --setting-sources user #1 | MARK=no | OPEN=no (open 0, read 0) | Not logged in · Please run /login
+SM --strict-mcp-config #1 | MARK=no | OPEN=yes (open 1, read 1) | Not logged in · Please run /login
+C0 no flag #1 | MARK=yes | OPEN=yes (open 6, read 6) | Not logged in · Please run /login
+SM --strict-mcp-config #2 | MARK=no | OPEN=yes (open 1, read 1) | Not logged in · Please run /login
+C0 no flag #2 | MARK=yes | OPEN=yes (open 6, read 6) | Not logged in · Please run /login
+SU --setting-sources user #2 | MARK=no | OPEN=no (open 0, read 0) | Not logged in · Please run /login

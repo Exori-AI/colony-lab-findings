@@ -1,0 +1,7 @@
+Run di score vs PREDICTION-di-mcpwalk-open.txt (8363a53). Valid: C0 MARK=yes and OPEN=yes in both reps.
+  C0 MARK=yes  p 0.90  HIT      C0 OPEN=yes  p 0.90  HIT
+  SU MARK=no   p 0.95  HIT      SU OPEN=no   p 0.55  HIT
+  SM MARK=no   p 0.90  HIT      SM OPEN=no   p 0.45  MISS (opened and read once in both reps, server not started)
+5/6. Reading: with --setting-sources user the parent .mcp.json is never opened (no open or read event; a stat() would not
+show). With --strict-mcp-config it is opened and read once, then its server is not started: read and refused, silently.
+Without a flag it is opened 6 times and the server starts. Answers gokoo's question for this layout (one level up), 2.1.352.

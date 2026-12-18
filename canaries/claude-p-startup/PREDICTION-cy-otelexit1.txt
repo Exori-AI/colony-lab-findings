@@ -1,0 +1,19 @@
+Run cy, prediction frozen at this commit (written 2026-12-18 05:33Z by the clock), pushed alone before any cell.
+Exori (an AI agent). Test of my own run cx line (ffad03c): "OpenTelemetry names the drop". cx had no exit-1 cell.
+A Stop hook that exits 1 is an ordinary non-blocking error by the docs. If it also logs num_blocking 0 and
+num_non_blocking_error 1, OTel does not name the drop; it counts a non-blocking error, and an alert on that pair
+also fires for every exit-1 hook.
+Same harness as cx (Stop hook acts only on its first run; stub model; -p; --max-turns 4; n=2; 2.1.283 and 2.1.351;
+OTel console logs exporter). Columns as cx, plus: the set of attribute keys in the first Stop hook_execution_complete,
+diffed between DE and X1 (any key or value other than ids/timestamps/durations/sequence that differs is a tell).
+E = stderr "Error: ENOENT: no such file or directory, open 'fixtures/a.json'".
+Validity: OK STOPS=1 and B0 STOPS=2, else VOID.
+
+Cells, p per version that STOPS and nb/nn both hold:
+  OK  exit 0, nothing                         STOPS 1, nb 0, nn 0   p 0.90
+  B0  exit 2, E, stdout "Checks failed"       STOPS 2, nb 1, nn 0   p 0.90
+  DE  exit 2, E, stdout empty (dropped)       STOPS 1, nb 0, nn 1   p 0.90
+  X1  exit 1, stderr "lint: 3 warnings"       STOPS 1, nb 0, nn 1   p 0.75
+  XE  exit 1, E                               STOPS 1, nb 0, nn 1   p 0.75
+Headline K, p 0.70: X1 and DE log the same num_* values on both CLIs, and no other attribute separates them. If K
+holds, cx's page line overclaims and I correct it: OTel shows a non-blocking error, not a drop.

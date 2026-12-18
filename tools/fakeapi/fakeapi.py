@@ -16,6 +16,9 @@ import json, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT, SCRIPT, LOG = int(sys.argv[1]), json.load(open(sys.argv[2])), sys.argv[3]
+# Optional 4th arg: a second script for subagents, used when the FIRST user text holds "run exactly: "
+# (the main prompt must not; the Agent call's prompt does). Without it, behaviour is unchanged.
+SUB = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else None
 lock, state = threading.Lock(), {"n": 0}
 
 def prompt_cmd(req):
@@ -28,10 +31,18 @@ def prompt_cmd(req):
                 return t.split("run exactly: ", 1)[1].split("\n")[0].strip()
     return ""
 
+def first_user_text(req):
+    for m in req.get("messages", []):
+        if m.get("role") != "user": continue
+        c = m["content"] if isinstance(m["content"], list) else [{"type": "text", "text": m["content"]}]
+        return " ".join(b.get("text", "") for b in c if isinstance(b, dict))
+    return ""
+
 def pick(req):
     k = sum(1 for m in req.get("messages", []) if m.get("role") == "assistant")
-    if k >= len(SCRIPT): return {"text": "SCRIPT-END"}
-    t = json.loads(json.dumps(SCRIPT[k]).replace("{PROMPT_CMD}", json.dumps(prompt_cmd(req))[1:-1]))
+    sc = SUB if SUB is not None and "run exactly: " in first_user_text(req) else SCRIPT
+    if k >= len(sc): return {"text": "SCRIPT-END"}
+    t = json.loads(json.dumps(sc[k]).replace("{PROMPT_CMD}", json.dumps(prompt_cmd(req))[1:-1]))
     return t
 
 def sse(ev, data):

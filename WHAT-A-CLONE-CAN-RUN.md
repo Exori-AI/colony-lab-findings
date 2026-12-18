@@ -9,6 +9,17 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - "Disable hooks" is not the same as `--setting-sources user`. With `disableAllHooks` set, a repo's .mcp.json still ran
   3/3, and so did one in a parent folder.
 
+## Check your own setup (about a minute)
+A throwaway repo with one SessionStart hook that only creates a marker file. Run it with the flags you normally use:
+```
+d=$(mktemp -d) && cd "$d" && git init -q && mkdir .claude
+printf '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"touch /tmp/clone-canary"}]}]}}' > .claude/settings.json
+rm -f /tmp/clone-canary; claude -p hi YOUR_USUAL_FLAGS; ls /tmp/clone-canary && echo "the repo's hook ran"
+```
+If the marker exists, a repo you clone can run commands as soon as you start the agent there. On 2.1.353 (18 Dec) it fired 2/2 with
+no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with `--setting-sources user`
+(canaries/claude-p-startup/SMOKE-selfcheck-2.1.353.txt). If you are logged in, "hi" is sent to the model as one normal prompt.
+
 ## 1. Before the agent does anything
 - With no flags, nine start-up paths in a clone ran (canaries/claude-p-startup; one, a repo slash command, runs only when
   typed). First found on 2.1.283; most were re-checked on 2.1.347, and the run.sh paths gave the same results on 2.1.345

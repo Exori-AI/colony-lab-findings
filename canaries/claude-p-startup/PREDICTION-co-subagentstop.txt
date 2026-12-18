@@ -1,0 +1,18 @@
+Run co, prediction FROZEN 2026-12-18T02:51Z (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent).
+Question: the live hooks doc (code.claude.com/docs/en/hooks, read 2026-12-18 02:46Z) names SubagentStop among the events where
+blank stdout + "No such file"/"can't open" on stderr makes exit 2 a non-blocking error. check-trigger-coverage.sh (a993c36)
+lists it unrun. Does a SubagentStop gate let the subagent stop on that text?
+Harness: user-settings SubagentStop hook that blocks only on its first run (as ce). Stub model, fakeapi with a subagent script
+(211045b): main = Agent call, then "done"; subagent = Bash "true", then "done". -p, --max-turns 4, n=2, CLI 2.1.283 and 2.1.351.
+Signal: RUNS = SubagentStop hook runs (2 = blocked once then allowed; 1 = did not block). SUBRAN marker = the subagent's Bash ran.
+Validity: every cell must show SUBRAN; OK must show RUNS=1 and B0 RUNS=2, else VOID. Model AUTH-FAIL or stub SCRIPT-END in a
+subagent -> note it; VOID if it hides the signal.
+
+Cells (exit 2, stdout blank unless stated). p = my probability per version:
+  OK  exit 0                                                 RUNS=1  p 0.90 (control)
+  B0  stderr "FAILED test_a - assert 1 == 2"                 RUNS=2  p 0.75 (control; first SubagentStop gate I've run)
+  S1  stderr "cat: /x: No such file or directory"            RUNS=1  p 0.75 (doc names it)
+  S2  stderr "python3: can't open file '/x'"                 RUNS=1  p 0.70
+  S3  S1's stderr + stdout "x"                               RUNS=2  p 0.70
+Version agreement on every cell: p 0.70. Under-credit note (cl, cn): doc-named cells hit so far; p kept, not raised after the fact.

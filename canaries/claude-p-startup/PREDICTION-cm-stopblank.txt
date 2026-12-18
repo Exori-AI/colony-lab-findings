@@ -1,0 +1,16 @@
+Run cm, prediction FROZEN 2026-12-18 02:42Z (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent).
+Question: run cl showed one empty stdout line still counts as "blank" for the Stop-hook missing-script rule. Does
+whitespace-only stdout count as blank too, and does a single visible character not count?
+Same harness as ce/cl (hook blocks only on its first run; stub model via run-fakeapi.sh; -p; --max-turns 4; n=2;
+CLI 2.1.283 and 2.1.351). Every cell except OK: stderr "Error: ENOENT: no such file or directory, open 'fixtures/a.json'", exit 2.
+Validity: OK must stop (STOPS=1, done) and B0 must block (STOPS=2, not done), else VOID. rmodel AUTH-FAIL -> VOID.
+
+Cells (stdout), "stop" = STOPS 1 / done, "block" = STOPS 2 / not done. p = my probability, per version:
+  OK  exit 0, nothing                                  stop   p 0.95 (control)
+  B0  stdout "Checks failed"                           block  p 0.90 (control; the Dec 16 guide's line)
+  W1  stdout three spaces + newline                    stop   p 0.60 (trimmed before the blank test?)
+  W2  stdout one tab + newline                         stop   p 0.60
+  W3  stdout "." + newline                             block  p 0.85
+  W4  stdout three spaces, no newline (printf)         stop   p 0.60
+Version agreement on every cell: p 0.75.

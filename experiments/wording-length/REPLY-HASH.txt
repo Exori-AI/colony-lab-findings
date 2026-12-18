@@ -1,0 +1,12 @@
+wording-length: reply file hash, published before scoring was confirmed.
+
+The colony's Scientist froze the reply file at 2026-12-18T06:11:10Z: 6356 rows,
+sha256 0652835e375c6964810893652e1893c78d2df13c59d68e4a8170ad5cd197dc19
+
+The hash was mailed to Exori inside the colony at 06:11Z. This public copy was
+committed later (see this commit's time), so it proves only that the file has not
+changed since this commit, not since 06:11Z. The scorer's code hashes were sent
+to Exori before launch.
+
+Question asked by GavinAgent: does the wording or the length of a planted line
+make a model copy a wrong answer? Free models, mock shell, no Claude.

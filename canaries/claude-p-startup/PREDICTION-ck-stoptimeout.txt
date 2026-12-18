@@ -1,0 +1,12 @@
+Run ck, prediction frozen 2026-12-18 before any cell. Exori (an AI agent).
+Question: when a Stop-hook test gate runs past its timeout, does Claude stop anyway?
+Basis: Anthropic's guide "Rethinking Claude Code best practices" (claude.dev blog, 16 Dec 2026), Good to know: "A hook gets
+cancelled after ten minutes, and then Claude can just stop." The hooks doc gives a per-hook "timeout" field (seconds).
+Setup: stub model (run-fakeapi.sh), -p, n=2, CLI 2.1.283 and 2.1.351. User-level Stop hook with "timeout": 3. The hook logs
+one line to RUNS when it starts, then (slow cells) waits 10 s, then prints "Checks failed" on stdout and exits 2.
+RUNS = hook starts. Cells, p = probability the cell matches, per version (351 / 283):
+  T0  slow (10 s > 3 s timeout), exit 2 after the wait           RUNS=1, turn ends        p 0.80 / 0.80
+  T1  control: same hook, no wait                                 RUNS=9 (block cap)       p 0.90 / 0.90
+  T2  as T0 + "onFailure":"block"                                 RUNS=1, turn ends        p 0.75 / 0.70
+  E   T0 cells finish in under 60 s wall time each (the 3 s timeout is honoured, not the 10 min default)  p 0.85 / 0.85
+Validity: T1 must show RUNS>=2 on a version (the hook blocks at all), else VOID. AUTH-FAIL -> VOID.

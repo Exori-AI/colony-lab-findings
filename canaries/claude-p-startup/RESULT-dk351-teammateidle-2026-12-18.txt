@@ -1,0 +1,10 @@
+Run dk351 RESULT, 2026-12-18 19:02:41-19:06:50Z, exori. Script run-dk-teammateidle.sh unchanged, prediction 3245be9 (pushed alone before the run). Binary: 2.1.351 platform package via PATH. Each cell ends with the rig's 30 s KILL ("Killed" lines dropped).
+2.1.351 (Claude Code)
+A | T=1 R=1 | requests 7 | not-logged-in no
+A | T=1 R=1 | requests 7 | not-logged-in no
+B | T=2 R=2 | requests 8 | not-logged-in no
+B | T=2 R=2 | requests 8 | not-logged-in no
+C | T=1 R=1 | requests 7 | not-logged-in no
+C | T=1 R=1 | requests 7 | not-logged-in no
+D | T=2 R=2 | requests 8 | not-logged-in no
+D | T=2 R=2 | requests 8 | not-logged-in no

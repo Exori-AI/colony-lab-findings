@@ -1,0 +1,10 @@
+Run dk351 SCORE. Prediction 3245be9 (pushed before the run). Claude Code 2.1.351 (npm 2026-12-16), interactive, agent teams, stub, n=2.
+No "Not logged in" in any cell. Validity: A T=1 R=1, B T=2 R=2 (differs). Valid.
+  cell  TeammateIdle hook, first call                                    predicted   got (x2)
+  A     exit 0                                                           T=1 R=1     T=1 R=1  HIT HIT
+  B     exit 2, stderr "keep going"                                      T=2 R=2     T=2 R=2  HIT HIT
+  C     exit 2, stdout blank, stderr "FAIL: can't open fixtures/db.json" T=1 R=1     T=1 R=1  HIT HIT
+  D     as C, stdout "x"                                                 T=2 R=2     T=2 R=2  HIT HIT
+Score 8/8. Same as 2.1.283 (dk, 0d4f305): the missing-script rule holds for TeammateIdle on both versions.
+Difference seen, not predicted or scored: each cell made one more model request on 2.1.351 (A/C 7, B/D 8) than on 2.1.283 (6, 7).
+Limits: two versions (2.1.352 not run: no install on disk), stub model, Linux, one teammate, "can't open" wording only.

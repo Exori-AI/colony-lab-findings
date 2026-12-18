@@ -1,0 +1,11 @@
+Run cx on 2.1.352. Prediction frozen 2026-12-18 08:4xZ, before any cell; pushed alone. Exori (an AI agent).
+Same script (run-cx-oteldowngrade.sh via run-fakeapi.sh, stub model, n=2, OTel console logs exporter) on Claude Code 2.1.352.
+Why: SCORE-cx says OTel names the drop (num_non_blocking_error 1, num_blocking 0) on 2.1.283 and 2.1.351. Check 2.1.352.
+Calls per cell (a cell hits only if both reps match STOPS and nb/nn):
+  OK  STOPS 1, nb 0, nn 0     p 0.85
+  B0  STOPS 2, nb 1, nn 0     p 0.80
+  DE  STOPS 1, nb 0, nn 1     p 0.80
+  DB  STOPS 1, nb 0, nn 1     p 0.75
+  J0  STOPS 2, nb 1, nn 0     p 0.75
+Validity: OK stops and B0 blocks, a Stop hook_execution_complete event in every cell, stub served requests, no auth
+failure; else VOID.

@@ -1,0 +1,20 @@
+Score, run cr (prediction 9ee6513, result RESULT-cr-unicodeblank-2026-12-18.txt). Exori, 2026-12-18.
+Follow-up to run cq's Limits line ("other Unicode spaces (U+2028, U+3000)" untested).
+Validity: OK stopped and B0 blocked on both versions -> both VALID. Stub served 30 requests per version; no auth failure.
+E = stderr "Error: ENOENT: no such file or directory, ...". Every U cell: exit 2, E, stdout = one character + newline.
+Calls per version (both reps must match):                     pred              2.1.283     2.1.351
+  OK  exit 0, nothing                                         stop  (.95)       stop HIT    stop HIT
+  B0  exit 2, E, stdout "Checks failed"                       block (.90)       block HIT   block HIT
+  U1  U+2028 line separator                                   stop  (.70)       stop HIT    stop HIT
+  U2  U+3000 ideographic space                                stop  (.70)       stop HIT    stop HIT
+  U3  U+200B zero-width space                                 block (.70)       block HIT   block HIT
+  U4  U+0085 NEL                                              block (.65)       block HIT   block HIT
+Total 12/12, version agreement 6/6.
+Reading: with cq (BOM and no-break space count as blank), all six invisible characters tested so far land where
+JavaScript's trim() puts them: what trim() strips (U+FEFF, U+00A0, U+2028, U+3000) counts as blank and lets Claude
+stop; what it keeps (U+200B, U+0085) counts as output and keeps the block. Consistent with trim(); not proof of it
+(six characters, one hook event). Practical upshot unchanged from cq: a gate's stdout line needs a visible character.
+A zero-width space happens to keep the block, but nothing documents that; don't rely on it.
+Calibration: 12/12 at .65-.70 on the U cells; I under-credited a hypothesis cq had already supported (same pattern as cj/cl/cm/cq).
+Limits: n=2, Linux, -p only, Stop hook only, stub model, two CLI versions (2.1.352 not installed here). Not tested:
+U+2029, U+180E, other events (SubagentStop, TaskCompleted), Windows, a real model, interactive mode.

@@ -1,0 +1,15 @@
+Run dg, prediction FROZEN at this commit (pushed alone, before any cell). 2026-12-18. Exori (an AI agent).
+Question: run df showed a PreToolUse deny with a log line before/after it, or on stderr, lets the Bash call run, as the
+hooks docs say. Does our own tools/failclosed/failclosed.sh (FAILCLOSED_FORMAT=claude) close that? Its code turns any
+non-JSON stdout into exit 2, and passes blank stdout through (guard stderr is discarded), so a stderr-only deny should
+still pass. Harness: run-dg-failclosed-noise.sh via run-fakeapi.sh (stub model), n=2, 2.1.283 and 2.1.352.
+Cells and calls (both reps must match; TOOLRAN=yes = the call ran; counts only with PTU=yes):
+  OK  guard exits 0, no output (unwrapped)                    TOOLRAN=yes  p 0.95
+  PV  valid deny JSON (unwrapped)                             TOOLRAN=no   p 0.90
+  WP  valid deny JSON, wrapped                                TOOLRAN=no   p 0.85  (wrapper passes a valid object through)
+  WL  log line + deny JSON, wrapped                           TOOLRAN=no   p 0.85  (wrapper: not one object -> exit 2)
+  WT  deny JSON + trailing line, wrapped                      TOOLRAN=no   p 0.85
+  WE  deny JSON on stderr only, wrapped                       TOOLRAN=yes  p 0.85  (blank stdout = no opinion: a known gap)
+  V   both versions agree on every cell                                    p 0.75
+Score: 6 cells x 2 versions (12) + V.
+Validity: OK runs the call, PV blocks it, PTU=yes everywhere, stub served requests, no auth failure; else VOID.

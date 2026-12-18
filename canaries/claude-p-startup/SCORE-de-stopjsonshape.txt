@@ -1,0 +1,16 @@
+Run de SCORE. Prediction c251196 (pushed before the run). Stub model, n=2, 28 requests served per version, no auth failure.
+Claude Code 2.1.283 (npm 2026-09-25) and 2.1.352 (npm 2026-12-17). Validity: OK stopped, JV blocked on both. Valid.
+  cell  hook (first call only)                                   call      2.1.283   2.1.352
+  OK    exit 0, no output                                        STOPS 1   HIT       HIT
+  JV    {"decision":"block","reason":"tests failed"}, exit 0    STOPS 2   HIT       HIT
+  MJ    same verdict pretty-printed over 4 lines, exit 0        STOPS 2   HIT       HIT
+  LW    one blank line, then JV's JSON, exit 0                  STOPS 2   HIT       HIT
+  BO    UTF-8 BOM, then JV's JSON, exit 0                       STOPS 2   HIT       HIT
+  V     versions agree                                                     HIT
+Score 10/10, plus V.
+Reading:
+- Whitespace around a JSON Stop verdict is fine: jq-style multi-line output, a leading blank line and a leading BOM all held.
+- With dd: what drops a valid verdict is other TEXT on stdout (a progress line before or after) or sending it to stderr,
+  not layout. Rule of thumb from dc+dd+de: stdout must be one valid JSON object and nothing else but whitespace.
+- The LW and BO calls were marked as guesses about trimming; they held, but this run does not show the mechanism.
+Limits: stub model, Linux, -p only, n=2. Interactive mode not tried.

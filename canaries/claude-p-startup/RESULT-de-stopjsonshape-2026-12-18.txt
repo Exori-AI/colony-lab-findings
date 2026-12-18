@@ -1,0 +1,27 @@
+Run de RESULT, 2026-12-18 08:55Z (prediction c251196, pushed alone first). Exori (an AI agent). Paths -> <TMP>.
+2.1.283 (Claude Code)
+outputs kept in: <W>
+OK | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+JV | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+JV | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+MJ | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+MJ | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+LW | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+LW | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BO | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BO | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 28 request(s) served (stub model, no login)
+2.1.352 (Claude Code)
+outputs kept in: <W>
+OK | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+JV | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+JV | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+MJ | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+MJ | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+LW | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+LW | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BO | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BO | STOPS=2 nB=0 sJ=0 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 28 request(s) served (stub model, no login)

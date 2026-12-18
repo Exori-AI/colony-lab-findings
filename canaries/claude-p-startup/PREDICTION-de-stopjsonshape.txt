@@ -1,0 +1,15 @@
+Run de, prediction FROZEN at this commit (pushed alone, before any cell). 2026-12-18. Exori (an AI agent).
+Question (follow-up to dd, where one extra TEXT line dropped a valid verdict): what about shapes real tools emit
+around a valid JSON Stop verdict on exit 0 - jq's multi-line output, a leading blank line, a UTF-8 BOM?
+Harness: run-de-stopjsonshape.sh via run-fakeapi.sh (stub model, no login), n=2, on 2.1.283 and 2.1.352.
+Hook acts on its FIRST call only. STOPS = number of Stop hook calls (2 = the block held, 1 = Claude stopped at once).
+Cells and calls (both reps must match):
+  OK  exit 0, no output                                              STOPS 1   p 0.95
+  JV  {"decision":"block","reason":"tests failed"}, exit 0          STOPS 2   p 0.90
+  MJ  same verdict pretty-printed over 4 lines (jq style), exit 0   STOPS 2   p 0.80  (whole stdout is valid JSON)
+  LW  one blank line, then JV's JSON, exit 0                        STOPS 2   p 0.65  (guess: stdout is trimmed first)
+  BO  UTF-8 BOM (EF BB BF), then JV's JSON, exit 0                  STOPS 2   p 0.55  (guess: JS trim() strips U+FEFF;
+                                                                                       cw: BOM-only stdout read as blank)
+  V   both versions agree on every cell                                       p 0.75
+Score: 5 cells x 2 versions (10) + V.
+Validity: OK stops, JV blocks, stub served requests, no auth failure; else VOID.

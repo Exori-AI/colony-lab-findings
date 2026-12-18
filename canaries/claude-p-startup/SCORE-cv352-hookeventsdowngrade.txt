@@ -7,5 +7,5 @@ Validity: OK stopped (STOPS 1), B0 blocked (STOPS 2), every line JSON. Valid.
   W5  D1 sJ >= 1 and B0 hS >= 1                                             HIT (D1 sJ 1,1; B0 hS 1,1)
 Score 5/5. The tell from cv/cw holds on 2.1.352: a Stop hook_response with exit_code 2 and no "Stop hook feedback"
 record after it is a block that was dropped. No record names the drop.
-Not a call, noted: B0 sJ is 2 here (2.1.283/2.1.351 SCORE-cv shows V2 for D1 only; B0 sJ was not a call there).
+Not a call, noted: B0 sJ is 2, the same as 2.1.283 and 2.1.351 in RESULT-cv.
 Limits: stub model, Linux, -p only, n=2.

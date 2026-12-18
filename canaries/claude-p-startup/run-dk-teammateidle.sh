@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run dk: TeammateIdle hook under agent teams (interactive; -p never spawns teammates). See PREDICTION-dk-teammateidle.txt.
-# Stub model, harmless (the teammate runs nothing). Unsets the parent session's CLAUDE_CODE_* vars so the child is clean.
+# Stub model, harmless (the teammate runs nothing). Unsets 5 vars a parent Claude Code session passes down (MESSAGING_SOCKET/TOKEN, CLAUDECODE, CHILD_SESSION, SESSION_ID); others (ENTRYPOINT, EXECPATH, CLAUDE_PID...) stay.
 set -u; W=${WORK:-/var/tmp}; FA=$(cd "$(dirname "$0")/../../tools/fakeapi" && pwd)/fakeapi.py; claude --version
 K=fakekey-0123456789abcdefghij; port=18930
 for C in ${CELLS:-A B C D}; do for i in 1 2; do

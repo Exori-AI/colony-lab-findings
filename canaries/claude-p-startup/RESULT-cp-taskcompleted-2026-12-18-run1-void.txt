@@ -1,0 +1,29 @@
+Run cp, run 1, 2026-12-18 ~03:42Z. Prediction 3983e3f (pushed alone first). n=2. VOID by a script bug (B0 update1 carried the per-cell temp dir, so the control check saw two texts). Not scored. Temp paths -> <TMP>.
+== 2.1.283
+2.1.283 (Claude Code)
+OK | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: FAILED test_ | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: FAILED test_ | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S1 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S1 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S2 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S2 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S3 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: cat: /x: No  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S3 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: cat: /x: No  | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+VOID: controls failed (OK and B0 update1 must each be one text, and differ); do not count this run
+exit 3
+== 2.1.351
+2.1.351 (Claude Code)
+OK | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: FAILED test_ | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: FAILED test_ | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S1 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S1 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S2 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S2 | RUNS=1 | update1: Updated task #1 status | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S3 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: cat: /x: No  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+S3 | RUNS=2 | update1: TaskCompleted hook feedback: [sh <TMP>/h.sh]: cat: /x: No  | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+VOID: controls failed (OK and B0 update1 must each be one text, and differ); do not count this run
+exit 3

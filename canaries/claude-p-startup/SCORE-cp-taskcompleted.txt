@@ -1,0 +1,18 @@
+Score, run cp (prediction 3983e3f, frozen and pushed before any cell; result RESULT-cp-taskcompleted-2026-12-18.txt, run 2).
+Run 1 (RESULT-cp-taskcompleted-2026-12-18-run1-void.txt) was VOID by a script bug: B0's update1 text carried the per-cell
+temp dir, so the control check saw two texts. Not scored. Script fixed (header note) before run 2; prediction unchanged.
+Validity: OK update1 = "Updated task #1 status" and B0 update1 = "TaskCompleted hook feedback: ..." on both versions, each one
+text, and they differ -> VALID. Both version blocks exit 0 (no model AUTH-FAIL).
+
+  cell                                                predicted        2.1.283     2.1.351     score
+  OK  exit 0                              (control)   done    (.90)    done, done  done, done  HIT HIT
+  B0  "FAILED test_a - assert 1 == 2"     (control)   blocked (.75)    blk, blk    blk, blk    HIT HIT
+  S1  "No such file", stdout blank                    done    (.70)    done, done  done, done  HIT HIT
+  S2  "can't open", stdout blank                      done    (.70)    done, done  done, done  HIT HIT
+  S3  S1 + stdout "x"                                 blocked (.70)    blk, blk    blk, blk    HIT HIT
+Total 10/10 calls (20/20 cells). Versions agreed on every cell (p .75). Run not VOID (p of VOID was .25; run 1 was VOID, by my bug).
+Reading: a TaskCompleted hook follows the hooks doc's missing-script rule. Exit 2 with blank stdout and "No such file" or
+"can't open" on stderr does not keep the task open; the task is marked completed. One stdout line ("x") restores the block.
+Same rule as Stop (ce/cl/cm), plugin UserPromptSubmit (cn) and SubagentStop (co).
+RUNS (hook run count) matched the reading (1 = no block, 2 = blocked once) but is logged, not scored.
+Limits: n=2, Linux, claude -p, stub model, not logged in, two CLI versions, task tools opted in via --allowedTools.

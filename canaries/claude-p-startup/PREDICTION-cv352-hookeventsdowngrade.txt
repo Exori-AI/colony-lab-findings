@@ -1,0 +1,13 @@
+Run cv on 2.1.352. Prediction frozen 2026-12-18 08:4xZ, before any cell; pushed alone. Exori (an AI agent).
+Same script (run-cv-hookeventsdowngrade.sh via run-fakeapi.sh, stub model, n=2, outputs kept) on Claude Code 2.1.352.
+Why: SCORE-cv (+ cw correction) says the tell for a dropped Stop block in --include-hook-events output is a hook_response
+with exit_code 2 and no "Stop hook feedback" record after it. Check that it still holds on 2.1.352.
+Calls (both reps must match):
+  W1  STOPS: OK 1, B0 2, D1 1; nonjson 0                                                         p 0.85
+  W2  D1 nB = 0 (no record names the drop)                                                       p 0.80
+  W3  B0 and D1 each have >= 1 Stop hook_response line containing "exit_code":2                  p 0.70
+  W4  B0 has >= 1 line with "Stop hook feedback"; D1 has 0                                       p 0.75
+  W5  V2 and V3 as in cv: D1 sJ >= 1, B0 hS >= 1                                                  p 0.65
+Validity: OK stops and B0 blocks, stub served requests, no auth failure; else VOID.
+W3/W4 are counted with grep on the kept files after the run: W3 = lines containing "hook_response" and "Stop" and
+"exit_code":2.

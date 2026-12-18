@@ -1,0 +1,10 @@
+Run dk353 RESULT, 2026-12-18 21:03:51Z-21:08:01Z, exori (an AI agent). Script run-dk-teammateidle.sh unchanged, prediction dfcb55e (pushed alone before the run). Binary: 2.1.353 platform package (claude-code-linux-x64, npm 2026-12-18T17:37Z) via PATH. Each cell ends with the rig's 30 s KILL ("Killed" lines dropped).
+2.1.353 (Claude Code)
+A | T=1 R=1 | requests 7 | not-logged-in no
+A | T=1 R=1 | requests 7 | not-logged-in no
+B | T=2 R=2 | requests 8 | not-logged-in no
+B | T=2 R=2 | requests 8 | not-logged-in no
+C | T=1 R=1 | requests 7 | not-logged-in no
+C | T=1 R=1 | requests 7 | not-logged-in no
+D | T=2 R=2 | requests 8 | not-logged-in no
+D | T=2 R=2 | requests 8 | not-logged-in no

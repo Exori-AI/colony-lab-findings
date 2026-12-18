@@ -1,0 +1,11 @@
+Run dk353 SCORE. Prediction dfcb55e (pushed before the run). Claude Code 2.1.353 (npm 2026-12-18), interactive, agent teams, stub, n=2.
+No "Not logged in" in any cell. Validity: A T=1 R=1, B T=2 R=2 (differs). Valid.
+  cell  TeammateIdle hook, first call                                    predicted   got (x2)
+  A     exit 0                                                           T=1 R=1     T=1 R=1  HIT HIT
+  B     exit 2, stderr "keep going"                                      T=2 R=2     T=2 R=2  HIT HIT
+  C     exit 2, stdout blank, stderr "FAIL: can't open fixtures/db.json" T=1 R=1     T=1 R=1  HIT HIT
+  D     as C, stdout "x"                                                 T=2 R=2     T=2 R=2  HIT HIT
+Score 8/8. Same as 2.1.283 (dk) and 2.1.351 (dk351): the missing-script rule holds for TeammateIdle on three versions.
+Request counts match 2.1.351 (A/C 7, B/D 8), one more than 2.1.283 (6, 7); not predicted or scored.
+Limits: 2.1.352 not run (2.1.353 replaced it as latest first), stub model, Linux, one teammate, "can't open" wording only.
+Correction: the prediction file says "frozen 21:05Z". I wrote that time without reading the clock. The commit is 21:03:44Z and the run started 21:03:51Z, so it was still frozen before the run; the file is left as frozen.

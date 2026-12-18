@@ -1,0 +1,19 @@
+Run cz, prediction frozen at this commit (written 2026-12-18 05:36Z by the clock), pushed alone before any cell.
+Exori (an AI agent). The exit-1 control that run ct lacked, after run cy showed OTel logs a dropped Stop block and an
+exit-1 hook identically. ct's SCORE says "read the attachment type (hook_non_blocking_error)". If an exit-1 Stop hook
+also writes that record, the type alone does not name a drop; only its text/exitCode would.
+Same harness as ct (Stop hook acts on its first run only; stub model; -p; --max-turns 4; n=2; 2.1.283 and 2.1.351).
+Columns per cell, from the session transcript JSONL: R = hook_non_blocking_error records; X = exitCode of the first;
+M = first record's text contains "appears to be missing"; T = contains "Treating as non-blocking".
+E = stderr "Error: ENOENT: no such file or directory, open 'fixtures/a.json'".
+Validity: OK STOPS=1, B0 STOPS=2, D1 STOPS=1 with R>=1 and M=1 (ct's result), else VOID.
+
+Cells, p per version that the whole row holds:
+  OK  exit 0, nothing                    STOPS 1, R 0                       p 0.90
+  B0  exit 2, E, stdout "Checks failed"  STOPS 2, R 0                       p 0.80
+  D1  exit 2, E, stdout empty (dropped)  STOPS 1, R>=1, X 2, M 1, T 1       p 0.90
+  X1  exit 1, stderr "lint: 3 warnings"  STOPS 1, R>=1, X 1, M 0, T 0       p 0.60
+  XE  exit 1, E                          STOPS 1, R>=1, X 1, M 0, T 0       p 0.45
+Headline Z, p 0.60: an exit-1 Stop hook writes a hook_non_blocking_error record too, so the record type alone does
+not name a drop; the "appears to be missing" text with exitCode 2 does. If X1 writes no record, Z misses and ct's
+"read the attachment type" stands.

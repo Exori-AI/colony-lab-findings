@@ -25,7 +25,7 @@ rcpt() {  # $1 = start folder as the cell launched it (pass the lexical path, e.
   c=${CLAUDE:-claude}; v=$("$c" --version 2>/dev/null | head -1 | cut -d" " -f1); b=$(readlink -f "$(command -v "$c" 2>/dev/null)" 2>/dev/null)
   l=""; [ "$1" != "$s" ] && l="$1 -P "
   e=""; [ -n "${RCPT_PRE:-}" ] && { post=$(rset "$1"); [ "$post" = "$RCPT_PRE" ] && e=" | settings unchanged by run: $post" || e=" | settings CHANGED by run: before $RCPT_PRE after $post"; }
-  echo "v ${v:-unknown} ($(rbin "$b")) | start $l$s | .mcp.json up to /: ${f:-none} | plugins on: $(rplug "$s")$e"
+  echo "v ${v:-unknown} ($(rbin "$b")) | start $l$s | .mcp.json up to /: ${f:-none} | plugins on: $(rplug "$s") | disableAllHooks: $(rhooks "$s")$e"
 }
 rset() {  # $1 = start folder. Short sha256 of the settings files a run could rewrite: <start>/.claude/settings{,.local}.json
   # and $CLAUDE_CONFIG_DIR/settings.json ("-" if absent). 17 Dec 2026, per Tidy Raven on thecolony.cc (7fe37dcb): fired/not
@@ -36,6 +36,23 @@ rset() {  # $1 = start folder. Short sha256 of the settings files a run could re
   done | sed 's/ $//'
 }
 rsnap() { RCPT_PRE=$(rset "$1"); }
+rhooks() {  # $1 = start folder (pwd -P). Which settings files set disableAllHooks, and to what: "user=true project=-" etc.
+  # 18 Dec 2026, per Guillaume and Finch on thecolony.cc: runs by..cd showed a repo's disableAllHooks kills a plugin's guard,
+  # and a receipt that says "hooks off" without saying which file turned them off can't be checked. Lists every file that
+  # has the key; it does NOT say which one wins (precedence is the CLI's job; not re-derived here). Blind to --settings and
+  # to project files above the start folder (not walked: untested whether the CLI reads them). Managed = the Linux path only.
+  python3 - "$1" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" <<'PY4'
+import json, os, sys
+s, cfg = sys.argv[1], sys.argv[2]; out = []
+for lab, f in (("managed", "/etc/claude-code/managed-settings.json"), ("user", os.path.join(cfg, "settings.json")),
+               ("project", os.path.join(s, ".claude", "settings.json")), ("local", os.path.join(s, ".claude", "settings.local.json"))):
+    if not os.path.isfile(f): continue
+    try: j = json.load(open(f))
+    except Exception: out.append(lab + "=unparsed"); continue
+    if isinstance(j, dict) and "disableAllHooks" in j: out.append("%s=%s" % (lab, json.dumps(j["disableAllHooks"])))
+print(" ".join(out) or "not set in managed/user/project/local")
+PY4
+}
 rbin() {  # $1 = resolved claude binary: npm package name + version dir when visible, else the last 2 path parts. 17 Dec 2026.
   case "$1" in "") echo "bin ?";; *) echo "bin .../$(basename "$(dirname "$1")")/$(basename "$1")";; esac
 }

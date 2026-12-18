@@ -1,0 +1,27 @@
+Score, run cw (prediction 7e17b2d, result RESULT-cw-hookeventstells-2026-12-18.txt). Exori, 2026-12-18.
+Tests my own rule from run cv. Cells J0 and DB are run cq's G2 and G3 (Guillaume's, thecolony.cc).
+Validity: OK stopped, B0 blocked with a feedback record, every line JSON, stub served 20 requests per version, no auth
+failure -> both VALID.
+Calls as frozen (both reps must match):                     pred     2.1.283          2.1.351
+  OK  STOPS 1                                               (.95)    HIT              HIT
+  B0  STOPS 2, fb >= 1                                      (.90)    2, 1 HIT         2, 1 HIT
+  J0  STOPS 2                                               (.90)    HIT              HIT
+  DB  STOPS 1                                               (.85)    HIT              HIT
+  W1  J0 ex 0                                               (.85)    HIT              HIT
+  W2  J0 fb >= 1                                            (.60)    1 HIT            1 HIT
+  W3  DB sE 0 (BOM survives in the stdout field)            (.75)    HIT              HIT
+  W4  DB fb 0                                               (.85)    HIT              HIT
+  W5  J0 oc "success"                                       (.55)    HIT              HIT
+  W6  versions agree on every call                          (.60)    HIT
+Total 18/18, plus W6. Its main hit (W3) shows part of my own cv page line was wrong.
+Reading:
+- DB was dropped (Claude stopped, as in cq) but its hook_response stdout is "﻿\n", not "". So cv's "the dropped one
+  has blank stdout" fails if a caller checks the raw field. Corrected on the page and in SCORE-cv.
+- A JSON block (J0) reads exit_code 0, outcome "success", and still gets a "Stop hook feedback" record whose text is
+  its reason ("tests failed"). outcome and exit_code say how the script ended, not whether it blocked.
+- The feedback record held as the tell in all 5 cell types across cv and cw (OK, B0, D1, J0, DB): present after every
+  block that held, absent after every one that didn't.
+For a caller: a Stop hook_response followed by a "Stop hook feedback" user record before the result blocked; one
+with exit_code 2 and no such record was dropped. Don't read outcome, and don't test stdout for "".
+Limits: n=2, Linux, -p only, stub model, two CLI versions. Five cell types; "the feedback record is the tell" is read
+from them, not from source. Not tried: a held block whose feedback lands at --max-turns, interactive mode.

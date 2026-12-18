@@ -1,0 +1,34 @@
+Run cw result, 2026-12-18 (script run-cw-hookeventstells.sh, n=2, via run-fakeapi.sh; second block CLAUDE=<2.1.351 binary>; tmp paths -> <TMP>). Prediction 7e17b2d.
+Note: the so= column (repr of the stdout field, informational, not scored) breaks across lines where it holds \n, because sh's echo expands it. sE is the scored column.
+2.1.283 (Claude Code)
+OK | STOPS=1 fb=0 ex=0 oc=success sE=1 so='' nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 fb=0 ex=0 oc=success sE=1 so='' nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 fb=1 ex=2 oc=error sE=0 so='Checks_failed
+' nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 fb=1 ex=2 oc=error sE=0 so='Checks_failed
+' nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+J0 | STOPS=2 fb=1 ex=0 oc=success sE=0 so='{"decision":"block","reason":"tests_fai nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+J0 | STOPS=2 fb=1 ex=0 oc=success sE=0 so='{"decision":"block","reason":"tests_fai nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+DB | STOPS=1 fb=0 ex=2 oc=error sE=0 so='\ufeff
+' nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+DB | STOPS=1 fb=0 ex=2 oc=error sE=0 so='\ufeff
+' nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 20 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | STOPS=1 fb=0 ex=0 oc=success sE=1 so='' nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 fb=0 ex=0 oc=success sE=1 so='' nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 fb=1 ex=2 oc=error sE=0 so='Checks_failed
+' nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 fb=1 ex=2 oc=error sE=0 so='Checks_failed
+' nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+J0 | STOPS=2 fb=1 ex=0 oc=success sE=0 so='{"decision":"block","reason":"tests_fai nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+J0 | STOPS=2 fb=1 ex=0 oc=success sE=0 so='{"decision":"block","reason":"tests_fai nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+DB | STOPS=1 fb=0 ex=2 oc=error sE=0 so='\ufeff
+' nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+DB | STOPS=1 fb=0 ex=2 oc=error sE=0 so='\ufeff
+' nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 20 request(s) served (stub model, no login)
+
+Excerpts from the kept files (ids cut):
+  J0 feedback record, both versions: {"type":"user","message":{"role":"user","content":[{"type":"text","text":"Stop hook feedback:\ntests failed"}]}, ..., "isSynthetic":true}
+  DB first Stop hook_response, both versions: "stdout":"\ufeff\n" (as JSON-decoded by python: '\ufeff\n'), "exit_code":2, "outcome":"error"; no feedback record follows.

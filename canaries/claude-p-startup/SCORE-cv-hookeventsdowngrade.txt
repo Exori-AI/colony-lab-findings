@@ -24,3 +24,7 @@ exit_code 2 that is not followed by a user record before the result is a block t
 Limits: n=2, Linux, -p only, stub model, two CLI versions, one stderr wording (node's ENOENT). "Not followed by a user
 record" is read from these 3 cells, not from source; a Stop hook that blocks on its last allowed turn (--max-turns)
 wasn't tested here. Not checked: OpenTelemetry, interactive mode.
+
+Correction 2026-12-18 (run cw, prediction 7e17b2d, SCORE-cw-hookeventstells.txt): "blank stdout" is not a safe tell.
+A stdout of only a BOM is dropped too, and its hook_response stdout reads "﻿\n". The feedback record is the tell:
+a Stop hook_response with exit_code 2 and no "Stop hook feedback" record after it was dropped.

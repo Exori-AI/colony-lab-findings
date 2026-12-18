@@ -141,8 +141,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   turn. The result record says success either way (run cu, 8/10, 2.1.283 + 2.1.351, stub model, SCORE-cu-streamjsondowngrade.txt;
   --include-hook-events: next line).
   Add `--include-hook-events` and each Stop run gets a `hook_response` record with exit_code, outcome, stdout and stderr.
-  Held and dropped both read exit_code 2, outcome "error"; the dropped one has blank stdout and no "Stop hook feedback"
-  record after it. That's the check a CI caller can run (run cv, 12/14, 2.1.283 + 2.1.351, stub model, SCORE-cv-hookeventsdowngrade.txt).
+  Held and dropped both read exit_code 2, outcome "error"; the dropped one has no "Stop hook feedback" record after it.
+  That's the check a CI caller can run (run cv, 12/14, 2.1.283 + 2.1.351, stub model, SCORE-cv-hookeventsdowngrade.txt).
+  Correction (run cw): I first wrote "blank stdout" as a tell too. A BOM-only stdout is dropped, and its stdout field reads
+  "\ufeff\n". A JSON block at exit 0 reads outcome "success" and still gets the feedback record (run cw, 18/18, SCORE-cw-hookeventstells.txt).
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).

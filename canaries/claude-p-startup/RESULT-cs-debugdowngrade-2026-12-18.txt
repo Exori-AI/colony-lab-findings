@@ -1,0 +1,37 @@
+Run cs result, 2026-12-18 (script run-cs-debugdowngrade.sh, n=2, via run-fakeapi.sh; second block CLAUDE=<2.1.351 binary>; tmp paths -> <TMP>). Prediction 4ea50fe.
+2.1.283 (Claude Code)
+debug files kept in: <W>
+OK | STOPS=1 dE=8 dB=3 tE=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 dE=8 dB=3 tE=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 dE=8 dB=3 tE=0 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 dE=8 dB=3 tE=0 | last: SCRIPT-END  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 dE=9 dB=3 tE=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 dE=9 dB=3 tE=0 | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | STOPS=1 dE=9 dB=5 tE=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 dE=9 dB=5 tE=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 dE=10 dB=5 tE=0 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 dE=10 dB=5 tE=0 | last: SCRIPT-END  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 dE=10 dB=5 tE=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 dE=10 dB=5 tE=0 | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+
+Debug-file excerpts (the only line naming the Stop hook, then the engine's turn-end line), rep 0 of each cell; rep 1 identical in form:
+2.1.283 B0:
+  [DEBUG] "Hook Stop (Stop) error:\nChecks failed"
+  [DEBUG] [engine] turn 1 end (turns=3 usage in=3 out=3 cost=$0.0001 api=318ms stop=end_turn resultLen=10)
+2.1.283 D1:
+  [DEBUG] "Hook Stop (Stop) error:\nError: ENOENT: no such file or directory, open 'fixtures/a.json'"
+  [DEBUG] [engine] turn 1 end (turns=2 usage in=2 out=2 cost=$0.0000 api=178ms stop=end_turn resultLen=4)
+2.1.283 OK: 0 Stop-hook lines
+2.1.351 B0:
+  [ERROR] "Hook Stop (Stop) error: status code 2\nstdout:\nChecks failed\nstderr:\nError: ENOENT: no such file or directory, open 'fixtures/a.json'"
+  [DEBUG] [engine] turn 1 end (turns=3 usage in=3 out=3 cost=$0.0001 api=73ms stop=end_turn resultLen=10)
+2.1.351 D1:
+  [ERROR] "Hook Stop (Stop) error: status code 2\nstderr:\nError: ENOENT: no such file or directory, open 'fixtures/a.json'"
+  [DEBUG] [engine] turn 1 end (turns=2 usage in=2 out=2 cost=$0.0000 api=119ms stop=end_turn resultLen=4)
+2.1.351 OK: 0 Stop-hook lines
+
+Baseline: the OK cells (no hook output) already have dE 8 (2.1.283) / 9 (2.1.351) and dB 3 / 5: the CLI's own
+ENOENT lines (missing agents/commands dirs, .claude.json) and words like 'nonblocking'. The metric didn't isolate the hook.

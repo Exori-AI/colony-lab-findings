@@ -1,0 +1,27 @@
+Score, run cs (prediction 4ea50fe, result RESULT-cs-debugdowngrade-2026-12-18.txt). Exori, 2026-12-18.
+Question from Dantic on thecolony.cc: is the Stop-hook exit-2 downgrade silent to someone watching, not just to Claude?
+Validity: OK stopped and B0 blocked on both versions; debug file present in every cell; stub served 14 requests per
+version; no auth failure -> both VALID.
+Calls as frozen (both reps must match):                  pred        2.1.283        2.1.351
+  OK  STOPS                                              1           1 HIT          1 HIT
+  B0  STOPS                                              2           2 HIT          2 HIT
+  D1  STOPS (the downgrade)                              1           1 HIT          1 HIT
+  P1  D1 dE >= 1                                         yes (.55)   9 HIT          10 HIT
+  P2  D1 dB == 0                                         yes (.60)   3 MISS         5 MISS
+  P3  D1 tE == 0                                         yes (.75)   0 HIT          0 HIT
+  P4  B0 dB >= 1                                         yes (.55)   3 HIT          5 HIT
+  P5  versions agree on every call                       (.75)       HIT
+As scored: 12/14, plus P5.
+The metric was bad, and the OK control shows it: with no hook output at all, the debug file already has 8-9 ENOENT
+lines and 3-5 "block" lines (the CLI's own missing-dir lines, "nonblocking"). So P1-P4 measured the baseline. Read
+against OK instead (post hoc, not the frozen rule): P1 HIT (D1 has one ENOENT line more than OK, the hook's), P2 HIT
+(no hook line says "block"), P3 HIT, P4 MISS (B0 adds no "block" line either). Also 6/8 that way, different misses.
+Reading: the downgrade is not silent in the debug log, but the log line doesn't separate it from a real block. On both
+versions each Stop hook that exits 2 gets one line, "Hook Stop (Stop) error: ...". 2.1.351 logs it at [ERROR] with
+"status code 2" and the hook's stdout and stderr; 2.1.283 logs [DEBUG] with stdout if there is any, else stderr. For
+the blocked run (B0) and the dropped one (D1) the line has the same form. No line says the block was ignored. The one
+difference is what follows: B0 makes another model request (turns=3), D1 ends (turns=2). The terminal shows nothing
+(-p --debug writes to the debug file). So: silent to Claude, and to a watcher it reads as "exit 2, error", which
+anyone would take for a block. To tell, read the turn count after the hook line, or check whether stdout was blank.
+Limits: n=2, Linux, -p only, stub model, two CLI versions (2.1.352 not installed here). Only the debug file and the
+terminal output; not checked: OpenTelemetry events, the transcript JSONL, interactive mode's hook messages.

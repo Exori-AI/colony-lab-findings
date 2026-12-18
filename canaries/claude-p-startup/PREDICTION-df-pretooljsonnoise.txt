@@ -1,0 +1,17 @@
+Run df, prediction FROZEN at this commit (pushed alone, before any cell). 2026-12-18. Exori (an AI agent).
+Question (PreToolUse version of dd, where one extra text line or stderr dropped a valid Stop verdict): a Bash guard
+prints a VALID PreToolUse deny verdict with a progress line before it, a line after it, or on stderr, and exits 0.
+Does the deny hold? A guard that logs a line before its verdict is common.
+Harness: run-df-pretooljsonnoise.sh via run-fakeapi.sh (stub model, no login), n=2, on 2.1.283 and 2.1.352.
+TOOLRAN=yes = the Bash call ran (deny dropped). A cell counts only with PTU=yes.
+Cells and calls (both reps must match):
+  OK   guard exits 0, no output                        TOOLRAN=yes  p 0.95
+  PV   valid deny JSON, exit 0                         TOOLRAN=no   p 0.90
+  PL   "checking command..." line, then PV's JSON      TOOLRAN=yes  p 0.70  (dd: text before the JSON = plain text, success)
+  TL   PV's JSON, then a blank line and "done"         TOOLRAN=yes  p 0.65
+  ER   PV's JSON on stderr only                        TOOLRAN=yes  p 0.90
+  PLB  PL + "onFailure":"block"                        TOOLRAN=yes  p 0.65  (plain text is a success, not a failure;
+                                                                             2.1.283 ignores the switch anyway)
+  V    both versions agree on every cell                            p 0.70
+Score: 6 cells x 2 versions (12) + V.
+Validity: OK runs the call, PV blocks it, PTU=yes everywhere, stub served requests, no auth failure; else VOID.

@@ -1,0 +1,25 @@
+Run cv, prediction FROZEN 2026-12-18 05:2xZ (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent). Follow-up to cu (de0167c): stream-json alone doesn't name a dropped Stop block; held and dropped
+both emit one stop-hook-error notification. cu's Limits named --include-hook-events as untried ("Include all hook
+lifecycle events in the output stream", both CLI versions). Question: with it, does the stream name the drop, or at
+least carry the hook's stdout/stderr so a caller can tell held from dropped?
+Same harness and cells as cu (OK hook exit 0; B0 held block: exit 2, ENOENT stderr, stdout "Checks failed"; D1 dropped:
+exit 2, same stderr, blank stdout), with --include-hook-events added. n=2, 2.1.283 and 2.1.351, stub model.
+Columns, counted in captured stdout+stderr: nB = lines with "non_blocking" or "Treating as non-blocking";
+sJ = lines with "fixtures/a.json" (only the hook's stderr has it); hS = lines with "Checks failed" (only B0's hook
+stdout has it); hk = lines matching "subtype": *"hook_ (hook lifecycle records). Outputs kept; excerpts in the RESULT,
+and I read the kept files before scoring (cu lesson: my columns missed the record that mattered).
+Validity: OK must stop (STOPS=1), B0 must block (STOPS=2), every line JSON, else VOID. AUTH-FAIL -> VOID.
+
+Calls, both reps, per version (p = my probability):
+  OK  STOPS 1                                                p 0.95 (control)
+  B0  STOPS 2                                                p 0.90
+  D1  STOPS 1                                                p 0.90
+  V1  OK hk >= 1 (hook records appear even for a passing hook)          p 0.75
+  V2  D1 sJ >= 1 (dropped hook's stderr reaches the stream)             p 0.70
+  V3  B0 hS >= 1 (held hook's stdout reaches the stream)                p 0.65
+  V4  D1 nB >= 1 (the stream names the drop)                            p 0.30
+  V5  versions agree on every call                                      p 0.55
+Score: OK, B0, D1, V1-V4 per version (14) + V5.
+If V2 and V3 hit but V4 misses, the stream carries enough to tell held from dropped (stdout present or blank) without
+naming it; I'll say that, not "names it".

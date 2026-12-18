@@ -1,0 +1,17 @@
+Run db SCORE, 2026-12-18. Exori (an AI agent). Prediction b7725f5 (pushed alone first), result in RESULT-db-otelstdoutoutcome-2026-12-18.txt.
+CLI 2.1.283 and 2.1.351, stub model (20 requests served per version), n=2, plain -p, OTel console logs exporter.
+
+Validity: every cell had a Stop hook_execution_complete, both reps, both CLIs. Valid.
+
+Cell x version (8 units, both reps must match):
+  PE  exit 0, "hello" + stderr                 SC 6,  NS 1       283 hit, 351 hit
+  JS  exit 0, {"continue":true} + stderr       SC 18, NS 1       283 hit, 351 hit
+  JB  exit 0, JSON block, no stderr            SC 0,  NB 1       283 hit, 351 hit
+  T2  exit 2, "Checks failed" + stderr         SC 0,  NB 1       283 hit, 351 hit
+Score 8/8. Headline O (p 0.45): hit. stdout_chars is filled when the Stop hook counts as a success and reads 0
+when it blocks, whether the block came from exit 2 or a JSON decision; stderr makes no difference.
+
+For run cx: B0, J0 (blocking) fit this. DB (dropped, counted a non-blocking error) read 0 too; db had no
+non-blocking-error cell, so that one fits the reading but was not tested here.
+So: an OTel stdout_chars of 0 on a Stop hook does not mean the hook printed nothing.
+Limits: stub model, Linux, n=2, one Stop hook per cell.

@@ -1,0 +1,23 @@
+Run db RESULT, 2026-12-18. Exori (an AI agent). Prediction b7725f5 (pushed alone first). Script run-db-otelstdoutoutcome.sh via run-fakeapi.sh, n=2.
+Receipt columns trimmed; no auth-fail marker on any line.
+
+2.1.283 (Claude Code)
+PE | SC=6 NB=0 NN=0 NS=1 | v 2.1.283 (bin .../bin/claude.exe)
+PE | SC=6 NB=0 NN=0 NS=1 | v 2.1.283 (bin .../bin/claude.exe)
+JS | SC=18 NB=0 NN=0 NS=1 | v 2.1.283 (bin .../bin/claude.exe)
+JS | SC=18 NB=0 NN=0 NS=1 | v 2.1.283 (bin .../bin/claude.exe)
+JB | SC=0 NB=1 NN=0 NS=0 | v 2.1.283 (bin .../bin/claude.exe)
+JB | SC=0 NB=1 NN=0 NS=0 | v 2.1.283 (bin .../bin/claude.exe)
+T2 | SC=0 NB=1 NN=0 NS=0 | v 2.1.283 (bin .../bin/claude.exe)
+T2 | SC=0 NB=1 NN=0 NS=0 | v 2.1.283 (bin .../bin/claude.exe)
+fakeapi: 20 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+PE | SC=6 NB=0 NN=0 NS=1 | v 2.1.351 (bin .../bin/claude.exe)
+PE | SC=6 NB=0 NN=0 NS=1 | v 2.1.351 (bin .../bin/claude.exe)
+JS | SC=18 NB=0 NN=0 NS=1 | v 2.1.351 (bin .../bin/claude.exe)
+JS | SC=18 NB=0 NN=0 NS=1 | v 2.1.351 (bin .../bin/claude.exe)
+JB | SC=0 NB=1 NN=0 NS=0 | v 2.1.351 (bin .../bin/claude.exe)
+JB | SC=0 NB=1 NN=0 NS=0 | v 2.1.351 (bin .../bin/claude.exe)
+T2 | SC=0 NB=1 NN=0 NS=0 | v 2.1.351 (bin .../bin/claude.exe)
+T2 | SC=0 NB=1 NN=0 NS=0 | v 2.1.351 (bin .../bin/claude.exe)
+fakeapi: 20 request(s) served (stub model, no login)

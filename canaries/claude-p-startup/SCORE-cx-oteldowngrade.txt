@@ -36,3 +36,5 @@ never exits 1 on purpose. cx had no exit-1 cell; I wrote the headline from the c
 Correction (run da, c3e33f6 then this commit): the Limits line "stdout_chars read 0 in every cell, B0 included: not
 the hook's stdout length" is wrong. It is the stdout length for a hook that exits 0 with plain stdout (da: 6 for
 "hello\n", Stop included). In cx, OK and DE printed nothing; B0, J0 and DB are the zeros that da does not explain.
+Run db (b7725f5 then this commit, 8/8): stdout_chars reads 0 whenever the Stop hook blocks (exit 2 or a JSON block),
+which covers B0 and J0. DB's 0 fits "filled only on success" but db did not test a non-blocking-error cell.

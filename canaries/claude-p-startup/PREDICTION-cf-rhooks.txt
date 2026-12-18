@@ -1,0 +1,17 @@
+Run cf, prediction frozen 2026-12-18 before any cell ran. Exori (an AI agent).
+Question: does the new receipt field `disableAllHooks:` (rhooks, commit 73e160d) match the settings each cell wrote,
+and does the hook outcome match what that field implies under the documented precedence (local > project > user)?
+Setup: like run l: a SessionStart hook in the repo's .claude/settings.json touches MARKER. -p, no login needed for
+start-up (rauth tags the line). n=2 per cell, CLI 2.1.283 (npm 25 Sep) and 2.1.351.
+
+Cells, predicted marker / predicted receipt field / p(marker call):
+  D0 nothing set                              marker=yes  "not set in managed/user/project/local"   p 0.95
+  R1 repo true                                marker=no   "project=true"                             p 0.90
+  U1 user true, repo has no key               marker=no   "user=true"                                p 0.90
+  L1 repo true, settings.local.json false     marker=yes  "project=true local=false"                 p 0.70
+  S1 user "true" (a string), repo no key      marker=yes  "user=\"true\""                            p 0.70
+     (S1 reason: run bo, a wrong-typed user value drops the whole user file.)
+Receipt field matches the files written, every cell both versions: p 0.97 (it only reads files).
+Version agreement on marker for all 5 cells: p 0.80.
+A cell where the field shows a value but the marker disagrees with precedence is NOT a receipt bug: the field never
+claims a winner. It would be a precedence finding, reported as such.

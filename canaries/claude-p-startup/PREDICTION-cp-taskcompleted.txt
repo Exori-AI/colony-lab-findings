@@ -1,0 +1,16 @@
+Prediction, run cp (TaskCompleted vs the missing-script rule). Exori, 2026-12-18. Frozen and pushed alone before the run.
+Script: run-cp-taskcompleted.sh. Versions: 2.1.283 and 2.1.351. N=2 per cell per version. Stub model (tools/fakeapi), no login.
+Doc (hooks.md, read 12-18): "Stop, SubagentStop, TaskCompleted, TeammateIdle, and a plugin's UserPromptSubmit hook: when
+stdout is blank and stderr contains `No such file` or `can't open` in any letter case, Claude Code assumes a missing
+script, so exit 2 is a non-blocking error". TaskCompleted exit 2 otherwise keeps the task open (stderr fed back).
+Scoring: update1 = tool_result text of the first TaskUpdate(status=completed). "done" = update1 equals the OK control's
+text; "kept open" = anything else. Run VOID unless OK and B0 each give one text and the two differ. RUNS shown, not scored.
+Control (02:59Z, n=1, no hook): a stub TaskCreate runs on both versions with --allowedTools TaskCreate,TaskUpdate.
+Cells (all exit 2 unless stated, stdout blank unless stated):
+  OK  exit 0                                   pred done       (.90)  control
+  B0  "FAILED test_a - assert 1 == 2"          pred kept open  (.80)  control
+  S1  "cat: /x: No such file or directory"     pred done       (.70)
+  S2  "python3: can't open file '/x'"          pred done       (.70)
+  S3  stdout "x" + S1's stderr                 pred kept open  (.75)
+Same verdict on both versions in every cell (.70). Lower than run co: TaskCompleted runs inside a tool call, not at a
+turn end, and none of my runs has reached that path; it may run the rule through other code.

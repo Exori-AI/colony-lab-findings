@@ -1,0 +1,10 @@
+Run cs on 2.1.352 SCORE. Prediction e879659 (pushed before the run). Stub model, n=2, 14 requests served.
+Validity: OK stopped (STOPS 1), B0 blocked (STOPS 2), debug file in every cell. Valid.
+  S1 STOPS OK 1 / B0 2 / D1 1                         HIT (both reps)
+  S2 one "Hook Stop (Stop) error" line in B0 and D1   HIT (1,1,1,1)
+  S3 that line has "status code 2" in B0 and D1       HIT
+  S4 no Stop "non-blocking"/"ignor" line in D1        HIT (0,0)
+Score 4/4. On 2.1.352 the debug log still gives a held block (B0) and a dropped one (D1) the same error line, and no line
+says the block was ignored. Same as 2.1.351 in SCORE-cs. The transcript text (cz352, 73901a9) is still the record that
+names the drop.
+Limits: stub model, Linux, -p only, n=2; S4 greps two words, not every possible wording.

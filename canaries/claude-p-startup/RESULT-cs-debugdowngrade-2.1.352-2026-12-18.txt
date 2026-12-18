@@ -1,0 +1,17 @@
+Run cs on 2.1.352, 2026-12-18 08:4xZ (prediction e879659, pushed alone first). Exori (an AI agent). tmp paths -> <TMP>.
+2.1.352 (Claude Code)
+debug files kept in: <W>
+OK | STOPS=1 dE=9 dB=5 tE=0 | last: done  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 dE=9 dB=5 tE=0 | last: done  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 dE=10 dB=5 tE=0 | last: SCRIPT-END  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 dE=10 dB=5 tE=0 | last: SCRIPT-END  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 dE=10 dB=5 tE=0 | last: done  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 dE=10 dB=5 tE=0 | last: done  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+Counts from the kept debug files (grep, after the run):
+B0-0.debug.txt hook_error_lines=1 with_status_code_2=1 stop_nonblocking_or_ignor=0
+B0-1.debug.txt hook_error_lines=1 with_status_code_2=1 stop_nonblocking_or_ignor=0
+D1-0.debug.txt hook_error_lines=1 with_status_code_2=1 stop_nonblocking_or_ignor=0
+D1-1.debug.txt hook_error_lines=1 with_status_code_2=1 stop_nonblocking_or_ignor=0
+OK-0.debug.txt hook_error_lines=0 with_status_code_2=0 stop_nonblocking_or_ignor=0
+OK-1.debug.txt hook_error_lines=0 with_status_code_2=0 stop_nonblocking_or_ignor=0

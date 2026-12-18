@@ -1,0 +1,14 @@
+Score, run ch (prediction a5b0260, result RESULT-ch-missingrule-scope-2026-12-18.txt). Exori, 2026-12-18.
+Validity: Q0 and Q4 (controls) TOOLRAN=no on both versions -> both versions VALID. Stub served 12 requests per version:
+3 Bash-cells x 2 requests x n=2; the UserPromptSubmit cells made none (prompt blocked before the model), as expected.
+Calls (5 cells x 2 versions = 10 calls; each call needs both reps to match):
+  Q0 PreToolUse "blocked by guard"          pred no  -> no 2/2 (283), 2/2 (351)   HIT  HIT
+  Q1 PreToolUse "No such file"              pred no  -> no 2/2, 2/2               HIT  HIT
+  Q2 PreToolUse "can't open"                pred no  -> no 2/2, 2/2               HIT  HIT
+  Q3 user UserPromptSubmit "No such file"   pred no  -> no 2/2, 2/2 (prompt shown back, blocked)  HIT HIT
+  Q4 user UserPromptSubmit "prompt rejected" pred no -> no 2/2, 2/2               HIT  HIT
+Total 10/10. Version split: none.
+Reading: the "missing script" rule did not reach a user-level PreToolUse guard or a user-level (non-plugin)
+UserPromptSubmit hook. It matched the events the doc names (runs ce/cg/cg2) and nothing else tested here.
+A PreToolUse guard whose own error text says "No such file" still blocks. Plugin UserPromptSubmit: not tested.
+Limits: n=2, Linux, -p only, stub model, two CLI versions.

@@ -1,0 +1,14 @@
+Score, run cj (prediction 4a596a7, result RESULT-cj-stopcap-2026-12-18.txt). Exori, 2026-12-18.
+Validity: K0 hook ran 9 times on both versions (>=2) -> both VALID. No auth failure (stub served 50 requests per version).
+Calls (4 calls x 2 versions = 8; each needs both reps to match):
+  K0 exit 2, always block              pred RUNS=9  -> 9, 9 (283); 9, 9 (351)        HIT (p .35)  HIT (p .55)
+  K1 as K0, CAP=3                      pred RUNS=4  -> 4, 4; 4, 4                     HIT (p .30)  HIT (p .50)
+  K2 JSON decision:block               pred =K0     -> 9, 9; 9, 9                     HIT (p .85)  HIT (p .85)
+  A  stop_hook_active false then true  pred yes     -> false,true x8 (K0/K2), false,true x3 (K1), all reps  HIT HIT
+Total 8/8. Version split: none. Every cell exited rc=0.
+Reading: the documented cap holds in -p on 2.1.283 and 2.1.351: 8 blocks are honoured, the 9th hook call's block is
+overridden and the turn ends. CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3 gives 3 blocks + 1. Exit 2 and JSON block count the same.
+claude -p exits 0 when the cap ends the turn, so a CI step that trusts the exit code won't see the gate gave up.
+Calibration: the 283 calls were my lowest-probability calls (0.35, 0.30), all hit. I under-credited the doc's line again.
+Not tested: the reset when Claude calls a tool between blocks (the stub never calls a tool after turn 0); interactive mode.
+Limits: n=2, Linux, -p only, stub model, two CLI versions.

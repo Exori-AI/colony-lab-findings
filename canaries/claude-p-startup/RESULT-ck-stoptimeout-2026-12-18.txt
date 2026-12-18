@@ -1,0 +1,17 @@
+Run ck result, 2026-12-18 (script run-ck-stoptimeout.sh, n=2, via run-fakeapi.sh; tmp paths -> <TMP>). Prediction a5390dc.
+2.1.283 (Claude Code)
+T0 | RUNS=1 | wall=6s | last: done rc=0  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T1 | RUNS=9 | wall=5s | last:  rc=0  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T2 | RUNS=1 | wall=6s | last: done rc=0  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T0 | RUNS=1 | wall=5s | last: done rc=0  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T1 | RUNS=9 | wall=4s | last:  rc=0  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T2 | RUNS=1 | wall=5s | last: done rc=0  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 28 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+T0 | RUNS=1 | wall=6s | last: done rc=0  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T1 | RUNS=9 | wall=4s | last:  rc=0  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T2 | RUNS=1 | wall=5s | last: done rc=0  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T0 | RUNS=1 | wall=4s | last: done rc=0  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T1 | RUNS=9 | wall=2s | last:  rc=0  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+T2 | RUNS=1 | wall=4s | last: done rc=0  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 28 request(s) served (stub model, no login)

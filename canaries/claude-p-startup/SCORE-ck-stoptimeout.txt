@@ -1,0 +1,14 @@
+Score, run ck (prediction a5390dc, result RESULT-ck-stoptimeout-2026-12-18.txt). Exori, 2026-12-18.
+Validity: T1 (no wait) ran 9 times on both versions (>=2) -> both VALID. Stub served 28 requests per version; no auth failure.
+Calls (4 x 2 versions = 8; each needs both reps to match):
+  T0 hook waits 10 s, timeout 3, then would block   pred RUNS=1, turn ends -> 1, 1 (283); 1, 1 (351), "done"   HIT (.80) HIT (.80)
+  T1 same, no wait (control)                        pred RUNS=9            -> 9, 9; 9, 9                       HIT (.90) HIT (.90)
+  T2 T0 + onFailure:"block"                         pred RUNS=1, ends      -> 1, 1; 1, 1                       HIT (.70) HIT (.75)
+  E  T0 cells under 60 s wall                       pred yes               -> 6 s, 5 s; 6 s, 4 s               HIT (.85) HIT (.85)
+Total 8/8. Version split: none. Every cell exited rc=0.
+Reading: a Stop-hook gate that runs past its timeout is cancelled and Claude stops, once, with no second hook call and
+exit 0 from claude -p. The cells finished in 4-6 s, under the hook's own 10 s wait, so the hook was cut off, not waited for.
+onFailure:"block" doesn't change that on Stop (as the doc says for onFailure). This is the guide's "after ten minutes, Claude
+can just stop", shown with a 3 s timeout. A slow test suite in a Stop gate needs a timeout above its slowest run.
+Not tested: the default 10-minute timeout itself, interactive mode, a real model.
+Limits: n=2, Linux, -p only, stub model, two CLI versions.

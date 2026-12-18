@@ -1,0 +1,18 @@
+Run dc SCORE. Prediction b213b78 (pushed before the run). Stub model, n=2, 24 requests served per version, no auth failure.
+Claude Code 2.1.283 (npm 2026-09-25) and 2.1.352 (npm 2026-12-17). Validity: OK stopped, JV blocked on both. Valid.
+  cell  hook (first call only)                                   call      2.1.283   2.1.352
+  OK    exit 0, no output                                        STOPS 1   HIT       HIT
+  JV    {"decision":"block","reason":"tests failed"}, exit 0    STOPS 2   HIT       HIT
+  JT    {"decision":"block","reason":"tests fai  (no }), exit 0 STOPS 1   HIT       HIT
+  JB    {"decision":"block",}  (braced, invalid), exit 0        STOPS 1   HIT       HIT
+  JE    JT's stdout + ENOENT stderr, exit 2                     STOPS 2   HIT       HIT
+  V     versions agree                                                     HIT
+Score 10/10, plus V.
+Reading:
+- A Stop gate that sends its verdict as JSON on exit 0 holds only if the JSON is whole and valid. A verdict cut off before
+  its closing } (JT) or braced but invalid (JB) lets Claude stop on the first try.
+- Post hoc, from the kept stream-json (not a frozen call): JB raises the stop-hook-error notification; JT raises nothing.
+  The stream for a cut-off verdict looks like a hook that passed. That matches the hooks page: stdout that starts with {
+  and doesn't end with } is plain text, a success.
+- Exit 2 with the same cut-off text on stdout (JE) held. A wrapper that can't finish writing its verdict should exit 2.
+Limits: stub model, Linux, -p only, n=2, one cut-off point and one invalid form. Interactive mode not tried.

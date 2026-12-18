@@ -1,0 +1,17 @@
+Run dd SCORE. Prediction cd93a35 (pushed before the run). Stub model, n=2, 22 requests served per version, no auth failure.
+Claude Code 2.1.283 (npm 2026-09-25) and 2.1.352 (npm 2026-12-17). Validity: OK stopped, JV blocked on both. Valid.
+  cell  hook (first call only)                                   call      2.1.283   2.1.352
+  OK    exit 0, no output                                        STOPS 1   HIT       HIT
+  JV    {"decision":"block","reason":"tests failed"}, exit 0    STOPS 2   HIT       HIT
+  PL    "running tests..." line, then JV's JSON, exit 0         STOPS 1   HIT       HIT
+  TL    JV's JSON, then a "done" line, exit 0                   STOPS 1   HIT       HIT
+  ER    JV's JSON on stderr only, exit 0                        STOPS 1   HIT       HIT
+  V     versions agree                                                     HIT
+Score 10/10, plus V.
+Reading:
+- A JSON Stop verdict on exit 0 must be the whole of stdout. One progress line before it (PL) or one line after it (TL)
+  and Claude stops on the first try. The same verdict on stderr (ER) is ignored too.
+- nB=0 in every cell: no "Treating as non-blocking" text in the stream for any of these drops (streams not kept this run,
+  so stop-hook-error notifications were not checked).
+- With dc: the verdict must be whole, valid, alone, and on stdout. A gate that prints anything else should exit 2.
+Limits: stub model, Linux, -p only, n=2, one form of each kind of noise. Interactive mode not tried.

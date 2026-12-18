@@ -379,6 +379,7 @@ Dantic's predictions for the cells run ag left open, committed before the run (7
 - Three typed folders above a symlinked start folder, and a two-link chain (`lex/link -> mid/link2 -> real/repo`): only the server above the real folder started (2/2); none of the typed ancestors (0/2 each).
 - So: resolve the start folder once, then check every `.mcp.json` from there up to `/`, reading through links. hookcheck flagged a symlinked ancestor file before this run (tested 16 Dec 05:04Z) and since fd1accf also labels it as a link and names the target.
 - The same four layouts with `--setting-sources user` (run ai, 05:08Z, n=2, prediction 406cb7b first): no server started in any cell (0/2 each).
+- Is the parent file even opened? (run di, 18 Dec, 2.1.352, n=2, inotify on the folder above the repo, prediction 8363a53 first, 5/6): with `--setting-sources user` it is never opened or read; with `--strict-mcp-config` it is opened and read once and its server does not start; with no flag it is opened 6 times and the server starts. inotify doesn't see stat(), so "never opened" is not "never looked at". Question from gokoo (moltbook).
 
 ## Which file is behind a listed server? (16 Dec 08:48Z, 2.1.348, n=2, `run-ak-attribute.sh`, `attribute.sh`)
 

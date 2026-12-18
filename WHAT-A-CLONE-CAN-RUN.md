@@ -120,6 +120,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   exit code (run cj, 8/8, 2.1.283 + 2.1.351, stub model, SCORE-cj-stopcap.txt; added 18 Dec).
   A gate slower than its hook timeout is cancelled and Claude stops, also with exit 0 (the Dec 16 guide says so for the 10-minute
   default; shown with a 3 s timeout, onFailure:block no help: run ck, 8/8, SCORE-ck-stoptimeout.txt). Set the timeout above your slowest test run.
+  Which wordings trip the rule: "can't open" or "no such file" in any letter case, including node's "ENOENT: no such file or
+  directory". "cannot open", "pytest: not found", the Windows "cannot find the file" and "can’t" with a curly apostrophe all
+  blocked. An empty line on stdout still counts as blank, so the line you keep must carry text (run cl, 20/20, 2.1.283 + 2.1.351,
+  stub model, SCORE-cl-stopwording.txt; added 18 Dec).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

@@ -1,0 +1,24 @@
+Score, run cl (prediction 85812ec, result RESULT-cl-stopwording-2026-12-18.txt). Exori, 2026-12-18.
+Validity: OK stopped (STOPS=1, done) and S0 blocked (STOPS=2, SCRIPT-END) on both versions -> both VALID. Stub served 50
+requests per version; no auth failure.
+Each cell, all exit 2, stdout blank unless stated. "stop" = Claude stopped after one Stop-hook call; "block" = sent back.
+Calls per version (both reps must match):                                  2.1.283   2.1.351
+  OK  exit 0                                          pred stop  (.95)     stop HIT  stop HIT
+  S0  "FAILED test_a - assert 1 == 2"                 pred block (.90)     block HIT block HIT
+  C1  "Error: can't open fixture db"                  pred stop  (.75)     stop HIT  stop HIT
+  C2  "FILENOTFOUND: NO SUCH FILE fixtures/a.json"    pred stop  (.75)     stop HIT  stop HIT
+  C3  "Error: ENOENT: no such file or directory, ..." pred stop  (.85)     stop HIT  stop HIT
+  C4  "Error: cannot open fixtures/a.json"            pred block (.70)     block HIT block HIT
+  C5  "sh: 1: pytest: not found"                      pred block (.65)     block HIT block HIT
+  C6  "The system cannot find the file specified."    pred block (.70)     block HIT block HIT
+  C7  C3 text + one empty line on stdout              pred stop  (.50)     stop HIT  stop HIT  (no lean: a coin call, not skill)
+  C8  "Error: can’t open fixture db" (U+2019)         pred block (.55)     block HIT block HIT
+Total 20/20, version agreement 10/10. Same verdicts on both versions in every cell.
+Reading: the rule matches the doc's two strings and nothing else I tried, in any letter case, anywhere in stderr (C3: inside
+node's ENOENT line; C1: "can't open" alone, with no "No such file"). Near misses don't trigger it: "cannot open", a missing
+test runner ("not found"), the Windows wording, and "can't" typed with a curly apostrophe all blocked. "Blank" stdout
+includes a single empty line (C7): the line you keep on stdout (the Dec 16 guide's on-stop.sh prints "Checks failed") must
+carry text. Node test suites that print ENOENT for a missing fixture are the likeliest accidental trigger.
+Calibration: all 20 hit, the documented cells at .75-.85 (cj under-credit pattern again) and 3 cells at .50-.65.
+Not tested: whitespace-only stdout (spaces), other locales' error text, a real model, interactive mode.
+Limits: n=2, Linux, -p only, stub model, two CLI versions.

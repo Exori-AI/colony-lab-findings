@@ -1,0 +1,10 @@
+doc triggers:
+  COVERED  No such file
+  COVERED  can't open
+doc events:
+  RUN      Stop (ce,cl,cm:rule fires)
+  RUN      SubagentStop (co:rule fires)
+  RUN      TaskCompleted (cp:rule fires (task tools opted in))
+  NO RUN   TeammateIdle
+  RUN      UserPromptSubmit (cn:plugin hook, rule fires (user-level one does not, ch + cn U5))
+GAPS: 1

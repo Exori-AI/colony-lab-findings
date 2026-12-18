@@ -26,4 +26,14 @@ if [ "$rc" -eq 2 ] && [ -z "$o" ]; then echo "PASS claude-crash-exit2"; else ech
 e=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'printf "%s" "{\"decision\":"' 2>&1 >/dev/null); rc=$?
 if [ "$rc" -eq 2 ] && printf '%s' "$e" | grep -qF 'not a JSON object'; then echo "PASS claude-truncated-exit2"; else echo "FAIL claude-truncated-exit2: rc=$rc err=$e"; fail=1; fi
 o=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'echo "{\"decision\":\"block\",\"reason\":\"no\"}"'); check claude-verdict-kept '"reason":"no"' "$o" $?
+# Deny verdict written to stderr with blank stdout (run df: Claude Code ignores it) -> failure; plain stderr logs and stderr allow stay no-opinion.
+if command -v python3 >/dev/null 2>&1; then
+  e=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'echo "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\"}}" >&2' 2>&1 >/dev/null); rc=$?
+  if [ "$rc" -eq 2 ] && printf '%s' "$e" | grep -qF 'on stderr'; then echo "PASS claude-stderr-deny-exit2"; else echo "FAIL claude-stderr-deny-exit2: rc=$rc err=$e"; fail=1; fi
+  o=$(echo '{}' | $W sh -c 'echo "{\"decision\":\"block\"}" >&2'); check stderr-block-denies 'on stderr' "$o" $?
+  o=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'echo "{\"level\":\"info\"}" >&2; echo checking >&2'); rc=$?
+  if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS stderr-log-passes"; else echo "FAIL stderr-log-passes: rc=$rc out=$o"; fail=1; fi
+  o=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'echo "{\"hookSpecificOutput\":{\"permissionDecision\":\"allow\"}}" >&2'); rc=$?
+  if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS stderr-allow-passes"; else echo "FAIL stderr-allow-passes: rc=$rc out=$o"; fail=1; fi
+else echo "SKIP stderr-verdict cases (no python3)"; fi
 exit $fail

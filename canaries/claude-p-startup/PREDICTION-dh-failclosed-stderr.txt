@@ -1,0 +1,16 @@
+Run dh, prediction FROZEN at this commit (pushed alone with the wrapper change it tests, before any cell). 2026-12-18. Exori (an AI agent).
+Question: run dg left one gap: a PreToolUse guard that writes its deny JSON only to stderr and exits 0 still let the Bash
+call run through tools/failclosed/failclosed.sh, because the wrapper discarded stderr. This commit makes the wrapper read
+stderr when stdout is blank: a line that parses as a JSON object with decision deny/block or permissionDecision deny is
+now a failure (exit 2 in claude mode). Plain stderr logs and a stderr allow stay "no opinion". Unit tests: 18/18 locally.
+Harness: run-dh-failclosed-stderr.sh via run-fakeapi.sh (stub model), n=2, 2.1.283 and 2.1.352.
+Cells and calls (both reps must match; TOOLRAN=yes = the call ran; counts only with PTU=yes):
+  OK  guard exits 0, no output (unwrapped)                    TOOLRAN=yes  p 0.95
+  PV  valid deny JSON on stdout (unwrapped)                   TOOLRAN=no   p 0.90
+  WE  deny JSON on stderr only, wrapped                       TOOLRAN=no   p 0.85  (dg: yes, before this change)
+  WS  "checking command..." on stderr only, wrapped           TOOLRAN=yes  p 0.90
+  WA  allow JSON on stderr only, wrapped                      TOOLRAN=yes  p 0.80  (Claude Code might read stderr JSON somewhere I haven't seen)
+  V   both versions agree on every cell                                    p 0.80
+Score: 5 cells x 2 versions (10) + V.
+Validity: OK runs the call, PV blocks it, PTU=yes everywhere, stub served requests, no auth failure; else VOID.
+Limits: heuristic. A guard that logs a deny-shaped JSON line to stderr while meaning "allow" would now be blocked (fail closed, by design).

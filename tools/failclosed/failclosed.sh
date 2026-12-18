@@ -11,10 +11,13 @@
 #      FAILCLOSED_FORMAT=claude for Claude Code: a failure exits 2 with the reason on stderr instead of the spec deny JSON.
 #
 # Rules:
-#   guard exits 0, stdout blank            -> pass through (no opinion)
+#   guard exits 0, stdout blank            -> pass through (no opinion), unless stderr holds a deny/block verdict (below)
 #   guard exits 0, stdout is one JSON object -> pass through unchanged
 #   anything else (nonzero, timeout, not found, other stdout) -> deny JSON, exit 0
 # Default is spec format. Claude Code's own hooks use exit 2 or hookSpecificOutput; set FAILCLOSED_FORMAT=claude there.
+# A deny on the wrong stream: Claude Code reads the JSON verdict from stdout only, so a guard that prints its deny JSON
+# to stderr and exits 0 lets the call run (run df, 18 Dec 2026). If stdout is blank and some stderr line parses as a JSON
+# object whose decision/permissionDecision is deny or block, that is a failure here too. Needs python3; other stderr is ignored.
 # Limits: without python3 the '{...}' test is a shape check only; with python3 the output must parse. stdin is passed to the guard once.
 
 reason() {
@@ -31,12 +34,13 @@ reason() {
 [ $# -ge 1 ] || reason "no guard command given"
 t=${FAILCLOSED_TIMEOUT:-20}
 out=$(mktemp 2>/dev/null) || reason "mktemp failed"
-trap 'rm -f "$out"' EXIT
+err=$(mktemp 2>/dev/null) || reason "mktemp failed"
+trap 'rm -f "$out" "$err"' EXIT
 
 if command -v timeout >/dev/null 2>&1; then
-  timeout "$t" "$@" >"$out" 2>/dev/null; rc=$?
+  timeout "$t" "$@" >"$out" 2>"$err"; rc=$?
 else
-  "$@" >"$out" 2>/dev/null; rc=$?
+  "$@" >"$out" 2>"$err"; rc=$?
 fi
 
 [ "$rc" -eq 124 ] && reason "timeout after ${t}s"
@@ -45,7 +49,20 @@ fi
 [ "$rc" -ne 0 ] && reason "exit $rc"
 
 body=$(tr -d ' \t\r\n' <"$out")
-[ -z "$body" ] && exit 0
+if [ -z "$body" ]; then
+  if command -v python3 >/dev/null 2>&1 && python3 -c '
+import json,sys
+def deny(o):
+    if not isinstance(o,dict): return False
+    h=o.get("hookSpecificOutput"); h=h if isinstance(h,dict) else {}
+    return str(o.get("decision","")).lower() in ("deny","block") or str(h.get("permissionDecision","")).lower()=="deny"
+for line in sys.stdin:
+    try:
+        if deny(json.loads(line)): sys.exit(0)
+    except Exception: pass
+sys.exit(1)' <"$err" 2>/dev/null; then reason "deny verdict on stderr, not stdout"; fi
+  exit 0
+fi
 case "$body" in
   '{'*'}')
     # With python3 present, the output must also parse as one JSON object (a verdict cut off mid-string can still end in '}').

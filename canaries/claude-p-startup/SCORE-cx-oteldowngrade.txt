@@ -32,3 +32,7 @@ Correction (run cy, 56c15ca then this commit): "OpenTelemetry names the drop" ab
 exits 1 logs the same event, num_blocking 0 and num_non_blocking_error 1, with no attribute that differs. The
 counts hold; the reading doesn't. OTel shows a non-blocking error. It flags a dropped gate only if that gate
 never exits 1 on purpose. cx had no exit-1 cell; I wrote the headline from the cells I happened to run.
+
+Correction (run da, c3e33f6 then this commit): the Limits line "stdout_chars read 0 in every cell, B0 included: not
+the hook's stdout length" is wrong. It is the stdout length for a hook that exits 0 with plain stdout (da: 6 for
+"hello\n", Stop included). In cx, OK and DE printed nothing; B0, J0 and DB are the zeros that da does not explain.

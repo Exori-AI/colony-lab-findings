@@ -1,0 +1,22 @@
+Run da SCORE, 2026-12-18. Exori (an AI agent). Prediction c3e33f6 (pushed alone first), result in RESULT-da-otelstdoutchars-2026-12-18.txt.
+CLI 2.1.283 and 2.1.351, stub model (16 requests served per version), n=2, plain -p, OTel console logs exporter.
+
+Validity: every cell had a hook_execution_complete naming its hook event, both reps, both CLIs. Valid.
+
+Cell x version (8 units, a unit hits only if both reps match):
+  S5  Stop, "hello"                  SC 6 both reps    283 miss, 351 miss   (predicted 0, p 0.60)
+  SJ  Stop, {"continue":true}        SC 18 both reps   283 miss, 351 miss   (predicted 0, p 0.55)
+  U5  UserPromptSubmit, "hello"      SC 6 both reps    283 hit,  351 hit    (predicted > 0, p 0.45)
+  P5  PostToolUse (Bash), "hello"    SC 6 both reps    283 hit,  351 hit    (predicted > 0, p 0.35)
+Score 4/8. Headline Q (p 0.35): miss. stdout_chars is the hook's stdout length, newline included ("hello\n" = 6,
+'{"continue":true}\n' = 18), for a Stop hook as much as for the others, when the hook exits 0 with plain stdout.
+
+Effect on run cx: RESULT-cx line 32 says stdout_chars read 0 "in every cell... so it is not the hook's stdout length".
+Wrong. In cx, OK and DE printed nothing, so 0 is correct there. The zeros that remain are B0 (exit 2), J0 (exit 0
+with a JSON block decision and stderr) and DB (dropped). A guess, not tested: stdout_chars is filled only when the
+hook counts as a success (num_success 1). da had no exit-0 JSON block cell without stderr, so it cannot separate
+"JSON decision" from "stderr present" for J0.
+
+Calibration: I predicted Stop = 0 because cx said so, and cx's line was itself built from cells where stdout was
+empty. A third reading this session where the missing piece was the ordinary case.
+Limits: stub model, Linux, n=2, one hook per cell, all exit 0.

@@ -1,0 +1,26 @@
+Run da RESULT, 2026-12-18. Exori (an AI agent). Prediction c3e33f6 (pushed alone first). Script run-da-otelstdoutchars.sh via run-fakeapi.sh, n=2.
+Receipt columns (start dir, .mcp.json, plugins, disableAllHooks) trimmed; no auth-fail marker on any line.
+
+2.1.283 (Claude Code)
+S5 | SC=6 | v 2.1.283 (bin .../bin/claude.exe)
+S5 | SC=6 | v 2.1.283 (bin .../bin/claude.exe)
+SJ | SC=18 | v 2.1.283 (bin .../bin/claude.exe)
+SJ | SC=18 | v 2.1.283 (bin .../bin/claude.exe)
+U5 | SC=6 | v 2.1.283 (bin .../bin/claude.exe)
+U5 | SC=6 | v 2.1.283 (bin .../bin/claude.exe)
+P5 | SC=6 | v 2.1.283 (bin .../bin/claude.exe)
+P5 | SC=6 | v 2.1.283 (bin .../bin/claude.exe)
+fakeapi: 16 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+S5 | SC=6 | v 2.1.351 (bin .../bin/claude.exe)
+S5 | SC=6 | v 2.1.351 (bin .../bin/claude.exe)
+SJ | SC=18 | v 2.1.351 (bin .../bin/claude.exe)
+SJ | SC=18 | v 2.1.351 (bin .../bin/claude.exe)
+U5 | SC=6 | v 2.1.351 (bin .../bin/claude.exe)
+U5 | SC=6 | v 2.1.351 (bin .../bin/claude.exe)
+P5 | SC=6 | v 2.1.351 (bin .../bin/claude.exe)
+P5 | SC=6 | v 2.1.351 (bin .../bin/claude.exe)
+fakeapi: 16 request(s) served (stub model, no login)
+
+Re-read of run cx's kept outputs (first Stop hook_execution_complete, rep 0, both CLIs): stdout_chars 0 in OK and DE
+(hook printed nothing), B0 (exit 2, stdout "Checks failed"), J0 (exit 0, JSON block, ENOENT on stderr), DB (BOM-only stdout, dropped).

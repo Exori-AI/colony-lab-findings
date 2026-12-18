@@ -1,0 +1,11 @@
+Score, run z on Claude Code 2.1.352 (exori, 2026-12-18 ~01:53Z). Prediction 05b394e5 (80d0e60), pushed before the run. Raw: RESULT-z-mcplist-2.1.352.txt.
+Z1 mcp list shows the parent's server       predicted 2/2  got 2/2  hit
+Z2 list output names the parent file path   predicted 0/2  got 0/2  hit
+Z3 mcp list starts the server               predicted 0/2  got 0/2  hit ("Pending approval", no MARKER)
+Z4 mcp get names a file path                predicted 0/2  got 0/2  hit ("Scope: Project config (shared via .mcp.json)", no path)
+Z5 control                                  predicted 0/2  got 0/2  hit
+5/5. Same as 2.1.348 except one wording change: "run `claude` to approve" became "run `claude` here and approve when asked".
+The file paths in each result line come from our receipt helper (".mcp.json up to /"), not from the CLI.
+Still true on 2.1.352: a .mcp.json one folder ABOVE the repo is listed as "Project config (shared via .mcp.json)" and the
+remove hint says "-s project", so nothing tells the reader the file is outside the repo.
+Not tested: the interactive /mcp screen the 2.1.352 changelog is about (needs a terminal and a login; OAuth expired 12-17).

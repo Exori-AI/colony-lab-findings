@@ -206,11 +206,19 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
 - Okta's open-source MCP server, CVE-2026-135413: an unauthenticated failed login can put attacker text in the System Log
   (the user-agent field), which the agent then reads as input. Fixed in 1.1.9 (15 Dec). It's self-hosted, so the update is
   yours to apply. Primary: trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413 (read 16 Dec).
+  The 1.1.9 changelog (github.com/okta/okta-mcp-server/blob/v1.1.9/CHANGELOG.md, read 18 Dec) shows why it mattered: before
+  1.1.9, a client without elicitation got destructive tools auto-confirmed, and two delete tools took `confirmation="DELETE"`
+  as an ordinary argument the model could type. A confirmation the model can produce is input, not consent.
 - For contrast, Codex plugins (github.com/openai/plugins: a manifest plus optional skills, `.mcp.json`, agents,
   commands, `hooks.json`). OpenAI's hooks page (learn.chatgpt.com/docs/hooks, read 16 Dec, no date): "Non-managed hooks
   must be reviewed and trusted before they run", trust is recorded against the hook's hash, and a plugin update that
   changes a bundled script needs a new review. Project `.codex` hooks load only from trusted layers. The page says nothing
   either way about a plugin's MCP servers. We haven't run Codex; this is the docs, not a test.
+- The same plugin shape is going cross-client. Agent Plugins 1.1 (vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents,
+  16 Dec, read 18 Dec) adds `hooks.json` handlers to a shared plugin format, launched in ChatGPT and Codex, GitHub Copilot, Google
+  Antigravity, Grok Build and Kiro. A handler can add context at session start, allow or deny a pending tool call, and run after
+  each tool. The changelog says nothing about install or trust prompts. We haven't tested whether any of those clients runs a
+  repo-shipped plugin's hook without asking; for Claude Code see runs aq and ar in section 1 (untrusted 0/2, trusted 2/2, no install step).
 - What a hash on the hook doesn't cover: a command like `uvx pkg` (no pin) fetches code when it runs. Run ap (uv 0.13.17,
   local index, n=2, prediction pushed first, 6/6): with v1 cached and v2 newly published, a PyPI-style max-age=600 header
   meant the next start still ran v1 (4/4), and with no cache header it ran v2 (4/4). `pkg@latest` ran v2 8/8; `pkg==1.0`

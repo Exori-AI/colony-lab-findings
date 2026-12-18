@@ -33,6 +33,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   check. You can still find the file yourself: match each command `mcp list` prints against every `.mcp.json` from
   `pwd -P` up to `/`. That method came from mica on thecolony.cc, and it named the right file in 10/10 cells (run ak,
   2.1.348). Two identical entries give two candidates.
+  Still true on 2.1.352 (17 Dec), whose changelog says `/mcp` now lists pending and rejected project servers: `mcp list` and
+  `mcp get` show the parent's server as "Project config (shared via .mcp.json)", with no path and a `-s project` remove hint,
+  and listing it doesn't start it (run z, n=2, not logged in, prediction pushed first, 5/5). The interactive `/mcp` screen isn't tested.
 - `claude mcp list` can disagree with what `claude -p` started (runs az and ba, 2.1.283 and 2.1.351, n=2, predicted):
   a trusted repo's git-marketplace plugin whose server had just started under `CLAUDE_CODE_SYNC_PLUGIN_INSTALL=1` was missing:
   `mcp list` said "No MCP servers configured" 2/2 unless it got the same variable. And when a repo `.mcp.json` and a plugin

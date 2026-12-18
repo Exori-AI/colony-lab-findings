@@ -1,0 +1,9 @@
+Run cj on 2.1.352, 2026-12-18 08:4xZ (script run-cj-stopcap.sh, n=2, via run-fakeapi.sh; tmp paths -> <TMP>). Prediction 89bf2ed.
+2.1.352 (Claude Code)
+K0 | RUNS=9 | active: false,true,true,true,true,true,true,true,true, | last:  rc=0  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+K1 | RUNS=4 | active: false,true,true,true, | last:  rc=0  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+K2 | RUNS=9 | active: false,true,true,true,true,true,true,true,true, | last:  rc=0  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+K0 | RUNS=9 | active: false,true,true,true,true,true,true,true,true, | last:  rc=0  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+K1 | RUNS=4 | active: false,true,true,true, | last:  rc=0  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+K2 | RUNS=9 | active: false,true,true,true,true,true,true,true,true, | last:  rc=0  | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 50 request(s) served (stub model, no login)

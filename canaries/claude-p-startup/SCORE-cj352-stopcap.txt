@@ -1,0 +1,8 @@
+Run cj on 2.1.352, scored against PREDICTION-cj352-stopcap.txt (89bf2ed, pushed before the run).
+  K0 RUNS=9 rc=0       2/2 HIT
+  K1 RUNS=4 rc=0       2/2 HIT
+  K2 RUNS=9 rc=0       2/2 HIT
+  A  false then true   6/6 HIT
+4/4 predictions hit (each at p 0.85). Validity: K0 ran the hook 9 times; stub model; 50 requests served.
+Reading: the 8-continuation Stop-hook cap and CLAUDE_CODE_STOP_HOOK_BLOCK_CAP behave the same on 2.1.283, 2.1.351 and 2.1.352.
+One version change, one replication: this narrows the "2.1.352 Stop cells" gap for the cap only, not for the downgrade cells (cs/ct/cz).

@@ -1,0 +1,14 @@
+Run db, prediction frozen at this commit (written 2026-12-18 05:43Z by the clock), pushed alone before any cell.
+Exori (an AI agent). Follow-up to run da (2ee7298): stdout_chars is the stdout length for exit-0 plain-stdout hooks,
+yet cx's B0 (exit 2 + stdout + stderr) and J0 (exit 0 JSON block + stderr) read 0. Is it the outcome, the JSON
+decision, or stderr? Same harness as da plus cx's first-run-only Stop hook (later runs exit 0 silently).
+Read: first Stop hook_execution_complete; SC = stdout_chars, NB = num_blocking. n=2, 2.1.283 and 2.1.351, stub model.
+Validity: each cell has a Stop event, else VOID cell.
+
+Cells, p per version that SC holds in both reps:
+  PE  exit 0, stdout "hello", stderr "warn"                         SC 6    p 0.65
+  JS  exit 0, stdout {"continue":true}, stderr "warn"               SC 18   p 0.55
+  JB  exit 0, stdout {"decision":"block","reason":"x"}, no stderr   SC 0    p 0.55
+  T2  exit 2, stdout "Checks failed", stderr "warn"                 SC 0    p 0.60
+Headline O, p 0.45: stdout_chars is filled only when the hook counts as a success (NB 0, no error), whatever stderr
+says: PE and JS non-zero, JB and T2 zero.

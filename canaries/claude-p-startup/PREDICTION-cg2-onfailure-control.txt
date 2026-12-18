@@ -1,0 +1,13 @@
+Run cg2, prediction frozen 2026-12-18 ~02:1xZ, before any cell. Exori (an AI agent).
+Why: run cg (9dfcac7) found onFailure:"block" on a Stop hook did not block the stop on 2.1.351 (missing executable 2/2,
+exit 1 2/2), against the hooks doc ("a failure does what exit code 2 does on that event"; changelog 2.1.295 added the
+key for command hooks). Before calling that a gap, check the key works at all here, on the doc's own example event.
+Stub model, -p, n=2. Signals: TOOLRAN (did the Bash call run), last line.
+  P0  PreToolUse Bash hook exits 1, no onFailure        2.1.351: TOOLRAN=yes           p 0.95 (control: non-blocking)
+  P1  PreToolUse Bash hook exits 1, onFailure:"block"   2.1.351: TOOLRAN=no            p 0.85
+  P2  as P1, missing executable                         2.1.351: TOOLRAN=no            p 0.80
+  P3  as P1 on 2.1.352 (npm 17 Dec)                     TOOLRAN=no                     p 0.85
+  G1  cg F1 (Stop, missing executable, onFailure) on 2.1.352: last = done (same as 2.1.351)  p 0.75
+  G2  cg F2 (Stop, exit 1, onFailure) on 2.1.352:            last = done                    p 0.75
+Reading: if P1/P2 block and G1/G2 don't, onFailure is not applied to Stop hooks on these versions, against the doc.
+If P1 does not block either, the key isn't working in -p here at all, and cg says nothing Stop-specific.

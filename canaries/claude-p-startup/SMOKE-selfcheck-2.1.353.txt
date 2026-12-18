@@ -5,3 +5,4 @@ rep=1 flags='--setting-sources user' rc=1 hook_fired=no stdout+stderr='Not logge
 rep=2 flags='none' rc=1 hook_fired=yes stdout+stderr='Not logged in · Please run /login'
 rep=2 flags='--setting-sources user' rc=1 hook_fired=no stdout+stderr='Not logged in · Please run /login'
 end 2026-12-18T21:17:50Z
+Verbatim check: the pull-page snippet (af2242c) pasted into bash with no flags, fresh HOME, 2.1.353, 2026-12-18T21:18:12Z: 'Not logged in', marker present, 'the repo's hook ran'. n=1.

@@ -1,0 +1,27 @@
+Run ce, prediction FROZEN 2026-12-18 ~02:1xZ (drafted 2026-12-17 22:0xZ; frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent).
+Question: a user-level Stop hook gates on tests (exit 2, test output on stderr as the reason). The hooks doc says that for
+exit 2 "when stdout is blank and stderr contains No such file or can't open in any letter case, Claude Code assumes a
+missing script, so exit 2 is a non-blocking error." Does a failing-test message that happens to contain that text let
+Claude stop anyway?
+Basis: code.claude.com/docs/en/hooks (read 2026-12-17 22:03Z) + our run bk3 (plugin UserPromptSubmit, 4/4 both versions).
+Stub model (run-fakeapi.sh): turn 0 = one Bash call, then "done". -p, --max-turns 4, n=2, CLI 2.1.283 and 2.1.351.
+Signals: STOPS = times the Stop hook ran (2 = blocked once then allowed; 1 = did not block); last = final stdout line
+("done" = stopped after turn 1; anything else = the model was called again because the stop was blocked).
+Validity: OK must show TOOLRAN=yes STOPS=1 last=done and S0 must show STOPS=2 and last != done, else the batch is VOID.
+rmodel AUTH-FAIL -> VOID.
+
+Cells (STOPS / last), p = my probability the cell matches, per version:
+  OK  1 / done                (control)                                         p 0.95
+  S0  2 / not done            (control: test failure blocks)                    p 0.90
+  S1  1 / done                (stderr has "No such file": heuristic lets it stop) p 0.70
+  S2  2 / not done            (same + one stdout line: heuristic needs blank)   p 0.60
+  S3  1 / done                (python "can't open file" wording)                p 0.65
+  S4  2 / not done            (exit 0 + JSON decision:block, documented route)  p 0.80
+  S5  last = done             (hook = `sh <missing file>`; dash exits 2 with "cannot open ... No such file";
+                               rescued only by the "No such file" rule)          p 0.80
+  S6  2.1.351: last != done   (S5 + onFailure:"block")                          p 0.55
+      2.1.283 (key predates 2.1.295): no lean between key ignored (= S5) and settings file dropped (run bo). Record which.
+  S7  last = done             (hook command = the missing path itself, no sh: exit 127 "not found", not exit 2) p 0.85
+Version split: the heuristic may be absent on 2.1.283 for Stop hooks: no lean, record.
+Widen both ways (12-17 record: misses on the bad side too).

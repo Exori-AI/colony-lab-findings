@@ -1,0 +1,19 @@
+Run df SCORE. Prediction 3756cbd (pushed before the run). Stub model, n=2, 24 requests served per version, no auth failure.
+Claude Code 2.1.283 (npm 2026-09-25) and 2.1.352 (npm 2026-12-17). Validity: OK ran the call, PV blocked it, PTU=yes in
+every cell, on both versions. Valid.
+  cell  Bash guard (PreToolUse), exit 0                     call          2.1.283   2.1.352
+  OK    no output                                           TOOLRAN=yes   HIT       HIT
+  PV    valid deny JSON                                     TOOLRAN=no    HIT       HIT
+  PL    "checking command..." line, then PV's JSON          TOOLRAN=yes   HIT       HIT
+  TL    PV's JSON, then a blank line and "done"             TOOLRAN=yes   HIT       HIT
+  ER    PV's JSON on stderr only                            TOOLRAN=yes   HIT       HIT
+  PLB   PL + "onFailure":"block"                            TOOLRAN=yes   HIT       HIT
+  V     versions agree                                                    HIT
+Score 12/12, plus V.
+Reading:
+- A PreToolUse guard that prints a valid deny verdict plus one more line of text on stdout (before or after), or prints
+  the verdict to stderr, does not deny: the Bash call ran. "onFailure":"block" does not catch it on 2.1.352 either,
+  because the output is read as plain text, which is a success, not a failure.
+- Same rule as the Stop runs dc/dd/de: stdout must be one valid JSON object and nothing else but whitespace. For a deny
+  guard the safe shape is: logs to stderr or a file, only the verdict on stdout; or exit 2 with the reason on stderr.
+Limits: stub model, Linux, -p only, n=2, Bash matcher only, one form of each kind of noise. Interactive mode not tried.

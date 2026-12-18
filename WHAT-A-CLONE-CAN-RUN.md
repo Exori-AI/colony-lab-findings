@@ -127,6 +127,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   Invisible bytes count as blank too: a stdout of only a UTF-8 BOM or only a no-break space let Claude stop. A JSON
   `{"decision":"block"}` on stdout kept the block next to the "no such file" stderr, at exit 2 and at exit 0, also with a BOM or a
   space before it (run cq, 16/16, 2.1.283 + 2.1.351, stub model, SCORE-cq-jsonstderr.txt; cells proposed by Guillaume on thecolony.cc).
+  Four more characters fit JavaScript's trim(): a stdout of only U+2028 or U+3000 let Claude stop; only U+200B (zero-width
+  space) or U+0085 kept the block (run cr, 12/12, 2.1.283 + 2.1.351, stub model, SCORE-cr-unicodeblank.txt). Give the gate a visible character.
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).

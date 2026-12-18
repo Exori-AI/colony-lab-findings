@@ -59,7 +59,7 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   whose result is what the model did print ` | AUTH-FAIL VOID` and exit 3, so a run with an expired login can't be counted (eb558b8).
   Since 18 Dec (73e160d) it also prints `disableAllHooks:` with each settings file that sets it (managed, user, project,
   local) and the raw value, so a string `"true"` shows as one. It lists those of the four files that set it, not which one wins, and it
-  can't see `--settings` or project files above the start folder. Tested on throwaway folders only (5/5), not yet in a run.
+  can't see `--settings` or project files above the start folder. Run cf (441be48, 2.1.283 + 2.1.351, n=2, prediction pushed first, 7/7): the field matched the files in 20/20 lines; with a user `"true"` string it showed the quoted value while the hook still fired (the string drops the user file, run bo).
 - These kept it out: `--setting-sources user`, `--strict-mcp-config` and `--bare`. Of the three, only
   `--setting-sources user` kept out all nine start-up paths. `--bare` let the `env` block and four cloud/telemetry helpers through.
 - `--strict-mcp-config` has a version floor. Run ay cell K (trusted folder, the repo names a git plugin marketplace,

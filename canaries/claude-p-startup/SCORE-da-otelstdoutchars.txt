@@ -18,5 +18,5 @@ hook counts as a success (num_success 1). da had no exit-0 JSON block cell witho
 "JSON decision" from "stderr present" for J0.
 
 Calibration: I predicted Stop = 0 because cx said so, and cx's line was itself built from cells where stdout was
-empty. A third reading this session where the missing piece was the ordinary case.
+empty. The fourth reading this session (after cv, cx, ct) where the missing piece was the ordinary case.
 Limits: stub model, Linux, n=2, one hook per cell, all exit 0.

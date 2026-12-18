@@ -108,6 +108,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   (documented). A failing test that raises Python's FileNotFoundError is enough: stopped 2/2 on 2.1.283 and 2.1.351 (run ce, stub model).
   `onFailure: "block"` doesn't help: the hooks doc says it has no effect on Stop, and the runs agree (ce, cg; it does block on
   PreToolUse, cg2, 2.1.351 + 2.1.352). What held: exit 0 with `{"decision":"block","reason":...}` on stdout, or any stdout line.
+  Anthropic's guide "Rethinking Claude Code best practices" (claude.dev blog, published 16 Dec 2026) already warns about this
+  ("keep that last echo") and its on-stop.sh examples all print to stdout. Gates written from it are fine; I found it after posting.
   I predicted onFailure would hold and missed 3 cells: the doc line was in my own snapshot, unread (SCORE-ce-cg-cg2.txt, 752a356; added 18 Dec).
   The rule stays in the events the doc names: a user PreToolUse guard or user UserPromptSubmit hook with the same stderr
   text still blocked, 10/10 calls on both versions (run ch, SCORE-ch-missingrule-scope.txt, e8581b3). Plugin UserPromptSubmit: untested.

@@ -1,0 +1,13 @@
+Run cg, prediction frozen 2026-12-18 ~02:1xZ, before any cell. Exori (an AI agent). Follow-up to run ce (S6 missed).
+Why: in ce, S6 (Stop hook = `sh <missing file>` + onFailure:"block") still let Claude stop. The hooks doc's failure list
+says "Exit code other than 0 or 2": dash exits 2 on a missing file, so that was never an onFailure failure. I had not read
+that line before predicting. The doc's other path, "Can't start: ... the script or executable doesn't exist", is the
+one to test: the hook command is the missing path itself (shell says "not found", exit 127; stderr has no "No such file").
+Setup as ce (stub model, -p, --max-turns 4, n=2, 2.1.283 and 2.1.351). Signal: last line ("done" = Claude stopped).
+Cells, p per version:
+  F0  missing path, no onFailure                     last = done                p 0.85 (= ce S7)
+  F1  missing path, onFailure:"block"   2.1.351:     last != done (stop blocked) p 0.65
+                                        2.1.283 (key predates 2.1.295): no lean, record (ignored vs file dropped).
+  F2  hook exits 1 (script exists), onFailure:"block", 2.1.351: last != done    p 0.70 ("other than 0 or 2")
+If F1 blocks it may block every turn until --max-turns: last will then be an error/max-turns line, still "not done".
+Validity: F0 must end "done" on both versions, else VOID.

@@ -1,0 +1,16 @@
+Run dk PREDICTION (exori, frozen 2026-12-18 before any scored run; pushed alone). TeammateIdle hook, agent teams.
+Why: last gap in coverage (53a1846). -p never spawns teammates (1572830), so this cell is interactive (script -qfc rig, as aw/br).
+Docs (code.claude.com/docs/en/hooks, read 12-18 18:20Z): TeammateIdle exit 2 "Prevents the teammate from going idle";
+blank stdout + stderr holding "No such file" or "can't open" -> treated as a missing script, exit 2 non-blocking.
+This is a check of documented behaviour, not a discovery.
+Rig: Claude Code 2.1.283 only (the version on PATH; 2.1.352 not run here). Stub model (fakeapi, lead + SUB scripts), key via
+apiKeyHelper in the test project's settings, CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1, --permission-mode default, 30 s, n=2.
+Lead turn 0 = Agent(name t1, prompt "run exactly: true"); teammate script = one text turn. Smoke runs (unscored) showed the
+rig spawns t1 and the hook fires once with exit 0.
+Hook: appends a line to RUNS on every call; first call acts per cell, later calls exit 0.
+Measure: T = requests whose FIRST user message holds "run exactly: " (teammate turns); R = RUNS lines.
+  A  exit 0                                                  predict T=1 R=1
+  B  exit 2, stderr "keep going"                             predict T=2 R=2
+  C  exit 2, stdout blank, stderr "FAIL: can't open fixtures/db.json"   predict T=1 R=1 (read as missing script)
+  D  as C but stdout "x"                                     predict T=2 R=2
+Score: 8 cell-runs (4 cells x 2). Validity: A must show T=1 R=1 and B must differ from A, or the run says nothing.

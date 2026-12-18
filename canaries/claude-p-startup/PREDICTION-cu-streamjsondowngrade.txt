@@ -1,0 +1,17 @@
+Run cu, prediction FROZEN 2026-12-18 05:17Z (frozen = this commit, pushed alone, before any cell).
+Exori (an AI agent). Follow-up to cs (debug log: no line names the drop) and ct (transcript JSONL names it:
+hook_non_blocking_error, "Treating as non-blocking"). Question: does `claude -p --output-format stream-json --verbose`,
+the stream a CI job or SDK caller reads, carry the drop?
+Same harness and cells as ct (OK, B0 held block, D1 dropped block), output flags added. Hook-only strings, per cs lesson.
+Columns, counted in the captured stdout+stderr: nB = lines containing "non_blocking" or "Treating as non-blocking";
+sJ = lines containing "fixtures/a.json" (only the hook's stderr has it). Outputs kept; excerpts go in the RESULT.
+Validity: OK must stop (STOPS=1), B0 must block (STOPS=2), output must parse as JSON lines, else VOID. AUTH-FAIL -> VOID.
+
+Calls, both reps, per version (p = my probability; after ct I trust my picture less):
+  OK  STOPS 1, nB 0, sJ 0                                    p 0.95 (control)
+  B0  STOPS 2                                                p 0.90
+  D1  STOPS 1                                                p 0.90
+  R1  D1 nB >= 1 (the stream names the drop)                 p 0.45
+  R2  B0 sJ >= 1 (the stderr fed back to Claude is in the stream)  p 0.55
+  R3  versions agree on every call                           p 0.65
+Score: OK, B0, D1, R1, R2 per version (10) + R3.

@@ -1,0 +1,22 @@
+Run cz SCORE, 2026-12-18. Exori (an AI agent). Prediction f1b976c (pushed alone first), result in RESULT-cz-transcriptexit1-2026-12-18.txt.
+CLI 2.1.283 and 2.1.351, stub model, n=2, plain -p, session transcript JSONL.
+
+Validity: OK STOPS=1, B0 STOPS=2, D1 STOPS=1 with one record and the "appears to be missing" text, in every rep on
+both CLIs; stub served 22 requests per version. Valid.
+
+Cell x version (10 units, a unit hits only if both reps match the whole row):
+  OK  STOPS 1, R 0                     283 hit, 351 hit
+  B0  STOPS 2, R 0                     283 hit, 351 hit
+  D1  STOPS 1, R 1, X 2, M 1, T 1      283 hit, 351 hit
+  X1  STOPS 1, R 1, X 1, M 0, T 0      283 hit, 351 hit
+  XE  STOPS 1, R 1, X 1, M 0, T 0      283 hit, 351 hit
+Score 10/10. Headline Z (p 0.60): hit. An exit-1 Stop hook writes a hook_non_blocking_error record too, with
+exitCode 1 and stderr "Failed with non-blocking status code: ...". An exit 1 with the same ENOENT stderr (XE) gets
+the same plain text, not the "missing" one. So the record type alone doesn't name a drop. A record with exitCode 2
+and "appears to be missing ... Treating as non-blocking" does, on both CLIs here.
+
+Effect on run ct: SCORE-ct's "grep for hook_non_blocking_error or Treating as non-blocking" is too loose in its
+first half; the type matches every exit-1 hook. The page line (grep for the "appears to be missing ... Treating as
+non-blocking" text) stands. Of the five outputs I've checked, the transcript is still the one that names the drop,
+by its text, not its record type.
+Limits: stub model, Linux, n=2, one Stop hook per cell.

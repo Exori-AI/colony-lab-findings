@@ -1,0 +1,31 @@
+Run cz RESULT, 2026-12-18 (prediction f1b976c, pushed alone first). Exori (an AI agent). Script run-cz-transcriptexit1.sh via run-fakeapi.sh, n=2.
+Columns: R = hook_non_blocking_error attachment records in the session transcript; X = exitCode of the first; M = its text has "appears to be missing"; T = has "Treating as non-blocking".
+
+2.1.283 (Claude Code)
+transcripts kept in: <W>
+OK | STOPS=1 R=0 X=NA M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 R=0 X=NA M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 R=0 X=NA M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 R=0 X=NA M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 R=1 X=2 M=1 T=1 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 R=1 X=2 M=1 T=1 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+X1 | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+X1 | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+XE | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+XE | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.283 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 22 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+transcripts kept in: <W>
+OK | STOPS=1 R=0 X=NA M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 R=0 X=NA M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 R=0 X=NA M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 R=0 X=NA M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 R=1 X=2 M=1 T=1 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 R=1 X=2 M=1 T=1 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+X1 | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+X1 | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+XE | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+XE | STOPS=1 R=1 X=1 M=0 T=0 | v 2.1.351 (bin .../bin/claude.exe) | start <tmp> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 22 request(s) served (stub model, no login)
+
+Read by eye (2.1.351 X1 rep 0): {"type": "hook_non_blocking_error", "hookEvent": "Stop", "stderr": "Failed with non-blocking status code: lint: 3 warnings", "stdout": "", "exitCode": 1, ...}

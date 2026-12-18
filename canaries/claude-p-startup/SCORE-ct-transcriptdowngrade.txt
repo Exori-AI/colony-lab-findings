@@ -25,3 +25,7 @@ For a watcher: grep the session JSONL for "hook_non_blocking_error" or "Treating
 dropped gate; the debug log alone doesn't name it.
 Limits: n=2, Linux, -p only, stub model, two CLI versions (2.1.352 not installed here), one stderr wording (node's
 ENOENT). Not checked: OpenTelemetry events, interactive mode's on-screen message, the SDK's stream-json events.
+
+Correction (run cz, f1b976c then this commit): an exit-1 Stop hook also writes a hook_non_blocking_error record
+(exitCode 1, "Failed with non-blocking status code: ..."). Grep for the "Treating as non-blocking" text or exitCode 2
+in that record, not for the record type alone.

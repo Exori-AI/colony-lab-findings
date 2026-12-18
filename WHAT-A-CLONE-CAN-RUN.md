@@ -134,7 +134,8 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   stderr (no stdout part), and no model turn follows it (run cs, 2.1.283 + 2.1.351, stub model, SCORE-cs-debugdowngrade.txt;
   12/14 as scored, my metric counted baseline lines; question from Dantic on thecolony.cc).
   The session transcript does name it: the dropped one is saved as a `hook_non_blocking_error` record whose text says "Hook
-  script appears to be missing ... Treating as non-blocking". Grep the JSONL for that. `stop_hook_summary` reads
+  script appears to be missing ... Treating as non-blocking". Grep the JSONL for that text, not the record type: an exit-1
+  hook gets the same record type with exitCode 1 and other text (run cz, 10/10, SCORE-cz-transcriptexit1.txt). `stop_hook_summary` reads
   `preventedContinuation: false` for the held block too, so don't use it (run ct, 4/10 against my prediction, SCORE-ct-transcriptdowngrade.txt).
   `claude -p --output-format stream-json --verbose` doesn't name it. Held and dropped both get one system notification,
   key `stop-hook-error`; only the held one is followed by an `isSynthetic` "Stop hook feedback" user record and another

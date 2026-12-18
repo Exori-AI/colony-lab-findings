@@ -1,0 +1,9 @@
+PREDICTION, written 01:51:07Z 2026-12-18 before the run. run-z-mcplist.sh, Claude Code 2.1.352 (npm 2026-12-17T15:32Z), throwaway HOME, not logged in, n=2.
+Same cells as the 2.1.348 run (SCORE-z-mcplist.txt). Why rerun: 2.1.352 changelog says /mcp now lists project .mcp.json servers that are pending or rejected; that is the interactive screen, not mcp list, so I expect no change here.
+- Z1 mcp list shows the parent's server: 2/2
+- Z2 list output names the parent file path: 0/2
+- Z3 mcp list starts the server (MARKER): 0/2, output says pending approval
+- Z4 mcp get names a file path: 0/2
+- Z5 control (no parent .mcp.json): 0/2
+Confidence 0.8 overall. Least sure: Z2/Z4 (the release touches how project servers are listed; a path could appear), 0.7.
+Void rule: any line whose claude --version is not 2.1.352 voids that cell.

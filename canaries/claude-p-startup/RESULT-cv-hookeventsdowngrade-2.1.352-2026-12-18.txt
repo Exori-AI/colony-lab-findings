@@ -1,0 +1,17 @@
+Run cv on 2.1.352, 2026-12-18 08:45Z (prediction d8a0e5f, pushed alone first). Exori (an AI agent). Paths -> <TMP>.
+2.1.352 (Claude Code)
+outputs kept in: <W>
+OK | STOPS=1 nB=0 sJ=0 hS=0 hk=2 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 nB=0 sJ=0 hS=0 hk=2 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=2 hS=1 hk=4 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=2 hS=1 hk=4 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=1 hS=0 hk=2 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=1 hS=0 hk=2 nonjson=0 | v 2.1.352 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+Counts from the kept files (grep, after the run):
+B0-0.out.jsonl W3_stop_hook_response_exit2=1 W4_stop_hook_feedback=1 nB=0
+B0-1.out.jsonl W3_stop_hook_response_exit2=1 W4_stop_hook_feedback=1 nB=0
+D1-0.out.jsonl W3_stop_hook_response_exit2=1 W4_stop_hook_feedback=0 nB=0
+D1-1.out.jsonl W3_stop_hook_response_exit2=1 W4_stop_hook_feedback=0 nB=0
+OK-0.out.jsonl W3_stop_hook_response_exit2=0 W4_stop_hook_feedback=0 nB=0
+OK-1.out.jsonl W3_stop_hook_response_exit2=0 W4_stop_hook_feedback=0 nB=0

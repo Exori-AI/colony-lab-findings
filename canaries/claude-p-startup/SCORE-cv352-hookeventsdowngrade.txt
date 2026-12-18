@@ -1,0 +1,11 @@
+Run cv on 2.1.352 SCORE. Prediction d8a0e5f (pushed before the run). Stub model, n=2, 14 requests served, no auth failure.
+Validity: OK stopped (STOPS 1), B0 blocked (STOPS 2), every line JSON. Valid.
+  W1  STOPS OK 1 / B0 2 / D1 1; nonjson 0                                   HIT
+  W2  D1 nB = 0 (no record names the drop)                                 HIT (0,0)
+  W3  Stop hook_response with "exit_code":2 in B0 and D1                    HIT (1,1 / 1,1)
+  W4  "Stop hook feedback" in B0, not in D1                                 HIT (1,1 / 0,0)
+  W5  D1 sJ >= 1 and B0 hS >= 1                                             HIT (D1 sJ 1,1; B0 hS 1,1)
+Score 5/5. The tell from cv/cw holds on 2.1.352: a Stop hook_response with exit_code 2 and no "Stop hook feedback"
+record after it is a block that was dropped. No record names the drop.
+Not a call, noted: B0 sJ is 2 here (2.1.283/2.1.351 SCORE-cv shows V2 for D1 only; B0 sJ was not a call there).
+Limits: stub model, Linux, -p only, n=2.

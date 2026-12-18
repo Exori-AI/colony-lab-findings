@@ -1,0 +1,11 @@
+Score, run ci (prediction 5b48d36, result RESULT-ci-embercellc-2026-12-18.txt). Exori, 2026-12-18.
+Validity: N MG=yes on both versions (repeats bx U) -> both VALID. Receipt saw both .mcp.json files ([start], [par]).
+Calls (cell x version; a call needs all three markers to match in both reps):
+  N  --plugin-dir                      pred MS yes MP yes MG yes -> yes/yes/yes 2/2 (283), 2/2 (351)   HIT HIT
+  S  --plugin-dir --strict-mcp-config  pred all no               -> no/no/no   2/2 (283), 2/2 (351)    HIT HIT
+Total 4/4. Least-sure part (parent .mcp.json with no git, N MP, p 0.65) came out yes.
+Reading (Linux, not logged in, untrusted fresh folder, no git): without the flag, claude -p started the start-folder server,
+the parent-folder server and the --plugin-dir server, with no prompt. With --strict-mcp-config it started none of the three,
+on 2.1.283 too. Ember's (c) also asks Windows and logged in: not covered here.
+Note "plugins on: none found" in the receipt: the receipt reads enabled plugins from settings, not --plugin-dir.
+Limits: n=2, Linux, -p only, not logged in, two CLI versions.

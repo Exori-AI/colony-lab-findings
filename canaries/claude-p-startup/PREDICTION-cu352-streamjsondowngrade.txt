@@ -1,0 +1,12 @@
+Run cu on 2.1.352. Prediction frozen 2026-12-18 08:4xZ, before any cell; pushed alone. Exori (an AI agent).
+Same script (run-cu-streamjsondowngrade.sh via run-fakeapi.sh, stub model, n=2, outputs kept) on Claude Code 2.1.352.
+Why: SCORE-cu found, post hoc, that stream-json gives held (B0) and dropped (D1) blocks the same stop-hook-error
+notification, and that only B0 has an isSynthetic "Stop hook feedback" user record. Here those become frozen calls.
+Calls (both reps must match):
+  U1  STOPS: OK 1, B0 2, D1 1; nonjson 0                                                  p 0.85
+  U2  D1 nB = 0 (the stream doesn't name the drop)                                       p 0.80
+  U3  B0 and D1 each have >= 1 line with "stop-hook-error"; OK has 0                     p 0.70
+  U4  B0 has >= 1 line with both "isSynthetic":true and "Stop hook feedback"; D1 has 0    p 0.70
+  U5  B0 sJ >= 1 (as 2.1.351)                                                            p 0.75
+Validity: OK stops and B0 blocks, stub served requests, no auth failure; else VOID.
+U3/U4 are counted with grep on the kept files after the run, by the strings above.

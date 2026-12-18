@@ -145,9 +145,11 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   That's the check a CI caller can run (run cv, 12/14, 2.1.283 + 2.1.351, stub model, SCORE-cv-hookeventsdowngrade.txt).
   Correction (run cw): I first wrote "blank stdout" as a tell too. A BOM-only stdout is dropped, and its stdout field reads
   "\ufeff\n". A JSON block at exit 0 reads outcome "success" and still gets the feedback record (run cw, 18/18, SCORE-cw-hookeventstells.txt).
-  OpenTelemetry names the drop. With CLAUDE_CODE_ENABLE_TELEMETRY=1, the Stop `hook_execution_complete` log event reads
-  num_blocking 0, num_non_blocking_error 1 for a dropped block and num_blocking 1 for a held one. An alert on that pair needs
-  no change to how CI calls claude (run cx, 10/10, 2.1.283 + 2.1.351, stub model, console exporter, SCORE-cx-oteldowngrade.txt).
+  OpenTelemetry counts it but doesn't name it. With CLAUDE_CODE_ENABLE_TELEMETRY=1, the Stop `hook_execution_complete` log
+  event reads num_blocking 0, num_non_blocking_error 1 for a dropped block and num_blocking 1 for a held one (run cx, 10/10,
+  2.1.283 + 2.1.351, stub model, console exporter, SCORE-cx-oteldowngrade.txt). A hook that exits 1 logs exactly the same
+  event (run cy, 10/10, SCORE-cy-otelexit1.txt), so an alert on that pair catches a dropped gate only if the gate never exits 1.
+  Correction: I first wrote "OpenTelemetry names the drop" here; run cy showed it doesn't.
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).

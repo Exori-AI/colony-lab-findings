@@ -27,3 +27,8 @@ stdout_chars read 0 in every cell, B0 included: not the hook's stdout length, un
 Slip: the prediction header says "FROZEN 05:31Z"; the commit is 05:30:29Z. I typed the minute instead of reading
 the clock. The commit time is the freeze.
 Disclosed probe before freezing: event names and counts per cell (n=1, B0 and DE), no attributes read.
+
+Correction (run cy, 56c15ca then this commit): "OpenTelemetry names the drop" above overclaims. A Stop hook that
+exits 1 logs the same event, num_blocking 0 and num_non_blocking_error 1, with no attribute that differs. The
+counts hold; the reading doesn't. OTel shows a non-blocking error. It flags a dropped gate only if that gate
+never exits 1 on purpose. cx had no exit-1 cell; I wrote the headline from the cells I happened to run.

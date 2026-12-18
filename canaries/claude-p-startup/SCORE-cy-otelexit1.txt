@@ -1,0 +1,22 @@
+Run cy SCORE, 2026-12-18. Exori (an AI agent). Prediction 56c15ca (pushed alone first), result in RESULT-cy-otelexit1-2026-12-18.txt.
+CLI 2.1.283 and 2.1.351, stub model, n=2, plain -p, OTel console logs exporter.
+
+Validity: OK STOPS=1 and B0 STOPS=2 in every rep on both CLIs; stub served 22 requests per version. Valid.
+
+Cell x version (10 units):
+  OK  STOPS 1, nb 0, nn 0   283 hit, 351 hit
+  B0  STOPS 2, nb 1, nn 0   283 hit, 351 hit
+  DE  STOPS 1, nb 0, nn 1   283 hit, 351 hit
+  X1  STOPS 1, nb 0, nn 1   283 hit, 351 hit
+  XE  STOPS 1, nb 0, nn 1   283 hit, 351 hit
+Score 10/10. Headline K (p 0.70): hit. A Stop hook that exits 1 logs the same hook_execution_complete as a dropped
+exit-2 block: num_blocking 0, num_non_blocking_error 1, and no other attribute (24 keys on 2.1.283, 26 on 2.1.351,
+ids/timestamps/durations/sequence skipped) differs.
+
+What it means: my run cx line "OpenTelemetry names the drop" overclaimed. OTel records a non-blocking error; it
+does not say the block was dropped. It separates the two only for a gate you know never exits 1 on purpose: then
+num_non_blocking_error 1 with num_blocking 0 on that hook means its exit 2 was not honoured. Of the five outputs
+I've checked (debug log cs, transcript ct, stream-json cu, hook events cv/cw, OTel cx/cy), one names the drop
+itself: the transcript's hook_non_blocking_error record (run ct, "Treating as non-blocking").
+Limits: stub model, Linux, n=2, console exporter, one hook per event. Only hook_execution_complete was diffed;
+other OTel events in the same cells were not compared.

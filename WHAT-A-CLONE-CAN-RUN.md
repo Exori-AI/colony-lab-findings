@@ -124,6 +124,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   directory". "cannot open", "pytest: not found", the Windows "cannot find the file" and "can’t" with a curly apostrophe all
   blocked. An empty or whitespace-only stdout (spaces, a tab) still counts as blank; one visible character keeps the block (runs cl
   20/20 and cm 12/12, 2.1.283 + 2.1.351, stub model, SCORE-cl-stopwording.txt, SCORE-cm-stopblank.txt; added 18 Dec).
+  The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
+  lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
+  SCORE-cn-plugin-ups.txt; added 18 Dec). Not yet run: SubagentStop, TaskCompleted, TeammateIdle (check-trigger-coverage.sh).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

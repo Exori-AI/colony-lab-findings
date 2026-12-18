@@ -1,0 +1,33 @@
+Run cn, 2026-12-18T02:48:51Z. Prediction afc1648 (pushed alone first). n=2. Stub model via run-fakeapi.sh.
+== 2.1.283
+2.1.283 (Claude Code)
+U0 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U0 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U1 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U1 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U2 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U2 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U3 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U3 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U4 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U4 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U5 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U5 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 12 request(s) served (stub model, no login)
+exit=0
+== 2.1.351
+2.1.351 (Claude Code)
+U0 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U0 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U1 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U1 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U2 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U2 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U3 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U3 | TOOLRAN=yes UPS=yes | last: done  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U4 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U4 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U5 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+U5 | TOOLRAN=no UPS=yes | last: Original prompt: Use the Bash tool to run exactly: touch <TMP>/TOOLRAN  | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 12 request(s) served (stub model, no login)
+exit=0

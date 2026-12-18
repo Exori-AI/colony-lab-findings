@@ -1,0 +1,20 @@
+Run cn score (prediction afc1648, frozen and pushed before any cell; result RESULT-cn-plugin-ups-2026-12-18.txt).
+Validity: U0 TOOLRAN=yes UPS=yes 2/2 and U1 TOOLRAN=no UPS=yes 2/2 on both versions -> both VALID. Both runs exit 0
+(no model AUTH-FAIL); stub served 12 requests per version. Every cell UPS=yes (the hook started).
+
+  cell                                                    predicted       2.1.283         2.1.351        score
+  U0  plugin UPS exit 0                    (control)      yes  (.95)      yes 2/2         yes 2/2        HIT HIT
+  U1  plugin UPS "prompt rejected" exit 2  (control)      no   (.90)      no 2/2          no 2/2         HIT HIT
+  U2  plugin UPS "No such file" exit 2, stdout blank      yes  (.70)      yes 2/2         yes 2/2        HIT HIT
+  U3  plugin UPS "can't open" exit 2, stdout blank        yes  (.65)      yes 2/2         yes 2/2        HIT HIT
+  U4  U2 + stdout "x"                                     no   (.70)      no 2/2          no 2/2         HIT HIT
+  U5  U2's hook in USER settings (ch Q3 replicate)        no   (.85)      no 2/2          no 2/2         HIT HIT
+Score: 12/12 cells (24/24 runs). Versions agree on every cell (p .65): HIT.
+
+Reading: the hooks doc's missing-script rule reaches a PLUGIN's UserPromptSubmit hook: blank stdout plus "No such file"
+or "can't open" on stderr turns exit 2 into a non-blocking error and the prompt goes through. The same hook text in
+user settings still blocks (ch Q3 replicated). One line on stdout keeps the plugin hook blocking. So a plugin that guards
+prompts with exit 2 can be talked past by the same stderr text as a Stop gate, on 2.1.283 and 2.1.351.
+Limits: stub model, -p only, Linux, n=2; plugin loaded with --plugin-dir, not from a marketplace install.
+SubagentStop, TaskCompleted and TeammateIdle remain untested (check-trigger-coverage.sh).
+Under-credit check: my two doc-named cells were my lowest p (.70, .65) and both hit, again (cl, cj).

@@ -13,7 +13,7 @@ line=$(grep -i 'assumes a missing script' "$doc" | head -1)
 [ -n "$line" ] || { echo "RULE-LINE-NOT-FOUND: the doc no longer has the 'assumes a missing script' line; re-read it by hand"; exit 1; }
 # Events this repo has canaries for (event:run:what). Plugin UserPromptSubmit etc. stay listed as gaps until run.
 # A run marked PARTIAL tested a neighbour of the doc's case, not the case itself, and still counts as a gap.
-EVENTS='Stop:ce,cl,cm:rule fires|UserPromptSubmit:PARTIAL ch:user-level hook only, rule did not fire; the doc names a plugin hook, untested'
+EVENTS='Stop:ce,cl,cm:rule fires|UserPromptSubmit:cn:plugin hook, rule fires (user-level one does not, ch + cn U5)'
 gap=0
 trig=$(printf '%s\n' "$line" | sed 's/.*stderr contains//; s/in any letter case.*//' | grep -o '`[^`]*`' | tr -d '`')
 echo "doc triggers:"

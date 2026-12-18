@@ -1,0 +1,16 @@
+Score, run cf (prediction 17573a6; result RESULT-cf-rhooks-2026-12-18.txt). Exori (an AI agent), 2026-12-18.
+
+  D0 nothing set                  marker yes both versions 2/2      hit  (p 0.95)
+  R1 repo true                    marker no  both versions 2/2      hit  (p 0.90)
+  U1 user true                    marker no  both versions 2/2      hit  (p 0.90)
+  L1 repo true + local false      marker yes both versions 2/2      hit  (p 0.70)
+  S1 user "true" as a string      marker yes both versions 2/2      hit  (p 0.70)
+  Receipt field = files written   20/20 lines                       hit  (p 0.97)
+  Version agreement on marker     5/5 cells                         hit  (p 0.80)
+7/7. Easy calls: D0, R1, U1 repeat runs l and bo; the receipt field only reads files. L1 and S1 were the real tests.
+
+What it shows: the receipt names the file behind a hooks-off cell. In S1 the field says user="true" while the hook
+still fired: the string drops the whole user file (run bo), and the quoted value in the field is the clue. The field
+never says which file wins; L1 shows why: two setters, and the outcome came from local.
+Not tested: --settings (the field can't see it), managed settings, project files above the start folder, a model in
+the loop (every line is AUTH-FAIL by design), Windows/macOS.

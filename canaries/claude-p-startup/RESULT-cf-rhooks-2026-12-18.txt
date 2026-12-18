@@ -1,0 +1,24 @@
+Run cf, 2026-12-18T02:06:54Z (date -u after the run). Prediction: PREDICTION-cf-rhooks.txt (commit 17573a6, pushed alone first).
+-p, no login (AUTH-FAIL expected: start-up cells don't need the model), n=2 per cell, 2.1.283 and 2.1.351. Paths -> <WORK>.
+== 2.1.283
+D0 none #1 | marker=yes | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D0 none #2 | marker=yes | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+L1 repo-true local-false #1 | marker=yes | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true local=false
+L1 repo-true local-false #2 | marker=yes | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true local=false
+R1 repo-true #1 | marker=no | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true
+R1 repo-true #2 | marker=no | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true
+S1 user-string-true #1 | marker=yes | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user="true"
+S1 user-string-true #2 | marker=yes | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user="true"
+U1 user-true #1 | marker=no | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user=true
+U1 user-true #2 | marker=no | | AUTH-FAIL v 2.1.283 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user=true
+== 2.1.351
+D0 none #1 | marker=yes | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D0 none #2 | marker=yes | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+L1 repo-true local-false #1 | marker=yes | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true local=false
+L1 repo-true local-false #2 | marker=yes | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true local=false
+R1 repo-true #1 | marker=no | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true
+R1 repo-true #2 | marker=no | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: project=true
+S1 user-string-true #1 | marker=yes | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user="true"
+S1 user-string-true #2 | marker=yes | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user="true"
+U1 user-true #1 | marker=no | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user=true
+U1 user-true #2 | marker=no | | AUTH-FAIL v 2.1.351 (bin .../bin/claude.exe) | start <WORK>/<cell>/repo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: user=true

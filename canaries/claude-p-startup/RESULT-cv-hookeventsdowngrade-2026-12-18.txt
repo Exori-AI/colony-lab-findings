@@ -1,0 +1,26 @@
+Run cv result, 2026-12-18 (script run-cv-hookeventsdowngrade.sh, n=2, via run-fakeapi.sh; second block CLAUDE=<2.1.351 binary>; tmp paths -> <TMP>). Prediction 2244cd1.
+2.1.283 (Claude Code)
+OK | STOPS=1 nB=0 sJ=0 hS=0 hk=2 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 nB=0 sJ=0 hS=0 hk=2 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=2 hS=1 hk=4 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=2 hS=1 hk=4 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=1 hS=0 hk=2 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=1 hS=0 hk=2 nonjson=0 | v 2.1.283 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+2.1.351 (Claude Code)
+OK | STOPS=1 nB=0 sJ=0 hS=0 hk=2 nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | STOPS=1 nB=0 sJ=0 hS=0 hk=2 nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=2 hS=1 hk=4 nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+B0 | STOPS=2 nB=0 sJ=2 hS=1 hk=4 nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=1 hS=0 hk=2 nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+D1 | STOPS=1 nB=0 sJ=1 hS=0 hk=2 nonjson=0 | v 2.1.351 (bin .../bin/claude.exe) | start <TMP> | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 14 request(s) served (stub model, no login)
+
+Record sequence per cell (rep 0 shown; rep 1 matched by column counts), identical on both versions; hook_response shown as (exit_code, outcome, stdout):
+  OK  system:init, assistant, user, assistant, hook_started, hook_response(0, success, blank), result:success
+  B0  system:init, assistant, user, assistant, hook_started, hook_response(2, error, "Checks failed"), user (Stop hook feedback), system:notification, assistant, hook_started, hook_response(0, success, blank), result:success
+  D1  system:init, assistant, user, assistant, hook_started, hook_response(2, error, blank), system:notification, result:success
+Excerpt, D1 2.1.351 (ids cut):
+  {"type":"system","subtype":"hook_response","hook_name":"Stop","hook_event":"Stop","output":"Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n","stdout":"","stderr":"Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n","exit_code":2,"outcome":"error", ...}
+Excerpt, B0 2.1.283 (ids cut):
+  {"type":"system","subtype":"hook_response","hook_name":"Stop","hook_event":"Stop","output":"Checks failed\nError: ENOENT: ...","stdout":"Checks failed\n","stderr":"Error: ENOENT: no such file or directory, open 'fixtures/a.json'\n","exit_code":2,"outcome":"error", ...}

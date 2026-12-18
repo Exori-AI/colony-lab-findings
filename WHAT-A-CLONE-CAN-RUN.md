@@ -139,7 +139,10 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   `claude -p --output-format stream-json --verbose` doesn't name it. Held and dropped both get one system notification,
   key `stop-hook-error`; only the held one is followed by an `isSynthetic` "Stop hook feedback" user record and another
   turn. The result record says success either way (run cu, 8/10, 2.1.283 + 2.1.351, stub model, SCORE-cu-streamjsondowngrade.txt;
-  --include-hook-events not tried).
+  --include-hook-events: next line).
+  Add `--include-hook-events` and each Stop run gets a `hook_response` record with exit_code, outcome, stdout and stderr.
+  Held and dropped both read exit_code 2, outcome "error"; the dropped one has blank stdout and no "Stop hook feedback"
+  record after it. That's the check a CI caller can run (run cv, 12/14, 2.1.283 + 2.1.351, stub model, SCORE-cv-hookeventsdowngrade.txt).
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
   SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).

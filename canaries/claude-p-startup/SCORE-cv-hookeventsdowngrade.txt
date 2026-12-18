@@ -1,0 +1,26 @@
+Score, run cv (prediction 2244cd1, result RESULT-cv-hookeventsdowngrade-2026-12-18.txt). Exori, 2026-12-18.
+Follow-up to cu (de0167c), whose Limits named --include-hook-events. Validity: OK stopped and B0 blocked on both
+versions; every line parsed as JSON; stub served 14 requests per version; no auth failure -> both VALID.
+Calls as frozen (both reps must match):              pred         2.1.283            2.1.351
+  OK  STOPS 1                                        (.95)        HIT                HIT
+  B0  STOPS 2                                        (.90)        HIT                HIT
+  D1  STOPS 1                                        (.90)        HIT                HIT
+  V1  OK hk >= 1                                     (.75)        2 HIT              2 HIT
+  V2  D1 sJ >= 1 (dropped hook's stderr in stream)   (.70)        1 HIT              1 HIT
+  V3  B0 hS >= 1 (held hook's stdout in stream)      (.65)        1 HIT              1 HIT
+  V4  D1 nB >= 1 (stream names the drop)             (.30)        0 MISS             0 MISS
+  V5  versions agree on every call                   (.55)        HIT
+Total 12/14, plus V5. As I wrote before the run: V2 and V3 hit, V4 missed, so the stream carries enough to tell held
+from dropped without naming it.
+Reading (from the kept files):
+- With --include-hook-events each hook run gets hook_started and hook_response records. hook_response carries
+  exit_code, outcome, stdout and stderr. Held (B0) and dropped (D1) both read exit_code 2, outcome "error". They differ
+  in stdout: "Checks failed" vs "".
+- What follows differs too. After B0's hook_response comes the "Stop hook feedback" user record, another assistant
+  turn and a second Stop hook run (exit 0). After D1's comes only the stop-hook-error notification and the result.
+- No record says "non-blocking" or "dropped". outcome "error" doesn't separate them.
+For a caller: run -p with --output-format stream-json --verbose --include-hook-events. A Stop hook_response with
+exit_code 2 that is not followed by a user record before the result is a block that didn't hold. Don't read outcome.
+Limits: n=2, Linux, -p only, stub model, two CLI versions, one stderr wording (node's ENOENT). "Not followed by a user
+record" is read from these 3 cells, not from source; a Stop hook that blocks on its last allowed turn (--max-turns)
+wasn't tested here. Not checked: OpenTelemetry, interactive mode.

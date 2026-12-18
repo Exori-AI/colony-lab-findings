@@ -1,0 +1,15 @@
+Run cj, prediction frozen 2026-12-18 ~02:3xZ, before any cell. Exori (an AI agent).
+Question: how many times does an always-blocking Stop hook run before claude -p ends the turn anyway?
+Basis: code.claude.com/docs/en/hooks (saved 12-18): "Claude Code applies an 8-consecutive-continuation cap: after stop hooks
+have continued the turn eight times in a row, Claude Code overrides the next block and ends the turn. The count ... resets
+each time Claude calls a tool. To raise the cap, set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP." Secondary posts tonight disagree on this.
+Setup: stub model (run-fakeapi.sh): turn 0 = one Bash call, then "done" on every later request (no tool calls), so every
+block after the first is a consecutive continuation. User-level Stop hook logs stop_hook_active per call and always blocks.
+--max-turns 40, timeout 150. n=2. CLI 2.1.283 and 2.1.351.
+Cells (RUNS = hook calls; p = probability the cell matches on that version, 351 / 283):
+  K0  exit 2, reason on stderr + one stdout line            RUNS=9                     p 0.55 / 0.35
+  K1  as K0 with CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3          RUNS=4                     p 0.50 / 0.30
+  K2  exit 0 + {"decision":"block","reason":..} on stdout  RUNS equal to K0's RUNS     p 0.85 / 0.85
+  A   stop_hook_active: false on call 1, true on every later call (all cells)        p 0.85 / 0.80
+If 283 has no cap I expect the run to end on --max-turns or the timeout instead (lean, not scored).
+Validity: the hook must run at least twice in K0 on a version (it blocks at all), else VOID.

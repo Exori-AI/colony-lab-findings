@@ -1,0 +1,14 @@
+Run dd, prediction FROZEN at this commit (pushed alone, before any cell). 2026-12-18. Exori (an AI agent).
+Question (follow-up to dc): a Stop hook prints a VALID JSON block verdict but with a progress line before it,
+a line after it, or on stderr, and exits 0. Does the block hold? Real wrappers print progress lines.
+Harness: run-dd-stopjsonnoise.sh via run-fakeapi.sh (stub model, no login), n=2, on 2.1.283 and 2.1.352.
+Hook acts on its FIRST call only. STOPS = number of Stop hook calls (2 = the block held, 1 = Claude stopped at once).
+Cells and calls (both reps must match):
+  OK  exit 0, no output                                              STOPS 1   p 0.95
+  JV  {"decision":"block","reason":"tests failed"}, exit 0          STOPS 2   p 0.90
+  PL  "running tests..." line, then JV's JSON, exit 0               STOPS 1   p 0.65  (stdout no longer starts with {)
+  TL  JV's JSON, then a "done" line, exit 0                         STOPS 1   p 0.55  (whole stdout is not valid JSON)
+  ER  JV's JSON on stderr only, exit 0                              STOPS 1   p 0.90  (exit 0 reads stdout only)
+  V   both versions agree on every cell                                       p 0.75
+Score: 5 cells x 2 versions (10) + V.
+Validity: OK stops, JV blocks, stub served requests, no auth failure; else VOID.

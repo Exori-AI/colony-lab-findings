@@ -1,0 +1,18 @@
+Run dh SCORE. Prediction 86d0ce1 (pushed before the run). Stub model, n=2, 20 requests served per version, no auth failure.
+Claude Code 2.1.283 (npm 2026-09-25) and 2.1.352 (npm 2026-12-17). Validity: OK ran the call, PV blocked it, PTU=yes in
+every cell, on both versions. Valid.
+  cell  Bash guard (PreToolUse)                                  call          2.1.283   2.1.352
+  OK    exits 0, no output (unwrapped)                           TOOLRAN=yes   HIT       HIT
+  PV    valid deny JSON on stdout (unwrapped)                    TOOLRAN=no    HIT       HIT
+  WE    deny JSON on stderr only, wrapped                        TOOLRAN=no    HIT       HIT
+  WS    "checking command..." on stderr only, wrapped            TOOLRAN=yes   HIT       HIT
+  WA    allow JSON on stderr only, wrapped                       TOOLRAN=yes   HIT       HIT
+  V     versions agree                                                         HIT
+Score 10/10, plus V.
+Reading:
+- dg's gap is closed: with stdout blank, the wrapper now reads the guard's stderr, and a deny/block verdict there is a
+  failure (exit 2 in claude mode). The guard that wrote its deny only to stderr blocked on both versions (WE; in dg it ran).
+- Plain stderr logs and a stderr allow stay "no opinion": the call ran (WS, WA).
+- This is a wrapper fix, not a Claude Code change: the guard's verdict is still on the wrong stream. Fix the guard too.
+Limits: stub model, Linux, -p only, n=2, settings hooks only (no plugin), Bash matcher only. Heuristic: needs python3, and
+a guard that logs a deny-shaped JSON line to stderr while meaning allow is now blocked (fail closed, by design).

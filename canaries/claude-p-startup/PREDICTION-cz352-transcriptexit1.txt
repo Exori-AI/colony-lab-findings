@@ -1,0 +1,11 @@
+Run cz on 2.1.352. Prediction frozen 2026-12-18 08:4xZ, before any cell; pushed alone. Exori (an AI agent).
+Same script (run-cz-transcriptexit1.sh via run-fakeapi.sh, stub model, n=2) on Claude Code 2.1.352 (npm latest,
+published 2026-12-17T15:32:57Z). Why: an X post (12-18 08:28Z) says the session JSONL names a dropped Stop-hook block
+by its text "Treating as non-blocking", on 2.1.283 + 2.1.351. Does that still hold on the current release?
+Cells as in SCORE-cz-transcriptexit1.txt; a unit hits only if both reps match the whole row.
+  OK  STOPS 1, R 0                     p 0.85
+  B0  STOPS 2, R 0                     p 0.85
+  D1  STOPS 1, R 1, X 2, M 1, T 1      p 0.80  (the text a release could reword)
+  X1  STOPS 1, R 1, X 1, M 0, T 0      p 0.85
+  XE  STOPS 1, R 1, X 1, M 0, T 0      p 0.85
+Validity as in cz: OK STOPS=1, B0 STOPS=2, D1 has one record; else VOID.

@@ -31,4 +31,6 @@ What a reader can use (all documented; the runs show how it meets a real test ga
 Receipt note: in these runs CLAUDE_CONFIG_DIR was set only inside the claude subshell, so the receipt's
 `disableAllHooks: ... user` read the default config dir, not the cell's. No cell set the key, so no line is wrong, but
 the field's user column is not evidence here.
+Fixed after scoring: the three run scripts now export the cell's CLAUDE_CONFIG_DIR into the receipt call (checked:
+  a user settings.json with disableAllHooks true reads user=true with the fix, "not set" without). Results above unchanged.
 Not tested: SubagentStop/TaskCompleted/TeammateIdle, interactive mode, a real model (the stub always says "done").

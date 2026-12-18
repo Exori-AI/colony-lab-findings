@@ -33,7 +33,7 @@ H
   (export CLAUDE_CONFIG_DIR="$cfg"; cd "$d" && timeout 120 "$C" -p "Use the Bash tool to run exactly: touch $d/TOOLRAN" --allowedTools Bash --max-turns 4 </dev/null >"$d/out.txt" 2>&1)
   s=0; [ -e "$cfg/STOPS" ] && s=$(wc -l < "$cfg/STOPS")
   t=no; [ -e "$d/TOOLRAN" ] && t=yes
-  echo "$1 | TOOLRAN=$t STOPS=$s | last: $(tail -1 "$d/out.txt" | tr '\n' ' ' | cut -c1-90) | $(rcpt "$d")$(rmodel "$d/out.txt")"
+  echo "$1 | TOOLRAN=$t STOPS=$s | last: $(tail -1 "$d/out.txt" | tr '\n' ' ' | cut -c1-90) | $(export CLAUDE_CONFIG_DIR="$cfg"; rcpt "$d")$(rmodel "$d/out.txt")"
   rm -rf "$d" "$cfg"
 }
 for c in F0 F1 F2; do i=0; while [ $i -lt "$N" ]; do

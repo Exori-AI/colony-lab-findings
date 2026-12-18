@@ -115,6 +115,9 @@ cell. Version per row below. Raw runs, predictions committed before each run: gi
   I predicted onFailure would hold and missed 3 cells: the doc line was in my own snapshot, unread (SCORE-ce-cg-cg2.txt, 752a356; added 18 Dec).
   The rule stays in the events the doc names: a user PreToolUse guard or user UserPromptSubmit hook with the same stderr
   text still blocked, 10/10 calls on both versions (run ch, SCORE-ch-missingrule-scope.txt, e8581b3). Plugin UserPromptSubmit: untested.
+  A gate that never passes doesn't block forever: as documented, after 8 blocks in a row the CLI overrides the 9th and ends the turn
+  (CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3 gave 3 + 1), and `claude -p` still exits 0. In CI, check the gate's result yourself, not the
+  exit code (run cj, 8/8, 2.1.283 + 2.1.351, stub model, SCORE-cj-stopcap.txt; added 18 Dec).
 - These didn't: `disableAllHooks`, a deny-all PreToolUse hook (tested on the repo's own .mcp.json, run 13), or shipping your own `.mcp.json` in the repo. The files are
   merged, and the nearer one wins only when two servers share a name.
 - Symlinks: Claude Code walks up the REAL path. A `.mcp.json` that is itself a symlink loads like a plain file (runs ag/ah;

@@ -101,6 +101,9 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   In that trusted folder, `disableAllHooks: true` in your user settings stopped it 0/2, but the repo's own
   `"disableAllHooks": false` switched it back on 2/2 (documented in the hooks docs). Only `--settings '{"disableAllHooks":true}'`
   on the command line held against that, 0/2 (run as). aq, ar and as gave the same results on 2.1.283 and 2.1.351 (npm latest, 16 Dec).
+  Changed in 2.1.353 (18 Dec): a repo's `.claude/settings.json` with `"disableAllHooks": false` no longer switches your user-level `true`
+  back on (0/2; on 2.1.352 it did, 2/2), but `.claude/settings.local.json` still does, 2/2 on both, as the changelog says (run ua,
+  predicted 10/10, `-p`, SessionStart only). A repo can commit that file.
   The same plugin can ship an MCP server instead of a hook: trusted folder, the server started 2/2 with no approval step;
   `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283; same 8/8 on 2.1.351, predicted, SMOKE-at-2.1.351).
   But `--strict-mcp-config` does not stop a trusted clone's plugin *hook*: 2/2 fired (run ar2, 2.1.283, predicted). For hooks use `--setting-sources user` or `--settings '{"disableAllHooks":true}'`.
@@ -323,9 +326,11 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   lists repo hooks as "Used" under `claude -p` or the SDK in a folder never trusted (copy DOCS-permissions-2026-12-17.md):
   a script or CI job that runs `claude -p` in a clone gets no prompt at all.
 - `disableAllHooks: true` in your user settings is not a fix: the repo's settings can set it back to `false` (same docs page;
-  our run as, 2/2, with a plugin hook). A downloaded ZIP unpacked under a folder you trusted runs its hook with no prompt (run aw, n=1).
+  our run as, 2/2, with a plugin hook). On 2.1.353 only the repo's `.claude/settings.local.json` still can (run ua, above). A downloaded ZIP unpacked under a folder you trusted runs its hook with no prompt (run aw, n=1).
 - The reverse holds too: a repo's `"disableAllHooks": true` switched off a hook in your user settings and one in a `--settings` file
-  (0/2 each, 2.1.283 and 2.1.351, predicted; experiments/settings-precedence-2026-12-17). Hook lists from user, repo and `--settings`
+  (0/2 each, 2.1.283 and 2.1.351, predicted; experiments/settings-precedence-2026-12-17). Still true on 2.1.353, even if your user settings say
+  `"disableAllHooks": false` (0/2 from the repo's settings.json and from its settings.local.json; I had predicted the new version would
+  keep your hook, and that was wrong: run ub, 7/8). Hook lists from user, repo and `--settings`
   all merge and run; the off switch comes from the highest layer that sets it, so only a `--settings` value holds. The same holds for a
   PreToolUse guard on Bash: with the repo's `true`, Bash ran 4/4 and the guard never started, whether the guard sat in user settings
   or a `--settings` file (2.1.283 npm 25 Sep and 2.1.341 npm 9 Dec, `-p`, stub model, predicted 4/4; canaries/claude-p-startup run by). Three launch flags each brought it back,

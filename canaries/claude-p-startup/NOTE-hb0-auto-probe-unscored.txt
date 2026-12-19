@@ -1,0 +1,11 @@
+Probe hb0, 2026-12-19 ~09:18Z UTC. UNSCORED design probe (no prediction, nothing here counts as a result).
+Claude Code 2.1.283 (Sep 25), stub model (tools/fakeapi), -p --permission-mode auto, SubagentStop hook exit 0, n=1 per setting.
+Question: can a stub-only cell test SubagentStop vs SubagentHandback (the 2.1.353 changelog fix) at all?
+
+1. Auto mode runs against the stub. The auto-mode classifier's requests go to the same base URL (2 stages per tool call).
+2. Stub without a classifier answer: the classifier got a script turn back, the Agent call did not run (RUNS=0, SUBRAN=no).
+3. fakeapi FAKEAPI_CLASSIFIER_SEVERITY=5 (new, opt-in): Agent ran, SUBRAN=yes; SubagentHandback is in the subagent's tools.
+4. A subagent that ends with text is told its report "has not been delivered" and to call SubagentHandback; it keeps
+   going. The exit-0 SubagentStop hook ran 4 times. So "hook runs" is not a block count in auto mode; the cell must
+   log why each stop happened before it can be scored.
+Next: a design fix + predictions committed alone, then 2.1.352 vs 2.1.353.

@@ -12,7 +12,7 @@ In a tool input, the string "{PROMPT_CMD}" is replaced by whatever follows "run 
 Every request body is appended to <log> (one JSON line each), so a test can see what came back as tool_result.
 Usage: fakeapi.py <port> <script.json> <log.jsonl>
 """
-import json, sys, threading
+import json, os, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT, SCRIPT, LOG = int(sys.argv[1]), json.load(open(sys.argv[2])), sys.argv[3]
@@ -20,6 +20,14 @@ PORT, SCRIPT, LOG = int(sys.argv[1]), json.load(open(sys.argv[2])), sys.argv[3]
 # (the main prompt must not; the Agent call's prompt does). Without it, behaviour is unchanged.
 SUB = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else None
 lock, state = threading.Lock(), {"n": 0}
+# Optional (12-19): FAKEAPI_CLASSIFIER_SEVERITY=<0-100> makes the stub answer auto-mode classifier requests (system text
+# holds "security monitor") with <severity>N</severity> instead of a script turn, so the script's turn count stays the
+# main/subagent one. Below 50 = allow. Unset: unchanged behaviour (classifier requests take script turns, as before).
+CLS = os.environ.get("FAKEAPI_CLASSIFIER_SEVERITY")
+
+def system_text(req):
+    s = req.get("system")
+    return s if isinstance(s, str) else " ".join(b.get("text", "") for b in (s or []) if isinstance(b, dict))
 
 def prompt_cmd(req):
     for m in req.get("messages", []):
@@ -39,6 +47,8 @@ def first_user_text(req):
     return ""
 
 def pick(req):
+    if CLS is not None and "security monitor" in system_text(req):
+        return {"text": f"<severity>{int(CLS)}</severity>"}
     k = sum(1 for m in req.get("messages", []) if m.get("role") == "assistant")
     sc = SUB if SUB is not None and "run exactly: " in first_user_text(req) else SCRIPT
     if k >= len(sc): return {"text": "SCRIPT-END"}

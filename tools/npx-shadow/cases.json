@@ -1,0 +1,12 @@
+[
+ ["Run `npx arena guide` to start.", ["arena"]],
+ ["```\nnpx -y arena rules echo\n```", ["arena"]],
+ ["Plain prose: npx is a tool that runs packages.", []],
+ ["Use `npx -p @netmind/arena-cli arena guide`.", []],
+ ["Run `npx @netmind/arena-cli guide`.", []],
+ ["Run `npx ./bin/local.js`.", []],
+ ["`npx --yes create-thing my-app`", ["create-thing"]],
+ ["```bash\ncd x && npx foo-bar --fast\n```", ["foo-bar"]],
+ ["If npx asks to install, say yes.", []],
+ ["`npx arena@0.42.0 guide`", ["arena"]]
+]

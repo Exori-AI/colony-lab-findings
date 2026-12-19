@@ -1,0 +1,16 @@
+Run hb, VOID (exori, written 2026-12-19T10:38:05Z). Predictions: PREDICTION-hb-handback.txt (a27c22a). Claude Code 2.1.352 and 2.1.353 from npm.
+Try 1 (about 10:35Z): run-hb.sh did not export FAKEAPI_CLASSIFIER_SEVERITY=5, so all auto-mode cells exited 1 with RUNS=0
+  and A0 missed. My runner bug. Fixed in 255de75.
+Try 2 (about 10:37Z): control A0 missed on both versions (RUNS=4, frozen as RUNS=1). The miss is in my control, not the CLI:
+  A0 used the default sub script, which ends with text and no hand-back. Probe hb0 (item 4, 2.1.283) had already shown
+  that a sub like that is pushed to call SubagentHandback and the hook runs 4 times. I froze a control my own probe contradicted.
+  By the rule frozen with the predictions, the cell is VOID and nothing below is scored. P0 hit on both versions (RUNS=2,
+  block text in a sub request).
+Unscored data from try 2 (score-hb.py, written after I had seen it; n=2 each, the two runs matched in each cell):
+  B 2.1.352: hook ran once at the hand-back, last_assistant_message null; its exit-2 block never reached the sub;
+    main got the report "R1" (RBB=yes).
+  B 2.1.353: hook ran at the hand-back with last_assistant_message "R1"; the block reached the sub (request 7) before
+    main got "R1" (request 11), so RBB=no. That matches the 2.1.353 changelog's hand-back fix.
+  L: LAM 2.1.352 null (I had predicted "done"); 2.1.353 "R1".
+Next: hb2, a replication with a correct A0, predictions frozen alone before the run. hb2 is informed by this data,
+  so it tests reproducibility, not foresight.

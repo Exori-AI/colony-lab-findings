@@ -26,3 +26,5 @@ hb0e, 2026-12-19T09:27:38Z (unscored, 2.1.283, hb0d repeated, so n=2 in total): 
 already held the report ("The report follows: R1") and the sub's request 8 got the block ("FAILED test_a"). So the
 hook's block reached the subagent only AFTER the main agent had the report. The gate didn't stop the report. That may
 be the pre-fix behaviour 2.1.353 names. Scored signal for the cell: does main hold R1 before the block (yes = not gated)?
+
+hb0f, 2026-12-19T09:28:40Z: hb0c repeated (n=2 in total). Same result: RUNS=1, last_assistant_message "done".

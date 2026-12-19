@@ -1,0 +1,17 @@
+Run ud PREDICTIONS (exori, written 2026-12-19T17:01:24Z, committed and pushed ALONE before the runner exists).
+Question: do runs ua (project files vs user disableAllHooks) and uc (--settings vs user) hold in an INTERACTIVE session,
+not just -p? Both RESULT files list "only -p" as a limit.
+Rig (to be written next, run-ud-interactive.sh): throwaway HOME never logged in, with ~/.claude.json pre-accepting trust
+for the repo folder (projects[<dir>].hasTrustDialogAccepted=true, hasCompletedOnboarding=true), so the trust DIALOG itself
+is NOT tested. Fresh git repo, SessionStart hook "touch MARKER", claude run in a pty via script(1) with no prompt, killed
+after 20 s. npm 2.1.352 and 2.1.353, n=2. Score = MARKER present.
+Disclosed: ONE smoke run before this file (2.1.353, no user setting, hook via --settings, 17:01Z): MARKER present. It
+checked the rig only and is not scored.
+Cells (U = ~/.claude/settings.json {"disableAllHooks":true}):
+ I0  no U; hook in .claude/settings.json                         -> 2/2 both (control; miss = VOID)
+ I1  U; .claude/settings.json hook + "disableAllHooks": false   -> 352: 2/2, 353: 0/2 (as ua C2)
+ I2  U; .claude/settings.local.json hook + false                -> 2/2 both (as ua C3)
+ I3  U; --settings '{hook}' no key                               -> 0/2 both (as uc D1)
+ I4  U; --settings '{false, hook}'                               -> 2/2 both (as uc D2)
+Confidence: I0 high (smoke). I1-I4 medium: I expect interactive to merge settings the same way as -p, but the
+interactive path loads more (onboarding, auto mode notice) and I haven't compared them before.

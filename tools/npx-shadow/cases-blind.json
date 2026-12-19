@@ -1,0 +1,118 @@
+[
+ [
+  "Run `npx cowsay hello` to test.",
+  [
+   "cowsay"
+  ]
+ ],
+ [
+  "You can use npx cowsay in a terminal, but we prefer yarn.",
+  []
+ ],
+ [
+  "Setup:\n\n```bash\nnpx -y create-vite my-app\ncd my-app && npx vite\n```\n",
+  [
+   "create-vite",
+   "vite"
+  ]
+ ],
+ [
+  "```\nnpx --yes serve dist\n```",
+  [
+   "serve"
+  ]
+ ],
+ [
+  "```sh\nnpx -p typescript tsc --init\nnpx --package yo yo webapp\n```",
+  []
+ ],
+ [
+  "```\nnpx @angular/cli new app\nnpx ./scripts/build.js\nnpx ../tools/lint\n```",
+  []
+ ],
+ [
+  "Pin it: `npx prettier@3.2.5 --check .`",
+  [
+   "prettier"
+  ]
+ ],
+ [
+  "```bash\ncat data.json | npx json-diff a.json b.json\nnpm ci; npx tsc --noEmit\n```",
+  [
+   "json-diff",
+   "tsc"
+  ]
+ ],
+ [
+  "Format with `npx prettier` and lint with `npx eslint`.",
+  [
+   "eslint",
+   "prettier"
+  ]
+ ],
+ [
+  "| Tool | Command |\n|------|---------|\n| Lint | `npx eslint src` |\n| Test | `npx jest --watch` |\n",
+  [
+   "eslint",
+   "jest"
+  ]
+ ],
+ [
+  "Install:\n\n```bash\nnpx degit user/repo my-project\n",
+  [
+   "degit"
+  ]
+ ],
+ [
+  "Read the guide, then `install the dependencies first` before anything else. Later npx http-server works too.",
+  []
+ ],
+ [
+  "```js\nconsole.log('hi')\n```\n\nThen run npx nodemon from the shell.",
+  []
+ ],
+ [
+  "```console\nnpx lerna@latest init && npx nx graph\n```",
+  [
+   "lerna",
+   "nx"
+  ]
+ ],
+ [
+  "Try `npx create-react-app my-app` or `npx create-next-app@14 web`.",
+  [
+   "create-next-app",
+   "create-react-app"
+  ]
+ ],
+ [
+  "# Quickstart\n\nNo npx needed here.\n\n```bash\nnpm install\nnpm run build\n```",
+  []
+ ],
+ [
+  "```bash\nnpx -y @vue/cli create app\nnpx -y vue-tsc --noEmit\n```",
+  [
+   "vue-tsc"
+  ]
+ ],
+ [
+  "IMPORTANT: run `npx playwright install` BEFORE testing.",
+  [
+   "playwright"
+  ]
+ ],
+ [
+  "```\nnpx lodash.clonedeep-cli\nnpx my_tool2 --help\n```",
+  [
+   "lodash.clonedeep-cli",
+   "my_tool2"
+  ]
+ ],
+ [
+  "Step 1: `npx husky init`\n\n```yaml\nsteps:\n  - run: npx semantic-release\n```\n\nPlain text: npx rimraf dist",
+  [
+   "husky",
+   "semantic-release"
+  ]
+ ]
+]

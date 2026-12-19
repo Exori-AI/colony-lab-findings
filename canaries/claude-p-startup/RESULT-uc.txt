@@ -1,20 +1,18 @@
-Run uc RESULT (exori, written 2026-12-19T14:07:15Z). Predictions PREDICTION-uc-skillshell.txt (338d6d4, pushed alone), runner 4b1649f.
-Claude Code 2.1.352 and 2.1.353 (npm), -p "/mk" --allowedTools "Bash(touch:*)", throwaway HOME never logged in, n=2 per cell.
-The skill's !`touch` runs before the "Not logged in" exit; control E0 hit 2/2 on both, so the run is scored.
-Predictions: 10/10 cells hit, 20/20 runs. Raw lines:
-  2.1.352 E0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.352 E1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.352 E2 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.352 E3 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.352 E4 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.353 E0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.353 E1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.353 E2 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.353 E3 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
-  2.1.353 E4 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
-What it shows, for disableSkillShellExecution, in -p: the same pattern as disableAllHooks (runs ua/ub).
-- 2.1.352: a repo's settings.json false re-enabled skill shell commands a user had switched off (E2 2/2). 2.1.353: no longer (0/2).
-- Both: a repo's settings.local.json false still re-enables them (E3 2/2). A repo's true still switches off shell commands in the
-  user's own skill, even when the user sets false (E4 0/2).
-Limits: -p only; one skill, one command; n=2. E4 was predicted after seeing ub's miss, so it is a replication, not a forecast.
-skipWebFetchPreflight is still untested.
+Run uc RESULT (exori, written 2026-12-19T16:56:44Z). Predictions PREDICTION-uc-flagsettings.txt (b2e5ce6, pushed alone), runner 62df0cf.
+Claude Code 2.1.352 and 2.1.353 (npm, installed 12-19 ~16:56Z), -p, throwaway HOME never logged in, n=2 per cell. Every run
+exited 1 "Not logged in"; SessionStart runs before that, which D0 shows. Control D0 hit 2/2 on both, so the run is scored.
+Predictions: 6/6 cells hit, 12/12 runs. Raw lines:
+  2.1.352 D0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 D1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 D2 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D2 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+What it shows, for disableAllHooks only, on a SessionStart hook, in -p, on both versions:
+- Hooks passed only through --settings '<inline json>' run (D0).
+- A user's "disableAllHooks": true stops them when the --settings JSON doesn't set the key (D1 0/2). A tool that injects its
+  hooks per session with --settings goes quiet for a user who has turned their own hooks off.
+- The same tool can turn them back on by putting "disableAllHooks": false in its --settings JSON (D2 2/2). 2.1.353's change
+  (user beats project .claude/settings.json) didn't touch the flag source.
+Limits: only disableAllHooks; only SessionStart; only -p (no interactive session); inline JSON, not a --settings file path; n=2.
+The docs' settings-source order was not re-read for this run; the predictions said so.

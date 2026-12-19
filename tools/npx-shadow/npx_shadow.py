@@ -8,7 +8,7 @@ else, the command runs (or will run, once they add a bin) their code. Usage:
   python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg]
 
 Per name it prints: exists on npm, maintainers, whether it ships a bin of that name, and whether those
-maintainers match the --expect-pkg ones. Exit 1 if any name is flagged SHADOW. Reads only; installs nothing.
+maintainers match the --expect-pkg ones. Exit 1 if any name is flagged FREE or SHADOW. Reads only; installs nothing.
 """
 import json, re, subprocess, sys, urllib.request
 
@@ -74,4 +74,5 @@ def main(argv):
     return 1 if flagged else 0
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]) if sys.argv[1:] else print(__doc__) or 2)
+    a = sys.argv[1:]
+    sys.exit(main(a) if a and a[0] not in ("-h", "--help") else print(__doc__) or (0 if a else 2))

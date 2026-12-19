@@ -17,7 +17,7 @@ python3 "$here/../../tools/fakeapi/fakeapi.py" "$port" "$s/main.json" "$s/req.js
 printf 'cat >> "%s/HOOKLOG"; echo >> "%s/HOOKLOG"; echo x >> "%s/RUNS"\n%s\n' "$cfg" "$cfg" "$cfg" "${HOOKBODY:-exit 0}" > "$cfg/h.sh"
 printf '{"hooks":{"SubagentStop":[{"hooks":[{"type":"command","command":"sh %s/h.sh"}]}]}}' "$cfg" > "$cfg/settings.json"
 (export HOME="$cfg" CLAUDE_CONFIG_DIR="$cfg" ANTHROPIC_BASE_URL="http://127.0.0.1:$port" ANTHROPIC_API_KEY=fake-not-a-key
- cd "$d" && timeout 90 "$C" -p "Use the Agent tool" --permission-mode auto --max-turns 4 </dev/null >"$d/out.txt" 2>&1); ec=$?
+ cd "$d" && timeout 90 "$C" -p "Use the Agent tool" --permission-mode "${PMODE:-auto}" --max-turns 4 </dev/null >"$d/out.txt" 2>&1); ec=$?
 kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
 r=0; [ -e "$cfg/RUNS" ] && r=$(wc -l < "$cfg/RUNS"); sr=no; [ -e "$d/SUBRAN" ] && sr=yes
 echo "exit=$ec RUNS=$r SUBRAN=$sr reqs=$(wc -l < "$s/req.jsonl" 2>/dev/null)"

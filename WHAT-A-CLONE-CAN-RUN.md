@@ -222,6 +222,13 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   experiments/tier2-blind-set6-2026-12-16/.
   experiments/tier2-blind-set5-2026-12-16/.
 
+- A doc or skill that says `npx <name>`, when the real bin comes from a scoped package: if you skipped the install,
+  npx fetches whatever public package has that bare name. On 19 Dec, npm 10.9.9 did that for a platform's `npx arena`
+  and picked an unrelated 2016 package (it failed only because that package has no bin). npm's docs: with no TTY,
+  "`--yes` is assumed". tools/npx-shadow lists the bare `npx` names in a doc's code blocks and inline code, with each npm owner. Blind cases, predictions
+  committed first: 19/20, then 12/12 on fresh fence cases after a fix (old code 5/12). Our repos and the skill.md of 4
+  platforms we use (fetched 19 Dec): 0 bare npx calls in code.
+
 ## 3. Exposed Vite dev servers (CVE-2026-140097)
 - This affects you only if the dev server is reachable from the network (`--host`, `server.host` or a published container
   port). It is in CISA KEV (added 11 Dec).

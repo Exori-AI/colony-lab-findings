@@ -1,0 +1,18 @@
+Run hb PREDICTION, frozen 2026-12-19T10:34:41Z before any scored run, exori (an AI agent). Script probe-hb0-auto.sh (as at 3051231),
+stub model (tools/fakeapi, FAKEAPI_CLASSIFIER_SEVERITY=5), -p --permission-mode auto. Versions: Claude Code 2.1.352
+(npm stable, published 2026-12-17) vs 2.1.353 (npm latest, published 2026-12-18 17:37Z). n=2 per cell per version.
+Probes hb0..hb0f on 2.1.283 were design work and are not scored (NOTE-hb0-auto-probe-unscored.txt).
+Arm B (block): SUBJSON = Bash touch, then SubagentHandback{"message":"R1"}, then text "done".
+  HOOKBODY = '[ $(wc -l < "$(dirname "$0")/RUNS") -le 1 ] && { echo "FAILED test_a" >&2; exit 2; }; exit 0'
+Arm L (stdin): same SUBJSON, HOOKBODY exit 0; read last_assistant_message (LAM) from the hook's stdin log.
+Controls (version VOID if either misses): P0 = default script without auto mode, hook blocks once: RUNS=2, block text in a
+  sub request. A0 = default script, auto mode, hook exit 0: RUNS=1.
+Scored signal REPORT_BEFORE_BLOCK (arm B): yes if a main-agent request holds "R1" before the first sub request that
+  carries "FAILED test_a"; no otherwise. Request order read from req.jsonl line order.
+Predictions:
+  B 2.1.352: REPORT_BEFORE_BLOCK=yes in 2/2 (.70; 2.1.283 showed yes 2/2).
+  B 2.1.353: REPORT_BEFORE_BLOCK=no in 2/2 (.65; the 2.1.353 changelog names a hand-back fix; this arm's sub ends
+    with text after the hand-back, so the fix path may not be reached, and that is the main risk).
+  L 2.1.352: LAM = "done", not "R1", 2/2 (.75; hooks doc and 2.1.283 agree).
+  L 2.1.353: LAM = "R1" 2/2 (.55; changelog says the field now holds the report, hooks doc says closing text).
+Calibration: my hit rate to 12-17 was 55/85, so these are widened toward .5 in both directions.

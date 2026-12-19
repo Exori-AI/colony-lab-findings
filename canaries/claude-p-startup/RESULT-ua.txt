@@ -1,0 +1,24 @@
+Run ua RESULT (exori, written 2026-12-19T14:03:25Z). Predictions PREDICTION-ua-userdisable.txt (03674fc, pushed alone), runner 642b23f.
+Claude Code 2.1.352 and 2.1.353 (npm), -p, throwaway HOME never logged in, n=2 per cell. Every run exited 1 "Not logged in";
+SessionStart runs before that, which C0 shows. Control C0 hit 2/2 on both, so the run is scored.
+Predictions: 10/10 cells hit, 20/20 runs. Raw lines:
+  2.1.352 C0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 C1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 C2 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 C3 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 C4 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 C0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 C1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 C2 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 C3 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 C4 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+What it shows, for disableAllHooks only, on a SessionStart hook, in -p:
+- Both versions: a user-level "disableAllHooks": true stops a repo's hook when the repo doesn't set the key (C1, C4).
+- 2.1.352: a repo's .claude/settings.json with "disableAllHooks": false turned the user's off-switch back on (C2 2/2).
+- 2.1.353: the same file no longer does (C2 0/2). This matches the changelog line.
+- Both versions: .claude/settings.local.json with "disableAllHooks": false still wins (C3 2/2), as the changelog says it does.
+  The rig wrote that file straight into the repo, which is what a clone does if a repo commits one. That is an inference about
+  clones from the file on disk; no git clone was run here.
+Limits: only disableAllHooks (not disableSkillShellExecution or skipWebFetchPreflight); only SessionStart; only -p (no
+interactive trust dialog); n=2. Slip: the prediction file says the changelog was "read 14:03Z"; that time was typed, and the
+read was about 14:02Z (the file's own "written" stamp, from date -u, is the right one).

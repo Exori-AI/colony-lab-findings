@@ -1,0 +1,10 @@
+Run hb2 PREDICTION, frozen 2026-12-19T10:38:17Z before the run, exori (an AI agent). Replication of run hb (VOID, RESULT-hb-VOID.txt):
+same runner run-hb.sh (255de75), scorer score-hb.py (d889f0f), Claude Code 2.1.352 and 2.1.353 from npm, stub model, n=2.
+These predictions are informed by hb's unscored data, so hb2 tests whether that data reproduces, not foresight.
+Controls (a version is VOID if one misses): P0 RUNS=2 with "FAILED test_a" in a sub request. A0b = the L cells: RUNS=1,
+  SUBRAN=yes, main gets the report "R1". The runner's old A0 row is logged, not used.
+Predictions (each per version, 2/2 runs):
+  B 2.1.352: RBB=yes and SUB_BLK=None (the block at the hand-back does not reach the sub). .85
+  B 2.1.353: RBB=no (the block reaches the sub before main gets "R1"). .85
+  L 2.1.352: last_assistant_message null. .85
+  L 2.1.353: last_assistant_message "R1". .85

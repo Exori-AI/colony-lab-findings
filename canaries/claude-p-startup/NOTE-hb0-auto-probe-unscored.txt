@@ -15,3 +15,9 @@ hook exit 0, stdin logged. RUNS=1, SUBRAN=yes. The hook's stdin: SubagentStop, s
 last_assistant_message "done" (the closing text, not the report "R1"), as the hooks doc says, on 2.1.283.
 The 2.1.353 changelog says last_assistant_message "now holds that report"; the cell tests that on 2.1.352 vs 2.1.353.
 (The first hb0c tries failed on a shell quoting bug in the SUBJSON default, which the script now fixes; the stub never started.)
+
+hb0d, 2026-12-19T09:25:26Z (unscored, 2.1.283): same as hb0c, but the hook blocks once (exit 2 "FAILED test_a").
+RUNS=2, SUBRAN=yes. The subagent's next request carried "Stop hook feedback: ... FAILED test_a", so on 2.1.283 a
+block after a hand-back reached the subagent here. In this script the sub ends with text after the SubagentHandback
+call, and the hook fires on that text stop. So this cell may not reach the path the 2.1.353 fix names. The scored
+signal must also say whether the main agent already had the report "R1" before the block reached the sub.

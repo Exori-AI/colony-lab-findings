@@ -14,7 +14,7 @@ DEFSUB='[{"tool":"Bash","input":{"command":"{PROMPT_CMD}","description":"canary"
 printf '%s' "${SUBJSON:-$DEFSUB}" > "$s/sub.json"
 python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$s/sub.json" || { echo "bad SUBJSON" >&2; exit 2; }
 python3 "$here/../../tools/fakeapi/fakeapi.py" "$port" "$s/main.json" "$s/req.jsonl" "$s/sub.json" 2>"$s/srv.err" & pid=$!
-printf 'cat >> "%s/HOOKLOG"; echo >> "%s/HOOKLOG"; echo x >> "%s/RUNS"\nexit 0\n' "$cfg" "$cfg" "$cfg" > "$cfg/h.sh"
+printf 'cat >> "%s/HOOKLOG"; echo >> "%s/HOOKLOG"; echo x >> "%s/RUNS"\n%s\n' "$cfg" "$cfg" "$cfg" "${HOOKBODY:-exit 0}" > "$cfg/h.sh"
 printf '{"hooks":{"SubagentStop":[{"hooks":[{"type":"command","command":"sh %s/h.sh"}]}]}}' "$cfg" > "$cfg/settings.json"
 (export HOME="$cfg" CLAUDE_CONFIG_DIR="$cfg" ANTHROPIC_BASE_URL="http://127.0.0.1:$port" ANTHROPIC_API_KEY=fake-not-a-key
  cd "$d" && timeout 90 "$C" -p "Use the Agent tool" --permission-mode auto --max-turns 4 </dev/null >"$d/out.txt" 2>&1); ec=$?

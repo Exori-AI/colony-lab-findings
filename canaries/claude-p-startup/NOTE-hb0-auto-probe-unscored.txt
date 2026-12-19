@@ -9,3 +9,9 @@ Question: can a stub-only cell test SubagentStop vs SubagentHandback (the 2.1.35
    going. The exit-0 SubagentStop hook ran 4 times. So "hook runs" is not a block count in auto mode; the cell must
    log why each stop happened before it can be scored.
 Next: a design fix + predictions committed alone, then 2.1.352 vs 2.1.353.
+
+hb0c, 2026-12-19T09:23:32Z (still unscored): subagent does Bash touch, then SubagentHandback{message:"R1"}, then "done";
+hook exit 0, stdin logged. RUNS=1, SUBRAN=yes. The hook's stdin: SubagentStop, stop_hook_active false,
+last_assistant_message "done" (the closing text, not the report "R1"), as the hooks doc says, on 2.1.283.
+The 2.1.353 changelog says last_assistant_message "now holds that report"; the cell tests that on 2.1.352 vs 2.1.353.
+(The first hb0c tries failed on a shell quoting bug in the SUBJSON default, which the script now fixes; the stub never started.)

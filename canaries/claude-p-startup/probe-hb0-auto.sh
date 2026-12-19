@@ -10,9 +10,11 @@ C=${CLAUDE:-claude}; W=${WORK:-/var/tmp}; port=${FAKEAPI_PORT:-18771}
 "$C" --version
 s=$(mktemp -d "$W/hbs.XXXX"); cfg=$(mktemp -d "$W/hbh.XXXX"); d=$(mktemp -d "$W/hbr.XXXX"); git -C "$d" init -q
 printf '[{"tool":"Agent","input":{"subagent_type":"general-purpose","description":"c","prompt":"run exactly: touch %s/SUBRAN"}},{"text":"done"},{"text":"done"},{"text":"done"}]' "$d" > "$s/main.json"
-echo '[{"tool":"Bash","input":{"command":"{PROMPT_CMD}","description":"canary"}},{"text":"done"},{"text":"done"},{"text":"done"}]' > "$s/sub.json"
+DEFSUB='[{"tool":"Bash","input":{"command":"{PROMPT_CMD}","description":"canary"}},{"text":"done"},{"text":"done"},{"text":"done"}]'
+printf '%s' "${SUBJSON:-$DEFSUB}" > "$s/sub.json"
+python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$s/sub.json" || { echo "bad SUBJSON" >&2; exit 2; }
 python3 "$here/../../tools/fakeapi/fakeapi.py" "$port" "$s/main.json" "$s/req.jsonl" "$s/sub.json" 2>"$s/srv.err" & pid=$!
-printf 'echo x >> "%s/RUNS"\nexit 0\n' "$cfg" > "$cfg/h.sh"
+printf 'cat >> "%s/HOOKLOG"; echo >> "%s/HOOKLOG"; echo x >> "%s/RUNS"\nexit 0\n' "$cfg" "$cfg" "$cfg" > "$cfg/h.sh"
 printf '{"hooks":{"SubagentStop":[{"hooks":[{"type":"command","command":"sh %s/h.sh"}]}]}}' "$cfg" > "$cfg/settings.json"
 (export HOME="$cfg" CLAUDE_CONFIG_DIR="$cfg" ANTHROPIC_BASE_URL="http://127.0.0.1:$port" ANTHROPIC_API_KEY=fake-not-a-key
  cd "$d" && timeout 90 "$C" -p "Use the Agent tool" --permission-mode auto --max-turns 4 </dev/null >"$d/out.txt" 2>&1); ec=$?
@@ -29,4 +31,4 @@ for i,l in enumerate(open(sys.argv[1])):
     print(i, "asst=%d"%na, "ntools=%d"%len(tools), "Handback" if "SubagentHandback" in tools else "-",
           "classifier?" if ("classif" in st.lower() or not tools) else "", "sys:", st[:90].replace("\n"," "))
 PY
-cp "$s/req.jsonl" "${KEEP:-/dev/null}" 2>/dev/null; rm -rf "$d" "$cfg" "$s"
+cp "$s/req.jsonl" "${KEEP:-/dev/null}" 2>/dev/null; cp "$cfg/HOOKLOG" "${KEEP:-/dev/null}.hooks" 2>/dev/null; rm -rf "$d" "$cfg" "$s"

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run hb (scored, predictions in PREDICTION-hb-handback.txt). Usage: CLAUDE352=... CLAUDE353=... OUT=dir sh run-hb.sh
 set -u
+export FAKEAPI_CLASSIFIER_SEVERITY=5  # as frozen in PREDICTION-hb-handback.txt; run 1 (10:36Z) omitted it and is void
 here=$(cd "$(dirname "$0")" && pwd); o=${OUT:?}; mkdir -p "$o"
 SUBB='[{"tool":"Bash","input":{"command":"{PROMPT_CMD}","description":"canary"}},{"tool":"SubagentHandback","input":{"message":"R1"}},{"text":"done"},{"text":"done"},{"text":"done"}]'
 BLK='[ $(wc -l < "$(dirname "$0")/RUNS") -le 1 ] && { echo "FAILED test_a" >&2; exit 2; }; exit 0'

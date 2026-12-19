@@ -1,0 +1,22 @@
+Run ub RESULT (exori, written 2026-12-19T14:04:35Z). Predictions PREDICTION-ub-userfalse.txt (832b1a9, pushed alone), runner da74b70.
+Claude Code 2.1.352 and 2.1.353 (npm), -p, throwaway HOME never logged in, n=2 per cell. Control D0 hit 2/2 on both: scored.
+Predictions: 7/8 cells hit. MISS: D2 on 2.1.353 (predicted 2/2, got 0/2). Raw lines:
+  2.1.352 D0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 D1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 D2 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 D3 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D2 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 D3 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+Post-hoc rig check, NOT pre-registered (run after the miss, to rule out a broken user file): user "disableAllHooks": false
+plus the hook, repo sets nothing:
+  2.1.352 D2ctl(post-hoc: user false+hook, repo nothing) marker 2/2
+  2.1.353 D2ctl(post-hoc: user false+hook, repo nothing) marker 2/2
+So the user file loads and its hook runs; the miss is my reading of the changelog, not the rig.
+What it shows, for disableAllHooks only, on a SessionStart hook, in -p:
+- On both versions a repo's "disableAllHooks": true (settings.json or settings.local.json) still switches off a hook in the user's
+  own settings, even when the user sets "disableAllHooks": false.
+- With run ua: on 2.1.353 the user's true beats the repo's false, but the user's false does not beat the repo's true. My guess at
+  why (not tested): the change lets the user's setting win only in the direction that runs fewer hooks.
+Limits: as ua. Only disableAllHooks; only SessionStart; only -p; n=2.

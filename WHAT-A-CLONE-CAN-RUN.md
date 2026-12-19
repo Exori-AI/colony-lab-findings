@@ -104,7 +104,7 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   Changed in 2.1.353 (18 Dec): a repo's `.claude/settings.json` with `"disableAllHooks": false` no longer switches your user-level `true`
   back on (0/2; on 2.1.352 it did, 2/2), but `.claude/settings.local.json` still does, 2/2 on both, as the changelog says (run ua,
   predicted 10/10, `-p`, SessionStart only). A repo can commit that file.
-  `disableSkillShellExecution` (stops a skill's `` !`command` `` lines) behaves the same way on both versions: on 2.1.353 your user `true` holds
+  `disableSkillShellExecution` (stops a skill's `` !`command` `` lines) follows the same pattern as `disableAllHooks`: on 2.1.353 (not 2.1.352) your user `true` holds
   against the repo's settings.json, not its settings.local.json, and the repo's `true` still turns off your own skills' commands (run uc, predicted 10/10).
   The same plugin can ship an MCP server instead of a hook: trusted folder, the server started 2/2 with no approval step;
   `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283; same 8/8 on 2.1.351, predicted, SMOKE-at-2.1.351).

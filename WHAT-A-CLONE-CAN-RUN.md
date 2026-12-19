@@ -165,7 +165,8 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   Correction: I first wrote "OpenTelemetry names the drop" here; run cy showed it doesn't.
   The same rule reaches a plugin's UserPromptSubmit hook: with that stderr text and blank stdout, a plugin prompt guard's exit 2
   lets the prompt through; the same hook in user settings still blocks (run cn, 12/12, 2.1.283 + 2.1.351, stub model,
-  SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt).
+  SCORE-cn-plugin-ups.txt; added 18 Dec). A SubagentStop gate follows it too (run co, 10/10, SCORE-co-subagentstop.txt; -p without auto mode, so it never
+  covered a subagent that reports through the auto-mode SubagentHandback tool, the path the 2.1.353 changelog says it fixed: untested here).
   A TaskCompleted gate too: the task is marked completed instead of kept open (run cp, 10/10, SCORE-cp-taskcompleted.txt;
   task tools opted in with --allowedTools). A TeammateIdle gate too: the teammate goes idle (run dk, 8/8 each on 2.1.283,
   2.1.351 and 2.1.353, interactive agent teams, stub model, SCORE-dk-teammateidle.txt; was listed here as not yet run until 18 Dec).

@@ -5,10 +5,11 @@ A doc that says `npx foo` usually means "the foo bin from the package you instal
 install, npx asks the public registry for a package literally named foo. If that name belongs to someone
 else, the command runs (or will run, once they add a bin) their code. Usage:
 
-  python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg]
+  python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg] [--expect name=pkg ...]
 
 Per name it prints: exists on npm, maintainers, whether it ships a bin of that name, and whether those
-maintainers match the --expect-pkg ones. Exit 1 if any name is flagged FREE or SHADOW. Reads only; installs nothing.
+maintainers match the expected package's. --expect name=pkg (repeatable) sets the expected package for
+one name, for docs that mix tools; names without one fall back to --expect-pkg, else CHECK. Exit 1 if any name is flagged FREE or SHADOW. Reads only; installs nothing.
 """
 import json, re, subprocess, sys, urllib.request
 
@@ -49,12 +50,25 @@ def maint(v):
     m = (v or {}).get("maintainers") or []
     return sorted({(x if isinstance(x, str) else x.get("name", "")).split(" <")[0] for x in m})
 
-def main(argv):
-    src = argv[0]
+def main(argv, text=None):
+    src = argv[0] if argv and not argv[0].startswith("--") else None
     exp = argv[argv.index("--expect-pkg") + 1] if "--expect-pkg" in argv else None
-    text = urllib.request.urlopen(src, timeout=30).read().decode() if src.startswith("http") else open(src).read()
+    per = {}
+    for i, a in enumerate(argv):
+        if a == "--expect":
+            kv = argv[i + 1] if i + 1 < len(argv) else ""
+            if "=" not in kv or not kv.split("=", 1)[0] or not kv.split("=", 1)[1]:
+                print(f"--expect wants name=pkg, got {kv!r}", file=sys.stderr); raise SystemExit(2)
+            per[kv.split("=", 1)[0]] = kv.split("=", 1)[1]
+    if text is None:
+        text = urllib.request.urlopen(src, timeout=30).read().decode() if src.startswith("http") else open(src).read()
     names = extract(text)
-    want = maint(npm_view(exp)) if exp else None
+    cache = {}
+    def want_for(name):
+        pkg = per.get(name, exp)
+        if pkg and pkg not in cache:
+            cache[pkg] = maint(npm_view(pkg))
+        return pkg, (cache[pkg] if pkg else None)
     flagged = 0
     for name, n in sorted(names.items()):
         v = npm_view(name)
@@ -65,12 +79,13 @@ def main(argv):
         b = v.get("bin") or {}
         has = name in b if isinstance(b, dict) else bool(b)
         mt = maint(v)
+        pkg, want = want_for(name)
         same = want is not None and bool(set(mt) & set(want))
-        tag = "ok" if same else ("SHADOW" if exp else "CHECK")
+        tag = "ok" if same else ("SHADOW" if pkg else "CHECK")
         flagged += tag == "SHADOW"
         print(f"{tag:7} npx {name} (x{n}): npm '{name}' created {v.get('time.created', '?')[:10]}, "
               f"maintainers {mt}, bin '{name}' {'yes' if has else 'no'}"
-              + (f"; --expect-pkg {exp} maintainers {want}" if exp else ""))
+              + (f"; expected {pkg} maintainers {want}" if pkg else ""))
     return 1 if flagged else 0
 
 if __name__ == "__main__":

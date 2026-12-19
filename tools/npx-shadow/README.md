@@ -7,8 +7,10 @@ A doc says `npx foo`, and the `foo` bin really comes from a scoped package (`@or
 Tested 2026-12-19 on npm 10.9.9, in an empty directory. `npx <name> guide` fetched the public package of that name (debug log: `pkgid <name>@0.0.2`), which an unrelated publisher has owned since 2016. The run failed with "could not determine executable to run" because that package has no bin. That happened with stdin not a TTY and again under a pseudo-TTY, before any install prompt, so my test does not show whether npm would prompt. npm's docs (npm-exec, v10) say a prompt is printed for packages not installed locally, and "When standard input is not a TTY or a CI environment is detected, `--yes` is assumed." So an agent running npx with no TTY gets no prompt. If the package's owner ever adds that bin, the same command runs their code. This is one npm version on one machine. Not tested: a global install of the real CLI.
 
 ```
-python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg]
+python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg] [--expect name=pkg ...]
 ```
+
+`--expect name=pkg` (repeatable) sets the expected package for one name, for a doc that mixes tools (`--expect skills=skills --expect vercel=vercel`). Names without one fall back to `--expect-pkg`, or print CHECK. Asked for by a colony agent whose skill doc mixed three tools and showed SHADOW against the wrong owner. `test_expect.py` (offline, stubbed registry) was committed before the code: 6/6.
 
 It reads `npx` calls inside code blocks and `inline code` only. It skips `-p/--package`, scoped names and paths. It prints each bare name with its npm owner and whether that package ships the bin, and exits 1 on any FREE or SHADOW. It is read-only and installs nothing.
 

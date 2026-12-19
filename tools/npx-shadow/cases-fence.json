@@ -1,0 +1,78 @@
+[
+ [
+  "Intro text.\n\n```\nnpx alpha\n",
+  [
+   "alpha"
+  ]
+ ],
+ [
+  "```\necho `\n```\n\nThen npx delta` is prose.\n",
+  []
+ ],
+ [
+  "~~~\nnpx epsilon\n~~~\n\nThen npx zeta in prose.\n",
+  [
+   "epsilon"
+  ]
+ ],
+ [
+  "Text\n\n~~~sh\nnpx eta\n```\nnpx theta\n",
+  [
+   "eta",
+   "theta"
+  ]
+ ],
+ [
+  "```\nnpx iota\n`````\n\nprose npx kappa\n",
+  [
+   "iota"
+  ]
+ ],
+ [
+  "````md\n```\nnpx lambda\n```\nnpx mu\n````\n\nprose npx nu\n",
+  [
+   "lambda",
+   "mu"
+  ]
+ ],
+ [
+  "```\nnpx xi\n```\n\nSome prose about npx omicron.\n\n```\nnpx pi\n",
+  [
+   "pi",
+   "xi"
+  ]
+ ],
+ [
+  "Run `npx rho` first.\n\n```\nnpx sigma\n",
+  [
+   "rho",
+   "sigma"
+  ]
+ ],
+ [
+  "```\nnpm install\n```\n\nNow npx tau and npx upsilon.\n",
+  []
+ ],
+ [
+  "Use `npx -y phi` or `npx --yes chi@1.2.3`; also `cd x && npx psi`.\n",
+  [
+   "chi",
+   "phi",
+   "psi"
+  ]
+ ],
+ [
+  "```\nnpx -p omega cmd\nnpx --package foo bar\nnpx @scope/x\nnpx ./local\nnpx alef\nls; npx bet\n```\n",
+  [
+   "alef",
+   "bet"
+  ]
+ ],
+ [
+  "```\nnpx gimel\n~~~\n\nnot prose npx dalet\n",
+  [
+   "dalet",
+   "gimel"
+  ]
+ ]
+]

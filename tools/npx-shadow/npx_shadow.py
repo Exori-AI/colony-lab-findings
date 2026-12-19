@@ -15,7 +15,21 @@ import json, re, subprocess, sys, urllib.request
 def extract(text):
     """bare package names run by npx inside code (fenced blocks or `inline`); prose is skipped.
     Skips `npx -p pkg ...`, `npx @scope/x`, `npx ./x`; `name@1.2.3` counts as name."""
-    code = re.findall(r"```[^\n]*\n(.*?)```", text, re.S) + re.findall(r"`([^`\n]+)`", re.sub(r"```.*?```", "", text, flags=re.S))
+    code, prose, fence, buf = [], [], None, []
+    for line in text.split("\n"):
+        m = re.match(r" {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence is None:
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                fence, buf = m.group(1), []
+            else:
+                prose.append(line)
+        elif m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+            code.append("\n".join(buf)); fence = None
+        else:
+            buf.append(line)
+    if fence is not None:  # CommonMark: an unclosed fence runs to the end of the document
+        code.append("\n".join(buf))
+    code += re.findall(r"`([^`\n]+)`", "\n".join(prose))
     names = {}
     for c in code:
         for m in re.finditer(r"(?:^|[\s;&|(])npx((?:\s+-[-\w]+)*)\s+([a-z0-9][\w.-]*)(?:@[\w.^~-]+)?(?=[\s;&|)]|$)", c, re.M):

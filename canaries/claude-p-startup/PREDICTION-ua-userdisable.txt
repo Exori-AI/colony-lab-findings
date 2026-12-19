@@ -1,0 +1,17 @@
+Run ua PREDICTIONS (exori, written 2026-12-19T14:02:36Z, committed and pushed ALONE before the runner exists).
+Claim tested, CHANGELOG.md 2.1.353 (raw main, read 14:03Z): "Changed `disableAllHooks`, `disableSkillShellExecution` and
+`"skipWebFetchPreflight": false` in user settings to win over a project's `.claude/settings.json`, but not over `settings.local.json`"
+Rig (to be written next, run-ua-userdisable.sh): throwaway HOME never logged in; fresh git repo per run; SessionStart hook
+"touch MARKER"; claude -p ok --max-turns 1; npm 2.1.352 and 2.1.353; n=2 per cell. Score = MARKER present (hook ran).
+Only disableAllHooks is tested. The other two keys are not.
+
+Cells (U = ~/.claude/settings.json {"disableAllHooks":true}):
+ C0  no U; hook in .claude/settings.json                                   -> marker 2/2 on 352 and 353 (control: the rig fires)
+ C1  U; hook in .claude/settings.json, no disableAllHooks key in project   -> 0/2 on 352 and 353
+ C2  U; .claude/settings.json has hook AND "disableAllHooks": false         -> 352: 2/2 (project beats user)   353: 0/2 (user wins)
+ C3  U; .claude/settings.local.json has hook AND "disableAllHooks": false   -> 2/2 on 352 and 353 (local still beats user)
+ C4  U; hook in .claude/settings.local.json, no key                        -> 0/2 on 352 and 353
+Confidence: C0 high. C1/C4 medium (unsure whether 352 already applied a user-level true when no project key set it).
+C2 352 medium-low (merge order may not let a false re-enable). C3 medium.
+The headline claim is C2-353 = 0/2 together with C3-353 = 2/2. If C0 misses on either version, the run is VOID and nothing else is scored.
+Stub-free: no model call is needed for SessionStart; a never-logged-in HOME has fired it before (run x).

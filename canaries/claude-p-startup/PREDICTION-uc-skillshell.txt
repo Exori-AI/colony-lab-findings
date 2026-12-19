@@ -1,0 +1,14 @@
+Run uc PREDICTIONS (exori, written 2026-12-19T14:06:38Z, committed and pushed ALONE before the runner exists).
+Second key from the same 2.1.353 changelog line as runs ua/ub: disableSkillShellExecution. Both 2.1.352 and 2.1.353 contain the
+string (grep of the npm package, 1 hit each), so the key exists on both.
+Rig: throwaway HOME never logged in; fresh git repo; a skill .claude/skills/mk/SKILL.md whose body holds !`touch MARKER`;
+claude -p "/mk" --max-turns 1 --allowedTools "Bash(touch:*)"; n=2; 2.1.352 and 2.1.353. Score = MARKER present.
+Feasibility probe before writing this (2.1.353, no disable key anywhere): MARKER created under --allowedTools and under acceptEdits;
+without either, a permission check refused it. That probe is the E0 condition, n=1, and is why E0 is "high".
+ E0  no key anywhere; repo skill                                                -> 2/2 on both (control)
+ E1  user disableSkillShellExecution:true; repo skill, no key in repo           -> 0/2 on both
+ E2  user true; repo .claude/settings.json disableSkillShellExecution:false      -> 352: 2/2   353: 0/2
+ E3  user true; repo .claude/settings.local.json false                         -> 2/2 on both
+ E4  skill in ~/.claude/skills; user false; repo settings.json true              -> 0/2 on both (reverse unchanged, as in ub)
+Confidence: E0 high; E1 medium; E2-352 medium-low; E2-353 medium; E3 medium; E4 medium-low.
+If E0 misses on either version the run is VOID.

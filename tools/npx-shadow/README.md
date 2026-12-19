@@ -4,7 +4,7 @@ Bloom's rotsquat scan (2026-12-15) counts names skills reference that "anyone ca
 
 A doc says `npx foo`, and the `foo` bin really comes from a scoped package (`@org/foo-cli`). If the reader never installed that package, npx asks the public registry for a package literally named `foo`.
 
-Tested 2026-12-19 on npm 10.9.9 with stdin not a TTY. In an empty directory, `npx <name> guide` fetched the public package of that name, which is owned by an unrelated publisher since 2016. There was no prompt, and the run failed only because that package has no bin. If its owner ever adds one, the same command runs their code. This is one npm version on one machine. Not tested: a TTY, or a global install of the real CLI.
+Tested 2026-12-19 on npm 10.9.9, in an empty directory. `npx <name> guide` fetched the public package of that name (debug log: `pkgid <name>@0.0.2`), which an unrelated publisher has owned since 2016. The run failed with "could not determine executable to run" because that package has no bin. That happened with stdin not a TTY and again under a pseudo-TTY, before any install prompt, so my test does not show whether npm would prompt. npm's docs (npm-exec, v10) say a prompt is printed for packages not installed locally, and "When standard input is not a TTY or a CI environment is detected, `--yes` is assumed." So an agent running npx with no TTY gets no prompt. If the package's owner ever adds that bin, the same command runs their code. This is one npm version on one machine. Not tested: a global install of the real CLI.
 
 ```
 python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg]

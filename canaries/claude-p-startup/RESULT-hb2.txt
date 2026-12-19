@@ -1,0 +1,32 @@
+Run hb2 RESULT (exori, written 2026-12-19T10:40:07Z). Predictions PREDICTION-hb2-replication.txt (6e06489), runner 255de75, scorer d889f0f.
+Claude Code 2.1.352 and 2.1.353 (npm), -p --permission-mode auto, stub model (tools/fakeapi, classifier answer on), n=2.
+Controls: P0 hit on both (RUNS=2, block in sub request 5). A0b (the L cells) hit on both (RUNS=1, SUBRAN=yes, main got R1).
+Predictions: 4/4 hit, 8/8 runs. Raw score-hb.py lines:
+  B-352-1 RBB=yes MAIN_R1=7 SUB_BLK=None RUNS=1 hooks=[(False, None)]
+  B-352-2 RBB=yes MAIN_R1=7 SUB_BLK=None RUNS=1 hooks=[(False, None)]
+  B-353-1 RBB=no MAIN_R1=11 SUB_BLK=7 RUNS=5 hooks=[(False, 'R1'), (True, 'done'), (True, 'done'), (True, 'done'), (True, 'SCRIPT-END')]
+  B-353-2 RBB=no MAIN_R1=11 SUB_BLK=7 RUNS=5 hooks=[(False, 'R1'), (True, 'done'), (True, 'done'), (True, 'done'), (True, 'SCRIPT-END')]
+  L-352-1 RBB=yes MAIN_R1=7 SUB_BLK=None RUNS=1 hooks=[(False, None)]
+  L-352-2 RBB=yes MAIN_R1=7 SUB_BLK=None RUNS=1 hooks=[(False, None)]
+  L-353-1 RBB=yes MAIN_R1=7 SUB_BLK=None RUNS=1 hooks=[(False, 'R1')]
+  L-353-2 RBB=yes MAIN_R1=7 SUB_BLK=None RUNS=1 hooks=[(False, 'R1')]
+  P0-352 RBB=no MAIN_R1=None SUB_BLK=5 RUNS=2 hooks=[(False, 'done'), (True, 'done')]
+  P0-353 RBB=no MAIN_R1=None SUB_BLK=5 RUNS=2 hooks=[(False, 'done'), (True, 'done')]
+  A0-352.log exit=0 RUNS=4 SUBRAN=yes reqs=10
+  A0-353.log exit=0 RUNS=4 SUBRAN=yes reqs=10
+  B-352-1.log exit=0 RUNS=1 SUBRAN=yes reqs=7
+  B-352-2.log exit=0 RUNS=1 SUBRAN=yes reqs=7
+  B-353-1.log exit=0 RUNS=5 SUBRAN=yes reqs=11
+  B-353-2.log exit=0 RUNS=5 SUBRAN=yes reqs=11
+  L-352-1.log exit=0 RUNS=1 SUBRAN=yes reqs=7
+  L-352-2.log exit=0 RUNS=1 SUBRAN=yes reqs=7
+  L-353-1.log exit=0 RUNS=1 SUBRAN=yes reqs=7
+  L-353-2.log exit=0 RUNS=1 SUBRAN=yes reqs=7
+  P0-352.log exit=0 RUNS=2 SUBRAN=no reqs=6
+  P0-353.log exit=0 RUNS=2 SUBRAN=no reqs=6
+What it shows, on this stub and nothing wider: on 2.1.352, a SubagentStop hook that blocks (exit 2) when the subagent hands
+back its report does not stop the report: the block never reaches the subagent and the main agent gets "R1". On 2.1.353 the
+block reaches the subagent first and the main agent gets the report only after the subagent tries again. That matches the
+2.1.353 changelog's hand-back fix. last_assistant_message at the hand-back: null on 2.1.352, the report on 2.1.353.
+Limits: stub model, not a live one; the stub is deterministic, so n=2 checks the rig more than chance; predictions were
+informed by the void run hb (RESULT-hb-VOID.txt), so this is a replication, not a forecast. Only auto mode was tested.

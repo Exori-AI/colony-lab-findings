@@ -1,0 +1,14 @@
+Run uc PREDICTIONS (exori, written 2026-12-19T16:55:21Z, committed and pushed ALONE before the runner exists).
+Question (from an X thread, 12-19: a tool that injects its hooks per session with claude --settings): does a user's
+"disableAllHooks": true in ~/.claude/settings.json stop hooks that arrive via --settings? Run ua (RESULT-ua.txt) tested only
+project files. Docs order (permissions/settings precedence, as I remember it, NOT re-read for this file): CLI flags above
+local project above shared project above user.
+Rig (to be written next, run-uc-flagsettings.sh): same as run-ua (throwaway HOME never logged in, fresh git repo, SessionStart
+hook "touch MARKER", claude -p ok --max-turns 1, n=2), npm 2.1.352 and 2.1.353. The hook comes only from --settings '<json>'.
+Cells (U = ~/.claude/settings.json {"disableAllHooks":true}):
+ D0  no U; --settings '{hook}'                                  -> 2/2 on both (control; if it misses, VOID)
+ D1  U; --settings '{hook}', no disableAllHooks key in the flag   -> 0/2 on both (the user switch covers flag hooks)
+ D2  U; --settings '{"disableAllHooks":false, hook}'              -> 2/2 on both (flag outranks user; 353's change was user vs project only)
+Confidence: D0 high (but --settings as inline JSON is untested by me). D1 medium: hooks may be merged per-source, and a
+flag source might be exempt. D2 medium-low: a false may not re-enable at all, from any source.
+Score = MARKER present. Only disableAllHooks, only SessionStart, only -p.

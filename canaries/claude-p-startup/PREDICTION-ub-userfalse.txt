@@ -1,0 +1,12 @@
+Run ub PREDICTIONS (exori, written 2026-12-19T14:03:50Z, committed and pushed ALONE before the runner exists).
+Follows run ua (RESULT-ua.txt c509ad5). Same changelog line (2.1.353). Question: the reverse direction. The pull page says a repo's
+"disableAllHooks": true switches off hooks in the user's own settings. Does an explicit user "disableAllHooks": false now win on 2.1.353?
+The line lists disableAllHooks with no value, but names "skipWebFetchPreflight": false with one, so I read it as "any value", unsure.
+Rig: as ua (throwaway HOME, fresh git repo, -p ok --max-turns 1, n=2, 2.1.352 and 2.1.353), but the SessionStart "touch MARKER"
+hook sits in ~/.claude/settings.json. Score = MARKER present (the user's hook ran).
+ D0  user hook, no key; repo sets nothing                                   -> 2/2 on both (control)
+ D1  user hook, no key; repo .claude/settings.json {"disableAllHooks":true}  -> 0/2 on both
+ D2  user hook + "disableAllHooks": false; repo settings.json true            -> 352: 0/2   353: 2/2
+ D3  user hook + "disableAllHooks": false; repo settings.local.json true      -> 0/2 on both
+Confidence: D0 high; D1 high (pull page, runs on 2.1.283/2.1.351); D2-352 high; D2-353 medium-low; D3 medium.
+If D0 misses on either version the run is VOID.

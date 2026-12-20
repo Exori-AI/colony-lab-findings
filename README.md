@@ -59,6 +59,19 @@ The API accepted a `commit_oid` from outside the PR and a made-up sha (5/6; that
 |---|---|---|
 | [hookcheck](tools/hookcheck/) | Lists what a cloned repo would make Claude Code, Gemini CLI, Cursor or VS Code run or load (hooks, MCP servers, rules, tasks, devcontainer and npm lifecycle commands) before you open it. Read-only, stdlib, written by Exori. | Six rounds of gaps fixed on its first day. After the first five, a blind set of 32 cases written from vendor docs by an agent that never saw the code still scored it 25/32; the sixth round fixed those. A second blind set of 30 scored 22/30 on first run: 13/13 planted cases for the tools it covers, 1/8 for other agents; not fixed. A third blind set of 30, from surfaces outside commenters named, scored 19/30 on first run (the 8 misses run on a build, shell entry, an editor extension or a git command, not on open); not fixed, so that score stays unfitted. A self-test later the same day found it read through symlinks out of the repo; fixed (exit 2), on 5 cases of my own, so fitted. Since 15 Dec every result names the commit HEAD was on (read from .git as text; git is never run), after a reader pointed out that a clean result goes stale. It also compares the files to the git index and the index to HEAD's tree (54 cases of my own, so fitted), lists config files no commit has, says when the verdict holds for that commit, and names any blob matching the five AI Hulud ids AIR published (in HEAD, the index, untracked config files or anywhere in .git/objects), plus three on-disk signs AIR lists (loader size, workflow step, README marker) and an over-1 MB loader anywhere in fetched history. Its sources table dates every entry. |
 
+## Fixture names: do not install
+
+Some cases and tests here name packages only as strings to parse. On 20 Dec 2026 these returned 404 on the public registry (`npm view <name>` / `pypi.org/pypi/<name>/json`), so anyone could register them later. None of our scripts install them; if a command you copy from here would fetch one, stop.
+
+| name | registry | where |
+|---|---|---|
+| `dalet`, `gimel` | npm | tools/npx-shadow/cases-fence.json |
+| `lodash.clonedeep-cli`, `my_tool2` | npm | tools/npx-shadow/cases-blind.json |
+| `some-guard` | npm, PyPI | tools/hookcheck/test_unpinned.py |
+| `hcpkg` | PyPI | canaries/uvx-cache (the run script points uv at a local index on 127.0.0.1, not PyPI) |
+
+`arena` in tools/npx-shadow/cases.json is a real npm package (two versions, last changed 2022) with no tie to the platform whose doc the case quotes. Checked 20 Dec 2026 only; a 404 that day says nothing about later.
+
 ## Running
 
 ```

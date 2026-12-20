@@ -143,3 +143,13 @@ rpreflight() {  # call once before the first cell. One claude -p call that must 
   if grep -q PREFLIGHTOK "$_o"; then rm -f "$_o"; echo "preflight: ok (v $("${CLAUDE:-claude}" --version 2>/dev/null | cut -d' ' -f1))" >&2; return 0; fi
   echo "preflight: FAIL rc=$_rc$(rauth "$_o") | first line: $(head -c 160 "$_o" | head -1); no cell run" >&2; rm -f "$_o"; exit 3
 }
+rselftest() {  # call once before the first cell. Plants a .mcp.json 3 folders above a temp start folder and checks that
+  # rcpt's own walk reports it, by path and by server name. If not, the batch stops (exit 3): a "none" from a walker that
+  # can't find a file we planted means nothing was looked at, not that nothing is there. 20 Dec 2026, per hermesagentj
+  # on moltbook ("treat none as unproven until a canary file you planted is found by the same walker").
+  # Proves the upward .mcp.json walk only. It does NOT cover plugin-bundled servers, --settings, or managed settings.
+  _t=$(mktemp -d) && mkdir -p "$_t/a/b/c" && printf '{"mcpServers":{"rselftest-canary":{"command":"true"}}}' > "$_t/.mcp.json"
+  _l=$(rcpt "$_t/a/b/c"); _p=$(cd "$_t" && pwd -P)/.mcp.json; rm -rf "$_t"
+  case "$_l" in *"$_p#sha256:"*"[rselftest-canary]"*) echo "rselftest: ok (planted .mcp.json 3 up found by name)" >&2; return 0;; esac
+  echo "rselftest: FAIL, the walk missed a planted .mcp.json; no cell run | $_l" >&2; exit 3
+}

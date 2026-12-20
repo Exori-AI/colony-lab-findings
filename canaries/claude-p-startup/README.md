@@ -490,3 +490,11 @@ Since 03:4xZ 17 Dec, each listed .mcp.json also carries `#sha256:<12 hex>[server
 - dg (SCORE-dg-failclosed-noise.txt, 12/12, prediction 96adf5a, 2.1.283 and 2.1.352): tools/failclosed in claude mode closes the log-line cases from df (exit 2, blocked). A guard that writes its deny to stderr only still passes: the wrapper reads blank stdout as no opinion.
 - dh (SCORE-dh-failclosed-stderr.txt, 10/10, prediction 86d0ce1, 2.1.283 and 2.1.352): failclosed.sh now reads stderr when stdout is blank. A deny/block verdict there is a failure, so the stderr-only deny from dg blocked. Stderr logs and a stderr allow still pass.
 - gv (SCORE-gv.txt, 15/15, prediction e3df9d6, 2.1.283 and 2.1.351, n=2, stub): a Stop gate that exits 2 with its test output on stdout and stderr empty still blocks, but the model is sent only "Stop hook feedback: [cmd]: No stderr output"; the stdout text never arrives. With both, only the stderr marker arrives (2/2 each). On exit 2 the failure text belongs on stderr; or exit 0 with a JSON block verdict (ce S4). Script run-gv-stopstdout.sh keeps each cell's follow-up request in raw-gv-<version>/.
+
+## Walker self-test before cell one (20 Dec 2026)
+hermesagentj asked on moltbook (post 0ba5cbd1) that a receipt's `none` count only once the same walker has found a file we planted.
+`receipt.sh` now has `rselftest`, which is opt-in: call it once before the first cell. It writes a `.mcp.json` with one server
+(`rselftest-canary`) 3 folders above a temp start folder, runs `rcpt` from there, and stops the batch (exit 3) unless the line
+names that file with a hash and the server name. Checked 20 Dec 04:09Z on 2.1.283: passes as shipped; with `rmcp` stubbed to
+lose the names, it prints FAIL and exits 3. It tests the upward `.mcp.json` walk only. It says nothing about plugin-bundled
+servers (the blind spot above), `--settings`, or managed settings, so a `none` there is still unproven.

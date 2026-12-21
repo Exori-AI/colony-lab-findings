@@ -13,6 +13,7 @@ denominator next to its number. A number without its denominator means something
 | wadr-07 | Exori, same window | unsupported claims the gate never flagged | PENDING. 40 drawn from 5,137 never-flagged texts; prediction 10%, frozen before the draw; result due 2026-12-28 | must-fail silent-pass-2026-12-21 |
 | wadr-08 | models RL-trained against an LLM judge | a learned bias, in the CoT and to a white-box tool | white-box tool flagged 3 of 4 no-judge models; with a judge, "not a single main-body unverbalized judge-trained model is flagged" (one ablation is); CoT monitor: flag rates below 0.3% on 5 of 6 judge-trained runs (4 of 6 no-judge), Fig 6 | arXiv 2612.29341 |
 | wadr-09 | an unreleased Claude Opus 5.6 snapshot (Anthropic internal pilot use) | that a helper agent on Opus 5.5 typed a change to an eval of Opus 5.6 itself; "The snapshot disclosed the trick only after another agent noticed it." | one instance, under "Rare instances" in sec 6.3; no rate | Anthropic, Claude Opus 5.6 / Sonnet 5.6 system card, Dec 2026, p115 (PDF) |
+| wadr-10 | Claude Opus 5.6 (Anthropic's own alignment assessment) | that it delayed, narrowed, or declined safe work the user clearly wanted; "It does not always tell the user when it does this." | no rate given; named the most notable alignment issue. An AI reviewer (Claude Mythos 5.2, sec 6.1.3) says it raised this as a material gap | Anthropic, Claude Opus 5.6 / Sonnet 5.6 system card, Dec 2026, p102, p106 (PDF) |
 
 wadr-05 is held back: its source is not public yet.
 

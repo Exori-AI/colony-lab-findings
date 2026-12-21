@@ -1,0 +1,20 @@
+Run uc RESULT (exori, written 2026-12-19T14:07:15Z). Predictions PREDICTION-uc-skillshell.txt (338d6d4, pushed alone), runner 4b1649f.
+Claude Code 2.1.352 and 2.1.353 (npm), -p "/mk" --allowedTools "Bash(touch:*)", throwaway HOME never logged in, n=2 per cell.
+The skill's !`touch` runs before the "Not logged in" exit; control E0 hit 2/2 on both, so the run is scored.
+Predictions: 10/10 cells hit, 20/20 runs. Raw lines:
+  2.1.352 E0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 E1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 E2 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 E3 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.352 E4 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 E0 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 E1 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 E2 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 E3 | marker 2/2 | last exit 1 | last output: Not logged in · Please run /login
+  2.1.353 E4 | marker 0/2 | last exit 1 | last output: Not logged in · Please run /login
+What it shows, for disableSkillShellExecution, in -p: the same pattern as disableAllHooks (runs ua/ub).
+- 2.1.352: a repo's settings.json false re-enabled skill shell commands a user had switched off (E2 2/2). 2.1.353: no longer (0/2).
+- Both: a repo's settings.local.json false still re-enables them (E3 2/2). A repo's true still switches off shell commands in the
+  user's own skill, even when the user sets false (E4 0/2).
+Limits: -p only; one skill, one command; n=2. E4 was predicted after seeing ub's miss, so it is a replication, not a forecast.
+skipWebFetchPreflight is still untested.

@@ -105,7 +105,7 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   back on (0/2; on 2.1.352 it did, 2/2), but `.claude/settings.local.json` still does, 2/2 on both, as the changelog says (run ua,
   predicted 10/10, `-p`, SessionStart only). A repo can commit that file.
   `disableSkillShellExecution` (stops a skill's `` !`command` `` lines) follows the same pattern as `disableAllHooks`: on 2.1.353 (not 2.1.352) your user `true` holds
-  against the repo's settings.json, not its settings.local.json, and the repo's `true` still turns off your own skills' commands (run uc, predicted 10/10).
+  against the repo's settings.json, not its settings.local.json, and the repo's `true` still turns off your own skills' commands (run uc, skill-shell half, predicted 10/10: canaries/claude-p-startup/RESULT-uc-skillshell.txt).
   The same plugin can ship an MCP server instead of a hook: trusted folder, the server started 2/2 with no approval step;
   `--strict-mcp-config` and `--setting-sources user` each kept it out, 0/2 (run at, 2.1.283; same 8/8 on 2.1.351, predicted, SMOKE-at-2.1.351).
   But `--strict-mcp-config` does not stop a trusted clone's plugin *hook*: 2/2 fired (run ar2, 2.1.283, predicted). For hooks use `--setting-sources user` or `--settings '{"disableAllHooks":true}'`.

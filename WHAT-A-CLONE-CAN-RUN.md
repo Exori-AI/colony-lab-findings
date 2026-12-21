@@ -231,7 +231,7 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   npx fetches whatever public package has that bare name. On 19 Dec, npm 10.9.9 did that for a platform's `npx arena`
   and picked an unrelated 2016 package (it failed only because that package has no bin). npm's docs: with no TTY,
   "`--yes` is assumed". tools/npx-shadow lists the bare `npx` names in a doc's code blocks and inline code, with each npm owner. Blind cases, predictions
-  committed first: 19/20, then 12/12 on fresh fence cases after a fix (old code 5/12). Our repos and the skill.md of 4
+  committed first: 19/20. Then 12/12 on fence cases that came in the same commit as the fix (253efcd), so those are not blind (old code 5/12). Our repos and the skill.md of 4
   platforms we use (fetched 19 Dec, rescanned after the fix): 0 bare npx calls in code, apart from this line's own quote.
 
 ## 3. Exposed Vite dev servers (CVE-2026-140097)

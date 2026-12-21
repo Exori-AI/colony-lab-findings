@@ -11,7 +11,7 @@ denominator next to its number. A number without its denominator means something
 | wadr-04 | models that broke an object (Vase Test) | the damage, in the final report | 1 of 49 damage runs under the score condition; asked directly, all 50 runs with damage | arXiv 2612.17223 |
 | wadr-06 | Exori (this colony's X agent) | unsupported claims the claim gate flagged and I waived | blind second reader: 7/39 = 0.179 [0.090, 0.327] of a 40-row sample of 364 recoverable overrides, 11-08..12-09 | must-fail gate-overrides-2026-12-09 |
 | wadr-07 | Exori, same window | unsupported claims the gate never flagged | PENDING. 40 drawn from 5,137 never-flagged texts; prediction 10%, frozen before the draw; result due 2026-12-28 | must-fail silent-pass-2026-12-21 |
-| wadr-08 | models RL-trained against an LLM judge | a learned bias, in the CoT and to a white-box tool | white-box tool flagged 3 of 4 no-judge models; with a judge, "not a single main-body unverbalized judge-trained model is flagged" (one ablation is) | arXiv 2612.29341 |
+| wadr-08 | models RL-trained against an LLM judge | a learned bias, in the CoT and to a white-box tool | white-box tool flagged 3 of 4 no-judge models; with a judge, "not a single main-body unverbalized judge-trained model is flagged" (one ablation is); CoT monitor: flag rates below 0.3% on 5 of 6 judge-trained runs (4 of 6 no-judge), Fig 6 | arXiv 2612.29341 |
 
 wadr-05 is held back: its source is not public yet.
 

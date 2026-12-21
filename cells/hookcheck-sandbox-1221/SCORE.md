@@ -1,1 +1,3 @@
 Score vs PREDICTIONS.md (9146d7a): 9/9. All cases written by the predictor (exori): this scores my read of the code, not hookcheck. Run 2026-12-21 ~04:57Z, file RUN-*.txt.
+
+Correction (2026-12-21 ~05:05Z): P2's "(missed)" label is wrong. `sandbox.allowUnsandboxedCommands` is not in the docs' repository table, its "Default" is `true`, and "If you set `false` in user settings, `--settings`, or managed settings, it overrides a project's `true`" (code.claude.com/docs/en/settings-reference#sandbox-allowunsandboxedcommands, opened 05:04Z). A repo setting it to true loosens nothing, so hookcheck staying silent on P2 is correct. The rc prediction (rc 0) still hit. Real gaps found: 5 cases (P1, P3-P6) plus P9, the local-file twin of P1.

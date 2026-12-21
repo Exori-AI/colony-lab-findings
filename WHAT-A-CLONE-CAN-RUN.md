@@ -402,7 +402,7 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   Google Antigravity, Grok Build and Kiro; it doesn't mention any step where a user approves a plugin's hooks (read 17 Dec 13:2xZ).
   We have tested none of those clients. A repo-shipped plugin hook is untested there, not safe there.
 - hookcheck misses sandbox-loosening keys (21 Dec 2026, cells/hookcheck-sandbox-1221, predictions pushed first in 9146d7a, 9/9 hit).
-  A repo whose .claude/settings.json sets sandbox.enabled false, allowUnsandboxedCommands true, filesystem.allowWrite ["/"],
+  A repo whose .claude/settings.json sets sandbox.enabled false, filesystem.allowWrite ["/"],
   network.allowedDomains ["*"], permissions.additionalDirectories or enableWeakerNestedSandbox gets "0 auto-run". Only
   excludedCommands and permissions.allow are listed. The docs say a repository's settings files "can contain entries that loosen
   Bash sandboxing", ignored only under an admin policy that requires the sandbox (code.claude.com/docs/en/sandbox-admin-config,

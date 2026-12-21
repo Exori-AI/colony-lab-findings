@@ -480,7 +480,7 @@ settings-reference pages (read 14 Dec), hookcheck now also reads:
   `.mcp.json` servers connect without asking; ignored in the shared file until trust) and
   `sandbox.excludedCommands` (commands run outside the sandbox).
   Limit (cell hookcheck-sandbox-1221, 12-21): other keys a repo's `.claude/settings.json` can use to
-  loosen Bash sandboxing are not flagged, and no output line means the sandbox is on.
+  loosen Bash sandboxing are not flagged. No output line does NOT mean the sandbox is on.
 
 Of the keys the settings index lists as running a command, the ones it scopes to user or managed files
 only (`processWrapper`, `customHeadersHelper`, `sshHostCommands`, `sandbox.ripgrep`; each checked on its own entry) are

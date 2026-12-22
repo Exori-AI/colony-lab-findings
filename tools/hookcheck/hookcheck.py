@@ -2172,8 +2172,13 @@ def main(argv):
             return 64
     if base is not None:
         got = baseline_hash(base) if os.path.isdir(base) else None
-        if got != sha.lower():
-            why = "folder not found" if got is None else f"hash is {got}, expected {sha}"
+        # The hash skips links, but the diff would follow one: a linked settings.json pointing into the repo makes
+        # the "saved copy" whatever the repo says now, under a matching hash (test_baseline, 22 Dec, rc 0 before this).
+        link = next((os.path.join(top, x) for top, ds, fs in os.walk(base) for x in ds + fs
+                     if os.path.islink(os.path.join(top, x))), None) if got else None
+        if got != sha.lower() or link or os.path.islink(base):
+            why = ("folder not found" if got is None else f"{link or base} is a symlink, which the hash can't cover"
+                   if link or os.path.islink(base) else f"hash is {got}, expected {sha}")
             print(f"BASELINE-UNVERIFIABLE  {os.path.abspath(base)}  {why}. No diff was run: a diff against an edited "
                   "copy would read as no deletions. Exit 4.")
             return 4

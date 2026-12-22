@@ -2101,13 +2101,87 @@ BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
                 ("devbox.json", b_devbox), ("composer.json", b_composer), ("Nix", b_nix)]
 
 
+# Two-input mode (22 Dec). A commit that deletes a rule adds nothing, so a one-folder scan can't see it. These
+# are diffed against a copy saved earlier, outside the repo. The copy's hash is checked first: an edited copy
+# would read as "no deletions", so a mismatch is exit 4 with no diff, never exit 0.
+BASELINE_FILES = (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json",
+                  ".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")
+
+
+def baseline_hash(d):
+    """sha256 over sorted '<sha256 of file>  <path relative to d>' lines, one per regular file under d."""
+    rows = []
+    for top, dirs, files in os.walk(d):
+        dirs.sort()
+        for f in files:
+            p = os.path.join(top, f)
+            if os.path.isfile(p) and not os.path.islink(p):
+                rows.append(f"{hashlib.sha256(open(p, 'rb').read()).hexdigest()}  {os.path.relpath(p, d)}\n")
+    return hashlib.sha256("".join(sorted(rows)).encode()).hexdigest()
+
+
+def leaves(o, path=""):
+    """Every scalar as 'a.b.c=value'; list items as 'a.b[]=value', so reordering a list is not a removal."""
+    if isinstance(o, dict):
+        return {x for k, v in o.items() for x in leaves(v, f"{path}.{k}" if path else str(k))}
+    if isinstance(o, list):
+        return {x for v in o for x in (leaves(v, path + "[]") if isinstance(v, (dict, list)) else {f"{path}[]={json.dumps(v)}"})}
+    return {f"{path}={json.dumps(o)}"}
+
+
+def diff_baseline(base, root):
+    """REMOVED rows: config files, or values in them, that the saved copy has and the repo no longer does."""
+    out = []
+    for rel in BASELINE_FILES:
+        b, r = os.path.join(base, rel), os.path.join(root, rel)
+        if not os.path.isfile(b):
+            continue
+        if not os.path.isfile(r):
+            out.append(f"REMOVED  {rel}  (the whole file: in the baseline, not in the repo)")
+            continue
+        try:
+            gone = leaves(json.load(open(b))) - leaves(json.load(open(r)))
+        except Exception as e:  # never read as "no deletions"
+            PARSE_ERR.append((f"{rel} (baseline diff)", f"{type(e).__name__}: {e}"))
+            continue
+        out += [f"REMOVED  {rel}  {g}" for g in sorted(gone)]
+    return out
+
+
 def main(argv):
+    if len(argv) == 3 and argv[1] == "--baseline-hash":
+        print(f"{baseline_hash(argv[2])}  {os.path.abspath(argv[2])}")
+        return 0
+    base = sha = None
+    if "--baseline" in argv:
+        i = argv.index("--baseline")
+        base = argv[i + 1] if i + 1 < len(argv) else None
+        argv = argv[:i] + argv[i + 2:]
+        if "--baseline-sha256" not in argv or base is None:
+            print("usage: hookcheck.py --baseline <saved copy> --baseline-sha256 <hash from --baseline-hash> <repo dir>")
+            return 64
+    if "--baseline-sha256" in argv:
+        i = argv.index("--baseline-sha256")
+        sha = argv[i + 1] if i + 1 < len(argv) else ""
+        argv = argv[:i] + argv[i + 2:]
+        if base is None:
+            print("usage: --baseline-sha256 needs --baseline <saved copy>")
+            return 64
+    if base is not None:
+        got = baseline_hash(base) if os.path.isdir(base) else None
+        if got != sha.lower():
+            why = "folder not found" if got is None else f"hash is {got}, expected {sha}"
+            print(f"BASELINE-UNVERIFIABLE  {os.path.abspath(base)}  {why}. No diff was run: a diff against an edited "
+                  "copy would read as no deletions. Exit 4.")
+            return 4
     build = "--build" in argv[1:]
     argv = [a for a in argv if a != "--build"]
     if len(argv) != 2 or argv[1] in ("-h", "--help"):
         print(__doc__.strip())
         print("\nusage: hookcheck.py [--build] <repo dir>")
         print("  --build  also list files that run code on a build, install or folder-enter step (tier 2, see README)")
+        print("  --baseline <copy> --baseline-sha256 <hash>  also list config values the saved copy has and the repo lost (exit 4 if the hash fails)")
+        print("  --baseline-hash <copy>  print the hash to keep when you save the copy")
         return 0 if len(argv) == 2 else 64
     root = argv[1]
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
@@ -2149,6 +2223,9 @@ def main(argv):
         print(f"CONTEXT  {path}  {where}\n      {what}")
     for path, mech, trig, step in BUILD:
         print(f"BUILD  {path}  {mech}\n      trigger: {trig}\n      runs on: {step}")
+    removed = diff_baseline(base, root) if base is not None else []
+    for line in removed:
+        print(line)
     for path, err in PARSE_ERR:
         print(f"UNPARSED  {path}  {err}")
     print(f"hookcheck: {len(AUTO)} auto-run, {len(CONTEXT)} context, "
@@ -2166,7 +2243,9 @@ def main(argv):
     for path, where, what in dict.fromkeys(KNOWN_HITS):
         print(f"KNOWN-BAD  {path}  ({where})  {'blob id matches' if where in ('HEAD', 'index', 'untracked', 'objects') else 'matches'} {what}")
     print(stamp())
-    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS or BUILD else (3 if partial else 0))
+    if base is not None:
+        print(f"hookcheck --baseline: {len(removed)} removed vs {os.path.abspath(base)} (hash checked first, matched).")
+    return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS or BUILD or removed else (3 if partial else 0))
 
 
 if __name__ == "__main__":

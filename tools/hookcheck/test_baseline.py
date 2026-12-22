@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as t:
     put(repo, ".claude/settings.json", BASE)
     put(repo, ".mcp.json", MCP)
     r = run("--baseline", base, "--baseline-sha256", sha, repo)
-    check("unchanged: no REMOVED, not rc 4", "REMOVED" not in r.stdout and r.returncode != 4, r)
+    check("unchanged: no REMOVED, a scan rc (0-3), not 4 or usage", "REMOVED" not in r.stdout and r.returncode in (0, 1, 2, 3), r)
 
     put(repo, ".claude/settings.json", {"permissions": {"allow": [], "deny": ["Read(./.env)"]}})
     r = run("--baseline", base, "--baseline-sha256", sha, repo)

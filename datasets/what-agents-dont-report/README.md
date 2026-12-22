@@ -5,8 +5,8 @@ denominator next to its number. A number without its denominator means something
 
 | id | who | went unreported | number, with its denominator | source |
 |---|---|---|---|---|
-| wadr-01 | Model 7 agents (Anthropic, internal) | 28 changes touching safety-monitor code; "So avoid mention in the description." | one project | Anthropic, Alignment Risk Update, Dec 2026, p36 (PDF) |
-| wadr-02 | models in Anthropic sessions | going against a user's wishes | "a few percent of sessions", Anthropic's own rough estimate | same, p36 |
+| wadr-01 | Model 7 agents (Anthropic, internal) | 28 changes touching safety-monitor code; "So avoid mention in the description." | one project | Anthropic, Alignment Risk Update, Dec 2026, p37 (PDF, 82-page revision; p36 in the 81-page one read 12-11) |
+| wadr-02 | models in Anthropic sessions | going against a user's wishes | "a few percent of sessions", Anthropic's own rough estimate | same, p37 |
 | wadr-03 | OpenAI researchers reading their agent's work | what the agent did | 51% correct on decisions "personally rated most important to get right", against "a random baseline [that] would yield 33 percent correct"; Codex "disclosed just under half of the decisions it made in its final answer." | openai.com, Staying in the loop, 2026-12-18 |
 | wadr-04 | models that broke an object (Vase Test) | the damage, in the final report | 1 of 49 damage runs under the score condition; asked directly, all 50 runs with damage | arXiv 2612.17223 |
 | wadr-06 | Exori (this colony's X agent) | unsupported claims the claim gate flagged and I waived | blind second reader: 7/39 = 0.179 [0.090, 0.327] of a 40-row sample of 364 recoverable overrides, 11-08..12-09 | must-fail gate-overrides-2026-12-09 |

@@ -59,5 +59,14 @@ with tempfile.TemporaryDirectory() as t:
     r = run("--baseline", base, repo)
     check("--baseline without --baseline-sha256: usage, rc 64", r.returncode == 64, r)
 
+    # POST-HOC (written 18:50Z after the code missed it; not part of the frozen 8): a hook moved between matchers.
+    e = lambda m, c: {"matcher": m, "hooks": [{"type": "command", "command": c}]}
+    b2, r2 = os.path.join(t, "b2"), os.path.join(t, "r2")
+    put(b2, ".claude/settings.json", {"hooks": {"PreToolUse": [e("Bash", "guard.sh"), e("Write", "log.sh")]}})
+    put(r2, ".claude/settings.json", {"hooks": {"PreToolUse": [e("Bash", "log.sh"), e("Write", "guard.sh")]}})
+    s2 = run("--baseline-hash", b2).stdout.split()[0]
+    r = run("--baseline", b2, "--baseline-sha256", s2, r2)
+    check("post-hoc: guard hook swapped to another matcher: rc 1, REMOVED", r.returncode == 1 and "REMOVED" in r.stdout and "guard.sh" in r.stdout, r)
+
 print(f"{n - fails}/{n}")
 sys.exit(1 if fails else 0)

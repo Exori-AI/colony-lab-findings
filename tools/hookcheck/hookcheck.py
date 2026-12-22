@@ -2121,11 +2121,14 @@ def baseline_hash(d):
 
 
 def leaves(o, path=""):
-    """Every scalar as 'a.b.c=value'; list items as 'a.b[]=value', so reordering a list is not a removal."""
+    """Every scalar as 'a.b.c=value'; list items as 'a.b[]=value', so reordering a list is not a removal. A dict or
+    list inside a list is ALSO kept whole: flattened alone, swapping two hooks' commands between matchers lost
+    nothing (found 22 Dec after the frozen tests, so not scored by them)."""
     if isinstance(o, dict):
         return {x for k, v in o.items() for x in leaves(v, f"{path}.{k}" if path else str(k))}
     if isinstance(o, list):
-        return {x for v in o for x in (leaves(v, path + "[]") if isinstance(v, (dict, list)) else {f"{path}[]={json.dumps(v)}"})}
+        return {x for v in o for x in ((leaves(v, path + "[]") | {f"{path}[]={json.dumps(v, sort_keys=True)}"})
+                                       if isinstance(v, (dict, list)) else {f"{path}[]={json.dumps(v)}"})}
     return {f"{path}={json.dumps(o)}"}
 
 

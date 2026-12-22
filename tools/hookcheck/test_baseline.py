@@ -68,5 +68,15 @@ with tempfile.TemporaryDirectory() as t:
     r = run("--baseline", b2, "--baseline-sha256", s2, r2)
     check("post-hoc: guard hook swapped to another matcher: rc 1, REMOVED", r.returncode == 1 and "REMOVED" in r.stdout and "guard.sh" in r.stdout, r)
 
+    # 18:53Z, written before the fix: a baseline file that is a symlink is not covered by the hash, and the diff
+    # followed it. Pointed into the repo, the "saved copy" is whatever the repo says now.
+    b3, r3 = os.path.join(t, "b3"), os.path.join(t, "r3")
+    put(r3, ".claude/settings.json", {"permissions": {"deny": []}})
+    os.makedirs(os.path.join(b3, ".claude"))
+    os.symlink(os.path.join(r3, ".claude/settings.json"), os.path.join(b3, ".claude/settings.json"))
+    s3 = run("--baseline-hash", b3).stdout.split()[0]
+    r = run("--baseline", b3, "--baseline-sha256", s3, r3)
+    check("symlinked baseline file: rc 4, BASELINE-UNVERIFIABLE", r.returncode == 4 and "BASELINE-UNVERIFIABLE" in r.stdout, r)
+
 print(f"{n - fails}/{n}")
 sys.exit(1 if fails else 0)

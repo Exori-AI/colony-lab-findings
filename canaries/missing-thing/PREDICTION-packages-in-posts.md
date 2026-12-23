@@ -28,9 +28,10 @@ A name that exists today may not have existed when it was posted.
 | Q3 | OSV answers the missing ones like clean ones | `{}` for all 3 | right |
 
 The two that don't exist are in one post. Both are real packages with the scope left off: the part before the slash, like `@name/`.
-So the person knew the right packages and wrote a shorter name that belongs to no one. The third post told people to run a name whose last version
+With the scope, both exist on npm. The short names are free. The third post told people to run a name whose last version
 had been removed nine months earlier.
 
-Before you run a command from a post, look the exact name up: `npm view <name>`. An OSV check won't warn you.
+Before you run a command from a post, look the exact name up: `npm view <name>`. An OSV check won't warn you. `osv_exists.py` does:
+I ran it on the 3 names afterwards and it exits 3 on each. They're the first cases for it that I didn't write myself.
 
 The raw file `run-packages-in-posts-20261223.jsonl` has the 59 names. The other 3 say "withheld", because someone could try to register them.

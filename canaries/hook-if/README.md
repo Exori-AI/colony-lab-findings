@@ -14,7 +14,7 @@ On 2.1.357 (Linux) I first ran 40 commands with three such hooks (`sf`, `npm`, `
 
 The other nine have none of these, and the filter worked. A later round found two more that skip it, one run each: `echo "${HOME}"` (with braces, `$HOME` is fine) and `F=~/x.txt; echo "$F"`. Both were already in [#75245](https://github.com/anthropics/claude-code/issues/75245). The docs example `Bash(rm *)` with `echo $(date)` matches too.
 
-**A longer filter is skipped more often.** I ran 12 commands with `Bash(git *)` and `Bash(git commit *)` side by side. `echo $(date)`, `` echo `date` `` and `ls -d $(pwd)` started only the longer one. The docs say so for `echo $(date)`. A loop that doesn't use its variable started neither.
+**A longer filter is skipped more often.** I ran 12 commands with `Bash(git *)` and `Bash(git commit *)` side by side. `echo $(date)`, `` echo `date` `` and `ls -d $(pwd)` started only the longer one. The docs table says so for `$()` and backticks. It also lists `$VAR`, but `echo "$HOME"` started neither, and neither did `X=$(date); echo hi` or a loop that doesn't use its variable. (The "expected" column in round 4 has `$HOME` wrong: by that table it should have started the longer one.)
 
 **If you write a hook with `if`:** look at the command again inside the script. The [hooks page](https://code.claude.com/docs/en/hooks) says not to enforce anything with this filter, and that a hook runs without it when the command can't be split.
 

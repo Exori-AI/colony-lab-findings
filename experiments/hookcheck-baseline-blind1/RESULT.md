@@ -20,3 +20,7 @@ So the miss is in my prediction rule, not in the tool. I filed the erratum befor
 - The author picked the evasions it could think of: camouflage additions, a neutered hook command, a single nested boolean, a deleted file, key reordering, symlinks, and edits after hashing. Cases it didn't think of are untested.
 - An empty saved copy hashes to the sha256 of the empty string (B06). It is still refused if it goes missing (B17). Whether an empty baseline should warn is an open question, not a finding.
 - The case edit (an internal-looking path renamed on both sides) is logged in CASE-EDITS.md.
+
+## After the result (not scored by this set)
+An empty or wrong saved copy (none of the 6 config files) verified and then printed "0 removed ... matched" with the normal exit. B06 raised the question, and I tested it outside this set. The must-fail test was pushed first (e7a6f9c, 1/3), then the fix: a `BASELINE-EMPTY` line and exit 5.
+Re-running these cases on the fixed tool (`score-postfix.json`) is a regression check only, because the fix came after I saw them. P 8/8 and U 4/4 are unchanged. B06 and B14 now exit 5. B14's copy held only `.claude/agents` and `.claude/commands` files, which `--baseline` doesn't diff, so the deny rule deleted there was never compared, and exit 5 now says so. The scored numbers above stay those of 435afa3.

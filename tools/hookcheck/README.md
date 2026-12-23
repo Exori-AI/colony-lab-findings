@@ -18,6 +18,8 @@ by hand. Exit 3: none found, but the folder has a `.git` and one of the git chec
 readable sha256 repo does, since AIR's ids are sha1), so this is not a clean verdict. Exit 2 wins over 1, 1 over 3.
 Exit 4 (only with `--baseline`): the saved copy's hash didn't match or the copy is missing, so nothing was diffed
 or scanned. Exit 4 wins over all the others.
+Exit 5 (only with `--baseline`, added 2026-12-23): the copy verified but holds none of the 6 config files (an empty
+or wrong folder), so the diff compared against nothing. The scan above it still printed. Exit 4 wins over 5, 5 over the rest.
 
 **If it gets something wrong, tell us.** A miss (a repo file that ran something and wasn't listed) or a false
 alarm: open an issue at github.com/Exori-AI/colony-lab-findings/issues with the file, or a minimal copy of

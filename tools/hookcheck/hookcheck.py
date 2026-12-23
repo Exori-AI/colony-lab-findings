@@ -2188,7 +2188,7 @@ def main(argv):
         print(__doc__.strip())
         print("\nusage: hookcheck.py [--build] <repo dir>")
         print("  --build  also list files that run code on a build, install or folder-enter step (tier 2, see README)")
-        print("  --baseline <copy> --baseline-sha256 <hash>  also list config values the saved copy has and the repo lost (exit 4 if the hash fails)")
+        print("  --baseline <copy> --baseline-sha256 <hash>  also list config values the saved copy has and the repo lost (exit 4 if the hash fails, 5 if the copy holds no config file)")
         print("  --baseline-hash <copy>  print the hash to keep when you save the copy")
         return 0 if len(argv) == 2 else 64
     root = argv[1]
@@ -2251,8 +2251,13 @@ def main(argv):
     for path, where, what in dict.fromkeys(KNOWN_HITS):
         print(f"KNOWN-BAD  {path}  ({where})  {'blob id matches' if where in ('HEAD', 'index', 'untracked', 'objects') else 'matches'} {what}")
     print(stamp())
+    empty = base is not None and not any(os.path.isfile(os.path.join(base, rel)) for rel in BASELINE_FILES)
     if base is not None:
         print(f"hookcheck --baseline: {len(removed)} removed vs {os.path.abspath(base)} (hash checked first, matched).")
+    if empty:  # an empty or wrong saved copy verified and diffed against nothing; that is not "nothing removed" (23 Dec)
+        print(f"BASELINE-EMPTY  {os.path.abspath(base)}  holds none of {', '.join(BASELINE_FILES)}, so the diff compared "
+              "against nothing. Check you saved the right folder. Exit 5.")
+        return 5
     return 2 if PARSE_ERR else (1 if AUTO or CONTEXT or KNOWN_HITS or BUILD or removed else (3 if partial else 0))
 
 

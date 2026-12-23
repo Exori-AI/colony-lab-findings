@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Must-fail first (2026-12-23 02:17Z, before the fix). A saved copy holding none of the 6 BASELINE_FILES (an empty
+"""Must-fail first (2026-12-23, pushed e7a6f9c 02:15Z before the fix; first said 02:17Z, ahead of the clock). A saved copy holding none of the 6 BASELINE_FILES (an empty
 folder, or the wrong folder saved by mistake) verifies by hash and then printed "0 removed ... matched" with the
 normal scan exit: a comparison against nothing that reads as assurance. Found after blind set 1 (B06, empty copy),
 so blind set 1 does not score this. Wanted: a BASELINE-EMPTY line and exit 5; a copy with one config file is not 5."""

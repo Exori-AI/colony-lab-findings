@@ -1,0 +1,6 @@
+ERROR:pip_audit._virtual_env:internal pip failure: ERROR: Ignored the following yanked versions: 4.2.12, 5.0.5
+ERROR: Ignored the following versions that require a different python version: 6.0 Requires-Python >=3.12; 6.0.1 Requires-Python >=3.12; 6.0.10 Requires-Python >=3.12; 6.0.11 Requires-Python >=3.12; 6.0.2 Requires-Python >=3.12; 6.0.3 Requires-Python >=3.12; 6.0.4 Requires-Python >=3.12; 6.0.5 Requi
+ERROR: Could not find a version that satisfies the requirement django==32 (from versions: 1.1.3, 1.1.4, 1.2, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.2.6, 1.2.7, 1.3, 1.3.1, 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.3.6, 1.3.7, 1.4, 1.4.1, 1.4.2, 1.4.3, 1.4.4, 1.4.5, 1.4.6, 1.4.7, 1.4.8, 1.4.9, 1.4.10, 1.4.11, 1.4.
+ERROR: No matching distribution found for django==32
+
+ERROR:pip_audit._cli:Failed to install packages: ['t/tmpmuzvbkr3/bin/python3.11', '-m', 'pip', 'install', '--no-input', '--keyring-provider=subprocess', '--dry-run', '--report', 't/tmpc46vkbfm/tmpa1y30zun', '-r', 'typo/requirements.txt']

@@ -1,0 +1,83 @@
+Starting filesystem walk for root: /
+Scanned ok/requirements.txt file and found 1 package
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 342.176µs elapsed, 342.266µs wall time
+
+Total 1 package affected by 44 known vulnerabilities (6 Critical, 17 High, 16 Medium, 5 Low, 0 Unknown) from 1 ecosystem.
+44 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+---------+---------+---------------+---------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE | VERSION | FIXED VERSION | SOURCE              |
++-------------------------------------+------+-----------+---------+---------+---------------+---------------------+
+| https://osv.dev/PYSEC-2021-109      | 9.8  | PyPI      | django  | 3.2.0   | 3.2.5         | ok/requirements.txt |
+| https://osv.dev/GHSA-xpfp-f569-q3p2 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2021-439      | 7.3  | PyPI      | django  | 3.2.0   | 3.2.10        | ok/requirements.txt |
+| https://osv.dev/GHSA-v6rh-hp5x-86rv |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2021-7        | 8.7  | PyPI      | django  | 3.2.0   | 3.2.1         | ok/requirements.txt |
+| https://osv.dev/GHSA-rxjp-mfm9-w4wr |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2021-8        | 6.1  | PyPI      | django  | 3.2.0   | 3.2.2         | ok/requirements.txt |
+| https://osv.dev/GHSA-qm57-vhq3-3fwf |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2021-98       | 6.9  | PyPI      | django  | 3.2.0   | 3.2.4         | ok/requirements.txt |
+| https://osv.dev/GHSA-68w8-qjq3-2gfm |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2021-99       | 8.7  | PyPI      | django  | 3.2.0   | 3.2.4         | ok/requirements.txt |
+| https://osv.dev/GHSA-p99v-5w3c-jqq9 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-1        | 8.7  | PyPI      | django  | 3.2.0   | 3.2.11        | ok/requirements.txt |
+| https://osv.dev/GHSA-53qw-q765-4fww |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-19       | 6.1  | PyPI      | django  | 3.2.0   | 3.2.12        | ok/requirements.txt |
+| https://osv.dev/GHSA-95rw-fx8r-36v6 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-190      | 9.8  | PyPI      | django  | 3.2.0   | 3.2.13        | ok/requirements.txt |
+| https://osv.dev/GHSA-2gwj-7jmv-h26r |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-191      | 9.8  | PyPI      | django  | 3.2.0   | 3.2.13        | ok/requirements.txt |
+| https://osv.dev/GHSA-w24h-v9qh-8gxj |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-2        | 8.7  | PyPI      | django  | 3.2.0   | 3.2.11        | ok/requirements.txt |
+| https://osv.dev/GHSA-8c5j-9r9f-c6w8 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-20       | 8.7  | PyPI      | django  | 3.2.0   | 3.2.12        | ok/requirements.txt |
+| https://osv.dev/GHSA-6cw3-g6wv-c2xv |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-213      | 9.8  | PyPI      | django  | 3.2.0   | 3.2.14        | ok/requirements.txt |
+| https://osv.dev/GHSA-p64x-8rxx-wf6q |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-245      | 8.8  | PyPI      | django  | 3.2.0   | 3.2.15        | ok/requirements.txt |
+| https://osv.dev/GHSA-8x94-hmjh-97hq |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-3        | 6.9  | PyPI      | django  | 3.2.0   | 3.2.11        | ok/requirements.txt |
+| https://osv.dev/GHSA-jrh2-hc4r-7jwx |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2022-304      | 8.7  | PyPI      | django  | 3.2.0   | 3.2.16        | ok/requirements.txt |
+| https://osv.dev/GHSA-qrw5-5h28-6cmg |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-100      | 8.7  | PyPI      | django  | 3.2.0   | 3.2.20        | ok/requirements.txt |
+| https://osv.dev/GHSA-jh3w-4vvf-mjgr |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-12       | 8.7  | PyPI      | django  | 3.2.0   | 3.2.17        | ok/requirements.txt |
+| https://osv.dev/GHSA-q2jf-h9jm-m7p4 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-13       | 8.7  | PyPI      | django  | 3.2.0   | 3.2.18        | ok/requirements.txt |
+| https://osv.dev/GHSA-2hrw-hx67-34x6 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-222      | 8.7  | PyPI      | django  | 3.2.0   | 3.2.23        | ok/requirements.txt |
+| https://osv.dev/GHSA-qmf9-6jqf-j8fq |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-225      | 6.9  | PyPI      | django  | 3.2.0   | 3.2.21        | ok/requirements.txt |
+| https://osv.dev/GHSA-7h4p-27mh-hmrw |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-226      | 8.7  | PyPI      | django  | 3.2.0   | 3.2.22        | ok/requirements.txt |
+| https://osv.dev/GHSA-h8gc-pgj2-vjm3 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2023-61       | 9.8  | PyPI      | django  | 3.2.0   | 3.2.19        | ok/requirements.txt |
+| https://osv.dev/GHSA-r3xc-prgr-mg9p |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2024-28       | 8.2  | PyPI      | django  | 3.2.0   | 3.2.24        | ok/requirements.txt |
+| https://osv.dev/GHSA-xxj9-f6rv-m3x4 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2024-47       | 5.3  | PyPI      | django  | 3.2.0   | 3.2.25        | ok/requirements.txt |
+| https://osv.dev/GHSA-vm8q-m57g-pff3 |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2026-1297     | 6.3  | PyPI      | django  | 3.2.0   | 4.2.16        | ok/requirements.txt |
+| https://osv.dev/GHSA-rrqc-c2jx-6jgv |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2026-3717     | 6.9  | PyPI      | django  | 3.2.0   | 5.2.17        | ok/requirements.txt |
+| https://osv.dev/GHSA-q238-5cxm-5c9h |      |           |         |         |               |                     |
+| https://osv.dev/PYSEC-2026-4035     | 8.8  | PyPI      | django  | 3.2.0   | 5.2.17        | ok/requirements.txt |
+| https://osv.dev/GHSA-wvqv-fj8w-qmhm |      |           |         |         |               |                     |
+| https://osv.dev/GHSA-3h9f-r86x-qvjx | 3.1  | PyPI      | django  | 3.2.0   | 5.2.16        | ok/requirements.txt |
+| https://osv.dev/GHSA-6w2r-r2m5-xq5w | 7.1  | PyPI      | django  | 3.2.0   | 4.2.24        | ok/requirements.txt |
+| https://osv.dev/GHSA-76g2-x83x-73r7 | 6.9  | PyPI      | django  | 3.2.0   | 5.2.18        | ok/requirements.txt |
+| https://osv.dev/GHSA-7cqx-w4gp-37v7 | 6.9  | PyPI      | django  | 3.2.0   | 5.2.18        | ok/requirements.txt |
+| https://osv.dev/GHSA-7xr5-9hcq-chf9 | 4.0  | PyPI      | django  | 3.2.0   | 4.2.22        | ok/requirements.txt |
+| https://osv.dev/GHSA-8cjm-8mp7-r2xf | 3.1  | PyPI      | django  | 3.2.0   | 5.2.15        | ok/requirements.txt |
+| https://osv.dev/GHSA-8qcx-xf44-272x | 6.1  | PyPI      | django  | 3.2.0   | 5.2.16        | ok/requirements.txt |
+| https://osv.dev/GHSA-923m-gv2p-w5qp | 3.1  | PyPI      | django  | 3.2.0   | 5.2.15        | ok/requirements.txt |
+| https://osv.dev/GHSA-c37w-4pqp-2hm7 | 6.9  | PyPI      | django  | 3.2.0   | 5.2.19        | ok/requirements.txt |
+| https://osv.dev/GHSA-crhf-3pfg-w68w | 6.3  | PyPI      | django  | 3.2.0   | 5.2.16        | ok/requirements.txt |
+| https://osv.dev/GHSA-frmv-pr5f-9mcr | 9.1  | PyPI      | django  | 3.2.0   | 4.2.26        | ok/requirements.txt |
+| https://osv.dev/GHSA-h7pc-vwp9-298g | 3.1  | PyPI      | django  | 3.2.0   | 5.2.15        | ok/requirements.txt |
+| https://osv.dev/GHSA-mxcg-2f2x-4q92 | 6.9  | PyPI      | django  | 3.2.0   | 5.2.18        | ok/requirements.txt |
+| https://osv.dev/GHSA-qw25-v68c-qjf3 | 7.5  | PyPI      | django  | 3.2.0   | 4.2.26        | ok/requirements.txt |
+| https://osv.dev/GHSA-rpcg-ffqj-qpjw | 3.1  | PyPI      | django  | 3.2.0   | 5.2.19        | ok/requirements.txt |
+| https://osv.dev/GHSA-x869-hccf-fv7r | 5.3  | PyPI      | django  | 3.2.0   | 5.2.18        | ok/requirements.txt |
++-------------------------------------+------+-----------+---------+---------+---------------+---------------------+

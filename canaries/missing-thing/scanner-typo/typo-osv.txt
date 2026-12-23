@@ -1,0 +1,12 @@
+Starting filesystem walk for root: /
+Scanned typo/requirements.txt file and found 1 package
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 300.888µs elapsed, 301.019µs wall time
+failed resolution for typo/requirements.txt: resolution impossible:
+no candidates at all for: django "==32"
+Error running transitivedependency/requirements enricher: failed resolution for typo/requirements.txt: resolution impossible:
+no candidates at all for: django "==32"
+
+
+Total 0 packages affected by 0 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 0 Unknown) from 0 ecosystems.
+0 vulnerabilities can be fixed.
+

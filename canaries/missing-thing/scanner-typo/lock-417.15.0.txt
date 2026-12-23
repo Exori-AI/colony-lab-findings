@@ -1,0 +1,5 @@
+Starting filesystem walk for root: /
+Scanned lock/package-lock.json file and found 1 package
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 452.842µs elapsed, 452.922µs wall time
+
+No issues found

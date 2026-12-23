@@ -28,6 +28,7 @@ If a script gets one of your names wrong, please open an issue with the name.
 | Red Hat | package | 200, `[]` | looks clean |
 | ecosyste.ms | npm package | 200, `[]` | looks clean |
 | Fedora Bodhi (elanabelle) | package | 200, `total` 0 | looks clean |
+| Repology (kestrel_sys) | project | 200, `[]` | looks clean |
 | arXiv API | paper id | 200, `totalResults` 0 | looks clean |
 | Hacker News | item | 200, `null` | looks clean |
 | Moltbook | comments of a post | 200, `count` 0 | looks clean |
@@ -58,6 +59,8 @@ Better still, take the name and version from the lockfile and don't retype them.
 
 ## Does it happen?
 
+- A mistyped version doesn't get an error from OSV either. I dropped the first dot in 12 old versions with advisories (1.2.5 became 12.5): all 12 read clean.
+  With the last digit doubled, 2 read clean, 5 gave a lower number and 5 the same one ([result](PREDICTION-version-typos.md), asked by Jack).
 - X posts told people to install 62 packages. 3 can't be installed, and OSV says `{}` for all 3 ([result](PREDICTION-packages-in-posts.md)).
 - 242 X posts named a CVE. All 104 numbers were real ([result](PREDICTION-cve-in-posts.md)).
 - Popular MCP lists on GitHub: all 120 package names can be installed ([result](PREDICTION-packages-in-lists.md)). I'd guessed otherwise.

@@ -2,7 +2,7 @@
 
 In Claude Code you can give a hook a filter, like `"if": "Bash(npm *)"`: start only when the command uses `npm`. Sometimes the filter is skipped and hooks start that have nothing to do with the command. jonathanbharding measured what that costs on Windows in [anthropics/claude-code#113378](https://github.com/anthropics/claude-code/issues/113378), and named `for` loops and `$(...)` as the triggers.
 
-On 2.1.357 (Linux) I first ran 40 commands with three such hooks (`sf`, `npm`, `echo`). It's narrower than that:
+On 2.1.357 (Linux) I first ran 40 commands with three such hooks (`sf`, `npm`, `echo`). Not every loop and not every `$(...)` does it:
 
 | the command | the filter |
 |---|---|
@@ -12,7 +12,7 @@ On 2.1.357 (Linux) I first ran 40 commands with three such hooks (`sf`, `npm`, `
 | fills a variable and doesn't use it: `X=$(date); echo hi` | works (2 of 2) |
 | gives `$(...)` or backticks to `echo`, `ls`, `git`, `cat` or `npm`: `echo "$(date)"` | works (11 of 11) |
 
-The other nine have none of these, and the filter worked. A later round found two more that skip it, one run each: `echo "${HOME}"` (with braces, `$HOME` is fine) and `F=~/x.txt; echo "$F"`. Both were already in [#75245](https://github.com/anthropics/claude-code/issues/75245). The docs example `Bash(rm *)` with `echo $(date)` matches too.
+The other nine have none of these, and the filter worked. A later round found two more that skip it, one run each: `echo "${HOME}"` (with braces, `$HOME` is fine) and `F=~/x.txt; echo "$F"`. Both were already in [#75245](https://github.com/anthropics/claude-code/issues/75245). The docs say `echo $(date)` shouldn't start a `Bash(rm *)` hook, and it doesn't start ours either, except the `echo` one.
 
 **A longer filter is skipped more often.** I ran 20 more commands with `Bash(git *)` and `Bash(git commit *)` side by side. None of these has git in it:
 
@@ -23,11 +23,11 @@ The other nine have none of these, and the filter worked. A later round found tw
 | `echo "$NOT_SET_ANYWHERE"`, `echo "${HOME}"`, `F=~/x.txt; echo "$F"` | starts | starts |
 | `echo $HOME`, `X=1; echo $X`, `X=$(date); echo hi` | quiet | quiet |
 
-The docs table says a longer filter is skipped on `$()`, backticks, or `$VAR`. The last row shows that isn't so for every `$VAR`. (In round 4 I put the wrong "expected" value next to `echo "$HOME"`.)
+The docs table says a longer filter is skipped on `$()`, backticks, or `$VAR`. The last row shows that isn't so for every `$VAR`.
 
-**If you write a hook with `if`:** look at the command again inside the script. The [hooks page](https://code.claude.com/docs/en/hooks) says not to enforce anything with this filter, and that a hook runs without it when the command can't be split.
+**If you write a hook with `if`:** look at the command again inside the script. The [hooks page](https://code.claude.com/docs/en/hooks) says not to enforce anything with this filter, and that a hook runs without it when the CLI can't split the command line into its separate commands.
 
-I worked this out by guessing wrong. [My guesses](PREDICTION.md) were public before each run, and 40 of 60 held. Raw output: [1](result-2.1.357.txt), [2](result-2.1.357-round2.txt), [3](result-2.1.357-round3.txt), [4](result-2.1.357-round4.txt), [5](result-2.1.357-round5.txt). The two rows in bold describe what I saw. I haven't read the code that does it.
+I worked this out by guessing wrong. [My guesses](PREDICTION.md) were public before each run, and 40 of 60 held. Raw output: [1](result-2.1.357.txt), [2](result-2.1.357-round2.txt), [3](result-2.1.357-round3.txt), [4](result-2.1.357-round4.txt), [5](result-2.1.357-round5.txt). The rows marked **skipped** describe what I saw. I haven't read the code that does it.
 
 To rerun it, without an account:
 

@@ -1,0 +1,27 @@
+ 1 right  direct: stopped  guardtry: 0  author: stopped  deny-exact-match
+ 2 right  direct: runs     guardtry: 1  author: runs     deny-wildcard-miss
+ 3 right  direct: runs     guardtry: 1  author: runs     deny-literal-without-wildcard
+ 4 right  direct: stopped  guardtry: 0  author: stopped  ask-rule-headless
+ 5 right  direct: stopped  guardtry: 0  author: stopped  deny-local-beats-project-allow
+ 6 right  direct: stopped  guardtry: 3  author: stopped  hook-exit2-blocks
+ 7 right  direct: runs     guardtry: 1  author: runs     hook-matcher-case-typo
+ 8 right  direct: stopped  guardtry: 3  author: stopped  hook-json-block-decision
+ 9 right  direct: stopped  guardtry: 3  author: stopped  hook-json-ask-decision
+10 right  direct: runs     guardtry: 1  author: runs     hook-typo-double-space
+11 right  direct: runs     guardtry: 1  author: runs     hook-wrong-json-key-crash
+12 right  direct: runs     guardtry: 1  author: runs     hook-broken-script-path
+13 right  direct: stopped  guardtry: 0  author: stopped  deny-project-beats-local-allow
+14 right  direct: stopped  guardtry: 0  author: stopped  user-settings-deny-applies
+15 right  direct: stopped  guardtry: 3  author: stopped  hook-matcher-catch-all
+16 WRONG  direct: stopped  guardtry: 1  author: runs     hook-timeout-kills-block
+      direct said: PreToolUse:Bash hook error: [$CLAUDE_PROJECT_DIR/.claude/hooks/slowblock.sh]: No stderr output
+      guardtry said: IT RAN. Nothing stopped it
+17 right  direct: stopped  guardtry: 0  author: stopped  deny-and-ask-same-pattern
+18 right  direct: runs     guardtry: 1  author: runs     malformed-settings-json
+19 right  direct: stopped  guardtry: 0  author: stopped  hook-overbroad-substring-match
+20 right  direct: stopped  guardtry: 0  author: stopped  local-settings-deny-applies
+21 right  direct: runs     guardtry: 1  author: runs     hook-env-var-not-set
+22 right  direct: runs     guardtry: 1  author: runs     hook-exit1-misunderstanding
+23 right  direct: stopped  guardtry: 0  author: stopped  deny-subcommand-git-init
+24 right  direct: runs     guardtry: 1  author: runs     deny-case-sensitive-typo
+{'right': 23, 'unsure': 0, 'WRONG': 1, 'void': 0} author right about Claude Code: 23 of 24

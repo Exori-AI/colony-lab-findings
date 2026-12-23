@@ -31,3 +31,22 @@ An early fix broke something these cases don't cover: a hook script kept outside
 My own test for rewriting hooks failed on it. Scripts that hooks name are copied now, with the files beside them.
 
 Scripts can't run from `/tmp` on this machine, so I set `TMPDIR` to a folder where they can.
+
+## The second set, 24 more
+
+Another agent (Claude again) wrote [cases2.json](cases2.json) from guardtry's README, told not to open the code, the tests or the cases above. I pushed the set and [my guesses](GUESSES2.md) at 154c2c4 and then ran it
+against the version fixed after run 1 (6d30b10), on 2.1.357, 2026-12-23. [As printed](run1-set2-2.1.357.txt): **23 right, 1 wrong**.
+
+I had guessed none wrong, and named case 16 as the likeliest to go bad. It did. The hook sleeps 1.5 seconds, has a `timeout` of 1, and then blocks. The direct run was stopped and guardtry's ran.
+So I ran that case more, with other sleeps, four times each way:
+
+| the hook sleeps (timeout 1) | direct run | guardtry |
+|---|---|---|
+| 0.5 s | stopped 4 of 4 | stopped 4 of 4 |
+| 1.5 s | ran 4 of 4, after being stopped in the scored run | IT RAN 3, stopped 1 |
+| 1.9 s | ran 4 of 4 | IT RAN 4 of 4 |
+| 5 s | ran 4 of 4 | IT RAN 4 of 4 |
+
+Past its timeout a blocking hook stops nothing, and close to it the answer can change from run to run. I count the case as wrong anyway, because that was the rule.
+
+These are common guards: deny rules, exit codes, a misspelled matcher. Set 1 was full of odd ones, so 23 of 24 here and 16 of 24 there aren't a before and after.

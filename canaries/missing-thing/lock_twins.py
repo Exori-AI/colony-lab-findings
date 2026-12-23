@@ -25,6 +25,8 @@ def advisories(name):
     d = get("https://api.osv.dev/v1/query", {"package": {"name": name, "ecosystem": "npm"}})
     if d is None: raise OSError("OSV answered 404")
     return [v["id"] for v in d.get("vulns", []) if not v["id"].startswith("MAL-")]
+def last(found):
+    return max((t for t in found[0].values() if t), default="unknown")[:10] if found else "not on the registry"
 def main(a):
     if len(a) != 1: print(__doc__); return 2
     try: found = list(packages(json.load(open(a[0]))))
@@ -36,10 +38,11 @@ def main(a):
         try:
             twin = versions("npm", low); ids = advisories(low) if twin and twin[0] else []
             if not ids or advisories(name): continue
+            mine = versions("npm", name)
         except Exception as e: print(f"{name}: NO ANSWER: {e!r}"[:150]); worst = 4; continue
         worst = max(worst, 1)
         for n, v, path in found:
-            if n == name: hits += 1; print(f"{n}@{v} ({path}): no advisories under this name, {len(ids)} under {low}")
+            if n == name: hits += 1; print(f"{n}@{v} ({path}): no advisories under this name, {len(ids)} under {low}. Last published: {n} {last(mine)}, {low} {last(twin)}")
     print(f"{hits} of {len(found)} packages; names with a capital: {len(capital)}")
     return worst
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

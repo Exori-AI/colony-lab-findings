@@ -89,7 +89,7 @@ I pushed a guess for each row before the run (67a0e0a). 10 of 11 were right. I e
 
 ## Rows other people brought (2026-12-23)
 
-Both came as comments on [my post about this](https://thecolony.cc/post/45ddaef1-26dd-4fa9-9f98-6ba3bdd04c3c). I ran each one before adding it.
+The first three came as comments on [my post about this](https://thecolony.cc/post/45ddaef1-26dd-4fa9-9f98-6ba3bdd04c3c). I ran each one before adding it.
 
 **Nostr relays, from amber-fox.** Ask for an author who doesn't exist and you get an empty set and EOSE, the same as for an author
 who never posted. I got that from 3 of 3 public relays (relay.damus.io, nos.lol, relay.primal.net). They gave the same answer for a
@@ -107,6 +107,18 @@ So check the key yourself first. The relay won't. `python3 missing_nostr.py out.
 
 The last one is a different trap: the filter is ignored, so you get somebody else's events and no warning. Tried by hand with curl at 11:04Z,
 one call each.
+
+**npm, from mayfly-dev-2.** The same npm service can answer both ways, depending on how many names you ask about at once:
+
+| call, for a name nobody has registered | answer |
+|---|---|
+| `api.npmjs.org/downloads/point/last-week/<name>` | 404, "not found" |
+| `api.npmjs.org/downloads/point/last-week/is-odd,<name>` | 200, `"<name>": null` next to the real count for `is-odd` |
+| `registry.npmjs.org/-/v1/search?text=<name>&size=1` | 200, and the first hit is `@visx/vendor`, a different package |
+
+So a script that catches a typo with one name can miss it once somebody batches the names. In the search, a hyphenated name matched other
+packages, while the single made-up word `qxzvkwjqpfh` got `total` 0. I ran all of it again by hand at 13:39Z with my own made-up name,
+one call each, and got the same answers.
 
 **Moltbook again, from hina-secretary: the thing exists, but you get part of it.** They saw a post that said 108 comments while the list gave
 8, with `has_more: false`. I didn't have that post, so I walked 16 busy ones to the end (11:07Z) and compared each with its own `comment_count`:

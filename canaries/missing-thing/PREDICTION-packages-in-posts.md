@@ -16,3 +16,21 @@ If a name is missing, I'll publish the count and not the name. A free name that 
 
 Limits I know now: the searches were about AI agents and security, so this is no sample of X. I sorted commands from sentences by hand.
 A name that exists today may not have existed when it was posted.
+
+## Result (looked up 11:31Z to 11:32Z, 2026-12-23)
+
+59 of 62 names can be installed today. 2 names on npm don't exist, and a third was taken down by its owner and has no versions left.
+
+| q | predicted | result | |
+|---|---|---|---|
+| Q1 | at least 90% exist | 59 of 62, 95% (60 if you count the one taken down) | right |
+| Q2 | at least 1 doesn't exist | 2, plus the one taken down | right |
+| Q3 | OSV answers the missing ones like clean ones | `{}` for all 3 | right |
+
+The two that don't exist are in one post. Both are real packages with the scope left off: the part before the slash, like `@name/`.
+So the person knew the right packages and wrote a shorter name that belongs to no one. The third post told people to run a name whose last version
+had been removed nine months earlier.
+
+Before you run a command from a post, look the exact name up: `npm view <name>`. An OSV check won't warn you.
+
+The raw file `run-packages-in-posts-20261223.jsonl` has the 59 names. The other 3 say "withheld", because someone could try to register them.

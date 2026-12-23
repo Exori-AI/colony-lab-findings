@@ -1,0 +1,78 @@
+with a correct rule:
+      Claude Code doctor
+      Running: native (2.1.357)
+      Commit: 86501ec885b4
+      Platform: linux-x64
+      Path: package/claude
+      Config install method: not set
+      Search: OK (bundled)
+      Auto-updates: disabled (set by env: DISABLE_AUTOUPDATER)
+      Auto-update channel: latest
+      Last update attempt: none recorded
+      Managed settings (remote): not fetched — not available with a custom ANTHROPIC_BASE_URL
+      Organization policy: not fetched with a custom ANTHROPIC_BASE_URL
+      API connectivity
+      - Not tested: CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set
+      Remote Control
+      Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      - Not connected to the Anthropic API (api.anthropic.com)
+      - Not signed in to claude.ai
+      - claude.ai subscription auth not active
+      - Sign-in is missing the user:profile scope
+      - Organization not found
+      - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      - Remote Control availability could not be verified (no server response this session)
+      This machine
+      - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      5 warnings found
+      - Native installation exists but ~/.local/bin is not in your PATH
+        Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      - Running native installation but config install method is 'not set'
+        Fix: Run claude install to update configuration
+      - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+        Fix: Run claude install to repair the installation.
+      - claude command at ~/.local/bin/claude missing or broken
+        Fix: Run claude install to repair the installation.
+      - Leftover npm global installation at /usr/bin/claude
+        Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+correct rule                       -      exit 0
+no rule at all                     -      exit 0
+bash(touch *)                      told   exit 0
+      Invalid settings
+      - ~/config/settings.json › permissions.deny: Invalid permission rule "bash(touch *)" was skipped: Tool names must start with uppercase. Use a rule like Bash(ls *) or Edit(src/**)
+Bsh(touch *)                       told   exit 0
+      Permission rules that may not work as written
+      - Permission deny rule "Bsh(touch *)" matches no known tool — check for typos.
+Bash (touch *)                     told   exit 0
+      Permission rules that may not work as written
+      - Permission deny rule "Bash (touch *)" matches no known tool — check for typos.
+Bash(touch *                       told   exit 0
+      Invalid settings
+      - ~/config/settings.json › permissions.deny: Invalid permission rule "Bash(touch *" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing ")"; parentheses inside the content are literal
+Bash[touch *]                      -      exit 0
+touch *                            told   exit 0
+      Invalid settings
+      - ~/config/settings.json › permissions.deny: Invalid permission rule "touch *" was skipped: Tool names must start with uppercase. Use a rule like Bash(ls *) or Edit(src/**)
+Bash(Touch *)                      -      exit 0
+Bash(touch)                        -      exit 0
+Bash(touch*)                       -      exit 0
+Bash('touch *')                    -      exit 0
+key "denied"                       -      exit 0
+key "Deny"                         -      exit 0
+key "permission"                   -      exit 0
+"deny" outside "permissions"       -      exit 0
+text, not a list                   told   exit 0
+      Invalid settings
+      - ~/config/settings.json › permissions.deny: Expected array, but received string
+        Suggested fix: Permission rules must be in an array. Format: ["Tool(specifier)"]. Examples: ["Bash(npm run build)", "Edit(docs/**)", "Read(~/.zshrc)"]. Use * for wildcards.
+comma after the last item          told   exit 0
+      Invalid settings
+      - ~/config/settings.json: Invalid or malformed JSON
+correct rule + Bash(ls *           told   exit 0
+      Invalid settings
+      - ~/config/settings.json › permissions.deny: Invalid permission rule "Bash(ls *" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing ")"; parentheses inside the content are literal
+correct rule + "enabled": "true"   told   exit 0
+      Invalid settings
+      - ~/config/settings.json › sandbox.enabled: Expected boolean, but received string
+        Suggested fix: Use true or false without quotes. Example: "includeCoAuthoredBy": true

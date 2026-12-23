@@ -25,5 +25,10 @@ Both held. Go 1.27.5, govulncheck v1.11.0, database updated 2026-12-16.
 
 Both programs and the full outputs are in [govulncheck-logrus](govulncheck-logrus). To run it yourself: `cd` into either folder and run `govulncheck ./...`.
 
-This matters for a project still on the old path. The proxy's go.mod for v1.0.6 still has the capital S. In v1.8.3 and v1.9.3 it's lowercase.
-I haven't counted how many projects are still on the old path. I also haven't triggered the crash itself: the match is on the code and on the function the advisory names.
+## The bug itself, 17:23Z
+
+The advisory's bug works on the old path. After one line of 70,000 characters with no newline, the log writer is closed and later lines fail too ([trigger](govulncheck-logrus/trigger/main.go)).
+I ran it on v0.6.5, v1.0.0 and v1.0.6 under the capital path, and govulncheck said "No vulnerabilities found." for all three. With `sirupsen` v1.9.3 the same program has no error.
+
+`writerScanner` is in the 28 capital-path versions from v0.6.5 to v1.0.6. The old path can't get the fix: from v1.1.0 on, go.mod has the lowercase name, and `go get github.com/Sirupsen/logrus@v1.8.3` refuses.
+The way out is to change the import to `github.com/sirupsen/logrus`. I haven't counted how many projects are still on the old path.

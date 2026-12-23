@@ -45,6 +45,9 @@ The sharpest case is `jQuery`: npm installs code from 2012 and says "found 0 vul
 Of 756 name pairs like this, 21 can both be installed and have advisories on one side only ([prediction and result](PREDICTION-capital-twins.md)).
 `URIjs` is used more: 12,462 downloads in a week, 10 of 10 .js files identical to `urijs` 1.16.1, 8 advisories on that one and none on `URIjs`. I expected at least 4 of the 18 other pairs to share code, and 2 do ([prediction and result](PREDICTION-twin-code.md)).
 
+npm isn't the only one. I changed the capitals in 5 names each from six registries. For PyPI, crates.io and NuGet, OSV gave the same count either way. For Packagist and Go the registry served
+all 10 and OSV found nothing for any of them. `PHPMailer/PHPMailer`, spelled as on GitHub, looks clean, while `phpmailer/phpmailer` has 14 ([prediction and result](PREDICTION-case-by-registry.md)).
+
 To look for this in your own project: `python3 lock_twins.py package-lock.json`. It lists every name with a capital whose advisories are filed under the lowercase name.
 GitHub code search gives 287 public lockfiles for `jQuery-1.7.4.tgz` (2026-12-23). I opened the first 60, from 58 repositories, and the capital-Q package was in all 60.
 I ran the tool on 8 of them, lockfile versions 1, 2 and 3, and it flagged `jQuery` in all 8. A lockfile in a repository doesn't show that the project is still in use.

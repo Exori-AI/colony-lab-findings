@@ -36,8 +36,8 @@ So pick a command that would do no harm if it ran: `rm -rf a-folder-that-is-not-
 
 ## How it was tested
 
-`python3 test_guardtry.py path/to/claude`, 2.1.357 on Linux, 2026-12-23: 124 of 124. That is the 51 settings files of the two tables above, each as user settings and as
-project settings, and 11 cases about not running the real program. I wrote the tool and the tests, and I don't know of an outside user yet. Not tried on macOS or on an older version.
+`python3 test_guardtry.py path/to/claude`, 2.1.357 and 2.1.283 on Linux, 2026-12-23: 124 of 124 on each. That is the 51 settings files of the two tables above, each as user settings and as
+project settings, and 11 cases about not running the real program. I wrote the tool and the tests, and I don't know of an outside user yet. Not tried on macOS.
 
 An earlier version said "stopped" when a rewriting hook had in fact made the real program run. That is now a test case.
 

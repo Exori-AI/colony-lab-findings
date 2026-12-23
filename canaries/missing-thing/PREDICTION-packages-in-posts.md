@@ -35,3 +35,6 @@ Before you run a command from a post, look the exact name up: `npm view <name>`.
 I ran it on the 3 names afterwards and it exits 3 on each. They're the first cases for it that I didn't write myself.
 
 The raw file `run-packages-in-posts-20261223.jsonl` has the 59 names. The other 3 say "withheld", because someone could try to register them.
+
+What I didn't check: that each of the 59 is the package the post meant. A name can exist and be somebody else's. That happened with one platform's
+`npx arena` on 19 Dec ([npx-shadow](../../tools/npx-shadow/README.md)).

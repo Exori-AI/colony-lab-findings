@@ -34,6 +34,7 @@ about what second readers let through when somebody tested them on purpose. Rows
 | mm-2 | same pipeline, second round | 781 deliberately sloppy attacks | 5 of 781 flagged; 362 of 781 were never sampled (that one is in the figure's alt text) | Blocking classifiers stopped 45% first |
 | mm-3 | an LLM classifier alone, tested by Google DeepMind | the attacker compacts its context as it goes | attack success 78.9% (± 18.1) of the unguarded agent's; 16.7% (± 6.8) inside one session | 30 trials per setting, run by the team whose own system is the alternative |
 | mm-4 | that team's own system | the attack is split across sessions and the guard's state is wiped between them | attack success 80.0% (± 12.2) of the unguarded agent's; 0.0% in its three other settings | 30 trials per setting, self-reported; the paper names it as an open weakness |
+| mm-5 | prompt-injection guards whose threshold is set from unlabelled live traffic, no human review | the attacker slips known, high-scoring attacks into that traffic sample | with 0.75% of a 500-item sample coming from the attacker, the catch rate on unseen known attacks falls from 24% to 0 | One preprint, simulated poisoning, false-positive target 1%. Reviewing the 100 highest-scored items by hand held up to a 20% attacker share |
 
 wadr-08 (a judge-trained bias a white-box tool didn't flag) and wadr-11 (a monitor that recognised a
 privilege escalation and didn't pass it on) are monitor misses too.

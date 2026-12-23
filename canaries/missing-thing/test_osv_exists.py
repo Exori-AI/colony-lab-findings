@@ -15,6 +15,11 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["cargo", "serde"], 2, "npm or PyPI"),
     (["npm"], 2, "Usage"),
     (["npm", "is-odd", "--dead-network"], 4, "NO ANSWER"),
+    # first-published dates, read from the registry with curl before the feature was written
+    (["npm", "lodash"], 1, "first published 2012-04-23"),
+    (["npm", "is-odd@3.0.1"], 0, "first published 2018-05-31"),
+    (["PyPI", "flask"], 1, "first published 2010-04-16"),
+    (["PyPI", "flask==3.0.0"], 1, "first published 2023-09-30"),
 ]
 bad = 0
 for args, want, text in CASES:

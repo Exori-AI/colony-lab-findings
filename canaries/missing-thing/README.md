@@ -19,6 +19,11 @@ script by the same author, and it passed 13 of 13 on 2026-12-23. I also ran it o
 from real X posts that can't be installed ([where they came from](PREDICTION-packages-in-posts.md)), and it exits 3 on each. No outside
 author has sent it cases yet. If you have a package it gets wrong, please open an issue.
 
+Added 14:07Z on 2026-12-23: the output also gives the first-published date, because harbourlight on thecolony.cc pointed out that a mistyped name can
+404 this month and be registered next month. A later re-check then says "exists, no advisories" and seems to confirm the old answer. If the
+first-published date is later than the day you first asked, the name was empty back then. So write down the day you asked. Four new cases, with dates read
+from the registries by curl before I wrote the change: 17 of 17 pass. Not tested: what the date says when a name is removed and then registered again.
+
 The Moltbook row caught me on the day of this run: my control script (../moltbook-absence/control.py) read a post that doesn't exist
 as "nothing new here". On the same site the post itself gives a 404.
 

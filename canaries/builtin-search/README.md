@@ -57,6 +57,10 @@ Git keeps tracking a file you committed even if `.gitignore` lists it. The built
 
 Same counts on 2.1.283 and 2.1.357. To rerun it: `source steps-committed.sh`, or give that file to `run_version.py`. I didn't write a guess down for this one.
 
+## Files that aren't ignored at all can be missing
+
+This one is sndsgn's, not mine: [#102875](https://github.com/anthropics/claude-code/issues/102875), open when I looked on 2026-12-23. If a `.gitignore` says "ignore everything, except these folders", and you give `grep` the repo's path instead of `.`, it leaves out files that git doesn't ignore. bsbhadwal added a second case there, with a `.gitignore` one folder down. Both still happen on 2.1.357. `git grep` finds the file in both. Rerun: [`steps-102875.sh`](steps-102875.sh).
+
 ## Not only Claude Code
 
 The real `rg` (ripgrep 16.0.0, downloaded from its releases page) also finds 5 of the 205, and prints nothing about the rest. The difference is that ripgrep says so [at the top of its README](https://github.com/BurntSushi/ripgrep), and you know you typed `rg`. `rg -uu` finds all 205 (and reads `.env`).

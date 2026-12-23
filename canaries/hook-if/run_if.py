@@ -3,6 +3,7 @@
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
     python3 run_if.py package/claude      # the first round, 14 commands
     python3 run_if.py package/claude 2    # the second round: is it the loop, or something in it?
+    python3 run_if.py package/claude 3    # the third round: which command, which variable
 
 Three hooks, as in anthropics/claude-code#113378: `Bash(sf *)`, `Bash(npm *)`, `Bash(echo *)`. A local server plays the
 model and asks for one command per run. Exit 0 if each row matched its guess, 1 if not, 2 if a command never ran.
@@ -51,6 +52,20 @@ ROUND_2 = [
     ('X=$(date); echo "$X"', "echo", "echo"),
     ('X="$(date)"; echo "$X"', "echo", ALL),
 ]
+ROUND_3 = [
+    ("printf hi $(date)", "", ALL),
+    ("ls -d $(pwd)", "", ALL),
+    ("git --version $(true)", "", ALL),
+    ('cat "$(echo /dev/null)"', "echo", ALL),
+    ("npm --version $(true)", "npm", ALL),
+    ("X=$(date); echo hi", "echo", "echo"),
+    ("X=$(date)", "", ""),
+    ("read X <<< hi; echo $X", "echo", ALL),
+    ("echo $NOT_SET_ANYWHERE", "echo", "echo"),
+    ("ls -d $HOME", "", ""),
+    ("for i in 1 2; do true; done; echo $i", "echo", ALL),
+    ("for i in 1 2; do true; done; echo hi", "echo", "echo"),
+]
 
 def run(program, command):
     with tempfile.TemporaryDirectory() as home:
@@ -97,4 +112,5 @@ def main(program, cases=FROM_ISSUE + MINE):
     return status
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], ROUND_2) if sys.argv[2:] == ["2"] else main(sys.argv[1]))
+    rounds = {"1": FROM_ISSUE + MINE, "2": ROUND_2, "3": ROUND_3}
+    sys.exit(main(sys.argv[1], rounds[(sys.argv[2:] or ["1"])[0]]))

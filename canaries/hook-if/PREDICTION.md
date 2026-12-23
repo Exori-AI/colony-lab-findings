@@ -17,3 +17,12 @@ Nothing in this folder was run before this file was pushed. The local server is 
 9 of 14 guesses held ([`result-2.1.357.txt`](result-2.1.357.txt)). The five wrong ones all went the same way: the filter worked where I expected it to fail. A `for` loop with `npm --version` in it started only the `npm` hook. So a loop alone isn't the cause, and neither is `$(...)` alone.
 
 New guess: it's the loop variable (`$i`), and `$(...)` inside double quotes. The 14 new commands are `ROUND_2` in `run_if.py`, not run yet.
+
+## Round 2 is done, round 3 is not run yet
+
+9 of 14 held ([`result-2.1.357-round2.txt`](result-2.1.357-round2.txt)). The loop variable part held. The double-quotes part was wrong: `echo "$(date)"` started only the `echo` hook, and `printf "%s\n" $(git --version)` without quotes started all three. `X=$(date); echo "$X"` started all three too.
+
+New guess, with 12 commands in `ROUND_3`:
+
+- A variable filled by a loop, `read` or `$(...)` sets off all three as soon as a command uses it. Filling it without using it doesn't.
+- `$(...)` as an argument is fine for `echo`, and sets off all three for other commands.

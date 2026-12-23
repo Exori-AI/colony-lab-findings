@@ -1,0 +1,16 @@
+2.1.357 (Claude Code)
+command                                              expected     guess        started
+for i in 1 2; do echo hi; done                       echo         echo         echo
+for i in 1 2; do echo $i; done                       echo         sf npm echo  sf npm echo
+for i in 1 2; do echo "$i"; done                     echo         sf npm echo  sf npm echo
+for i in 1 2; do echo "$HOME"; done                  echo         echo         echo
+for i in 1 2; do printf "%s\n" hi; done              none         none         none
+while read l; do echo "$l"; done <<< hi              echo         sf npm echo  sf npm echo
+echo "$HOME"                                         echo         echo         echo
+echo "$(date)"                                       echo         sf npm echo  echo   WRONG GUESS
+echo "now: $(date)"                                  echo         sf npm echo  echo   WRONG GUESS
+echo "`date`"                                        echo         sf npm echo  echo   WRONG GUESS
+echo $(git --version)                                echo         echo         echo
+printf "%s\n" $(git --version)                       none         none         sf npm echo   WRONG GUESS
+X=$(date); echo "$X"                                 echo         echo         sf npm echo   WRONG GUESS
+X="$(date)"; echo "$X"                               echo         sf npm echo  sf npm echo

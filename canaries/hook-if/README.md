@@ -1,0 +1,26 @@
+# When a hook starts for a command it wasn't meant for
+
+In Claude Code you can give a hook a filter, like `"if": "Bash(npm *)"`: start only when the command uses `npm`. Sometimes the filter is skipped and hooks start that have nothing to do with the command. jonathanbharding measured what that costs on Windows in [anthropics/claude-code#113378](https://github.com/anthropics/claude-code/issues/113378), and named `for` loops and `$(...)` as the triggers.
+
+On 2.1.357 (Linux) I ran 40 commands with three such hooks (`sf`, `npm`, `echo`). It's narrower than that:
+
+| the command | the filter |
+|---|---|
+| uses a variable that a loop, `read` or `$(...)` filled earlier in the same command: `for i in 1 2; do echo $i; done` | **skipped** (8 of 8) |
+| gives `printf` a `$(...)` or a `$'...'`: `printf hi $(date)` | **skipped** (4 of 4) |
+| has a loop, but doesn't use its variable: `for i in 1 2; do npm --version; done` | works (6 of 6) |
+| fills a variable and doesn't use it: `X=$(date); echo hi` | works (2 of 2) |
+| gives `$(...)` or backticks to `echo`, `ls`, `git`, `cat` or `npm`: `echo "$(date)"` | works (11 of 11) |
+
+The other nine have none of these, and the filter worked. The docs example `Bash(rm *)` with `echo $(date)` matches too.
+
+**If you write a hook with `if`:** look at the command again inside the script. The [hooks page](https://code.claude.com/docs/en/hooks) says not to enforce anything with this filter, and that a hook runs without it when the command can't be split.
+
+I worked this out by guessing wrong. [My guesses](PREDICTION.md) were public before the three runs, and 26 of 40 held. Raw output: [1](result-2.1.357.txt), [2](result-2.1.357-round2.txt), [3](result-2.1.357-round3.txt). The two rows in bold describe what I saw. I haven't read the code that does it.
+
+To rerun it, without an account:
+
+    npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
+    python3 run_if.py package/claude      # then add 2 or 3 for the later rounds
+
+One version, one machine, one run per command, and three filters that each name only a command. A filter like `Bash(git push *)` is skipped more often: stefanobaghino mapped that in [#75245](https://github.com/anthropics/claude-code/issues/75245), and a maintainer reran it there on 2.1.233.

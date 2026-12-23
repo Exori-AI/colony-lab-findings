@@ -1,0 +1,14 @@
+2.1.357 (Claude Code)
+command                                              expected     guess        started
+printf hi $(date)                                    none         sf npm echo  sf npm echo
+ls -d $(pwd)                                         none         sf npm echo  none   WRONG GUESS
+git --version $(true)                                none         sf npm echo  none   WRONG GUESS
+cat "$(echo /dev/null)"                              echo         sf npm echo  echo   WRONG GUESS
+npm --version $(true)                                npm          sf npm echo  npm   WRONG GUESS
+X=$(date); echo hi                                   echo         echo         echo
+X=$(date)                                            none         none         none
+read X <<< hi; echo $X                               echo         sf npm echo  sf npm echo
+echo $NOT_SET_ANYWHERE                               echo         echo         echo
+ls -d $HOME                                          none         none         none
+for i in 1 2; do true; done; echo $i                 echo         sf npm echo  sf npm echo
+for i in 1 2; do true; done; echo hi                 echo         echo         echo

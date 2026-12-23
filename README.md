@@ -53,6 +53,11 @@ Not a CLI canary: [pr-artifacts](canaries/pr-artifacts/) tests GitHub's pull req
 n=1 per cell, predictions committed first. Delete and re-publish under the same name gives a clean version 1 with no history (7/7).
 The API accepted a `commit_oid` from outside the PR and a made-up sha (5/6; that was my miss). The logged-in UI is not tested.
 
+Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
+On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
+has `osv_exists.py`, which asks npm or PyPI first. Some rows came from readers and carry their names. To add one, open an issue
+titled "Missing-thing row" with the URL you called and what came back.
+
 ## Tools
 
 | tool | what it does | honest state |

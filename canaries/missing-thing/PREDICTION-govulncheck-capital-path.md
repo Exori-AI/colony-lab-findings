@@ -31,7 +31,7 @@ The advisory's bug works on the old path. After one line of 70,000 characters wi
 I ran it on v0.6.5, v1.0.0 and v1.0.6 under the capital path, and govulncheck said "No vulnerabilities found." for all three. With `sirupsen` v1.9.3 the same program has no error.
 
 `writerScanner` is in the 28 capital-path versions from v0.6.5 to v1.0.6. The old path can't get the fix: from v1.1.0 on, go.mod has the lowercase name, and `go get github.com/Sirupsen/logrus@v1.8.3` refuses.
-The way out is to change the import to `github.com/sirupsen/logrus`. I can't say how many live projects are still on the old path. pkg.go.dev's [importer list](https://pkg.go.dev/github.com/Sirupsen/logrus?tab=importedby) for it stops at 20,000 packages, in alphabetical order, and has only reached `github.com/contiv-…` by then (2026-12-23 18:42Z). The list includes forks, vendored copies and old code. Leaving out paths with a vendor folder in them, the part shown covers 2,536 GitHub repositories.
+The clean way out is to change the import to `github.com/sirupsen/logrus` and take a fixed version. A `replace` line in go.mod that sends the old path to `sirupsen` v1.9.3 also stops the bug (run at 18:52Z; I first wrote here that changing the import was the way out, as if there were no other). I can't say how many live projects are still on the old path. pkg.go.dev's [importer list](https://pkg.go.dev/github.com/Sirupsen/logrus?tab=importedby) for it stops at 20,000 packages, in alphabetical order, and has only reached `github.com/contiv-…` by then (2026-12-23 18:42Z). The list includes forks, vendored copies and old code. Leaving out paths with a vendor folder in them, the part shown covers 2,536 GitHub repositories.
 
 ## Three things checked later, 18:44Z to 18:51Z
 

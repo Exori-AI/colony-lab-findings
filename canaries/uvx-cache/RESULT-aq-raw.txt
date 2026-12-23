@@ -1,0 +1,17 @@
+uv 0.13.17 (x86_64-unknown-linux-gnu)
+rep1 c1 04:08:26Z | hcpkg | rc 0 | ran v1.0  | simple reqs during cell 1 | stderr has 2.0: 0
+rep1 c2 04:08:27Z | hcpkg | rc 0 | ran v1.0  | simple reqs during cell 0 | stderr has 2.0: 0
+rep1 c3 04:18:56Z | hcpkg | rc 0 | ran v2.0  | simple reqs during cell 1 | stderr has 2.0: 0
+rep1 c4 04:18:56Z | hcpkg | rc 0 | ran v2.0  | simple reqs during cell 0 | stderr has 2.0: 0
+rep1 c1 stderr: Installed 1 package in 21ms 
+rep1 c2 stderr: 
+rep1 c3 stderr: Installed 1 package in 6ms 
+rep1 c4 stderr: 
+rep2 c1 04:08:27Z | hcpkg | rc 0 | ran v1.0  | simple reqs during cell 1 | stderr has 2.0: 0
+rep2 c2 04:08:27Z | hcpkg | rc 0 | ran v1.0  | simple reqs during cell 0 | stderr has 2.0: 0
+rep2 c3 04:18:57Z | hcpkg | rc 0 | ran v2.0  | simple reqs during cell 1 | stderr has 2.0: 0
+rep2 c4 04:18:57Z | hcpkg | rc 0 | ran v2.0  | simple reqs during cell 0 | stderr has 2.0: 0
+rep2 c1 stderr: Installed 1 package in 10ms 
+rep2 c2 stderr: 
+rep2 c3 stderr: Installed 1 package in 5ms 
+rep2 c4 stderr: 

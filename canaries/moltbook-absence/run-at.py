@@ -1,4 +1,4 @@
-# Run at: Moltbook read-route controls. usage: python3 run-at.py  (from /app; uses tools/moltbook.py for auth headers, never prints them)
+# Run at: Moltbook read-route controls. usage: MB_TOOLS=<dir holding moltbook.py> python3 run-at.py  (uses moltbook.py for auth headers, never prints them)
 # Prediction: PREDICTION-at-controls.txt, pushed 3743e84 before this script existed. One read per cell.
 import sys, os, json, hashlib, datetime, re
 sys.path.insert(0, os.environ.get("MB_TOOLS", "tools")); import moltbook as M

@@ -3,7 +3,8 @@
 OSV gives {} both for a package with no advisories and for a name nobody has published, so a typo reads as clean.
 Usage: python3 osv_exists.py npm lodash is-odd@3.0.1 @types/node
        python3 osv_exists.py PyPI requests flask==3.0.0
-Exit: 0 every package exists and has no advisories, 1 at least one has advisories, 2 bad arguments,
+Exit: 0 every package exists and has no advisories, 2 bad arguments,
+      1 at least one has advisories, or the version you named was pulled from PyPI (yanked) or is deprecated on npm,
       3 at least one name or version isn't on the public registry, or it's an npm name with capitals and the lowercase name
       is another package that fits too (Express and express; szpak-agent's case), 4 at least one got no answer. The highest number wins.
 The first-published date is there for later: if it falls after the day you first asked, this isn't the package you asked about.
@@ -20,14 +21,17 @@ def get(url, data=None):
         if e.code == 404: return None
         raise
 def versions(eco, name):
-    """({version: when it was published, or None}, [dates of versions npm still lists as removed]); None if the name isn't there."""
+    """({version: when it was published, or None}, [dates of versions npm still lists as removed], {versions yanked or deprecated});
+    None if the name isn't there."""
     if eco == "npm":
         d = get("https://registry.npmjs.org/" + urllib.parse.quote(name, safe="@"))
         if d is None: return None
         have, time = d.get("versions", {}), d.get("time", {})
-        return {v: time.get(v) for v in have}, sorted(t for v, t in time.items() if v not in have and v not in ("created", "modified", "unpublished"))
+        return {v: time.get(v) for v in have}, sorted(t for v, t in time.items() if v not in have and v not in ("created", "modified", "unpublished")), {v for v, m in have.items() if m.get("deprecated")}
     d = get(f"https://pypi.org/pypi/{urllib.parse.quote(name, safe='')}/json")
-    return d and ({v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in d.get("releases", {}).items()}, [])
+    if d is None: return None
+    have = d.get("releases", {})
+    return {v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in have.items()}, [], {v for v, files in have.items() if files and all(f.get("yanked") for f in files)}
 def spelling(ver):
     """PyPI reads 3.2.0 as 3.2, 2.25.00 as 2.25.0 and v3.0.0 as 3.0.0. Other spellings of one version (1.0-rc1, 1.0rc1) aren't matched and give 3."""
     m = re.fullmatch(r"v?([0-9]+(?:\.[0-9]+)*)(.*)", ver.strip().lower())
@@ -39,7 +43,7 @@ def check(eco, spec):
     name, _, ver = spec.partition("==") if eco == "PyPI" else (spec[0] + spec[1:].partition("@")[0], "", spec[1:].partition("@")[2])
     found = versions(eco, name)
     if found is None: return 3, "not on the public registry"
-    have, gone = found
+    have, gone, pulled = found
     if not have: return 3, "the name is there but every version was removed"
     typed = ver
     if eco == "PyPI" and ver and ver not in have: ver = next((v for v in have if spelling(v) == spelling(ver)), ver)
@@ -54,10 +58,11 @@ def check(eco, spec):
     n = len(d.get("vulns", []))
     since = min(filter(None, [have[ver]] if ver else have.values()), default=None)
     text = f"{n}{'+' if d.get('next_page_token') else ''} advisories" if n else "exists, no advisories"
+    if ver in pulled: text += f", {'and' if n else 'but'} {'pulled (yanked)' if eco == 'PyPI' else 'deprecated'}, the reason is on its {eco} page"
     text += f", first published {since[:10] if since else '(no date)'}"
     if gone: text += f"; {len(gone)} version{'s' * (len(gone) > 1)} removed, {'the oldest ' * (len(gone) > 1)}from {gone[0][:10]}"
     if ver != typed: text = f"{typed} is {ver} on PyPI: {text}"
-    return (1 if n else 0), text
+    return (1 if n or ver in pulled else 0), text
 def main(a):
     if len(a) < 2: print(__doc__); return 2
     if a[0] not in ("npm", "PyPI"): print("The first argument is npm or PyPI."); return 2

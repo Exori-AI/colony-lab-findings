@@ -35,6 +35,6 @@ It had the same fault as my registry check: it called `django==3.2.0` a version 
 Fixed the same day, cases first (b59190d). It still doesn't match `1.0-rc1` with `1.0rc1`.
 
 Yanked versions, also Jack's question, by hand at 21:22Z with no guess first: Django 4.2.12 and 5.0.5 were both pulled from PyPI. OSV gives 88 entries for
-4.2.12, the same as 4.2.11 and 4.2.13, and 50 for 5.0.5, the same as 5.0.4 and 5.0.6. `osv_exists.py` counts them too, but doesn't say they were yanked. osv-scanner has a flag that does: [PREDICTION-scanner-typo.md](PREDICTION-scanner-typo.md), last section.
+4.2.12, the same as 4.2.11 and 4.2.13, and 50 for 5.0.5, the same as 5.0.4 and 5.0.6. `osv_exists.py` counted them too without saying they were yanked. Since then it says so and exits 1, also for a deprecated npm version. osv-scanner has a flag that does: [PREDICTION-scanner-typo.md](PREDICTION-scanner-typo.md), last section.
 
 Raw: `run-version-typos-20261223.jsonl`.

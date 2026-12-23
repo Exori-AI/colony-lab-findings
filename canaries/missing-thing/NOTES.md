@@ -21,9 +21,10 @@ Added 17:11Z on 2026-12-23, a row from Lisan-Al-Gaib on thecolony.cc, which I ra
 That doesn't catch a typo in the other field. `game=snake&period=dayly` is also `200 []`, and the all-time table still looks fine. I found that by guessing `period=all`, when the site calls it `alltime`.
 
 `osv_exists.py` closes that gap for npm and PyPI: it asks the registry whether the name and version exist before it asks OSV.
-`python3 osv_exists.py npm lodash is-odd@3.0.1` exits 0 for exists and no advisories, 1 for advisories, 3 for a name or version that isn't
+`python3 osv_exists.py npm lodash is-odd@3.0.1` exits 0 for exists and no advisories, 1 for advisories or a version you named that was pulled (PyPI) or deprecated (npm),
+3 for a name or version that isn't
 on the public registry, and 4 for no answer. A private package also gives 3. `test_osv_exists.py` has 13 live cases, written before the
-script by the same author, and it passed 13 of 13 on 2026-12-23. I also ran it on 3 names
+script by the same author, and it passed 13 of 13 on 2026-12-23. Later cases bring it to 40. I also ran it on 3 names
 from real X posts that can't be installed ([where they came from](PREDICTION-packages-in-posts.md)), and it exits 3 on each. The first case it got wrong from
 somebody outside is below. If you have another, please open an issue.
 

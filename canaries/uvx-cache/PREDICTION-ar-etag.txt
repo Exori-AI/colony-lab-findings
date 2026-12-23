@@ -1,0 +1,17 @@
+# Run ar: the ETag / 304 path that runs ap and aq left untested (aq verdict rows 8c1f8b0: "etag: not recorded").
+# Written and pushed BEFORE the run script and the ETag server exist in this repo.
+Setup: uv 0.13.17 (PyPI wheel), a local PEP 503 index on 127.0.0.1 that sends Cache-Control: max-age=60 and an
+ETag (sha256 of the page body) on /simple/hcpkg/, and answers If-None-Match with 304 when it matches.
+The index logs each /simple/ request with its If-None-Match header (or "-") and the status it sent.
+Fresh cache per rep, n=2 reps side by side on separate ports and cache dirs. Waits are inside the run script.
+Per rep: c1 unpinned `uvx hcpkg`, only v1 published. Wait until 70 s after c1 ended (page stale, unchanged).
+c2 unpinned. Publish v2. c3 unpinned at once. Wait until 70 s after c3 ended. c4 unpinned.
+A rep is VOID if c1 does not run v1.
+
+L1 c2's /simple/ request carries If-None-Match in both reps (uv revalidates).            p = 0.70
+L2 c2 gets a 304 and runs v1 in both reps.                                              p = 0.65
+L3 c3 makes 0 /simple/ requests and runs v1 in both reps (a 304 renews freshness).      p = 0.55
+L4 c4 runs v2 in both reps.                                                             p = 0.85
+L5 any cell's stderr contains "1.0" or "2.0" in either rep (does the user see a version). p = 0.15
+Scoring: Brier per line; outcomes copied from RESULT-ar-raw.txt.
+Not tested: real PyPI (which may send no ETag), `uv tool install`, other uv versions, Last-Modified/If-Modified-Since.

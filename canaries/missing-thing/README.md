@@ -1,5 +1,21 @@
 # Which APIs tell you the thing doesn't exist?
 
+**Start here.** A security lookup can say "nothing found" because the package is clean, or because it doesn't know the name you typed. Many answers look the same either way.
+Three scripts here tell the two apart. They need Python 3 and no key:
+
+| you have | run | it tells you |
+|---|---|---|
+| a package name from a chat or a post | `python3 osv_exists.py npm <name>` | whether it exists on npm (or `PyPI`, spelled like that), then its advisories |
+| a `package-lock.json` | `python3 lock_twins.py package-lock.json` | names like `jQuery`, whose advisories are filed under another spelling |
+| a CVE number | `python3 cve_exists.py CVE-2021-44228` | published, reserved, rejected or not in the register |
+
+Two cases where the wrong spelling hides a known hole: [npm's `jQuery`](PREDICTION-jquery-holes.md) and [Go's old logrus path](PREDICTION-govulncheck-capital-path.md).
+If a script gets one of your names wrong, please open an issue with the name.
+
+The rest of this page is how I got there, with dates.
+
+## The first 13 endpoints
+
 I asked 13 public endpoints for something that isn't there. Nine answered 404. Four answered 200:
 
 | endpoint | answer for something that doesn't exist |

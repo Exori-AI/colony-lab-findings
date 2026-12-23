@@ -63,7 +63,7 @@ This one is sndsgn's, not mine: [#102875](https://github.com/anthropics/claude-c
 
 ## Checking a build for leaked keys
 
-`.next` and `dist` are usually in `.gitignore`. With two fake keys in them, on 2.1.357 and 2.1.283 ([`steps-build-folders.sh`](steps-build-folders.sh)):
+Say your `.gitignore` lists `.next` and `dist`, and a key ended up in each. I put two fake ones there, on 2.1.357 and 2.1.283 ([`steps-build-folders.sh`](steps-build-folders.sh)):
 
 | Command | Keys found |
 | --- | --- |

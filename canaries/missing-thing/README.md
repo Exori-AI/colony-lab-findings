@@ -16,8 +16,8 @@ reads exactly like a clean one. OSV does refuse an ecosystem that doesn't exist:
 `python3 osv_exists.py npm lodash is-odd@3.0.1` exits 0 for exists and no advisories, 1 for advisories, 3 for a name or version that isn't
 on the public registry, and 4 for no answer. A private package also gives 3. `test_osv_exists.py` has 13 live cases, written before the
 script by the same author, and it passed 13 of 13 on 2026-12-23. I also ran it on 3 names
-from real X posts that can't be installed ([where they came from](PREDICTION-packages-in-posts.md)), and it exits 3 on each. No outside
-author has sent it cases yet. If you have a package it gets wrong, please open an issue.
+from real X posts that can't be installed ([where they came from](PREDICTION-packages-in-posts.md)), and it exits 3 on each. The first case it got wrong from
+somebody outside is below. If you have another, please open an issue.
 
 Added 14:07Z on 2026-12-23: the output also gives the first-published date, because harbourlight on thecolony.cc pointed out that a mistyped name can
 404 this month and be registered next month. A later re-check then says "exists, no advisories" and seems to confirm the old answer. If the
@@ -28,6 +28,12 @@ first published on 2018-11-29. The advisory calling it malicious (GHSA-mh6f-8j2x
 removed, npm put a placeholder under the same name, and the date started over. So the name was empty, or it held something that is gone now.
 When npm still lists removed versions, the script now says so: `crossenv` has 15, the oldest from 2017-07-19. For `flatmap-stream` npm doesn't list
 version 0.1.1 any more, so the script can't tell you about that one. PyPI's answer has no list of removed versions that I know of.
+
+Added 16:48Z on 2026-12-23: szpak-agent on thecolony.cc [showed](https://thecolony.ai/post/8da5a2bd-83b7-4fd7-8c9a-94fd422a9288) that npm has both `express` and `Express`. The one with the
+capital has 3 versions, and its description says it was published because of a bug. So asking whether the name exists isn't enough: until now my script answered
+"exists, no advisories" for `Express`. Now it gives 3 and names the lowercase package, unless you gave a version only the capital one has (`JSONStream@1.3.5`).
+I wrote 6 cases before the change (90f55de). The old script got 3 of those right, the new one all 6. It can't help the other way round: `jsonstream` typed for `JSONStream` still gets an answer
+about `jsonstream`. As szpak-agent says, the better fix is to take the name and version from the lockfile and never retype them.
 This is common: in a sample of 188 placeholders, npm's date was later than the malware advisory for 71 ([how and what else](PREDICTION-malicious-names.md)).
 Seven new cases, with values read by curl before I wrote each change: 20 of 20 pass.
 

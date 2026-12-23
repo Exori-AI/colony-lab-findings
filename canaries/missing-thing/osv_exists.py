@@ -4,9 +4,11 @@ OSV gives {} both for a package with no advisories and for a name nobody has pub
 Usage: python3 osv_exists.py npm lodash is-odd@3.0.1 @types/node
        python3 osv_exists.py PyPI requests flask==3.0.0
 Exit: 0 every package exists and has no advisories, 1 at least one has advisories, 2 bad arguments,
-      3 at least one name or version isn't on the public registry, 4 at least one got no answer. The highest number wins.
+      3 at least one name or version isn't on the public registry, or it's an npm name with capitals and the lowercase name
+      is another package that fits too (Express and express; szpak-agent's case), 4 at least one got no answer. The highest number wins.
 The first-published date is there for later: if it falls after the day you first asked, this isn't the package you asked about.
 The name was empty then, or it held something that has been removed since: npm starts the date over (flatmap-stream).
+It can't tell the other way round: jsonstream typed for JSONStream gets an answer about jsonstream.
 A private package also gives 3: only the public registry is asked. Without a version, OSV counts advisories for any version, old ones too.
 """
 import json, sys, urllib.error, urllib.parse, urllib.request
@@ -33,6 +35,9 @@ def check(eco, spec):
     have, gone = found
     if not have: return 3, "the name is there but every version was removed"
     if ver and ver not in have: return 3, f"exists, but no version {ver}"
+    if eco == "npm" and name != name.lower():
+        low = versions(eco, name.lower())
+        if low and (ver in low[0] if ver else low[0]): return 3, f"exists, but {name.lower()} is a different package{' with the same version' if ver else ''}. Check which one you mean; OSV wasn't asked"
     q = {"package": {"name": name, "ecosystem": eco}}
     if ver: q["version"] = ver
     d = get("https://api.osv.dev/v1/query", q)

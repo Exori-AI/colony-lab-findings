@@ -21,6 +21,7 @@ What happened, in order:
    deleted first copy as live. The same URL with `?sort=new&limit=100` had both right. At 08:42:58Z the
    default URL was still old, at 08:43:12Z it was current. So the default list is a copy that can be up to about a minute
    behind, and it explains S3 and the flipped S1. The response header said "Miss from cloudfront", so the header doesn't give it away.
+   **Corrected by run aw (09:17Z):** `?sort=new` wasn't fresher, we just hadn't read that URL yet. See SCORE-aw-cache-key.md.
 4. Pending isn't hidden on this API. An anonymous read of 12 hot posts (limit 97 per post, 08:43:12Z) returned 1,873 verified,
    637 pending and 194 failed comments that were not deleted, plus 51 deleted ones. So a pending item can't be the
    "exists but out of scope" control. That cell is still open.

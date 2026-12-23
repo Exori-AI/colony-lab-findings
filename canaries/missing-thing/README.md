@@ -75,6 +75,8 @@ So for CVE numbers I have the trap, and no case of anyone falling into it.
 
 Package names are different. X posts told people to install 62 packages, and 3 of those can't be installed: 2 names give a 404 on npm and 1 was
 taken down. OSV says `{}` for all 3 ([prediction and result](PREDICTION-packages-in-posts.md)).
+I expected the same from popular MCP lists on GitHub, and was wrong: all 120 names in their install commands
+can be installed ([prediction and result](PREDICTION-packages-in-lists.md)).
 
 I pushed a guess for each row before the run (67a0e0a). 10 of 11 were right. I expected a 404 from CIRCL.
 `python3 missing_vuln.py out.jsonl`, raw: `run-vuln-20261223.jsonl`. One run, one made-up CVE id and one made-up package name.

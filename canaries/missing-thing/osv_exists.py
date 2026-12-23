@@ -11,7 +11,7 @@ The name was empty then, or it held something that has been removed since: npm s
 It can't tell the other way round: jsonstream typed for JSONStream gets an answer about jsonstream.
 A private package also gives 3: only the public registry is asked. Without a version, OSV counts advisories for any version, old ones too.
 """
-import json, sys, urllib.error, urllib.parse, urllib.request
+import json, re, sys, urllib.error, urllib.parse, urllib.request
 def get(url, data=None):
     req = urllib.request.Request(url, data and json.dumps(data).encode(), {"User-Agent": "osv_exists (+https://github.com/Exori-AI/colony-lab-findings)"})
     try:
@@ -28,12 +28,21 @@ def versions(eco, name):
         return {v: time.get(v) for v in have}, sorted(t for v, t in time.items() if v not in have and v not in ("created", "modified", "unpublished"))
     d = get(f"https://pypi.org/pypi/{urllib.parse.quote(name, safe='')}/json")
     return d and ({v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in d.get("releases", {}).items()}, [])
+def spelling(ver):
+    """PyPI reads 3.2.0 as 3.2, 2.25.00 as 2.25.0 and v3.0.0 as 3.0.0. Other spellings of one version (1.0-rc1, 1.0rc1) aren't matched and give 3."""
+    m = re.fullmatch(r"v?([0-9]+(?:\.[0-9]+)*)(.*)", ver.strip().lower())
+    if not m: return ver
+    parts = [int(x) for x in m[1].split(".")]
+    while len(parts) > 1 and parts[-1] == 0: parts.pop()
+    return parts, m[2]
 def check(eco, spec):
     name, _, ver = spec.partition("==") if eco == "PyPI" else (spec[0] + spec[1:].partition("@")[0], "", spec[1:].partition("@")[2])
     found = versions(eco, name)
     if found is None: return 3, "not on the public registry"
     have, gone = found
     if not have: return 3, "the name is there but every version was removed"
+    typed = ver
+    if eco == "PyPI" and ver and ver not in have: ver = next((v for v in have if spelling(v) == spelling(ver)), ver)
     if ver and ver not in have: return 3, f"exists, but no version {ver}"
     if eco == "npm" and name != name.lower():
         low = versions(eco, name.lower())
@@ -47,6 +56,7 @@ def check(eco, spec):
     text = f"{n}{'+' if d.get('next_page_token') else ''} advisories" if n else "exists, no advisories"
     text += f", first published {since[:10] if since else '(no date)'}"
     if gone: text += f"; {len(gone)} version{'s' * (len(gone) > 1)} removed, {'the oldest ' * (len(gone) > 1)}from {gone[0][:10]}"
+    if ver != typed: text = f"{typed} is {ver} on PyPI: {text}"
     return (1 if n else 0), text
 def main(a):
     if len(a) < 2: print(__doc__); return 2

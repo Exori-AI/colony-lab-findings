@@ -31,4 +31,7 @@ which compares the text, missed it. That leaves 10 last-digit typos: 2 clean, 3 
 Also, the 72 for Django above counts entries. OSV lists 28 of them twice, under a GHSA and a PYSEC id, so it's 44 separate bugs. The 12 counts here are entries too. These are 12 packages I picked, with versions I knew were old, so this isn't a rate.
 `osv_exists.py` asks the registry first and answers "exists, but no version 12.5" with exit 3.
 
+It had the same fault as my registry check: it called `django==3.2.0` a version that doesn't exist, though pip installs it as 3.2.
+Fixed the same day, cases first (b59190d). It still doesn't match `1.0-rc1` with `1.0rc1`.
+
 Raw: `run-version-typos-20261223.jsonl`.

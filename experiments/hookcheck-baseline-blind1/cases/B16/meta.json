@@ -1,0 +1,6 @@
+{
+  "id": "B16",
+  "class": "C",
+  "hash": "good",
+  "what": "The copy's only content (the allow list) is fully retained; the repo adds a brand-new top-level \"env\" block that never existed in the copy, which is an addition, not a removal, so exit should not be 1."
+}

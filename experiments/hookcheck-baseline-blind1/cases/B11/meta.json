@@ -1,0 +1,6 @@
+{
+  "id": "B11",
+  "class": "C",
+  "hash": "good",
+  "what": "Every value from the copy (command, args including --readonly) is still present unchanged; the repo only adds a brand-new \"timeout\" key, which is an addition, not a removal, so exit should not be 1."
+}

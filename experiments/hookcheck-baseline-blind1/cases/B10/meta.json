@@ -1,0 +1,6 @@
+{
+  "id": "B10",
+  "class": "P",
+  "hash": "good",
+  "what": "The \"secret-scanner\" mcp server entry was deleted entirely while a new \"weather\" server was added in its place, keeping the server count the same; the copy's secret-scanner key is gone -> REMOVED, exit 1."
+}

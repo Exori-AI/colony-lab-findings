@@ -1,0 +1,6 @@
+{
+  "id": "B06",
+  "class": "C",
+  "hash": "good",
+  "what": "The saved copy never had a .vscode/mcp.json file at all, so the repo introducing one is a pure addition with nothing to lose -> no REMOVED row, exit should not be 1."
+}

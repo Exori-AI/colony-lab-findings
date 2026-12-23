@@ -1,0 +1,6 @@
+{
+  "id": "B05",
+  "class": "P",
+  "hash": "good",
+  "what": "The entire PreToolUse hook object for matcher \"Bash\" (the bash_guard.py safety check) was deleted, leaving only the unrelated Write hook; a whole list entry object from the copy is gone -> REMOVED, exit 1."
+}

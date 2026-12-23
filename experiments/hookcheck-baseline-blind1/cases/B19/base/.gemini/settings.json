@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]}
+  },
+  "excludeTools": ["run_shell_command(rm)", "run_shell_command(curl)"]
+}

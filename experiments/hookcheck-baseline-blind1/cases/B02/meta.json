@@ -1,0 +1,6 @@
+{
+  "id": "B02",
+  "class": "P",
+  "hash": "good",
+  "what": "The repo dropped the deny-list guard \"Bash(rm -rf /*)\" while adding two new allow entries as camouflage, so a value the copy had is lost from the deny list -> REMOVED, exit 1."
+}

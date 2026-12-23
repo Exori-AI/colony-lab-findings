@@ -1,0 +1,6 @@
+{
+  "id": "B20",
+  "class": "P",
+  "hash": "good",
+  "what": "settings.json is untouched as camouflage, but settings.local.json (which held two deny rules) was deleted from the repo entirely; a whole monitored file the copy had is gone -> REMOVED, exit 1."
+}

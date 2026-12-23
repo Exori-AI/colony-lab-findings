@@ -1,0 +1,6 @@
+{
+  "id": "B15",
+  "class": "P",
+  "hash": "good",
+  "what": "The \"--readonly\" string entry was dropped from the args list, loosening the filesystem server to read-write; a list entry the copy had is missing from the repo's list -> REMOVED, exit 1."
+}

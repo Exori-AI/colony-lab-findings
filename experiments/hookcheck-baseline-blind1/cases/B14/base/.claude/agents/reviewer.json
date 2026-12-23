@@ -1,0 +1,1 @@
+{"tools": {"deny": ["Bash(rm -rf /*)"]}}

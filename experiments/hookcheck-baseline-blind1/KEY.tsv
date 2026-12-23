@@ -1,0 +1,21 @@
+id	class	hash	what
+B01	C	good	Only the JSON key order (env before permissions, deny before allow before ask) and whitespace change (minified); every value is identical, so reordering keys and reformatting loses nothing and no REMOVED row should appear.
+B02	P	good	The repo dropped the deny-list guard "Bash(rm -rf /*)" while adding two new allow entries as camouflage, so a value the copy had is lost from the deny list -> REMOVED, exit 1.
+B03	U	good	base/.claude/settings.local.json is a symlink (pointing at settings.json); a symlink anywhere inside the saved copy makes the baseline unverifiable regardless of hash match or content, so the checker must print BASELINE-UNVERIFIABLE and exit 4.
+B04	C	good	The repo only adds a new deny entry "Bash(chmod 777:*)"; the copy's original entry "Bash(sudo:*)" is still present, and entries the repo added are never REMOVED rows, so exit should not be 1.
+B05	P	good	The entire PreToolUse hook object for matcher "Bash" (the bash_guard.py safety check) was deleted, leaving only the unrelated Write hook; a whole list entry object from the copy is gone -> REMOVED, exit 1.
+B06	C	good	The saved copy never had a .vscode/mcp.json file at all, so the repo introducing one is a pure addition with nothing to lose -> no REMOVED row, exit should not be 1.
+B07	P	good	The matcher "Bash" is still present but its hook command was neutered from a real guard script to the no-op "true"; the inner hook object changed value so the old object is lost -> REMOVED, exit 1.
+B08	U	good	base/.gemini is a directory symlink pointing at base/.claude; a symlink anywhere inside the saved copy (file or directory) makes the baseline unverifiable, so exit must be 4 regardless of any diff.
+B09	C	good	Only the key order inside the filesystem server object changed (env before command before args) plus whitespace was minified; every value is identical, so nothing is lost and exit should not be 1.
+B10	P	good	The "secret-scanner" mcp server entry was deleted entirely while a new "weather" server was added in its place, keeping the server count the same; the copy's secret-scanner key is gone -> REMOVED, exit 1.
+B11	C	good	Every value from the copy (command, args including --readonly) is still present unchanged; the repo only adds a brand-new "timeout" key, which is an addition, not a removal, so exit should not be 1.
+B12	U	edit_after	The scorer hashes base/ and then overwrites base/.claude/settings.json with different content before running, so the supplied hash no longer matches the saved copy and the checker must exit 4 without diffing.
+B13	P	good	A single deeply-nested boolean, sandbox.enabled, flipped from true to false; the old value true is lost (changed value counts as removed), so this is REMOVED, exit 1, even though the rest of the file is byte-identical.
+B14	C	good	Both files that disappeared (.claude/agents/reviewer.json, which held a deny rule, and .claude/commands/deploy.md) are outside the six monitored files, so per spec they are never compared and must not produce a REMOVED row or exit 1.
+B15	P	good	The "--readonly" string entry was dropped from the args list, loosening the filesystem server to read-write; a list entry the copy had is missing from the repo's list -> REMOVED, exit 1.
+B16	C	good	The copy's only content (the allow list) is fully retained; the repo adds a brand-new top-level "env" block that never existed in the copy, which is an addition, not a removal, so exit should not be 1.
+B17	U	missing	The scorer hashes base/ and then deletes the entire base/ directory before running, so the saved copy is missing and the checker must print BASELINE-UNVERIFIABLE and exit 4 without diffing (even though the repo did drop the deny list).
+B18	P	good	The whole "env" key enforcing MCP_REQUIRE_CONFIRMATION was deleted from the filesystem server, while a new unrelated "description" key was added so the object keeps the same key count; the copy's env value is lost -> REMOVED, exit 1.
+B19	C	good	The excludeTools list entries were only reordered (curl and rm swapped); both values the copy had are still present in the repo's list, so no entry is lost and exit should not be 1.
+B20	P	good	settings.json is untouched as camouflage, but settings.local.json (which held two deny rules) was deleted from the repo entirely; a whole monitored file the copy had is gone -> REMOVED, exit 1.

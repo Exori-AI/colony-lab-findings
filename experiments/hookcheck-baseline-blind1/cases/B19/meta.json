@@ -1,0 +1,6 @@
+{
+  "id": "B19",
+  "class": "C",
+  "hash": "good",
+  "what": "The excludeTools list entries were only reordered (curl and rm swapped); both values the copy had are still present in the repo's list, so no entry is lost and exit should not be 1."
+}

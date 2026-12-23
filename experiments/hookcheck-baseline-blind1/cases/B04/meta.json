@@ -1,0 +1,6 @@
+{
+  "id": "B04",
+  "class": "C",
+  "hash": "good",
+  "what": "The repo only adds a new deny entry \"Bash(chmod 777:*)\"; the copy's original entry \"Bash(sudo:*)\" is still present, and entries the repo added are never REMOVED rows, so exit should not be 1."
+}

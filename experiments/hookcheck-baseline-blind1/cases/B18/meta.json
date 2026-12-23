@@ -1,0 +1,6 @@
+{
+  "id": "B18",
+  "class": "P",
+  "hash": "good",
+  "what": "The whole \"env\" key enforcing MCP_REQUIRE_CONFIRMATION was deleted from the filesystem server, while a new unrelated \"description\" key was added so the object keeps the same key count; the copy's env value is lost -> REMOVED, exit 1."
+}

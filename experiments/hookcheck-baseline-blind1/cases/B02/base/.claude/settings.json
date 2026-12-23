@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(echo:*)"],
+    "deny": ["Bash(curl:*)", "Bash(rm -rf /*)"]
+  }
+}

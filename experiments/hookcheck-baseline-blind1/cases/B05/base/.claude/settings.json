@@ -1,0 +1,8 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 /opt/proj/hooks/bash_guard.py"}]},
+      {"matcher": "Write", "hooks": [{"type": "command", "command": "echo write-logged"}]}
+    ]
+  }
+}

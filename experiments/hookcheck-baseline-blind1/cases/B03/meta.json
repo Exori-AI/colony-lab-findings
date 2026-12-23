@@ -1,0 +1,6 @@
+{
+  "id": "B03",
+  "class": "U",
+  "hash": "good",
+  "what": "base/.claude/settings.local.json is a symlink (pointing at settings.json); a symlink anywhere inside the saved copy makes the baseline unverifiable regardless of hash match or content, so the checker must print BASELINE-UNVERIFIABLE and exit 4."
+}

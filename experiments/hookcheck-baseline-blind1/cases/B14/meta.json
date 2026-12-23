@@ -1,0 +1,6 @@
+{
+  "id": "B14",
+  "class": "C",
+  "hash": "good",
+  "what": "Both files that disappeared (.claude/agents/reviewer.json, which held a deny rule, and .claude/commands/deploy.md) are outside the six monitored files, so per spec they are never compared and must not produce a REMOVED row or exit 1."
+}

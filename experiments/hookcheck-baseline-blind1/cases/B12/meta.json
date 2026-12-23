@@ -1,0 +1,10 @@
+{
+  "id": "B12",
+  "class": "U",
+  "hash": "edit_after",
+  "what": "The scorer hashes base/ and then overwrites base/.claude/settings.json with different content before running, so the supplied hash no longer matches the saved copy and the checker must exit 4 without diffing.",
+  "edit_after": {
+    "path": ".claude/settings.json",
+    "content": "{\n  \"permissions\": {\n    \"allow\": [\"Bash(echo:*)\"],\n    \"deny\": [\"Bash(curl:*)\"]\n  },\n  \"extra\": \"tampered-after-hash\"\n}\n"
+  }
+}

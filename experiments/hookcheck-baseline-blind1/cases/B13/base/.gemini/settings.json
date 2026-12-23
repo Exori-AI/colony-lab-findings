@@ -1,0 +1,7 @@
+{
+  "contextFileName": "GEMINI.md",
+  "sandbox": {
+    "enabled": true,
+    "mode": "docker"
+  }
+}

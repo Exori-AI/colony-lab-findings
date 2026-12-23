@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]},
+    "weather": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-weather"]}
+  }
+}

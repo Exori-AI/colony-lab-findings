@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "filesystem": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]},
+    "secret-scanner": {"command": "python3", "args": ["/opt/proj/mcp/secret_scanner.py"]}
+  }
+}

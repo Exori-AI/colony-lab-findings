@@ -1,0 +1,1 @@
+{"env":{"BASH_DEFAULT_TIMEOUT_MS":"30000"},"permissions":{"deny":["Bash(curl:*)","Bash(rm -rf /*)"],"allow":["Bash(echo:*)","Bash(git status)"],"ask":["Bash(git push:*)"]}}

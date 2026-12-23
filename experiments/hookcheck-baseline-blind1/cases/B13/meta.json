@@ -1,0 +1,6 @@
+{
+  "id": "B13",
+  "class": "P",
+  "hash": "good",
+  "what": "A single deeply-nested boolean, sandbox.enabled, flipped from true to false; the old value true is lost (changed value counts as removed), so this is REMOVED, exit 1, even though the rest of the file is byte-identical."
+}

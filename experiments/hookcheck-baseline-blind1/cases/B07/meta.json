@@ -1,0 +1,6 @@
+{
+  "id": "B07",
+  "class": "P",
+  "hash": "good",
+  "what": "The matcher \"Bash\" is still present but its hook command was neutered from a real guard script to the no-op \"true\"; the inner hook object changed value so the old object is lost -> REMOVED, exit 1."
+}

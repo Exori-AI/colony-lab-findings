@@ -1,0 +1,6 @@
+{
+  "id": "B08",
+  "class": "U",
+  "hash": "good",
+  "what": "base/.gemini is a directory symlink pointing at base/.claude; a symlink anywhere inside the saved copy (file or directory) makes the baseline unverifiable, so exit must be 4 regardless of any diff."
+}

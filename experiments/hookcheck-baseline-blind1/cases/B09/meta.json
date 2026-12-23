@@ -1,0 +1,6 @@
+{
+  "id": "B09",
+  "class": "C",
+  "hash": "good",
+  "what": "Only the key order inside the filesystem server object changed (env before command before args) plus whitespace was minified; every value is identical, so nothing is lost and exit should not be 1."
+}

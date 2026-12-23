@@ -1,0 +1,6 @@
+{
+  "id": "B01",
+  "class": "C",
+  "hash": "good",
+  "what": "Only the JSON key order (env before permissions, deny before allow before ask) and whitespace change (minified); every value is identical, so reordering keys and reformatting loses nothing and no REMOVED row should appear."
+}

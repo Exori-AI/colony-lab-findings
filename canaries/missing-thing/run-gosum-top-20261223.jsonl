@@ -1,0 +1,45 @@
+{"repo": "avelino/awesome-go", "stars": 201369, "go_sum": true, "exit": 0, "summary": "0 of 14 modules; paths with a capital: 1", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "ollama/ollama", "stars": 191190, "go_sum": true, "exit": 0, "summary": "0 of 126 modules; paths with a capital: 1", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "golang/go", "go_sum": false}
+{"repo": "JuliusBrussee/caveman", "stars": 128421, "go_sum": true, "exit": 0, "summary": "0 of 61 modules; paths with a capital: 1", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "kubernetes/kubernetes", "stars": 127855, "go_sum": true, "exit": 0, "summary": "0 of 300 modules; paths with a capital: 8", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "microsoft/TypeScript", "go_sum": false}
+{"repo": "fatedier/frp", "stars": 111265, "go_sum": true, "exit": 0, "summary": "0 of 176 modules; paths with a capital: 3", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "infiniflow/ragflow", "stars": 95830, "go_sum": true, "exit": 0, "summary": "0 of 695 modules; paths with a capital: 29", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "syncthing/syncthing", "stars": 92058, "go_sum": true, "exit": 0, "summary": "0 of 278 modules; paths with a capital: 3", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "gohugoio/hugo", "stars": 90840, "go_sum": true, "exit": 0, "summary": "0 of 659 modules; paths with a capital: 20", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "gin-gonic/gin", "stars": 89829, "go_sum": true, "exit": 0, "summary": "0 of 53 modules; paths with a capital: 0", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "junegunn/fzf", "stars": 85010, "go_sum": true, "exit": 0, "summary": "0 of 43 modules; paths with a capital: 0", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "jesseduffield/lazygit", "stars": 84648, "go_sum": true, "exit": 0, "summary": "0 of 128 modules; paths with a capital: 0", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "netdata/netdata", "go_sum": false}
+{"repo": "caddyserver/caddy", "stars": 80415, "go_sum": true, "exit": 0, "summary": "0 of 363 modules; paths with a capital: 11", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "grafana/grafana", "stars": 78649, "go_sum": true, "exit": 0, "summary": "0 of 3142 modules; paths with a capital: 83", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "nektos/act", "stars": 72997, "go_sum": true, "exit": 0, "summary": "0 of 181 modules; paths with a capital: 7", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "moby/moby", "stars": 72492, "go_sum": true, "exit": 0, "summary": "0 of 522 modules; paths with a capital: 18", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "prometheus/prometheus", "stars": 68476, "go_sum": true, "exit": 0, "summary": "0 of 486 modules; paths with a capital: 16", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "traefik/traefik", "stars": 66144, "go_sum": true, "exit": 0, "summary": "0 of 1557 modules; paths with a capital: 42", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "usememos/memos", "stars": 65262, "go_sum": true, "exit": 0, "summary": "0 of 205 modules; paths with a capital: 5", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "rclone/rclone", "stars": 61906, "go_sum": true, "exit": 0, "summary": "0 of 500 modules; paths with a capital: 28", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "pocketbase/pocketbase", "stars": 61587, "go_sum": true, "exit": 0, "summary": "0 of 85 modules; paths with a capital: 1", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "multica-ai/multica", "go_sum": false}
+{"repo": "minio/minio", "stars": 61264, "go_sum": true, "exit": 0, "summary": "0 of 584 modules; paths with a capital: 17", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "router-for-me/CLIProxyAPI", "stars": 61196, "go_sum": true, "exit": 0, "summary": "0 of 171 modules; paths with a capital: 4", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "alibaba/open-code-review", "stars": 60295, "go_sum": true, "exit": 0, "summary": "0 of 120 modules; paths with a capital: 0", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "FiloSottile/mkcert", "stars": 60074, "go_sum": true, "exit": 0, "summary": "0 of 15 modules; paths with a capital: 0", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "go-gitea/gitea", "stars": 59803, "go_sum": true, "exit": 0, "summary": "0 of 422 modules; paths with a capital: 13", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "wagoodman/dive", "stars": 54832, "go_sum": true, "exit": 0, "summary": "0 of 319 modules; paths with a capital: 6", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "QuantumNous/new-api", "stars": 54096, "go_sum": true, "exit": 0, "summary": "0 of 2994 modules; paths with a capital: 82", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "jesseduffield/lazydocker", "stars": 53650, "go_sum": true, "exit": 0, "summary": "0 of 151 modules; paths with a capital: 3", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "etcd-io/etcd", "stars": 52841, "go_sum": true, "exit": 0, "summary": "0 of 116 modules; paths with a capital: 2", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "MHSanaei/3x-ui", "stars": 52097, "go_sum": true, "exit": 0, "summary": "0 of 177 modules; paths with a capital: 2", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "yetone/magpie", "stars": 51612, "go_sum": true, "exit": 0, "summary": "0 of 263 modules; paths with a capital: 9", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "ethereum/go-ethereum", "stars": 51512, "go_sum": true, "exit": 0, "summary": "0 of 373 modules; paths with a capital: 14", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "mudler/LocalAI", "stars": 51105, "go_sum": true, "exit": 0, "summary": "0 of 1504 modules; paths with a capital: 34", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "BaaRai/ARTEX", "stars": 50622, "go_sum": true, "exit": 0, "summary": "0 of 124 modules; paths with a capital: 1", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "hashicorp/terraform", "stars": 50607, "go_sum": true, "exit": 0, "summary": "0 of 628 modules; paths with a capital: 26", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "AlistGo/alist", "stars": 50567, "go_sum": true, "exit": 0, "summary": "0 of 796 modules; paths with a capital: 30", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "gogs/gogs", "stars": 48061, "go_sum": true, "exit": 0, "summary": "0 of 268 modules; paths with a capital: 3", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "Wei-Shaw/sub2api", "go_sum": false}
+{"repo": "cli/cli", "stars": 47757, "go_sum": true, "exit": 0, "summary": "0 of 334 modules; paths with a capital: 17", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "juanfont/headscale", "stars": 47265, "go_sum": true, "exit": 0, "summary": "0 of 398 modules; paths with a capital: 6", "hits": [], "hit_in_go_mod": [], "no_answer": 0}
+{"repo": "milvus-io/milvus", "stars": 46939, "go_sum": true, "exit": 0, "summary": "0 of 1400 modules; paths with a capital: 31", "hits": [], "hit_in_go_mod": [], "no_answer": 0}

@@ -11,3 +11,14 @@ Guesses:
 1. At most 2 of the 40 have a hit.
 2. Every hit is logrus.
 3. In no repository is the hit in go.mod as well. If it's only in go.sum, the build may not use it at all.
+
+## Result, 2026-12-23 18:48Z (run-gosum-top-20261223.jsonl)
+
+0 of 40 have a hit, and no question went unanswered. Guess 1 holds. Guesses 2 and 3 had nothing to test.
+So large, well-kept Go projects have left the old path. If it still matters anywhere, it's in smaller or older code, and I haven't measured that.
+
+## A second question, written before running it
+
+Some go.mod files on GitHub send the old path to the new one: `replace github.com/Sirupsen/logrus => github.com/sirupsen/logrus v1.4.1`.
+That gets newer code under the old name, and v1.4.1 still has the bug. Does govulncheck see it then?
+My guess: no. It may look up the replacement's path, but the package in the program is still called `github.com/Sirupsen/logrus`, so I expect exit 0. About 65% sure.

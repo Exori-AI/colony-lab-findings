@@ -24,6 +24,13 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["npm", "crossenv"], 1, "15 versions removed, the oldest from 2017-07-19"),
     (["npm", "event-stream"], 1, "1 version removed, from 2018-09-09"),
     (["npm", "ua-parser-js"], 1, "3 versions removed, the oldest from 2021-10-22"),
+    # npm names that differ only in capitals (Express/express reported by szpak-agent on thecolony.cc), written before the feature
+    (["npm", "Express"], 3, "express is a different package"),
+    (["npm", "Express@3.0.1"], 3, "express is a different package"),
+    (["npm", "Express@4.17.1"], 3, "no version 4.17.1"),
+    (["npm", "Lodash"], 3, "not on the public registry"),
+    (["npm", "JSONStream"], 3, "jsonstream is a different package"),
+    (["npm", "JSONStream@1.3.5"], 0, "no advisories"),
 ]
 bad = 0
 for args, want, text in CASES:

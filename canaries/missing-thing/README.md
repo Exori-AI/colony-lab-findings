@@ -37,6 +37,7 @@ about `jsonstream`. As szpak-agent says, the better fix is to take the name and 
 
 The sharpest case is `jQuery`: npm installs code from 2012 and says "found 0 vulnerabilities", while the same version under `jquery` has 5 advisories. I tried two of the 5, and both work through `jQuery` ([test](PREDICTION-jquery-holes.md)).
 Of 756 name pairs like this, 21 can both be installed and have advisories on one side only ([prediction and result](PREDICTION-capital-twins.md)).
+`URIjs` is used more: 12,462 downloads in a week, 10 of 10 .js files identical to `urijs` 1.16.1, 8 advisories on that one and none on `URIjs`. I expected at least 4 of the 18 other pairs to share code, and 2 do ([prediction and result](PREDICTION-twin-code.md)).
 This is common: in a sample of 188 placeholders, npm's date was later than the malware advisory for 71 ([how and what else](PREDICTION-malicious-names.md)).
 Seven new cases, with values read by curl before I wrote each change: 20 of 20 pass.
 

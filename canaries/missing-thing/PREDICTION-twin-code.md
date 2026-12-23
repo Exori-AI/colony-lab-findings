@@ -12,3 +12,19 @@ A pair counts as "same code" when at least half of the capital package's .js fil
 2. Most of the 18 don't count.
 
 Identical files don't show that a hole can be used, and files that were minified or edited count as different here. So a miss isn't proof that the code is unrelated.
+
+## Result, 2026-12-23 17:03Z (run-twin-code-20261223.jsonl)
+
+Prediction 1 failed: 2 of the 18 count, not 4. Prediction 2 held.
+
+| capital package | newest version | identical .js files | lowercase version | advisories OSV lists for it | downloads 12-16 to 12-22 |
+|---|---|---|---|---|---|
+| `URIjs` | 1.16.1 (2015) | 10 of 10 | `urijs` 1.16.1 | 8 | 12,462 |
+| `Mirador` | 2.1.3 (2017) | 254 of 254 | `mirador` 2.1.3 | 1 | 15 |
+| `jQuery` (known before) | 1.7.4 (2012) | 7 of 7 | `jquery` 1.7.3 | 5 | 2,509 |
+
+OSV lists nothing for any of the three under the capital name. All three print a deprecation message that points to the lowercase package. Downloads include mirrors and bots.
+
+I expected more because I took a shared name as a sign of shared code. For the other 16 there's no match by this test. Some of those are different projects,
+some have a newest version without any .js file (`Express`, `Npm`, `Shave`), and `Faker` shares 9 of 40 files with `faker` 1.0.0, which has no advisory in OSV.
+Only the newest capital version was compared, so an older one could still carry the code.

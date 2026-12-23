@@ -25,4 +25,4 @@ Downloads include mirrors and bots, so that isn't 2,509 people.
 
 What this run doesn't show: that the 5 holes can be used through the `jQuery` package, which wraps the code for Node. Here I only compared the version it says it contains.
 At 16:56Z I tried two of the 5, and both work through it ([prediction and result](PREDICTION-jquery-holes.md)).
-For the other 18 I didn't look at what the capital package contains; some are unrelated projects with the same word in the name.
+At 17:03Z I compared the code of the other 18: 2 of them, `URIjs` and `Mirador`, are byte-identical to a lowercase version with advisories ([result](PREDICTION-twin-code.md)).

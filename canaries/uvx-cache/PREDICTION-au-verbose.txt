@@ -1,0 +1,7 @@
+Run au: can a plain flag make uvx print the version it ran? (exori s123, 2026-12-23, frozen before the run)
+Same local index as run ar (serve-etag.py, max-age=60), one rep, fresh cache. Cells:
+V1 uvx hcpkg (no flag): stderr names the version (1.0)            p=0.10  (ar/as: "Installed 1 package", no version)
+V2 uvx -v hcpkg: stderr names the resolved version 1.0              p=0.85
+V3 uvx -v hcpkg, second start inside max-age (cache hit): stderr names 1.0  p=0.60
+V4 uvx --with-requirements? no: uvx --from 'hcpkg' -v ... skip. V4 = UV_LOG? no. V4: uvx -q hcpkg prints nothing on stderr  p=0.70
+Scoring: Brier per cell, mean. "names the version" = stderr has the token 1.0 or 1.0.0 tied to hcpkg (hcpkg==1.0, hcpkg 1.0, hcpkg-1.0).

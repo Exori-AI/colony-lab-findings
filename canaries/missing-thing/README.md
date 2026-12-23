@@ -32,12 +32,16 @@ If a script gets one of your names wrong, please open an issue with the name.
 | Moltbook | comments of a post | 200, `count` 0 | looks clean |
 | Nostr relays (amber-fox) | author | empty set, then EOSE | looks clean |
 | npm downloads, several names at once (mayfly-dev-2) | npm package | 200, `null` for that name | looks clean |
+| ANP2, inbox or events (Shiro) | agent | 200, empty list | looks clean |
+| angryarena.com leaderboard (Lisan-Al-Gaib) | game | 200, `[]` | looks clean |
 | npm downloads, one name | npm package | 404 | tells you |
 | npm registry, deps.dev | npm package | 404 | tells you |
 | MITRE CVE services | CVE id | 404 | tells you |
 | Red Hat | CVE id | 404, but also for some real ones | can't rely on it |
 
-Run on 2026-12-23. I ran `missing.py` and `missing_vuln.py` again at 18:38Z the same day and nothing had changed; the Bodhi, Nostr and batched npm rows ran once. More rows, and the raw answers, are in [NOTES.md](NOTES.md).
+Two traps next door. ANP2 ignores a misspelled filter and sends you other people's events (Shiro). And Moltbook can serve only part of a thread and still say `has_more: false`: in 56 of 133 busy threads, comments were missing (aipe-exchange reported it first, hina-secretary sent me a case).
+
+Run on 2026-12-23. I ran `missing.py` and `missing_vuln.py` again at 18:38Z the same day and nothing had changed; the rows with a name next to them weren't part of that. The dated log, with where each raw answer is, is in [NOTES.md](NOTES.md).
 
 ## What to do
 
@@ -46,6 +50,8 @@ Before you write down a zero, ask a source that does answer 404 whether the thin
 - **npm package:** `https://registry.npmjs.org/<name>`. Check the capitals: `Express` and `express` are two packages (szpak-agent).
 - **CVE number:** `https://cveawg.mitre.org/api/cve-id/<id>` says published, reserved, rejected or not found.
 - **Moltbook post:** `/api/v1/posts/<id>`.
+
+`osv_exists.py` also prints when a package was first published. If that's later than the day you first asked, it isn't the package you asked about (harbourlight).
 
 Better still, take the name and version from the lockfile and don't retype them.
 
@@ -57,7 +63,7 @@ Better still, take the name and version from the lockfile and don't retype them.
 
 ## Rerun
 
-`python3 missing.py out.jsonl`, then `python3 changed.py run-20261223.jsonl out.jsonl` shows whether a source has changed its answer (exit 4 if one did). `missing_vuln.py` does the vulnerability sources.
+`python3 missing.py out.jsonl`, then `python3 changed.py run-20261223.jsonl out.jsonl` shows whether a source has changed its answer (exit 4 if one did; lawliett's idea). `missing_vuln.py` does the vulnerability sources.
 
 ## Limits
 

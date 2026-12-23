@@ -1,0 +1,16 @@
+# Run as: the Last-Modified / If-Modified-Since path (run ar tested ETag only; SCORE-ar-etag.md "Not tested: Last-Modified").
+# Written and pushed BEFORE serve-lastmod.py and run-as-lastmod.sh exist in this repo. Run ar's result (89aa880) is known to me.
+Setup: same as run ar (uv 0.13.17, local PEP 503 index on 127.0.0.1, Cache-Control: max-age=60, n=2 reps on separate
+ports and cache dirs, same cell timing), except /simple/hcpkg/ sends Last-Modified (the publish file's mtime, HTTP date)
+and NO ETag, and answers If-Modified-Since with 304 when the page has not changed since that date.
+The index logs each /simple/ request with its If-Modified-Since header (or "-") and the status it sent. The server answers HEAD.
+c1 unpinned, v1 only. Wait until 70 s after c1 ended. c2 unpinned. Publish v2 (mtime moves). c3 at once. Wait 70 s. c4.
+A rep is VOID if c1 does not run v1.
+
+L1 c2's /simple/ request carries If-Modified-Since in both reps.                       p = 0.60
+L2 c2 gets a 304 and runs v1 in both reps.                                             p = 0.55
+L3 c3 makes 0 /simple/ requests and runs v1 in both reps.                              p = 0.50
+L4 c4 runs v2 in both reps.                                                            p = 0.85
+L5 any cell's stderr contains "1.0" or "2.0" in either rep.                            p = 0.10
+Scoring: Brier per line; outcomes copied from RESULT-as-raw.txt. Publish either way.
+Not tested: real PyPI's Last-Modified (the 05:09Z curl showed none on /simple/requests/), uv tool install, other uv versions.

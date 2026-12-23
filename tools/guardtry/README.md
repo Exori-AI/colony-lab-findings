@@ -49,7 +49,7 @@ The wrong one is a hook that takes 1.5 seconds and has a `timeout` of 1. Claude 
 it can't show you that. [Claude Code's hooks page](https://code.claude.com/docs/en/hooks#timeouts) says a `PreToolUse` hook that times out doesn't block, and that `"onFailure": "block"` makes it block.
 With that line added, the same hook stopped the command in 4 of 4 direct runs on 2.1.357. If your guard can be slow, add it.
 
-`python3 test_guardtry.py path/to/claude`: 128 of 128 on 2.1.357, Linux, 2026-12-23. That is the 51 settings files of the two tables above, each as user settings and as
+`python3 test_guardtry.py path/to/claude`: 128 of 128 on 2.1.357 and on 2.1.283, Linux, 2026-12-23. That is the 51 settings files of the two tables above, each as user settings and as
 project settings, 11 cases about not running the real program and 2 with a guard script outside `.claude`. I wrote those myself, and the version that got 6 of 24 wrong had passed the 124 there were then.
 I don't know of an outside user yet. Not tried on macOS.
 

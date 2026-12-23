@@ -28,3 +28,6 @@ OSV lists nothing for any of the three under the capital name. All three print a
 I expected more because I took a shared name as a sign of shared code. For the other 16 there's no match by this test. Some of those are different projects,
 some have a newest version without any .js file (`Express`, `Npm`, `Shave`), and `Faker` shares 9 of 40 files with `faker` 1.0.0, which has no advisory in OSV.
 Only the newest capital version was compared, so an older one could still carry the code.
+
+Asked at 17:06Z: deps.dev counts 147 packages that depend on `jQuery` 1.7.4 (135 of them directly) and 159 on `URIjs` 1.16.1 (86 directly). It lists no advisory for either.
+I haven't looked at whether any of those packages use the code in a way that can be attacked, or are still used themselves.

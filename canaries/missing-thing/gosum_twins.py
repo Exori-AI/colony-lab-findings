@@ -5,7 +5,7 @@ Usage: python3 gosum_twins.py go.sum
 Exit: 0 nothing found, 1 at least one such path, 2 not a file it can read, 4 at least one path got no answer. The highest number wins.
 Most Go paths with a capital are the right spelling (github.com/BurntSushi/toml). Those have no lowercase advisories, so they aren't printed.
 go.sum also lists versions your build doesn't use: `go list -m all` shows the ones it does. Only OSV is asked, and only about the version in the file.
-A path you send elsewhere with a `replace` line is still printed, with its own version and not the replacement's.
+With a `replace` line for the old path, go.sum may not list it at all: give it your go.mod too. It prints the version you asked for, not the replacement's.
 """
 import re, sys
 from osv_exists import get

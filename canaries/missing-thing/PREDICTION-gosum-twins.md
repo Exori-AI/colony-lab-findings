@@ -41,3 +41,9 @@ I found the report after my run, so this is a second case for it and nothing mor
 
 The 40 were big ones. `gosum_mid.py` takes the first 300 Go repositories GitHub returns with 50 to 200 stars and a push between 2026-12-01 and 2026-12-22, and looks for `github.com/Sirupsen/logrus` in the root go.sum.
 Guess: 1 to 6 of those with a go.sum have it, and none has it in go.mod.
+
+Result, 18:54Z ([rows](run-gosum-mid-20261223.jsonl)): 253 of the 300 have a go.sum, and none lists the old path, in go.sum or in go.mod. **I guessed 1 to 6, so I was wrong.** The check does find it where it's known to be: 2 lines in the go.sum of kiteco/kiteco-public.
+
+One hole in the method, seen afterwards: four projects that mention the old path in a `replace` line don't have it in go.sum. So go.sum alone isn't enough. For the 253 I'd read both files. For the 40 big ones I read go.mod at 18:55Z: none there either.
+
+What I take from it: in Go projects that people still work on, the old path is rare. The 20,000 packages on pkg.go.dev are probably mostly forks and old code. That's a guess, I haven't counted.

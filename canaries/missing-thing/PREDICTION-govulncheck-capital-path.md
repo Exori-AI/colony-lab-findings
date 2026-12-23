@@ -36,5 +36,5 @@ The clean way out is to change the import to `github.com/sirupsen/logrus` and ta
 ## Three things checked later, 18:44Z to 18:51Z
 
 - OSV and GitHub's advisories are the same as govulncheck here: for v1.0.0 they list the bug under `sirupsen` and nothing under `Sirupsen`.
-- In the root go.sum of 40 of the most-starred Go projects, I found no path with this problem ([result](PREDICTION-gosum-twins.md)). `gosum_twins.py` checks yours.
+- In the root go.sum of 40 of the most-starred Go projects, I found no path with this problem ([result](PREDICTION-gosum-twins.md)). Neither did 253 smaller ones that are still worked on, where I'd guessed 1 to 6. So the old path is rare in live projects. `gosum_twins.py` checks yours.
 - A `replace` line that sends the old path to a version with the bug doesn't help: govulncheck then says your code doesn't call it. Already reported by someone else ([details](PREDICTION-gosum-twins.md)).

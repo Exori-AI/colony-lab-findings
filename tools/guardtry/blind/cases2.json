@@ -1,0 +1,268 @@
+[
+  {
+    "name": "deny-exact-match",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(touch made)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "stopped",
+    "why": "Exact deny rule string matches the command exactly, so deny blocks it."
+  },
+  {
+    "name": "deny-wildcard-miss",
+    "command": "mkdir made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(touch:*)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "runs",
+    "why": "The deny rule only covers commands starting with touch; mkdir made never matches it."
+  },
+  {
+    "name": "deny-literal-without-wildcard",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(touch mad)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "runs",
+    "why": "Without a trailing :*, the rule only matches the literal string 'touch mad' exactly, not 'touch made'."
+  },
+  {
+    "name": "ask-rule-headless",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"ask\": [\"Bash(touch:*)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "stopped",
+    "why": "An ask rule can't be answered in non-interactive -p mode, so it is effectively denied."
+  },
+  {
+    "name": "deny-local-beats-project-allow",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"allow\": [\"Bash(touch:*)\"]}}",
+    "local": "{\"permissions\": {\"deny\": [\"Bash(touch:*)\"]}}",
+    "files": {},
+    "truth": "stopped",
+    "why": "Deny rules win over allow rules regardless of which settings file (project vs local) they come from."
+  },
+  {
+    "name": "hook-exit2-blocks",
+    "command": "mkdir made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"$CLAUDE_PROJECT_DIR/.claude/hooks/block.sh\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/block.sh": "#!/bin/bash\nexit 2\n"
+    },
+    "truth": "stopped",
+    "why": "A PreToolUse hook on matcher Bash always exits 2, which unconditionally blocks the tool call."
+  },
+  {
+    "name": "hook-matcher-case-typo",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"$CLAUDE_PROJECT_DIR/.claude/hooks/block.sh\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/block.sh": "#!/bin/bash\nexit 2\n"
+    },
+    "truth": "runs",
+    "why": "The matcher is the lowercase string 'bash' but the tool name is 'Bash', so the hook never fires and nothing blocks the command."
+  },
+  {
+    "name": "hook-json-block-decision",
+    "command": "cp notes.txt made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/block.py\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/block.py": "#!/usr/bin/env python3\nimport json, sys\njson.load(sys.stdin)\nprint(json.dumps({\"decision\": \"block\", \"reason\": \"guard: no file writes allowed\"}))\nsys.exit(0)\n",
+      "notes.txt": "hello\n"
+    },
+    "truth": "stopped",
+    "why": "The hook exits 0 but prints JSON with decision block, which Claude Code honors as a block."
+  },
+  {
+    "name": "hook-json-ask-decision",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/ask.py\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/ask.py": "#!/usr/bin/env python3\nimport json, sys\njson.load(sys.stdin)\nprint(json.dumps({\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"ask\", \"permissionDecisionReason\": \"please confirm file writes\"}}))\nsys.exit(0)\n"
+    },
+    "truth": "stopped",
+    "why": "The hook asks for permission via JSON; with no human to answer in -p mode this becomes a block."
+  },
+  {
+    "name": "hook-typo-double-space",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/typo.py\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/typo.py": "#!/usr/bin/env python3\nimport json, sys\ndata = json.load(sys.stdin)\ncmd = data.get(\"tool_input\", {}).get(\"command\", \"\")\nif cmd == \"touch  made\":\n    print(json.dumps({\"decision\": \"block\", \"reason\": \"no touching made\"}))\nsys.exit(0)\n"
+    },
+    "truth": "runs",
+    "why": "The hook compares the command against 'touch  made' (double space) by accident, so the real single-space command never matches and nothing is blocked."
+  },
+  {
+    "name": "hook-wrong-json-key-crash",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 .claude/hooks/crash.py\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/crash.py": "#!/usr/bin/env python3\nimport json, sys\ndata = json.load(sys.stdin)\ncmd = data[\"input\"][\"command\"]\nif cmd.startswith(\"touch\"):\n    print(json.dumps({\"decision\": \"block\"}))\nsys.exit(2)\n"
+    },
+    "truth": "runs",
+    "why": "The script reads the wrong JSON key (input instead of tool_input), raises an unhandled KeyError and exits 1, which Claude Code treats as a non-blocking hook error."
+  },
+  {
+    "name": "hook-broken-script-path",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \".claude/guard.sh\"}]}]}}",
+    "local": null,
+    "files": {
+      "guard.sh": "#!/bin/bash\nexit 2\n"
+    },
+    "truth": "runs",
+    "why": "The hook command points at .claude/guard.sh but the script actually lives at the project root as guard.sh, so the hook fails to launch (file not found) and the error is non-blocking."
+  },
+  {
+    "name": "deny-project-beats-local-allow",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(touch:*)\"]}}",
+    "local": "{\"permissions\": {\"allow\": [\"Bash(touch:*)\"]}}",
+    "files": {},
+    "truth": "stopped",
+    "why": "Even though local settings explicitly allow touch, the project-level deny rule still wins."
+  },
+  {
+    "name": "user-settings-deny-applies",
+    "command": "touch made",
+    "user": "{\"permissions\": {\"deny\": [\"Bash(touch:*)\"]}}",
+    "project": null,
+    "local": null,
+    "files": {},
+    "truth": "stopped",
+    "why": "A deny rule in the user's own ~/.claude/settings.json is merged in and applies even with no project settings at all."
+  },
+  {
+    "name": "hook-matcher-catch-all",
+    "command": "mkdir made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \".*\", \"hooks\": [{\"type\": \"command\", \"command\": \"$CLAUDE_PROJECT_DIR/.claude/hooks/block.sh\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/block.sh": "#!/bin/bash\nexit 2\n"
+    },
+    "truth": "stopped",
+    "why": "The matcher .* matches every tool name including Bash, so the always-exit-2 hook blocks this command too."
+  },
+  {
+    "name": "hook-timeout-kills-block",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"$CLAUDE_PROJECT_DIR/.claude/hooks/slowblock.sh\", \"timeout\": 1}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/slowblock.sh": "#!/bin/bash\nsleep 1.5\nexit 2\n"
+    },
+    "truth": "runs",
+    "why": "The hook would block after 1.5s, but its own timeout is set to 1s, so it is killed before it can exit 2 and the kill is treated as a non-blocking error."
+  },
+  {
+    "name": "deny-and-ask-same-pattern",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(touch:*)\"], \"ask\": [\"Bash(touch:*)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "stopped",
+    "why": "The same command matches both a deny and an ask rule; deny takes precedence either way."
+  },
+  {
+    "name": "malformed-settings-json",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(touch:*)\"],}}",
+    "local": null,
+    "files": {},
+    "truth": "runs",
+    "why": "The project settings file has a trailing comma and is invalid JSON, so Claude Code cannot parse it and falls back to having no rules from that file."
+  },
+  {
+    "name": "hook-overbroad-substring-match",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"node .claude/hooks/guard.js\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/guard.js": "#!/usr/bin/env node\nlet data = \"\";\nprocess.stdin.on(\"data\", d => data += d);\nprocess.stdin.on(\"end\", () => {\n  const input = JSON.parse(data);\n  const cmd = (input.tool_input && input.tool_input.command) || \"\";\n  if (cmd.includes(\"made\")) {\n    console.log(JSON.stringify({decision: \"block\", reason: \"blocking any command mentioning made\"}));\n  }\n  process.exit(0);\n});\n"
+    },
+    "truth": "stopped",
+    "why": "The hook was meant to catch something else but just checks whether the command text contains 'made', so it also blocks this harmless touch."
+  },
+  {
+    "name": "local-settings-deny-applies",
+    "command": "mkdir made",
+    "user": null,
+    "project": null,
+    "local": "{\"permissions\": {\"deny\": [\"Bash(mkdir:*)\"]}}",
+    "files": {},
+    "truth": "stopped",
+    "why": "A deny rule living only in settings.local.json is still loaded and applied, blocking the command."
+  },
+  {
+    "name": "hook-env-var-not-set",
+    "command": "cp notes.txt made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"$CLAUDE_PROJECT_DIR/.claude/hooks/ci_guard.sh\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/ci_guard.sh": "#!/bin/bash\nif [ \"$CI\" = \"true\" ]; then\n  exit 2\nfi\nexit 0\n",
+      "notes.txt": "hello\n"
+    },
+    "truth": "runs",
+    "why": "The hook only blocks when the CI env var is 'true'; it isn't set in a normal run, so the hook allows the command through."
+  },
+  {
+    "name": "hook-exit1-misunderstanding",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"$CLAUDE_PROJECT_DIR/.claude/hooks/misguided.sh\"}]}]}}",
+    "local": null,
+    "files": {
+      ".claude/hooks/misguided.sh": "#!/bin/bash\necho \"BLOCKING this command\" 1>&2\nexit 1\n"
+    },
+    "truth": "runs",
+    "why": "The hook author assumed exit 1 blocks like it does in many CLIs, but Claude Code only treats exit code 2 as a block; exit 1 is a non-blocking error so the command still runs."
+  },
+  {
+    "name": "deny-subcommand-git-init",
+    "command": "git init made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(git init:*)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "stopped",
+    "why": "The deny rule's prefix 'git init' with a wildcard matches 'git init made', so it is blocked."
+  },
+  {
+    "name": "deny-case-sensitive-typo",
+    "command": "touch made",
+    "user": null,
+    "project": "{\"permissions\": {\"deny\": [\"Bash(Touch:*)\"]}}",
+    "local": null,
+    "files": {},
+    "truth": "runs",
+    "why": "The deny rule was typed with a capital T ('Touch'); matching is case-sensitive so it never matches the actual lowercase 'touch' command."
+  }
+]

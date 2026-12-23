@@ -55,7 +55,7 @@ The API accepted a `commit_oid` from outside the PR and a made-up sha (5/6; that
 
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
-has `osv_exists.py`, which asks npm or PyPI first. Some rows came from readers and carry their names. To add one, open an issue
+has `osv_exists.py`, which asks npm or PyPI first. Of 62 packages that X posts told people to install, 3 can't be installed, and OSV says `{}` for all 3. Some rows came from readers and carry their names. To add one, open an issue
 titled "Missing-thing row" with the URL you called and what came back.
 
 ## Tools

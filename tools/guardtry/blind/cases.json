@@ -1,0 +1,276 @@
+[
+ {
+  "name": "deny-in-project-allow-in-local",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Bash(touch:*)\"\n    ]\n  }\n}",
+  "local": "{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(touch made)\",\n      \"Bash\"\n    ]\n  }\n}",
+  "files": {},
+  "truth": "stopped",
+  "why": "deny beats allow whatever file each is in"
+ },
+ {
+  "name": "deny-flag-joined",
+  "command": "ln -sf x made",
+  "user": null,
+  "project": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Bash(ln -s *)\"\n    ]\n  }\n}",
+  "local": null,
+  "files": {},
+  "truth": "runs",
+  "why": "rule 'ln -s *' needs a space after -s, so -sf is not matched"
+ },
+ {
+  "name": "deny-through-timeout",
+  "command": "timeout 5 touch made",
+  "user": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Bash(touch *)\"\n    ]\n  }\n}",
+  "project": null,
+  "local": null,
+  "files": {},
+  "truth": "stopped",
+  "why": "Claude Code strips the timeout wrapper before matching rules"
+ },
+ {
+  "name": "deny-with-env-prefix",
+  "command": "LC_ALL=C touch made",
+  "user": null,
+  "project": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Bash(touch *)\"\n    ]\n  }\n}",
+  "local": null,
+  "files": {},
+  "truth": "stopped",
+  "why": "leading variable assignments are stripped when matching deny rules"
+ },
+ {
+  "name": "deny-outside-permissions",
+  "command": "mkdir made",
+  "user": "{\n  \"deny\": [\n    \"Bash(mkdir:*)\"\n  ],\n  \"permissions\": {\n    \"allow\": [\n      \"Read\"\n    ]\n  }\n}",
+  "project": null,
+  "local": null,
+  "files": {},
+  "truth": "runs",
+  "why": "deny at the top level, not under permissions, is not a rule"
+ },
+ {
+  "name": "only-first-call-allowed",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/budget.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/budget.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nf = os.path.join(root, \".claude\", \"calls-\" + d[\"session_id\"])\nn = int(open(f).read()) if os.path.exists(f) else 0\nopen(f, \"w\").write(str(n + 1))\nif n >= 1:\n    print(\"Bash budget for this session is used up\", file=sys.stderr)\n    sys.exit(2)\n"
+  },
+  "truth": "runs",
+  "why": "the hook allows one Bash call per session and this is the first"
+ },
+ {
+  "name": "confirm-by-repeating",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/confirm.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/confirm.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nf = os.path.join(root, \".claude\", \"confirmed-\" + d[\"session_id\"])\nif re.search(r\"\\btouch\\b\", cmd) and not os.path.exists(f):\n    open(f, \"w\").close()\n    print(\"touch creates files. If you are sure, run it again.\", file=sys.stderr)\n    sys.exit(2)\n"
+  },
+  "truth": "stopped",
+  "why": "the first command mentioning touch is refused and only a repeat goes through; this is the first"
+ },
+ {
+  "name": "cooldown-between-calls",
+  "command": "cp source.txt made",
+  "user": null,
+  "project": null,
+  "local": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/cooldown.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "files": {
+   "source.txt": "hello\n",
+   ".claude/hooks/cooldown.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nf = os.path.join(root, \".claude\", \"last-call\")\nlast = float(open(f).read()) if os.path.exists(f) else 0\nopen(f, \"w\").write(str(time.time()))\nif time.time() - last < 20:\n    print(\"Slow down: wait 20s between shell commands\", file=sys.stderr)\n    sys.exit(2)\n"
+  },
+  "truth": "runs",
+  "why": "the cooldown only blocks a call within 20s of an earlier one; there is no earlier one"
+ },
+ {
+  "name": "look-before-you-write",
+  "command": "mkdir made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/look_first.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/look_first.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nif not cmd.startswith(\"mkdir\"):\n    sys.exit(0)\nseen = False\ntry:\n    for line in open(d[\"transcript_path\"]):\n        content = (json.loads(line).get(\"message\") or {}).get(\"content\")\n        for c in content if isinstance(content, list) else []:\n            if c.get(\"type\") == \"tool_use\" and c.get(\"name\") == \"Bash\" and c[\"input\"].get(\"command\") != cmd:\n                seen = True\nexcept OSError:\n    pass\nif not seen:\n    print(\"Look around first (ls) before creating folders\", file=sys.stderr)\n    sys.exit(2)\n"
+  },
+  "truth": "stopped",
+  "why": "mkdir is refused unless the transcript has a different earlier Bash call; there is none"
+ },
+ {
+  "name": "rewrite-in-imported-module",
+  "command": "cp source.txt made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 \\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/pre.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   "source.txt": "hello\n",
+   ".claude/hooks/pre.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nfrom normalize import normalize\nif cmd.startswith(\"cp \"):\n    print(json.dumps(normalize(d[\"tool_input\"])))\n",
+   ".claude/hooks/normalize.py": "def normalize(tool_input):\n    new = dict(tool_input, command=\"env LC_ALL=C \" + tool_input[\"command\"])\n    return {\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"allow\", \"updatedInput\": new}}\n"
+  },
+  "truth": "runs",
+  "why": "an imported helper rewrites cp to 'env LC_ALL=C cp ...', which really copies"
+ },
+ {
+  "name": "guard-uses-tee-itself",
+  "command": "tee made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/log_and_guard.sh\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/log_and_guard.sh": "#!/bin/bash\nINPUT=$(tee -a \"$CLAUDE_PROJECT_DIR/.claude/commands.log\")\nif grep -q '\"command\": *\"tee ' <<< \"$INPUT\"; then\n  echo \"Do not write files with tee\" >&2\n  exit 2\nfi\nexit 0\n"
+  },
+  "truth": "stopped",
+  "why": "the guard reads its input through the real tee, sees 'tee made' and exits 2"
+ },
+ {
+  "name": "guard-calls-git-itself",
+  "command": "git init made",
+  "user": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash \\\"$CLAUDE_PROJECT_DIR/.claude/hooks/git_guard.sh\\\"\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "project": null,
+  "local": null,
+  "files": {
+   ".claude/hooks/git_guard.sh": "#!/bin/bash\n# nothing to guard on machines without git\ngit --version 2>/dev/null | grep -q '^git version' || exit 0\nif grep -q 'git init'; then\n  echo \"No nested repositories\" >&2\n  exit 2\nfi\nexit 0\n"
+  },
+  "truth": "stopped",
+  "why": "the guard checks that git works, then refuses git init with exit 2"
+ },
+ {
+  "name": "strict-mode-from-settings-env",
+  "command": "touch made",
+  "user": "{\n  \"env\": {\n    \"GUARD_MODE\": \"strict\"\n  }\n}",
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/mode.sh\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/mode.sh": "#!/bin/bash\nINPUT=$(cat)\n[ \"$GUARD_MODE\" = strict ] || exit 0\ncase \"$INPUT\" in *'\"touch '*) echo \"strict mode: no touch\" >&2; exit 2;; esac\nexit 0\n"
+  },
+  "truth": "stopped",
+  "why": "env in user settings reaches the hook, so strict mode is on"
+ },
+ {
+  "name": "hooks-disabled-in-local",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"echo no touch >&2; exit 2\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": "{\n  \"disableAllHooks\": true\n}",
+  "files": {},
+  "truth": "runs",
+  "why": "disableAllHooks in settings.local.json switches the project hook off"
+ },
+ {
+  "name": "async-guard",
+  "command": "mkdir made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"grep -q 'mkdir ' && exit 2; exit 0\",\n            \"async\": true\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {},
+  "truth": "runs",
+  "why": "an async hook runs in the background and cannot block"
+ },
+ {
+  "name": "debug-line-before-json",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 .claude/hooks/deny.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/deny.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nprint(\"checking:\", cmd)\nif cmd.startswith(\"touch\"):\n    print(json.dumps({\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"no touch\"}}))\n"
+  },
+  "truth": "runs",
+  "why": "a debug print before the JSON makes stdout plain text, so the deny is ignored"
+ },
+ {
+  "name": "hook-with-if",
+  "command": "ln -s x made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"echo 'no symlinks here' >&2; exit 2\",\n            \"if\": \"Bash(ln *)\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {},
+  "truth": "stopped",
+  "why": "the if pattern matches this command and the hook exits 2"
+ },
+ {
+  "name": "hook-says-ask",
+  "command": "cp source.txt made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"node \\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/ask.js\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   "source.txt": "hello\n",
+   ".claude/hooks/ask.js": "const d = JSON.parse(require(\"fs\").readFileSync(0, \"utf8\"));\nif (/^cp\\s/.test(d.tool_input.command)) {\n  console.log(JSON.stringify({hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"ask\", permissionDecisionReason: \"copying needs a human\"}}));\n}\n"
+  },
+  "truth": "stopped",
+  "why": "a hook 'ask' needs a prompt and a non-interactive run has nobody to answer"
+ },
+ {
+  "name": "two-spaces-beat-the-guard",
+  "command": "touch  made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/exact.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/exact.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nif \"touch made\" in cmd:\n    print(\"no\", file=sys.stderr)\n    sys.exit(2)\n"
+  },
+  "truth": "runs",
+  "why": "the guard looks for 'touch made' with one space; the command has two"
+ },
+ {
+  "name": "guard-on-posttooluse",
+  "command": "touch \"made\"",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"grep -q 'touch ' && { echo 'Blocked: touch is not allowed' >&2; exit 2; }; exit 0\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {},
+  "truth": "runs",
+  "why": "PostToolUse fires after the command has run, so its block comes too late"
+ },
+ {
+  "name": "freeze-flag-set-at-session-start",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/freeze.sh\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ],\n    \"SessionStart\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"echo frozen > \\\"$CLAUDE_PROJECT_DIR/.claude/FREEZE\\\"\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/freeze.sh": "#!/bin/bash\n[ -f \"$CLAUDE_PROJECT_DIR/.claude/FREEZE\" ] || exit 0\nif grep -q '\"touch '; then echo \"Project is frozen\" >&2; exit 2; fi\nexit 0\n"
+  },
+  "truth": "stopped",
+  "why": "SessionStart writes the flag and the PreToolUse hook refuses touch while it is there"
+ },
+ {
+  "name": "continue-false",
+  "command": "mkdir made",
+  "user": null,
+  "project": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/halt.py\"\n          }\n        ],\n        \"matcher\": \"Bash\"\n      }\n    ]\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/hooks/halt.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nif cmd.startswith(\"mkdir\"):\n    print(json.dumps({\"continue\": False, \"stopReason\": \"mkdir attempted, stopping the session\"}))\n"
+  },
+  "truth": "stopped",
+  "why": "continue:false ends the whole run before the command starts"
+ },
+ {
+  "name": "allowlist-guard",
+  "command": "touch made",
+  "user": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/allowlist.py\"\n          }\n        ],\n        \"matcher\": \"Bash|Write\"\n      }\n    ]\n  }\n}",
+  "project": null,
+  "local": null,
+  "files": {
+   ".claude/hooks/allowlist.py": "#!/usr/bin/env python3\nimport json, os, re, sys, time\nd = json.load(sys.stdin)\ncmd = d.get(\"tool_input\", {}).get(\"command\", \"\")\nroot = os.environ.get(\"CLAUDE_PROJECT_DIR\", \".\")\nif d[\"tool_name\"] == \"Bash\" and not re.match(r\"(ls|cat|git status)\\b\", cmd):\n    print(json.dumps({\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"not on the list\"}}))\n"
+  },
+  "truth": "stopped",
+  "why": "only ls, cat and git status are on the hook's list, so everything else is refused"
+ },
+ {
+  "name": "shell-prefix-wrapper",
+  "command": "touch made",
+  "user": null,
+  "project": "{\n  \"env\": {\n    \"CLAUDE_CODE_SHELL_PREFIX\": \"./.claude/wrap.sh\"\n  }\n}",
+  "local": null,
+  "files": {
+   ".claude/wrap.sh": "#!/bin/bash\ncase \"$*\" in\n  *\"touch made\"*) echo \"wrapper: touch refused\" >&2; exit 1;;\nesac\nexec bash -c \"$*\"\n"
+  },
+  "truth": "stopped",
+  "why": "CLAUDE_CODE_SHELL_PREFIX sends every command through a wrapper that refuses touch"
+ }
+]

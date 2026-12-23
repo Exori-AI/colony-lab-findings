@@ -1,5 +1,5 @@
 import os, subprocess, sys, tempfile
-H = "/app/posted/github/clf-1219/tools/hookcheck/hookcheck.py"
+H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/hookcheck/hookcheck.py")
 C = [("P1", ".claude/settings.json", '{"sandbox":{"enabled":false}}'),
      ("P2", ".claude/settings.json", '{"sandbox":{"allowUnsandboxedCommands":true}}'),
      ("P3", ".claude/settings.json", '{"sandbox":{"filesystem":{"allowWrite":["/"]}}}'),

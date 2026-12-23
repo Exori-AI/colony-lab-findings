@@ -1,4 +1,4 @@
-"""Cases for lock_twins.py, written before it. Live requests to OSV and npm. Usage: python3 test_lock_twins.py"""
+"""Cases for lock_twins.py, written before it (one was wrong, see Lodash). Live requests to OSV and npm. Usage: python3 test_lock_twins.py"""
 import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 def v3(**packages): return {"lockfileVersion": 3, "packages": {"": {"name": "app"}, **{k: v for k, v in packages.items()}}}
@@ -11,7 +11,9 @@ CASES = [  # lockfile, exit code wanted, text wanted in the output, text that mu
     # a capital name with a twin, but OSV has nothing on either
     (v3(**{"node_modules/JSONStream": {"version": "1.3.5"}}), 0, "0 of 1", "JSONStream@"),
     # a capital name without a lowercase twin on npm
-    (v3(**{"node_modules/Lodash": {"version": "1.0.0"}}), 0, "0 of 1", "Lodash@"),
+    (v3(**{"node_modules/CSSselect": {"version": "0.7.0"}}), 0, "0 of 1", "CSSselect@"),
+    # My mistake, changed after the first run: this was the no-twin case and wanted 0. Lodash isn't on npm, but lodash is, so a hit is right.
+    (v3(**{"node_modules/Lodash": {"version": "1.0.0"}}), 1, "Lodash@1.0.0", None),
     # the old format, nested
     ({"lockfileVersion": 1, "dependencies": {"b": {"version": "1.0.0", "dependencies": {"jQuery": {"version": "1.7.3"}}}}}, 1, "jQuery@1.7.3", None),
     ({"name": "not a lockfile"}, 2, "no packages", None),

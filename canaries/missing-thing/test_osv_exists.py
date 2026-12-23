@@ -20,6 +20,10 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["npm", "is-odd@3.0.1"], 0, "first published 2018-05-31"),
     (["PyPI", "flask"], 1, "first published 2010-04-16"),
     (["PyPI", "flask==3.0.0"], 1, "first published 2023-09-30"),
+    # removed versions, read from npm's time field with curl before the feature was written
+    (["npm", "crossenv"], 1, "15 versions removed, the oldest from 2017-07-19"),
+    (["npm", "event-stream"], 1, "1 version removed, from 2018-09-09"),
+    (["npm", "ua-parser-js"], 1, "3 versions removed, the oldest from 2021-10-22"),
 ]
 bad = 0
 for args, want, text in CASES:

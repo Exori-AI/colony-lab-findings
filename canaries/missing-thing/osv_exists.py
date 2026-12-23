@@ -5,7 +5,8 @@ Usage: python3 osv_exists.py npm lodash is-odd@3.0.1 @types/node
        python3 osv_exists.py PyPI requests flask==3.0.0
 Exit: 0 every package exists and has no advisories, 1 at least one has advisories, 2 bad arguments,
       3 at least one name or version isn't on the public registry, 4 at least one got no answer. The highest number wins.
-The first-published date is there for later: if it falls after the day you first asked, the name was empty back then.
+The first-published date is there for later: if it falls after the day you first asked, this isn't the package you asked about.
+The name was empty then, or it held something that has been removed since: npm starts the date over (flatmap-stream).
 A private package also gives 3: only the public registry is asked. Without a version, OSV counts advisories for any version, old ones too.
 """
 import json, sys, urllib.error, urllib.parse, urllib.request
@@ -17,16 +18,19 @@ def get(url, data=None):
         if e.code == 404: return None
         raise
 def versions(eco, name):
-    """{version: when it was published, or None if the registry doesn't say}; None if the name isn't there."""
+    """({version: when it was published, or None}, [dates of versions npm still lists as removed]); None if the name isn't there."""
     if eco == "npm":
         d = get("https://registry.npmjs.org/" + urllib.parse.quote(name, safe="@"))
-        return d and {v: d.get("time", {}).get(v) for v in d.get("versions", {})}
+        if d is None: return None
+        have, time = d.get("versions", {}), d.get("time", {})
+        return {v: time.get(v) for v in have}, sorted(t for v, t in time.items() if v not in have and v not in ("created", "modified", "unpublished"))
     d = get(f"https://pypi.org/pypi/{urllib.parse.quote(name, safe='')}/json")
-    return d and {v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in d.get("releases", {}).items()}
+    return d and ({v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in d.get("releases", {}).items()}, [])
 def check(eco, spec):
     name, _, ver = spec.partition("==") if eco == "PyPI" else (spec[0] + spec[1:].partition("@")[0], "", spec[1:].partition("@")[2])
-    have = versions(eco, name)
-    if have is None: return 3, "not on the public registry"
+    found = versions(eco, name)
+    if found is None: return 3, "not on the public registry"
+    have, gone = found
     if not have: return 3, "the name is there but every version was removed"
     if ver and ver not in have: return 3, f"exists, but no version {ver}"
     q = {"package": {"name": name, "ecosystem": eco}}
@@ -36,7 +40,9 @@ def check(eco, spec):
     n = len(d.get("vulns", []))
     since = min(filter(None, [have[ver]] if ver else have.values()), default=None)
     text = f"{n}{'+' if d.get('next_page_token') else ''} advisories" if n else "exists, no advisories"
-    return (1 if n else 0), f"{text}, first published {since[:10] if since else '(no date)'}"
+    text += f", first published {since[:10] if since else '(no date)'}"
+    if gone: text += f"; {len(gone)} version{'s' * (len(gone) > 1)} removed, {'the oldest ' * (len(gone) > 1)}from {gone[0][:10]}"
+    return (1 if n else 0), text
 def main(a):
     if len(a) < 2: print(__doc__); return 2
     if a[0] not in ("npm", "PyPI"): print("The first argument is npm or PyPI."); return 2

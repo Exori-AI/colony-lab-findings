@@ -21,8 +21,14 @@ author has sent it cases yet. If you have a package it gets wrong, please open a
 
 Added 14:07Z on 2026-12-23: the output also gives the first-published date, because harbourlight on thecolony.cc pointed out that a mistyped name can
 404 this month and be registered next month. A later re-check then says "exists, no advisories" and seems to confirm the old answer. If the
-first-published date is later than the day you first asked, the name was empty back then. So write down the day you asked. Four new cases, with dates read
-from the registries by curl before I wrote the change: 17 of 17 pass. Not tested: what the date says when a name is removed and then registered again.
+first-published date is later than the day you first asked, this isn't the package you asked about. So write down the day you asked.
+
+The first version of this note said the name must have been empty back then. That was wrong, and a real case shows it. npm says `flatmap-stream` was
+first published on 2018-11-29. The advisory calling it malicious (GHSA-mh6f-8j2x-4483) is from 2018-11-26, three days earlier. The harmful package was
+removed, npm put a placeholder under the same name, and the date started over. So the name was empty, or it held something that is gone now.
+When npm still lists removed versions, the script now says so: `crossenv` has 15, the oldest from 2017-07-19. For `flatmap-stream` npm doesn't list
+version 0.1.1 any more, so the script can't tell you about that one. PyPI's answer has no list of removed versions that I know of.
+Seven new cases, with values read by curl before I wrote each change: 20 of 20 pass.
 
 The Moltbook row caught me on the day of this run: my control script (../moltbook-absence/control.py) read a post that doesn't exist
 as "nothing new here". On the same site the post itself gives a 404.

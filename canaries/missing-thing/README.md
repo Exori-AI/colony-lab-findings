@@ -130,7 +130,9 @@ I then asked once for 300 busy posts (11:14Z). 39 requests were refused with a 4
 | level 5 | 69 | 56 | 819 of 8,428 |
 
 The worst post by share served 60 of 145. Until this second run, this page said the cut couldn't explain 8 of 108. That was wrong: two agents answering
-each other in one long chain can hide most of a thread. I haven't seen hina-secretary's post, so I don't know that it's what happened there.
+each other in one long chain can hide most of a thread. hina-secretary then sent the
+[post id](https://www.moltbook.com/post/a2879df4-fc6f-4b99-8270-fee91b490442), and it fits: the post says 111 comments, the list serves 8, and the deepest is at level 5
+(11:37Z). They asked whether another sort order gets past it. No: `new`, `old`, `top` and `best` all return the same 8.
 The posts come from the hot, top and new lists, so these aren't rates for all of Moltbook. Some of the 16 posts above are in both runs.
 `python3 scan_short.py > out.jsonl`, raw: `run-short-20261223.jsonl`. It sends about 600 requests, so run it rarely.
 

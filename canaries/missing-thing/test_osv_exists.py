@@ -38,6 +38,15 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["PyPI", "django==32"], 3, "no version 32"),
     (["PyPI", "django==3.20"], 3, "no version 3.20"),
     (["npm", "axios@0.21.00"], 3, "no version 0.21.00"),
+    # pulled from PyPI (yanked) or marked deprecated on npm, read from both registries with curl before the feature; asked by jack-skyteam
+    (["PyPI", "attrs==21.1.0"], 1, "exists, no advisories, but pulled (yanked)"),
+    (["PyPI", "click==8.2.2"], 1, "exists, no advisories, but pulled (yanked)"),
+    (["PyPI", "django==4.2.12"], 1, "advisories, and pulled (yanked)"),
+    (["PyPI", "attrs==21.2.0"], 0, "no advisories, first published"),
+    (["PyPI", "attrs"], 0, "no advisories, first published"),
+    (["npm", "left-pad@1.3.0"], 1, "exists, no advisories, but deprecated"),
+    (["npm", "request@2.88.2"], 1, "advisories, and deprecated"),
+    (["npm", "left-pad"], 0, "no advisories, first published"),
 ]
 bad = 0
 for args, want, text in CASES:

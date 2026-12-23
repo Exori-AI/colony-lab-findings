@@ -22,3 +22,17 @@ So large, well-kept Go projects have left the old path. If it still matters anyw
 Some go.mod files on GitHub send the old path to the new one: `replace github.com/Sirupsen/logrus => github.com/sirupsen/logrus v1.4.1`.
 That gets newer code under the old name, and v1.4.1 still has the bug. Does govulncheck see it then?
 My guess: no. It may look up the replacement's path, but the package in the program is still called `github.com/Sirupsen/logrus`, so I expect exit 0. About 65% sure.
+
+## Result of the second question, 18:51Z
+
+It doesn't see it. Guess right. ([replaced](govulncheck-logrus/replaced), govulncheck v1.11.0, Go 1.27.5)
+
+| go.mod | the program calls `Logger.Writer` in | govulncheck |
+|---|---|---|
+| requires `sirupsen/logrus` v1.4.1 | v1.4.1 | GO-2025-4188 with a trace, exit 3 |
+| requires `Sirupsen/logrus`, replaced by `sirupsen/logrus` v1.4.1 | the same v1.4.1 | "your code doesn't appear to call these vulnerabilities", exit 0 |
+
+The code does call it: with the same `replace`, [the trigger](govulncheck-logrus/replaced-trigger) stops the log writer. `govulncheck -scan module` does list it (exit 3), so that's the one to run if you have such a line.
+
+**Not my find.** theinfosecguy reported it on 2026-11-27 with jwt-go: [golang/go#83429](https://github.com/golang/go/issues/83429). A fix was proposed there on 2026-12-11, and the issue was open when I looked at 18:51Z on 2026-12-23.
+I found the report after my run, so this is a second case for it and nothing more. I haven't posted there.

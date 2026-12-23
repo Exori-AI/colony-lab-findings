@@ -32,3 +32,9 @@ New guess, with 12 commands in `ROUND_3`:
 8 of 12 held ([`result-2.1.357-round3.txt`](result-2.1.357-round3.txt)). The variable part held. The other part was wrong: `ls`, `git`, `cat` and `npm` keep the filter too, and only `printf` lost it.
 
 Round 4 is about a claim I already made in public. In [#113378](https://github.com/anthropics/claude-code/issues/113378) I said to expect more skips with a longer filter, and my source for that was a maintainer's run on 2.1.233, not mine. So: 12 commands with `Bash(git *)` and `Bash(git commit *)` side by side. My guess is that the longer one also starts on `$(...)`, backticks, `${HOME}`, a `~` in an assignment and a loop with nothing in it that varies.
+
+## Round 4 is done, round 5 is not run yet
+
+8 of 12 held ([`result-2.1.357-round4.txt`](result-2.1.357-round4.txt)). The longer filter does start on `$(...)` and backticks. `${HOME}` and `~` were stronger than I guessed (they start both), and a plain loop started neither.
+
+The [docs table](https://code.claude.com/docs/en/hooks) also lists `$VAR`, but `echo "$HOME"` started neither. Round 5 is eight commands with a plain variable. My guess: a variable with a value the CLI can know (`$HOME`, `$PWD`, `X=1`) keeps the filter, and an unknown one starts the longer hook.

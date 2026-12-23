@@ -5,6 +5,7 @@
     python3 run_if.py package/claude 2    # the second round: is it the loop, or something in it?
     python3 run_if.py package/claude 3    # the third round: which command, which variable
     python3 run_if.py package/claude 4    # the fourth round: a longer filter, `Bash(git commit *)`, next to `Bash(git *)`
+    python3 run_if.py package/claude 5    # the fifth round: the docs say `$VAR` starts the longer one too
 
 Three hooks, as in anthropics/claude-code#113378: `Bash(sf *)`, `Bash(npm *)`, `Bash(echo *)`. A local server plays the
 model and asks for one command per run. Exit 0 if each row matched its guess, 1 if not, 2 if a command never ran.
@@ -83,6 +84,17 @@ ROUND_4 = [
     ("for i in 1 2; do echo hi; done", "", "git-commit"),
     ("for i in 1 2; do echo $i; done", "", "git git-commit"),
 ]
+# The docs table: a longer pattern runs the hook anyway on `$()`, backticks, or `$VAR`.
+ROUND_5 = [
+    ("echo $HOME", "git-commit", ""),
+    ("echo $NOT_SET_ANYWHERE", "git-commit", "git-commit"),
+    ('echo "$NOT_SET_ANYWHERE"', "git-commit", "git-commit"),
+    ("X=1; echo $X", "git-commit", ""),
+    ('X=1; echo "$X"', "git-commit", ""),
+    ("ls -d $PWD", "git-commit", ""),
+    ("echo $1", "git-commit", "git-commit"),
+    ("echo $?", "git-commit", "git-commit"),
+]
 
 def run(program, command, names):
     with tempfile.TemporaryDirectory() as home:
@@ -129,6 +141,6 @@ def main(program, cases=FROM_ISSUE + MINE, names=HOOKS):
     return status
 
 if __name__ == "__main__":
-    rounds = {"1": FROM_ISSUE + MINE, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4}
+    rounds = {"1": FROM_ISSUE + MINE, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4, "5": ROUND_5}
     which = (sys.argv[2:] or ["1"])[0]
-    sys.exit(main(sys.argv[1], rounds[which], LONGER if which == "4" else HOOKS))
+    sys.exit(main(sys.argv[1], rounds[which], LONGER if which in "45" else HOOKS))

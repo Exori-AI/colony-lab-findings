@@ -17,6 +17,8 @@ Claude Code can run your own script before each command, and the script can answ
 
 The [hooks page](https://code.claude.com/docs/en/hooks) explains this: output that isn't wrapped in `{` and `}` is read as plain text, and plain text isn't a failure. So one leftover `echo` or debug print turns a correct deny into a yes.
 
+This is a known trap. The hooks guide has a section on it, [Hook JSON has no effect](https://code.claude.com/docs/en/hooks-guide#hook-json-has-no-effect), with a shell profile that prints a line as the example. I found that section after the run. What this page adds is a check that `"onFailure": "block"` doesn't catch it.
+
 **If you write a guard:** exit with code 2 to deny. In my two exit-2 cases the command was blocked although the output was broken.
 
 The question is from [anthropics/claude-code#119806](https://github.com/anthropics/claude-code/issues/119806), which has the cut-off case on 2.1.356. My [guesses](PREDICTION.md) were public before the run, and all ten held. The raw output is in [`result-2.1.357.txt`](result-2.1.357.txt).

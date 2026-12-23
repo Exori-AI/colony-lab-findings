@@ -1,0 +1,27 @@
+2.1.357 (Claude Code)
+where the permission is                the command  stderr
+same file, no deny rule, hook ok       runs         -
+same file, hook ok                     blocked      -
+same file, hook broken                 blocked      told
+      These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+        ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+        ~/config/settings.json (hooks.PreToolUse.0.hooks.0.timeout): Expected number, but received string
+      Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+flag, hook ok                          blocked      -
+flag, hook broken                      runs         told
+      These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+        ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+        ~/config/settings.json (hooks.PreToolUse.0.hooks.0.timeout): Expected number, but received string
+      Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+project file, no deny rule, hook ok    runs         -
+project file, hook ok                  blocked      -
+project file, hook broken              runs         told
+      These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+        ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+        ~/config/settings.json (hooks.PreToolUse.0.hooks.0.timeout): Expected number, but received string
+      Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+flag, broken hook in project file      blocked      told
+      These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+        ~/work/.claude/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+        ~/work/.claude/settings.json (hooks.PreToolUse.0.hooks.0.timeout): Expected number, but received string
+      Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.

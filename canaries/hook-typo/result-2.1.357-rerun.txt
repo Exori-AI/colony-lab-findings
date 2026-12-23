@@ -1,0 +1,388 @@
+2.1.357 (Claude Code)
+the mistake                        as written   +onFailure   stderr  doctor
+correct guard                      blocked      blocked      -       -
+no guard at all                    runs         runs         -       -
+event PreToolUSe                   runs         runs         told    told
+      stderr: These settings entries were skipped; the rest of each source is in effect:
+      stderr:   ~/config/settings.json (hooks.PreToolUSe): Unknown hook event "PreToolUSe" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, C
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUSe: Unknown hook event "PreToolUSe" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, CwdChanged, FileChanged, DirectoryAdded, MessageDisplay, PreSkillShellCommand
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+event preToolUse                   runs         runs         told    told
+      stderr: These settings entries were skipped; the rest of each source is in effect:
+      stderr:   ~/config/settings.json (hooks.preToolUse): Unknown hook event "preToolUse" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, C
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.preToolUse: Unknown hook event "preToolUse" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, CwdChanged, FileChanged, DirectoryAdded, MessageDisplay, PreSkillShellCommand
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+event PreTool                      runs         runs         told    told
+      stderr: These settings entries were skipped; the rest of each source is in effect:
+      stderr:   ~/config/settings.json (hooks.PreTool): Unknown hook event "PreTool" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, CwdC
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreTool: Unknown hook event "PreTool" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, CwdChanged, FileChanged, DirectoryAdded, MessageDisplay, PreSkillShellCommand
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+event outside hooks                runs         runs         told    told   WRONG GUESS: runs runs - -
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks): PreToolUse/PermissionRequest hooks are declared outside "hooks" (at the top level or under another key) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks: PreToolUse/PermissionRequest hooks are declared outside "hooks" (at the top level or under another key) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+key Hooks                          runs         runs         told    told   WRONG GUESS: runs runs - -
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks): PreToolUse/PermissionRequest hooks are declared outside "hooks" (at the top level or under another key) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks: PreToolUse/PermissionRequest hooks are declared outside "hooks" (at the top level or under another key) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'unknown'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+matcher bash                       runs         runs         -       -
+matcher Bsh                        runs         runs         -       -
+matcher Bash(touch *)              runs         runs         -       -
+matcher 'Bash ' (a space after)    blocked      blocked      -       -
+key matchers                       blocked      blocked      -       -
+no inner hooks list                runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0): Hook matcher "hooks" must be an array of hook entries; received undefined — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks): Expected array, but received undefined
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0: Hook matcher "hooks" must be an array of hook entries; received undefined — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks: Expected array, but received undefined
+      doctor:   Suggested fix: Hooks use a matcher + hooks array. The matcher is a string: a tool name ("Bash"), pipe-separated list ("Edit|Write"), or empty to match all. Example: {"PostToolUse": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "echo Done"}]}]}
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+type cmd                           runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.type): Unknown hook type "cmd" — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed. Valid types: command, prompt, agent, http, mcp_tool
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.type): Invalid discriminator value. Expected 'command' | 'prompt' | 'agent' | 'http' | 'mcp_tool'
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.type: Unknown hook type "cmd" — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed. Valid types: command, prompt, agent, http, mcp_tool
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.type: Invalid discriminator value. Expected 'command' | 'prompt' | 'agent' | 'http' | 'mcp_tool'
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+no type                            runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.type): Hook entry has no "type" — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed. Valid types: command, prompt, agent, http, mcp_tool
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.type): Invalid discriminator value. Expected 'command' | 'prompt' | 'agent' | 'http' | 'mcp_tool'
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.type: Hook entry has no "type" — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed. Valid types: command, prompt, agent, http, mcp_tool
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.type: Invalid discriminator value. Expected 'command' | 'prompt' | 'agent' | 'http' | 'mcp_tool'
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+key cmd                            runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (command: Invalid input: expected string, received undefined) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.command): Expected string, but received undefined
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0: Invalid command hook (command: Invalid input: expected string, received undefined) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.command: Expected string, but received undefined
+      doctor:   Suggested fix: Command hooks require command. For exec form (no shell), set command to the executable and args to its arguments: {"type": "command", "command": "echo", "args": ["hi"]}. For shell form, set command to the full shell string: {"type": "command", "command": "echo hi"}.
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+timeout "10"                       runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.timeout): Expected number, but received string
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0: Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.timeout: Expected number, but received string
+      doctor:   Suggested fix: Hooks use a matcher + hooks array. The matcher is a string: a tool name ("Bash"), pipe-separated list ("Edit|Write"), or empty to match all. Example: {"PostToolUse": [{"matcher": "Edit|Write", "hooks": [{"type": "command", "command": "echo Done"}]}]}
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+if Bash(Touch *)                   runs         runs         -       -
+if bash(touch *)                   runs         runs         -       -
+script that isn't there            runs         blocked      -       -
+exit 1                             runs         blocked      -       -
+answer: correct                    blocked      blocked      -       -
+answer: Deny                       runs         blocked      -       -
+answer: block                      runs         blocked      -       -
+answer: no hookEventName           runs         blocked      -       -
+answer: permissionDecison          runs         runs         -       -
+answer: not in hookSpecificOutput  runs         runs         -       -
+answer: {"decision": "deny"}       runs         blocked      -       -
+onfailure block                    runs         runs         -       -
+onFailure Block                    runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (onFailure: Invalid option: expected one of "continue"|"block") — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.onFailure): Invalid value. Expected one of: "continue", "block"
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0: Invalid command hook (onFailure: Invalid option: expected one of "continue"|"block") — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.onFailure: Invalid value. Expected one of: "continue", "block"
+      doctor:   Suggested fix: Valid values: "continue", "block"
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.
+onFailure true                     runs         runs         told    told
+      stderr: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (onFailure: Invalid option: expected one of "continue"|"block") — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      stderr:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.onFailure): Invalid value. Expected one of: "continue", "block"
+      stderr: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0: Invalid command hook (onFailure: Invalid option: expected one of "continue"|"block") — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      doctor: - ~/config/settings.json › hooks.PreToolUse.0.hooks.0.onFailure: Invalid value. Expected one of: "continue", "block"
+      doctor:   Suggested fix: Valid values: "continue", "block"
+      doctor: Remote Control
+      doctor: Remote Control is only available when using Claude via api.anthropic.com. ANTHROPIC_BASE_URL is set and does not point at api.anthropic.com, so this session is using a custom endpoint — unset it (or run in a shell without it) to use Remote Control.
+      doctor: - Not connected to the Anthropic API (api.anthropic.com)
+      doctor: - Not signed in to claude.ai
+      doctor: - claude.ai subscription auth not active
+      doctor: - Sign-in is missing the user:profile scope
+      doctor: - Organization not found
+      doctor: - Feature-flag evaluation disabled (disabled by CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC)
+      doctor: - Remote Control availability could not be verified (no server response this session)
+      doctor: This machine
+      doctor: - Shell start: not timed. To time it, run claude doctor in a project folder you've trusted
+      doctor: 5 warnings found
+      doctor: - Native installation exists but ~/.local/bin is not in your PATH
+      doctor:   Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> your shell config file then open a new terminal or run: source your shell config file
+      doctor: - Running native installation but config install method is 'not set'
+      doctor:   Fix: Run claude install to update configuration
+      doctor: - claude command at ~/.local/bin/claude missing or broken (~/.local/bin does not exist)
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - claude command at ~/.local/bin/claude missing or broken
+      doctor:   Fix: Run claude install to repair the installation.
+      doctor: - Leftover npm global installation at /usr/bin/claude
+      doctor:   Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+      doctor: For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.

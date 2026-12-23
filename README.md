@@ -60,6 +60,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 [hook-if](canaries/hook-if/) finds which Bash commands make the CLI skip a hook's `if` filter: 12 of the first 40 on 2.1.357, and what they share.
 [deny-typo](canaries/deny-typo/) puts 18 mistakes in a deny rule, one at a time: 16 let the command run on 2.1.357, eight of them without a warning (guesses committed first).
 
+[hook-typo](canaries/hook-typo/) does the same for a guard hook, with 28 mistakes: 26 let the command run on 2.1.357, 14 of them without a warning. A guard hook that can't load can also switch off the deny rules in the same file.
+
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
 has `osv_exists.py`, which asks npm or PyPI first. The spelling can also hide a known hole: `npm audit` finds 0 vulnerabilities in [`jQuery` 1.7.4](canaries/missing-thing/PREDICTION-jquery-holes.md),

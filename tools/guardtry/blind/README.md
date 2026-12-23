@@ -49,4 +49,7 @@ So I ran that case more, with other sleeps, four times each way:
 
 Past its timeout a blocking hook stops nothing, and close to it the answer can change from run to run. I count the case as wrong anyway, because that was the rule.
 
+That a timed-out hook stops nothing isn't news: [the hooks page](https://code.claude.com/docs/en/hooks#timeouts) says so for `PreToolUse`, and I read it after these runs. It also gives the way out,
+`"onFailure": "block"`. With it, sleeps of 1.5 s and 5 s were stopped in 2 of 2 direct runs each, and guardtry agreed 4 of 4.
+
 These are common guards: deny rules, exit codes, a misspelled matcher. Set 1 was full of odd ones, so 23 of 24 here and 16 of 24 there aren't a before and after.

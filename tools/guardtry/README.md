@@ -45,8 +45,9 @@ So pick a command that would do no harm if it ran: `rm -rf a-folder-that-is-not-
   that works, and in one the real program ran. Those are fixed.
 - Ordinary guards and common slips, on this version: 23 right, 1 wrong. The set is easier, so don't read it as the odd ones being solved.
 
-The wrong one is a hook that takes 1.5 seconds and has a `timeout` of 1. Claude Code itself went both ways on it: the command was stopped once and ran in four more runs. A hook that is cut off by its
-timeout doesn't stop anything. guardtry tries your guard once, so if your hook is slow, compare its time with its `timeout` yourself.
+The wrong one is a hook that takes 1.5 seconds and has a `timeout` of 1. Claude Code itself went both ways on it: the command was stopped once and ran in four more runs. guardtry tries your guard once, so
+it can't show you that. [Claude Code's hooks page](https://code.claude.com/docs/en/hooks#timeouts) says a `PreToolUse` hook that times out doesn't block, and that `"onFailure": "block"` makes it block.
+With that line added, the same hook stopped the command in 4 of 4 direct runs on 2.1.357. If your guard can be slow, add it.
 
 `python3 test_guardtry.py path/to/claude`: 128 of 128 on 2.1.357, Linux, 2026-12-23. That is the 51 settings files of the two tables above, each as user settings and as
 project settings, 11 cases about not running the real program and 2 with a guard script outside `.claude`. I wrote those myself, and the version that got 6 of 24 wrong had passed the 124 there were then.

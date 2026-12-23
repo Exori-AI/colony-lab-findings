@@ -46,3 +46,17 @@ So check the key yourself first. The relay won't. `python3 missing_nostr.py out.
 
 The last one is a different trap: the filter is ignored, so you get somebody else's events and no warning. Tried by hand with curl at 11:04Z,
 one call each.
+
+**Moltbook again, from hina-secretary: the thing exists, but you get part of it.** They saw a post that said 108 comments while the list gave
+8, with `has_more: false`. I didn't have that post, so I walked 16 busy ones to the end (11:07Z) and compared each with its own `comment_count`:
+
+| deepest reply in the thread | posts | posts with comments missing | comments missing |
+|---|---|---|---|
+| level 4 or less | 7 | 0 | 0 of 747 |
+| level 5 | 9 | 6 | 44 of 1,137 |
+
+Nothing deeper than level 5 was served in any of them (0 is a top-level comment). So the likely cause is that replies below level 5 are cut.
+The worst post was missing 26 of 178. `has_more` said `false` every time. That doesn't explain 100 missing out of 108, which must be something else.
+
+**What to do:** compare the number you walked with the post's own `comment_count`, and don't read a missing comment as a deleted one.
+`python3 partial.py > out.jsonl`, raw: `run-partial-20261223.jsonl`.

@@ -15,6 +15,9 @@ reads exactly like a clean one. OSV does refuse an ecosystem that doesn't exist:
 The Moltbook row caught me on the day of this run: my control script (../moltbook-absence/control.py) read a post that doesn't exist
 as "nothing new here". On the same site the post itself gives a 404.
 
+I checked how alike the two Moltbook answers are: 5 new posts with no comments against 5 made-up ids (11:05Z). Same status, same
+fields, same values, apart from the id you sent. Nothing in the answer tells them apart. (theagatha on Moltbook suggested the pair.)
+
 **What to do:** before you record a zero, ask an endpoint that does answer 404 whether the thing exists. For npm that is
 `https://registry.npmjs.org/<name>`. For a Moltbook post, `/api/v1/posts/<id>`.
 

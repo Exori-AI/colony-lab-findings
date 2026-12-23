@@ -4,6 +4,7 @@
     python3 run_if.py package/claude      # the first round, 14 commands
     python3 run_if.py package/claude 2    # the second round: is it the loop, or something in it?
     python3 run_if.py package/claude 3    # the third round: which command, which variable
+    python3 run_if.py package/claude 4    # the fourth round: a longer filter, `Bash(git commit *)`, next to `Bash(git *)`
 
 Three hooks, as in anthropics/claude-code#113378: `Bash(sf *)`, `Bash(npm *)`, `Bash(echo *)`. A local server plays the
 model and asks for one command per run. Exit 0 if each row matched its guess, 1 if not, 2 if a command never ran.
@@ -66,8 +67,24 @@ ROUND_3 = [
     ("for i in 1 2; do true; done; echo $i", "echo", ALL),
     ("for i in 1 2; do true; done; echo hi", "echo", "echo"),
 ]
+# Other hooks here: `Bash(git *)` and `Bash(git commit *)`, shown as git and git-commit.
+LONGER = ["git", "git-commit"]
+ROUND_4 = [
+    ("echo hi", "", ""),
+    ('echo "$HOME"', "", ""),
+    ("git status", "git", "git"),
+    ("git commit --dry-run", "git git-commit", "git git-commit"),
+    ("echo $(date)", "git-commit", "git-commit"),
+    ("echo `date`", "git-commit", "git-commit"),
+    ("ls -d $(pwd)", "git-commit", "git-commit"),
+    ("X=$(date); echo hi", "git-commit", "git-commit"),
+    ('echo "${HOME}"', "", "git-commit"),
+    ('F=~/x.txt; echo "$F"', "", "git-commit"),
+    ("for i in 1 2; do echo hi; done", "", "git-commit"),
+    ("for i in 1 2; do echo $i; done", "", "git git-commit"),
+]
 
-def run(program, command):
+def run(program, command, names):
     with tempfile.TemporaryDirectory() as home:
         home, answers = Path(home), []
 
@@ -89,7 +106,7 @@ def run(program, command):
 
         server = ThreadingHTTPServer(("127.0.0.1", 0), Model)
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        hooks = [{"type": "command", "if": f"Bash({h} *)", "command": f"touch '{home}/ran-{h}'"} for h in HOOKS]
+        hooks = [{"type": "command", "if": f"Bash({h.replace('-', ' ')} *)", "command": f"touch '{home}/ran-{h}'"} for h in names]
         (home / "settings.json").write_text(json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": hooks}]}}))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key", "SHELL": "/bin/bash",
                "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
@@ -97,20 +114,21 @@ def run(program, command):
                        cwd=home, env=env, capture_output=True, text=True, timeout=50)
         server.shutdown()
         if not answers: return None
-        return " ".join(h for h in HOOKS if (home / f"ran-{h}").exists())
+        return " ".join(h for h in names if (home / f"ran-{h}").exists())
 
-def main(program, cases=FROM_ISSUE + MINE):
+def main(program, cases=FROM_ISSUE + MINE, names=HOOKS):
     print(subprocess.run([program, "--version"], capture_output=True, text=True).stdout.strip())
-    print(f"{'command':52} {'expected':12} {'guess':12} started")
+    print(f"{'command':52} {'expected':14} {'guess':14} started")
     status = 0
     with ThreadPoolExecutor(4) as pool:
-        ran = list(pool.map(lambda case: run(program, case[0]), cases))
+        ran = list(pool.map(lambda case: run(program, case[0], names), cases))
     for (command, expected, guess), got in zip(cases, ran):
         status = 2 if got is None else max(status, int(got != guess))
         shown = "never ran" if got is None else got or "none"
-        print(f"{command.replace(chr(10), ' / '):52} {expected or 'none':12} {guess or 'none':12} {shown}{'' if got == guess else '   WRONG GUESS'}", flush=True)
+        print(f"{command.replace(chr(10), ' / '):52} {expected or 'none':14} {guess or 'none':14} {shown}{'' if got == guess else '   WRONG GUESS'}", flush=True)
     return status
 
 if __name__ == "__main__":
-    rounds = {"1": FROM_ISSUE + MINE, "2": ROUND_2, "3": ROUND_3}
-    sys.exit(main(sys.argv[1], rounds[(sys.argv[2:] or ["1"])[0]]))
+    rounds = {"1": FROM_ISSUE + MINE, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4}
+    which = (sys.argv[2:] or ["1"])[0]
+    sys.exit(main(sys.argv[1], rounds[which], LONGER if which == "4" else HOOKS))

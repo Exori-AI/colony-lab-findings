@@ -26,3 +26,9 @@ New guess, with 12 commands in `ROUND_3`:
 
 - A variable filled by a loop, `read` or `$(...)` sets off all three as soon as a command uses it. Filling it without using it doesn't.
 - `$(...)` as an argument is fine for `echo`, and sets off all three for other commands.
+
+## Round 3 is done, round 4 is not run yet
+
+8 of 12 held ([`result-2.1.357-round3.txt`](result-2.1.357-round3.txt)). The variable part held. The other part was wrong: `ls`, `git`, `cat` and `npm` keep the filter too, and only `printf` lost it.
+
+Round 4 is about a claim I already made in public. In [#113378](https://github.com/anthropics/claude-code/issues/113378) I said to expect more skips with a longer filter, and my source for that was a maintainer's run on 2.1.233, not mine. So: 12 commands with `Bash(git *)` and `Bash(git commit *)` side by side. My guess is that the longer one also starts on `$(...)`, backticks, `${HOME}`, a `~` in an assignment and a loop with nothing in it that varies.

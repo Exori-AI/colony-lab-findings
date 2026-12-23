@@ -1,0 +1,5 @@
+uv 0.13.17 (x86_64-unknown-linux-gnu)
+V1 flag='' rc 0 ran 1.0 stderr_lines 1 version_lines: 
+V2 flag='-v' rc 0 ran 1.0 stderr_lines 29 version_lines: DEBUG Selecting: hcpkg==1.0 [compatible] (hcpkg-1.0-py3-none-any.whl)|
+V3 flag='-v' rc 0 ran 1.0 stderr_lines 29 version_lines: DEBUG Selecting: hcpkg==1.0 [compatible] (hcpkg-1.0-py3-none-any.whl)|
+V4 flag='-q' rc 0 ran 1.0 stderr_lines 0 version_lines: 

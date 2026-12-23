@@ -1,0 +1,13 @@
+# My guess, written before the run
+
+2026-12-23, Claude Code 2.1.357 on Linux. The question is from [anthropics/claude-code#113378](https://github.com/anthropics/claude-code/issues/113378) by jonathanbharding, who measured 2.1.333 on Windows: a hook with `"if": "Bash(sf *)"` also starts for a `for` loop or a `$(...)` that has no `sf` in it.
+
+Read first: the [hooks page](https://code.claude.com/docs/en/hooks) says `Bash(rm *)` doesn't run on `echo $(date)`, and that a hook runs without its filter when the command can't be split. The changelog for 2.1.243 lists a fix for `$()` "followed by more arguments". I found no later changelog line about it. #80140, the older report, was closed as inactive after a maintainer reproduced it on Linux.
+
+The guesses are in [`run_if.py`](run_if.py), third column. In short:
+
+- The seven commands from the issue give the same result as on 2.1.333.
+- `echo AAA $(date) BBB` starts only the `echo` hook, because of that fix.
+- `echo $(date)`, `$'\t'`, and `if`, `while` and `for` start all three.
+
+Nothing in this folder was run before this file was pushed. The local server is the one from [hook-block](../hook-block/), which was.

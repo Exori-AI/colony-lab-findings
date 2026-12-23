@@ -1,0 +1,14 @@
+2.1.357 (Claude Code)
+command                                              expected       guess          started
+echo hi                                              none           none           none
+echo "$HOME"                                         none           none           none
+git status                                           git            git            git
+git commit --dry-run                                 git git-commit git git-commit git git-commit
+echo $(date)                                         git-commit     git-commit     git-commit
+echo `date`                                          git-commit     git-commit     git-commit
+ls -d $(pwd)                                         git-commit     git-commit     git-commit
+X=$(date); echo hi                                   git-commit     git-commit     none   WRONG GUESS
+echo "${HOME}"                                       none           git-commit     git git-commit   WRONG GUESS
+F=~/x.txt; echo "$F"                                 none           git-commit     git git-commit   WRONG GUESS
+for i in 1 2; do echo hi; done                       none           git-commit     none   WRONG GUESS
+for i in 1 2; do echo $i; done                       none           git git-commit git git-commit

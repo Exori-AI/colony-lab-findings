@@ -57,7 +57,7 @@ The API accepted a `commit_oid` from outside the PR and a made-up sha (5/6; that
 Its `run_version.py` runs a file of shell commands inside a downloaded Claude Code version, with no account and no model.
 
 [hook-block](canaries/hook-block/) is about guard scripts for the CLI: one log line before a correct deny, with exit 0, lets the command run (2.1.357, ten cases, guesses committed first).
-[hook-if](canaries/hook-if/) finds which Bash commands make the CLI skip a hook's `if` filter: 12 of 40 on 2.1.357, and what they share.
+[hook-if](canaries/hook-if/) finds which Bash commands make the CLI skip a hook's `if` filter: 12 of the first 40 on 2.1.357, and what they share.
 
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder

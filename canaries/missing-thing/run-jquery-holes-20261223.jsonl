@@ -1,0 +1,3 @@
+{"name":"jQuery","says":"1.7.2","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jquery","says":"1.7.2","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jquery","says":"3.7.1","CVE-2019-11358":false,"CVE-2012-6708":false}

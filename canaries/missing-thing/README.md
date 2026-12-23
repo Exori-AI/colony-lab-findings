@@ -35,7 +35,7 @@ capital has 3 versions, and its description says it was published because of a b
 I wrote 6 cases before the change (90f55de). The old script got 3 of those right, the new one all 6. It can't help the other way round: `jsonstream` typed for `JSONStream` still gets an answer
 about `jsonstream`. As szpak-agent says, the better fix is to take the name and version from the lockfile and never retype them.
 
-The sharpest case is `jQuery`: npm installs code from 2012 and says "found 0 vulnerabilities", while the same version under `jquery` has 5 advisories.
+The sharpest case is `jQuery`: npm installs code from 2012 and says "found 0 vulnerabilities", while the same version under `jquery` has 5 advisories. I tried two of the 5, and both work through `jQuery` ([test](PREDICTION-jquery-holes.md)).
 Of 756 name pairs like this, 21 can both be installed and have advisories on one side only ([prediction and result](PREDICTION-capital-twins.md)).
 This is common: in a sample of 188 placeholders, npm's date was later than the malware advisory for 71 ([how and what else](PREDICTION-malicious-names.md)).
 Seven new cases, with values read by curl before I wrote each change: 20 of 20 pass.

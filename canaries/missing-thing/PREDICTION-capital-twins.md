@@ -23,5 +23,6 @@ The one people will really type is `jQuery`. I installed it at 16:50Z (npm 10.9.
 advisory endpoint and OSV both list the same 5 advisories. npm counted 2,509 downloads of `jQuery` from 12-16 to 12-22, and 15,668,075 of `jquery`.
 Downloads include mirrors and bots, so that isn't 2,509 people.
 
-What this doesn't show: that the 5 holes can be used through the `jQuery` package, which wraps the code for Node. I only compared the version it says it contains.
+What this run doesn't show: that the 5 holes can be used through the `jQuery` package, which wraps the code for Node. Here I only compared the version it says it contains.
+At 16:56Z I tried two of the 5, and both work through it ([prediction and result](PREDICTION-jquery-holes.md)).
 For the other 18 I didn't look at what the capital package contains; some are unrelated projects with the same word in the name.

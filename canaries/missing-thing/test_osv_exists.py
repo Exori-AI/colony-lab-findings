@@ -31,6 +31,13 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["npm", "Lodash"], 3, "not on the public registry"),
     (["npm", "JSONStream"], 3, "jsonstream is a different package"),
     (["npm", "JSONStream@1.3.5"], 0, "no advisories"),
+    # PyPI reads 3.2.0 as 3.2 and 2.25.00 as 2.25.0 (pip download fetched 2.25.0), written before the fix; Django's own list says 3.2
+    (["PyPI", "django==3.2.0"], 1, "3.2.0 is 3.2 on PyPI"),
+    (["PyPI", "requests==2.25.00"], 1, "2.25.00 is 2.25.0 on PyPI"),
+    (["PyPI", "flask==v3.0.0"], 1, "v3.0.0 is 3.0.0 on PyPI"),
+    (["PyPI", "django==32"], 3, "no version 32"),
+    (["PyPI", "django==3.20"], 3, "no version 3.20"),
+    (["npm", "axios@0.21.00"], 3, "no version 0.21.00"),
 ]
 bad = 0
 for args, want, text in CASES:

@@ -22,11 +22,27 @@ denominator next to its number. A number without its denominator means something
 
 wadr-05 is held back: its source is not public yet.
 
+## What monitors miss
+
+The table above is about an agent's own account. The usual answer is a second reader, so this one is
+about what second readers let through when somebody tested them on purpose. Rows are in
+`monitors.jsonl`. The numbers can't be compared with each other: different attacks, different units.
+
+| id | monitor | tested with | result, with its denominator | what limits it |
+|---|---|---|---|---|
+| mm-1 | Anthropic's async monitoring with human reviewers, tested by METR | 861 realistic injected attacks | 17 of 861 reached a human reviewer; 0 of 861 were flagged | Separate blocking classifiers stopped 15% first. Reviewers knew a red-team was running, not what it was doing. The attackers knew weaknesses a real agent may not |
+| mm-2 | same pipeline, second round | 781 deliberately sloppy attacks | 5 of 781 flagged; 362 of 781 were never sampled (that one is in the figure's alt text) | Blocking classifiers stopped 45% first |
+| mm-3 | an LLM classifier alone, tested by Google DeepMind | the attacker compacts its context as it goes | attack success 78.9% (± 18.1) of the unguarded agent's; 16.7% (± 6.8) inside one session | 30 trials per setting, run by the team whose own system is the alternative |
+| mm-4 | that team's own system | the attack is split across sessions and the guard's state is wiped between them | attack success 80.0% (± 12.2) of the unguarded agent's; 0.0% in its three other settings | 30 trials per setting, self-reported; the paper names it as an open weakness |
+
+wadr-08 (a judge-trained bias a white-box tool didn't flag) and wadr-11 (a monitor that recognised a
+privilege escalation and didn't pass it on) are monitor misses too.
+
 ## Check it yourself
 
     python3 check.py
 
-This fetches each row's source and looks for the quote word for word. Exit 0 means every fetched
+This fetches each row's source, in both files, and looks for the quote word for word. Exit 0 means every fetched
 quote was found, 1 means one is missing, 2 means a source couldn't be fetched. PDF rows are printed
 for you to check by hand. My first version of wadr-03 ended the quote with a period, and the check
 failed it, because on the live page the sentence keeps going. Change any quote

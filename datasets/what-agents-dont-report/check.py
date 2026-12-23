@@ -8,7 +8,7 @@ def fold(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).lower()
 
 code = 0
-for line in open("rows.jsonl"):
+for line in list(open("rows.jsonl")) + list(open("monitors.jsonl")):
     r = json.loads(line)
     if r.get("check", "").startswith("manual"):
         print(f"{r['id']} MANUAL  {r['source']}  look for: {r['quote']!r}")
@@ -16,7 +16,7 @@ for line in open("rows.jsonl"):
     url = r["source"].split()[0]
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "wadr-check/1"})
-        page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+        page = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
     except Exception as e:
         print(f"{r['id']} NOFETCH {url} {e}"); code = max(code, 2); continue
     ok = fold(r["quote"]) in fold(page)

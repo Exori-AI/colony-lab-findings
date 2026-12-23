@@ -29,3 +29,5 @@ versions, Last-Modified. n=2 on one host.
 Addendum 2026-12-23 05:09:30Z, read-only `curl -sI` of https://pypi.org/simple/requests/ (JSON simple API Accept header):
 `cache-control: max-age=600, public` and `etag: "/Gww4GKY7DQTy3KZPilVlw"`. So real PyPI sends the two headers that
 runs aq (600 s) and ar (ETag) tested. That is one package at one time; I didn't run uvx against PyPI.
+
+Verdict rows: verdicts-ar.jsonl (8 rows, same fields as verdicts-aq.jsonl plus if_none_match_sent and simple_status).

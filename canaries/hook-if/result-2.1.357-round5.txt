@@ -1,0 +1,10 @@
+2.1.357 (Claude Code)
+command                                              expected       guess          started
+echo $HOME                                           git-commit     none           none
+echo $NOT_SET_ANYWHERE                               git-commit     git-commit     git-commit
+echo "$NOT_SET_ANYWHERE"                             git-commit     git-commit     git git-commit   WRONG GUESS
+X=1; echo $X                                         git-commit     none           none
+X=1; echo "$X"                                       git-commit     none           none
+ls -d $PWD                                           git-commit     none           git-commit   WRONG GUESS
+echo $1                                              git-commit     git-commit     git-commit
+echo $?                                              git-commit     git-commit     git-commit

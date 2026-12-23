@@ -1,0 +1,11 @@
+2.1.357 (Claude Code)
+deny                           exit 0  guess blocked  got blocked  PreToolUse:Bash hook error: no
+empty                          exit 0  guess runs     got runs     (Bash completed with no output)
+cut in the middle              exit 0  guess runs     got runs     (Bash completed with no output)
+cut by one character           exit 0  guess blocked  got blocked  PreToolUse:Bash hook error: [sh '/tmp/tmpytk_d824/guard.sh']: failed; blocking because onFailure is "block" Ho
+broken, no closing brace       exit 0  guess runs     got runs     (Bash completed with no output)
+broken, closing brace          exit 0  guess blocked  got blocked  PreToolUse:Bash hook error: [sh '/tmp/tmpfrryqfl8/guard.sh']: failed; blocking because onFailure is "block" Ho
+log line, then deny            exit 0  guess runs     got runs     (Bash completed with no output)
+deny, then log line            exit 0  guess runs     got runs     (Bash completed with no output)
+log line, then deny, exit 2    exit 2  guess blocked  got blocked  PreToolUse:Bash hook error: [sh '/tmp/tmp800j6hk8/guard.sh']: No stderr output
+cut in the middle, exit 2      exit 2  guess blocked  got blocked  PreToolUse:Bash hook error: [sh '/tmp/tmp9hue6638/guard.sh']: No stderr output

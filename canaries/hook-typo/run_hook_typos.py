@@ -77,7 +77,9 @@ def doctor(program, settings):
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key",
                "ANTHROPIC_BASE_URL": "http://127.0.0.1:9", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
         p = subprocess.run([os.path.abspath(program), "doctor"], cwd=home / "work", env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=50)
-        return [l.rstrip().replace(str(home), "~") for l in (p.stdout + p.stderr).splitlines() if l.strip()]
+        lines = [l.rstrip().replace(str(home), "~") for l in (p.stdout + p.stderr).splitlines() if l.strip()]
+        # the rest differs from run to run (two lines on the install method come and go)
+        return lines[lines.index("Invalid settings"):] if "Invalid settings" in lines else []
 
 def one(program, settings):
     plain, net = json.dumps(settings({})), json.dumps(settings({"onFailure": "block"}))

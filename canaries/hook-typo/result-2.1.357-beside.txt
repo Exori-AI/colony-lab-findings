@@ -1,0 +1,44 @@
+2.1.357 (Claude Code)
+the hook beside the rule           the command  text   json   exit
+PreToolUse, correct                blocked      -      -      0/0
+PreToolUse, timeout "10"           runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      text:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.timeout): Expected number, but received string
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PreToolUse, type cmd               runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.type): Unknown hook type "cmd" — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed. Valid types: command, prompt, agent, http, mcp_tool
+      text:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.type): Invalid discriminator value. Expected 'command' | 'prompt' | 'agent' | 'http' | 'mcp_tool'
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PreToolUse, onFailure Block        runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0): Invalid command hook (onFailure: Invalid option: expected one of "continue"|"block") — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      text:   ~/config/settings.json (hooks.PreToolUse.0.hooks.0.onFailure): Invalid value. Expected one of: "continue", "block"
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PreToolUse, matcher ["Bash"]       runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (hooks.PreToolUse.0): Invalid hook matcher (matcher: Invalid input: expected string, received array) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      text:   ~/config/settings.json (hooks.PreToolUse.0.matcher): Expected string, but received array
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PreToolUse, outside hooks          runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (hooks): PreToolUse/PermissionRequest hooks are declared outside "hooks" (at the top level or under another key) — a PreToolUse/PermissionRequest hook that cannot be loaded may be what guards the permissions declared beside it, so nothing it sits in is applied until the entry is fixed or removed.
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PreToolUSe                         blocked      told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (hooks.PreToolUSe): Unknown hook event "PreToolUSe" was ignored. Valid events: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, UserPromptSubmit, UserPromptExpansion, SessionStart, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, PermissionRequest, PermissionDenied, Setup, TeammateIdle, TaskCreated, TaskCompleted, Elicitation, ElicitationResult, ConfigChange, WorktreeCreate, WorktreeRemove, InstructionsLoaded, C
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PostToolUse, timeout "10"          blocked      told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (hooks.PostToolUse.0.hooks.0): Invalid command hook (timeout: Invalid input: expected number, received string); entry ignored.
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PostToolUse, type cmd              blocked      told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (hooks.PostToolUse.0.hooks.0.type): Unknown hook type "cmd"; entry ignored. Valid types: command, prompt, agent, http, mcp_tool
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PostToolUse, matcher ["Bash"]      blocked      told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (hooks.PostToolUse.0): Invalid hook matcher (matcher: Invalid input: expected string, received array); matcher ignored.
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+PostToolUse, outside hooks         blocked      -      -      0/0

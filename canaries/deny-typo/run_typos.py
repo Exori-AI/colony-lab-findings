@@ -42,7 +42,7 @@ CASES = {
     'correct rule + "enabled": "true"': (json.dumps({"permissions": {"deny": [RIGHT]}, "sandbox": {"enabled": "true"}}), "runs", "told", "-"),
 }
 
-def run(program, settings, output):
+def run(program, settings, output, allow=("--allowedTools", "Bash"), project=None):
     with tempfile.TemporaryDirectory() as home:
         home, asked = Path(home), []
 
@@ -67,10 +67,14 @@ def run(program, settings, output):
         (home / "config").mkdir()
         (home / "work").mkdir()
         (home / "config" / "settings.json").write_text(settings)
+        if project:
+            (home / "work" / ".claude").mkdir()
+            (home / "work" / ".claude" / "settings.json").write_text(project)
+            (home / "config" / ".claude.json").write_text(json.dumps({"projects": {str(home / "work"): {"hasTrustDialogAccepted": True}}}))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key", "SHELL": "/bin/bash",
                "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
         flags = ["--output-format", "stream-json", "--verbose"] if output == "stream-json" else []
-        p = subprocess.run([os.path.abspath(program), "-p", "go", "--allowedTools", "Bash", *flags],
+        p = subprocess.run([os.path.abspath(program), "-p", "go", *allow, *flags],
                            cwd=home / "work", env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=50)
         server.shutdown()
         words = ("deny", "malformed", "skipped", "typo", "did not load", "invalid")

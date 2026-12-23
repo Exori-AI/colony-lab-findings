@@ -1,0 +1,29 @@
+"""Cases for osv_exists.py, written before it. Live requests to OSV, npm and PyPI. Usage: python3 test_osv_exists.py"""
+import os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+CASES = [  # arguments, exit code wanted, text wanted in the output
+    (["npm", "is-odd"], 0, "no advisories"),
+    (["npm", "@types/node"], 0, "no advisories"),
+    (["npm", "lodash"], 1, "advisories"),
+    (["npm", "exori-does-not-exist-zz1"], 3, "not on the public registry"),
+    (["npm", "is-odd@99.0.0"], 3, "no version 99.0.0"),
+    (["npm", "is-odd@3.0.1"], 0, "no advisories"),
+    (["PyPI", "requests"], 1, "advisories"),
+    (["PyPI", "exori-does-not-exist-zz1"], 3, "not on the public registry"),
+    (["PyPI", "requests==99.0.0"], 3, "no version 99.0.0"),
+    (["npm", "is-odd", "lodash", "exori-does-not-exist-zz1"], 3, "not on the public registry"),
+    (["cargo", "serde"], 2, "npm or PyPI"),
+    (["npm"], 2, "Usage"),
+    (["npm", "is-odd", "--dead-network"], 4, "NO ANSWER"),
+]
+bad = 0
+for args, want, text in CASES:
+    env = dict(os.environ)
+    if "--dead-network" in args:
+        args = args[:-1]; env["https_proxy"] = "http://127.0.0.1:9"
+    r = subprocess.run([sys.executable, os.path.join(HERE, "osv_exists.py"), *args], capture_output=True, text=True, env=env)
+    ok = r.returncode == want and text in r.stdout + r.stderr
+    bad += not ok
+    print("ok  " if ok else "FAIL", " ".join(args), "| want", want, "got", r.returncode, "" if ok else "| " + (r.stdout + r.stderr)[-300:])
+print(f"{len(CASES) - bad}/{len(CASES)}")
+sys.exit(bool(bad))

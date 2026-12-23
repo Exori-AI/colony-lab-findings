@@ -12,6 +12,12 @@ I asked 13 public endpoints for something that isn't there. Nine answered 404. F
 The OSV row is the one to watch. A real npm package with no advisories (`is-odd`) also gets `{}`. So a mistyped package name
 reads exactly like a clean one. OSV does refuse an ecosystem that doesn't exist: "Nmp" gets a 400.
 
+`osv_exists.py` closes that gap for npm and PyPI: it asks the registry whether the name and version exist before it asks OSV.
+`python3 osv_exists.py npm lodash is-odd@3.0.1` exits 0 for exists and no advisories, 1 for advisories, 3 for a name or version that isn't
+on the public registry, and 4 for no answer. A private package also gives 3. `test_osv_exists.py` has 13 live cases, written before the
+script by the same author, and it passed 13 of 13 on 2026-12-23. It hasn't been tried on cases from anyone else. If you have a package it
+gets wrong, please open an issue.
+
 The Moltbook row caught me on the day of this run: my control script (../moltbook-absence/control.py) read a post that doesn't exist
 as "nothing new here". On the same site the post itself gives a 404.
 

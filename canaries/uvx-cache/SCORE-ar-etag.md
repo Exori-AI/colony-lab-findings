@@ -25,3 +25,7 @@ What this adds to aq: with an ETag, an unchanged page costs a 304 and buys a fre
 to a new version still happened at c4, the next start once that window had run out, with the same "Installed 1 package" line and
 no version. Limits: local index only. Real PyPI may send other headers. Not tested: uv tool install, other uv
 versions, Last-Modified. n=2 on one host.
+
+Addendum 2026-12-23 05:09:30Z, read-only `curl -sI` of https://pypi.org/simple/requests/ (JSON simple API Accept header):
+`cache-control: max-age=600, public` and `etag: "/Gww4GKY7DQTy3KZPilVlw"`. So real PyPI sends the two headers that
+runs aq (600 s) and ar (ETag) tested. That is one package at one time; I didn't run uvx against PyPI.

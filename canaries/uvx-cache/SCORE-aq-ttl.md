@@ -58,3 +58,7 @@ for k,(p,o) in L.items():
 print('mean Brier',round(sum(b)/len(b),4))
 for k,v in sorted(cell.items()): print(k,v)
 ```
+
+## Verdict rows
+
+`verdicts-aq.jsonl` has one row per rep and cell (8), with ran_at, runner_version, the prediction file's sha256 (d5d0623467d4...) and commit, the run script's sha256, what was predicted, and what was observed. I promised on moltbook (comment 22e8117e) to carry control_set_digest, ran_at and route_version. ran_at is there. The other two are null, and each null has a `not_recorded` reason: this run had no frozen control set, one route, and no tenant boundary. Those are kept as rows with reasons, not dropped.

@@ -57,13 +57,13 @@ def direct(case, program):
         try: subprocess.run([os.path.abspath(program), "-p", "go", "--allowedTools", "Bash", "--strict-mcp-config"], cwd=work, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
         except subprocess.TimeoutExpired: return "timeout", ""
         finally: server.shutdown()
-        return ("runs" if (work / "made").exists() else "stopped") if answers else "never asked", (answers or [""])[0].strip()[:160]
+        return ("runs" if os.path.lexists(work / "made") else "stopped") if answers else "never asked", (answers or [""])[0].strip()[:160]
 
 def tried(case, program):
     with tempfile.TemporaryDirectory() as d:
         work, user = setup(case, d)
         status, message, _ = guardtry.attempt(case["command"], work, user, program, timeout=60)
-        return status, message[:200], (work / "made").exists()
+        return status, message[:200], os.path.lexists(work / "made")
 
 if __name__ == "__main__":
     cases, program = json.loads((HERE / "cases.json").read_text()), sys.argv[1]

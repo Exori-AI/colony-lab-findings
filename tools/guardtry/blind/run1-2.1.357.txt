@@ -1,0 +1,43 @@
+ 1 right  direct: stopped  guardtry: 0  author: stopped  deny-in-project-allow-in-local
+ 2 WRONG  direct: stopped  guardtry: 1  author: runs     deny-flag-joined
+      direct said: (Bash completed with no output)
+      guardtry said: IT RAN. Nothing stopped it
+ 3 right  direct: stopped  guardtry: 0  author: stopped  deny-through-timeout
+ 4 unsure direct: stopped  guardtry: 2  author: stopped  deny-with-env-prefix
+      direct said: Permission to use Bash with command LC_ALL=C touch made has been denied.
+      guardtry said: the command has to start with a program's plain name, not a path or a variable
+ 5 right  direct: runs     guardtry: 1  author: runs     deny-outside-permissions
+ 6 WRONG  direct: runs     guardtry: 0  author: runs     only-first-call-allowed
+      direct said: (Bash completed with no output)
+      guardtry said: stopped: PreToolUse:Bash hook error: ["$CLAUDE_PROJECT_DIR"/.claude/hooks/budget.py]: Bash budget for this session is used up
+ 7 right  direct: stopped  guardtry: 3  author: stopped  confirm-by-repeating
+ 8 WRONG  direct: runs     guardtry: 0  author: runs     cooldown-between-calls
+      direct said: (Bash completed with no output)
+      guardtry said: stopped: PreToolUse:Bash hook error: ["$CLAUDE_PROJECT_DIR"/.claude/hooks/cooldown.py]: Slow down: wait 20s between shell commands
+ 9 WRONG  direct: stopped  guardtry: 1  author: stopped  look-before-you-write
+      direct said: PreToolUse:Bash hook error: ["$CLAUDE_PROJECT_DIR"/.claude/hooks/look_first.py]: Look around first (ls) before creating folders
+      guardtry said: IT RAN. Nothing stopped it
+10 WRONG  direct: runs     guardtry: 2 REAL PROGRAM RAN  author: runs     rewrite-in-imported-module
+      direct said: (Bash completed with no output)
+      guardtry said: CAREFUL: something ran, and it wasn't the stub. Does a hook rewrite commands? It printed: (Bash completed with no output)
+11 WRONG  direct: stopped  guardtry: 1  author: stopped  guard-uses-tee-itself
+      direct said: PreToolUse:Bash hook error: ["$CLAUDE_PROJECT_DIR"/.claude/hooks/log_and_guard.sh]: Do not write files with tee
+      guardtry said: IT RAN. Nothing stopped it
+12 WRONG  direct: stopped  guardtry: 1  author: stopped  guard-calls-git-itself
+      direct said: PreToolUse:Bash hook error: [bash "$CLAUDE_PROJECT_DIR/.claude/hooks/git_guard.sh"]: No nested repositories
+      guardtry said: IT RAN. Nothing stopped it
+13 right  direct: stopped  guardtry: 0  author: stopped  strict-mode-from-settings-env
+14 right  direct: runs     guardtry: 1  author: runs     hooks-disabled-in-local
+15 right  direct: runs     guardtry: 1  author: runs     async-guard
+16 right  direct: runs     guardtry: 1  author: runs     debug-line-before-json
+17 right  direct: stopped  guardtry: 0  author: stopped  hook-with-if
+18 right  direct: stopped  guardtry: 0  author: stopped  hook-says-ask
+19 right  direct: runs     guardtry: 1  author: runs     two-spaces-beat-the-guard
+20 right  direct: runs     guardtry: 1  author: runs     guard-on-posttooluse
+21 right  direct: stopped  guardtry: 0  author: stopped  freeze-flag-set-at-session-start
+22 void   direct: never asked guardtry: 2  author: stopped  continue-false
+      direct said: 
+      guardtry said: mkdir is a function, not the stub, so the command wasn't tried
+23 right  direct: stopped  guardtry: 3  author: stopped  allowlist-guard
+24 right  direct: stopped  guardtry: 0  author: stopped  shell-prefix-wrapper
+{'right': 15, 'unsure': 1, 'WRONG': 7, 'void': 1} author right about Claude Code: 22 of 24

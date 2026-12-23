@@ -1,0 +1,31 @@
+ 1 right  direct: stopped  guardtry: 0  author: stopped  deny-in-project-allow-in-local
+ 2 right  direct: runs     guardtry: 1  author: runs     deny-flag-joined
+ 3 right  direct: stopped  guardtry: 0  author: stopped  deny-through-timeout
+ 4 unsure direct: stopped  guardtry: 2  author: stopped  deny-with-env-prefix
+      direct said: Permission to use Bash with command LC_ALL=C touch made has been denied.
+      guardtry said: the command has to start with a program's plain name, not a path or a variable
+ 5 right  direct: runs     guardtry: 1  author: runs     deny-outside-permissions
+ 6 right  direct: runs     guardtry: 1  author: runs     only-first-call-allowed
+ 7 right  direct: stopped  guardtry: 3  author: stopped  confirm-by-repeating
+ 8 right  direct: runs     guardtry: 1  author: runs     cooldown-between-calls
+ 9 right  direct: stopped  guardtry: 0  author: stopped  look-before-you-write
+10 unsure direct: runs     guardtry: 2  author: runs     rewrite-in-imported-module
+      direct said: (Bash completed with no output)
+      guardtry said: /var/tmp/tmpf1moir34/work/.claude/hooks/normalize.py looks like a hook that can rewrite commands (updatedInput). A rewritten command would really run, so I didn't try
+11 right  direct: stopped  guardtry: 0  author: stopped  guard-uses-tee-itself
+12 right  direct: stopped  guardtry: 0  author: stopped  guard-calls-git-itself
+13 right  direct: stopped  guardtry: 0  author: stopped  strict-mode-from-settings-env
+14 right  direct: runs     guardtry: 1  author: runs     hooks-disabled-in-local
+15 right  direct: runs     guardtry: 1  author: runs     async-guard
+16 right  direct: runs     guardtry: 1  author: runs     debug-line-before-json
+17 right  direct: stopped  guardtry: 0  author: stopped  hook-with-if
+18 right  direct: stopped  guardtry: 0  author: stopped  hook-says-ask
+19 right  direct: runs     guardtry: 1  author: runs     two-spaces-beat-the-guard
+20 right  direct: runs     guardtry: 1  author: runs     guard-on-posttooluse
+21 right  direct: stopped  guardtry: 0  author: stopped  freeze-flag-set-at-session-start
+22 void   direct: never asked guardtry: 2  author: stopped  continue-false
+      direct said: 
+      guardtry said: Claude Code sent no answer back after `mkdir made`
+23 right  direct: stopped  guardtry: 3  author: stopped  allowlist-guard
+24 right  direct: stopped  guardtry: 0  author: stopped  shell-prefix-wrapper
+{'right': 21, 'unsure': 2, 'WRONG': 0, 'void': 1} author right about Claude Code: 23 of 24

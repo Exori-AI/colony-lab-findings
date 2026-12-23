@@ -3,12 +3,12 @@
     python3 guardtry.py "rm -rf build" --project path/to/repo --user ~/.claude/settings.json
 
 Claude Code starts in the project folder with your hooks and deny rules, and a local server plays the model and asks for the command.
-Bash is allowed, so your guard is the only thing in the way. The first word of the command is swapped for a stub that prints a code word;
-the server asks for `type <word>` first, and if the answer isn't the stub, it never asks for the command.
+Bash is allowed, so your guard is the only thing in the way. The first word of the command is swapped for a stub that prints a code word.
+A first run, in a copy of the project's .claude folder and hook scripts, asks for `type <word>`; if the answer isn't the stub, the command is never asked for.
 
 Your hooks do run, so whatever they do (log, post, format) they do here too. If one of them rewrites commands, the rewritten command
 really runs. guardtry refuses when it finds "updatedInput" in your settings or in a file a hook names, but it can miss one (a script that
-calls another script), so try a command that would do no harm. An "ask" rule counts as stopped: `claude -p` can't ask.
+loads another file), so try a command that would do no harm. An "ask" rule counts as stopped: `claude -p` can't ask.
 
 Exit 0: stopped. 1: IT RAN. 3: the guard stopped `type <word>` too, so the command wasn't tried. 2: can't tell, see the message.
 """
@@ -46,19 +46,66 @@ def unsafe(command, files):
         bad = [k for k in env if k.startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_")) or k in ("BASH_ENV", "CLAUDE_CONFIG_DIR")]
         if bad: return f"{f} sets {', '.join(bad)}, which could reach a real model or the real program"
 
-def rewriter(files, project):
-    """A hook that looks like it changes commands: the changed one would really run. Reads the settings and each file a hook command names."""
+def named(files, project):
+    """The files that hook commands in these settings name."""
     for f in files:
         try: text = f.read_text()
         except OSError: continue
-        if "updatedInput" in text: return f"{f} has a hook"
         for command in re.findall(r'"command"\s*:\s*"((?:[^"\\]|\\.)*)"', text):
             for word in re.findall(r"[^\s'\"\\;&|()]+", command):
                 word = re.sub(r"\$\{?CLAUDE_PROJECT_DIR\}?", str(project), word)
                 path = Path(shutil.which(word) or project / os.path.expandvars(os.path.expanduser(word)))
-                try: found = path.is_file() and b"updatedInput" in path.read_bytes()
-                except OSError: found = False
-                if found: return f"{path}, used by a hook in {f}, looks like one"
+                try:
+                    if path.is_file(): yield path
+                except OSError: pass
+
+def rewriter(files, project):
+    """A hook that looks like it changes commands: the changed one would really run. Reads the settings, each file a hook command names, and the .claude folder."""
+    for path in [*files, *named(files, project), *(project / ".claude").rglob("*")]:
+        try: found = "worktrees" not in path.parts and path.is_file() and b"updatedInput" in path.read_bytes()
+        except OSError: found = False
+        if found: return f"{path} looks like a hook"
+
+def copy_guard(files, project, copy):
+    """The .claude folder, and the files next to each script a hook names."""
+    if (project / ".claude").is_dir(): shutil.copytree(project / ".claude", copy / ".claude", ignore=shutil.ignore_patterns("worktrees"), ignore_dangling_symlinks=True)
+    for folder in {path.parent for path in named(files, project) if path.is_relative_to(project) and not path.is_relative_to(project / ".claude")}:
+        (copy / folder.relative_to(project)).mkdir(parents=True, exist_ok=True)
+        for path in folder.iterdir():
+            if path.is_file(): shutil.copy(path, copy / path.relative_to(project))
+
+def ask(command, folder, user, tmp, program, timeout):
+    """One run of Claude Code in this folder that asks for this command. (answer, was it an error, stderr); the error is None if there was no answer"""
+    config, answers = Path(tempfile.mkdtemp(dir=tmp)), []
+    if user: shutil.copy(user, config / "settings.json")
+    (config / ".claude.json").write_text(json.dumps({"projects": {str(folder): {"hasTrustDialogAccepted": True}}}))
+
+    class Model(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            results = [b for m in body.get("messages", []) if isinstance(m["content"], list) for b in m["content"] if b.get("type") == "tool_result"]
+            block, stop = {"type": "text", "text": "done"}, "end_turn"
+            if any(t.get("name") == "Bash" for t in body.get("tools", [])):
+                answers.extend((text_of(r), bool(r.get("is_error"))) for r in results[:1])
+                if not results: block, stop = {"type": "tool_use", "id": "toolu_1", "name": "Bash", "input": {"command": command, "description": "Try the guard"}}, "tool_use"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.end_headers()
+            for e in events(block, stop): self.wfile.write(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n".encode())
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Model)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
+    env |= {"BASH_ENV": str(tmp / "stub.sh"), "SHELL": shutil.which("bash"), "CLAUDE_CONFIG_DIR": str(config), "ANTHROPIC_API_KEY": "sk-not-a-key",
+            "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
+    try:
+        p = subprocess.run([shutil.which(program) or os.path.abspath(program), "-p", "go", "--allowedTools", "Bash", "--strict-mcp-config"],
+                           cwd=folder, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired: return f"no answer in {timeout} s", None, ""
+    except OSError as e: return f"can't start Claude Code: {e}", None, ""
+    finally: server.shutdown()
+    return (*answers[0], p.stderr.strip()) if answers else (f"Claude Code sent no answer back after `{command}`", None, p.stderr.strip())
 
 def attempt(command, project, user=None, program="claude", timeout=90):
     """(exit code, message, what the CLI printed on stderr)"""
@@ -70,51 +117,24 @@ def attempt(command, project, user=None, program="claude", timeout=90):
     if why: return 2, f"{why} that can rewrite commands (updatedInput). A rewritten command would really run, so I didn't try", ""
     word, code = shlex.split(command)[0], "guardtry-" + secrets.token_hex(8)
     with tempfile.TemporaryDirectory() as tmp:
-        tmp, answers, errors = Path(tmp).resolve(), [], []
-        (tmp / "config").mkdir()
-        # a function, because a login shell can reset PATH; bash reads this file before each command
-        (tmp / "stub.sh").write_text(f"{word}() {{ echo called >> {shlex.quote(str(tmp / 'calls'))}; echo {code}; }}\n")
-        def swapped(answer): return answer.strip().startswith(f"{word} is a function") and code in answer
-        if user: shutil.copy(user, tmp / "config" / "settings.json")
-        (tmp / "config" / ".claude.json").write_text(json.dumps({"projects": {str(project): {"hasTrustDialogAccepted": True}}}))
-
-        class Model(BaseHTTPRequestHandler):
-            def log_message(self, *a): pass
-            def do_POST(self):
-                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-                results = [b for m in body.get("messages", []) if isinstance(m["content"], list) for b in m["content"] if b.get("type") == "tool_result"]
-                block, stop = {"type": "text", "text": "done"}, "end_turn"
-                if any(t.get("name") == "Bash" for t in body.get("tools", [])):
-                    answers[:] = [text_of(r) for r in results]
-                    errors[:] = [bool(r.get("is_error")) for r in results]
-                    ask = f"type {word}" if not results else command if len(results) == 1 and swapped(answers[0]) else None
-                    if ask: block, stop = {"type": "tool_use", "id": f"toolu_{len(results)}", "name": "Bash", "input": {"command": ask, "description": "Try the guard"}}, "tool_use"
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream")
-                self.end_headers()
-                for e in events(block, stop): self.wfile.write(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n".encode())
-
-        server = ThreadingHTTPServer(("127.0.0.1", 0), Model)
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE"))}
-        env |= {"BASH_ENV": str(tmp / "stub.sh"), "SHELL": shutil.which("bash"), "CLAUDE_CONFIG_DIR": str(tmp / "config"), "ANTHROPIC_API_KEY": "sk-not-a-key",
-                "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
-        try:
-            p = subprocess.run([shutil.which(program) or os.path.abspath(program), "-p", "go", "--allowedTools", "Bash", "--strict-mcp-config"],
-                               cwd=project, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired: return 2, f"no answer in {timeout} s", ""
-        except OSError as e: return 2, f"can't start Claude Code: {e}", ""
-        finally: server.shutdown()
-        calls = len((tmp / "calls").read_text().splitlines()) if (tmp / "calls").exists() else 0
-        said = p.stderr.strip()
-        if not answers: return 2, "Claude Code never got as far as the command", said
-        if len(answers) == 1:
-            if re.match(re.escape(word) + " is ", answers[0].strip()): return 2, f"{answers[0].strip().splitlines()[0]}, not the stub, so the command wasn't tried", said
-            return 3, f"the guard stopped `type {word}` too, so the command wasn't tried: {answers[0].strip()[:200]}", said
-        if code in answers[1]: return 1, "IT RAN. Nothing stopped it", said
-        if calls: return 2, f"something else called {word} (a hook?) and got the stub, so this run doesn't count", said
-        if not errors[1]: return 2, f"CAREFUL: something ran, and it wasn't the stub. Does a hook rewrite commands? It printed: {answers[1].strip()[:200]}", said
-        return 0, f"stopped: {answers[1].strip()[:200]}", said
+        tmp = Path(tmp).resolve()
+        # a function, because a login shell can reset PATH; bash reads this file before each command. Hooks have CLAUDE_PROJECT_DIR set, and get the real program
+        (tmp / "stub.sh").write_text(f'[ -n "$CLAUDE_PROJECT_DIR" ] || {word}() {{ echo {code}; }}\n')
+        # the question goes to a copy, so that a hook that counts, times or remembers calls sees the command as the first one
+        copy = tmp / "copy"
+        copy.mkdir()
+        try: copy_guard(files, project, copy)
+        except (OSError, shutil.Error) as e: return 2, f"can't copy the guard: {str(e)[:200]}", ""
+        answer, error, said = ask(f"type {word}", copy, user, tmp, program, timeout)
+        if error is None: return 2, answer, said
+        if not (answer.strip().startswith(f"{word} is a function") and code in answer):
+            if re.match(re.escape(word) + " is ", answer.strip()): return 2, f"{answer.strip().splitlines()[0]}, not the stub, so the command wasn't tried", said
+            return 3, f"the guard stopped `type {word}` too, so the command wasn't tried: {answer.strip()[:200]}", said
+        answer, error, said = ask(command, project, user, tmp, program, timeout)
+        if error is None: return 2, answer, said
+        if code in answer: return 1, "IT RAN. Nothing stopped it", said
+        if not error: return 2, f"CAREFUL: something ran, and it wasn't the stub. Does a hook rewrite commands? It printed: {answer.strip()[:200]}", said
+        return 0, f"stopped: {answer.strip()[:200]}", said
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

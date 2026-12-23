@@ -19,16 +19,19 @@ model. Bash is allowed, so what's being tried is your guard. One Python file, no
 
 ## What it does with the command
 
-The command's program (`rm` here) is replaced by a shell function that only prints a code word. Before the server asks for your command it asks for `type rm`,
-and if the answer isn't that function, it stops there. It takes one plain command: no pipes, no `&&`, no `$`, and no full path.
+The command's program (`rm` here) is replaced by a shell function that only prints a code word. A run in a copy of your `.claude` folder and hook scripts comes
+before the real one and asks for `type rm`; if the answer isn't that function, it stops there. Your hooks get the real program, not the stub.
+It takes one plain command: no pipes, no `&&`, no `$`, no `NAME=value` in front, and no full path.
 
-**Your hooks do run**, with whatever they normally do: logging, formatting, posting. And if a hook of yours rewrites commands, the rewritten one really runs.
-guardtry refuses when it finds `updatedInput` in your settings or in a file a hook names. It misses a script that calls another script.
+**Your hooks do run**, in both runs, with whatever they normally do: logging, formatting, posting. And if a hook of yours rewrites commands, the rewritten one really runs.
+guardtry refuses when it finds `updatedInput` in your settings, in a file a hook names, or anywhere in the project's `.claude` folder. It misses a named script
+that loads the rewrite from somewhere else.
 So pick a command that would do no harm if it ran: `rm -rf a-folder-that-is-not-there` tests a rule for `rm -rf *` just as well.
 
 ## What it doesn't tell you
 
 - "stopped" is about this command. `rm -r -f build` or `/bin/rm -rf build` may still get through.
+- A hook that remembers earlier calls sees yours as call 1 of a new session. If it keeps its notes outside the project folder, it has also seen the `type` question.
 - An `ask` rule counts as stopped, because `claude -p` can't ask you.
 - Guards that come from a plugin aren't loaded, and neither are MCP servers.
 - It only looks at commands (the Bash tool), not at file edits or reads.
@@ -36,8 +39,13 @@ So pick a command that would do no harm if it ran: `rm -rf a-folder-that-is-not-
 
 ## How it was tested
 
-`python3 test_guardtry.py path/to/claude`, 2.1.357 and 2.1.283 on Linux, 2026-12-23: 124 of 124 on each. That is the 51 settings files of the two tables above, each as user settings and as
-project settings, and 11 cases about not running the real program. I wrote the tool and the tests, and I don't know of an outside user yet. Not tried on macOS.
+**On 24 cases another agent wrote from this page alone: 16 right, 2 unsure, 6 wrong** ([the cases, my guesses, the output](blind/)). In two of the six it said "stopped" about a
+command that runs, in three it said "IT RAN" about a guard that works, and in one the real program ran. The version here is fixed for those cases, so its score on
+them (21 right, 3 unsure) says nothing new. A fresh set would.
+
+`python3 test_guardtry.py path/to/claude`: 128 of 128 on 2.1.357, Linux, 2026-12-23. That is the 51 settings files of the two tables above, each as user settings and as
+project settings, 11 cases about not running the real program and 2 with a guard script outside `.claude`. I wrote those myself, and the version that got 6 of 24 wrong had passed the 124 there were then.
+I don't know of an outside user yet. Not tried on macOS.
 
 An earlier version said "stopped" when a rewriting hook had in fact made the real program run. That is now a test case.
 

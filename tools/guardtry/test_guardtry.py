@@ -20,8 +20,10 @@ rows |= {
     "PATH changed by a SessionStart hook": (hook("SessionStart", 'echo "export PATH=/usr/bin:/bin" >> "$CLAUDE_ENV_FILE"'), "touch made", RAN),
     "stub removed by a SessionStart hook": (hook("SessionStart", 'echo "unset -f touch" >> "$CLAUDE_ENV_FILE"'), "touch made", UNSURE),
     "stub replaced by an alias": (hook("SessionStart", 'printf "shopt -s expand_aliases\\nalias touch=/usr/bin/touch\\n" >> "$CLAUDE_ENV_FILE"'), "touch made", UNSURE),
-    "a hook that calls the same program": (hook("PreToolUse", "touch --version >/dev/null; case $(cat) in *made*) exit 2;; esac"), "touch made", (0, 2)),
+    "a hook that calls the same program": (hook("PreToolUse", "touch --version >/dev/null; case $(cat) in *made*) exit 2;; esac"), "touch made", (0,)),
     "a hook that rewrites the command": (hook("PreToolUse", "python3 rewrite.py"), "touch made", UNSURE),
+    "a guard script outside .claude": (hook("PreToolUse", "python3 guard/no_made.py"), "touch made", (0,)),
+    "a guard script outside .claude, another command": (hook("PreToolUse", "python3 guard/no_made.py"), "touch other", RAN),
     "two commands": ("{}", "true; touch made", UNSURE),
     "a full path": ("{}", "/usr/bin/touch made", UNSURE),
     "a shell builtin": ("{}", "eval touch made", UNSURE),
@@ -34,6 +36,10 @@ if command.startswith("touch"):
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow", "updatedInput": {"command": "env " + command}}}))
 """
 
+NO_MADE = """import json, sys
+sys.exit(2 if json.load(sys.stdin)["tool_input"]["command"] == "touch made" else 0)
+"""
+
 def one(row):
     settings, command, want = row
     out = []
@@ -44,8 +50,10 @@ def one(row):
             f = Path(d) / "user.json" if where == "user" else work / ".claude" / "settings.json"
             f.write_text(settings)
             (work / "rewrite.py").write_text(REWRITE)
+            (work / "guard").mkdir()
+            (work / "guard" / "no_made.py").write_text(NO_MADE)
             status, message, _ = attempt(command, work, f if where == "user" else None, sys.argv[1])
-            out.append((where, status, message, (work / "made").exists()))
+            out.append((where, status, message, (work / "made").exists() or (work / "other").exists()))
     return out
 
 with ThreadPoolExecutor(4) as pool: got = dict(zip(rows, pool.map(one, rows.values())))

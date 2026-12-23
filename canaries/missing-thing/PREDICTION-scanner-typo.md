@@ -43,3 +43,9 @@ Written 21:30Z on 2026-12-23, before running it. The same hand-written `package-
 5. lodash `4.17.15`: reports vulnerabilities, exit 1.
 6. lodash `41.7.15`, which npm doesn't have: "found 0 vulnerabilities", exit 0.
 7. lodash `4.17.155`, also not on npm: "found 0 vulnerabilities", exit 0, if 155 sorts above the fixed versions.
+
+Run 21:29:53Z, after the guess was on GitHub (198d92f). npm 10.9.9. All three held: `4.17.15` gives "1 high severity vulnerability" and exit 1,
+`41.7.15` and `4.17.155` both give "found 0 vulnerabilities" and exit 0.
+
+Tried afterwards on `41.7.15`, so not predicted: npm 12.2.3 also says "found 0 vulnerabilities". But `npm install` and `npm ci` both stop with
+"No matching version found", exit 1. So installing catches it. An audit of the lockfile alone doesn't.

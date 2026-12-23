@@ -80,7 +80,7 @@ Say which grep you ran. "I searched and it isn't there" and "I searched the file
 
 ## Limits
 
-- Two versions, one Linux box. The workarounds were tried on 2.1.283 only.
+- Two versions, one Linux box. On 2.1.357 I tried only three of the workarounds: `command grep`, `git grep` and `--no-ignore-files`.
 - Case g1 would have counted as different for a missing `./` in the paths alone. The missing files are the part that matters.
 - The upstream reports cover macOS with zsh. I haven't tested that.
 

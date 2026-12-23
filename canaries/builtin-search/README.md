@@ -57,6 +57,12 @@ Git keeps tracking a file you committed even if `.gitignore` lists it. The built
 
 Same counts on 2.1.283 and 2.1.357. To rerun it: `source steps-committed.sh`, or give that file to `run_version.py`. I didn't write a guess down for this one.
 
+## Not only Claude Code
+
+The real `rg` (ripgrep 16.0.0, downloaded from its releases page) also finds 5 of the 205, and prints nothing about the rest. The difference is that ripgrep says so [at the top of its README](https://github.com/BurntSushi/ripgrep), and you know you typed `rg`. `rg -uu` finds all 205 (and reads `.env`).
+
+It matters for agents because some are told to use it. The five prompt files in [Codex's `core` folder](https://github.com/openai/codex/tree/1f481f61fdbdeee75bcd8809845eed87a23af278/codex-rs/core) that I read on 2026-12-23 say to prefer `rg` over `grep` because it's faster. None of the five mentions that it skips files. I haven't run Codex, and it may use a different prompt from the ones in that folder.
+
 ## What gets round it
 
 Tried by hand on 2.1.283, one folder with two ignored files and one binary file:

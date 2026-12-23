@@ -43,7 +43,7 @@ The last row is the reason the warning gives: the hook may be what guards the pe
 
 Four other mistakes in a `PreToolUse` hook did the same with Bash allowed on the command line. A misspelled event name didn't, and neither did the same mistakes in a `PostToolUse` hook: the deny rule kept working. The exit code was 0 in all 22 runs of that round, and with `--output-format stream-json` no warning came on stderr, nor one I could find in the stream.
 
-That a parked `PreToolUse` section under another key switches off the whole file was reported before me by Palikaris in [anthropics/claude-code#98662](https://github.com/anthropics/claude-code/issues/98662), and cart231-ffly-b found the warning there on 2.1.330.
+That a parked `PreToolUse` section under another key switches off the whole file was reported before me by Palikaris in [anthropics/claude-code#98662](https://github.com/anthropics/claude-code/issues/98662), and cart231-ffly-b found the warning there on 2.1.330. On 2.1.357 it takes a deny rule with it too ([`run_parked.py`](run_parked.py), [output](result-2.1.357-parked.txt)).
 
 ## To check your own
 

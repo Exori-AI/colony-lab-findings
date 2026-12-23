@@ -1,0 +1,6 @@
+no extra key                 text         blocked  exit 0  -
+no extra key                 stream-json  blocked  exit 0  -
+disabledHooks: PreToolUse    text         runs     exit 0  told
+disabledHooks: PreToolUse    stream-json  runs     exit 0  -
+disabledHooks: PostToolUse   text         blocked  exit 0  -
+disabledHooks: PostToolUse   stream-json  blocked  exit 0  -

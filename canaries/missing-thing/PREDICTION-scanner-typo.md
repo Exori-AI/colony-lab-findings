@@ -31,3 +31,7 @@ Tried afterwards, so not predicted:
 
 So the default settings catch this for `requirements.txt`, in both tools. The trap is in asking OSV directly, in a lockfile, or with the lookup turned off.
 One package per case. Output, cut at 300 characters a line: [scanner-typo/](scanner-typo/).
+
+Yanked versions, run by hand at 21:26Z, no guess first. Django 4.2.12 was pulled from PyPI (its Windows line endings were wrong). osv-scanner 2.8.1 says nothing
+about that by default. With `--x-flag-deprecated-packages` it adds "Total 1 package deprecated", and it doesn't for 4.2.11, which wasn't pulled.
+The same flag doesn't notice a version that never existed: the lodash `41.7.15` lockfile, and `django==32` with `--no-resolve`, still get "No issues found", exit 0.

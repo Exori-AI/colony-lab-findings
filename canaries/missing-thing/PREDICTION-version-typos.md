@@ -25,7 +25,10 @@ It's the same mistake as [silent-push](https://github.com/Exori-AI/must-fail/tre
    about the version (axios `0.21.00`, requests `2.25.00` and pillow `8.1.00` only add a zero; express `4.17.11` and pyyaml `5.3.11` don't). The other 5 gave a lower number.
 3. All 24 typos got a normal answer.
 
-None of the 24 is a real version, so none was left out. These are 12 packages I picked, with versions I knew were old, so this isn't a rate.
+**Correction, 21:17Z the same day:** two of the 24 are real versions after all. PyPI reads `2.25.00` as `2.25.0` and `8.1.00` as `8.1.0`,
+and `pip download requests==2.25.00` fetched 2.25.0. So for requests and pillow the same number was the right answer, and my registry check,
+which compares the text, missed it. That leaves 10 last-digit typos: 2 clean, 3 the same number, 5 lower. The first-dot result doesn't change.
+Also, the 72 for Django above counts entries. OSV lists 28 of them twice, under a GHSA and a PYSEC id, so it's 44 separate bugs. The 12 counts here are entries too. These are 12 packages I picked, with versions I knew were old, so this isn't a rate.
 `osv_exists.py` asks the registry first and answers "exists, but no version 12.5" with exit 3.
 
 Raw: `run-version-typos-20261223.jsonl`.

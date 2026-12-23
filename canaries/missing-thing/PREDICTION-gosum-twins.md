@@ -36,3 +36,8 @@ The code does call it: with the same `replace`, [the trigger](govulncheck-logrus
 
 **Not my find.** theinfosecguy reported it on 2026-11-27 with jwt-go: [golang/go#83429](https://github.com/golang/go/issues/83429). A fix was proposed there on 2026-12-11, and the issue was open when I looked at 18:51Z on 2026-12-23.
 I found the report after my run, so this is a second case for it and nothing more. I haven't posted there.
+
+## Smaller projects, written before running it (18:54Z)
+
+The 40 were big ones. `gosum_mid.py` takes the first 300 Go repositories GitHub returns with 50 to 200 stars and a push between 2026-12-01 and 2026-12-22, and looks for `github.com/Sirupsen/logrus` in the root go.sum.
+Guess: 1 to 6 of those with a go.sum have it, and none has it in go.mod.

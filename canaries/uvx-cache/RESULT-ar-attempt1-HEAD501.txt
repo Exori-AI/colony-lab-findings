@@ -1,0 +1,10 @@
+rep1 c1 05:05:11Z | hcpkg | rc 2 | ran vNONE | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm=- | 200; | stderr lines with a version: 2
+rep2 c1 05:05:10Z | hcpkg | rc 2 | ran vNONE | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm=- | 200; | stderr lines with a version: 2
+--- rep1 c1.err
+error: Request failed after 3 retries in 9.6s
+  cause: Failed to fetch: http://127.0.0.1:18751/files/hcpkg-1.0-py3-none-any.whl
+  cause: HTTP status server error (501 Unsupported method ('HEAD')) for url (http://127.0.0.1:18751/files/hcpkg-1.0-py3-none-any.whl)
+--- rep2 c1.err
+error: Request failed after 3 retries in 8.5s
+  cause: Failed to fetch: http://127.0.0.1:18752/files/hcpkg-1.0-py3-none-any.whl
+  cause: HTTP status server error (501 Unsupported method ('HEAD')) for url (http://127.0.0.1:18752/files/hcpkg-1.0-py3-none-any.whl)

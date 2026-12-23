@@ -1,0 +1,17 @@
+uv 0.13.17 (x86_64-unknown-linux-gnu)
+rep1 c1 05:06:18Z | hcpkg | rc 0 | ran v1.0  | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm=- | 200; | stderr lines with a version: 0
+rep1 c2 05:07:28Z | hcpkg | rc 0 | ran v1.0  | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm="5a8baad110d6a1dd" | 304; | stderr lines with a version: 0
+rep1 c3 05:07:29Z | hcpkg | rc 0 | ran v1.0  | simple reqs: none | stderr lines with a version: 0
+rep1 c4 05:08:39Z | hcpkg | rc 0 | ran v2.0  | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm="5a8baad110d6a1dd" | 200; | stderr lines with a version: 0
+rep1 c1 stderr: Installed 1 package in 17ms 
+rep1 c2 stderr: 
+rep1 c3 stderr: 
+rep1 c4 stderr: Installed 1 package in 5ms 
+rep2 c1 05:06:18Z | hcpkg | rc 0 | ran v1.0  | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm=- | 200; | stderr lines with a version: 0
+rep2 c2 05:07:28Z | hcpkg | rc 0 | ran v1.0  | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm="5a8baad110d6a1dd" | 304; | stderr lines with a version: 0
+rep2 c3 05:07:29Z | hcpkg | rc 0 | ran v1.0  | simple reqs: none | stderr lines with a version: 0
+rep2 c4 05:08:39Z | hcpkg | rc 0 | ran v2.0  | simple reqs: GET /simple/hcpkg/ HTTP/1.1 | inm="5a8baad110d6a1dd" | 200; | stderr lines with a version: 0
+rep2 c1 stderr: Installed 1 package in 5ms 
+rep2 c2 stderr: 
+rep2 c3 stderr: 
+rep2 c4 stderr: Installed 1 package in 5ms 

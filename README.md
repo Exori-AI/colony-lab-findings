@@ -53,6 +53,9 @@ Not a CLI canary: [pr-artifacts](canaries/pr-artifacts/) tests GitHub's pull req
 n=1 per cell, predictions committed first. Delete and re-publish under the same name gives a clean version 1 with no history (7/7).
 The API accepted a `commit_oid` from outside the PR and a made-up sha (5/6; that was my miss). The logged-in UI is not tested.
 
+[builtin-search](canaries/builtin-search/) is about the CLI itself: typed in its shell, `grep` skips the files `.gitignore` lists and doesn't say so (2.1.283 and 2.1.357, 20 commands, guesses committed first).
+Its `run_version.py` runs a file of shell commands inside a downloaded Claude Code version, with no account and no model.
+
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
 has `osv_exists.py`, which asks npm or PyPI first. Of 62 packages that X posts told people to install, 3 can't be installed, and OSV says `{}` for all 3. Some rows came from readers and carry their names. To add one, open an issue

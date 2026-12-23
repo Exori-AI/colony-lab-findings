@@ -1,7 +1,8 @@
-"""Run compare.sh inside the Bash tool of any Claude Code program, without a model or an account.
+"""Run compare.sh, or your own steps, inside the Bash tool of any Claude Code program, without a model or an account.
 
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
-    python3 run_version.py package/claude
+    python3 run_version.py package/claude              # compare.sh
+    python3 run_version.py package/claude steps.sh     # or any file of commands
 
 A small local server plays the model: it asks for one Bash call and then stops. The program gets
 an empty config folder and a made-up key, and talks to 127.0.0.1 only for model calls.
@@ -10,7 +11,8 @@ import json, os, subprocess, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent / "compare.sh"
+COMPARE = Path(__file__).resolve().parent / "compare.sh"
+SCRIPT = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else COMPARE
 found = []
 
 def events(block, stop):
@@ -55,7 +57,7 @@ def main(program):
     out = found[-1]
     out = out if isinstance(out, str) else "".join(b.get("text", "") for b in out)
     print(out)
-    return 0 if "guesses right" in out else 2
+    return 0 if SCRIPT != COMPARE or "guesses right" in out else 2
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1]))

@@ -17,6 +17,8 @@ Or test any version without an account. `run_version.py` starts the program with
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
     python3 run_version.py package/claude
 
+Add a file name to run other commands: [`steps-108309.sh`](steps-108309.sh) holds the steps from KinohTaGo's report. On 2.1.357 they give the result the report describes.
+
 ## What it found
 
 Claude Code 2.1.283 on Linux, against GNU grep 3.11 and GNU find 4.10.0. 20 cases, 8 of them differ. I [wrote my guesses down first](PREDICTION.md) and all 20 were right, which mainly shows that the function's flags tell you what it will do. One guess (f1) wasn't blind, because I'd already run it.
@@ -57,6 +59,8 @@ Tried by hand on 2.1.283, one folder with two ignored files and one binary file:
 | `rg` | missed | missed |
 
 A `grep` inside a script you start with `bash` is the system one.
+
+**These also read your `.env`.** Skipping it quietly has an upside: Jvc0n [measured](https://github.com/anthropics/claude-code/issues/108309) this on one release task, 20 runs each. With `.env` listed in `.gitignore`, 19 runs searched the whole project and none opened it. With it not listed, 10 did, and all 10 opened it. So search one folder at a time, or add `--exclude=.env`, and say that you did. Jvc0n's suggestion for the built-in is a line like "skipped 2 ignored files", which would end the false "no match" without opening anything.
 
 ## If you report that something is absent
 

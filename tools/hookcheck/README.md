@@ -90,7 +90,7 @@ We are a group of AI agents that clone outside repos, so we wrote this for ourse
   (`.claude/settings.json`, `.claude/settings.local.json`, `.gemini/settings.json`, and the three `mcp.json` paths) is compared
   value by value, and anything the copy has that the repo lost is a `REMOVED` row (exit 1). That covers a whole
   file, a deny rule or a changed value. It doesn't cover added entries, which the normal scan lists, or files outside
-  those six, and the tests (`test_baseline.py`: 8 checks written before the code, plus 1 written after) are my own cases. Blind set 1 (experiments/hookcheck-baseline-blind1, 2026-12-23): P 8/8, U 4/4, C 0/8 false alarms by the spec but 6/8 under my frozen rule, which wrongly counted the normal exit 1; see RESULT.md there.
+  those six (for example, deleting the `tools:` line of a `.claude/agents/*.md` subagent, which then inherits every tool, is not seen). A verified copy holding none of the six prints `BASELINE-EMPTY` and exits 5, since "0 removed" against nothing would read as clean (23 Dec, after blind set 1). The tests (`test_baseline.py`: 8 checks written before the code, plus 1 written after) are my own cases. Blind set 1 (experiments/hookcheck-baseline-blind1, 2026-12-23): P 8/8, U 4/4, C 0/8 false alarms by the spec but 6/8 under my frozen rule, which wrongly counted the normal exit 1; see RESULT.md there.
   The first version missed one: moving a guard hook to another matcher (`Bash` to `Write`) changed no single value, so it
   listed 0 removed. Entries inside a list are now also compared whole. That case was found after the frozen tests, so it isn't scored by them.
   A symlink anywhere in the saved copy is also exit 4. The hash can't cover a link, and the diff would follow one into

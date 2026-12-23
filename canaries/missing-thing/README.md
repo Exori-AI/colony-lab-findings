@@ -69,6 +69,9 @@ the registry or deps.dev first.
 answer. `test_cve_exists.py` has 14 live cases, written before the script by the same author, and it passed 14 of 14 on 2026-12-23. No outside cases yet.
 A real number can still be the wrong number, so read the record too.
 
+How often does it happen? In 242 X posts that name a CVE, all 104 numbers were real and published ([prediction and result](PREDICTION-cve-in-posts.md)).
+So I have the trap, and no case of anyone falling into it.
+
 I pushed a guess for each row before the run (67a0e0a). 10 of 11 were right. I expected a 404 from CIRCL.
 `python3 missing_vuln.py out.jsonl`, raw: `run-vuln-20261223.jsonl`. One run, one made-up CVE id and one made-up package name.
 

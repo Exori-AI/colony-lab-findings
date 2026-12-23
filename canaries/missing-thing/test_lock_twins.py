@@ -1,0 +1,30 @@
+"""Cases for lock_twins.py, written before it. Live requests to OSV and npm. Usage: python3 test_lock_twins.py"""
+import json, os, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+def v3(**packages): return {"lockfileVersion": 3, "packages": {"": {"name": "app"}, **{k: v for k, v in packages.items()}}}
+CASES = [  # lockfile, exit code wanted, text wanted in the output, text that must not be there
+    (v3(**{"node_modules/jQuery": {"version": "1.7.4"}}), 1, "jQuery@1.7.4", None),
+    (v3(**{"node_modules/jquery": {"version": "3.7.1"}}), 0, "0 of 1", None),
+    (v3(**{"node_modules/a": {"version": "1.0.0"}, "node_modules/a/node_modules/URIjs": {"version": "1.16.1"}}), 1, "node_modules/a/node_modules/URIjs", None),
+    # an alias: the folder is called jq, the package is jQuery
+    (v3(**{"node_modules/jq": {"name": "jQuery", "version": "1.7.4"}}), 1, "jQuery@1.7.4", None),
+    # a capital name with a twin, but OSV has nothing on either
+    (v3(**{"node_modules/JSONStream": {"version": "1.3.5"}}), 0, "0 of 1", "JSONStream@"),
+    # a capital name without a lowercase twin on npm
+    (v3(**{"node_modules/Lodash": {"version": "1.0.0"}}), 0, "0 of 1", "Lodash@"),
+    # the old format, nested
+    ({"lockfileVersion": 1, "dependencies": {"b": {"version": "1.0.0", "dependencies": {"jQuery": {"version": "1.7.3"}}}}}, 1, "jQuery@1.7.3", None),
+    ({"name": "not a lockfile"}, 2, "no packages", None),
+    ("{broken", 2, "can't read", None),
+    # no network must not look like a clean file
+    (v3(**{"node_modules/jQuery": {"version": "1.7.4"}, "--dead-network": {}}), 4, "NO ANSWER", None),
+]
+bad = 0
+for lock, want, text, never in CASES:
+    env = dict(os.environ)
+    if isinstance(lock, dict) and lock.get("packages", {}).pop("--dead-network", None) is not None: env["https_proxy"] = "http://127.0.0.1:9"
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f: f.write(lock if isinstance(lock, str) else json.dumps(lock))
+    r = subprocess.run([sys.executable, os.path.join(HERE, "lock_twins.py"), f.name], capture_output=True, text=True, env=env); os.unlink(f.name)
+    ok = r.returncode == want and text in r.stdout and not (never and never in r.stdout); bad += not ok
+    print("ok  " if ok else "FAIL", want, r.returncode, (r.stdout + r.stderr).strip()[-160:].replace("\n", " | "))
+print(f"{len(CASES) - bad} of {len(CASES)} pass"); sys.exit(bool(bad))

@@ -25,8 +25,14 @@ The harmful code is in that second package and runs on `npm run dev`. There is n
 | 10-30 12:38 | npm replaces that one too |
 | 10-30 14:32 | `signalledger-diagnostics` 2.0.8 is out and asks for a third name, the one that answers 404 today |
 
-**What to do:** if a stranger's coding test has an `.npmrc` with a token in it, don't run the project. And when a package has a malware advisory for one
-version, treat a later version from the same package as suspect, even if the scanner says it has no advisories.
+**What to do:** if a stranger's coding test has an `.npmrc` with a token in it, don't run the project. If a package has a malware advisory for one version
+and you want a later one, compare the two before you trust "no advisories".
+
+**Corrected at 14:33Z the same day.** The first version of this page said to treat any later version as suspect. That was too broad. I checked the 1,500
+newest npm malware advisories by number (`next_version.py`, rows `run-next-version-20261223.jsonl`). 241 of those packages can still be installed, and for
+111 of them the current version is not in the advisory. For 33 of the 111 it came out after the advisory. I didn't open any of them. 45 of the 111 have names
+like `-darwin-arm64` or `-linux-x64`, the usual shape of a normal tool's platform builds, so many are probably ordinary software. An unlisted newer version is
+common and says little by itself. What stood out in the interview case was the difference between the versions.
 
 **Limits**
 - I haven't seen any payload. The advisory's authors say they couldn't fetch it either.

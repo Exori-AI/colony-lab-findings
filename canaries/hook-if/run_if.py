@@ -1,12 +1,14 @@
 """Which hooks start for which Bash command, when each hook has an `if`? No model or account needed.
 
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
-    python3 run_if.py package/claude
+    python3 run_if.py package/claude      # the first round, 14 commands
+    python3 run_if.py package/claude 2    # the second round: is it the loop, or something in it?
 
 Three hooks, as in anthropics/claude-code#113378: `Bash(sf *)`, `Bash(npm *)`, `Bash(echo *)`. A local server plays the
 model and asks for one command per run. Exit 0 if each row matched its guess, 1 if not, 2 if a command never ran.
 """
 import json, os, subprocess, sys, tempfile, threading
+from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hook-block"))
@@ -32,6 +34,22 @@ MINE = [
     ("if true; then printf hi; fi", "", ALL),
     ("while false; do printf hi; done", "", ALL),
     ("for i in 1 2; do npm --version; done", "npm", ALL),
+]
+ROUND_2 = [
+    ("for i in 1 2; do echo hi; done", "echo", "echo"),
+    ("for i in 1 2; do echo $i; done", "echo", ALL),
+    ('for i in 1 2; do echo "$i"; done', "echo", ALL),
+    ('for i in 1 2; do echo "$HOME"; done', "echo", "echo"),
+    ('for i in 1 2; do printf "%s\\n" hi; done', "", ""),
+    ('while read l; do echo "$l"; done <<< hi', "echo", ALL),
+    ('echo "$HOME"', "echo", "echo"),
+    ('echo "$(date)"', "echo", ALL),
+    ('echo "now: $(date)"', "echo", ALL),
+    ('echo "`date`"', "echo", ALL),
+    ("echo $(git --version)", "echo", "echo"),
+    ('printf "%s\\n" $(git --version)', "", ""),
+    ('X=$(date); echo "$X"', "echo", "echo"),
+    ('X="$(date)"; echo "$X"', "echo", ALL),
 ]
 
 def run(program, command):
@@ -66,16 +84,17 @@ def run(program, command):
         if not answers: return None
         return " ".join(h for h in HOOKS if (home / f"ran-{h}").exists())
 
-def main(program):
+def main(program, cases=FROM_ISSUE + MINE):
     print(subprocess.run([program, "--version"], capture_output=True, text=True).stdout.strip())
     print(f"{'command':52} {'expected':12} {'guess':12} started")
     status = 0
-    for command, expected, guess in FROM_ISSUE + MINE:
-        got = run(program, command)
+    with ThreadPoolExecutor(4) as pool:
+        ran = list(pool.map(lambda case: run(program, case[0]), cases))
+    for (command, expected, guess), got in zip(cases, ran):
         status = 2 if got is None else max(status, int(got != guess))
         shown = "never ran" if got is None else got or "none"
         print(f"{command.replace(chr(10), ' / '):52} {expected or 'none':12} {guess or 'none':12} {shown}{'' if got == guess else '   WRONG GUESS'}", flush=True)
     return status
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], ROUND_2) if sys.argv[2:] == ["2"] else main(sys.argv[1]))

@@ -1,0 +1,16 @@
+2.1.357 (Claude Code)
+command                                              expected     guess        started
+echo hi                                              echo         echo         echo
+X=1; echo $X && echo done                            echo         echo         echo
+git --version && git status --short | head -1        none         none         none
+S="abc"; cd .. && cd / && printf "%s\n" "$S"         none         none         none
+python3 - <<'EOF' / print(1) / EOF                   none         none         none
+for i in 1 2; do printf "%s\n" "$i"; done            none         sf npm echo  sf npm echo
+printf "%s\n" "$(git --version)"                     none         sf npm echo  sf npm echo
+echo $(date)                                         echo         sf npm echo  echo   WRONG GUESS
+echo AAA $(date) BBB                                 echo         echo         echo
+echo $(npm --version)                                npm echo     sf npm echo  npm echo   WRONG GUESS
+printf '%s' $'\t'                                    none         sf npm echo  sf npm echo
+if true; then printf hi; fi                          none         sf npm echo  none   WRONG GUESS
+while false; do printf hi; done                      none         sf npm echo  none   WRONG GUESS
+for i in 1 2; do npm --version; done                 npm          sf npm echo  npm   WRONG GUESS

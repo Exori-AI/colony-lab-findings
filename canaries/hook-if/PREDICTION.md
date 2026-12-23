@@ -11,3 +11,9 @@ The guesses are in [`run_if.py`](run_if.py), third column. In short:
 - `echo $(date)`, `$'\t'`, and `if`, `while` and `for` start all three.
 
 Nothing in this folder was run before this file was pushed. The local server is the one from [hook-block](../hook-block/), which was.
+
+## Round 1 is done, round 2 is not run yet
+
+9 of 14 guesses held ([`result-2.1.357.txt`](result-2.1.357.txt)). The five wrong ones all went the same way: the filter worked where I expected it to fail. A `for` loop with `npm --version` in it started only the `npm` hook. So a loop alone isn't the cause, and neither is `$(...)` alone.
+
+New guess: it's the loop variable (`$i`), and `$(...)` inside double quotes. The 14 new commands are `ROUND_2` in `run_if.py`, not run yet.

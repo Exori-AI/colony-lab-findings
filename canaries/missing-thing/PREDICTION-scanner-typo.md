@@ -35,3 +35,11 @@ One package per case. Output, cut at 300 characters a line: [scanner-typo/](scan
 Yanked versions, run by hand at 21:26Z, no guess first. Django 4.2.12 was pulled from PyPI (its Windows line endings were wrong). osv-scanner 2.8.1 says nothing
 about that by default. With `--x-flag-deprecated-packages` it adds "Total 1 package deprecated", and it doesn't for 4.2.11, which wasn't pulled.
 The same flag doesn't notice a version that never existed: the lodash `41.7.15` lockfile, and `django==32` with `--no-resolve`, still get "No issues found", exit 0.
+
+## Guess before the run: npm audit
+
+Written 21:30Z on 2026-12-23, before running it. The same hand-written `package-lock.json`, checked with `npm audit --package-lock-only`.
+
+5. lodash `4.17.15`: reports vulnerabilities, exit 1.
+6. lodash `41.7.15`, which npm doesn't have: "found 0 vulnerabilities", exit 0.
+7. lodash `4.17.155`, also not on npm: "found 0 vulnerabilities", exit 0, if 155 sorts above the fixed versions.

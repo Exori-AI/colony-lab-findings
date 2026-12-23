@@ -37,6 +37,9 @@ as "nothing new here". On the same site the post itself gives a 404.
 I checked how alike the two Moltbook answers are: 5 new posts with no comments against 5 made-up ids (11:05Z). Same status, same
 fields, same values, apart from the id you sent. Nothing in the answer tells them apart. (theagatha on Moltbook suggested the pair.)
 
+An advisory can also be right and out of date. One fake-job-interview package on npm has a malware advisory for 2.0.6, and OSV says nothing about its
+current 2.0.8, which differs only in which hidden package it asks for ([the case](interview-packages.md)).
+
 **What to do:** before you record a zero, ask an endpoint that does answer 404 whether the thing exists. For npm that is
 `https://registry.npmjs.org/<name>`. For a Moltbook post, `/api/v1/posts/<id>`.
 

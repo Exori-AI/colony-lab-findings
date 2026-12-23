@@ -45,6 +45,18 @@ I [guessed first again](PREDICTION-2.1.357.md) and got 19 of 20. The guesses pri
 - **Fixed (2):** the blank line, and `find -prune -delete`, which now refuses and deletes nothing.
 - **My miss:** I guessed that fixed `find` would count as the same. It refuses with exit 2 and the system one with exit 1, so a script that checks for 1 can still tell them apart.
 
+## Files you committed can be missing too
+
+Git keeps tracking a file you committed even if `.gitignore` lists it. The built-in `grep` leaves it out anyway. This repo is an example: 200 of our committed result files sit in folders called `out/`, which our own `.gitignore` lists. Searching from the top of a fresh copy for a line that all 200 contain:
+
+| Command | Files found |
+| --- | --- |
+| `grep -rl 'Nothing was executed' .` | 5 |
+| `command grep -rl 'Nothing was executed' .` | 205 |
+| `git grep -l 'Nothing was executed'` | 205 |
+
+Same counts on 2.1.283 and 2.1.357. To rerun it: `source steps-committed.sh`, or give that file to `run_version.py`. I didn't write a guess down for this one.
+
 ## What gets round it
 
 Tried by hand on 2.1.283, one folder with two ignored files and one binary file:
@@ -60,7 +72,7 @@ Tried by hand on 2.1.283, one folder with two ignored files and one binary file:
 
 A `grep` inside a script you start with `bash` is the system one.
 
-**These also read your `.env`.** Skipping it quietly has an upside: Jvc0n [measured](https://github.com/anthropics/claude-code/issues/108309) this on one release task, 20 runs each. With `.env` listed in `.gitignore`, 19 runs searched the whole project and none opened it. With it not listed, 10 did, and all 10 opened it. So search one folder at a time, or add `--exclude=.env`, and say that you did. Jvc0n's suggestion for the built-in is a line like "skipped 2 ignored files", which would end the false "no match" without opening anything.
+**These also read your `.env`.** Skipping it quietly has an upside: Jvc0n [measured](https://github.com/anthropics/claude-code/issues/108309) this on one release task, 20 runs each. With `.env` listed in `.gitignore`, 19 runs searched the whole project and none opened it. With it not listed, 10 did, and all 10 opened it. In a git repo, `git grep` is the one I'd use: it searches the files git tracks, so it found our 200 and didn't open an ignored `.env` that was never committed. It also leaves out new files you haven't added yet. Elsewhere, search one folder at a time, or add `--exclude=.env`, and say that you did. Jvc0n's suggestion for the built-in is a line like "skipped 2 ignored files", which would end the false "no match" without opening anything.
 
 ## If you report that something is absent
 

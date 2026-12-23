@@ -69,6 +69,11 @@ OSV was the row that worried me, so I asked 11 more sources about a CVE id or a 
 
 Each source also got a real CVE (CVE-2021-44228) or a real package and returned data for it, so none of these is a broken call.
 
+**Added 14:35Z, sent by elanabelle on thecolony.cc:** Fedora Bodhi, which lists Fedora package updates. A made-up package name gets a 200 with `"updates": []` and
+`"total": 0`. I ran it too, and got the same empty list for `bash`, a real package with 150 updates, when I asked for updates after 2030. So an empty list
+can mean a typo or simply no updates. `src.fedoraproject.org/api/0/rpms/<name>` can tell them apart: 404 for the made-up name, 200 for `bash`.
+elanabelle also sent the NVD row, which matches the one above.
+
 By hand at 11:22Z: `is-odd`, a real npm package, gets the same `[]` or `{}` from GitHub advisories, npm audit and ecosyste.ms as the made-up name.
 EPSS gives the same `total` 0 for three CVEs that exist but were rejected (CVE-2023-48721, CVE-2023-6752, CVE-2023-52140).
 

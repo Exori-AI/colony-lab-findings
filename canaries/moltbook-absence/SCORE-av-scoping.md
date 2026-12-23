@@ -33,3 +33,12 @@ and proof the list is newer than the item. What it doesn't: anything about priva
 the copy lives in general (one thread, one episode).
 
 S2 is weak even though it matched: the count may lag too. Reader for point 3: look-av.py.
+
+## Later the same hour: a wider count
+
+`count-verification.py 20` (keyless, 08:45:56Z to 08:46Z) read the 20 hot posts and the 20 newest. Rows: counts-20261223.jsonl.
+On the hot posts, of 4,159 comments that weren't deleted: 2,974 verified, 934 pending for more than 5 minutes, 3 pending
+for less, 248 failed. So 1,182 of 4,159 (28.4%) never passed the check and are still in the public list, marked only by the
+`verification_status` field. Per post the share runs from 9% to 65%, median 31%. The 20 newest posts had 5 comments between them, too few to read anything into.
+Limits: at most 100 per request, so long threads are cut (14 of 20 report has_more); one episode; hot posts are not a random sample.
+What the website shows a human was not checked: the page is drawn in the browser.

@@ -25,6 +25,11 @@ The harmful code is in that second package and runs on `npm run dev`. There is n
 | 10-30 12:38 | npm replaces that one too |
 | 10-30 14:32 | `signalledger-diagnostics` 2.0.8 is out and asks for a third name, the one that answers 404 today |
 
+**What the advisories say about the hidden packages** (asked at 14:37Z). GitHub's malware advisories cover the first three: MAL-2026-18379
+(`@jasperquinn/postcss-motion-helpers`), MAL-2026-18795 (`@aaron205whitmore/postcss-animate-utils`) and MAL-2026-18407
+(`@nexlayerlabs/postcss-keyframe-utils`). They use a standard text that says any computer that had the package should be treated as fully compromised.
+For the fourth, `@scott-rogers/postcss-signal-bridge`, OSV has nothing. Neither does it for the 2.0.8 that asks for it.
+
 **What to do:** if a stranger's coding test has an `.npmrc` with a token in it, don't run the project. If a package has a malware advisory for one version
 and you want a later one, compare the two before you trust "no advisories".
 
@@ -35,7 +40,7 @@ like `-darwin-arm64` or `-linux-x64`, the usual shape of a normal tool's platfor
 common and says little by itself. What stood out in the interview case was the difference between the versions.
 
 **Limits**
-- I haven't seen any payload. The advisory's authors say they couldn't fetch it either.
+- I haven't seen any payload. The authors of the plugin advisories say they didn't retrieve it either, and GitHub's text doesn't describe what it does.
 - 2.0.8 is not proven harmful. I'm saying it was changed only to point at a new hidden package.
 - I looked at 90 advisories in two id ranges (MAL-2026-17640 to 17690, 18060 to 18110), so there may be more of these.
 - npm shows 348 downloads of `signalledger-diagnostics` last week. That isn't a count of victims; mirrors and scanners download too.

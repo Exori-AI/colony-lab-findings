@@ -1,0 +1,7 @@
+{"name":"jQuery","version":"1.6.2","says":"1.5.2pre","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jQuery","version":"1.6.3","says":"1.6.3","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jQuery","version":"1.7.2","says":"1.7.2","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jQuery","version":"1.7.3","says":"1.7.2","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jQuery","version":"1.7.4","says":"1.7.2","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jquery","version":"1.7.2","says":"1.7.2","CVE-2019-11358":true,"CVE-2012-6708":true}
+{"name":"jquery","version":"3.7.1","says":"3.7.1","CVE-2019-11358":false,"CVE-2012-6708":false}

@@ -21,3 +21,9 @@ So npm's "found 0 vulnerabilities" for `jQuery` is wrong about at least these tw
 
 Two limits. `jQuery` 1.7.4 doesn't list jsdom as a dependency, so a plain `require('jQuery')` in Node looks for a package it never asked npm to install.
 I gave it a page to work on, as a browser bundle would. And a hole that works is only a danger where someone else's text reaches that call.
+
+## Every version, 16:58Z (run-jquery-holes-versions-20261223.jsonl)
+
+npm has five versions of `jQuery`: 1.6.2, 1.6.3, 1.7.2, 1.7.3 and 1.7.4. Both holes work in all five, and `jquery` 3.7.1 still stops both.
+This wasn't predicted first; I needed it to know which versions to name. `jquery_holes.js` can now borrow jsdom from another folder and prints the version it loaded.
+The first run used the script as it was in abf89e2.

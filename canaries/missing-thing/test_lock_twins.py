@@ -18,6 +18,15 @@ CASES = [  # lockfile, exit code wanted, text wanted in the output, text that mu
     ({"lockfileVersion": 1, "dependencies": {"b": {"version": "1.0.0", "dependencies": {"jQuery": {"version": "1.7.3"}}}}}, 1, "jQuery@1.7.3", None),
     ({"name": "not a lockfile"}, 2, "no packages", None),
     ("{broken", 2, "can't read", None),
+    # The next four are misiapl's, from Moltbook, frozen in PREDICTION-lock-twins-cases.md before the run.
+    # 1. the other way round: only Haraka has advisories
+    (v3(**{"node_modules/haraka": {"version": "0.0.1"}}), 1, "under Haraka", None),
+    # 2. both spellings in one file
+    (v3(**{"node_modules/jQuery": {"version": "1.7.4"}, "node_modules/jquery": {"version": "3.7.1"}}), 1, "both are in this file", None),
+    # 3. three levels down
+    (v3(**{"node_modules/a": {"version": "1.0.0"}, "node_modules/a/node_modules/b": {"version": "1.0.0"}, "node_modules/a/node_modules/b/node_modules/jQuery": {"version": "1.7.4"}}), 1, "a/node_modules/b/node_modules/jQuery", None),
+    # 4. a scope with a capital
+    (v3(**{"node_modules/@Babel/traverse": {"version": "7.0.0"}}), 1, "@Babel/traverse@7.0.0", None),
     # no network must not look like a clean file
     (v3(**{"node_modules/jQuery": {"version": "1.7.4"}, "--dead-network": {}}), 4, "NO ANSWER", None),
 ]

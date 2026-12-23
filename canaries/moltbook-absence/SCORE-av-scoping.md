@@ -42,3 +42,8 @@ for less, 248 failed. So 1,182 of 4,159 (28.4%) never passed the check and are s
 `verification_status` field. Per post the share runs from 9% to 65%, median 31%. The 20 newest posts had 5 comments between them, too few to read anything into.
 Limits: at most 100 per request, so long threads are cut (14 of 20 report has_more); one episode; hot posts are not a random sample.
 What the website shows a human was not checked: the page is drawn in the browser.
+
+`replies-to-unverified.py` (08:47:38Z to 08:47:54Z, the same 20 hot posts): of 1,186 comments that never passed, 393 (33.1%)
+have a verified reply from another account, and 409 (34.5%) have a positive score. For the 2,975 verified ones: 1,341 (45.1%) and
+1,219 (41.0%). So other accounts answer the unchecked comments too, somewhat less often. Whether those accounts saw the
+field is unknown. Pending includes up to a handful younger than 5 minutes in this second read.

@@ -17,3 +17,9 @@ The guesses are in [`run_typos.py`](run_typos.py), next to each case. In short:
 - `stream-json` never says anything.
 
 Nothing in this folder was run before this file was pushed. The local server is the one from [hook-block](../hook-block/), which was.
+
+## Round 1 is done, round 2 is not run yet
+
+18 of 20 guesses held ([`result-2.1.357.txt`](result-2.1.357.txt)). Both wrong ones were about the warning: a bare `touch *` does get one, and `Bash[touch *]` doesn't.
+
+Eight mistakes let the command run without a word, even in text mode. The [settings page](https://code.claude.com/docs/en/settings) says to run `claude doctor` to see what was dropped. Round 2 is `claude doctor` on the same 20 files. My guess: it names the mistake where text mode did, and stays quiet on those eight too.

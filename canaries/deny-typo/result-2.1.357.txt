@@ -1,0 +1,46 @@
+2.1.357 (Claude Code)
+the mistake                        the command  text   json   exit
+correct rule                       blocked      -      -      0/0
+no rule at all                     runs         -      -      0/0
+bash(touch *)                      runs         told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (permissions.deny): Invalid permission rule "bash(touch *)" was skipped: Tool names must start with uppercase. Use a rule like Bash(ls *) or Edit(src/**)
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+Bsh(touch *)                       runs         told   -      0/0
+      text: Permission deny rule "Bsh(touch *)" matches no known tool — check for typos.
+Bash (touch *)                     runs         told   -      0/0
+      text: Permission deny rule "Bash (touch *)" matches no known tool — check for typos.
+Bash(touch *                       runs         told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (permissions.deny): Invalid permission rule "Bash(touch *" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing ")"; parentheses inside the content are literal
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+Bash[touch *]                      runs         -      -      0/0   WRONG GUESS: runs told -
+touch *                            runs         told   -      0/0   WRONG GUESS: runs - -
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (permissions.deny): Invalid permission rule "touch *" was skipped: Tool names must start with uppercase. Use a rule like Bash(ls *) or Edit(src/**)
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+Bash(Touch *)                      runs         -      -      0/0
+Bash(touch)                        runs         -      -      0/0
+Bash(touch*)                       blocked      -      -      0/0
+Bash('touch *')                    runs         -      -      0/0
+key "denied"                       runs         -      -      0/0
+key "Deny"                         runs         -      -      0/0
+key "permission"                   runs         -      -      0/0
+"deny" outside "permissions"       runs         -      -      0/0
+text, not a list                   runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (permissions.deny): Expected array, but received string
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+comma after the last item          runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json: Invalid or malformed JSON
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+correct rule + Bash(ls *           blocked      told   -      0/0
+      text: These settings entries were skipped; the rest of each source is in effect:
+      text:   ~/config/settings.json (permissions.deny): Invalid permission rule "Bash(ls *" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing ")"; parentheses inside the content are literal
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+correct rule + "enabled": "true"   runs         told   -      0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json (sandbox.enabled): Expected boolean, but received string
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+printed with a correct rule too: {'text': [], 'stream-json': []}

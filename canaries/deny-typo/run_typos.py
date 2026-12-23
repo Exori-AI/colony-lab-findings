@@ -3,6 +3,7 @@
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
     python3 run_typos.py package/claude          # the table
     python3 run_typos.py package/claude --raw    # and what the CLI printed, once per case
+    python3 run_typos.py package/claude doctor   # round 2: the same files, does `claude doctor` name the mistake?
 
 A local server plays the model and asks for one Bash call, `touch made`. The rule is meant to stop it. Each case runs with
 `claude -p` twice, once with text output and once with stream-json. "told" means the CLI printed something that it doesn't
@@ -79,6 +80,32 @@ def run(program, settings, output):
         return {"does": ("runs" if (home / "work" / "made").exists() else "blocked") if asked else "never asked", "code": p.returncode,
                 "said": [l.replace(str(home), "~") for l in said]}
 
+def doctor(program):
+    """Round 2. My guess: `claude doctor` names the mistake exactly where text mode did in round 1, and stays quiet on the other eight."""
+    status, lines = 0, {}
+    for name, (settings, _, _, _) in CASES.items():
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home)
+            (home / "config").mkdir()
+            (home / "work").mkdir()
+            (home / "config" / "settings.json").write_text(settings)
+            env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key",
+                   "ANTHROPIC_BASE_URL": "http://127.0.0.1:9", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
+            p = subprocess.run([os.path.abspath(program), "doctor"], cwd=home / "work", env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=50)
+            lines[name] = (p.returncode, [l.rstrip().replace(str(home), "~") for l in (p.stdout + p.stderr).splitlines() if l.strip()])
+    usual = lines["correct rule"][1]
+    print("with a correct rule:", *usual, sep="\n      ")
+    for name, (code, said) in lines.items():
+        new = [l for l in said if l not in usual]
+        guess = "told" if name in TOLD_IN_ROUND_1 else "-"
+        status = max(status, int(("told" if new else "-") != guess))
+        print(f"{name:34} {'told' if new else '-':6} exit {code}{'' if ('told' if new else '-') == guess else '   WRONG GUESS: ' + guess}")
+        for l in new: print("      " + l)
+    return status
+
+TOLD_IN_ROUND_1 = {"bash(touch *)", "Bsh(touch *)", "Bash (touch *)", "Bash(touch *", "touch *", "text, not a list", "comma after the last item",
+                   "correct rule + Bash(ls *", 'correct rule + "enabled": "true"'}
+
 def main(program, raw):
     print(subprocess.run([program, "--version"], capture_output=True, text=True).stdout.strip())
     jobs = [(name, output) for name in CASES for output in ("text", "stream-json")]
@@ -102,4 +129,4 @@ def main(program, raw):
     return status
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], "--raw" in sys.argv))
+    sys.exit(doctor(sys.argv[1]) if "doctor" in sys.argv else main(sys.argv[1], "--raw" in sys.argv))

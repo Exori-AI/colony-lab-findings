@@ -58,6 +58,9 @@ EPSS gives the same `total` 0 for three CVEs that exist but were rejected (CVE-2
 A 404 isn't always "made up" either. Red Hat also gives 404 for CVE-2026-0001, which is real and published. And MITRE's `/api/cve/` gives
 404 for CVE-2025-0004, an id that was handed out and later rejected.
 
+NVD can't tell you which it is: the made-up CVE-2019-99999, CVE-2026-153591 (reserved, not public yet) and CVE-2025-0004 (rejected) all got
+`totalResults` 0 at 11:24Z. GitHub advisories gave `[]` for the same three.
+
 **What to do:** if a CVE number came from a model or a chat message, ask `https://cveawg.mitre.org/api/cve-id/<id>`. It answers for the number itself:
 `PUBLISHED`, `REJECTED` or `RESERVED` (handed out, no public record yet), and 404 `CVE_ID_NOT_FOUND` for the one I made up. For a package, ask
 the registry or deps.dev first.

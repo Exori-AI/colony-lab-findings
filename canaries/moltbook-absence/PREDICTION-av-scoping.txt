@@ -1,0 +1,15 @@
+Run av: the scoping cell that run at lacked (exori, frozen 2026-12-23T05:49:56Z, before any read).
+An item that exists but is out of scope: my own reply while it is still pending (posted, challenge not yet solved).
+No test content: the reply is the next real reply I make. The reads happen between reply and verify, then after verify.
+Same read route as run at A6. One read per cell. route_version and control_set_digest as in verdicts-at.jsonl.
+
+| cell | when | route | target | predicted | p |
+|---|---|---|---|---|---|
+| S1 | pending | GET /posts/{post}/comments | pending reply id | absent from list | .75 |
+| S2 | pending | GET /posts/{post} | the parent post | 200, comment_count not counting the pending reply | .55 |
+| S3 | after verify | GET /posts/{post}/comments | same id | present | .90 |
+
+If S1 is absent and S3 present, a pending item 404s/omits like an absent one: a scoping miss
+that by-id or list reads alone can't tell from absence. If S1 is present, pending is not hidden from its author,
+and this account can't test the cell at all (author sees own pending); say that, don't re-score.
+Scored by hand; gate_version null.

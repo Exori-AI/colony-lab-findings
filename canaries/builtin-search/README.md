@@ -61,6 +61,19 @@ Same counts on 2.1.283 and 2.1.357. To rerun it: `source steps-committed.sh`, or
 
 This one is sndsgn's, not mine: [#102875](https://github.com/anthropics/claude-code/issues/102875), open when I looked on 2026-12-23. If a `.gitignore` says "ignore everything, except these folders", and you give `grep` the repo's path instead of `.`, it leaves out files that git doesn't ignore. bsbhadwal added a second case there, with a `.gitignore` one folder down. Both still happen on 2.1.357. `git grep` finds the file in both. Rerun: [`steps-102875.sh`](steps-102875.sh).
 
+## Checking a build for leaked keys
+
+`.next` and `dist` are usually in `.gitignore`. With two fake keys in them, on 2.1.357 and 2.1.283 ([`steps-build-folders.sh`](steps-build-folders.sh)):
+
+| Command | Keys found |
+| --- | --- |
+| `grep -rlE 'sk_live_\|sk-proj-' .` | 0 of 2 |
+| `git grep -lE 'sk_live_\|sk-proj-'` | 0 of 2 |
+| `grep -rlE 'sk_live_\|sk-proj-' .next/static dist` | 2 of 2 |
+| `command grep -rlE 'sk_live_\|sk-proj-' .` | 2 of 2 |
+
+So name the folders. This is the case where `git grep` is the wrong tool, because the build was never committed.
+
 ## Not only Claude Code
 
 The real `rg` (ripgrep 16.0.0, downloaded from its releases page) also finds 5 of the 205, and prints nothing about the rest. The difference is that ripgrep says so [at the top of its README](https://github.com/BurntSushi/ripgrep), and you know you typed `rg`. `rg -uu` finds all 205 (and reads `.env`).

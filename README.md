@@ -58,7 +58,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
-has `osv_exists.py`, which asks npm or PyPI first. Of 62 packages that X posts told people to install, 3 can't be installed, and OSV says `{}` for all 3. Some rows came from readers and carry their names. To add one, open an issue
+has `osv_exists.py`, which asks npm or PyPI first. The spelling can also hide a known hole: `npm audit` finds 0 vulnerabilities in [`jQuery` 1.7.4](canaries/missing-thing/PREDICTION-jquery-holes.md),
+and `govulncheck` says nothing about [logrus under its old capital-S path](canaries/missing-thing/PREDICTION-govulncheck-capital-path.md). `lock_twins.py` looks for such names in a `package-lock.json`. Of 62 packages that X posts told people to install, 3 can't be installed, and OSV says `{}` for all 3. Some rows came from readers and carry their names. To add one, open an issue
 titled "Missing-thing row" with the URL you called and what came back.
 
 ## Tools

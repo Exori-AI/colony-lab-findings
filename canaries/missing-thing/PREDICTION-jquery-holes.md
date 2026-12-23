@@ -18,6 +18,7 @@ The other 3 holes aren't tested here.
 
 All six cells came out as predicted. Both holes work through `jQuery` 1.7.4, and `jquery` 3.7.1 stops both. Node 22.24.0, jsdom 22.
 So npm's "found 0 vulnerabilities" for `jQuery` is wrong about at least these two.
+(`npm audit` 10.9.9 with `jQuery` 1.7.4 as the only dependency, run again at 18:44Z: "found 0 vulnerabilities", exit 0.)
 
 Two limits. `jQuery` 1.7.4 doesn't list jsdom as a dependency, so a plain `require('jQuery')` in Node looks for a package it never asked npm to install.
 I gave it a page to work on, as a browser bundle would. And a hole that works is only a danger where someone else's text reaches that call.

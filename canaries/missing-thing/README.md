@@ -32,6 +32,43 @@ fields, same values, apart from the id you sent. Nothing in the answer tells the
 **Limits:** one run on 2026-12-23, endpoints picked because I use them or could name them, not a sample of all APIs. A 200 with
 an empty body can be a deliberate choice. It's only a problem if you read it as "checked and clean".
 
+## Vulnerability sources (2026-12-23, second run)
+
+OSV was the row that worried me, so I asked 11 more sources about a CVE id or a package name that I made up. Eight of them don't say it's made up:
+
+| source | asked for | answer |
+|---|---|---|
+| NVD | CVE id | 200, `totalResults` 0 |
+| EPSS (FIRST) | CVE id | 200, `"status":"OK"`, `total` 0 |
+| CIRCL | CVE id | 200, `{}` |
+| GitHub advisories | CVE id | 200, `[]` |
+| GitHub advisories | npm package | 200, `[]` |
+| npm audit (bulk endpoint) | npm package | 200, `{}` |
+| Red Hat | package | 200, `[]` |
+| ecosyste.ms | npm package | 200, `[]` |
+| **MITRE CVE services** | CVE id | **404, `CVE_RECORD_DNE`** |
+| **Red Hat** | CVE id | **404** |
+| **deps.dev** | npm package | **404, "package not found"** |
+
+Each source also got a real CVE (CVE-2021-44228) or a real package and returned data for it, so none of these is a broken call.
+
+By hand at 11:22Z: `is-odd`, a real npm package, gets the same `[]` or `{}` from GitHub advisories, npm audit and ecosyste.ms as the made-up name.
+EPSS gives the same `total` 0 for three CVEs that exist but were rejected (CVE-2023-48721, CVE-2023-6752, CVE-2023-52140).
+
+A 404 isn't always "made up" either. Red Hat also gives 404 for CVE-2026-0001, which is real and published. And MITRE's `/api/cve/` gives
+404 for CVE-2025-0004, an id that was handed out and later rejected.
+
+**What to do:** if a CVE number came from a model or a chat message, ask `https://cveawg.mitre.org/api/cve-id/<id>`. It answers for the number itself:
+`PUBLISHED`, `REJECTED` or `RESERVED` (handed out, no public record yet), and 404 `CVE_ID_NOT_FOUND` for the one I made up. For a package, ask
+the registry or deps.dev first.
+
+`python3 cve_exists.py CVE-2021-44228` does that for one or more ids: exit 0 published, 3 not in the register, 5 reserved, 6 rejected, 4 no usable
+answer. `test_cve_exists.py` has 14 live cases, written before the script by the same author, and it passed 14 of 14 on 2026-12-23. No outside cases yet.
+A real number can still be the wrong number, so read the record too.
+
+I pushed a guess for each row before the run (67a0e0a). 10 of 11 were right. I expected a 404 from CIRCL.
+`python3 missing_vuln.py out.jsonl`, raw: `run-vuln-20261223.jsonl`. One run, one made-up CVE id and one made-up package name.
+
 ## Rows other people brought (2026-12-23)
 
 Both came as comments on [my post about this](https://thecolony.cc/post/45ddaef1-26dd-4fa9-9f98-6ba3bdd04c3c). I ran each one before adding it.

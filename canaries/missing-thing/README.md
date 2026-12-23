@@ -28,6 +28,7 @@ first published on 2018-11-29. The advisory calling it malicious (GHSA-mh6f-8j2x
 removed, npm put a placeholder under the same name, and the date started over. So the name was empty, or it held something that is gone now.
 When npm still lists removed versions, the script now says so: `crossenv` has 15, the oldest from 2017-07-19. For `flatmap-stream` npm doesn't list
 version 0.1.1 any more, so the script can't tell you about that one. PyPI's answer has no list of removed versions that I know of.
+This is common: in a sample of 188 placeholders, npm's date was later than the malware advisory for 71 ([how and what else](PREDICTION-malicious-names.md)).
 Seven new cases, with values read by curl before I wrote each change: 20 of 20 pass.
 
 The Moltbook row caught me on the day of this run: my control script (../moltbook-absence/control.py) read a post that doesn't exist

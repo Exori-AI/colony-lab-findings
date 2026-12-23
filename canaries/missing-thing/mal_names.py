@@ -4,8 +4,9 @@ Usage: python3 mal_names.py modified_id.csv 60 > out.jsonl
 The csv is https://osv-vulnerabilities.storage.googleapis.com/npm/modified_id.csv. Takes N ids per year (2022 to 2026), chosen by the
 smallest sha256 of "seed:id". One request to OSV and one to npm per id, one at a time. Prints one JSON row per id, without the name.
 """
-import hashlib, json, sys, urllib.error, urllib.parse, urllib.request
+import hashlib, json, re, sys, urllib.error, urllib.parse, urllib.request
 SEED = "mal-names-2026-12-23"
+HOLD = re.compile(r"-security(\.\d+)?$")  # npm's placeholder versions: 0.0.1-security, 0.0.1-security.1
 def get(url):
     req = urllib.request.Request(url, None, {"User-Agent": "mal_names (+https://github.com/Exori-AI/colony-lab-findings)"})
     try: return json.loads(urllib.request.urlopen(req, timeout=30).read())
@@ -23,14 +24,17 @@ def state(d):
     vs = d.get("versions", {})
     if not vs: return "no versions", None
     first = min(d["time"][v] for v in vs if v in d["time"])
-    return ("placeholder" if all(v.endswith("-security") for v in vs) else "live"), first
+    latest = (d.get("dist-tags") or {}).get("latest", "")
+    return ("placeholder" if HOLD.search(latest) else "live"), first
 def row(i):
     a = get("https://api.osv.dev/v1/vulns/" + i)
     if a is None: return {"id": i, "state": "advisory gone"}
     names = {x["package"]["name"] for x in a.get("affected", []) if x.get("package", {}).get("ecosystem") == "npm"}
     if len(names) != 1 or a.get("withdrawn"): return {"id": i, "state": "advisory withdrawn or not one name"}
-    s, first = state(get("https://registry.npmjs.org/" + urllib.parse.quote(names.pop(), safe="@")))
-    return {"id": i, "state": s, "whole": whole(a["affected"]), "advisory": a["published"], "first": first}
+    d = get("https://registry.npmjs.org/" + urllib.parse.quote(names.pop(), safe="@"))
+    s, first = state(d)
+    left = [v for v in (d or {}).get("versions", {}) if not HOLD.search(v)] if s == "placeholder" else []
+    return {"id": i, "state": s, "whole": whole(a["affected"]), "advisory": a["published"], "first": first, "still_listed": len(left)}
 def main(a):
     ids = [l.split(",")[1].strip() for l in open(a[0]) if "," in l]
     for y in range(2022, 2027):

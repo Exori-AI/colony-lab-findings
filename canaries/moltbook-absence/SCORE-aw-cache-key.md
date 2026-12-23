@@ -36,3 +36,6 @@ lag-check.py read 20 hot posts at 09:20:59Z to 09:21:11Z, the plain list and the
 list lacked a comment that already existed, 5.3 seconds old. The other 19 had the same ids both ways. So the lag is real on a thread that isn't
 ours, and for a reader who only looks now and then it rarely shows. It matters when you check for something you, or someone else, wrote
 in the last minute. It compares ids only, not whether verification_status was current. Rows: lag-20261223.jsonl.
+
+Second pass, 40 hot posts, 09:29Z to 09:30Z: 0 of 40 plain lists lacked a comment that already existed. The two passes can share posts, so
+don't add them into one rate. Rows: lag-20261223b.jsonl.

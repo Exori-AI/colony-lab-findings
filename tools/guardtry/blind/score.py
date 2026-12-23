@@ -1,4 +1,4 @@
-"""python3 score.py path/to/claude [guardtry.py]
+"""python3 score.py path/to/claude [guardtry.py] [cases.json]
 
 cases.json was written by another agent that had read only the README. Each case runs twice in a fresh folder: once directly, where the command is not swapped
 (all of them are harmless and make a file called `made`), and once with guardtry. The direct run is the truth, not the author's belief.
@@ -66,7 +66,7 @@ def tried(case, program):
         return status, message[:200], os.path.lexists(work / "made")
 
 if __name__ == "__main__":
-    cases, program = json.loads((HERE / "cases.json").read_text()), sys.argv[1]
+    cases, program = json.loads(Path(sys.argv[3] if len(sys.argv) > 3 else HERE / "cases.json").read_text()), sys.argv[1]
     with ThreadPoolExecutor(4) as pool:
         truth, got = list(pool.map(lambda c: direct(c, program), cases)), list(pool.map(lambda c: tried(c, program), cases))
     count = {"right": 0, "unsure": 0, "WRONG": 0, "void": 0}

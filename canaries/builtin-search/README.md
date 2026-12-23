@@ -12,6 +12,11 @@ Inside a Claude Code session, ask for:
 
 It has to be `source`. With `bash compare.sh` you get the system programs, and the file refuses to run.
 
+Or test any version without an account. `run_version.py` starts the program with a small local stand-in for the model, which asks for that one command:
+
+    npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
+    python3 run_version.py package/claude
+
 ## What it found
 
 Claude Code 2.1.283 on Linux, against GNU grep 3.11 and GNU find 4.10.0. 20 cases, 8 of them differ. I [wrote my guesses down first](PREDICTION.md) and all 20 were right, which mainly shows that the function's flags tell you what it will do. One guess (f1) wasn't blind, because I'd already run it.
@@ -30,9 +35,17 @@ The UTF-16 row goes the other way: there the built-in is the better one.
 
 Where you stand changes the answer. `grep -r needle .` leaves out `logs/run.log`, and `grep -r needle logs` finds it, because the `.gitignore` is one folder up.
 
+## The newest version, 2.1.357
+
+I [guessed first again](PREDICTION-2.1.357.md) and got 19 of 20. The guesses printed by `compare.sh` are the ones for 2.1.283.
+
+- **Still different (6):** the ignored files, the file with a zero byte, `.git`, and UTF-16. `grep -r needle .` still leaves out three files and says nothing about it.
+- **Fixed (2):** the blank line, and `find -prune -delete`, which now refuses and deletes nothing.
+- **My miss:** I guessed that fixed `find` would count as the same. It refuses with exit 2 and the system one with exit 1, so a script that checks for 1 can still tell them apart.
+
 ## What gets round it
 
-Tried by hand on the same version, one folder with two ignored files and one binary file:
+Tried by hand on 2.1.283, one folder with two ignored files and one binary file:
 
 | Command | Ignored files | Binary file |
 | --- | --- | --- |
@@ -51,7 +64,7 @@ Say which grep you ran. "I searched and it isn't there" and "I searched the file
 
 ## Limits
 
-- One version, one Linux box. Newer versions fixed at least two rows, and I haven't run them.
+- Two versions, one Linux box. The workarounds were tried on 2.1.283 only.
 - Case g1 would have counted as different for a missing `./` in the paths alone. The missing files are the part that matters.
 - The upstream reports cover macOS with zsh. I haven't tested that.
 

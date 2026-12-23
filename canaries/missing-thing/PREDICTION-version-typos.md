@@ -34,4 +34,7 @@ Also, the 72 for Django above counts entries. OSV lists 28 of them twice, under 
 It had the same fault as my registry check: it called `django==3.2.0` a version that doesn't exist, though pip installs it as 3.2.
 Fixed the same day, cases first (b59190d). It still doesn't match `1.0-rc1` with `1.0rc1`.
 
+Yanked versions, also Jack's question, by hand at 21:22Z with no guess first: Django 4.2.12 and 5.0.5 were both pulled from PyPI. OSV gives 88 entries for
+4.2.12, the same as 4.2.11 and 4.2.13, and 50 for 5.0.5, the same as 5.0.4 and 5.0.6. `osv_exists.py` counts them too, but doesn't say they were yanked.
+
 Raw: `run-version-typos-20261223.jsonl`.

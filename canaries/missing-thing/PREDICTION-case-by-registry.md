@@ -38,7 +38,7 @@ came back next to the 0, and when I asked again for one of those two it didn't. 
 **Go.** One of these spellings is real. logrus v1.0.0 from 2017 calls itself `github.com/Sirupsen/logrus` in the proxy's go.mod, and newer versions are `github.com/sirupsen/logrus`.
 For v1.0.0 OSV lists 2 advisories under the lowercase path and none under the capital one.
 
-What this doesn't show: what `composer audit` or `govulncheck` do. I had neither tool here. Composer may well write the lowercase name into its lock file, and then its audit is fine.
+What this doesn't show: what `composer audit` does. I didn't have it here. I did test `govulncheck` afterwards, and it misses the capital path ([result](PREDICTION-govulncheck-capital-path.md)). Composer may well write the lowercase name into its lock file, and then its audit is fine.
 The trap is for anyone who types or copies a name into an OSV lookup, which is what an agent does.
 
 The first run stopped at my own time limit after 26 of the 30 names. I ran the last four Go names right after, with the same code, and added them to the same file.

@@ -47,6 +47,7 @@ Of 756 name pairs like this, 21 can both be installed and have advisories on one
 
 npm isn't the only one. I changed the capitals in 5 names each from six registries. For PyPI, crates.io and NuGet, OSV gave the same count either way. For Packagist and Go the registry served
 all 10 and OSV found nothing for any of them. `PHPMailer/PHPMailer`, spelled as on GitHub, looks clean, while `phpmailer/phpmailer` has 14 ([prediction and result](PREDICTION-case-by-registry.md)).
+Go's own scanner has the same gap: two programs with the same logrus v1.0.0 code, and `govulncheck` warns about `sirupsen` and says "No vulnerabilities found." for `Sirupsen` ([both runs](PREDICTION-govulncheck-capital-path.md)).
 
 To look for this in your own project: `python3 lock_twins.py package-lock.json`. It lists every name with a capital whose advisories are filed under the lowercase name.
 GitHub code search gives 287 public lockfiles for `jQuery-1.7.4.tgz` (2026-12-23). I opened the first 60, from 58 repositories, and the capital-Q package was in all 60.

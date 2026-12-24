@@ -1,0 +1,9 @@
+crossref: 7892 results, 19761 characters, word in body 1, in headers 0, keys that sound like a note: []
+    6,12,1]]}}],"items-per-page":5,"query":{"start-index":0,"search-terms":"penguin zzzzqqqxx"}}}
+zenodo: 4088 results, 44654 characters, word in body 2, in headers 0, keys that sound like a note: []
+    ile type"}}, "links": {"self": "https://zenodo.org/api/records?page=1&q=penguin+zzzzqqqxx&size=5&sort=bestmat
+    ize=5&sort=bestmatch", "next": "https://zenodo.org/api/records?page=2&q=penguin+zzzzqqqxx&size=5&sort=bestmat
+docker hub: 298125 results, 1191 characters, word in body 1, in headers 0, keys that sound like a note: []
+    hub.docker.com/v2/search/repositories/?page=2\u0026page_size=5\u0026query=nginx+zzzzqqqxx","previous":"","res
+npm: 176 results, 4586 characters, word in body 0, in headers 0, keys that sound like a note: []
+itunes: 2 results, 4097 characters, word in body 0, in headers 3, keys that sound like a note: []

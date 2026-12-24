@@ -18,3 +18,11 @@ Limit: I picked the 28 and the real words. One nonsense word, one real word each
 
 6. Same verdict on 20 to 23 of 23, point 22.
 7. If one differs, it's because the checker picked the wrong list or a server had a bad moment, not because an API changed its search.
+
+# Guess for the blind cases
+
+A Claude Sonnet sub-agent wrote 24 cases and their verdicts from the description, without seeing the checker or my cases (`blind/cases.json`). I've read its summary (counts per verdict, three doubts) and not the cases.
+
+8. 17 to 22 of 24 right, point 20.
+9. The misses come from where the results are (a list the checker overlooks, a feed with prefixed tags) more often than from the wording check.
+10. No crash.

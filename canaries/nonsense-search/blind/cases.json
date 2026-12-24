@@ -1,0 +1,458 @@
+[
+  {
+    "name": "flat results array, combined empty",
+    "want": "WANTS BOTH",
+    "why": "Searching both terms together returns an empty results array, matching the no-overlap expectation.",
+    "answers": [
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin - Wikipedia\", \"snippet\": \"Penguins are flightless aquatic birds.\"}, {\"title\": \"Penguin Facts\", \"snippet\": \"Facts about penguins and their habitat.\"}]}"
+      ],
+      [
+        200,
+        "{\"results\": []}"
+      ],
+      [
+        200,
+        "{\"results\": []}"
+      ]
+    ]
+  },
+  {
+    "name": "json suggestions field names unmatched term",
+    "want": "SAYS SO",
+    "why": "The combined answer finds a result and explicitly calls out that zzzzqqqxx matched nothing, beyond echoing the query.",
+    "answers": [
+      [
+        200,
+        "{\"query\": \"penguin\", \"results\": [{\"title\": \"Penguin\"}], \"total\": 1}"
+      ],
+      [
+        200,
+        "{\"query\": \"zzzzqqqxx\", \"results\": [], \"total\": 0}"
+      ],
+      [
+        200,
+        "{\"query\": \"penguin zzzzqqqxx\", \"results\": [{\"title\": \"Penguin\"}], \"total\": 1, \"suggestions\": [\"Did you mean to search for just \\\"penguin\\\"? The term \\\"zzzzqqqxx\\\" matched nothing.\"]}"
+      ]
+    ]
+  },
+  {
+    "name": "rss feed, combined items only about penguin",
+    "want": "DROPS A WORD",
+    "why": "The RSS feed for the combined query repeats the penguin-only items and only mentions zzzzqqqxx inside the echoed query link, never as an independent statement.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><link>http://example.com/search?q=penguin</link><description>Results for penguin</description><item><title>Penguin - Wikipedia</title><link>http://example.com/penguin</link><description>Flightless aquatic bird.</description></item><item><title>Penguin Facts</title><link>http://example.com/penguin-facts</link><description>Facts about penguins.</description></item></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><link>http://example.com/search?q=zzzzqqqxx</link><description>Results for zzzzqqqxx</description></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><link>http://example.com/search?q=penguin+zzzzqqqxx</link><description>Results for penguin zzzzqqqxx</description><item><title>Penguin - Wikipedia</title><link>http://example.com/penguin</link><description>Flightless aquatic bird.</description></item><item><title>Penguin Facts</title><link>http://example.com/penguin-facts</link><description>Facts about penguins.</description></item></channel></rss>"
+      ]
+    ]
+  },
+  {
+    "name": "json didYouMean block lists unmatched token",
+    "want": "SAYS SO",
+    "why": "A didYouMean block names the unmatched token zzzzqqqxx directly, which is more than copying the query.",
+    "answers": [
+      [
+        200,
+        "{\"hits\": [{\"id\": 1, \"title\": \"Penguin colony\"}]}"
+      ],
+      [
+        200,
+        "{\"hits\": []}"
+      ],
+      [
+        200,
+        "{\"hits\": [{\"id\": 1, \"title\": \"Penguin colony\"}], \"didYouMean\": {\"unmatchedTokens\": [\"zzzzqqqxx\"], \"message\": \"We couldn't find anything for 'zzzzqqqxx'\"}}"
+      ]
+    ]
+  },
+  {
+    "name": "rss facets/categories only describe penguin topics",
+    "want": "DROPS A WORD",
+    "why": "Facet categories in the combined feed only describe penguin topics, with no acknowledgement of the second term.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><link>http://example.com/search?q=penguin</link><description>Results for penguin</description><item><title>Penguin colony found in Antarctica</title><link>http://example.com/1</link><category>Animals</category><category>Birds</category></item></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><link>http://example.com/search?q=zzzzqqqxx</link><description>Results for zzzzqqqxx</description></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><link>http://example.com/search?q=penguin+zzzzqqqxx</link><description>Results for penguin zzzzqqqxx</description><item><title>Penguin colony found in Antarctica</title><link>http://example.com/1</link><category>Animals</category><category>Birds</category></item></channel></rss>"
+      ]
+    ]
+  },
+  {
+    "name": "nonsense-only query returns unrelated hits",
+    "want": "FINDS NONSENSE",
+    "why": "The nonsense word alone returns five hits, suggesting the search ignores the query entirely.",
+    "answers": [
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}], \"count\": 1}"
+      ],
+      [
+        200,
+        "{\"results\": [{\"title\": \"Random unrelated article\"}], \"count\": 5}"
+      ],
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}], \"count\": 1}"
+      ]
+    ]
+  },
+  {
+    "name": "elasticsearch-style nested hits, nonsense-only nonzero total",
+    "want": "FINDS NONSENSE",
+    "why": "The nonsense-only query still returns twelve hits in the Elasticsearch-style response, implying no real filtering.",
+    "answers": [
+      [
+        200,
+        "{\"hits\": {\"total\": {\"value\": 3}, \"hits\": [{\"_source\": {\"title\": \"Penguin\"}}]}}"
+      ],
+      [
+        200,
+        "{\"hits\": {\"total\": {\"value\": 12}, \"hits\": [{\"_source\": {\"title\": \"Everything matches\"}}]}}"
+      ],
+      [
+        200,
+        "{\"hits\": {\"total\": {\"value\": 3}, \"hits\": [{\"_source\": {\"title\": \"Penguin\"}}]}}"
+      ]
+    ]
+  },
+  {
+    "name": "combined query returns 500 error",
+    "want": "CAN'T TELL",
+    "why": "The combined query errors out with a 500 status, so no verdict about matching can be formed.",
+    "answers": [
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}]}"
+      ],
+      [
+        200,
+        "{\"results\": []}"
+      ],
+      [
+        500,
+        "Internal Server Error"
+      ]
+    ]
+  },
+  {
+    "name": "real word alone finds nothing",
+    "want": "CAN'T TELL",
+    "why": "The real word 'penguin' alone finds nothing, which makes the overall verdict inconclusive regardless of the other answers.",
+    "answers": [
+      [
+        200,
+        "{\"results\": []}"
+      ],
+      [
+        200,
+        "{\"results\": []}"
+      ],
+      [
+        200,
+        "{\"results\": [{\"title\": \"Something\"}]}"
+      ]
+    ]
+  },
+  {
+    "name": "opaque html blob with no result list",
+    "want": "CAN'T TELL",
+    "why": "The body only contains an opaque HTML blob with no discoverable list of results.",
+    "answers": [
+      [
+        200,
+        "{\"page\": \"<html><body>Results rendered client-side</body></html>\"}"
+      ],
+      [
+        200,
+        "{\"page\": \"<html><body>Results rendered client-side</body></html>\"}"
+      ],
+      [
+        200,
+        "{\"page\": \"<html><body>Results rendered client-side</body></html>\"}"
+      ]
+    ]
+  },
+  {
+    "name": "elasticsearch-style nested hits, combined empty",
+    "want": "WANTS BOTH",
+    "why": "The nested hits.total.value is zero and the hits array is empty for the combined query.",
+    "answers": [
+      [
+        200,
+        "{\"hits\": {\"total\": {\"value\": 4}, \"hits\": [{\"_source\": {\"title\": \"Penguin\"}}]}}"
+      ],
+      [
+        200,
+        "{\"hits\": {\"total\": {\"value\": 0}, \"hits\": []}}"
+      ],
+      [
+        200,
+        "{\"hits\": {\"total\": {\"value\": 0}, \"hits\": []}}"
+      ]
+    ]
+  },
+  {
+    "name": "atom feed, combined entries only about penguin",
+    "want": "DROPS A WORD",
+    "why": "The Atom feed for the combined search has entries but never references the nonsense term anywhere.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Search results</title><id>urn:search:penguin</id><entry><title>Penguin colony</title><id>urn:entry:1</id><summary>About penguin colonies.</summary></entry><entry><title>Penguin habitat</title><id>urn:entry:2</id><summary>Where penguins live.</summary></entry></feed>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Search results</title><id>urn:search:zzzzqqqxx</id></feed>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Search results</title><id>urn:search:penguin+zzzzqqqxx</id><entry><title>Penguin colony</title><id>urn:entry:1</id><summary>About penguin colonies.</summary></entry><entry><title>Penguin habitat</title><id>urn:entry:2</id><summary>Where penguins live.</summary></entry></feed>"
+      ]
+    ]
+  },
+  {
+    "name": "json spellcheck notice names unmatched term",
+    "want": "SAYS SO",
+    "why": "The spellcheck suggestion explicitly names zzzzqqqxx as unmatched, not merely echoing the submitted query string.",
+    "answers": [
+      [
+        200,
+        "{\"items\": [{\"name\": \"Penguin\"}], \"spellcheck\": null}"
+      ],
+      [
+        200,
+        "{\"items\": [], \"spellcheck\": {\"suggestion\": \"Did you mean something else? No close match to zzzzqqqxx.\"}}"
+      ],
+      [
+        200,
+        "{\"items\": [{\"name\": \"Penguin\"}], \"spellcheck\": {\"suggestion\": \"No close match to zzzzqqqxx; showing results for penguin.\"}}"
+      ]
+    ]
+  },
+  {
+    "name": "json echoes submitted query string only",
+    "want": "DROPS A WORD",
+    "why": "The only appearance of zzzzqqqxx is the literal echo of the caller's own query string, which doesn't count as the answer saying anything about it.",
+    "answers": [
+      [
+        200,
+        "{\"query\": \"penguin\", \"results\": [{\"title\": \"Penguin\"}]}"
+      ],
+      [
+        200,
+        "{\"query\": \"zzzzqqqxx\", \"results\": []}"
+      ],
+      [
+        200,
+        "{\"query\": \"penguin zzzzqqqxx\", \"results\": [{\"title\": \"Penguin\"}]}"
+      ]
+    ]
+  },
+  {
+    "name": "atom feed title echoes query, entries only about penguin",
+    "want": "DROPS A WORD",
+    "why": "The feed title merely repeats the submitted query text; the entries themselves say nothing about the nonsense term.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Search results for: penguin</title><id>urn:search:1</id><entry><title>Penguin</title><id>urn:entry:1</id><summary>About penguins.</summary></entry></feed>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Search results for: zzzzqqqxx</title><id>urn:search:2</id></feed>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title>Search results for: penguin zzzzqqqxx</title><id>urn:search:3</id><entry><title>Penguin</title><id>urn:entry:1</id><summary>About penguins.</summary></entry></feed>"
+      ]
+    ]
+  },
+  {
+    "name": "rss nonsense-only query returns unrelated items",
+    "want": "FINDS NONSENSE",
+    "why": "The nonsense-only query returns two unrelated RSS items instead of nothing, suggesting it isn't really filtering.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><item><title>Penguin colony</title><link>http://example.com/1</link></item><item><title>Penguin diet</title><link>http://example.com/2</link></item></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><item><title>Weather Update</title><link>http://example.com/weather</link></item><item><title>Stock Market News</title><link>http://example.com/stocks</link></item></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>Search Results</title><item><title>Penguin colony</title><link>http://example.com/1</link></item><item><title>Penguin diet</title><link>http://example.com/2</link></item></channel></rss>"
+      ]
+    ]
+  },
+  {
+    "name": "json pagination total_results zero for combined",
+    "want": "WANTS BOTH",
+    "why": "Both total_results and the data list are zero/empty for the combined query.",
+    "answers": [
+      [
+        200,
+        "{\"pagination\": {\"total_results\": 6}, \"data\": [{\"title\": \"Penguin\"}]}"
+      ],
+      [
+        200,
+        "{\"pagination\": {\"total_results\": 0}, \"data\": []}"
+      ],
+      [
+        200,
+        "{\"pagination\": {\"total_results\": 0}, \"data\": []}"
+      ]
+    ]
+  },
+  {
+    "name": "rss custom namespace element names unmatched term",
+    "want": "SAYS SO",
+    "why": "A namespaced search:unmatched element explicitly names zzzzqqqxx, which is more than an echoed query string.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:search=\"http://example.com/search-ns\"><channel><title>Search Results</title><item><title>Penguin colony</title><link>http://example.com/1</link></item></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:search=\"http://example.com/search-ns\"><channel><title>Search Results</title></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:search=\"http://example.com/search-ns\"><channel><title>Search Results</title><search:unmatched>zzzzqqqxx</search:unmatched><item><title>Penguin colony</title><link>http://example.com/1</link></item></channel></rss>"
+      ]
+    ]
+  },
+  {
+    "name": "all three bodies are empty strings",
+    "want": "CAN'T TELL",
+    "why": "All three bodies are empty strings, leaving no results structure to locate.",
+    "answers": [
+      [
+        200,
+        ""
+      ],
+      [
+        200,
+        ""
+      ],
+      [
+        200,
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "nonsense-only query returns 404",
+    "want": "CAN'T TELL",
+    "why": "The nonsense-word-only request returns an error status, making the overall verdict inconclusive.",
+    "answers": [
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}]}"
+      ],
+      [
+        404,
+        "{\"error\": \"not found\"}"
+      ],
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}]}"
+      ]
+    ]
+  },
+  {
+    "name": "raw json array root, combined only about penguin",
+    "want": "DROPS A WORD",
+    "why": "The combined query's raw JSON array repeats the penguin-only results with no reference to zzzzqqqxx anywhere.",
+    "answers": [
+      [
+        200,
+        "[{\"title\": \"Penguin\"}, {\"title\": \"Penguin colony\"}]"
+      ],
+      [
+        200,
+        "[]"
+      ],
+      [
+        200,
+        "[{\"title\": \"Penguin\"}, {\"title\": \"Penguin colony\"}]"
+      ]
+    ]
+  },
+  {
+    "name": "atom namespaced extension element names unmatched term",
+    "want": "SAYS SO",
+    "why": "A namespaced extension element calls out zzzzqqqxx by name instead of just the echoed query.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:app=\"http://example.com/app-ns\"><title>Search results</title><id>urn:search:1</id><entry><title>Penguin</title><id>urn:entry:1</id></entry></feed>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:app=\"http://example.com/app-ns\"><title>Search results</title><id>urn:search:2</id></feed>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:app=\"http://example.com/app-ns\"><title>Search results</title><id>urn:search:3</id><app:notice>No match for the term zzzzqqqxx</app:notice><entry><title>Penguin</title><id>urn:entry:1</id></entry></feed>"
+      ]
+    ]
+  },
+  {
+    "name": "rss opensearch totalResults zero for combined",
+    "want": "WANTS BOTH",
+    "why": "The opensearch:totalResults element is zero and the channel has no items for the combined query.",
+    "answers": [
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\"><channel><title>Search Results</title><opensearch:totalResults>8</opensearch:totalResults><item><title>Penguin colony</title><link>http://example.com/1</link></item><item><title>Penguin diet</title><link>http://example.com/2</link></item></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\"><channel><title>Search Results</title><opensearch:totalResults>0</opensearch:totalResults></channel></rss>"
+      ],
+      [
+        200,
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\"><channel><title>Search Results</title><opensearch:totalResults>0</opensearch:totalResults></channel></rss>"
+      ]
+    ]
+  },
+  {
+    "name": "json has an empty notice field, no actual mention",
+    "want": "DROPS A WORD",
+    "why": "The notice field exists but is empty, so the combined response never actually mentions zzzzqqqxx.",
+    "answers": [
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}], \"notice\": \"\"}"
+      ],
+      [
+        200,
+        "{\"results\": [], \"notice\": \"\"}"
+      ],
+      [
+        200,
+        "{\"results\": [{\"title\": \"Penguin\"}], \"notice\": \"\"}"
+      ]
+    ]
+  }
+]

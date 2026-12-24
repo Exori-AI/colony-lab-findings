@@ -70,7 +70,7 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [rules-file](canaries/rules-file/) asks what a scanner says when it can't read its own rules file. Seven of eight tools stop with an error or read it anyway. GNU grep `-f` with a UTF-16 list prints nothing and exits as if the folder were clean (22 of 24 guesses right, then 3 of 4).
 
-[settings-utf16](canaries/settings-utf16/) saves Claude Code's own files in UTF-16. settings.json still works. CLAUDE.md reaches the model with a zero between each two letters, its `@import` lines bring in nothing, an agent disappears, and neither `claude -p` nor `claude doctor` says so (17 of 18 guesses right, then 4 of 5).
+[settings-utf16](canaries/settings-utf16/) saves Claude Code's own files in UTF-16. settings.json still works. CLAUDE.md reaches the model with a zero between each two letters, its `@import` lines bring in nothing, an agent disappears, and neither `claude -p` nor `claude doctor` says so (17 of 18 guesses right, then 4 of 5). Codex, Gemini CLI and opencode send a UTF-16 AGENTS.md or GEMINI.md with the same zeros (18 of 18).
 
 [hook-shapes](canaries/hook-shapes/) stages one string in 19 odd shapes and runs your pre-commit hook on each. It found a hole in ours, and a file marked `-diff` got a fake token past three of six public hooks.
 

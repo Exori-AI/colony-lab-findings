@@ -1,0 +1,24 @@
+
+codex codex-cli 0.180.0, AGENTS.md
+UTF-8                    whole        -
+UTF-8 with a mark        whole        -
+UTF-16LE with a mark     broken       -
+UTF-16LE, no mark        broken       -
+UTF-16BE with a mark     broken       -
+Latin-1 with an é        broken       -
+
+gemini 0.74.1, GEMINI.md
+UTF-8                    whole        -
+UTF-8 with a mark        whole        -
+UTF-16LE with a mark     broken       -
+UTF-16LE, no mark        broken       -
+UTF-16BE with a mark     broken       -
+Latin-1 with an é        broken       -
+
+opencode 1.19.6, AGENTS.md
+UTF-8                    whole        -
+UTF-8 with a mark        whole        -
+UTF-16LE with a mark     broken       -
+UTF-16LE, no mark        broken       -
+UTF-16BE with a mark     broken       -
+Latin-1 with an é        broken       -

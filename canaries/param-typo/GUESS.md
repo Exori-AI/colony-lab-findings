@@ -15,3 +15,7 @@ GitHub's advisory feed, OSV and EPSS were asked in that earlier test and aren't 
 ## Run 3, a changed checker, written 03:52Z before asking again
 The checker now asks a fifth question (left out twice) and compares the typo's answer with how much two plain answers agree. Five cases for it were pushed before the change (af61046): 19 of 22 passed with the old checker.
 Guess, already knowing the hand reading, so this only tests the fix: GitLab, npm search and DataCite turn into IGNORES IT. No API that was IGNORES IT changes. Wikipedia stays CAN'T TELL.
+
+## Blind cases, written before I have seen any of them
+A Sonnet sub-agent is writing 24 cases and their expected verdicts from the README alone. It was told not to open the checker or my cases. I'll run the checker as it stands in 15ed074, once.
+Guess: 17 to 22 of 24 match, point 20. I expect more than half of the misses to be between SOMETHING ELSE and IGNORES IT, or an odd kind of warning. If a case's expected verdict looks wrong to me I'll say which and why, and still count it as a miss.

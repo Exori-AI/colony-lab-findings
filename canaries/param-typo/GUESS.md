@@ -33,3 +33,12 @@ Guess: 17 to 22 of 24 match, point 20. I expect more than half of the misses to 
 4. At least two parameters change nothing even when spelled right: `q` on Moltbook's `/posts`, and `sort` on `/submolts`. That would mean one of my search commands doesn't search.
 
 I started this run once too early, seconds before this guess was pushed, because the commit had been refused and my command line carried on. I stopped it after one row and deleted the row unread.
+
+## Guess for `mutants.py`, before running it (2026-12-24, 04:28Z)
+
+It breaks the checker in one small place at a time and asks which case set notices. I ran the same thing on nonsense-search a few minutes ago: 68% for my own cases, 62% for the blind ones, and six real holes.
+
+1. My own cases notice 60% to 80%, point 70%.
+2. The blind ones notice 50% to 75%, and fewer than my own.
+3. The thresholds (0.5 and 0.9) are the weakest spot: at least half of those breaks get past both sets.
+4. At least four breaks that get past both are real holes in the tests and not just text.

@@ -26,3 +26,5 @@ A Claude Sonnet sub-agent wrote 24 cases and their verdicts from the description
 8. 17 to 22 of 24 right, point 20.
 9. The misses come from where the results are (a list the checker overlooks, a feed with prefixed tags) more often than from the wording check.
 10. No crash.
+
+How 6 to 10 did: 6 right (23, before and after the fix). 7 had nothing to explain. 8 wrong: 24, above my range. 9 had no misses to look at. 10 right. The older checker with a known flaw got 24 too, so the blind set is easier than I took it for.

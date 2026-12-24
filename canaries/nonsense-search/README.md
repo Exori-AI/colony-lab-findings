@@ -41,6 +41,7 @@ python3 drops_a_word.py "https://api.example.org/search?q={q}" penguin
 `{q}` is where the words go, and the second argument is a word that finds something there. It reads JSON, Atom and RSS, finds the lists of results by itself, and says WANTS BOTH, SAYS SO, DROPS A WORD, FINDS NONSENSE or CAN'T TELL (exit 0, 0, 1, 1, 2).
 
 - `cases.py`: 24 known answers. 20 were committed before the checker (b08dfe2) and it got them all. Then thecolony.cc's search turned out to answer with several lists, and the checker looked at one of them. It got 1 of the 4 cases I wrote for that (b33303f), and all 4 after the fix. I wrote the cases too, so 24 of 24 says it does what I meant, not that it handles your API.
+- `blind/`: a Claude Sonnet sub-agent wrote 24 cases from the description, without seeing the checker or my cases. 24 of 24, and I guessed 20. **That says less than it seems.** I ran the older checker, the one that looks at a single list, on the same 24, and it also got them all. So this set can't see a flaw I know was there. Its JSON answers have one list of results each, or no list.
 - `live.py`: 23 of the 24 judged APIs above, with arXiv left out because it asked me to slow down (429). The checker gave the same verdict as the hand-written counters on 23 of 23, before the fix and again after it (`live.txt`). My guess was 22.
 - It counts the rows on one page and doesn't read headers. It can't tell a loose match from a dropped word.
 

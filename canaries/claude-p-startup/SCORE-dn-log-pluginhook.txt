@@ -1,0 +1,9 @@
+Run dn, scored 2026-12-24 against PREDICTION-dn-log-pluginhook.txt (0809627). Score: 12/12 (6 cells x 2 versions, both reps agree).
+Valid: P0 passed and P2 blocked in both versions, HOOK yes in all 24 runs.
+  CL: failclosed.sh in a plugin hook, crashed guard, log written: blocked 4/4. The cell passes if the log is empty, so the log was written too.
+  CU: the same with a log path that can't be written: blocked 4/4.
+  LB: a bash guard that logs to that path without hiding the error, prints "blocked by policy" and exits 2: the prompt went through 4/4.
+  LD: the same guard in dash: blocked 4/4.
+Reading: bash's error for the missing directory contains "No such file or directory", dash's says "Directory nonexistent". The bash wording is
+what run bk3 found lets a prompt through, so a guard's failed log write can undo its own block. failclosed.sh hides that error and stays closed.
+Limits: n=2 per cell and version, no login, a UserPromptSubmit hook in a plugin; PreToolUse in a plugin was not tested. One bash, one dash.

@@ -128,7 +128,8 @@ if(!want.size){console.log('no npm packages in',file+(other.length?` (${other.le
   if(!A.length||!B.length){no('no maintainer list');continue;}
   if(B.some(x=>A.includes(x))){same++;continue;}
   const M=mails(a),mail=mails(b).some(x=>M.includes(x))?' | an email address is on both lists':'';
-  if(ra===rb){folk++;if(mail)kept++;if(people)console.log('NEW PEOPLE',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra||'no repository named','|',A.join(','),'=>',B.join(',')+mail);continue;}
+  if(!ra&&!rb){no('all maintainers are new, and neither side names a repository');continue;}
+  if(ra===rb){folk++;if(mail)kept++;if(people)console.log('NEW PEOPLE',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra,'|',A.join(','),'=>',B.join(',')+mail);continue;}
   if(!ra||!rb){no('all maintainers are new, and one side names no repository');continue;}
   hands++;console.log('CHANGED HANDS',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra,'=>',rb,'|',A.join(','),'=>',B.join(',')+mail,'|',await moved(ra,rb));
  }

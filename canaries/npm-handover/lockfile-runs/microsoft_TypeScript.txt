@@ -1,0 +1,5 @@
+NOT COMPARED jsonc-parser@3.3.1 no maintainer list
+CHANGED HANDS jwa 2.0.1 -> 2.0.2 2026-12-21 | github.com/brianloveswords/node-jwa => github.com/auth0/node-jwa | stomlinson,omsmith,panva,texeira,julien.wollscheid,charlesrea,lozano.okta,javierquevedo => auth0npm
+CHANGED HANDS mute-stream 0.0.8 -> 4.0.0 2026-05-08 | github.com/isaacs/mute-stream => github.com/npm/mute-stream | iarna,isaacs,othiym23,zkat => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS read 1.0.7 -> 6.0.0 2026-05-15 | github.com/isaacs/read => github.com/npm/read | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+244 versions checked at registry.npmjs.org, 2026-12-24T01:49Z: 3 changed hands, 240 did not, 1 not compared, 111 from other sources skipped

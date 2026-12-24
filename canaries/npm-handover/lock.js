@@ -22,6 +22,10 @@ if(!want.size){console.log('no npm packages in',file+(other.length?` (${other.le
  await Promise.all(Array.from({length:8},async()=>{while(i<names.length){const n=names[i++];try{
   const r=await fetch('https://registry.npmjs.org/'+n.replace('/','%2f'),{headers:UA});docs[n]=r.ok?await r.json():{err:'npm answered '+r.status};
  }catch(e){docs[n]={err:String(e)};}}}));
+ // GitHub redirects an old address only when whoever controlled that repository moved or renamed it
+ const moved=async(a,b)=>{if(!a.startsWith('github.com/'))return 'old address is not on GitHub';try{
+  const r=await fetch('https://'+a,{method:'HEAD',headers:UA});if(!r.ok)return 'old address answers '+r.status;
+  return norm(r.url)===b?'old address redirects to the new one':'old address does not lead to the new one';}catch(e){return 'old address could not be read';}};
  let hands=0,cant=0,same=0;
  for(const [n,v] of want.values()){
   const d=docs[n],no=why=>{cant++;console.log('NOT COMPARED',n+'@'+v,why);};
@@ -33,7 +37,7 @@ if(!want.size){console.log('no npm packages in',file+(other.length?` (${other.le
   if(!A.length||!B.length){no('no maintainer list');continue;}
   if(B.some(x=>A.includes(x))||ra===rb){same++;continue;}
   if(!ra||!rb){no('all maintainers are new, and one side names no repository');continue;}
-  hands++;console.log('CHANGED HANDS',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra,'=>',rb,'|',A.join(','),'=>',B.join(','));
+  hands++;console.log('CHANGED HANDS',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra,'=>',rb,'|',A.join(','),'=>',B.join(','),'|',await moved(ra,rb));
  }
  console.log(`${want.size} versions checked at registry.npmjs.org, ${new Date().toISOString().slice(0,16)}Z: ${hands} changed hands, ${same} did not, ${cant} not compared`+(other.length?`, ${other.length} from other sources skipped`:''));
  process.exitCode=hands?1:cant?3:0;

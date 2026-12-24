@@ -1,0 +1,2 @@
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+454 versions checked at registry.npmjs.org, 2026-12-24T01:51Z: 1 changed hands, 453 did not, 0 not compared

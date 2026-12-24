@@ -1,0 +1,12 @@
+NOT COMPARED minimatch@9.0.5 no maintainer list
+NOT COMPARED @voxpelli/typed-utils@1.10.2 no maintainer list
+CHANGED HANDS util 0.10.3 -> 0.12.5 2022-10-16 | github.com/defunctzombie/node-util => github.com/browserify/node-util | shtylman => ljharb,goto-bus-stop,lukechilds,cwmma,coolaj86,defunctzombie
+NOT COMPARED buffered-async-iterable@1.0.1 no maintainer list
+NOT COMPARED eslint-plugin-es-x@7.8.0 no maintainer list
+NOT COMPARED istanbul-lib-instrument@6.0.3 no maintainer list
+NOT COMPARED istanbul-lib-source-maps@4.0.1 no maintainer list
+NOT COMPARED list-installed@5.3.1 no maintainer list
+NOT COMPARED normalize-package-data@6.0.2 no maintainer list
+NOT COMPARED webpack-merge@6.0.1 no maintainer list
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+717 versions checked at registry.npmjs.org, 2026-12-24T01:52Z: 2 changed hands, 706 did not, 9 not compared

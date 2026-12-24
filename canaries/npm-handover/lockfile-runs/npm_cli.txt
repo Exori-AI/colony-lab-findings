@@ -1,0 +1,8 @@
+NOT COMPARED callsites@3.1.0 no maintainer list
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS file-entry-cache 6.0.1 -> 11.1.7 2026-12-18 | github.com/royriojas/file-entry-cache => github.com/jaredwray/cacheable | royriojas => jaredwray
+NOT COMPARED istanbul-lib-instrument@4.0.3 no maintainer list
+NOT COMPARED istanbul-lib-source-maps@4.0.1 no maintainer list
+NOT COMPARED proxy@2.2.0 no maintainer list
+NOT COMPARED smtp-address-parser@1.1.0 no maintainer list
+979 versions checked at registry.npmjs.org, 2026-12-24T01:49Z: 2 changed hands, 972 did not, 5 not compared

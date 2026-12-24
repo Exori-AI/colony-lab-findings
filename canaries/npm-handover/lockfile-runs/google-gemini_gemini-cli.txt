@@ -1,0 +1,13 @@
+NOT COMPARED callsites@3.1.0 no maintainer list
+NOT COMPARED string-width@7.2.0 no maintainer list
+CHANGED HANDS which 1.3.1 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS ini 1.3.8 -> 7.0.0 2026-05-08 | github.com/isaacs/ini => github.com/npm/ini | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NOT COMPARED istanbul-lib-source-maps@5.0.6 no maintainer list
+NOT COMPARED jsonc-parser@3.3.1 no maintainer list
+CHANGED HANDS jwa 1.4.2 -> 2.0.2 2026-12-21 | github.com/brianloveswords/node-jwa => github.com/auth0/node-jwa | stomlinson,omsmith,panva,texeira,julien.wollscheid,charlesrea,lozano.okta,javierquevedo => auth0npm
+CHANGED HANDS jwa 2.0.1 -> 2.0.2 2026-12-21 | github.com/brianloveswords/node-jwa => github.com/auth0/node-jwa | stomlinson,omsmith,panva,texeira,julien.wollscheid,charlesrea,lozano.okta,javierquevedo => auth0npm
+NOT COMPARED normalize-package-data@6.0.2 no maintainer list
+CHANGED HANDS read 1.0.7 -> 6.0.0 2026-05-15 | github.com/isaacs/read => github.com/npm/read | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS mute-stream 0.0.8 -> 4.0.0 2026-05-08 | github.com/isaacs/mute-stream => github.com/npm/mute-stream | iarna,isaacs,othiym23,zkat => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+1358 versions checked at registry.npmjs.org, 2026-12-24T01:51Z: 7 changed hands, 1346 did not, 5 not compared

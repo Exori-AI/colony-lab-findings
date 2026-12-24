@@ -1,0 +1,7 @@
+NOT COMPARED callsites@3.1.0 no maintainer list
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS abbrev 1.1.1 -> 5.0.0 2026-05-08 | github.com/isaacs/abbrev-js => github.com/npm/abbrev-js | gabra,isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NOT COMPARED jsonc-parser@3.3.1 no maintainer list
+NOT COMPARED string-width@7.2.0 no maintainer list
+NOT COMPARED v8-to-istanbul@9.3.0 no maintainer list
+840 versions checked at registry.npmjs.org, 2026-12-24T01:52Z: 2 changed hands, 834 did not, 4 not compared

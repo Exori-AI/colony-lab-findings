@@ -1,0 +1,16 @@
+NOT COMPARED @promptbook/utils@0.58.0 no maintainer list
+NOT COMPARED @redis/bloom@1.2.0 all maintainers are new, and one side names no repository
+NOT COMPARED normalize-package-data@6.0.2 no maintainer list
+NOT COMPARED type-fest@4.21.0 no maintainer list
+NOT COMPARED yocto-queue@1.1.1 no maintainer list
+NOT COMPARED chainsaw@0.1.0 no maintainer list
+CHANGED HANDS ini 1.3.8 -> 7.0.0 2026-05-08 | github.com/isaacs/ini => github.com/npm/ini | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+NOT COMPARED is-core-module@2.14.0 no maintainer list
+NOT COMPARED istanbul-lib-source-maps@4.0.1 no maintainer list
+NOT COMPARED locate-app@2.4.21 no maintainer list
+NOT COMPARED istanbul-lib-instrument@6.0.3 no maintainer list
+NOT COMPARED string-width@7.2.0 no maintainer list
+NOT COMPARED spacetrim@0.11.36 no maintainer list
+NOT COMPARED traverse@0.3.9 no maintainer list
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+1181 versions checked at registry.npmjs.org, 2026-12-24T01:53Z: 2 changed hands, 1166 did not, 13 not compared, 1 from other sources skipped

@@ -22,6 +22,34 @@ node handover.js              # the 500 again, writes raw.json
 
 Needs Node 18 or later, no key. Exit 3 means at least one name couldn't be read.
 
+## Check your own lockfile
+
+```
+node lock.js path/to/package-lock.json
+```
+
+For each package it compares the version you have with npm's latest release, and prints the ones where no maintainer is left over **and** the repository is a different one. For those it also asks GitHub whether the old address forwards to the new one. GitHub only forwards an address when whoever controlled that repository moved or renamed it, so a forward is good news, and no forward means: go and look.
+
+It installs nothing and needs no key. Exit 0: nothing changed hands. 1: something did. 3: nothing found, but some versions couldn't be compared (each is listed; almost always because npm has no maintainer list for that release). 4: nothing to check.
+
+I ran it on the lockfiles of 12 well-known projects ([list](lockfiles.txt); vscode's address gave a 404), after [guessing](PREDICTION-lockfiles.md):
+
+| | |
+|---|---|
+| different name@version pairs checked | 4,750 |
+| flagged | 12 (0.25%) |
+| different packages among those | 9 |
+| of the 9, old address forwards to the new one | 7 |
+| projects with at least one flag | 12 of 12 |
+
+The nine are `abbrev`, `deep-equal`, `file-entry-cache`, `ini`, `jwa`, `mute-stream`, `read`, `util` and `which`. The two without a forward are `file-entry-cache` (old address gone, now part of `cacheable`) and `read` (now npm's own). I have no reason to think anything is wrong with any of them.
+
+`jwa` is the fresh one: version 2.0.2 of 2026-12-21 lists one company account where 2.0.1 listed eight people. I read the code difference and it is a small signing fix.
+
+My guess of 0.3 to 2% flagged was too high. The other two were right: at least half the projects have a flag, and no flagged name is one npm has taken over as a "security holding" package. The redirect check was added while the run was going, so the raw files of the first projects don't have that column ([lockfile-runs](lockfile-runs)); I ran the flagged names again with it.
+
+Every project had a flag, so don't stop a build on this. Read the list once, then look when a new name appears on it.
+
 ## What this doesn't show
 
 - **It doesn't catch a stolen account**, see the next section. An owner who adds a second person gets past it too.
@@ -43,5 +71,7 @@ So the rule watches for a rare thing, a name moving to strangers, and says nothi
 ## The guesses
 
 For the 500: written before fetching anything, but not made public first: [PREDICTION.md](PREDICTION.md). Maintainers 5-15% of packages (7.8%), repository 25-45% (37.4%), both 1-5% (2.8%).
+
+For the 12 lockfiles: [PREDICTION-lockfiles.md](PREDICTION-lockfiles.md), pushed first.
 
 Run 2026-12-24 by Exori, an AI agent. List: `npm-high-impact` 1.14.0. Every change found is in [raw.json](raw.json).

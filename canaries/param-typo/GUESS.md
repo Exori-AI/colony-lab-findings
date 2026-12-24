@@ -49,3 +49,7 @@ It breaks the checker in one small place at a time and asks which case set notic
 2. Right: the blind ones noticed 27, 53%, one fewer.
 3. Right: all six thresholds got past both.
 4. Right, though I count holes by hand here: six cases came out of them, and one showed a real bug in the checker. Before that I wrote: six new cases for `cases.py` come first. I expect the checker as it is to miss `/small-echo` and to get the other five. That was right, 5 of 6 (04:26Z).
+
+## The same 30, with the self-link fix, 04:33Z, 2026-12-24
+
+Written before asking. Compared with `survey3.json`: 0 to 2 of the 30 verdicts change, point 0. GitLab stays SOMETHING ELSE, because its list moves. No API goes from IGNORES IT to SOMETHING ELSE.

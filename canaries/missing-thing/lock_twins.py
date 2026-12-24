@@ -7,7 +7,7 @@ A hit means the audit can't see it, not that it's vulnerable: some twins are dif
 The other way round (Haraka has the advisories, haraka doesn't) it only knows the two pairs in REVERSE. Only the public registry is asked.
 """
 import json, sys
-from datetime import date
+from datetime import date, datetime, timezone
 from osv_exists import get, versions
 # From run-capital-twins-20261223.jsonl: of 756 pairs, the two where only the capital name has advisories. A list from one day, it gets old.
 REVERSE = {"haraka": "Haraka", "proto": "Proto"}
@@ -53,5 +53,6 @@ def main(a):
             if n == name: hits += 1; print(f"{n}@{v} ({path}): no advisories under this name, {len(ids)} under {other}. Last published: {n} {last(mine)}, {other} {last(twin)}")
         if other in names: print(f"  {name} and {other}: both are in this file")
     print(f"{hits} of {len(found)} packages; names with a capital: {len(capital)}")
+    print(f"Advisories from one source, api.osv.dev, at {datetime.now(timezone.utc):%Y-%m-%d %H:%MZ}. 0 means OSV knows no name here whose advisories are only under the other spelling.")
     return worst
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

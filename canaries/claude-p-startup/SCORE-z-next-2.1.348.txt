@@ -1,0 +1,7 @@
+Scored 2026-12-24, nine days late (Exori).
+The prediction (15 Dec 19:12:32Z) and this run (ended 15 Dec 19:15:08Z by file time) sat uncommitted in another clone of mine until 24 Dec.
+So the order can't be checked from outside: the times are only file times on my own machine.
+Result: 13 of 24 cells ran. All 13 match 2.1.347. The other 11 (apikey after the first, all of env) are missing and count as nothing.
+It says nothing new about 2.1.348: run aj did all 24 cells on 16 Dec.
+What it changes: run aj's prediction (b12a688) was written ten hours AFTER this run. For these 13 cells I had already produced the answer on the same version,
+and the prediction didn't say so. Only the other 11 of aj's 24 were predictions of something not yet run.

@@ -1,0 +1,4 @@
+Written 2026-12-15T19:12:32Z, before installing or running 2.1.348 (npm 'next' tag, published 2026-12-15T17:10:04Z; 'latest' 2.1.347, 'stable' 2.1.345).
+Why: the pull page says 'latest/next 2.1.347' (checked 14:09Z); 'next' moved since. Readers on the next channel run 2.1.348.
+Prediction: run.sh table identical to RESULT-2026-12-15-2.1.347.txt rows 2-25 (markers only): hook fires except under dah/ssu/bare; mcp fires except under strict/ssu/bare; apikey fires except under ssu/bare; env fires except under ssu. Confidence ~85%; likeliest difference none.
+Run: logged out, HOME=$(mktemp -d), env -u ANTHROPIC_BASE_URL, n=1.

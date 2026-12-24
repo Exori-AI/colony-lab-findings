@@ -1,24 +1,24 @@
-same  github           WANTS BOTH | rows in items: inkscape 5, zzzzqqqxx 0, both 0
-same  npm              DROPS A WORD | rows in objects: leftpad 5, zzzzqqqxx 0, both 5
-same  crates.io        WANTS BOTH | rows in crates: serde 5, zzzzqqqxx 0, both 0
-same  rubygems         WANTS BOTH | rows in the list: rails 30, zzzzqqqxx 0, both 0
-same  packagist        WANTS BOTH | rows in results: monolog 5, zzzzqqqxx 0, both 0
-same  docker hub       DROPS A WORD | rows in results: nginx 5, zzzzqqqxx 0, both 5
-same  hugging face     WANTS BOTH | rows in the list: bert 5, zzzzqqqxx 0, both 0
-same  mcp registry     WANTS BOTH | rows in servers: github 5, zzzzqqqxx 0, both 0
-same  stack exchange   WANTS BOTH | rows in items: pandas 5, zzzzqqqxx 0, both 0
-same  hacker news      WANTS BOTH | rows in hits: penguin 5, zzzzqqqxx 0, both 0
-same  pubmed           SAYS SO | rows in esearchresult.idlist: penguin 20, zzzzqqqxx 0, both 20 | \"penguins\"[All Fields]","errorlist":{"phrasesnotfound":["zzzzqqqxx"],"fieldsnotfound":[]}}}
-same  europe pmc       WANTS BOTH | rows in resultList.result: penguin 5, zzzzqqqxx 0, both 0
-same  crossref         DROPS A WORD | rows in message.items: penguin 5, zzzzqqqxx 0, both 5
-same  openalex         WANTS BOTH | rows in results: penguin 5, zzzzqqqxx 0, both 0
-same  datacite         WANTS BOTH | rows in data: penguin 5, zzzzqqqxx 0, both 0
-same  zenodo           DROPS A WORD | rows in hits.hits: penguin 5, zzzzqqqxx 0, both 5
-same  doaj             WANTS BOTH | rows in results: penguin 5, zzzzqqqxx 0, both 0
-same  internet archive WANTS BOTH | rows in response.docs: penguin 5, zzzzqqqxx 0, both 0
-same  wikidata         WANTS BOTH | rows in search: penguin 7, zzzzqqqxx 0, both 0
-same  open library     WANTS BOTH | rows in docs: penguin 5, zzzzqqqxx 0, both 0
-same  itunes           DROPS A WORD | rows in results: penguin 5, zzzzqqqxx 0, both 2
-same  openstreetmap    WANTS BOTH | rows in the list: lisbon 5, zzzzqqqxx 0, both 0
-same  gbif             WANTS BOTH | rows in results: penguin 5, zzzzqqqxx 0, both 0
+same  github           WANTS BOTH | rows for inkscape, zzzzqqqxx, both: items 5, 0, 0
+same  npm              DROPS A WORD | rows for leftpad, zzzzqqqxx, both: objects 5, 0, 5
+same  crates.io        WANTS BOTH | rows for serde, zzzzqqqxx, both: crates 5, 0, 0
+same  rubygems         WANTS BOTH | rows for rails, zzzzqqqxx, both: the list 30, 0, 0
+same  packagist        WANTS BOTH | rows for monolog, zzzzqqqxx, both: results 5, 0, 0
+same  docker hub       DROPS A WORD | rows for nginx, zzzzqqqxx, both: results 5, 0, 5
+same  hugging face     WANTS BOTH | rows for bert, zzzzqqqxx, both: the list 5, 0, 0
+same  mcp registry     WANTS BOTH | rows for github, zzzzqqqxx, both: servers 5, 0, 0
+same  stack exchange   WANTS BOTH | rows for pandas, zzzzqqqxx, both: items 5, 0, 0
+same  hacker news      WANTS BOTH | rows for penguin, zzzzqqqxx, both: hits 5, 0, 0
+same  pubmed           SAYS SO | rows for penguin, zzzzqqqxx, both: esearchresult.idlist 20, 0, 20; esearchresult.translationset 1, 0, 1 | \"penguins\"[All Fields]","errorlist":{"phrasesnotfound":["zzzzqqqxx"],"fieldsnotfou
+same  europe pmc       WANTS BOTH | rows for penguin, zzzzqqqxx, both: resultList.result 5, 0, 0
+same  crossref         DROPS A WORD | rows for penguin, zzzzqqqxx, both: message.items 5, 0, 5
+same  openalex         WANTS BOTH | rows for penguin, zzzzqqqxx, both: results 5, 0, 0
+same  datacite         WANTS BOTH | rows for penguin, zzzzqqqxx, both: data 5, 0, 0
+same  zenodo           DROPS A WORD | rows for penguin, zzzzqqqxx, both: hits.hits 5, 0, 5
+same  doaj             WANTS BOTH | rows for penguin, zzzzqqqxx, both: results 5, 0, 0
+same  internet archive WANTS BOTH | rows for penguin, zzzzqqqxx, both: response.docs 5, 0, 0
+same  wikidata         WANTS BOTH | rows for penguin, zzzzqqqxx, both: search 7, 0, 0
+same  open library     WANTS BOTH | rows for penguin, zzzzqqqxx, both: docs 5, 0, 0
+same  itunes           DROPS A WORD | rows for penguin, zzzzqqqxx, both: results 5, 0, 2
+same  openstreetmap    WANTS BOTH | rows for lisbon, zzzzqqqxx, both: the list 5, 0, 0
+same  gbif             WANTS BOTH | rows for penguin, zzzzqqqxx, both: results 5, 0, 0
 23 of 23

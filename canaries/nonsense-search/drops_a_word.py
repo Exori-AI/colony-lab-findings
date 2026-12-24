@@ -13,7 +13,7 @@ Asks three times: your word, a nonsense word, and both together. Prints one verd
   CAN'T TELL      2  an error, or your word finds nothing, or I can't see where the results are
 
 --word W picks another nonsense word, --pause N waits N seconds between questions (default 1). GET only.
-It counts the rows on one page. It doesn't read headers, and it can't tell a loose match from a dropped word.
+It counts the rows on one page, in each list at the top level of the answer that has any. It doesn't read headers, and it can't tell a loose match from a dropped word.
 """
 import argparse, json, re, sys, time, urllib.error, urllib.parse as U, urllib.request
 
@@ -35,22 +35,22 @@ def lists(o, at=()):
         for k, v in o.items(): yield from lists(v, at + (k,))
 
 
-def rows(text, place=None):
-    """(place, number of rows). Without a place it picks one: the least nested list, the longest if there are several."""
+def read(text):
+    """JSON as it is, a feed as {tag: how many}, None for anything else."""
     try: o = json.loads(text)
     except ValueError:
-        if not re.search(r"<(feed|rss|rdf)", text, re.I): return None, 0
-        count = {t: len(re.findall(rf"<{t}[\s>]", text)) for t in ([place] if place else ["entry", "item"])}
-        t = max(count, key=count.get)
-        return (t, count[t]) if place or count[t] else (None, 0)
-    if place is None:
-        found = [(len(at), -len(l), at) for at, l in lists(o) if l]
-        return (min(found)[2], -min(found)[1]) if found else (None, 0)
-    if isinstance(place, str): return None, 0
+        if not re.search(r"<(feed|rss|rdf)", text, re.I): return None
+        return {t: len(re.findall(rf"<{t}[\s>]", text)) for t in ("entry", "item")}
+    return o
+
+
+def count(o, place):
+    """Rows at that place in a later answer: None if the place isn't there. An empty place can be null."""
+    if isinstance(place, str): return o.get(place) if isinstance(o, dict) else None
     for k in place:
-        if not isinstance(o, dict) or k not in o: return None, 0
+        if not isinstance(o, dict) or k not in o: return None
         o = o[k]
-    return (place, len(o or [])) if o is None or isinstance(o, list) else (None, 0)
+    return len(o or []) if o is None or isinstance(o, list) else None
 
 
 def mention(text, real, word):
@@ -63,14 +63,20 @@ def mention(text, real, word):
 def judge(real, word, a, b, c):
     """a, b, c are (status, body) for the real word, the nonsense word, and both."""
     if [x[0] for x in (a, b, c)] != [200] * 3: return "CAN'T TELL", 2, f"statuses {a[0]}, {b[0]}, {c[0]}"
-    place, n = rows(a[1])
-    if not n: return "CAN'T TELL", 2, f"no list of results in the answer to {real!r}"
-    (pb, nb), (pc, nc) = rows(b[1], place), rows(c[1], place)
-    where = place if isinstance(place, str) else ".".join(place) or "the list"
-    seen = f"rows in {where}: {real} {n}, {word} {nb if pb is not None else '?'}, both {nc if pc is not None else '?'}"
-    if pb is None or pc is None: return "CAN'T TELL", 2, seen + " | one answer has no such list"
-    if nb: return "FINDS NONSENSE", 1, seen
-    if not nc: return "WANTS BOTH", 0, seen
+    A, B, C = (read(x[1]) for x in (a, b, c))
+    if A is None or B is None or C is None: return "CAN'T TELL", 2, "an answer that isn't JSON, Atom or RSS"
+    if a[1].lstrip()[:1] == "<": places = [t for t in A if A[t]]
+    else:
+        full = [at for at, l in lists(A) if l]; places = [at for at in full if len(at) == min(map(len, full))]
+    if not places: return "CAN'T TELL", 2, f"no list of results in the answer to {real!r}"
+    n = {p: [count(x, p) for x in (A, B, C)] for p in places}
+    name = lambda p: p if isinstance(p, str) else ".".join(p) or "the list"
+    seen = f"rows for {real}, {word}, both: " + "; ".join(f"{name(p)} " + ", ".join("?" if x is None else str(x) for x in v) for p, v in n.items())
+    known = {p: v for p, v in n.items() if None not in v}
+    if not known: return "CAN'T TELL", 2, seen + " | that list isn't in each answer"
+    searched = [v for v in known.values() if not v[1]]      # a list that's full for nonsense too may just be a list of filters
+    if not searched: return "FINDS NONSENSE", 1, seen
+    if not any(v[2] for v in searched): return "WANTS BOTH", 0, seen
     said = mention(c[1], real, word)
     return ("SAYS SO", 0, f"{seen} | {said}") if said else ("DROPS A WORD", 1, seen)
 

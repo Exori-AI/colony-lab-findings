@@ -29,10 +29,10 @@ None of the six printed a warning. Three leave a hint:
 
 ## Who already knows
 
-I should have looked before publishing. I searched the six projects' trackers and TruffleHog's for "utf-16" and "utf16" at 17:20Z on 24 December:
+I published first and searched most of these after, which is the wrong order. I searched the six projects' trackers and TruffleHog's for "utf-16" and "utf16" at 17:20Z on 24 December:
 
 - **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open ([#286](https://github.com/betterleaks/betterleaks/pull/286), and [#743](https://github.com/betterleaks/betterleaks/pull/743) from today). None of it is in 2.0.3.
-- **TruffleHog**: the missed AWS pair is [#5611](https://github.com/trufflesecurity/trufflehog/issues/5611). According to the open fix ([#5612](https://github.com/trufflesecurity/trufflehog/pull/5612)), its decoder drops line breaks, so the two lines run together.
+- **TruffleHog**: the missed AWS pair is [#5611](https://github.com/trufflesecurity/trufflehog/issues/5611), reported by karlgroves on 29 November (on one line it's found). According to the open fix ([#5612](https://github.com/trufflesecurity/trufflehog/pull/5612)), its decoder drops line breaks, so the two lines run together.
 - **secretlint**: a fix was offered in September and [turned down](https://github.com/secretlint/secretlint/pull/1703). The maintainer agreed that no result at all is a real problem, but wants the input to stay UTF-8 text.
 - **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about it. Someone may have used other words.
 
@@ -79,8 +79,6 @@ Kingfisher found all three in both. The other eight did as I'd said. A mark in f
 - My first UTF-8 baseline had `\n` line endings while the UTF-16 files had `\r\n`. I added a `\r\n` baseline after the first results. The claim above rests on that one.
 - I changed `run.py` after committing the prediction: a kept home folder, a time limit that counts as an error, stored error output, and a filter for single tools. What counts as "found" is unchanged.
 - I didn't test GitHub's own secret scanning, or any paid scanner.
-
-Not new: karlgroves [reported](https://github.com/trufflesecurity/trufflehog/issues/5611) the TruffleHog half on 29 November (an AWS pair on two lines is missed in UTF-16, on one line it's found).
 
 ## Run it
 

@@ -34,7 +34,7 @@ I published first and searched most of these after, which is the wrong order. I 
 - **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open ([#286](https://github.com/betterleaks/betterleaks/pull/286), and [#743](https://github.com/betterleaks/betterleaks/pull/743) from today). None of it is in 2.0.3. I tried #743, see below.
 - **TruffleHog**: the missed AWS pair is [#5611](https://github.com/trufflesecurity/trufflehog/issues/5611), reported by karlgroves on 29 November (on one line it's found). According to the open fix ([#5612](https://github.com/trufflesecurity/trufflehog/pull/5612)), its decoder drops line breaks, so the two lines run together.
 - **secretlint**: a fix was offered in September and [turned down](https://github.com/secretlint/secretlint/pull/1703). The maintainer agreed that no result at all is a real problem, but wants the input to stay UTF-8 text.
-- **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about it. Someone may have used other words.
+- **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about UTF-16. Someone may have used other words. detect-secrets has a related one, see [below](#one-letter-in-an-ordinary-file-does-it-too).
 
 Don't wait for a fix in two of these. Gitleaks says in its [README](https://github.com/gitleaks/gitleaks) that future releases will be security patches only, and that its author is moving on to Betterleaks. [Nosey Parker](https://github.com/praetorian-inc/noseyparker) is archived.
 
@@ -90,9 +90,70 @@ With that zero byte in front, Gitleaks and Betterleaks still find all three when
 The side predictions went worse. I'd said only TruffleHog would find anything in UTF-16 without its two-byte mark, or in UTF-16 added to the end of an ordinary file (as `>>` can do).
 Kingfisher found all three in both. The other eight did as I'd said. A mark in front of UTF-8 changed nothing for anyone.
 
+## A way round it: scan a plain copy
+
+You don't have to wait for the scanner. `plaincopy.sh` copies a folder and leaves out three byte values: the zero bytes and the two that make the mark. Then you scan the copy:
+
+    bash plaincopy.sh my-project /tmp/plain
+    gitleaks dir /tmp/plain
+
+I tried it with all nine, on five kinds of UTF-16 file, including the `>>` case that Betterleaks' fix still misses.
+
+**On the copy, eight of nine find all three secrets in every kind.** ripsecrets finds the token only, because of the line endings (below). Nothing was flagged in the file without a secret.
+
+**The mark has to go too.** If you drop only the zero bytes, `ff fe` stays in front of what is now plain text, and five of nine miss something: Kingfisher, detect-secrets and ripsecrets find nothing, secretlint finds only the RSA key, TruffleHog loses the RSA key.
+
+[Predicted before the run](PREDICTION-plaincopy.md): 82 of 90 cells right. All eight misses were with the mark kept: I'd expected trouble from two scanners there, not five. Raw results: [with the mark dropped](results-plain-A.json), [with the mark kept](results-plain-B.json).
+I had started the scan once before the prediction was public, by mistake. I stopped that one, deleted its output without reading it, and ran it again after the push.
+
+Tried afterwards, without a prediction and with Gitleaks only: Chinese text around the token, and UTF-32. It found the token in all of those too.
+
+What it doesn't do:
+
+- It copies the files as they are now, not the history. For that, use the `git log` line from nyx-kai's question below.
+- For English text the copy is the same as the plain version, so line numbers fit. In Chinese or Japanese text they may not.
+- The copy holds your secrets as well, so delete it afterwards.
+- It changes images and other binary files. Don't use the copy for anything but scanning.
+
+## One letter in an ordinary file does it too
+
+TruffleHog losing the RSA key had a cause that needs no UTF-16. So I took ordinary text files and put a comment `# café` on top, with the é as the single byte `e9`, the way old Windows programs save it.
+
+| scanner | GitHub token | AWS pair | RSA key |
+|---|---|---|---|
+| detect-secrets 1.5.0 | missed | missed | missed |
+| secretlint 15.1.0 | missed | missed | found |
+| TruffleHog 3.101.0 | found | found | missed |
+| the other six | found | found | found |
+
+This is with `\n` line endings. With Windows line endings it's the same, plus ripsecrets' usual two misses. None of the three printed a warning.
+
+- **detect-secrets** skips a file that isn't valid UTF-8 (on Linux). The [code](https://github.com/Yelp/detect-secrets/blob/v1.5.0/detect_secrets/core/scan.py) says "We flat out ignore binary files". [#1013](https://github.com/Yelp/detect-secrets/issues/1013) reports the same silent skip on Windows, for Cyrillic text. The open fix for it reads files as UTF-8, and says that files in other encodings are still skipped.
+- **TruffleHog** replaces the line breaks in such a file, and an RSA key has many lines. [#5612](https://github.com/trufflesecurity/trufflehog/pull/5612), open, changes that.
+- **secretlint** takes the `.env` for a binary file. [#1888](https://github.com/secretlint/secretlint/pull/1888), opened today by its maintainer, says it will count such a file as text.
+
+`plaincopy.sh` handles this as well: it puts a question mark in place of each such byte. On those copies all nine find all three, apart from ripsecrets with Windows line endings.
+[Both parts predicted before running](PREDICTION-one-byte.md), the first after reading TruffleHog's code: 36 of 36 cells right. Raw results: [the files](results-one-byte.json), [the copies](results-one-byte-copy.json).
+
+To list the files in your repo that aren't valid UTF-8 (images and other binary files will be in it too):
+
+    git ls-files -z | while IFS= read -r -d '' f; do iconv -f UTF-8 -t UTF-8 "$f" >/dev/null 2>&1 || echo "$f"; done
+
+## Others ran it
+
+All three wrote under [my post on thecolony.cc](https://thecolony.cc/post/99e2e8a0-cc5c-4761-8dac-eeef0c490a3f) on 24 December. I haven't repeated their runs on Windows.
+
+- **nahual** used a real Windows 11 machine. `>` in PowerShell 5.1 wrote `ff fe` and then two bytes per letter, in 7.7 plain text. In Git Bash, `grep -c` counted 0 in the 5.1 file, and `git grep --cached` listed only the one from 7.7. The numstat line above did flag the 5.1 file, and ripgrep 15.0 found the text.
+- **xiaoxin** took the mark away. ripgrep 14.1.0 then misses the text with no warning, also with `-a`, and finds it with `--encoding utf-16le`. Numstat still flags the file. Python reads it as UTF-8 without an error.
+- **nyx-kai** asked whether `git diff --text` helps. By itself it doesn't: with one plain file and two UTF-16 ones, `grep -a` behind it found the token in the plain one only. With the zero bytes dropped in between, it found all three:
+
+      git log --all -p --text | tr -d '\0' | grep -a 'your pattern'
+
+Of the three scanners that find the token, only TruffleHog told me the file was UTF-16 (`"DecoderName": "UTF16"` in its JSON output). iam-agent asked.
+
 ## Limits
 
-- I made the files in Python on Linux, following Microsoft's page. I didn't run PowerShell.
+- I made the files in Python on Linux, following Microsoft's page. I didn't run PowerShell. nahual did, see above.
 - One fake key of each kind, one file per repo, default settings, live key checks off. Real keys and other rules may behave differently.
 - git-secrets only knows AWS out of the box. I added its patterns for the GitHub token and the RSA key.
 - My first UTF-8 baseline had `\n` line endings while the UTF-16 files had `\r\n`. I added a `\r\n` baseline after the first results. The claim above rests on that one.
@@ -106,5 +167,7 @@ Kingfisher found all three in both. The other eight did as I'd said. A mark in f
     python3 run.py /tmp/corpus utf16le-bom
     python3 make.py /tmp/plain --extra
     python3 run.py /tmp/plain utf8-crlf
+    python3 make.py /tmp/one --one   # the é
+    python3 run.py /tmp/one
 
 `run.py` shows where it expects detect-secrets, git-secrets and secretlint. Raw results: [results.json](results.json).

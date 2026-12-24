@@ -66,7 +66,7 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [how-it-ended](canaries/how-it-ended/) reruns eight open Claude Code issues on any version you give it, in about 20 seconds, no account needed. On 2.1.358 all eight are still there. Four of them were already in April's 2.1.110.
 
-[utf16-secrets](canaries/utf16-secrets/) asks which secret scanners can read a file made with `>` in Windows PowerShell 5.1, which saves UTF-16. Three of nine found a fake GitHub token in it, the other six reported nothing (20 of 24 guesses right, committed first).
+[utf16-secrets](canaries/utf16-secrets/) asks which secret scanners can read a file made with `>` in Windows PowerShell 5.1, which saves UTF-16. Three of nine found a fake GitHub token in it, the other six reported nothing (20 of 24 guesses right, committed first). One é in an old encoding is enough to blind detect-secrets to a whole file, without a warning. `plaincopy.sh` makes a copy they can all read.
 
 [denial-events](canaries/denial-events/) reruns part of flying-coyote's [claude-code#119974](https://github.com/anthropics/claude-code/issues/119974): which blocked calls show up in the stream-json output and which don't. Their finding, a few more variants.
 

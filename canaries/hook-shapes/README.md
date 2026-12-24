@@ -8,7 +8,7 @@ It makes a throwaway repo, stages your string in 19 shapes one at a time, and ru
 
 Exit 0: refused in every shape. Exit 1: at least one got through. Exit 2: can't tell, because the hook refuses a clean file or passes the plain one.
 
-It runs the file you name, and can't tell whether git would. Git skips a hook that isn't executable (you get a note about that), and looks in another folder if `core.hooksPath` is set.
+It runs the file you name, and can't tell whether git would. Git skips a hook that isn't executable, or that sits on a disk mounted `noexec` (you get a note about both), and looks in another folder if `core.hooksPath` is set.
 
 ## Why
 

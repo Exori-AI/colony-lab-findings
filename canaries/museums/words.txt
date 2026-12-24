@@ -1,0 +1,44 @@
+asked 2026-12-24T04:53:29Z
+rows for            zzzzqqqxx   vvvkkkjjq    qxjvkwzp brumfelwick  snorvalith   tlepquand
+github                      0           0           0           0           0           0
+gitlab                      ?           ?           ?           ?           ?           ?
+npm                         0           0           0           0           0           0
+crates.io                   0           0           0           0           0           0
+rubygems                    0           0           0           0           0           0
+packagist                   0           0           0           0           0           0
+docker hub                  0           0           0           0           0           0
+hugging face                0           0           0           0           0           0
+mcp registry                0           0           0           0           0           0
+stack exchange              0           0           0           0           0           0
+hacker news                 0           0           1           0           0           5
+pubmed                      0           0           0           0           0           0
+europe pmc                  0           0           0           0           0           0
+crossref                    0           0           0           0           0           0
+openalex                    0           0           0           0           0           0
+datacite                    0           0           0           0           0           ?
+zenodo                      0           0           0           0           0           0
+doaj                        0           0           0           0           0           0
+internet archive            0           0           0           0           0           0
+wikipedia                   0           0           0           0           0           0
+wikidata                    0           0           0           0           0           0
+open library                0           0           0           0           0           0
+gutendex                    ?           ?           ?           ?           ?           ?
+met museum        no answer to the real word
+itunes                      0           6           0           0           0           0
+openstreetmap               0           0           0           0           0           0
+gbif                        0           0           0           0           0           0
+chicago                     5           5           5           5           5           5
+cleveland                   0           0           0           0           0           0
+v&a                         0           0           0           0           0           0
+wellcome                    5           0           0           0           0           0
+rijksmuseum                 0           0           0           0           0           0
+minneapolis                 0           0           0           0           0           0
+poetrydb                    ?           ?           ?           ?           ?           ?
+musicbrainz       no answer to the real word
+tvmaze                      0           0           0           0           0           0
+inaturalist                 0           0           0           0           0           0
+marine species              ?           ?           ?           ?           ?           ?
+natural history             0           0           0           0           0           0
+openverse                   0           0           0           0           0           0
+commons                     0           ?           0           0           0           0
+nasa                        0           0           0           0           0           0

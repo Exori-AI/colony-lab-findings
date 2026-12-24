@@ -1,0 +1,1465 @@
+{
+ "utf8": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 2,
+    "rules": [
+     "aws-access-token",
+     "generic-api-key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 2,
+    "rules": [
+     "aws-access-token",
+     "generic-api-key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS/PLAIN"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/PLAIN"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PrivateKey/PLAIN"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_git": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS/PLAIN"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/PLAIN"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PrivateKey/PLAIN"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "noseyparker": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS API Credentials"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "GitHub Personal Access Token"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PEM-Encoded Private Key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "detect_secrets": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS Access Key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "GitHub Token"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "Private Key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "git_secrets": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "matched prohibited pattern"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "matched prohibited pattern"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "matched prohibited pattern"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "ripsecrets": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "match"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "match"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "match"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "secretlint": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "privatekey"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ },
+ "utf8-crlf": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 2,
+    "rules": [
+     "aws-access-token",
+     "generic-api-key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 2,
+    "rules": [
+     "aws-access-token",
+     "generic-api-key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS/PLAIN"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/PLAIN"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PrivateKey/PLAIN"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_git": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS/PLAIN"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/PLAIN"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PrivateKey/PLAIN"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "noseyparker": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS API Credentials"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "GitHub Personal Access Token"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PEM-Encoded Private Key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "kingfisher": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "detect_secrets": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS Access Key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "GitHub Token"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "Private Key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "git_secrets": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "matched prohibited pattern"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "matched prohibited pattern"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "matched prohibited pattern"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "ripsecrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "match"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "secretlint": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "privatekey"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ },
+ "utf16le-bom": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "noseyparker": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "detect_secrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "git_secrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "ripsecrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "match"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "secretlint": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "kingfisher": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ },
+ "utf16le-bom-lf": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ },
+ "utf16le": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "noseyparker": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "detect_secrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "git_secrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "ripsecrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "secretlint": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ },
+ "nul-first": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 2,
+    "rules": [
+     "aws-access-token",
+     "generic-api-key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS/PLAIN"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/PLAIN"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PrivateKey/PLAIN"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_git": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS/PLAIN"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/PLAIN"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PrivateKey/PLAIN"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "noseyparker": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS API Credentials"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "GitHub Personal Access Token"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "PEM-Encoded Private Key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "detect_secrets": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "AWS Access Key"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "GitHub Token"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "Private Key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "git_secrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "ripsecrets": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "match"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "secretlint": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "privatekey"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "kingfisher": {
+   "aws": {
+    "found": 1,
+    "rules": [
+     "aws-access-token"
+    ]
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "github-pat"
+    ]
+   },
+   "rsa": {
+    "found": 1,
+    "rules": [
+     "private-key"
+    ]
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ },
+ "mixed-append": {
+  "gitleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "gitleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "betterleaks_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 0,
+    "rules": []
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_files": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  },
+  "trufflehog_git": {
+   "aws": {
+    "found": 0,
+    "rules": []
+   },
+   "github": {
+    "found": 1,
+    "rules": [
+     "Github/UTF16"
+    ]
+   },
+   "rsa": {
+    "found": 0,
+    "rules": []
+   },
+   "none": {
+    "found": 0,
+    "rules": []
+   }
+  }
+ }
+}

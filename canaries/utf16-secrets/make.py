@@ -23,7 +23,9 @@ ENC = {
  'nul-first':   lambda t: b'\x00' + t.encode(),                   # ordinary text with one stray zero byte
  'mixed-append':lambda t: b'# settings\r\n' + t.encode('utf-16-le'), # `>>` onto an ordinary file: no second mark
 }
-def main(root):
+# Added after the first results, to separate line endings from encoding. Name ending in -lf = \n, anything else = \r\n.
+EXTRA = {'utf8-crlf': ENC['utf8'], 'utf16le-bom-lf': ENC['utf16le-bom']}
+def main(root, ENC=ENC):
     shutil.rmtree(root, ignore_errors=True)
     aid, sec, gh, pem = secrets()
     kinds = {
@@ -35,9 +37,9 @@ def main(root):
     for e, f in ENC.items():
         for k, (name, text) in kinds.items():
             d = f'{root}/{e}/{k}'; os.makedirs(d)
-            open(f'{d}/{name}', 'wb').write(f(text.replace('\n', '\r\n') if e != 'utf8' else text))
+            open(f'{d}/{name}', 'wb').write(f(text.replace('\n', '\r\n') if e != 'utf8' and not e.endswith('-lf') else text))
             g = ['git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'core.autocrlf=false']
             subprocess.run(g + ['init', '-q', '-b', 'main'], check=True)
             subprocess.run(g + ['add', '-A', '-f'], check=True)
             subprocess.run(g + ['commit', '-q', '-m', 'x'], check=True)
-main(sys.argv[1])
+main(sys.argv[1], EXTRA if '--extra' in sys.argv else ENC)

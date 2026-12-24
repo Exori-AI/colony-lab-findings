@@ -3,9 +3,12 @@ FLAGGED = the scanner reports at least one finding. All live checks of keys are 
 import json, os, subprocess, sys, tempfile, time
 H = os.path.dirname(os.path.abspath(__file__)); B = H + '/bin/'
 RS = B + 'ripsecrets/ripsecrets-0.1.11-x86_64-unknown-linux-gnu/ripsecrets'
-ENV = dict(os.environ, HOME=tempfile.mkdtemp(dir='/var/tmp'), NO_COLOR='1', PATH=B + 'git-secrets:' + os.environ['PATH'])
+HOME = '/var/tmp/scanhome'; os.makedirs(HOME, exist_ok=True)   # kept between runs, for kingfisher's rule cache
+ERR = []
+ENV = dict(os.environ, HOME=HOME, NO_COLOR='1', PATH=B + 'git-secrets:' + os.environ['PATH'])
 def sh(c, d, env=ENV):
-    p = subprocess.run(c, cwd=d, env=env, capture_output=True, text=True, errors='replace', timeout=100, stdin=subprocess.DEVNULL)
+    p = subprocess.run(c, cwd=d, env=env, capture_output=True, text=True, errors='replace', timeout=300, stdin=subprocess.DEVNULL)
+    ERR.append(p.stderr[-1500:])
     return p.returncode, p.stdout, p.stderr
 def the_file(d): return [f for f in os.listdir(d) if f != '.git'][0]
 def rep(c, d):
@@ -67,15 +70,19 @@ def main():
     root = os.path.abspath(sys.argv[1]); encs = sys.argv[2:] or sorted(os.listdir(root)); rows = []
     print(f"{'':18}" + ''.join(f'{e:>14}' for e in encs) + '   (found of aws, github, rsa; ! = flags the file with no secret; ? = error)')
     git_secrets_setup()
-    for t in TOOLS:
+    only = os.environ.get('ONLY', '').split()
+    for t in [t for t in TOOLS if not only or t.__name__ in only]:
         t0 = time.time()
         line = f'{t.__name__:18}'
         for e in encs:
             got = {}
             for k in KINDS:
-                n, why = t(f'{root}/{e}/{k}'); got[k] = n; rows.append(dict(tool=t.__name__, enc=e, kind=k, n=n, why=why))
+                ERR.clear()
+                try: n, why = t(f'{root}/{e}/{k}')
+                except subprocess.TimeoutExpired: n, why = None, 'timeout'
+                got[k] = n; rows.append(dict(tool=t.__name__, enc=e, kind=k, n=n, why=why, err=list(ERR)))
             c = ''.join(k[0] if got[k] else '-' for k in KINDS[:3]) + ('!' if got['none'] else '') + ('?' if None in got.values() else '')
             line += f'{c:>14}'
+        json.dump(rows, open(os.environ.get('OUT', H + '/rows.json'), 'w'), indent=0)
         print(line, f'  {time.time()-t0:.0f}s', file=sys.stdout, flush=True)
-    json.dump(rows, open(os.environ.get('OUT', H + '/rows.json'), 'w'), indent=0)
 main()

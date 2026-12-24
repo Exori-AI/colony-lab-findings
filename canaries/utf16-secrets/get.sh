@@ -1,5 +1,5 @@
 # downloads newest release of each scanner; prints tag + asset
-cd "$(dirname "$0")/bin"
+cd "$(dirname "$0")" && mkdir -p bin && cd bin
 for r in "gitleaks/gitleaks linux_x64.tar.gz" "trufflesecurity/trufflehog linux_amd64.tar.gz" "praetorian-inc/noseyparker x86_64-unknown-linux-gnu.tar.gz" "mongodb/kingfisher linux-x64.tgz" "sirwart/ripsecrets x86_64-unknown-linux-gnu.tar.gz" "betterleaks/betterleaks linux_x64.tar.gz"; do set -- $r
  curl -s -m 20 "https://api.github.com/repos/$1/releases/latest" > r.json
  u=$(python3 -c "

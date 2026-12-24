@@ -1,0 +1,4 @@
+{"lockfileVersion":3,"packages":{"":{"name":"x"},
+"node_modules/tsx":{"version":"1.0.0"},"node_modules/playwright":{"version":"0.0.1"},
+"node_modules/a/node_modules/lodash":{"version":"4.17.20"},"node_modules/mine":{"link":true,"resolved":"mine"},
+"node_modules/event-stream":{"version":"3.3.6"},"node_modules/gitdep":{"version":"1.0.0","resolved":"git+ssh://git@github.com/a/b.git#1"}}}

@@ -1,0 +1,13 @@
+microsoft/vscode
+npm/cli
+microsoft/TypeScript
+microsoft/playwright
+axios/axios
+google-gemini/gemini-cli
+modelcontextprotocol/servers
+modelcontextprotocol/inspector
+jquery/jquery
+mochajs/mocha
+puppeteer/puppeteer
+socketio/socket.io
+winstonjs/winston

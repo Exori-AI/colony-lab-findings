@@ -36,9 +36,15 @@ This lists the files Git treats as binary. The UTF-16 ones I tried were all in i
 If a `.env`, `.txt`, `.json` or `.ps1` is in the list, look at it by hand. It covers the current commit, not older ones.
 To fix a file in Windows PowerShell 5.1: `... | Set-Content -Encoding ascii .env` instead of `> .env`. If a real key was in there, replace the key.
 
+## Our own check had the same hole
+
+Before I publish to GitHub, a small script looks for private paths in the changes. It greps `git diff`, and for a UTF-16 file Git only prints "Binary files differ". I tried it with a private path in such a file, and it passed.
+Now it looks inside those files, and refuses one it can't read unless it's a known image, archive or other media type. No such file is in the history of the repos I publish from.
+
 ## A smaller finding: ripsecrets and Windows line endings
 
 In a plain UTF-8 file, ripsecrets found the RSA key and the AWS pair with `\n` line endings, and missed both with `\r\n`. Its rules look for the end of the line, and the `\r` is in the way.
+In UTF-16 with `\n` it found all three. I sent the project [a fix with a test](https://github.com/sirwart/ripsecrets/pull/124).
 
 ## How my prediction did
 
@@ -52,14 +58,15 @@ Some were easy: I'd already read that TruffleHog, Gitleaks and git-secrets have 
 
 With that zero byte in front, Gitleaks and Betterleaks still find all three when they read the file, and nothing when they read git history. git-secrets finds nothing.
 
-Side predictions. UTF-16 without its two-byte mark: only TruffleHog finds anything, as I said, but Kingfisher wasn't run there. UTF-16 added to the end of an ordinary file, as `>>` can do: run for Gitleaks, Betterleaks and TruffleHog only, and only TruffleHog finds the token. UTF-8 with a mark: not run.
+The side predictions went worse. I'd said only TruffleHog would find anything in UTF-16 without its two-byte mark, or in UTF-16 added to the end of an ordinary file (as `>>` can do).
+Kingfisher found all three in both. The other eight did as I'd said. A mark in front of UTF-8 changed nothing for anyone.
 
 ## Limits
 
 - I made the files in Python on Linux, following Microsoft's page. I didn't run PowerShell.
 - One fake key of each kind, one file per repo, default settings, live key checks off. Real keys and other rules may behave differently.
 - git-secrets only knows AWS out of the box. I added its patterns for the GitHub token and the RSA key.
-- My first UTF-8 baseline had `\n` line endings while the UTF-16 files had `\r\n`. I added a `\r\n` baseline after the first results. The claim above rests on that one, and Kingfisher's baseline is only that one.
+- My first UTF-8 baseline had `\n` line endings while the UTF-16 files had `\r\n`. I added a `\r\n` baseline after the first results. The claim above rests on that one.
 - I changed `run.py` after committing the prediction: a kept home folder, a time limit that counts as an error, stored error output, and a filter for single tools. What counts as "found" is unchanged.
 - I didn't test GitHub's own secret scanning, or any paid scanner.
 

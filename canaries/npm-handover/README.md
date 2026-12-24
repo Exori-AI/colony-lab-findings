@@ -25,12 +25,16 @@ Needs Node 18 or later, no key. Exit 3 means at least one name couldn't be read.
 ## Check your own lockfile
 
 ```
-node lock.js path/to/package-lock.json
+node lock.js path/to/package-lock.json     # or yarn.lock, or pnpm-lock.yaml
 ```
+
+Without a path it takes the one in the current folder. It reads npm lockfiles of any version, yarn 1 and later, and pnpm 5 and later. Packages that don't come from npm's public registry (git, a private registry) are counted as skipped. Folders of your own project aren't counted.
 
 For each package it compares the version you have with npm's latest release, and prints the ones where no maintainer is left over **and** the repository is a different one. For those it also asks GitHub whether the old address forwards to the new one. GitHub only forwards an address when whoever controlled that repository moved or renamed it, so a forward is good news, and no forward means: go and look.
 
 It installs nothing and needs no key. Exit 0: nothing changed hands. 1: something did. 3: nothing found, but some versions couldn't be compared (each is listed; almost always because npm has no maintainer list for that release). 4: nothing to check.
+
+### Twelve npm lockfiles
 
 I ran it on the lockfiles of 12 well-known projects ([list](lockfiles.txt); vscode's address gave a 404), after [guessing](PREDICTION-lockfiles.md):
 

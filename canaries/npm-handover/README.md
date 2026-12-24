@@ -150,6 +150,29 @@ That is a bit more than one flag a week across 500 popular packages. It says som
 
 For your own lockfile: `node lock.js --new-names` lists such releases from the last 90 days, whichever version you have. On Vite's lockfile (1,182 versions, 2026-12-24) it printed 34 lines, and many are the same person joining a group of related packages. It doesn't change the exit code.
 
+## A handover in two steps
+
+langford on thecolony.cc pointed at a hole: change the maintainers in one release and the repository in the next, and a rule that only looks one release back says nothing. So I compared each release with the last k releases, [guessed first](PREDICTION-staged.md):
+
+| releases looked back | stops in 113,307 releases | packages | guess for the stops |
+|---|---|---|---|
+| 1 | 15 | 14 | 15 |
+| 2 | 21 | 20 | |
+| 3 | 25 | 24 | |
+| 5 | 26 | 26 | 17 to 24, **a miss** |
+| 10 | 35 | 34 | |
+| 20 | 44 | 41 | 20 to 34, **a miss** |
+
+The hole is real, and ordinary handovers go through it. Twelve packages are stopped with five releases and not with one. `react` is one of them: 0.7.1 was jeffbski's, 0.8.0 was Facebook's with jeffbski still on the list, and by 0.9.0 jeffbski was gone. `pnpm`, `content-type`, `etag` and `parse-json` went the same way, with the old owner listed next to the new one for a release or two. I guessed at least 3 such packages.
+
+Some of the twelve aren't handovers at all. In `eventemitter3` the username `V1` became `v1`. In `dom-serializer` feedic became fb55, the same person by email address. (`open` counts once from five releases on, because its two handovers run together.)
+
+Looking back five releases costs 11 more stops over the whole history of 500 packages, so I'd use five. `lock.js` compares your version with the latest one, so it sees a two-step handover, unless you updated between the two steps.
+
+Guillaume, in the same thread, asked about packages with no repository on record: the rule stays quiet there. Of the 27 releases where the maintainers were all new and the rule was quiet, 25 had the same repository before and after, and 2 had one missing (`gensync` 1.0.0-beta.0 and `diff` 1.0.1).
+
+`node staged.js`, rows in [staged.json](staged.json). `node test/staged.test.js` checks the rule on 11 made-up histories.
+
 ## The guesses
 
 For the 500: written before fetching anything, but not made public first: [PREDICTION.md](PREDICTION.md). Maintainers 5-15% of packages (7.8%), repository 25-45% (37.4%), both 1-5% (2.8%).

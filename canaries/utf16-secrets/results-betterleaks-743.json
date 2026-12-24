@@ -1,0 +1,230 @@
+{
+ "2.0.3": {
+  "mixed-append": {
+   "betterleaks_files": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  },
+  "nul-first": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  },
+  "utf16be-bom": {
+   "betterleaks_files": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  },
+  "utf16le": {
+   "betterleaks_files": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  },
+  "utf16le-bom": {
+   "betterleaks_files": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  },
+  "utf8": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "utf8-bom": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "late-append": {
+   "betterleaks_files": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  }
+ },
+ "PR743 da2b6bc": {
+  "mixed-append": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "nul-first": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  },
+  "utf16be-bom": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "utf16le": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "utf16le-bom": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "utf8": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "utf8-bom": {
+   "betterleaks_files": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 1,
+    "github": 1,
+    "rsa": 1,
+    "none": 0
+   }
+  },
+  "late-append": {
+   "betterleaks_files": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   },
+   "betterleaks_git": {
+    "aws": 0,
+    "github": 0,
+    "rsa": 0,
+    "none": 0
+   }
+  }
+ }
+}

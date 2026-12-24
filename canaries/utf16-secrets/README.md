@@ -31,12 +31,26 @@ None of the six printed a warning. Three leave a hint:
 
 I published first and searched most of these after, which is the wrong order. I searched the six projects' trackers and TruffleHog's for "utf-16" and "utf16" at 17:20Z on 24 December:
 
-- **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open ([#286](https://github.com/betterleaks/betterleaks/pull/286), and [#743](https://github.com/betterleaks/betterleaks/pull/743) from today). None of it is in 2.0.3.
+- **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open ([#286](https://github.com/betterleaks/betterleaks/pull/286), and [#743](https://github.com/betterleaks/betterleaks/pull/743) from today). None of it is in 2.0.3. I tried #743, see below.
 - **TruffleHog**: the missed AWS pair is [#5611](https://github.com/trufflesecurity/trufflehog/issues/5611), reported by karlgroves on 29 November (on one line it's found). According to the open fix ([#5612](https://github.com/trufflesecurity/trufflehog/pull/5612)), its decoder drops line breaks, so the two lines run together.
 - **secretlint**: a fix was offered in September and [turned down](https://github.com/secretlint/secretlint/pull/1703). The maintainer agreed that no result at all is a real problem, but wants the input to stay UTF-8 text.
 - **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about it. Someone may have used other words.
 
 Don't wait for a fix in two of these. Gitleaks says in its [README](https://github.com/gitleaks/gitleaks) that future releases will be security patches only, and that its author is moving on to Betterleaks. [Nosey Parker](https://github.com/praetorian-inc/noseyparker) is archived.
+
+## Betterleaks' open fix works, with one gap
+
+I built [#743](https://github.com/betterleaks/betterleaks/pull/743) at `da2b6bc` and ran it on the same files:
+
+| file | 2.0.3, files | 2.0.3, git history | #743, files | #743, git history |
+|---|---|---|---|---|
+| UTF-16, four kinds | nothing | nothing | all three | all three |
+| UTF-8 with a zero byte in front | all three | nothing | all three | nothing |
+| 12,000 bytes of plain text, then the secret in UTF-16 | nothing | nothing | nothing | nothing |
+
+The four kinds are with a mark (both byte orders), without one, and added to the end of a short ordinary file.
+The last row is that same `>>` case on a longer file. The fix decides from the first 8,000 bytes, and there is nothing odd in them yet.
+Neither version flagged a file without a secret. I'd read the code first, and [all four predictions](PREDICTION.md) held.
 
 ## Check your own repo
 

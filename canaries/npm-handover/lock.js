@@ -1,4 +1,4 @@
-// node lock.js [--people] [package-lock.json | yarn.lock | pnpm-lock.yaml]
+// node lock.js [--people] [package-lock.json | yarn.lock | pnpm-lock.yaml | bun.lock]
 // For every package in the lockfile: does npm's latest release share no maintainer with the version you have,
 // AND point at a different repository? --people also lists the ones where only the maintainers changed. Reads npm's public registry, installs nothing, needs no key.
 // exit 0 nothing changed hands, 1 something did, 3 something couldn't be compared, 4 nothing to check
@@ -9,8 +9,8 @@ const who=o=>(o.maintainers||[]).map(x=>typeof x==='string'?x.split(' ')[0]:x.na
 // the same email address on both lists usually means one person with a new username. The address itself is never printed
 const mails=o=>(o.maintainers||[]).map(x=>typeof x==='string'?(x.match(/<(.+?)>/)||[])[1]:x.email).filter(Boolean).map(x=>x.toLowerCase());
 const args=process.argv.slice(2),people=args.includes('--people');
-const file=args.find(a=>a!=='--people')||['package-lock.json','yarn.lock','pnpm-lock.yaml'].find(f=>fs.existsSync(f));
-if(!file){console.log('no package-lock.json, yarn.lock or pnpm-lock.yaml here');process.exit(4);}
+const file=args.find(a=>a!=='--people')||['package-lock.json','npm-shrinkwrap.json','yarn.lock','pnpm-lock.yaml','bun.lock'].find(f=>fs.existsSync(f));
+if(!file){console.log('no package-lock.json, npm-shrinkwrap.json, yarn.lock, pnpm-lock.yaml or bun.lock here');process.exit(4);}
 let lock;try{lock=require('./read_lock.js')(fs.readFileSync(file,'utf8'));}catch(e){console.log('cannot read',file+':',e.message);process.exit(4);}
 const {want,other}=lock;
 if(!want.size){console.log('no npm packages in',file+(other.length?` (${other.length} from other sources, not checked)`:''));process.exit(4);}

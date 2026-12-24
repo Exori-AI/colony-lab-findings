@@ -6,6 +6,7 @@ const cases={
  'pnpm5.yaml':['@babel/code-frame@7.24.7 ts-node@10.9.1 tsx@1.0.0','fork'],
  'pnpm6.yaml':['@babel/code-frame@7.24.7 ts-node@10.9.1 tsx@1.0.0',''],
  'pnpm9.yaml':['@babel/code-frame@7.24.7 ts-node@10.9.1 tsx@1.0.0','fork'],
+ 'bun1.lock':['@babel/code-frame@7.24.7 string-width@4.2.3 tsx@1.0.0','fork gitdep private'],
  'npm1.json':['@babel/code-frame@7.24.7 string-width@4.2.3 tsx@1.0.0','fork'],
  'known.json':['event-stream@3.3.6 lodash@4.17.20 playwright@0.0.1 tsx@1.0.0','gitdep'],
 };

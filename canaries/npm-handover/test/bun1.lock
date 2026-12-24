@@ -1,0 +1,28 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "x",
+      "dependencies": {
+        "@babel/code-frame": "^7.24.7",
+        "old-tsx": "npm:tsx@1.0.0",
+      },
+    },
+    "packages/own": { "name": "own", "version": "1.0.0", },
+  },
+  "packages": {
+    "@babel/code-frame": ["@babel/code-frame@7.24.7", "", { "dependencies": { "picocolors": "^1.0.0" } }, "sha512-a,]b=="],
+
+    "fork": ["fork@github:someone/fork#0123abc", { "bin": { "x": "a,}b" } }, "someone-fork-0123abc"],
+
+    "gitdep": ["gitdep@git+https://example.com/gitdep.git#0123abc", {}, "0123abc"],
+
+    "old-tsx": ["tsx@1.0.0", "", {}, "sha512-c=="],
+
+    "own": ["own@workspace:packages/own"],
+
+    "own/string-width": ["string-width@4.2.3", "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz", {}, "sha512-d=="],
+
+    "private": ["private@1.0.0", "https://npm.example.com/private/-/private-1.0.0.tgz", {}, "sha512-e=="],
+  }
+}

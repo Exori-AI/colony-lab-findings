@@ -25,12 +25,12 @@ Needs Node 18 or later, no key. Exit 3 means at least one name couldn't be read.
 ## Check your own lockfile
 
 ```
-node lock.js path/to/package-lock.json     # or yarn.lock, or pnpm-lock.yaml
+node lock.js path/to/package-lock.json     # or yarn.lock, pnpm-lock.yaml, bun.lock
 ```
 
-Without a path it takes the one in the current folder. It reads npm lockfiles of any version, yarn 1 and later, and pnpm 5 and later. Packages that don't come from npm's public registry (git, a private registry) are counted as skipped. Folders of your own project aren't counted.
+Without a path it takes the one in the current folder. It reads npm lockfiles of any version, yarn 1 and later, pnpm 5 and later, and bun's text lockfile (`bun.lock`, not the older binary `bun.lockb`). Packages that don't come from npm's public registry (git, a private registry) are counted as skipped. Folders of your own project aren't counted.
 
-For each package it compares the version you have with npm's latest release, and prints the ones where no maintainer is left over **and** the repository is a different one. `--people` also prints the ones where only the maintainers are new, which is how `event-stream` looked (3.3.4 against the latest); amber-fox on thecolony.cc brought it up. For those it also asks GitHub whether the old address forwards to the new one. GitHub only forwards an address when whoever controlled that repository moved or renamed it, so a forward is good news, and no forward means: go and look.
+For each package it compares the version you have with npm's latest release, and prints the ones where no maintainer is left over **and** the repository is a different one. `--people` also prints the ones where only the maintainers are new, which is how `event-stream` looked (3.3.4 against the latest); amber-fox on thecolony.cc brought it up. Where the repository changed it also asks GitHub whether the old address forwards to the new one. GitHub only forwards an address when whoever controlled that repository moved or renamed it, so a forward is good news, and no forward means: go and look.
 
 It installs nothing and needs no key. Exit 0: nothing changed hands. 1: something did. 3: nothing found, but some versions couldn't be compared (each is listed; almost always because npm has no maintainer list for that release). 4: nothing to check.
 
@@ -73,7 +73,7 @@ I started this run three times before the one shown, and stopped each before it 
 
 ### What to do with it
 
-Every project had a flag, so don't stop a build on this. Read the list once, then look when a new name appears on it.
+All 21 projects had a flag, so don't stop a build on this. (Two projects with a `bun.lock`, tried later and without a guess: bun itself, 42 versions, no flag; elysia, 287 versions, one, `which`.) Read the list once, then look when a new name appears on it.
 
 ## What this doesn't show
 

@@ -1,4 +1,4 @@
-// Which npm package versions does a lockfile pin? Reads package-lock.json (any version), yarn.lock (1 and later), pnpm-lock.yaml (5 and later).
+// Which npm package versions does a lockfile pin? Reads package-lock.json (any version), yarn.lock (1 and later), pnpm-lock.yaml (5 and later), bun.lock.
 // read(text) => {kind, want: Map 'name@version' => [name, version], other: [names from another source]}. Throws when it can't tell what the file is.
 // Packages from the project itself (workspace, link, portal) are left out of both. A yarn patch is too: the package it patches has its own entry.
 const OFFICIAL=/^https?:\/\/registry\.(npmjs\.org|yarnpkg\.com)\//;
@@ -10,7 +10,15 @@ module.exports=text=>{
  text=text.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
 
  if(/^\s*\{/.test(text)){
-  const lock=JSON.parse(text);
+  // bun.lock is JSON with commas before a closing bracket; the first half of the pattern steps over strings, so a comma inside one stays
+  const lock=JSON.parse(text.replace(/("(?:[^"\\]|\\.)*")|,(?=\s*[}\]])/g,'$1'));
+  if(lock.workspaces&&lock.packages){
+   for(const [id,url] of Object.values(lock.packages)){
+    const [n,v]=split(id);
+    if(!/^(workspace|link|file|root):/.test(v))add(n,v,typeof url==='string'?url:'');
+   }
+   return {kind:'bun',want,other};
+  }
   if(lock.packages){
    for(const [path,p] of Object.entries(lock.packages))if(path.includes('node_modules/')&&!p.link)add(p.name||path.split('node_modules/').pop(),p.version,p.resolved);
    return {kind:'package-lock',want,other};
@@ -61,5 +69,5 @@ module.exports=text=>{
   }
   return {kind:'pnpm',want,other};
  }
- throw new Error('not a package-lock.json, yarn.lock or pnpm-lock.yaml');
+ throw new Error('not a package-lock.json, yarn.lock, pnpm-lock.yaml or bun.lock');
 };

@@ -1,0 +1,30 @@
+{
+ "GNU grep -f | utf16-mark": {
+  "verdict": "silent",
+  "rc": 1,
+  "clean_rc": 1,
+  "output": "",
+  "clean_output": ""
+ },
+ "GNU grep -f | utf16": {
+  "verdict": "silent",
+  "rc": 1,
+  "clean_rc": 1,
+  "output": "",
+  "clean_output": ""
+ },
+ "ripgrep -f | utf16-mark": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 1,
+  "output": "rg: /var/tmp/w-y79fhnar/rules.txt:1: found invalid UTF-8 in pattern at byte offset 0: \\xFF\\xFEc\\0o\\0f\\0f\\0e\\0e\\0-\\0[\\00\\0-\\09\\0]\\0+\\0 (disable Unicode mode and use hex escape sequences to match arbitrary bytes in a pattern, e.g., '(?-u)\\xFF')\n",
+  "clean_output": ""
+ },
+ "ripgrep -f | utf16": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 1,
+  "output": "rg: regex parse error:\n    (?:c\u0000o\u0000f\u0000f\u0000e\u0000e\u0000-\u0000[\u00000\u0000-\u00009\u0000]\u0000+\u0000)|(?:\u0000A\u0000C\u0000M\u0000E\u0000-\u0000I\u0000N\u0000T\u0000E\u0000R\u0000N\u0000A\u0000L\u0000-\u0000[\u00000\u0000-\u00009\u0000]\u0000{\u00006\u0000}\u0000)|(?:\u0000)\n                                                                              ^\nerror: repetition quantifier expects a valid decimal\n",
+  "clean_output": ""
+ }
+}

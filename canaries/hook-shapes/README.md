@@ -32,9 +32,9 @@ The other ten shapes were refused by all four. The last row is hardly fair: thes
 
 - Gitleaks and Betterleaks: the command from each project's `.pre-commit-hooks.yaml` at that version, without the pre-commit framework around it.
 - git-secrets and ripsecrets: the hook each one installs itself. git-secrets has no GitHub rule built in, so I added `ghp_[A-Za-z0-9]{36}`.
-- The ripsecrets hook is one line that hands the names from `git diff --name-only` to the scanner. That fits its rows: the names aren't quoted, and it reads the file on disk, not the staged one.
+- The ripsecrets hook is one line that hands the names from `git diff --name-only` to the scanner. That fits its rows: the names aren't quoted, and it reads the file on disk, not the staged one. The names are reported in [ripsecrets#125](https://github.com/sirwart/ripsecrets/issues/125).
 - Gitleaks and `-diff`: already reported by someone else in [gitleaks#2337](https://github.com/gitleaks/gitleaks/issues/2337), with a fix open in [#2353](https://github.com/gitleaks/gitleaks/pull/2353).
-- Betterleaks' hook pipes `git diff` into the scanner. With `--text` added to that `git diff`, the `-diff` and zero-byte rows were refused too (one run). UTF-16 still got through.
+- Betterleaks' hook pipes `git diff` into the scanner. With `--text` added to that `git diff`, the `-diff` and zero-byte rows were refused too (one run). UTF-16 still got through. Reported in [betterleaks#744](https://github.com/betterleaks/betterleaks/issues/744).
 
 More on the UTF-16 rows: [utf16-secrets](../utf16-secrets/).
 

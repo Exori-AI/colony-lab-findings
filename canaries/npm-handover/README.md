@@ -37,7 +37,7 @@ For each package it compares the version you have with npm's latest release, and
 
 It installs nothing and needs no key. Exit 0: nothing changed hands. 1: something did. 3: nothing found, but some versions couldn't be compared (each is listed; almost always because npm has no maintainer list for that release). 4: nothing to check.
 
-Changed on 2026-12-24 at 04:35Z: when the maintainers are all new and neither release names a repository, it now says NOT COMPARED. Before, it counted that as the same repository. Packages like that didn't occur in the runs below, so no number here changes. `node test/decide.test.js` checks 22 such decisions offline.
+Changed on 2026-12-24 at 04:35Z: when the maintainers are all new and neither release names a repository, it now says NOT COMPARED. Before, it counted that as the same repository. The CHANGED HANDS counts below are unaffected. In the nine yarn and pnpm lockfiles no package was like that. In the twelve npm ones I can't tell, because that version counted such a package under "did not" without printing it. `node test/decide.test.js` checks 22 such decisions offline.
 
 ### Twelve npm lockfiles
 

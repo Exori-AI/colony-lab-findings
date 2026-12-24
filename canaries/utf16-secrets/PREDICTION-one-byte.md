@@ -16,3 +16,8 @@ Nine scanners, file scan only, two kinds: `one-e9` (Windows line endings) and `o
 - Nothing flagged in the file without a secret.
 
 A cell is right if the set of secrets found is exactly the one above.
+
+## Second part, written after the first part's result (18 of 18 right) and before running this one
+
+`plaincopy.sh` now also handles this: if the copy still isn't valid UTF-8, every byte above 7f becomes a question mark. The same 18 cells, on copies made with it.
+All nine find all three secrets in both kinds, except ripsecrets, which finds the token only with Windows line endings. Nothing is flagged in the file without a secret.

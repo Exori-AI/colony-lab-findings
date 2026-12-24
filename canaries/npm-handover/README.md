@@ -138,6 +138,16 @@ The 11 include `tslib`, `source-map`, `body-parser` and `playwright`, and in all
 
 It doesn't help with the common case either. For the 10 known bad releases whose publisher is on record, the publisher was already a maintainer, so this rule stays quiet too. 894 releases couldn't be judged because npm has no names for them. Every flag is in [new_publisher.json](new_publisher.json).
 
+**A looser version sees those releases too:** stop when the maintainer list has a new name on it, whoever published. `node new_publisher.js --any`, [guessed first](PREDICTION-new-name.md):
+
+| | guess | result |
+|---|---|---|
+| releases flagged | 0.5 to 1.2% | 865 of 113,307 (0.76%) |
+| packages flagged in the last 365 days | 8 to 20% | 59 (11.8%), 65 flags |
+| of those 59, with a flagged release by `GitHub Actions` | at least half | 43 |
+
+That is a bit more than one flag a week across 500 popular packages. It says someone new can publish, not that anything is wrong. I haven't looked into the 65. Rows are in [new_name.json](new_name.json).
+
 ## The guesses
 
 For the 500: written before fetching anything, but not made public first: [PREDICTION.md](PREDICTION.md). Maintainers 5-15% of packages (7.8%), repository 25-45% (37.4%), both 1-5% (2.8%).

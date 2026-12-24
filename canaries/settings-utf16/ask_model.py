@@ -1,6 +1,6 @@
 """Round 4: a real model this time. Can it still use a CLAUDE.md that arrived with zeros between the letters?
 
-    python3 ask_model.py path/to/claude [runs]      # needs your own login; about 40 short calls
+    python3 ask_model.py path/to/claude [runs]      # needs your own login; 50 short calls
 
 The model has no tools, so it can't open the file itself. It is asked for the one fact in CLAUDE.md.
 """

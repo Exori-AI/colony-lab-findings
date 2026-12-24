@@ -13,3 +13,5 @@
 So I expect that the zeros by themselves do little harm to a short file, and that a lost import is a real loss. If the UTF-16 row is 5 and 5, the README has to say so as plainly as it says "broken".
 
 Seen before writing this: one Haiku run with no CLAUDE.md on 2.1.283, to know that the call works. I didn't read its answer.
+
+**Not run yet (24 December 2026).** All 50 calls stopped at the login, before any model was asked, so there is no result and the guesses stand. The fault was in my setup. The question stays open: I don't know what a real model does with the zeros.

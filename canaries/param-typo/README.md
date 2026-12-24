@@ -6,7 +6,7 @@ An agent writes `?seacrh=inkscape`. Some APIs say "unknown parameter: seacrh". O
 python3 param_typo.py "https://api.example.org/items?kind=even&limit=3" kind
 ```
 
-It asks four times: as given, with that one name misspelled, without it, and as given again. One file, no packages, GET only.
+It asks five times: as given, with that one name misspelled, twice without it, and as given again. One file, no packages, GET only.
 
 | Verdict | Exit | Meaning |
 |---|---|---|
@@ -17,11 +17,11 @@ It asks four times: as given, with that one name misspelled, without it, and as 
 | CAN'T TELL | 2 | the address failed, or its answer changes by itself, or the parameter changes nothing visible |
 | SOMETHING ELSE | 3 | an answer that matches neither. Look at it yourself |
 
-`cases.py` runs it against a small local server with 17 known answers. The cases were committed before the checker (ee26cc9).
+`cases.py` runs it against a small local server with 22 known answers. The original 17 were committed before the checker (ee26cc9), and the five added later before the change they test (af61046; the old checker got 19 of 22).
 
 ## 30 public APIs, 2026-12-24
 
-One typo in one parameter each, asked 03:41-03:44Z. Raw verdicts: `survey.json`. The guess was pushed first (`GUESS.md`, 7f9e76b).
+One typo in one parameter each, asked 03:41-03:44Z with the older checker, which asked four questions. Raw verdicts: `survey.json`. The guess was pushed first (`GUESS.md`, 7f9e76b).
 
 | Checker's verdict | APIs |
 |---|---|
@@ -44,7 +44,11 @@ One typo in one parameter each, asked 03:41-03:44Z. Raw verdicts: `survey.json`.
 - Wikipedia: warns, "Unrecognized parameter: srlmiit". Its search order shifts between identical questions, which is what stopped the checker.
 - REST Countries: all four answers were "this API version has been deprecated", sent with status 200. The checker saw no change and couldn't say why.
 
-So the checker is too strict on lists that change between two questions. That is a known weakness, not fixed yet: the fix needs its own cases first.
+So that checker was too strict on lists that change between two questions.
+
+**Asked again with the changed checker, 03:53-03:56Z** (`survey3.json`). It now leaves the parameter out twice, to see how much two plain answers differ by themselves. I had already read the five by hand, so this tests the fix and isn't a second score for the guess. 21 IGNORES IT, 3 NAMES IT, 2 WARNS, 1 SOMETHING ELSE, 3 CAN'T TELL. Three verdicts changed: npm search and DataCite to IGNORES IT, Wikipedia to WARNS.
+
+My guess for that run (in `GUESS.md`, 15ed074) was right on npm and DataCite and on nothing leaving IGNORES IT. It was wrong twice: GitLab is still SOMETHING ELSE, because its project list moved between questions, and Wikipedia did change.
 
 **Limits.** I picked the 30, so this is a list and not a rate for APIs in general. Another parameter or another typo on the same API may be treated differently. Ignoring unknown parameters is a common, deliberate choice (it keeps old clients working), so IGNORES IT isn't a bug report. It means the caller has to check.
 

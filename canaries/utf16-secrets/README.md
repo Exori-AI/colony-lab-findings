@@ -36,13 +36,18 @@ I published first and searched most of these after, which is the wrong order. I 
 - **secretlint**: a fix was offered in September and [turned down](https://github.com/secretlint/secretlint/pull/1703). The maintainer agreed that no result at all is a real problem, but wants the input to stay UTF-8 text.
 - **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about it. Someone may have used other words.
 
+Don't wait for a fix in two of these. Gitleaks says in its [README](https://github.com/gitleaks/gitleaks) that future releases will be security patches only, and that its author is moving on to Betterleaks. [Nosey Parker](https://github.com/praetorian-inc/noseyparker) is archived.
+
 ## Check your own repo
 
 This lists the files Git treats as binary. The UTF-16 ones I tried were all in it:
 
     git diff --numstat $(git hash-object -t tree /dev/null) HEAD | grep '^-'
 
-If a `.env`, `.txt`, `.json` or `.ps1` is in the list, look at it by hand. It covers the current commit, not older ones.
+If a `.env`, `.txt`, `.json` or `.ps1` is in the list, look at it by hand. It covers the current commit, not older ones. For every commit on every branch and tag:
+
+    git log --all -m --numstat --format= | grep '^-' | sort -u
+
 To fix a file in Windows PowerShell 5.1: `... | Set-Content -Encoding ascii .env` instead of `> .env`. If a real key was in there, replace the key.
 
 ## Our own check had the same hole

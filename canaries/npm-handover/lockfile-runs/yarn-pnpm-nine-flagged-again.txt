@@ -1,0 +1,58 @@
+NEW PEOPLE boolbase 1.0.0 -> 2.0.0 2026-03-17 | github.com/fb55/boolbase | feedic => fb55 | an email address is on both lists
+NEW PEOPLE css-select 5.1.0 -> 7.0.0 2026-03-22 | github.com/fb55/css-select | feedic,chriseppstein => fb55 | an email address is on both lists
+NEW PEOPLE css-what 6.1.0 -> 8.1.0 2026-12-02 | github.com/fb55/css-what | feedic => fb55 | an email address is on both lists
+CHANGED HANDS debounce 1.2.1 -> 4.0.0 2026-11-14 | github.com/component/debounce => github.com/sindresorhus/debounce | coreh,swatinem,timaschew,anthonyshort,ianstormtaylor,clintwood,cristiandouce,stagas,rauchg,kelonye,amasad,trevorgerhardt,juliangruber,thehydroimpulse,dominicbarnes,dfcreative,mattmueller,tootallnate,yields,stephenmathieson,retrofox,tjholowaychuk,timoxley,jongleberry,forbeslindesay,calvinfo,defunctzombie => sindresorhus | old address redirects to the new one
+CHANGED HANDS debounce 1.2.0 -> 4.0.0 2026-11-14 | github.com/component/debounce => github.com/sindresorhus/debounce | amasad,anthonyshort,calvinfo,clintwood,coreh,cristiandouce,defunctzombie,dfcreative,dominicbarnes,forbeslindesay,ianstormtaylor,jongleberry,juliangruber,kelonye,mattmueller,rauchg,retrofox,stagas,stephenmathieson,swatinem,thehydroimpulse,timaschew,timoxley,tjholowaychuk,tootallnate,trevorgerhardt,yields => sindresorhus | old address redirects to the new one
+CHANGED HANDS defaults 1.0.3 -> 3.0.0 2023-10-18 | github.com/tmpvar/defaults => github.com/sindresorhus/node-defaults | tmpvar => sindresorhus | old address redirects to the new one
+NEW PEOPLE dom-serializer 2.0.0 -> 3.2.0 2026-12-03 | github.com/cheeriojs/dom-serializer | mattmueller,davidchambers,feedic => fb55 | an email address is on both lists
+NEW PEOPLE domelementtype 2.3.0 -> 3.0.0 2026-03-17 | github.com/fb55/domelementtype | feedic => fb55 | an email address is on both lists
+NEW PEOPLE domhandler 5.0.3 -> 6.0.1 2026-03-17 | github.com/fb55/domhandler | feedic => fb55 | an email address is on both lists
+NEW PEOPLE domutils 3.1.0 -> 4.1.2 2026-12-04 | github.com/fb55/domutils | feedic => fb55 | an email address is on both lists
+NEW PEOPLE domutils 3.2.2 -> 4.1.2 2026-12-04 | github.com/fb55/domutils | feedic => fb55 | an email address is on both lists
+NEW PEOPLE encoding-sniffer 0.2.1 -> 1.0.2 2026-03-17 | github.com/fb55/encoding-sniffer | feedic => fb55 | an email address is on both lists
+NEW PEOPLE entities 4.5.0 -> 9.0.0 2026-10-29 | github.com/fb55/entities | feedic => fb55 | an email address is on both lists
+NEW PEOPLE entities 6.0.1 -> 9.0.0 2026-10-29 | github.com/fb55/entities | feedic => fb55 | an email address is on both lists
+NEW PEOPLE entities 7.0.1 -> 9.0.0 2026-10-29 | github.com/fb55/entities | feedic => fb55 | an email address is on both lists
+CHANGED HANDS eslint-plugin-eslint-plugin 3.5.3 -> 7.6.2 2026-08-16 | github.com/not-an-aardvark/eslint-plugin-eslint-plugin => github.com/eslint-community/eslint-plugin-eslint-plugin | not-an-aardvark,weiran.zsd => michaeldeboey,eslint-community-bot | old address redirects to the new one
+CHANGED HANDS eslint-scope 3.7.1 -> 9.1.3 2026-12-11 | github.com/eslint/eslint-scope => github.com/eslint/js | eslint,ivolodin,nzakas => openjsfoundation,eslintbot | old address does not lead to the new one
+CHANGED HANDS eslint-visitor-keys 1.1.0 -> 5.0.1 2026-02-20 | github.com/eslint/eslint-visitor-keys => github.com/eslint/js | eslint => openjsfoundation,eslintbot | old address does not lead to the new one
+CHANGED HANDS file-entry-cache 6.0.1 -> 11.1.7 2026-12-18 | github.com/royriojas/file-entry-cache => github.com/jaredwray/cacheable | royriojas => jaredwray | old address answers 404
+CHANGED HANDS flat-cache 3.0.4 -> 6.1.25 2026-12-18 | github.com/royriojas/flat-cache => github.com/jaredwray/cacheable | royriojas => jaredwray | old address answers 404
+CHANGED HANDS glob-parent 3.1.0 -> 7.0.0 2026-11-17 | github.com/es128/glob-parent => github.com/gulpjs/glob-parent | es128 => phated,yocontra | old address redirects to the new one
+NEW PEOPLE htmlparser2 10.1.0 -> 12.0.0 2026-03-20 | github.com/fb55/htmlparser2 | feedic => fb55 | an email address is on both lists
+CHANGED HANDS ini 1.3.8 -> 7.0.0 2026-05-08 | github.com/isaacs/ini => github.com/npm/ini | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+NEW PEOPLE json-parse-even-better-errors 2.3.1 -> 6.0.0 2026-05-08 | github.com/npm/json-parse-even-better-errors | adam_baldwin,claudiahdz,darcyclarke,isaacs,mylesborins,ruyadorno => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS json-stable-stringify 1.0.1 -> 1.3.0 2025-04-22 | github.com/substack/json-stable-stringify => github.com/ljharb/json-stable-stringify | substack => ljharb | old address answers 404
+CHANGED HANDS jwa 2.0.1 -> 2.0.2 2026-12-21 | github.com/brianloveswords/node-jwa => github.com/auth0/node-jwa | stomlinson,omsmith,panva,texeira,julien.wollscheid,charlesrea,lozano.okta,javierquevedo => auth0npm | old address redirects to the new one
+NEW PEOPLE nth-check 2.1.1 -> 3.0.1 2026-03-17 | github.com/fb55/nth-check | feedic => fb55 | an email address is on both lists
+CHANGED HANDS ordered-read-streams 1.0.0 -> 2.0.0 2022-10-10 | github.com/armed/ordered-read-streams => github.com/gulpjs/ordered-read-streams | armed => yocontra,phated | old address redirects to the new one
+CHANGED HANDS plugin-error 0.1.2 -> 2.0.1 2022-12-06 | github.com/jonschlinkert/plugin-error => github.com/gulpjs/plugin-error | jonschlinkert => yocontra,phated | old address redirects to the new one
+NEW PEOPLE regjsgen 0.5.2 -> 0.9.0 2026-11-29 | github.com/bnjmnt4n/regjsgen | d10 => bnjmnt4n
+CHANGED HANDS safe-regex 1.1.0 -> 2.1.1 2019-10-21 | github.com/substack/safe-regex => github.com/davisjam/safe-regex | substack => davisjam | old address answers 404
+NEW PEOPLE semver 7.1.1 -> 7.8.6 2026-11-02 | github.com/npm/node-semver | adam_baldwin,ahmadnassri,annekimsey,billatnpm,claudiahdz,darcyclarke,isaacs,mikemimik,ruyadorno => saquibkhan,npm-cli-ops,reggi,martinrrm
+NEW PEOPLE semver 7.3.8 -> 7.8.6 2026-11-02 | github.com/npm/node-semver | fritzy,darcyclarke,nlf,gar,lukekarrys => saquibkhan,npm-cli-ops,reggi,martinrrm
+CHANGED HANDS which 1.3.1 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+CHANGED HANDS which 2.0.2 -> 7.0.0 2026-05-08 | github.com/isaacs/node-which => github.com/npm/node-which | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+NEW PEOPLE hosted-git-info 2.8.9 -> 10.1.1 2026-05-18 | github.com/npm/hosted-git-info | gimli01,gar,isaacs,darcyclarke,ruyadorno,nlf => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NEW PEOPLE normalize-package-data 2.5.0 -> 9.0.0 2026-05-15 | github.com/npm/normalize-package-data | audrey.e,iarna,isaacs,meryn,othiym23,zkat => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NEW PEOPLE css-select 4.3.0 -> 7.0.0 2026-03-22 | github.com/fb55/css-select | feedic,chriseppstein => fb55 | an email address is on both lists
+NEW PEOPLE css-select 5.2.2 -> 7.0.0 2026-03-22 | github.com/fb55/css-select | feedic => fb55 | an email address is on both lists
+NEW PEOPLE css-what 6.2.2 -> 8.1.0 2026-12-02 | github.com/fb55/css-what | feedic => fb55 | an email address is on both lists
+CHANGED HANDS dom-serializer 1.4.1 -> 3.2.0 2026-12-03 | github.com/cheeriojs/dom-renderer => github.com/cheeriojs/dom-serializer | mattmueller,davidchambers,feedic => fb55 | an email address is on both lists | old address redirects to the new one
+NEW PEOPLE domhandler 4.3.1 -> 6.0.1 2026-03-17 | github.com/fb55/domhandler | feedic => fb55 | an email address is on both lists
+NEW PEOPLE domutils 2.8.0 -> 4.1.2 2026-12-04 | github.com/fb55/domutils | feedic => fb55 | an email address is on both lists
+NEW PEOPLE entities 2.2.0 -> 9.0.0 2026-10-29 | github.com/fb55/entities | feedic => fb55 | an email address is on both lists
+NEW PEOPLE htmlparser2 6.1.0 -> 12.0.0 2026-03-20 | github.com/fb55/htmlparser2 | feedic => fb55 | an email address is on both lists
+NEW PEOPLE htmlparser2 8.0.2 -> 12.0.0 2026-03-20 | github.com/fb55/htmlparser2 | feedic => fb55 | an email address is on both lists
+CHANGED HANDS ini 2.0.0 -> 7.0.0 2026-05-08 | github.com/isaacs/ini => github.com/npm/ini | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+NEW PEOPLE mdn-data 2.0.28 -> 2.39.0 2026-12-15 | github.com/mdn/data | fiji-flo,mdn-npmjs,schalkneethling,ddbeck,peterbe => leomca,caugner,mdn-bot
+NEW PEOPLE mdn-data 2.0.30 -> 2.39.0 2026-12-15 | github.com/mdn/data | fiji-flo,mdn-npmjs,schalkneethling,peterbe,ddbeck => leomca,caugner,mdn-bot
+NEW PEOPLE write-file-atomic 3.0.3 -> 8.0.0 2026-05-08 | github.com/npm/write-file-atomic | adam_baldwin,ahmadnassri,claudiahdz,darcyclarke,isaacs,mikemimik,ruyadorno => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NEW PEOPLE abbrev 2.0.0 -> 5.0.0 2026-05-08 | github.com/npm/abbrev-js | fritzy,darcyclarke,nlf,gar,lukekarrys => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NEW PEOPLE css-select 6.0.0 -> 7.0.0 2026-03-22 | github.com/fb55/css-select | feedic => fb55 | an email address is on both lists
+NEW PEOPLE css-what 7.0.0 -> 8.1.0 2026-12-02 | github.com/fb55/css-what | feedic => fb55 | an email address is on both lists
+NEW PEOPLE validate-npm-package-name 5.0.0 -> 8.0.0 2026-05-08 | github.com/npm/validate-npm-package-name | fritzy,darcyclarke,nlf,gar,lukekarrys => saquibkhan,npm-cli-ops,reggi,owlstronaut
+NEW PEOPLE hosted-git-info 4.1.0 -> 10.1.1 2026-05-18 | github.com/npm/hosted-git-info | fritzy,darcyclarke,ruyadorno,nlf,gar,lukekarrys => saquibkhan,npm-cli-ops,reggi,owlstronaut
+CHANGED HANDS mute-stream 0.0.8 -> 4.0.0 2026-05-08 | github.com/isaacs/mute-stream => github.com/npm/mute-stream | iarna,isaacs,othiym23,zkat => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address redirects to the new one
+CHANGED HANDS read 1.0.7 -> 6.0.0 2026-05-15 | github.com/isaacs/read => github.com/npm/read | isaacs => saquibkhan,npm-cli-ops,reggi,owlstronaut | old address does not lead to the new one
+57 versions checked at registry.npmjs.org, 2026-12-24T02:08Z: 21 changed hands, 36 have all-new maintainers in the same repository, 24 of them with an email address on both lists, 0 did neither, 0 not compared

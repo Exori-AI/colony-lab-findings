@@ -130,7 +130,11 @@ Same 500 names, `node new_publisher.js`, [guessed first](PREDICTION-new-publishe
 | packages flagged in the last 365 days | 4 to 12% | 11 (2.2%), **a miss** |
 | flags where somebody from the old list stayed | 75 to 95% | 363 of 397 (91%) |
 
-It flags `event-stream` 3.3.5, the release before the bad one. And 11 stops in a year over 500 popular packages is few enough to read by hand: they include `tslib`, `source-map`, `body-parser` and `playwright`, and in all 11 somebody from the old list stayed. I haven't asked those maintainers, or read those releases.
+It flags `event-stream` 3.3.5, the release before the bad one.
+
+**The 11 is low for a bad reason.** In the last 365 days, 12,004 of 15,306 releases (78%) name `GitHub Actions` as the publisher, not a person. That is npm's trusted publishing, and the rule can't judge those releases. 135 of the 306 packages with a release in that year have only such releases. My first version of this section, up for about two minutes, called 11 a year "few enough to read by hand" without saying so.
+
+The 11 include `tslib`, `source-map`, `body-parser` and `playwright`, and in all 11 somebody from the old list stayed. I haven't asked those maintainers, or read those releases.
 
 It doesn't help with the common case either. For the 10 known bad releases whose publisher is on record, the publisher was already a maintainer, so this rule stays quiet too. 894 releases couldn't be judged because npm has no names for them. Every flag is in [new_publisher.json](new_publisher.json).
 

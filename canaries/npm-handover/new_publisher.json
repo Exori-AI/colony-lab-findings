@@ -1,16 +1,26 @@
 {
- "at": "2026-12-24T02:31:12.935Z",
+ "at": "2026-12-24T02:33:43.142Z",
  "out": [
   {
    "n": "strip-ansi",
    "pairs": 22,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ansi-styles",
    "pairs": 28,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.2.1",
@@ -25,12 +35,22 @@
    "n": "string-width",
    "pairs": 31,
    "unread": 2,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ms",
    "pairs": 31,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.7.1",
@@ -59,6 +79,11 @@
    "n": "brace-expansion",
    "pairs": 70,
    "unread": 0,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -73,6 +98,11 @@
    "n": "picomatch",
    "pairs": 34,
    "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.0.6",
@@ -94,6 +124,11 @@
    "n": "ansi-regex",
    "pairs": 23,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.0.0",
@@ -105,9 +140,47 @@
    ]
   },
   {
+   "n": "wrap-ansi",
+   "pairs": 24,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "0.1.0",
+     "to": "0.2.0",
+     "at": "2015-08-28T07:07:49.929Z",
+     "by": "sindresorhus",
+     "stayed": 0
+    },
+    {
+     "from": "0.3.0",
+     "to": "1.0.0",
+     "at": "2015-10-13T05:08:13.341Z",
+     "by": "bcoe",
+     "stayed": 2
+    },
+    {
+     "from": "1.0.0",
+     "to": "2.0.0",
+     "at": "2015-12-01T17:27:23.410Z",
+     "by": "dthree",
+     "stayed": 3
+    }
+   ]
+  },
+  {
    "n": "debug",
    "pairs": 76,
    "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.8.1",
@@ -140,57 +213,25 @@
    ]
   },
   {
-   "n": "wrap-ansi",
-   "pairs": 24,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.1.0",
-     "to": "0.2.0",
-     "at": "2015-08-28T07:07:49.929Z",
-     "by": "sindresorhus",
-     "stayed": 0
-    },
-    {
-     "from": "0.3.0",
-     "to": "1.0.0",
-     "at": "2015-10-13T05:08:13.341Z",
-     "by": "bcoe",
-     "stayed": 2
-    },
-    {
-     "from": "1.0.0",
-     "to": "2.0.0",
-     "at": "2015-12-01T17:27:23.410Z",
-     "by": "dthree",
-     "stayed": 3
-    }
-   ]
-  },
-  {
    "n": "balanced-match",
    "pairs": 20,
    "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": []
-  },
-  {
-   "n": "supports-color",
-   "pairs": 54,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "3.1.2",
-     "to": "3.2.0",
-     "at": "2017-01-15T23:58:12.939Z",
-     "by": "qix",
-     "stayed": 1
-    }
-   ]
   },
   {
    "n": "semver",
    "pairs": 121,
    "unread": 10,
+   "pairsYear": 10,
+   "publisherNotListed": {
+    "all": 11,
+    "year": 10
+   },
    "ev": [
     {
      "from": "7.3.5",
@@ -212,6 +253,11 @@
    "n": "tslib",
    "pairs": 46,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.1-security",
@@ -237,9 +283,52 @@
    ]
   },
   {
+   "n": "supports-color",
+   "pairs": 54,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "3.1.2",
+     "to": "3.2.0",
+     "at": "2017-01-15T23:58:12.939Z",
+     "by": "qix",
+     "stayed": 1
+    }
+   ]
+  },
+  {
+   "n": "emoji-regex",
+   "pairs": 37,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 1
+   },
+   "ev": [
+    {
+     "from": "9.0.0",
+     "to": "9.1.1",
+     "at": "2020-10-13T13:21:55.541Z",
+     "by": "google-wombot",
+     "stayed": 1
+    }
+   ]
+  },
+  {
    "n": "escape-string-regexp",
    "pairs": 9,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -254,6 +343,11 @@
    "n": "eslint-visitor-keys",
    "pairs": 20,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 1
+   },
    "ev": [
     {
      "from": "1.1.0",
@@ -265,50 +359,25 @@
    ]
   },
   {
-   "n": "emoji-regex",
-   "pairs": 37,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "9.0.0",
-     "to": "9.1.1",
-     "at": "2020-10-13T13:21:55.541Z",
-     "by": "google-wombot",
-     "stayed": 1
-    }
-   ]
-  },
-  {
-   "n": "chalk",
-   "pairs": 44,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.5.0",
-     "to": "0.5.1",
-     "at": "2014-07-09T20:24:36.498Z",
-     "by": "jbnicolai",
-     "stayed": 1
-    },
-    {
-     "from": "1.1.1",
-     "to": "1.1.2",
-     "at": "2016-03-28T23:32:04.003Z",
-     "by": "qix",
-     "stayed": 2
-    }
-   ]
-  },
-  {
    "n": "json-schema-traverse",
    "pairs": 8,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "commander",
    "pairs": 125,
    "unread": 12,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "2.2.0",
@@ -327,36 +396,81 @@
    ]
   },
   {
-   "n": "which",
-   "pairs": 36,
-   "unread": 2,
+   "n": "chalk",
+   "pairs": 44,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
-     "from": "2.0.2",
-     "to": "3.0.0",
-     "at": "2022-11-01T19:20:24.475Z",
-     "by": "lukekarrys",
+     "from": "0.5.0",
+     "to": "0.5.1",
+     "at": "2014-07-09T20:24:36.498Z",
+     "by": "jbnicolai",
      "stayed": 1
     },
     {
-     "from": "3.0.0",
-     "to": "3.0.1",
-     "at": "2023-05-01T17:34:02.081Z",
-     "by": "npm-cli-ops",
-     "stayed": 5
+     "from": "1.1.1",
+     "to": "1.1.2",
+     "at": "2016-03-28T23:32:04.003Z",
+     "by": "qix",
+     "stayed": 2
     }
    ]
+  },
+  {
+   "n": "minimatch",
+   "pairs": 167,
+   "unread": 4,
+   "pairsYear": 54,
+   "publisherNotListed": {
+    "all": 17,
+    "year": 17
+   },
+   "ev": []
   },
   {
    "n": "undici-types",
    "pairs": 154,
    "unread": 0,
+   "pairsYear": 74,
+   "publisherNotListed": {
+    "all": 75,
+    "year": 74
+   },
    "ev": []
+  },
+  {
+   "n": "color-name",
+   "pairs": 12,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "2.0.0",
+     "to": "2.0.2",
+     "at": "2025-09-13T17:23:59.632Z",
+     "by": "dy",
+     "stayed": 2
+    }
+   ]
   },
   {
    "n": "readable-stream",
    "pairs": 105,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.2.0",
@@ -389,23 +503,14 @@
    ]
   },
   {
-   "n": "color-name",
-   "pairs": 12,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "2.0.0",
-     "to": "2.0.2",
-     "at": "2025-09-13T17:23:59.632Z",
-     "by": "dy",
-     "stayed": 2
-    }
-   ]
-  },
-  {
    "n": "source-map",
    "pairs": 70,
    "unread": 1,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.5.6",
@@ -431,51 +536,95 @@
    ]
   },
   {
-   "n": "minimatch",
-   "pairs": 167,
-   "unread": 4,
+   "n": "which",
+   "pairs": 36,
+   "unread": 2,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
+   "ev": [
+    {
+     "from": "2.0.2",
+     "to": "3.0.0",
+     "at": "2022-11-01T19:20:24.475Z",
+     "by": "lukekarrys",
+     "stayed": 1
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.0.1",
+     "at": "2023-05-01T17:34:02.081Z",
+     "by": "npm-cli-ops",
+     "stayed": 5
+    }
+   ]
+  },
+  {
+   "n": "p-limit",
+   "pairs": 26,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "safe-buffer",
    "pairs": 10,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "glob",
-   "pairs": 188,
-   "unread": 4,
-   "ev": []
-  },
-  {
-   "n": "p-limit",
-   "pairs": 26,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "entities",
    "pairs": 36,
    "unread": 2,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
   },
   {
    "n": "lru-cache",
    "pairs": 170,
    "unread": 8,
+   "pairsYear": 22,
+   "publisherNotListed": {
+    "all": 7,
+    "year": 7
+   },
    "ev": []
   },
   {
    "n": "yallist",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "color-convert",
    "pairs": 39,
    "unread": 3,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.5.2",
@@ -494,9 +643,25 @@
    ]
   },
   {
+   "n": "glob",
+   "pairs": 188,
+   "unread": 4,
+   "pairsYear": 27,
+   "publisherNotListed": {
+    "all": 15,
+    "year": 15
+   },
+   "ev": []
+  },
+  {
    "n": "iconv-lite",
    "pairs": 62,
    "unread": 2,
+   "pairsYear": 10,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": [
     {
      "from": "0.6.3",
@@ -511,18 +676,33 @@
    "n": "find-up",
    "pairs": 15,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "isexe",
    "pairs": 13,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "glob-parent",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "3.1.0",
@@ -537,38 +717,33 @@
    "n": "type-fest",
    "pairs": 197,
    "unread": 2,
+   "pairsYear": 15,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "path-key",
    "pairs": 6,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "has-flag",
-   "pairs": 5,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "1.0.0",
-     "to": "2.0.0",
-     "at": "2016-04-11T15:47:58.270Z",
-     "by": "sindresorhus",
-     "stayed": 0
-    }
-   ]
-  },
-  {
-   "n": "p-locate",
-   "pairs": 7,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "mime-db",
    "pairs": 63,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -587,27 +762,88 @@
    ]
   },
   {
+   "n": "has-flag",
+   "pairs": 5,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.0.0",
+     "to": "2.0.0",
+     "at": "2016-04-11T15:47:58.270Z",
+     "by": "sindresorhus",
+     "stayed": 0
+    }
+   ]
+  },
+  {
    "n": "locate-path",
    "pairs": 11,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "p-locate",
+   "pairs": 7,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ignore",
    "pairs": 109,
    "unread": 0,
+   "pairsYear": 12,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "signal-exit",
    "pairs": 23,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "js-yaml",
+   "pairs": 97,
+   "unread": 3,
+   "pairsYear": 24,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "mime-types",
    "pairs": 57,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.1.0",
@@ -626,35 +862,43 @@
    ]
   },
   {
-   "n": "js-yaml",
-   "pairs": 97,
-   "unread": 3,
+   "n": "ajv",
+   "pairs": 358,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "nanoid",
    "pairs": 134,
    "unread": 0,
+   "pairsYear": 22,
+   "publisherNotListed": {
+    "all": 14,
+    "year": 14
+   },
    "ev": []
   },
   {
-   "n": "magic-string",
-   "pairs": 142,
-   "unread": 0,
+   "n": "@esbuild/linux-x64",
+   "pairs": 112,
+   "unread": 3,
+   "pairsYear": 8,
+   "publisherNotListed": {
+    "all": 12,
+    "year": 8
+   },
    "ev": [
     {
-     "from": "0.23.2",
-     "to": "0.24.0",
-     "at": "2018-03-19T15:30:52.638Z",
-     "by": "mourner",
-     "stayed": 2
-    },
-    {
-     "from": "0.25.7",
-     "to": "0.25.8",
-     "at": "2022-03-02T18:24:38.654Z",
-     "by": "antfu",
-     "stayed": 3
+     "from": "0.15.18",
+     "to": "0.16.0",
+     "at": "2022-12-07T03:55:19.672Z",
+     "by": "evanw",
+     "stayed": 1
     }
    ]
   },
@@ -662,6 +906,11 @@
    "n": "ws",
    "pairs": 204,
    "unread": 1,
+   "pairsYear": 33,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.4.27",
@@ -690,73 +939,59 @@
    "n": "agent-base",
    "pairs": 32,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": []
   },
   {
-   "n": "ajv",
-   "pairs": 358,
+   "n": "magic-string",
+   "pairs": 142,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@esbuild/linux-x64",
-   "pairs": 112,
-   "unread": 3,
+   "pairsYear": 19,
+   "publisherNotListed": {
+    "all": 20,
+    "year": 19
+   },
    "ev": [
     {
-     "from": "0.15.18",
-     "to": "0.16.0",
-     "at": "2022-12-07T03:55:19.672Z",
-     "by": "evanw",
-     "stayed": 1
-    }
-   ]
-  },
-  {
-   "n": "https-proxy-agent",
-   "pairs": 38,
-   "unread": 2,
-   "ev": []
-  },
-  {
-   "n": "yargs-parser",
-   "pairs": 85,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "17.1.0",
-     "to": "18.0.0",
-     "at": "2020-03-02T06:01:50.935Z",
-     "by": "oss-bot",
+     "from": "0.23.2",
+     "to": "0.24.0",
+     "at": "2018-03-19T15:30:52.638Z",
+     "by": "mourner",
      "stayed": 2
-    }
-   ]
-  },
-  {
-   "n": "@babel/parser",
-   "pairs": 274,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "7.1.5",
-     "to": "7.1.6",
-     "at": "2018-11-13T21:10:28.790Z",
-     "by": "nicolo-ribaudo",
-     "stayed": 4
     },
     {
-     "from": "7.10.2",
-     "to": "7.10.3",
-     "at": "2020-06-19T20:54:08.445Z",
-     "by": "jlhwung",
-     "stayed": 5
+     "from": "0.25.7",
+     "to": "0.25.8",
+     "at": "2022-03-02T18:24:38.654Z",
+     "by": "antfu",
+     "stayed": 3
     }
    ]
+  },
+  {
+   "n": "postcss",
+   "pairs": 298,
+   "unread": 2,
+   "pairsYear": 29,
+   "publisherNotListed": {
+    "all": 20,
+    "year": 20
+   },
+   "ev": []
   },
   {
    "n": "string_decoder",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.1",
@@ -782,60 +1017,55 @@
    ]
   },
   {
-   "n": "postcss",
-   "pairs": 298,
+   "n": "https-proxy-agent",
+   "pairs": 38,
    "unread": 2,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
+  },
+  {
+   "n": "yargs-parser",
+   "pairs": 85,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
+   "ev": [
+    {
+     "from": "17.1.0",
+     "to": "18.0.0",
+     "at": "2020-03-02T06:01:50.935Z",
+     "by": "oss-bot",
+     "stayed": 2
+    }
+   ]
   },
   {
    "n": "isarray",
    "pairs": 8,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
-  },
-  {
-   "n": "argparse",
-   "pairs": 35,
-   "unread": 2,
-   "ev": []
-  },
-  {
-   "n": "@jridgewell/trace-mapping",
-   "pairs": 42,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "esbuild",
-   "pairs": 481,
-   "unread": 3,
-   "ev": []
-  },
-  {
-   "n": "content-type",
-   "pairs": 11,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.0.1",
-     "to": "1.0.0",
-     "at": "2015-02-02T07:31:29.037Z",
-     "by": "dougwilson",
-     "stayed": 1
-    },
-    {
-     "from": "1.0.5",
-     "to": "2.0.0",
-     "at": "2026-05-11T17:22:08.801Z",
-     "by": "blakeembrey",
-     "stayed": 1
-    }
-   ]
   },
   {
    "n": "uuid",
    "pairs": 55,
    "unread": 2,
+   "pairsYear": 8,
+   "publisherNotListed": {
+    "all": 7,
+    "year": 7
+   },
    "ev": [
     {
      "from": "1.4.0",
@@ -861,15 +1091,99 @@
    ]
   },
   {
+   "n": "argparse",
+   "pairs": 35,
+   "unread": 2,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
+   "ev": []
+  },
+  {
+   "n": "@jridgewell/trace-mapping",
+   "pairs": 42,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "content-type",
+   "pairs": 11,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
+   "ev": [
+    {
+     "from": "0.0.1",
+     "to": "1.0.0",
+     "at": "2015-02-02T07:31:29.037Z",
+     "by": "dougwilson",
+     "stayed": 1
+    },
+    {
+     "from": "1.0.5",
+     "to": "2.0.0",
+     "at": "2026-05-11T17:22:08.801Z",
+     "by": "blakeembrey",
+     "stayed": 1
+    }
+   ]
+  },
+  {
    "n": "js-tokens",
    "pairs": 27,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
+  },
+  {
+   "n": "@babel/parser",
+   "pairs": 274,
+   "unread": 0,
+   "pairsYear": 39,
+   "publisherNotListed": {
+    "all": 41,
+    "year": 39
+   },
+   "ev": [
+    {
+     "from": "7.1.5",
+     "to": "7.1.6",
+     "at": "2018-11-13T21:10:28.790Z",
+     "by": "nicolo-ribaudo",
+     "stayed": 4
+    },
+    {
+     "from": "7.10.2",
+     "to": "7.10.3",
+     "at": "2020-06-19T20:54:08.445Z",
+     "by": "jlhwung",
+     "stayed": 5
+    }
+   ]
   },
   {
    "n": "cliui",
    "pairs": 26,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "7.0.0",
@@ -884,56 +1198,33 @@
    "n": "is-fullwidth-code-point",
    "pairs": 5,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "cross-spawn",
    "pairs": 65,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@babel/helper-validator-identifier",
-   "pairs": 68,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "7.10.1",
-     "to": "7.10.3",
-     "at": "2020-06-19T20:54:07.806Z",
-     "by": "jlhwung",
-     "stayed": 5
-    }
-   ]
-  },
-  {
-   "n": "shebang-regex",
-   "pairs": 3,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "picocolors",
-   "pairs": 8,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@jridgewell/sourcemap-codec",
-   "pairs": 15,
-   "unread": 2,
-   "ev": []
-  },
-  {
-   "n": "webidl-conversions",
-   "pairs": 17,
-   "unread": 0,
+   "pairsYear": 8,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@babel/types",
    "pairs": 224,
    "unread": 0,
+   "pairsYear": 29,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 29
+   },
    "ev": [
     {
      "from": "7.1.5",
@@ -952,43 +1243,88 @@
    ]
   },
   {
-   "n": "shebang-command",
+   "n": "@babel/helper-validator-identifier",
+   "pairs": 68,
+   "unread": 0,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 18,
+    "year": 16
+   },
+   "ev": [
+    {
+     "from": "7.10.1",
+     "to": "7.10.3",
+     "at": "2020-06-19T20:54:07.806Z",
+     "by": "jlhwung",
+     "stayed": 5
+    }
+   ]
+  },
+  {
+   "n": "shebang-regex",
    "pairs": 3,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "whatwg-url",
-   "pairs": 77,
+   "n": "picocolors",
+   "pairs": 8,
    "unread": 0,
-   "ev": [
-    {
-     "from": "2.0.1",
-     "to": "3.0.0",
-     "at": "2016-05-28T19:32:27.252Z",
-     "by": "domenic",
-     "stayed": 1
-    }
-   ]
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
-   "n": "hasown",
-   "pairs": 5,
+   "n": "@jridgewell/sourcemap-codec",
+   "pairs": 15,
+   "unread": 2,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "shebang-command",
+   "pairs": 3,
    "unread": 0,
-   "ev": [
-    {
-     "from": "1.0.1",
-     "to": "2.0.0",
-     "at": "2023-10-21T04:54:15.456Z",
-     "by": "ljharb",
-     "stayed": 1
-    }
-   ]
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "webidl-conversions",
+   "pairs": 17,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
+   "ev": []
   },
   {
    "n": "@babel/code-frame",
    "pairs": 104,
    "unread": 0,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 17,
+    "year": 16
+   },
    "ev": [
     {
      "from": "7.0.0",
@@ -1010,6 +1346,11 @@
    "n": "cookie",
    "pairs": 35,
    "unread": 1,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": [
     {
      "from": "0.1.2",
@@ -1028,15 +1369,14 @@
    ]
   },
   {
-   "n": "detect-libc",
-   "pairs": 22,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "yargs",
    "pairs": 268,
    "unread": 0,
+   "pairsYear": 8,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": [
     {
      "from": "1.3.3",
@@ -1062,9 +1402,44 @@
    ]
   },
   {
+   "n": "hasown",
+   "pairs": 5,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.0.1",
+     "to": "2.0.0",
+     "at": "2023-10-21T04:54:15.456Z",
+     "by": "ljharb",
+     "stayed": 1
+    }
+   ]
+  },
+  {
+   "n": "detect-libc",
+   "pairs": 22,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "tr46",
    "pairs": 17,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -1076,21 +1451,88 @@
    ]
   },
   {
+   "n": "whatwg-url",
+   "pairs": 77,
+   "unread": 0,
+   "pairsYear": 10,
+   "publisherNotListed": {
+    "all": 10,
+    "year": 10
+   },
+   "ev": [
+    {
+     "from": "2.0.1",
+     "to": "3.0.0",
+     "at": "2016-05-28T19:32:27.252Z",
+     "by": "domenic",
+     "stayed": 1
+    }
+   ]
+  },
+  {
+   "n": "esbuild",
+   "pairs": 481,
+   "unread": 3,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 11,
+    "year": 7
+   },
+   "ev": []
+  },
+  {
    "n": "@types/estree",
    "pairs": 45,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "acorn",
+   "pairs": 142,
+   "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@babel/helper-string-parser",
    "pairs": 59,
    "unread": 0,
+   "pairsYear": 21,
+   "publisherNotListed": {
+    "all": 22,
+    "year": 21
+   },
+   "ev": []
+  },
+  {
+   "n": "resolve-from",
+   "pairs": 5,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "path-to-regexp",
    "pairs": 74,
    "unread": 2,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": [
     {
      "from": "0.0.2",
@@ -1109,49 +1551,14 @@
    ]
   },
   {
-   "n": "acorn",
-   "pairs": 142,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "resolve-from",
-   "pairs": 5,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "function-bind",
-   "pairs": 5,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.1.0",
-     "to": "1.0.0",
-     "at": "2014-08-09T17:02:51.069Z",
-     "by": "ljharb",
-     "stayed": 1
-    }
-   ]
-  },
-  {
-   "n": "json5",
-   "pairs": 26,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.4.0",
-     "to": "0.5.0",
-     "at": "2016-03-17T18:21:52.997Z",
-     "by": "jordanbtucker",
-     "stayed": 1
-    }
-   ]
-  },
-  {
    "n": "globals",
    "pairs": 145,
    "unread": 3,
+   "pairsYear": 17,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.0.0",
@@ -1163,21 +1570,74 @@
    ]
   },
   {
+   "n": "json5",
+   "pairs": 26,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "0.4.0",
+     "to": "0.5.0",
+     "at": "2016-03-17T18:21:52.997Z",
+     "by": "jordanbtucker",
+     "stayed": 1
+    }
+   ]
+  },
+  {
+   "n": "function-bind",
+   "pairs": 5,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "0.1.0",
+     "to": "1.0.0",
+     "at": "2014-08-09T17:02:51.069Z",
+     "by": "ljharb",
+     "stayed": 1
+    }
+   ]
+  },
+  {
    "n": "source-map-js",
    "pairs": 11,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "minipass",
    "pairs": 94,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "convert-source-map",
    "pairs": 35,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.9.0",
@@ -1189,9 +1649,44 @@
    ]
   },
   {
+   "n": "fast-deep-equal",
+   "pairs": 13,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "resolve",
+   "pairs": 102,
+   "unread": 6,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.1.7",
+     "to": "1.2.0",
+     "at": "2016-12-14T00:55:43.275Z",
+     "by": "ljharb",
+     "stayed": 1
+    }
+   ]
+  },
+  {
    "n": "yaml",
    "pairs": 104,
    "unread": 5,
+   "pairsYear": 8,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.2.3",
@@ -1210,35 +1705,25 @@
    ]
   },
   {
-   "n": "fast-deep-equal",
-   "pairs": 13,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "resolve",
-   "pairs": 102,
-   "unread": 6,
-   "ev": [
-    {
-     "from": "1.1.7",
-     "to": "1.2.0",
-     "at": "2016-12-14T00:55:43.275Z",
-     "by": "ljharb",
-     "stayed": 1
-    }
-   ]
-  },
-  {
    "n": "path-exists",
    "pairs": 5,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "negotiator",
    "pairs": 29,
    "unread": 5,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.4.7",
@@ -1267,18 +1752,33 @@
    "n": "tinyglobby",
    "pairs": 20,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
    "ev": []
   },
   {
-   "n": "inherits",
-   "pairs": 6,
-   "unread": 1,
+   "n": "es-module-lexer",
+   "pairs": 82,
+   "unread": 2,
+   "pairsYear": 12,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
   },
   {
    "n": "@babel/generator",
    "pairs": 236,
    "unread": 0,
+   "pairsYear": 34,
+   "publisherNotListed": {
+    "all": 36,
+    "year": 34
+   },
    "ev": [
     {
      "from": "7.1.5",
@@ -1297,15 +1797,25 @@
    ]
   },
   {
-   "n": "estree-walker",
-   "pairs": 26,
-   "unread": 0,
+   "n": "inherits",
+   "pairs": 6,
+   "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "pretty-format",
    "pairs": 252,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "20.1.0-delta.4",
@@ -1345,39 +1855,69 @@
    ]
   },
   {
-   "n": "@jridgewell/resolve-uri",
-   "pairs": 15,
+   "n": "estree-walker",
+   "pairs": 26,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "es-module-lexer",
-   "pairs": 82,
-   "unread": 2,
+   "n": "@jridgewell/resolve-uri",
+   "pairs": 15,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "graceful-fs",
    "pairs": 67,
    "unread": 3,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "es-errors",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "get-intrinsic",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "fs-extra",
    "pairs": 104,
    "unread": 5,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.15.0",
@@ -1396,33 +1936,14 @@
    ]
   },
   {
-   "n": "has-symbols",
-   "pairs": 4,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "fdir",
-   "pairs": 44,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "gopd",
-   "pairs": 2,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "estraverse",
-   "pairs": 33,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "undici",
    "pairs": 324,
    "unread": 0,
+   "pairsYear": 74,
+   "publisherNotListed": {
+    "all": 75,
+    "year": 74
+   },
    "ev": [
     {
      "from": "0.5.0",
@@ -1434,9 +1955,58 @@
    ]
   },
   {
+   "n": "has-symbols",
+   "pairs": 4,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "estraverse",
+   "pairs": 33,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "fdir",
+   "pairs": 44,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "gopd",
+   "pairs": 2,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "statuses",
    "pairs": 15,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "2.0.1",
@@ -1448,15 +2018,14 @@
    ]
   },
   {
-   "n": "@jridgewell/gen-mapping",
-   "pairs": 22,
-   "unread": 6,
-   "ev": []
-  },
-  {
    "n": "chokidar",
    "pairs": 110,
    "unread": 2,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
    "ev": [
     {
      "from": "0.9.0",
@@ -1471,18 +2040,33 @@
    "n": "escalade",
    "pairs": 9,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "is-stream",
    "pairs": 7,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@babel/traverse",
    "pairs": 240,
    "unread": 0,
+   "pairsYear": 34,
+   "publisherNotListed": {
+    "all": 36,
+    "year": 34
+   },
    "ev": [
     {
      "from": "7.1.5",
@@ -1501,9 +2085,25 @@
    ]
   },
   {
+   "n": "@jridgewell/gen-mapping",
+   "pairs": 22,
+   "unread": 6,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "punycode",
    "pairs": 30,
    "unread": 2,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.2",
@@ -1525,12 +2125,22 @@
    "n": "strip-json-comments",
    "pairs": 20,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "get-stream",
    "pairs": 21,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.2.1",
@@ -1549,15 +2159,14 @@
    ]
   },
   {
-   "n": "es-define-property",
-   "pairs": 1,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "readdirp",
    "pairs": 47,
    "unread": 1,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 15,
+    "year": 1
+   },
    "ev": [
     {
      "from": "3.4.0",
@@ -1569,9 +2178,36 @@
    ]
   },
   {
+   "n": "es-define-property",
+   "pairs": 1,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "math-intrinsics",
+   "pairs": 1,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "@babel/template",
    "pairs": 113,
    "unread": 0,
+   "pairsYear": 13,
+   "publisherNotListed": {
+    "all": 14,
+    "year": 13
+   },
    "ev": [
     {
      "from": "7.1.2",
@@ -1590,27 +2226,73 @@
    ]
   },
   {
-   "n": "math-intrinsics",
-   "pairs": 1,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "get-proto",
    "pairs": 1,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "dunder-proto",
    "pairs": 1,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
+  },
+  {
+   "n": "call-bind-apply-helpers",
+   "pairs": 2,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "node-fetch",
+   "pairs": 95,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.6.3",
+     "to": "2.0.0-alpha.1",
+     "at": "2017-01-15T05:37:22.197Z",
+     "by": "timothygu",
+     "stayed": 1
+    },
+    {
+     "from": "3.0.0-beta.4",
+     "to": "3.0.0-beta.5",
+     "at": "2020-04-22T09:42:44.001Z",
+     "by": "akepinski",
+     "stayed": 3
+    }
+   ]
   },
   {
    "n": "dotenv",
    "pairs": 114,
    "unread": 0,
+   "pairsYear": 17,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.2.5",
@@ -1636,30 +2318,25 @@
    ]
   },
   {
-   "n": "node-fetch",
-   "pairs": 95,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "1.6.3",
-     "to": "2.0.0-alpha.1",
-     "at": "2017-01-15T05:37:22.197Z",
-     "by": "timothygu",
-     "stayed": 1
-    },
-    {
-     "from": "3.0.0-beta.4",
-     "to": "3.0.0-beta.5",
-     "at": "2020-04-22T09:42:44.001Z",
-     "by": "akepinski",
-     "stayed": 3
-    }
-   ]
+   "n": "yocto-queue",
+   "pairs": 7,
+   "unread": 3,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "zod",
    "pairs": 1012,
    "unread": 3,
+   "pairsYear": 194,
+   "publisherNotListed": {
+    "all": 171,
+    "year": 153
+   },
    "ev": [
     {
      "from": "1.0.2",
@@ -1678,21 +2355,14 @@
    ]
   },
   {
-   "n": "call-bind-apply-helpers",
-   "pairs": 2,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "yocto-queue",
-   "pairs": 7,
-   "unread": 3,
-   "ev": []
-  },
-  {
    "n": "y18n",
    "pairs": 22,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 1
+   },
    "ev": [
     {
      "from": "3.0.0",
@@ -1714,24 +2384,22 @@
    "n": "path-scurry",
    "pairs": 40,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "browserslist",
-   "pairs": 224,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "onetime",
-   "pairs": 14,
-   "unread": 0,
+   "pairsYear": 12,
+   "publisherNotListed": {
+    "all": 10,
+    "year": 10
+   },
    "ev": []
   },
   {
    "n": "eslint-scope",
    "pairs": 30,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 6,
+    "year": 4
+   },
    "ev": [
     {
      "from": "5.0.0",
@@ -1743,33 +2411,84 @@
    ]
   },
   {
-   "n": "@oxc-project/types",
-   "pairs": 157,
+   "n": "browserslist",
+   "pairs": 224,
    "unread": 0,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 15,
+    "year": 15
+   },
+   "ev": []
+  },
+  {
+   "n": "onetime",
+   "pairs": 14,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "node-releases",
    "pairs": 148,
    "unread": 0,
+   "pairsYear": 31,
+   "publisherNotListed": {
+    "all": 27,
+    "year": 27
+   },
    "ev": []
   },
   {
-   "n": "update-browserslist-db",
-   "pairs": 32,
+   "n": "@oxc-project/types",
+   "pairs": 157,
    "unread": 0,
+   "pairsYear": 59,
+   "publisherNotListed": {
+    "all": 82,
+    "year": 59
+   },
    "ev": []
   },
   {
-   "n": "side-channel",
-   "pairs": 7,
-   "unread": 0,
-   "ev": []
+   "n": "caniuse-lite",
+   "pairs": 980,
+   "unread": 4,
+   "pairsYear": 58,
+   "publisherNotListed": {
+    "all": 179,
+    "year": 58
+   },
+   "ev": [
+    {
+     "from": "1.0.30000865",
+     "to": "1.0.30000872",
+     "at": "2018-08-02T22:39:54.642Z",
+     "by": "ai",
+     "stayed": 1
+    },
+    {
+     "from": "1.0.30001124",
+     "to": "1.0.30001125",
+     "at": "2020-09-09T06:33:07.430Z",
+     "by": "caniuse-lite",
+     "stayed": 2
+    }
+   ]
   },
   {
    "n": "qs",
    "pairs": 173,
    "unread": 12,
+   "pairsYear": 59,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.6.6",
@@ -1788,9 +2507,36 @@
    ]
   },
   {
+   "n": "side-channel",
+   "pairs": 7,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "update-browserslist-db",
+   "pairs": 32,
+   "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 7,
+    "year": 7
+   },
+   "ev": []
+  },
+  {
    "n": "is-glob",
    "pairs": 15,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "4.0.0",
@@ -1805,12 +2551,93 @@
    "n": "jiti",
    "pairs": 104,
    "unread": 4,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
+  },
+  {
+   "n": "@babel/helper-compilation-targets",
+   "pairs": 100,
+   "unread": 0,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 17,
+    "year": 16
+   },
+   "ev": [
+    {
+     "from": "7.10.2",
+     "to": "7.10.4",
+     "at": "2020-06-30T13:11:33.341Z",
+     "by": "jlhwung",
+     "stayed": 5
+    }
+   ]
+  },
+  {
+   "n": "@babel/helper-module-imports",
+   "pairs": 98,
+   "unread": 0,
+   "pairsYear": 12,
+   "publisherNotListed": {
+    "all": 13,
+    "year": 12
+   },
+   "ev": [
+    {
+     "from": "7.0.0",
+     "to": "7.7.0",
+     "at": "2019-11-05T10:53:29.461Z",
+     "by": "nicolo-ribaudo",
+     "stayed": 4
+    },
+    {
+     "from": "7.10.1",
+     "to": "7.10.3",
+     "at": "2020-06-19T20:54:31.687Z",
+     "by": "jlhwung",
+     "stayed": 5
+    }
+   ]
+  },
+  {
+   "n": "@babel/core",
+   "pairs": 247,
+   "unread": 0,
+   "pairsYear": 32,
+   "publisherNotListed": {
+    "all": 34,
+    "year": 32
+   },
+   "ev": [
+    {
+     "from": "7.1.5",
+     "to": "7.1.6",
+     "at": "2018-11-13T21:10:56.086Z",
+     "by": "nicolo-ribaudo",
+     "stayed": 4
+    },
+    {
+     "from": "7.10.2",
+     "to": "7.10.3",
+     "at": "2020-06-19T20:54:50.179Z",
+     "by": "jlhwung",
+     "stayed": 5
+    }
+   ]
   },
   {
    "n": "react-is",
    "pairs": 2910,
    "unread": 15,
+   "pairsYear": 396,
+   "publisherNotListed": {
+    "all": 249,
+    "year": 249
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -1857,77 +2684,19 @@
    ]
   },
   {
-   "n": "@babel/helper-compilation-targets",
-   "pairs": 100,
+   "n": "@babel/compat-data",
+   "pairs": 132,
    "unread": 0,
+   "pairsYear": 17,
+   "publisherNotListed": {
+    "all": 19,
+    "year": 17
+   },
    "ev": [
-    {
-     "from": "7.10.2",
-     "to": "7.10.4",
-     "at": "2020-06-30T13:11:33.341Z",
-     "by": "jlhwung",
-     "stayed": 5
-    }
-   ]
-  },
-  {
-   "n": "caniuse-lite",
-   "pairs": 980,
-   "unread": 4,
-   "ev": [
-    {
-     "from": "1.0.30000865",
-     "to": "1.0.30000872",
-     "at": "2018-08-02T22:39:54.642Z",
-     "by": "ai",
-     "stayed": 1
-    },
-    {
-     "from": "1.0.30001124",
-     "to": "1.0.30001125",
-     "at": "2020-09-09T06:33:07.430Z",
-     "by": "caniuse-lite",
-     "stayed": 2
-    }
-   ]
-  },
-  {
-   "n": "@babel/helper-module-imports",
-   "pairs": 98,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "7.0.0",
-     "to": "7.7.0",
-     "at": "2019-11-05T10:53:29.461Z",
-     "by": "nicolo-ribaudo",
-     "stayed": 4
-    },
     {
      "from": "7.10.1",
      "to": "7.10.3",
-     "at": "2020-06-19T20:54:31.687Z",
-     "by": "jlhwung",
-     "stayed": 5
-    }
-   ]
-  },
-  {
-   "n": "@babel/core",
-   "pairs": 247,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "7.1.5",
-     "to": "7.1.6",
-     "at": "2018-11-13T21:10:56.086Z",
-     "by": "nicolo-ribaudo",
-     "stayed": 4
-    },
-    {
-     "from": "7.10.2",
-     "to": "7.10.3",
-     "at": "2020-06-19T20:54:50.179Z",
+     "at": "2020-06-19T20:54:07.902Z",
      "by": "jlhwung",
      "stayed": 5
     }
@@ -1937,6 +2706,11 @@
    "n": "@babel/helpers",
    "pairs": 196,
    "unread": 0,
+   "pairsYear": 30,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 30
+   },
    "ev": [
     {
      "from": "7.1.5",
@@ -1958,26 +2732,44 @@
    "n": "baseline-browser-mapping",
    "pairs": 196,
    "unread": 0,
+   "pairsYear": 93,
+   "publisherNotListed": {
+    "all": 83,
+    "year": 83
+   },
    "ev": []
   },
   {
-   "n": "@babel/compat-data",
-   "pairs": 132,
+   "n": "camelcase",
+   "pairs": 28,
    "unread": 0,
-   "ev": [
-    {
-     "from": "7.10.1",
-     "to": "7.10.3",
-     "at": "2020-06-19T20:54:07.902Z",
-     "by": "jlhwung",
-     "stayed": 5
-    }
-   ]
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "lightningcss",
+   "pairs": 42,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "@babel/helper-module-transforms",
    "pairs": 157,
    "unread": 0,
+   "pairsYear": 24,
+   "publisherNotListed": {
+    "all": 25,
+    "year": 24
+   },
    "ev": [
     {
      "from": "7.1.0",
@@ -1996,33 +2788,36 @@
    ]
   },
   {
-   "n": "camelcase",
-   "pairs": 28,
+   "n": "buffer",
+   "pairs": 95,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "lightningcss",
-   "pairs": 42,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "safer-buffer",
    "pairs": 5,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "buffer",
-   "pairs": 95,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "parse5",
    "pairs": 62,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 0
+   },
    "ev": [
     {
      "from": "6.0.1",
@@ -2044,30 +2839,74 @@
    "n": "@babel/helper-globals",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 13,
+   "publisherNotListed": {
+    "all": 14,
+    "year": 13
+   },
    "ev": []
   },
   {
    "n": "jsesc",
    "pairs": 22,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "csstype",
    "pairs": 83,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "side-channel-list",
    "pairs": 1,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
+  },
+  {
+   "n": "object-inspect",
+   "pairs": 39,
+   "unread": 2,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.0.1",
+     "to": "1.0.2",
+     "at": "2015-08-07T07:10:40.762Z",
+     "by": "ljharb",
+     "stayed": 1
+    }
+   ]
   },
   {
    "n": "http-errors",
    "pairs": 29,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.1",
@@ -2093,23 +2932,73 @@
    ]
   },
   {
-   "n": "object-inspect",
-   "pairs": 39,
-   "unread": 2,
+   "n": "@babel/runtime",
+   "pairs": 221,
+   "unread": 0,
+   "pairsYear": 30,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 30
+   },
    "ev": [
     {
-     "from": "1.0.1",
-     "to": "1.0.2",
-     "at": "2015-08-07T07:10:40.762Z",
-     "by": "ljharb",
-     "stayed": 1
+     "from": "7.1.5",
+     "to": "7.2.0",
+     "at": "2018-12-03T19:02:00.836Z",
+     "by": "nicolo-ribaudo",
+     "stayed": 4
+    },
+    {
+     "from": "7.10.2",
+     "to": "7.10.3",
+     "at": "2020-06-19T20:54:16.414Z",
+     "by": "jlhwung",
+     "stayed": 5
     }
    ]
+  },
+  {
+   "n": "once",
+   "pairs": 6,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "tinyexec",
+   "pairs": 29,
+   "unread": 2,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 14,
+    "year": 13
+   },
+   "ev": []
+  },
+  {
+   "n": "@babel/helper-validator-option",
+   "pairs": 55,
+   "unread": 0,
+   "pairsYear": 11,
+   "publisherNotListed": {
+    "all": 12,
+    "year": 11
+   },
+   "ev": []
   },
   {
    "n": "pnpm",
    "pairs": 1381,
    "unread": 2,
+   "pairsYear": 214,
+   "publisherNotListed": {
+    "all": 181,
+    "year": 163
+   },
    "ev": [
     {
      "from": "0.0.1",
@@ -2135,42 +3024,25 @@
    ]
   },
   {
-   "n": "@babel/runtime",
-   "pairs": 221,
+   "n": "call-bound",
+   "pairs": 3,
    "unread": 0,
-   "ev": [
-    {
-     "from": "7.1.5",
-     "to": "7.2.0",
-     "at": "2018-12-03T19:02:00.836Z",
-     "by": "nicolo-ribaudo",
-     "stayed": 4
-    },
-    {
-     "from": "7.10.2",
-     "to": "7.10.3",
-     "at": "2020-06-19T20:54:16.414Z",
-     "by": "jlhwung",
-     "stayed": 5
-    }
-   ]
-  },
-  {
-   "n": "once",
-   "pairs": 6,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "tinyexec",
-   "pairs": 29,
-   "unread": 2,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "base64-js",
    "pairs": 22,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.4",
@@ -2189,21 +3061,25 @@
    ]
   },
   {
-   "n": "@babel/helper-validator-option",
-   "pairs": 55,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "call-bound",
-   "pairs": 3,
-   "unread": 0,
+   "n": "execa",
+   "pairs": 69,
+   "unread": 2,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "encodeurl",
    "pairs": 10,
    "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 4
+   },
    "ev": [
     {
      "from": "1.0.2",
@@ -2215,15 +3091,14 @@
    ]
   },
   {
-   "n": "execa",
-   "pairs": 69,
-   "unread": 2,
-   "ev": []
-  },
-  {
    "n": "object-assign",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "4.0.1",
@@ -2238,6 +3113,11 @@
    "n": "form-data",
    "pairs": 55,
    "unread": 2,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.6",
@@ -2270,23 +3150,25 @@
    ]
   },
   {
-   "n": "minimist",
-   "pairs": 30,
+   "n": "has-tostringtag",
+   "pairs": 2,
    "unread": 0,
-   "ev": [
-    {
-     "from": "1.2.6",
-     "to": "1.2.7",
-     "at": "2022-10-11T01:21:52.310Z",
-     "by": "ljharb",
-     "stayed": 2
-    }
-   ]
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "aria-query",
    "pairs": 28,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "5.3.0",
@@ -2298,21 +3180,44 @@
    ]
   },
   {
-   "n": "has-tostringtag",
-   "pairs": 2,
+   "n": "minimist",
+   "pairs": 30,
    "unread": 0,
-   "ev": []
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.2.6",
+     "to": "1.2.7",
+     "at": "2022-10-11T01:21:52.310Z",
+     "by": "ljharb",
+     "stayed": 2
+    }
+   ]
   },
   {
    "n": "side-channel-weakmap",
    "pairs": 2,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "accepts",
    "pairs": 37,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -2341,12 +3246,22 @@
    "n": "require-from-string",
    "pairs": 8,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "fast-uri",
    "pairs": 47,
    "unread": 3,
+   "pairsYear": 30,
+   "publisherNotListed": {
+    "all": 5,
+    "year": 5
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -2365,9 +3280,36 @@
    ]
   },
   {
+   "n": "@radix-ui/react-slot",
+   "pairs": 212,
+   "unread": 0,
+   "pairsYear": 58,
+   "publisherNotListed": {
+    "all": 58,
+    "year": 58
+   },
+   "ev": []
+  },
+  {
+   "n": "is-number",
+   "pairs": 14,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "open",
    "pairs": 55,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.0",
@@ -2393,33 +3335,36 @@
    ]
   },
   {
-   "n": "@radix-ui/react-slot",
-   "pairs": 212,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "@rolldown/pluginutils",
    "pairs": 126,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "is-number",
-   "pairs": 14,
-   "unread": 0,
+   "pairsYear": 27,
+   "publisherNotListed": {
+    "all": 49,
+    "year": 27
+   },
    "ev": []
   },
   {
    "n": "side-channel-map",
    "pairs": 1,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "type-is",
    "pairs": 40,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "1.6.18",
@@ -2441,12 +3386,22 @@
    "n": "depd",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "jose",
    "pairs": 253,
    "unread": 5,
+   "pairsYear": 22,
+   "publisherNotListed": {
+    "all": 25,
+    "year": 22
+   },
    "ev": [
     {
      "from": "0.3.2",
@@ -2461,6 +3416,11 @@
    "n": "is-core-module",
    "pairs": 28,
    "unread": 2,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.2",
@@ -2475,6 +3435,11 @@
    "n": "content-disposition",
    "pairs": 18,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": [
     {
      "from": "0.5.4",
@@ -2493,23 +3458,14 @@
    ]
   },
   {
-   "n": "keyv",
-   "pairs": 86,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "4.0.3",
-     "to": "4.0.4",
-     "at": "2021-10-31T22:39:14.725Z",
-     "by": "jaredwray",
-     "stayed": 1
-    }
-   ]
-  },
-  {
    "n": "finalhandler",
    "pairs": 34,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.2.0",
@@ -2521,33 +3477,77 @@
    ]
   },
   {
-   "n": "fill-range",
-   "pairs": 32,
+   "n": "keyv",
+   "pairs": 86,
    "unread": 0,
-   "ev": []
+   "pairsYear": 10,
+   "publisherNotListed": {
+    "all": 5,
+    "year": 5
+   },
+   "ev": [
+    {
+     "from": "4.0.3",
+     "to": "4.0.4",
+     "at": "2021-10-31T22:39:14.725Z",
+     "by": "jaredwray",
+     "stayed": 1
+    }
+   ]
   },
   {
    "n": "util-deprecate",
    "pairs": 2,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "lightningcss-linux-x64-gnu",
-   "pairs": 41,
+   "n": "fill-range",
+   "pairs": 32,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@types/node",
    "pairs": 2397,
    "unread": 7,
+   "pairsYear": 140,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "lightningcss-linux-x64-gnu",
+   "pairs": 41,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "espree",
    "pairs": 102,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 3
+   },
    "ev": [
     {
      "from": "3.1.6",
@@ -2569,24 +3569,22 @@
    "n": "get-caller-file",
    "pairs": 9,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "universalify",
-   "pairs": 7,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "on-finished",
-   "pairs": 8,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ini",
    "pairs": 28,
    "unread": 2,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 1
+   },
    "ev": [
     {
      "from": "2.0.0",
@@ -2598,60 +3596,91 @@
    ]
   },
   {
-   "n": "@types/react",
-   "pairs": 717,
+   "n": "universalify",
+   "pairs": 7,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "electron-to-chromium",
    "pairs": 2219,
    "unread": 10,
+   "pairsYear": 201,
+   "publisherNotListed": {
+    "all": 189,
+    "year": 189
+   },
+   "ev": []
+  },
+  {
+   "n": "@types/react",
+   "pairs": 717,
+   "unread": 0,
+   "pairsYear": 34,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "on-finished",
+   "pairs": 8,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "@jridgewell/remapping",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "braces",
    "pairs": 36,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
-  },
-  {
-   "n": "@babel/helper-plugin-utils",
-   "pairs": 87,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "7.0.0",
-     "to": "7.8.0",
-     "at": "2020-01-12T00:15:55.725Z",
-     "by": "nicolo-ribaudo",
-     "stayed": 4
-    },
-    {
-     "from": "7.10.1",
-     "to": "7.10.3",
-     "at": "2020-06-19T20:54:08.330Z",
-     "by": "jlhwung",
-     "stayed": 5
-    }
-   ]
   },
   {
    "n": "npm-run-path",
    "pairs": 13,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "fresh",
    "pairs": 14,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "0.2.2",
@@ -2670,35 +3699,62 @@
    ]
   },
   {
-   "n": "to-regex-range",
-   "pairs": 17,
+   "n": "@babel/helper-plugin-utils",
+   "pairs": 87,
    "unread": 0,
-   "ev": []
+   "pairsYear": 13,
+   "publisherNotListed": {
+    "all": 14,
+    "year": 13
+   },
+   "ev": [
+    {
+     "from": "7.0.0",
+     "to": "7.8.0",
+     "at": "2020-01-12T00:15:55.725Z",
+     "by": "nicolo-ribaudo",
+     "stayed": 4
+    },
+    {
+     "from": "7.10.1",
+     "to": "7.10.3",
+     "at": "2020-06-19T20:54:08.330Z",
+     "by": "jlhwung",
+     "stayed": 5
+    }
+   ]
   },
   {
    "n": "es-set-tostringtag",
    "pairs": 5,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "media-typer",
-   "pairs": 9,
+   "n": "to-regex-range",
+   "pairs": 17,
    "unread": 0,
-   "ev": [
-    {
-     "from": "1.1.0",
-     "to": "2.0.0",
-     "at": "2026-05-27T21:49:57.356Z",
-     "by": "blakeembrey",
-     "stayed": 1
-    }
-   ]
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "send",
    "pairs": 68,
    "unread": 3,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.2.0",
@@ -2724,9 +3780,78 @@
    ]
   },
   {
+   "n": "@opentelemetry/core",
+   "pairs": 207,
+   "unread": 0,
+   "pairsYear": 24,
+   "publisherNotListed": {
+    "all": 25,
+    "year": 24
+   },
+   "ev": [
+    {
+     "from": "1.13.0",
+     "to": "1.14.0",
+     "at": "2023-06-06T06:00:51.778Z",
+     "by": "pichlermarc",
+     "stayed": 2
+    }
+   ]
+  },
+  {
+   "n": "media-typer",
+   "pairs": 9,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "1.1.0",
+     "to": "2.0.0",
+     "at": "2026-05-27T21:49:57.356Z",
+     "by": "blakeembrey",
+     "stayed": 1
+    }
+   ]
+  },
+  {
+   "n": "raw-body",
+   "pairs": 53,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
+   "ev": [
+    {
+     "from": "1.1.5",
+     "to": "1.1.6",
+     "at": "2014-05-27T13:42:01.085Z",
+     "by": "dougwilson",
+     "stayed": 1
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.0.1",
+     "at": "2025-09-04T01:45:09.717Z",
+     "by": "bsebas",
+     "stayed": 2
+    }
+   ]
+  },
+  {
    "n": "scheduler",
    "pairs": 2879,
    "unread": 25,
+   "pairsYear": 376,
+   "publisherNotListed": {
+    "all": 238,
+    "year": 238
+   },
    "ev": [
     {
      "from": "0.0.0-ed4c4a51c",
@@ -2759,36 +3884,14 @@
    ]
   },
   {
-   "n": "raw-body",
-   "pairs": 53,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "1.1.5",
-     "to": "1.1.6",
-     "at": "2014-05-27T13:42:01.085Z",
-     "by": "dougwilson",
-     "stayed": 1
-    },
-    {
-     "from": "3.0.0",
-     "to": "3.0.1",
-     "at": "2025-09-04T01:45:09.717Z",
-     "by": "bsebas",
-     "stayed": 2
-    }
-   ]
-  },
-  {
-   "n": "mime",
-   "pairs": 58,
-   "unread": 9,
-   "ev": []
-  },
-  {
    "n": "serve-static",
    "pairs": 68,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.15.0",
@@ -2800,35 +3903,58 @@
    ]
   },
   {
-   "n": "@opentelemetry/core",
-   "pairs": 207,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "1.13.0",
-     "to": "1.14.0",
-     "at": "2023-06-06T06:00:51.778Z",
-     "by": "pichlermarc",
-     "stayed": 2
-    }
-   ]
-  },
-  {
    "n": "fast-json-stable-stringify",
    "pairs": 2,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "human-signals",
    "pairs": 15,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "mime",
+   "pairs": 58,
+   "unread": 9,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
+   "ev": []
+  },
+  {
+   "n": "strip-bom",
+   "pairs": 9,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "chai",
    "pairs": 110,
    "unread": 1,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 1
+   },
    "ev": [
     {
      "from": "2.2.0",
@@ -2854,41 +3980,47 @@
    ]
   },
   {
-   "n": "strip-bom",
-   "pairs": 9,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@vitest/spy",
-   "pairs": 218,
+   "n": "ipaddr.js",
+   "pairs": 37,
    "unread": 2,
-   "ev": [
-    {
-     "from": "1.2.2",
-     "to": "1.3.0",
-     "at": "2024-02-16T17:28:56.525Z",
-     "by": "vitestbot",
-     "stayed": 3
-    }
-   ]
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "whatwg-mimetype",
    "pairs": 7,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
-   "n": "ipaddr.js",
-   "pairs": 37,
-   "unread": 2,
+   "n": "rimraf",
+   "pairs": 88,
+   "unread": 5,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": []
   },
   {
    "n": "gensync",
    "pairs": 3,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.1.0",
@@ -2900,27 +4032,25 @@
    ]
   },
   {
-   "n": "rimraf",
-   "pairs": 88,
-   "unread": 5,
-   "ev": []
-  },
-  {
    "n": "flatted",
    "pairs": 47,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "is-wsl",
-   "pairs": 8,
-   "unread": 0,
+   "pairsYear": 10,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "micromatch",
    "pairs": 68,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "4.0.2",
@@ -2932,9 +4062,44 @@
    ]
   },
   {
+   "n": "@vitest/spy",
+   "pairs": 218,
+   "unread": 2,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 76,
+    "year": 48
+   },
+   "ev": [
+    {
+     "from": "1.2.2",
+     "to": "1.3.0",
+     "at": "2024-02-16T17:28:56.525Z",
+     "by": "vitestbot",
+     "stayed": 3
+    }
+   ]
+  },
+  {
+   "n": "is-wsl",
+   "pairs": 8,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "cookie-signature",
    "pairs": 12,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.3",
@@ -2949,6 +4114,11 @@
    "n": "esutils",
    "pairs": 12,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.1.6",
@@ -2963,48 +4133,88 @@
    "n": "uri-js",
    "pairs": 13,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@eslint-community/eslint-utils",
-   "pairs": 28,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "imurmurhash",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "http-proxy-agent",
-   "pairs": 27,
+   "n": "@eslint-community/eslint-utils",
+   "pairs": 28,
    "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 7,
+    "year": 7
+   },
    "ev": []
   },
   {
    "n": "fast-glob",
    "pairs": 43,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "@radix-ui/react-primitive",
-   "pairs": 284,
+   "n": "http-proxy-agent",
+   "pairs": 27,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
   },
   {
    "n": "pathe",
    "pairs": 24,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@radix-ui/react-primitive",
+   "pairs": 284,
+   "unread": 0,
+   "pairsYear": 63,
+   "publisherNotListed": {
+    "all": 63,
+    "year": 63
+   },
    "ev": []
   },
   {
    "n": "file-entry-cache",
    "pairs": 44,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": [
     {
      "from": "6.0.1",
@@ -3019,12 +4229,22 @@
    "n": "@smithy/types",
    "pairs": 75,
    "unread": 2,
+   "pairsYear": 20,
+   "publisherNotListed": {
+    "all": 13,
+    "year": 13
+   },
    "ev": []
   },
   {
    "n": "ajv-formats",
    "pairs": 35,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.1",
@@ -3043,110 +4263,14 @@
    ]
   },
   {
-   "n": "eventemitter3",
-   "pairs": 37,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.1.6",
-     "to": "1.0.0",
-     "at": "2015-04-22T08:53:23.576Z",
-     "by": "3rdeden",
-     "stayed": 0
-    },
-    {
-     "from": "1.0.2",
-     "to": "1.0.3",
-     "at": "2015-05-12T08:44:05.088Z",
-     "by": "lpinca",
-     "stayed": 2
-    }
-   ]
-  },
-  {
-   "n": "body-parser",
-   "pairs": 86,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "2.0.0-beta.2",
-     "to": "1.20.3",
-     "at": "2024-09-09T23:15:19.538Z",
-     "by": "ulisesgascon",
-     "stayed": 1
-    },
-    {
-     "from": "2.0.2",
-     "to": "2.1.0",
-     "at": "2025-02-10T20:12:39.065Z",
-     "by": "wesleytodd",
-     "stayed": 2
-    },
-    {
-     "from": "2.2.2",
-     "to": "1.20.5",
-     "at": "2026-04-24T17:55:23.868Z",
-     "by": "jonchurch",
-     "stayed": 3
-    }
-   ]
-  },
-  {
-   "n": "is-docker",
-   "pairs": 9,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "flat-cache",
-   "pairs": 52,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "3.0.4",
-     "to": "3.1.0",
-     "at": "2023-08-25T23:06:47.404Z",
-     "by": "jaredwray",
-     "stayed": 0
-    }
-   ]
-  },
-  {
-   "n": "lodash",
-   "pairs": 116,
-   "unread": 5,
-   "ev": [
-    {
-     "from": "4.17.19",
-     "to": "4.17.20",
-     "at": "2020-08-13T16:53:54.152Z",
-     "by": "bnjmnt4n",
-     "stayed": 2
-    }
-   ]
-  },
-  {
-   "n": "@types/react-dom",
-   "pairs": 186,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "std-env",
-   "pairs": 40,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "setprototypeof",
-   "pairs": 6,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "react",
    "pairs": 3052,
    "unread": 15,
+   "pairsYear": 396,
+   "publisherNotListed": {
+    "all": 249,
+    "year": 249
+   },
    "ev": [
     {
      "from": "0.7.1",
@@ -3256,9 +4380,155 @@
    ]
   },
   {
+   "n": "eventemitter3",
+   "pairs": 37,
+   "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "0.1.6",
+     "to": "1.0.0",
+     "at": "2015-04-22T08:53:23.576Z",
+     "by": "3rdeden",
+     "stayed": 0
+    },
+    {
+     "from": "1.0.2",
+     "to": "1.0.3",
+     "at": "2015-05-12T08:44:05.088Z",
+     "by": "lpinca",
+     "stayed": 2
+    }
+   ]
+  },
+  {
+   "n": "body-parser",
+   "pairs": 86,
+   "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
+   "ev": [
+    {
+     "from": "2.0.0-beta.2",
+     "to": "1.20.3",
+     "at": "2024-09-09T23:15:19.538Z",
+     "by": "ulisesgascon",
+     "stayed": 1
+    },
+    {
+     "from": "2.0.2",
+     "to": "2.1.0",
+     "at": "2025-02-10T20:12:39.065Z",
+     "by": "wesleytodd",
+     "stayed": 2
+    },
+    {
+     "from": "2.2.2",
+     "to": "1.20.5",
+     "at": "2026-04-24T17:55:23.868Z",
+     "by": "jonchurch",
+     "stayed": 3
+    }
+   ]
+  },
+  {
+   "n": "is-docker",
+   "pairs": 9,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "flat-cache",
+   "pairs": 52,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
+   "ev": [
+    {
+     "from": "3.0.4",
+     "to": "3.1.0",
+     "at": "2023-08-25T23:06:47.404Z",
+     "by": "jaredwray",
+     "stayed": 0
+    }
+   ]
+  },
+  {
+   "n": "std-env",
+   "pairs": 40,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "lodash",
+   "pairs": 116,
+   "unread": 5,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "4.17.19",
+     "to": "4.17.20",
+     "at": "2020-08-13T16:53:54.152Z",
+     "by": "bnjmnt4n",
+     "stayed": 2
+    }
+   ]
+  },
+  {
+   "n": "setprototypeof",
+   "pairs": 6,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@types/react-dom",
+   "pairs": 186,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "bytes",
    "pairs": 17,
    "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.0.0",
@@ -3273,6 +4543,11 @@
    "n": "ci-info",
    "pairs": 36,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
    "ev": [
     {
      "from": "2.0.0",
@@ -3287,6 +4562,11 @@
    "n": "range-parser",
    "pairs": 12,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -3308,32 +4588,22 @@
    "n": "@types/json-schema",
    "pairs": 18,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "diff",
-   "pairs": 57,
-   "unread": 1,
-   "ev": [
-    {
-     "from": "5.1.0",
-     "to": "5.2.0",
-     "at": "2024-02-12T16:02:01.349Z",
-     "by": "explodingcabbage",
-     "stayed": 1
-    }
-   ]
-  },
-  {
-   "n": "callsites",
-   "pairs": 9,
-   "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "eslint",
    "pairs": 435,
    "unread": 2,
+   "pairsYear": 31,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.21.2",
@@ -3359,27 +4629,66 @@
    ]
   },
   {
+   "n": "callsites",
+   "pairs": 9,
+   "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "diff",
+   "pairs": 57,
+   "unread": 1,
+   "pairsYear": 10,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "5.1.0",
+     "to": "5.2.0",
+     "at": "2024-02-12T16:02:01.349Z",
+     "by": "explodingcabbage",
+     "stayed": 1
+    }
+   ]
+  },
+  {
    "n": "@standard-schema/spec",
    "pairs": 7,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "dom-accessibility-api",
    "pairs": 34,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "pako",
-   "pairs": 35,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "express",
    "pairs": 289,
    "unread": 61,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": [
     {
      "from": "3.4.0",
@@ -3426,9 +4735,44 @@
    ]
   },
   {
+   "n": "pako",
+   "pairs": 35,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "tough-cookie",
+   "pairs": 60,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 4
+   },
+   "ev": [
+    {
+     "from": "0.9.15",
+     "to": "0.10.0",
+     "at": "2014-01-10T21:47:05.533Z",
+     "by": "goinstant",
+     "stayed": 1
+    }
+   ]
+  },
+  {
    "n": "esquery",
    "pairs": 17,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.3.0",
@@ -3443,52 +4787,22 @@
    "n": "supports-preserve-symlinks-flag",
    "pairs": 0,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "tough-cookie",
-   "pairs": 60,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.9.15",
-     "to": "0.10.0",
-     "at": "2014-01-10T21:47:05.533Z",
-     "by": "goinstant",
-     "stayed": 1
-    }
-   ]
-  },
-  {
-   "n": "require-directory",
-   "pairs": 11,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "concat-map",
-   "pairs": 2,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.0.1",
-     "to": "0.0.2",
-     "at": "2022-10-12T16:32:50.075Z",
-     "by": "ljharb",
-     "stayed": 1
-    }
-   ]
-  },
-  {
-   "n": "path-parse",
-   "pairs": 7,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "enhanced-resolve",
    "pairs": 163,
    "unread": 2,
+   "pairsYear": 29,
+   "publisherNotListed": {
+    "all": 27,
+    "year": 27
+   },
    "ev": [
     {
      "from": "5.12.0",
@@ -3500,35 +4814,77 @@
    ]
   },
   {
-   "n": "levn",
-   "pairs": 9,
+   "n": "concat-map",
+   "pairs": 2,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "0.0.1",
+     "to": "0.0.2",
+     "at": "2022-10-12T16:32:50.075Z",
+     "by": "ljharb",
+     "stayed": 1
+    }
+   ]
+  },
+  {
+   "n": "require-directory",
+   "pairs": 11,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "path-parse",
+   "pairs": 7,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "type-check",
    "pairs": 5,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "tapable",
-   "pairs": 56,
+   "n": "levn",
+   "pairs": 9,
    "unread": 0,
-   "ev": [
-    {
-     "from": "2.2.1",
-     "to": "2.2.2",
-     "at": "2025-05-19T22:18:20.739Z",
-     "by": "evilebottnawi",
-     "stayed": 1
-    }
-   ]
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "esrecurse",
    "pairs": 12,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "4.0.0",
@@ -3540,15 +4896,52 @@
    ]
   },
   {
-   "n": "natural-compare",
-   "pairs": 1,
+   "n": "typescript",
+   "pairs": 3917,
+   "unread": 16,
+   "pairsYear": 255,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "3.8.2",
+     "to": "3.9.0-dev.20200221",
+     "at": "2020-02-21T18:55:27.361Z",
+     "by": "typescript-bot",
+     "stayed": 0
+    }
+   ]
+  },
+  {
+   "n": "tapable",
+   "pairs": 56,
    "unread": 0,
-   "ev": []
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 6,
+    "year": 6
+   },
+   "ev": [
+    {
+     "from": "2.2.1",
+     "to": "2.2.2",
+     "at": "2025-05-19T22:18:20.739Z",
+     "by": "evilebottnawi",
+     "stayed": 1
+    }
+   ]
   },
   {
    "n": "parse-json",
    "pairs": 21,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -3563,18 +4956,33 @@
    "n": "optionator",
    "pairs": 19,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "fast-levenshtein",
-   "pairs": 19,
+   "n": "natural-compare",
+   "pairs": 1,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "toidentifier",
    "pairs": 2,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.1",
@@ -3586,15 +4994,25 @@
    ]
   },
   {
-   "n": "strip-final-newline",
-   "pairs": 2,
+   "n": "fast-levenshtein",
+   "pairs": 19,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "merge-descriptors",
    "pairs": 6,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.2",
@@ -3613,42 +5031,25 @@
    ]
   },
   {
-   "n": "@jest/types",
-   "pairs": 110,
+   "n": "strip-final-newline",
+   "pairs": 2,
    "unread": 0,
-   "ev": [
-    {
-     "from": "25.0.0",
-     "to": "25.1.0",
-     "at": "2020-01-22T00:59:44.843Z",
-     "by": "davidzilburg",
-     "stayed": 5
-    },
-    {
-     "from": "25.1.0",
-     "to": "25.2.0-alpha.86",
-     "at": "2020-03-25T17:16:11.578Z",
-     "by": "simenb",
-     "stayed": 6
-    }
-   ]
-  },
-  {
-   "n": "prelude-ls",
-   "pairs": 13,
-   "unread": 1,
-   "ev": []
-  },
-  {
-   "n": "import-fresh",
-   "pairs": 9,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "jsonfile",
    "pairs": 26,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.0.0",
@@ -3667,29 +5068,36 @@
    ]
   },
   {
-   "n": "is-plain-obj",
-   "pairs": 6,
-   "unread": 0,
+   "n": "prelude-ls",
+   "pairs": 13,
+   "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "typescript",
-   "pairs": 3917,
-   "unread": 16,
-   "ev": [
-    {
-     "from": "3.8.2",
-     "to": "3.9.0-dev.20200221",
-     "at": "2020-02-21T18:55:27.361Z",
-     "by": "typescript-bot",
-     "stayed": 0
-    }
-   ]
+   "n": "import-fresh",
+   "pairs": 9,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
   },
   {
    "n": "source-map-support",
    "pairs": 65,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.3.2",
@@ -3701,95 +5109,95 @@
    ]
   },
   {
+   "n": "@jest/types",
+   "pairs": 110,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "25.0.0",
+     "to": "25.1.0",
+     "at": "2020-01-22T00:59:44.843Z",
+     "by": "davidzilburg",
+     "stayed": 5
+    },
+    {
+     "from": "25.1.0",
+     "to": "25.2.0-alpha.86",
+     "at": "2020-03-25T17:16:11.578Z",
+     "by": "simenb",
+     "stayed": 6
+    }
+   ]
+  },
+  {
+   "n": "is-plain-obj",
+   "pairs": 6,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "es-object-atoms",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "fastq",
    "pairs": 33,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 2
+   },
    "ev": []
   },
   {
    "n": "deep-is",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@radix-ui/react-compose-refs",
    "pairs": 102,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "prettier",
-   "pairs": 202,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "0.0.8",
-     "to": "0.0.9",
-     "at": "2017-01-18T22:24:20.461Z",
-     "by": "vjeux",
-     "stayed": 1
-    },
-    {
-     "from": "1.5.2",
-     "to": "1.5.3",
-     "at": "2017-07-15T09:53:32.355Z",
-     "by": "azz",
-     "stayed": 2
-    },
-    {
-     "from": "1.6.1",
-     "to": "1.7.0",
-     "at": "2017-09-14T17:22:53.046Z",
-     "by": "suchipi",
-     "stayed": 3
-    },
-    {
-     "from": "1.9.0",
-     "to": "1.9.1",
-     "at": "2017-12-05T23:33:10.893Z",
-     "by": "duailibe",
-     "stayed": 4
-    },
-    {
-     "from": "1.14.0",
-     "to": "1.14.1",
-     "at": "2018-08-08T16:36:58.793Z",
-     "by": "ikatyang",
-     "stayed": 5
-    },
-    {
-     "from": "2.1.1",
-     "to": "2.1.2",
-     "at": "2020-09-16T00:47:12.852Z",
-     "by": "sosukesuzuki",
-     "stayed": 6
-    },
-    {
-     "from": "2.6.2",
-     "to": "2.7.0",
-     "at": "2022-06-14T06:20:34.587Z",
-     "by": "prettier-bot",
-     "stayed": 10
-    }
-   ]
-  },
-  {
-   "n": "@eslint-community/regexpp",
-   "pairs": 28,
-   "unread": 2,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 16,
+    "year": 16
+   },
    "ev": []
   },
   {
    "n": "react-dom",
    "pairs": 3007,
    "unread": 15,
+   "pairsYear": 396,
+   "publisherNotListed": {
+    "all": 249,
+    "year": 249
+   },
    "ev": [
     {
      "from": "0.1.0",
@@ -3899,9 +5307,25 @@
    ]
   },
   {
+   "n": "@eslint-community/regexpp",
+   "pairs": 28,
+   "unread": 2,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
+   "ev": []
+  },
+  {
    "n": "acorn-jsx",
    "pairs": 37,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "5.0.2",
@@ -3916,6 +5340,11 @@
    "n": "postcss-selector-parser",
    "pairs": 74,
    "unread": 0,
+   "pairsYear": 13,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 0
+   },
    "ev": [
     {
      "from": "3.0.0-rc.0",
@@ -3948,15 +5377,86 @@
    ]
   },
   {
+   "n": "prettier",
+   "pairs": 202,
+   "unread": 0,
+   "pairsYear": 21,
+   "publisherNotListed": {
+    "all": 39,
+    "year": 21
+   },
+   "ev": [
+    {
+     "from": "0.0.8",
+     "to": "0.0.9",
+     "at": "2017-01-18T22:24:20.461Z",
+     "by": "vjeux",
+     "stayed": 1
+    },
+    {
+     "from": "1.5.2",
+     "to": "1.5.3",
+     "at": "2017-07-15T09:53:32.355Z",
+     "by": "azz",
+     "stayed": 2
+    },
+    {
+     "from": "1.6.1",
+     "to": "1.7.0",
+     "at": "2017-09-14T17:22:53.046Z",
+     "by": "suchipi",
+     "stayed": 3
+    },
+    {
+     "from": "1.9.0",
+     "to": "1.9.1",
+     "at": "2017-12-05T23:33:10.893Z",
+     "by": "duailibe",
+     "stayed": 4
+    },
+    {
+     "from": "1.14.0",
+     "to": "1.14.1",
+     "at": "2018-08-08T16:36:58.793Z",
+     "by": "ikatyang",
+     "stayed": 5
+    },
+    {
+     "from": "2.1.1",
+     "to": "2.1.2",
+     "at": "2020-09-16T00:47:12.852Z",
+     "by": "sosukesuzuki",
+     "stayed": 6
+    },
+    {
+     "from": "2.6.2",
+     "to": "2.7.0",
+     "at": "2022-06-14T06:20:34.587Z",
+     "by": "prettier-bot",
+     "stayed": 10
+    }
+   ]
+  },
+  {
    "n": "@aws-sdk/types",
    "pairs": 205,
    "unread": 0,
+   "pairsYear": 30,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "escape-html",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -3971,30 +5471,66 @@
    "n": "word-wrap",
    "pairs": 16,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@vitest/mocker",
-   "pairs": 125,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "tinyrainbow",
-   "pairs": 15,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@vitest/pretty-format",
    "pairs": 135,
    "unread": 0,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 76,
+    "year": 48
+   },
+   "ev": []
+  },
+  {
+   "n": "@vitest/mocker",
+   "pairs": 125,
+   "unread": 0,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 76,
+    "year": 48
+   },
+   "ev": []
+  },
+  {
+   "n": "tinyrainbow",
+   "pairs": 15,
+   "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 5,
+    "year": 5
+   },
+   "ev": []
+  },
+  {
+   "n": "json-stable-stringify-without-jsonify",
+   "pairs": 0,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "mdn-data",
    "pairs": 97,
    "unread": 0,
+   "pairsYear": 19,
+   "publisherNotListed": {
+    "all": 20,
+    "year": 19
+   },
    "ev": [
     {
      "from": "2.0.11",
@@ -4013,27 +5549,36 @@
    ]
   },
   {
-   "n": "json-stable-stringify-without-jsonify",
-   "pairs": 0,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "@eslint/js",
    "pairs": 87,
    "unread": 2,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "reusify",
    "pairs": 5,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "assertion-error",
    "pairs": 6,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -4055,12 +5600,22 @@
    "n": "make-dir",
    "pairs": 12,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@vitest/utils",
    "pairs": 218,
    "unread": 2,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 76,
+    "year": 48
+   },
    "ev": [
     {
      "from": "1.2.2",
@@ -4075,24 +5630,22 @@
    "n": "normalize-path",
    "pairs": 10,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@humanwhocodes/module-importer",
-   "pairs": 1,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "is-unicode-supported",
-   "pairs": 6,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@opentelemetry/resources",
    "pairs": 203,
    "unread": 0,
+   "pairsYear": 24,
+   "publisherNotListed": {
+    "all": 25,
+    "year": 24
+   },
    "ev": [
     {
      "from": "1.13.0",
@@ -4104,9 +5657,36 @@
    ]
   },
   {
+   "n": "@humanwhocodes/module-importer",
+   "pairs": 1,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "is-unicode-supported",
+   "pairs": 6,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "vitest",
    "pairs": 495,
    "unread": 2,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 76,
+    "year": 48
+   },
    "ev": [
     {
      "from": "1.2.2",
@@ -4121,24 +5701,33 @@
    "n": "@jest/schemas",
    "pairs": 31,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "is-extglob",
    "pairs": 3,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "restore-cursor",
-   "pairs": 7,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "etag",
    "pairs": 14,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -4153,24 +5742,55 @@
    "n": "ee-first",
    "pairs": 7,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "restore-cursor",
+   "pairs": 7,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "parent-module",
    "pairs": 6,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "css-tree",
    "pairs": 59,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@opentelemetry/api-logs",
    "pairs": 70,
    "unread": 0,
+   "pairsYear": 20,
+   "publisherNotListed": {
+    "all": 23,
+    "year": 20
+   },
    "ev": [
     {
      "from": "0.39.1",
@@ -4185,6 +5805,11 @@
    "n": "cosmiconfig",
    "pairs": 60,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "7.0.1",
@@ -4206,42 +5831,99 @@
    "n": "@typescript-eslint/tsconfig-utils",
    "pairs": 860,
    "unread": 0,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
    "ev": []
   },
   {
    "n": "unpipe",
    "pairs": 0,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@typescript-eslint/types",
    "pairs": 4350,
    "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
    "ev": []
   },
   {
    "n": "ansi-escapes",
    "pairs": 27,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "obug",
    "pairs": 17,
    "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 16,
+    "year": 6
+   },
    "ev": []
   },
   {
    "n": "asynckit",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@typescript-eslint/visitor-keys",
+   "pairs": 4349,
+   "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
+   "ev": []
+  },
+  {
+   "n": "slash",
+   "pairs": 9,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "combined-stream",
    "pairs": 16,
    "unread": 4,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.4",
@@ -4260,51 +5942,47 @@
    ]
   },
   {
-   "n": "@typescript-eslint/visitor-keys",
-   "pairs": 4349,
-   "unread": 43,
-   "ev": []
-  },
-  {
-   "n": "slash",
-   "pairs": 9,
+   "n": "@typescript-eslint/project-service",
+   "pairs": 860,
    "unread": 0,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
    "ev": []
   },
   {
    "n": "cli-cursor",
    "pairs": 8,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ieee754",
    "pairs": 16,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@nodelib/fs.walk",
-   "pairs": 15,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@typescript-eslint/project-service",
-   "pairs": 860,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@nodelib/fs.scandir",
-   "pairs": 18,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "delayed-stream",
    "pairs": 8,
    "unread": 6,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.6",
@@ -4316,27 +5994,91 @@
    ]
   },
   {
+   "n": "@nodelib/fs.walk",
+   "pairs": 15,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@nodelib/fs.scandir",
+   "pairs": 18,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "clsx",
    "pairs": 14,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@nodelib/fs.stat",
    "pairs": 14,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "run-parallel",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@eslint/core",
+   "pairs": 25,
+   "unread": 1,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 7,
+    "year": 5
+   },
+   "ev": []
+  },
+  {
+   "n": "domutils",
+   "pairs": 48,
+   "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 6,
+    "year": 6
+   },
    "ev": []
   },
   {
    "n": "parseurl",
    "pairs": 10,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -4348,27 +6090,25 @@
    ]
   },
   {
-   "n": "@eslint/core",
-   "pairs": 25,
-   "unread": 1,
-   "ev": []
-  },
-  {
    "n": "is-arrayish",
    "pairs": 7,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "domutils",
-   "pairs": 48,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "wrappy",
    "pairs": 3,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -4383,42 +6123,77 @@
    "n": "vary",
    "pairs": 7,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "kleur",
    "pairs": 20,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@types/unist",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "lines-and-columns",
    "pairs": 24,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "queue-microtask",
    "pairs": 10,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "dequal",
    "pairs": 6,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "jest-worker",
    "pairs": 189,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "21.3.0-beta.15",
@@ -4454,24 +6229,33 @@
    "n": "domhandler",
    "pairs": 34,
    "unread": 2,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": []
   },
   {
    "n": "merge2",
    "pairs": 22,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@typescript-eslint/scope-manager",
-   "pairs": 4317,
-   "unread": 43,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "expect-type",
    "pairs": 62,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.7.8",
@@ -4486,18 +6270,33 @@
    "n": "proxy-addr",
    "pairs": 27,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "retry",
    "pairs": 14,
    "unread": 5,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "mkdirp",
    "pairs": 41,
    "unread": 7,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.5.1",
@@ -4512,12 +6311,33 @@
    "n": "@types/chai",
    "pairs": 96,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@typescript-eslint/scope-manager",
+   "pairs": 4317,
+   "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
    "ev": []
   },
   {
    "n": "tinybench",
    "pairs": 73,
    "unread": 0,
+   "pairsYear": 17,
+   "publisherNotListed": {
+    "all": 22,
+    "year": 17
+   },
    "ev": [
     {
      "from": "1.0.2",
@@ -4532,48 +6352,88 @@
    "n": "saxes",
    "pairs": 29,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "call-bind",
    "pairs": 9,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@typescript-eslint/utils",
-   "pairs": 3369,
-   "unread": 43,
-   "ev": []
-  },
-  {
-   "n": "proxy-from-env",
-   "pairs": 6,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@typescript-eslint/typescript-estree",
-   "pairs": 5078,
-   "unread": 43,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "fflate",
    "pairs": 58,
    "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@typescript-eslint/utils",
+   "pairs": 3369,
+   "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
+   "ev": []
+  },
+  {
+   "n": "proxy-from-env",
+   "pairs": 6,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "dom-serializer",
    "pairs": 21,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 5,
+    "year": 5
+   },
+   "ev": []
+  },
+  {
+   "n": "buffer-from",
+   "pairs": 6,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "get-tsconfig",
    "pairs": 60,
    "unread": 0,
+   "pairsYear": 24,
+   "publisherNotListed": {
+    "all": 24,
+    "year": 24
+   },
    "ev": [
     {
      "from": "1.0.1",
@@ -4585,69 +6445,113 @@
    ]
   },
   {
-   "n": "buffer-from",
-   "pairs": 6,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "define-lazy-prop",
    "pairs": 2,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "has-property-descriptors",
    "pairs": 2,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "forwarded",
-   "pairs": 3,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@humanwhocodes/retry",
-   "pairs": 14,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "sharp",
    "pairs": 195,
    "unread": 0,
+   "pairsYear": 25,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 25
+   },
    "ev": []
   },
   {
-   "n": "loose-envify",
-   "pairs": 5,
+   "n": "@typescript-eslint/typescript-estree",
+   "pairs": 5078,
+   "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
+   "ev": []
+  },
+  {
+   "n": "forwarded",
+   "pairs": 3,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@humanwhocodes/retry",
+   "pairs": 14,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@radix-ui/react-context",
    "pairs": 137,
    "unread": 0,
+   "pairsYear": 31,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 31
+   },
+   "ev": []
+  },
+  {
+   "n": "loose-envify",
+   "pairs": 5,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@eslint/plugin-kit",
    "pairs": 24,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@sinclair/typebox",
-   "pairs": 405,
-   "unread": 2,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 9,
+    "year": 7
+   },
    "ev": []
   },
   {
    "n": "doctrine",
    "pairs": 32,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.6.4",
@@ -4666,9 +6570,25 @@
    ]
   },
   {
+   "n": "@sinclair/typebox",
+   "pairs": 405,
+   "unread": 2,
+   "pairsYear": 30,
+   "publisherNotListed": {
+    "all": 30,
+    "year": 30
+   },
+   "ev": []
+  },
+  {
    "n": "cjs-module-lexer",
    "pairs": 48,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.4.1",
@@ -4683,65 +6603,44 @@
    "n": "tsconfig-paths",
    "pairs": 49,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@eslint/config-array",
    "pairs": 21,
    "unread": 2,
+   "pairsYear": 8,
+   "publisherNotListed": {
+    "all": 11,
+    "year": 8
+   },
    "ev": []
   },
   {
    "n": "define-data-property",
    "pairs": 6,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
-  },
-  {
-   "n": "tailwindcss",
-   "pairs": 2741,
-   "unread": 2,
-   "ev": []
-  },
-  {
-   "n": "json-parse-even-better-errors",
-   "pairs": 11,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "2.3.1",
-     "to": "3.0.0",
-     "at": "2022-10-10T20:43:22.939Z",
-     "by": "lukekarrys",
-     "stayed": 2
-    },
-    {
-     "from": "3.0.0",
-     "to": "3.0.1",
-     "at": "2023-11-28T00:18:51.370Z",
-     "by": "npm-cli-ops",
-     "stayed": 4
-    }
-   ]
-  },
-  {
-   "n": "gaxios",
-   "pairs": 104,
-   "unread": 2,
-   "ev": [
-    {
-     "from": "2.0.1",
-     "to": "2.1.0",
-     "at": "2019-10-18T18:01:49.218Z",
-     "by": "google-wombot",
-     "stayed": 0
-    }
-   ]
   },
   {
    "n": "jsdom",
    "pairs": 293,
    "unread": 0,
+   "pairsYear": 19,
+   "publisherNotListed": {
+    "all": 15,
+    "year": 15
+   },
    "ev": [
     {
      "from": "0.2.15",
@@ -4767,27 +6666,122 @@
    ]
   },
   {
-   "n": "html-encoding-sniffer",
-   "pairs": 9,
-   "unread": 0,
+   "n": "tailwindcss",
+   "pairs": 2741,
+   "unread": 2,
+   "pairsYear": 315,
+   "publisherNotListed": {
+    "all": 241,
+    "year": 240
+   },
    "ev": []
+  },
+  {
+   "n": "json-parse-even-better-errors",
+   "pairs": 11,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 1
+   },
+   "ev": [
+    {
+     "from": "2.3.1",
+     "to": "3.0.0",
+     "at": "2022-10-10T20:43:22.939Z",
+     "by": "lukekarrys",
+     "stayed": 2
+    },
+    {
+     "from": "3.0.0",
+     "to": "3.0.1",
+     "at": "2023-11-28T00:18:51.370Z",
+     "by": "npm-cli-ops",
+     "stayed": 4
+    }
+   ]
   },
   {
    "n": "@aws-sdk/core",
    "pairs": 250,
    "unread": 0,
+   "pairsYear": 102,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "@eslint/config-helpers",
-   "pairs": 17,
+   "n": "gaxios",
+   "pairs": 104,
+   "unread": 2,
+   "pairsYear": 14,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "2.0.1",
+     "to": "2.1.0",
+     "at": "2019-10-18T18:01:49.218Z",
+     "by": "google-wombot",
+     "stayed": 0
+    }
+   ]
+  },
+  {
+   "n": "html-encoding-sniffer",
+   "pairs": 9,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
    "ev": []
+  },
+  {
+   "n": "@typescript-eslint/type-utils",
+   "pairs": 3385,
+   "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
+   "ev": []
+  },
+  {
+   "n": "rolldown",
+   "pairs": 663,
+   "unread": 15,
+   "pairsYear": 65,
+   "publisherNotListed": {
+    "all": 87,
+    "year": 65
+   },
+   "ev": [
+    {
+     "from": "0.4.1-alpha.19",
+     "to": "0.5.0-canary-9cbba9e-20240324233010",
+     "at": "2024-03-24T23:31:08.241Z",
+     "by": "rolldownbot",
+     "stayed": 0
+    }
+   ]
   },
   {
    "n": "extend",
    "pairs": 12,
    "unread": 1,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.1.3",
@@ -4799,21 +6793,58 @@
    ]
   },
   {
-   "n": "@eslint/object-schema",
-   "pairs": 10,
+   "n": "@eslint/config-helpers",
+   "pairs": 17,
    "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 10,
+    "year": 7
+   },
    "ev": []
   },
   {
-   "n": "@typescript-eslint/type-utils",
-   "pairs": 3385,
-   "unread": 43,
+   "n": "@eslint/object-schema",
+   "pairs": 10,
+   "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 7,
+    "year": 5
+   },
+   "ev": []
+  },
+  {
+   "n": "@humanfs/node",
+   "pairs": 19,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
+   "ev": []
+  },
+  {
+   "n": "json-buffer",
+   "pairs": 14,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@opentelemetry/semantic-conventions",
    "pairs": 126,
    "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 8,
+    "year": 7
+   },
    "ev": [
     {
      "from": "1.13.0",
@@ -4825,15 +6856,14 @@
    ]
   },
   {
-   "n": "@aws-sdk/token-providers",
-   "pairs": 525,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "jest-util",
    "pairs": 276,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 15,
+    "year": 0
+   },
    "ev": [
     {
      "from": "11.0.1",
@@ -4873,21 +6903,36 @@
    ]
   },
   {
-   "n": "json-buffer",
-   "pairs": 14,
+   "n": "data-urls",
+   "pairs": 12,
    "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
   },
   {
-   "n": "@humanfs/node",
-   "pairs": 19,
+   "n": "@aws-sdk/token-providers",
+   "pairs": 525,
    "unread": 0,
+   "pairsYear": 230,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "tar-stream",
    "pairs": 68,
    "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.1.4",
@@ -4899,101 +6944,146 @@
    ]
   },
   {
-   "n": "rolldown",
-   "pairs": 663,
-   "unread": 15,
-   "ev": [
-    {
-     "from": "0.4.1-alpha.19",
-     "to": "0.5.0-canary-9cbba9e-20240324233010",
-     "at": "2024-03-24T23:31:08.241Z",
-     "by": "rolldownbot",
-     "stayed": 0
-    }
-   ]
-  },
-  {
-   "n": "data-urls",
-   "pairs": 12,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "object-keys",
    "pairs": 31,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "which-typed-array",
    "pairs": 26,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ts-api-utils",
    "pairs": 51,
    "unread": 0,
+   "pairsYear": 6,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
   },
   {
    "n": "lodash.merge",
    "pairs": 36,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "log-symbols",
    "pairs": 13,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@eslint/eslintrc",
-   "pairs": 50,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "end-of-stream",
    "pairs": 15,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "esprima",
    "pairs": 45,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@eslint/eslintrc",
+   "pairs": 50,
+   "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 5,
+    "year": 4
+   },
    "ev": []
   },
   {
    "n": "@radix-ui/primitive",
    "pairs": 106,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@smithy/node-http-handler",
-   "pairs": 121,
-   "unread": 2,
+   "pairsYear": 34,
+   "publisherNotListed": {
+    "all": 34,
+    "year": 34
+   },
    "ev": []
   },
   {
    "n": "indent-string",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@smithy/node-http-handler",
+   "pairs": 121,
+   "unread": 2,
+   "pairsYear": 52,
+   "publisherNotListed": {
+    "all": 30,
+    "year": 30
+   },
    "ev": []
   },
   {
    "n": "define-properties",
    "pairs": 9,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@opentelemetry/api",
    "pairs": 66,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 4
+   },
    "ev": [
     {
      "from": "1.4.1",
@@ -5008,6 +7098,11 @@
    "n": "d3-array",
    "pairs": 61,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "2.4.0",
@@ -5022,6 +7117,11 @@
    "n": "@vitest/expect",
    "pairs": 218,
    "unread": 2,
+   "pairsYear": 48,
+   "publisherNotListed": {
+    "all": 76,
+    "year": 48
+   },
    "ev": [
     {
      "from": "1.2.2",
@@ -5036,12 +7136,22 @@
    "n": "chownr",
    "pairs": 10,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "slice-ansi",
    "pairs": 18,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.2",
@@ -5063,84 +7173,154 @@
    "n": "domelementtype",
    "pairs": 16,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "@humanfs/core",
    "pairs": 19,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "@noble/hashes",
    "pairs": 49,
    "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 6,
+    "year": 6
+   },
    "ev": []
   },
   {
    "n": "set-function-length",
    "pairs": 6,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "core-util-is",
    "pairs": 3,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "tldts-core",
-   "pairs": 837,
-   "unread": 3,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@rolldown/binding-linux-x64-gnu",
    "pairs": 633,
    "unread": 15,
+   "pairsYear": 65,
+   "publisherNotListed": {
+    "all": 87,
+    "year": 65
+   },
    "ev": []
   },
   {
    "n": "split2",
    "pairs": 21,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "@smithy/core",
-   "pairs": 182,
-   "unread": 2,
+   "n": "tldts-core",
+   "pairs": 837,
+   "unread": 3,
+   "pairsYear": 66,
+   "publisherNotListed": {
+    "all": 66,
+    "year": 66
+   },
    "ev": []
   },
   {
    "n": "anymatch",
    "pairs": 17,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@smithy/core",
+   "pairs": 182,
+   "unread": 2,
+   "pairsYear": 81,
+   "publisherNotListed": {
+    "all": 44,
+    "year": 44
+   },
    "ev": []
   },
   {
    "n": "is-regex",
    "pairs": 13,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@swc/helpers",
    "pairs": 81,
    "unread": 0,
+   "pairsYear": 7,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 4
+   },
    "ev": []
   },
   {
    "n": "p-try",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@radix-ui/react-use-layout-effect",
    "pairs": 98,
    "unread": 0,
+   "pairsYear": 16,
+   "publisherNotListed": {
+    "all": 16,
+    "year": 16
+   },
    "ev": [
     {
      "from": "1.1.0",
@@ -5152,33 +7332,58 @@
    ]
   },
   {
+   "n": "@img/sharp-libvips-linux-x64",
+   "pairs": 50,
+   "unread": 0,
+   "pairsYear": 22,
+   "publisherNotListed": {
+    "all": 29,
+    "year": 22
+   },
+   "ev": []
+  },
+  {
    "n": "xml-name-validator",
    "pairs": 4,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "xmlchars",
    "pairs": 8,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@img/sharp-libvips-linux-x64",
-   "pairs": 50,
-   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@aws-sdk/credential-provider-web-identity",
    "pairs": 357,
    "unread": 0,
+   "pairsYear": 106,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "for-each",
    "pairs": 5,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.3.2",
@@ -5193,6 +7398,11 @@
    "n": "@floating-ui/dom",
    "pairs": 85,
    "unread": 3,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 4
+   },
    "ev": [
     {
      "from": "0.1.8",
@@ -5207,6 +7417,11 @@
    "n": "schema-utils",
    "pairs": 54,
    "unread": 0,
+   "pairsYear": 12,
+   "publisherNotListed": {
+    "all": 12,
+    "year": 12
+   },
    "ev": [
     {
      "from": "0.1.0",
@@ -5235,6 +7450,11 @@
    "n": "gcp-metadata",
    "pairs": 66,
    "unread": 0,
+   "pairsYear": 13,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -5249,18 +7469,33 @@
    "n": "w3c-xmlserializer",
    "pairs": 13,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": []
   },
   {
    "n": "@img/sharp-linux-x64",
    "pairs": 58,
    "unread": 0,
+   "pairsYear": 25,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 25
+   },
    "ev": []
   },
   {
    "n": "rollup",
    "pairs": 1002,
    "unread": 0,
+   "pairsYear": 86,
+   "publisherNotListed": {
+    "all": 96,
+    "year": 84
+   },
    "ev": [
     {
      "from": "0.34.1",
@@ -5282,6 +7517,11 @@
    "n": "@floating-ui/core",
    "pairs": 63,
    "unread": 3,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 4,
+    "year": 4
+   },
    "ev": [
     {
      "from": "0.2.2",
@@ -5293,35 +7533,14 @@
    ]
   },
   {
-   "n": "resolve-pkg-maps",
-   "pairs": 0,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "rxjs",
-   "pairs": 167,
-   "unread": 0,
-   "ev": [
-    {
-     "from": "5.0.0-alpha.10",
-     "to": "5.0.0-alpha.11",
-     "at": "2015-12-01T00:27:19.345Z",
-     "by": "blesh",
-     "stayed": 0
-    }
-   ]
-  },
-  {
-   "n": "available-typed-arrays",
-   "pairs": 7,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "playwright-core",
    "pairs": 5820,
    "unread": 22,
+   "pairsYear": 570,
+   "publisherNotListed": {
+    "all": 1551,
+    "year": 539
+   },
    "ev": [
     {
      "from": "0.11.1-next.1584997668668",
@@ -5361,9 +7580,55 @@
    ]
   },
   {
+   "n": "resolve-pkg-maps",
+   "pairs": 0,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "available-typed-arrays",
+   "pairs": 7,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "rxjs",
+   "pairs": 167,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": [
+    {
+     "from": "5.0.0-alpha.10",
+     "to": "5.0.0-alpha.11",
+     "at": "2015-12-01T00:27:19.345Z",
+     "by": "blesh",
+     "stayed": 0
+    }
+   ]
+  },
+  {
    "n": "is-typed-array",
    "pairs": 20,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -5375,15 +7640,14 @@
    ]
   },
   {
-   "n": "@img/colour",
-   "pairs": 3,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "@opentelemetry/instrumentation",
    "pairs": 173,
    "unread": 0,
+   "pairsYear": 28,
+   "publisherNotListed": {
+    "all": 31,
+    "year": 28
+   },
    "ev": [
     {
      "from": "0.39.1",
@@ -5395,15 +7659,58 @@
    ]
   },
   {
+   "n": "@img/colour",
+   "pairs": 3,
+   "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 1
+   },
+   "ev": []
+  },
+  {
    "n": "env-paths",
    "pairs": 10,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "tldts",
+   "pairs": 855,
+   "unread": 3,
+   "pairsYear": 65,
+   "publisherNotListed": {
+    "all": 65,
+    "year": 65
+   },
+   "ev": []
+  },
+  {
+   "n": "htmlparser2",
+   "pairs": 79,
+   "unread": 2,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
    "ev": []
   },
   {
    "n": "async",
    "pairs": 92,
    "unread": 12,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.9.0",
@@ -5429,27 +7736,47 @@
    ]
   },
   {
-   "n": "htmlparser2",
-   "pairs": 79,
-   "unread": 2,
-   "ev": []
-  },
-  {
    "n": "decimal.js",
    "pairs": 52,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
-   "n": "tldts",
-   "pairs": 855,
-   "unread": 3,
+   "n": "@typescript-eslint/parser",
+   "pairs": 5074,
+   "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
+   "ev": []
+  },
+  {
+   "n": "possible-typed-array-names",
+   "pairs": 1,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@radix-ui/react-use-controllable-state",
    "pairs": 140,
    "unread": 0,
+   "pairsYear": 32,
+   "publisherNotListed": {
+    "all": 32,
+    "year": 32
+   },
    "ev": [
     {
      "from": "1.1.0",
@@ -5461,21 +7788,14 @@
    ]
   },
   {
-   "n": "possible-typed-array-names",
-   "pairs": 1,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@aws-sdk/credential-provider-node",
-   "pairs": 608,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "why-is-node-running",
    "pairs": 24,
    "unread": 0,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 1,
+    "year": 1
+   },
    "ev": [
     {
      "from": "1.2.2",
@@ -5497,12 +7817,22 @@
    "n": "is-callable",
    "pairs": 17,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "mimic-fn",
    "pairs": 8,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.1.0",
@@ -5514,15 +7844,25 @@
    ]
   },
   {
-   "n": "@typescript-eslint/parser",
-   "pairs": 5074,
-   "unread": 43,
+   "n": "@aws-sdk/credential-provider-node",
+   "pairs": 608,
+   "unread": 0,
+   "pairsYear": 115,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "tsx",
    "pairs": 142,
    "unread": 5,
+   "pairsYear": 24,
+   "publisherNotListed": {
+    "all": 24,
+    "year": 24
+   },
    "ev": [
     {
      "from": "1.0.0",
@@ -5537,6 +7877,11 @@
    "n": "is-promise",
    "pairs": 8,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "2.2.2",
@@ -5548,15 +7893,14 @@
    ]
   },
   {
-   "n": "@floating-ui/utils",
-   "pairs": 20,
-   "unread": 3,
-   "ev": []
-  },
-  {
    "n": "write-file-atomic",
    "pairs": 34,
    "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 2
+   },
    "ev": [
     {
      "from": "1.1.3",
@@ -5599,12 +7943,33 @@
    "n": "sprintf-js",
    "pairs": 7,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@floating-ui/utils",
+   "pairs": 20,
+   "unread": 3,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 3,
+    "year": 3
+   },
    "ev": []
   },
   {
    "n": "follow-redirects",
    "pairs": 73,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.0.6",
@@ -5630,21 +7995,36 @@
    ]
   },
   {
-   "n": "xtend",
-   "pairs": 16,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "@smithy/signature-v4",
    "pairs": 104,
    "unread": 2,
+   "pairsYear": 39,
+   "publisherNotListed": {
+    "all": 26,
+    "year": 26
+   },
+   "ev": []
+  },
+  {
+   "n": "xtend",
+   "pairs": 16,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "merge-stream",
    "pairs": 12,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.1.8",
@@ -5663,9 +8043,36 @@
    ]
   },
   {
+   "n": "data-uri-to-buffer",
+   "pairs": 20,
+   "unread": 0,
+   "pairsYear": 2,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 2
+   },
+   "ev": []
+  },
+  {
+   "n": "kind-of",
+   "pairs": 25,
+   "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
    "n": "axios",
    "pairs": 150,
    "unread": 0,
+   "pairsYear": 27,
+   "publisherNotListed": {
+    "all": 32,
+    "year": 25
+   },
    "ev": [
     {
      "from": "0.10.0",
@@ -5691,72 +8098,47 @@
    ]
   },
   {
-   "n": "data-uri-to-buffer",
-   "pairs": 20,
+   "n": "@aws-sdk/credential-provider-env",
+   "pairs": 351,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "kind-of",
-   "pairs": 25,
-   "unread": 0,
+   "pairsYear": 99,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@emnapi/runtime",
    "pairs": 62,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@aws-sdk/credential-provider-env",
-   "pairs": 351,
-   "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "@vitejs/plugin-react",
-   "pairs": 93,
-   "unread": 0,
+   "pairsYear": 23,
+   "publisherNotListed": {
+    "all": 26,
+    "year": 23
+   },
    "ev": []
   },
   {
    "n": "@aws-sdk/nested-clients",
    "pairs": 214,
    "unread": 0,
-   "ev": []
-  },
-  {
-   "n": "mute-stream",
-   "pairs": 11,
-   "unread": 1,
-   "ev": [
-    {
-     "from": "0.0.8",
-     "to": "1.0.0",
-     "at": "2022-12-13T05:35:23.814Z",
-     "by": "lukekarrys",
-     "stayed": 0
-    },
-    {
-     "from": "1.0.0",
-     "to": "2.0.0",
-     "at": "2024-09-24T19:12:06.702Z",
-     "by": "npm-cli-ops",
-     "stayed": 3
-    }
-   ]
-  },
-  {
-   "n": "@smithy/fetch-http-handler",
-   "pairs": 111,
-   "unread": 2,
+   "pairsYear": 116,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "google-auth-library",
    "pairs": 184,
    "unread": 0,
+   "pairsYear": 17,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.9.8",
@@ -5796,9 +8178,62 @@
    ]
   },
   {
+   "n": "mute-stream",
+   "pairs": 11,
+   "unread": 1,
+   "pairsYear": 1,
+   "publisherNotListed": {
+    "all": 2,
+    "year": 1
+   },
+   "ev": [
+    {
+     "from": "0.0.8",
+     "to": "1.0.0",
+     "at": "2022-12-13T05:35:23.814Z",
+     "by": "lukekarrys",
+     "stayed": 0
+    },
+    {
+     "from": "1.0.0",
+     "to": "2.0.0",
+     "at": "2024-09-24T19:12:06.702Z",
+     "by": "npm-cli-ops",
+     "stayed": 3
+    }
+   ]
+  },
+  {
+   "n": "@vitejs/plugin-react",
+   "pairs": 93,
+   "unread": 0,
+   "pairsYear": 18,
+   "publisherNotListed": {
+    "all": 22,
+    "year": 18
+   },
+   "ev": []
+  },
+  {
+   "n": "@smithy/fetch-http-handler",
+   "pairs": 111,
+   "unread": 2,
+   "pairsYear": 39,
+   "publisherNotListed": {
+    "all": 24,
+    "year": 24
+   },
+   "ev": []
+  },
+  {
    "n": "hosted-git-info",
    "pairs": 76,
    "unread": 0,
+   "pairsYear": 4,
+   "publisherNotListed": {
+    "all": 6,
+    "year": 4
+   },
    "ev": [
     {
      "from": "2.1.0",
@@ -5834,18 +8269,33 @@
    "n": "strip-indent",
    "pairs": 10,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "@smithy/util-utf8",
    "pairs": 44,
    "unread": 0,
+   "pairsYear": 30,
+   "publisherNotListed": {
+    "all": 22,
+    "year": 22
+   },
    "ev": []
   },
   {
    "n": "deepmerge",
    "pairs": 45,
    "unread": 0,
+   "pairsYear": 0,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": [
     {
      "from": "0.2.7",
@@ -5864,27 +8314,47 @@
    ]
   },
   {
-   "n": "get-east-asian-width",
-   "pairs": 8,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "jackspeak",
    "pairs": 65,
    "unread": 0,
+   "pairsYear": 5,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "ip-address",
    "pairs": 70,
    "unread": 0,
+   "pairsYear": 19,
+   "publisherNotListed": {
+    "all": 17,
+    "year": 17
+   },
+   "ev": []
+  },
+  {
+   "n": "get-east-asian-width",
+   "pairs": 8,
+   "unread": 0,
+   "pairsYear": 3,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "use-sync-external-store",
    "pairs": 2405,
    "unread": 15,
+   "pairsYear": 377,
+   "publisherNotListed": {
+    "all": 239,
+    "year": 239
+   },
    "ev": [
     {
      "from": "0.0.0-experimental-be229c565-20220613",
@@ -5903,27 +8373,47 @@
    ]
   },
   {
-   "n": "@aws-sdk/credential-provider-ini",
-   "pairs": 587,
-   "unread": 0,
-   "ev": []
-  },
-  {
    "n": "@aws-sdk/credential-provider-sso",
    "pairs": 537,
    "unread": 0,
+   "pairsYear": 106,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
+   "ev": []
+  },
+  {
+   "n": "@aws-sdk/credential-provider-ini",
+   "pairs": 587,
+   "unread": 0,
+   "pairsYear": 111,
+   "publisherNotListed": {
+    "all": 0,
+    "year": 0
+   },
    "ev": []
   },
   {
    "n": "lucide-react",
    "pairs": 747,
    "unread": 6,
+   "pairsYear": 115,
+   "publisherNotListed": {
+    "all": 121,
+    "year": 115
+   },
    "ev": []
   },
   {
    "n": "playwright",
    "pairs": 5833,
    "unread": 22,
+   "pairsYear": 570,
+   "publisherNotListed": {
+    "all": 691,
+    "year": 539
+   },
    "ev": [
     {
      "from": "0.9.24",
@@ -5966,6 +8456,11 @@
    "n": "vite",
    "pairs": 776,
    "unread": 2,
+   "pairsYear": 77,
+   "publisherNotListed": {
+    "all": 102,
+    "year": 77
+   },
    "ev": [
     {
      "from": "2.1.5",
@@ -5980,6 +8475,11 @@
    "n": "@typescript-eslint/eslint-plugin",
    "pairs": 4991,
    "unread": 43,
+   "pairsYear": 604,
+   "publisherNotListed": {
+    "all": 751,
+    "year": 604
+   },
    "ev": []
   }
  ]

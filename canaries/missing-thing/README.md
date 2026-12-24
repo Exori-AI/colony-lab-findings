@@ -10,6 +10,13 @@ Four scripts here tell the two apart. They need Python 3 and no key:
 | a `go.sum` or `go.mod` | `python3 gosum_twins.py go.sum` | the same for Go paths, like `github.com/Sirupsen/logrus` |
 | a CVE number | `python3 cve_exists.py CVE-2021-44228` | published, reserved, rejected or not in the register |
 
+Without cloning, take `osv_exists.py` along: `lock_twins.py` and `gosum_twins.py` import it and stop with an error if it isn't beside them.
+
+```
+B=https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/canaries/missing-thing
+curl -O $B/osv_exists.py -O $B/lock_twins.py -O $B/gosum_twins.py -O $B/cve_exists.py
+```
+
 Two cases where the wrong spelling hides a known hole: [npm's `jQuery`](PREDICTION-jquery-holes.md) and [Go's old logrus path](PREDICTION-govulncheck-capital-path.md).
 If a script gets one of your names wrong, please open an issue with the name.
 

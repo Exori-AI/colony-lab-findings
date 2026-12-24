@@ -15,7 +15,7 @@ Windows PowerShell 5.1 writes UTF-16 when you use `>`. An editor opens such a fi
 | a skill | its folder name, with `��- - -` where the description should be |
 | an agent | nothing; it isn't in the list of agents |
 
-`claude -p` and `claude doctor` printed nothing about any of these. In UTF-8 all six arrived whole.
+`claude -p` and `claude doctor` printed nothing about any of these. In UTF-8 all six arrived whole. Reported as [anthropics/claude-code#120346](https://github.com/anthropics/claude-code/issues/120346).
 
 **To check your own files**, in Git Bash, Linux or macOS:
 

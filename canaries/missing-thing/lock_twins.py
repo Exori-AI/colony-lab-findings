@@ -53,6 +53,6 @@ def main(a):
             if n == name: hits += 1; print(f"{n}@{v} ({path}): no advisories under this name, {len(ids)} under {other}. Last published: {n} {last(mine)}, {other} {last(twin)}")
         if other in names: print(f"  {name} and {other}: both are in this file")
     print(f"{hits} of {len(found)} packages; names with a capital: {len(capital)}")
-    print(f"Advisories from one source, api.osv.dev, at {datetime.now(timezone.utc):%Y-%m-%d %H:%MZ}. 0 means OSV knows no name here whose advisories are only under the other spelling.")
+    print(f"Advisories from one source, api.osv.dev, at {datetime.now(timezone.utc):%Y-%m-%d %H:%MZ}. No second source was asked. 0 means OSV knows no name here whose advisories are only under the other spelling.")
     return worst
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

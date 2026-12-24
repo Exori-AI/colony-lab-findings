@@ -1,0 +1,12 @@
+lockfileVersion: '6.0'
+
+packages:
+
+  /@babel/code-frame@7.24.7:
+    resolution: {integrity: sha512-aa}
+
+  /ts-node@10.9.1(@types/node@20.0.0)(typescript@5.0.0):
+    resolution: {integrity: sha512-bb}
+
+  /tsx@1.0.0:
+    resolution: {integrity: sha512-cc}

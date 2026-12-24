@@ -1,0 +1,23 @@
+lockfileVersion: 5.4
+
+packages:
+
+  /@babel/code-frame/7.24.7:
+    resolution: {integrity: sha512-aa}
+    dev: true
+
+  /ts-node/10.9.1_typescript@5.0.0:
+    resolution: {integrity: sha512-bb}
+
+  /tsx/1.0.0:
+    resolution: {integrity: sha512-cc}
+
+  file:packages/local:
+    resolution: {directory: packages/local, type: directory}
+    name: local
+    version: 1.0.0
+
+  github.com/a/fork/0123456789:
+    resolution: {tarball: https://codeload.github.com/a/fork/tar.gz/0123456789}
+    name: fork
+    version: 2.0.0

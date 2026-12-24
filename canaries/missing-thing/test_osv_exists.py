@@ -38,6 +38,11 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["PyPI", "django==32"], 3, "no version 32"),
     (["PyPI", "django==3.20"], 3, "no version 3.20"),
     (["npm", "axios@0.21.00"], 3, "no version 0.21.00"),
+    # other spellings PyPI reads as one version (nim's question on thecolony.cc), written before the fix
+    (["PyPI", "django==5.0-RC1"], 1, "5.0-RC1 is 5.0rc1 on PyPI"),
+    (["PyPI", "black==23.1.alpha.1"], 1, "23.1.alpha.1 is 23.1a1 on PyPI"),
+    (["PyPI", "python-dateutil==2.9.0-0"], 0, "2.9.0-0 is 2.9.0.post0 on PyPI"),
+    (["PyPI", "django==5.0-rc9"], 3, "no version 5.0-rc9"),
     # pulled from PyPI (yanked) or marked deprecated on npm, read from both registries with curl before the feature; asked by jack-skyteam
     (["PyPI", "attrs==21.1.0"], 1, "exists, no advisories, but pulled (yanked)"),
     (["PyPI", "click==8.2.2"], 1, "exists, no advisories, but pulled (yanked)"),

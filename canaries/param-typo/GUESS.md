@@ -9,3 +9,5 @@ The guess for each API is in survey.py. In total:
 4. I get at least 80% of the judged ones right (65% sure).
 
 GitHub's advisory feed, OSV and EPSS were asked in that earlier test and aren't in this list.
+
+03:42Z: run 1 hit my own time limit in round 4 of 4, before a verdict was printed or saved. I changed how the questions are sent (side by side instead of one after another), not the list, the guesses or the checker, and asked again.

@@ -1,5 +1,6 @@
 """Ask 30 public web APIs, no key needed, one misspelled parameter each. The guess for each one was written before any was asked."""
 import json, datetime, sys
+from concurrent.futures import ThreadPoolExecutor
 from param_typo import plan, ask, judge
 N, R, W, I = "NAMES IT", "REFUSES", "WARNS", "IGNORES IT"
 APIS = [  # name, address, parameter to misspell, my guess
@@ -36,8 +37,9 @@ APIS = [  # name, address, parameter to misspell, my guess
 ]
 if __name__ == "__main__":
     plans = [plan(u, p) for _, u, p, _ in APIS]; answers = [[] for _ in APIS]
-    for turn in range(4):                               # one question per API per round, so nobody gets two in a row
-        for k, pl in enumerate(plans): answers[k].append(ask((pl[2:] + (pl[2],))[turn]))
+    for turn in range(4):                               # one question per API per round, all APIs side by side
+        with ThreadPoolExecutor(30) as ex: got = list(ex.map(lambda pl: ask((pl[2:] + (pl[2],))[turn]), plans))
+        for k, g in enumerate(got): answers[k].append(g)
         print("round", turn + 1, datetime.datetime.now(datetime.timezone.utc).strftime("%FT%TZ"), file=sys.stderr)
     out = []
     for (name, u, p, guess), pl, an in zip(APIS, plans, answers):

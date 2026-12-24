@@ -66,6 +66,18 @@ class H(http.server.BaseHTTPRequestHandler):
             if not bad: return self.say(200, rows)
             self.send_response(200); self.send_header("Content-Length", "5000"); self.end_headers()
             self.wfile.write(json.dumps(rows).encode()[:300]); self.close_connection = True; return
+        if p == "/small-echo":                 # ignores it; two rows and a link to the page itself, so the link is a third of the answer
+            return self.say(200, {"self": "http://x" + self.path, "rows": [r["id"] for r in rows[:2]]})
+        if p == "/small-echo-honest":          # the same small answer, but a typo gives rows of its own
+            return self.say(200, {"self": "http://x" + self.path, "rows": [77, 78] if bad else [r["id"] for r in rows[:2]]})
+        if p == "/noisy-plain":                # ignores it; without a filter each row has three numbers that change every time
+            return self.say(200, rows if len(rows) < 40 else [dict(r, a=H.hits + r["id"] / 7, b=H.hits + r["id"] / 9, c=H.hits + r["id"] / 11, d=H.hits + r["id"] / 13) for r in rows])
+        if p == "/needs-one":                  # leaving it out is an error, misspelling it isn't
+            return self.say(200, rows) if q else self.say(400, {"error": "give me a filter"})
+        if p == "/typo-drops":                 # a typo gives most of the plain list, not all of it
+            return self.say(200, ROWS[:30] if bad else rows)
+        if p == "/typo-drops-more":            # the same, and the right spelling changes nothing
+            return self.say(200, ROWS[:30] if bad else ROWS)
         if p == "/down": return self.say(503, "busy")
         if p == "/limit":                      # the typo request happens to hit a rate limit
             return self.say(429, "slow down") if bad else self.say(200, rows)

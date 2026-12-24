@@ -1,0 +1,26 @@
+line  71 0/1        noticed by neither | if m: return " ".join(t[max(0, m.start() - 70):m.end() + 50].split())
+line  74 threshold  noticed by neither | def like(a, b): return len(a & b) / len(a | b) if a | b else 1.0
+line  91 and/or     noticed by neither | if not good(rs) or not good(r2s): return "CAN'T TELL", 2, codes + " | the address as given didn't work"
+line  92 and/or     noticed by own     | if ts is None or ts in (429, 502, 503, 504): return "CAN'T TELL", 2, codes + " | the misspelled question got no usable answer"
+line  98 and/or     noticed by neither | if good(ns) and good(n2s):                              # counters and scores that only the plain answer has
+line 103 and/or     noticed by neither | if not good(ns) and not good(n2s): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
+line 107 and/or     noticed by own     | if not good(ns) or not good(n2s) or not N or steady < 0.5: return "CAN'T TELL", 2, codes + " | without the parameter the answer changes each
+line  90 and/or     noticed by blind   | good = lambda s: s is not None and 200 <= s < 300
+line  96 threshold  noticed by neither | if like(R, R2) < 0.5: return "CAN'T TELL", 2, codes + " | the same question gives a different answer each time"
+line 103 not        noticed by neither | if not good(ns) and not good(n2s): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
+line 103 not        noticed by neither | if not good(ns) and not good(n2s): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
+line 110 and/or     noticed by neither | return ("IGNORES IT", 1, codes + how) if a >= 0.9 * steady and a > b else ("SOMETHING ELSE", 3, codes + how)
+line 100 comparison noticed by neither | if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+line 107 threshold  noticed by neither | if not good(ns) or not good(n2s) or not N or steady < 0.5: return "CAN'T TELL", 2, codes + " | without the parameter the answer changes each
+line 100 threshold  noticed by neither | if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+line 101 and/or     noticed by neither | R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
+line 105 threshold  noticed by neither | if R == N and like(T, N) < 0.9 * steady: return "SOMETHING ELSE", 3, codes + " | leaving it out changes nothing, misspelling it does"
+line 110 threshold  noticed by neither | return ("IGNORES IT", 1, codes + how) if a >= 0.9 * steady and a > b else ("SOMETHING ELSE", 3, codes + how)
+line 100 comparison noticed by neither | if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+line 100 comparison noticed by neither | if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+line 101 0/1        noticed by neither | R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
+line 101 0/1        noticed by neither | R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
+line 101 0/1        noticed by neither | R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
+line 100 0/1        noticed by neither | if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+line 100 0/1        noticed by neither | if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+51 breaks: own 27 cases notice 28, blind 24 cases notice 27, neither notices 22

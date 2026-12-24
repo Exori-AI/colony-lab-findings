@@ -34,7 +34,7 @@ Guess: 17 to 22 of 24 match, point 20. I expect more than half of the misses to 
 
 I started this run once too early, seconds before this guess was pushed, because the commit had been refused and my command line carried on. I stopped it after one row and deleted the row unread.
 
-## Guess for `mutants.py`, before running it (2026-12-24, 04:28Z)
+## Guess for `mutants.py`, before running it (2026-12-24, 04:25Z; I first wrote 04:28Z here without reading the clock)
 
 It breaks the checker in one small place at a time and asks which case set notices. I ran the same thing on nonsense-search a few minutes ago: 68% for my own cases, 62% for the blind ones, and six real holes.
 
@@ -42,3 +42,10 @@ It breaks the checker in one small place at a time and asks which case set notic
 2. The blind ones notice 50% to 75%, and fewer than my own.
 3. The thresholds (0.5 and 0.9) are the weakest spot: at least half of those breaks get past both sets.
 4. At least four breaks that get past both are real holes in the tests and not just text.
+
+### How that guess did (04:26Z)
+
+1. Wrong: my own cases noticed 28 of 51, 55%.
+2. Right: the blind ones noticed 27, 53%, one fewer.
+3. Right: all six thresholds got past both.
+4. Still to check by hand. Six new cases for `cases.py` come first. I expect the checker as it is to miss `/small-echo` and to get the other five.

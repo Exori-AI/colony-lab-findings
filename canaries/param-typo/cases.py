@@ -31,6 +31,13 @@ CASES = [
     ("/busy-typo?kind=even", "kind", "CAN'T TELL", 2),
     ("/own-page?kind=even", "kind", "SOMETHING ELSE", 3),
     ("/cut?kind=even", "kind", "CAN'T TELL", 2),
+    # added after mutants.py broke the checker in 51 places and these cases missed 23, before the checker was changed for them
+    ("/small-echo?kind=even", "kind", "IGNORES IT", 1),
+    ("/small-echo-honest?kind=even", "kind", "SOMETHING ELSE", 3),
+    ("/noisy-plain?kind=even", "kind", "IGNORES IT", 1),
+    ("/needs-one?kind=even", "kind", "SOMETHING ELSE", 3),
+    ("/typo-drops?kind=even", "kind", "SOMETHING ELSE", 3),
+    ("/typo-drops-more?kind=even", "kind", "SOMETHING ELSE", 3),
 ]
 if __name__ == "__main__":
     s, base = server.start(); ok = 0

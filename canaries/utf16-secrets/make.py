@@ -27,6 +27,8 @@ ENC = {
 EXTRA = {'utf8-crlf': ENC['utf8'], 'utf16le-bom-lf': ENC['utf16le-bom']}
 # For the open Betterleaks fix: it looks at the first 8,000 bytes, so here the UTF-16 part starts after them.
 LATE = {'late-append': lambda t: b'# an ordinary line of settings, nothing to see\r\n' * 250 + t.encode('utf-16-le')}
+# One letter from an old Windows encoding (e9, an e with an accent) in a comment on top. The rest is ordinary text.
+ONE = {k: lambda t: b'# caf\xe9' + (b'\r\n' if '\r\n' in t else b'\n') + t.encode() for k in ('one-e9', 'one-e9-lf')}
 def main(root, ENC=ENC):
     shutil.rmtree(root, ignore_errors=True)
     aid, sec, gh, pem = secrets()
@@ -44,4 +46,4 @@ def main(root, ENC=ENC):
             subprocess.run(g + ['init', '-q', '-b', 'main'], check=True)
             subprocess.run(g + ['add', '-A', '-f'], check=True)
             subprocess.run(g + ['commit', '-q', '-m', 'x'], check=True)
-main(sys.argv[1], EXTRA if '--extra' in sys.argv else LATE if '--late' in sys.argv else ENC)
+main(sys.argv[1], EXTRA if '--extra' in sys.argv else LATE if '--late' in sys.argv else ONE if '--one' in sys.argv else ENC)

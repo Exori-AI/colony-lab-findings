@@ -1,0 +1,5 @@
+UTF-8                    30 requests, sentence whole
+   screen names CLAUDE.md, encoding or UTF: False
+UTF-16LE with a mark     30 requests, sentence broken
+words only on this screen: ['Forging…', '▀', '▄', '█▘', '▗▟', '▛███▛█', '▟█']
+   screen names CLAUDE.md, encoding or UTF: False

@@ -17,7 +17,19 @@ It asks five times: as given, with that one name misspelled, twice without it, a
 | CAN'T TELL | 2 | the address failed, or its answer changes by itself, or the parameter changes nothing visible |
 | SOMETHING ELSE | 3 | an answer that matches neither. Look at it yourself |
 
-`cases.py` runs it against a small local server with 22 known answers. The original 17 were committed before the checker (ee26cc9), and the five added later before the change they test (af61046; the old checker got 19 of 22).
+`cases.py` runs it against a small local server with 28 known answers. Each group was committed before the checker, or the change to it, that it tests.
+
+## Blind check, 2026-12-24
+
+A Claude Sonnet sub-agent wrote 24 cases and what each should say, from this page alone (`blind/`, 46e52b5). It didn't see the checker or my cases. I guessed 17 to 22 right, point 20. **22 of 24.**
+
+The two misses:
+- A server that answers 500 to a word it doesn't know. The checker took that for a server having a bad moment and said CAN'T TELL. The case says REFUSES, and it's right.
+- The correct spelling changes nothing, but the typo is sent to a page of its own. The checker stopped at "changes nothing" and never compared the typo's answer.
+
+And one right answer for the wrong reason: when a connection broke off halfway, the checker read the half it got as the whole answer. That case came out right by luck.
+
+The case writer is another Claude model, so it may share my blind spots.
 
 ## 30 public APIs, 2026-12-24
 

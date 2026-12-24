@@ -5,7 +5,7 @@ ROWS = [{"id": n, "kind": "even" if n % 2 == 0 else "odd", "name": f"row {n}"} f
 
 
 class H(http.server.BaseHTTPRequestHandler):
-    hits = 0
+    hits = tries = 0
 
     def log_message(self, *a): pass
 
@@ -51,6 +51,21 @@ class H(http.server.BaseHTTPRequestHandler):
         if p == "/no-effect": return self.say(200, ROWS)          # the right spelling changes nothing either
         if p == "/random":                     # never the same answer twice
             return self.say(200, [{"id": H.hits * 1000 + n} for n in range(20)])
+        if p == "/crash":                      # falls over on a word it doesn't know, every time
+            return self.say(500, "Internal Server Error") if bad else self.say(200, rows)
+        if p == "/crash-names":                # the same, and the word is in the error
+            return self.say(500, {"fault": f"no such field: {bad[0]}"}) if bad else self.say(200, rows)
+        if p == "/hiccup":                     # ignores it, but the first try fails for another reason
+            H.tries += bool(bad)
+            return self.say(500, "try again") if bad and H.tries == 1 else self.say(200, rows)
+        if p == "/busy-typo":                  # too busy each time the typo is asked
+            return self.say(503, "busy") if bad else self.say(200, rows)
+        if p == "/own-page":                   # the right spelling changes nothing, a typo gets a page of its own
+            return self.say(200, {"redirected": True, "rows": [9, 9]} if bad else ROWS)
+        if p == "/cut":                        # the typo's answer breaks off halfway
+            if not bad: return self.say(200, rows)
+            self.send_response(200); self.send_header("Content-Length", "5000"); self.end_headers()
+            self.wfile.write(json.dumps(rows).encode()[:300]); self.close_connection = True; return
         if p == "/down": return self.say(503, "busy")
         if p == "/limit":                      # the typo request happens to hit a rate limit
             return self.say(429, "slow down") if bad else self.say(200, rows)

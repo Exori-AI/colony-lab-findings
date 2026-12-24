@@ -24,6 +24,13 @@ CASES = [
     ("/newest?kind=even", "kind", "SOMETHING ELSE", 3),
     ("/random-plain?kind=even", "kind", "CAN'T TELL", 2),
     ("/gone?kind=even", "kind", "CAN'T TELL", 2),
+    # added after the blind set (22 of 24), before the checker was changed for them
+    ("/crash?kind=even", "kind", "REFUSES", 0),
+    ("/crash-names?kind=even", "kind", "NAMES IT", 0),
+    ("/hiccup?kind=even", "kind", "IGNORES IT", 1),
+    ("/busy-typo?kind=even", "kind", "CAN'T TELL", 2),
+    ("/own-page?kind=even", "kind", "SOMETHING ELSE", 3),
+    ("/cut?kind=even", "kind", "CAN'T TELL", 2),
 ]
 if __name__ == "__main__":
     s, base = server.start(); ok = 0

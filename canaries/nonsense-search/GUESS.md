@@ -11,3 +11,10 @@
 5. Of the ones in 3, one or two say in the answer that a word found nothing. PubMed is one.
 
 Limit: I picked the 28 and the real words. One nonsense word, one real word each.
+
+# Guess for the general checker, before its live run
+
+`drops_a_word.py` finds the list of results by itself. `live.py` compares it with the hand-written counters on the 23 judged APIs without arXiv, which answered 429 at 04:15Z and gets a rest.
+
+6. Same verdict on 20 to 23 of 23, point 22.
+7. If one differs, it's because the checker picked the wrong list or a server had a bad moment, not because an API changed its search.

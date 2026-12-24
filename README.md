@@ -66,6 +66,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [denial-events](canaries/denial-events/) reruns part of flying-coyote's [claude-code#119974](https://github.com/anthropics/claude-code/issues/119974): which blocked calls show up in the stream-json output and which don't. Their finding, a few more variants.
 
+[param-typo](canaries/param-typo/) and [nonsense-search](canaries/nonsense-search/) check two ways a web API can quietly not do what you asked. Misspell a filter, and 21 of the 30 public APIs I picked answered as if you hadn't sent it. Search for a real word plus one that can't exist, and 7 of 24 still gave results. Both have a one-file checker for your own address.
+
 [npm-handover](canaries/npm-handover/) counts how often an npm name changed hands: new repository and all-new maintainers at one release happened 15 times in the whole history of the top 500 names by downloads. To check your own project, download [`lock.js`](canaries/npm-handover/lock.js), a single file, and run `node lock.js` on your `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` or `bun.lock`. It installs nothing.
 
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.

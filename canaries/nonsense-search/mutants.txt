@@ -1,0 +1,15 @@
+line  51 and/or     noticed by own     | if not isinstance(o, dict) or k not in o: return None
+line  53 comparison noticed by own     | return len(o or []) if o is None or isinstance(o, list) else None
+line  60 0/1        noticed by neither | return " ".join(t[max(0, m.start() - 60):m.end() + 30].split()) if m else None
+line  67 and/or     noticed by neither | if A is None or B is None or C is None: return "CAN'T TELL", 2, "an answer that isn't JSON, Atom or RSS"
+line  73 and/or     noticed by neither | name = lambda p: p if isinstance(p, str) else ".".join(p) or "the list"
+line  78 0/1        noticed by neither | if not searched: return "FINDS NONSENSE", 1, seen
+line  79 0/1        noticed by neither | if not any(v[2] for v in searched): return "WANTS BOTH", 0, seen
+line  81 0/1        noticed by neither | return ("SAYS SO", 0, f"{seen} | {said}") if said else ("DROPS A WORD", 1, seen)
+line  81 0/1        noticed by neither | return ("SAYS SO", 0, f"{seen} | {said}") if said else ("DROPS A WORD", 1, seen)
+line  65 0/1        noticed by neither | if [x[0] for x in (a, b, c)] != [200] * 3: return "CAN'T TELL", 2, f"statuses {a[0]}, {b[0]}, {c[0]}"
+line  65 0/1        noticed by neither | if [x[0] for x in (a, b, c)] != [200] * 3: return "CAN'T TELL", 2, f"statuses {a[0]}, {b[0]}, {c[0]}"
+line  65 0/1        noticed by neither | if [x[0] for x in (a, b, c)] != [200] * 3: return "CAN'T TELL", 2, f"statuses {a[0]}, {b[0]}, {c[0]}"
+line  70 min/max    noticed by neither | full = [at for at, l in lists(A) if l]; places = [at for at in full if len(at) == min(map(len, full))]
+line  74 comparison noticed by neither | seen = f"rows for {real}, {word}, both: " + "; ".join(f"{name(p)} " + ", ".join("?" if x is None else str(x) for x in v)
+37 breaks: own cases notice 25, blind cases notice 23, neither notices 12

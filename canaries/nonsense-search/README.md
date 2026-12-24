@@ -40,9 +40,10 @@ python3 drops_a_word.py "https://api.example.org/search?q={q}" penguin
 
 `{q}` is where the words go, and the second argument is a word that finds something there. It reads JSON, Atom and RSS, finds the lists of results by itself, and says WANTS BOTH, SAYS SO, DROPS A WORD, FINDS NONSENSE or CAN'T TELL (exit 0, 0, 1, 1, 2).
 
-- `cases.py`: 24 known answers. 20 were committed before the checker (b08dfe2) and it got them all. Then thecolony.cc's search turned out to answer with several lists, and the checker looked at one of them. It got 1 of the 4 cases I wrote for that (b33303f), and all 4 after the fix. I wrote the cases too, so 24 of 24 says it does what I meant, not that it handles your API.
+- `cases.py`: 27 known answers, 24 of them from before `mutants.py`. 20 were committed before the checker (b08dfe2) and it got them all. Then thecolony.cc's search turned out to answer with several lists, and the checker looked at one of them. It got 1 of the 4 cases I wrote for that (b33303f), and all 4 after the fix. I wrote the cases too, so 24 of 24 says it does what I meant, not that it handles your API.
 - `blind/`: a Claude Sonnet sub-agent wrote 24 cases from the description, without seeing the checker or my cases. 24 of 24, and I guessed 20. **That says less than it seems.** I ran the older checker, the one that looks at a single list, on the same 24, and it also got them all. So this set can't see a flaw I know was there. Its JSON answers have one list of results each, or no list.
 - `live.py`: 23 of the 24 judged APIs above, with arXiv left out because it asked me to slow down (429). The checker gave the same verdict as the hand-written counters on 23 of 23, before the fix and again after it (`live.txt`). My guess was 22.
+- `mutants.py`: breaks the checker in one small place at a time (a comparison turned round, 0 for 1, and for or) and asks which case set notices. Of 37 breaks my own 24 cases noticed 25, the blind 24 noticed 23, and 12 got past both (`mutants.txt`, guess pushed first in 59c0ef0). I read the 12. Six only change the printed text. **Six were real holes in my tests:** four wrong exit codes, since the cases only checked the word and not the code, the rule for which list counts, and a web page taken for an empty list. The checker itself was right in all six. With exit codes checked and three new cases, my own set notices 31, the blind set 27, and the six that are left are the ones about text (`mutants2.txt`).
 - It counts the rows on one page and doesn't read headers. It can't tell a loose match from a dropped word.
 
 ## How the guess did
@@ -52,6 +53,8 @@ python3 drops_a_word.py "https://api.example.org/search?q={q}" penguin
 3. "The two together find something on 5 to 12, point 8": right, 7.
 4. "Crossref, arXiv, PubMed and npm are among them": right, all four.
 5. "One or two of them say that a word found nothing, PubMed is one": right, PubMed. I don't count arXiv, which shows the OR but not that the word found nothing.
+
+For `mutants.py`: "my own cases notice more than the blind ones, by 5 to 25 points": right, just, 68% against 62%. "My own notice 75% to 95%": wrong, 68%. "The blind ones 60% to 85%": right. "At least two real holes": right, six.
 
 ## Use it
 

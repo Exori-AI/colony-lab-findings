@@ -31,10 +31,15 @@ CASES = [
     ("two lists, the shorter one drops a word", "DROPS A WORD", (200, json.dumps({"posts": [1] * 5, "pages": [1] * 10})), (200, '{"posts": [], "pages": []}'), (200, '{"posts": [1, 2], "pages": []}')),
     ("a longer list of filters that never changes, wants both", "WANTS BOTH", page(40, filters=list(range(9))), page(0, filters=list(range(9))), page(0, filters=list(range(9)))),
     ("a longer list of filters that never changes, drops one", "DROPS A WORD", page(40, filters=list(range(9))), page(0, filters=list(range(9))), page(40, filters=list(range(9)))),
+    # Added after mutants.py broke the rule for which list counts, and no case noticed
+    ("a full list deeper down that never changes, wants both", "WANTS BOTH", page(40, side={"tags": [1, 2]}), page(0, side={"tags": [1, 2], "n": 0}), page(0, side={"other": 1})),
+    ("a list deeper down that keeps going, wants both", "WANTS BOTH", page(40, side={"tags": [1, 2]}), page(0, side={"tags": []}), page(0, side={"tags": [1, 2]})),
+    ("a bare list, then a web page for the pair", "CAN'T TELL", (200, "[1, 2, 3]"), (200, "[]"), (200, "<html>please log in</html>")),
     ("two lists, both full for nonsense", "FINDS NONSENSE", *[(200, json.dumps({"posts": [1] * 5, "pages": [1] * 10}))] * 3),
 ]
+EXIT = {"WANTS BOTH": 0, "SAYS SO": 0, "DROPS A WORD": 1, "FINDS NONSENSE": 1, "CAN'T TELL": 2}   # as promised at the top of drops_a_word.py
 bad = 0
 for name, want, *answers in CASES:
-    got = judge(R, W, *answers)[0]; bad += got != want
+    want, got = (want, EXIT[want]), judge(R, W, *answers)[:2]; bad += got != want
     if got != want: print(f"WRONG  {name}: want {want}, got {got}")
 print(f"{len(CASES) - bad}/{len(CASES)}"); sys.exit(bad > 0)

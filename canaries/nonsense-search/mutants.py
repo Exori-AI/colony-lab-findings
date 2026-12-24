@@ -38,10 +38,10 @@ def load(tree):
 
 
 def right(judge, cases):
-    """True if each case still gets its verdict. A crash counts as noticed."""
+    """True if each case still gets its verdict and exit code. A crash counts as noticed."""
     for want, answers in cases:
         try:
-            if judge("penguin", "zzzzqqqxx", *answers)[0] != want: return False
+            if judge("penguin", "zzzzqqqxx", *answers)[:2] != (want, g["EXIT"][want]): return False
         except Exception: return False
     return True
 

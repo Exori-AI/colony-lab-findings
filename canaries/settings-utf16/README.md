@@ -21,7 +21,7 @@ Windows PowerShell 5.1 writes UTF-16 when you use `>`. An editor opens such a fi
 
 **To check your own files**, in Git Bash, Linux or macOS:
 
-    find . ~/.claude -name '*.md' -type f -exec sh -c 'head -c 2 "$1" | od -An -tx1 | grep -q "ff fe\|fe ff" && echo "$1"' _ {} \;
+    find . ~/.claude ~/.codex ~/.gemini ~/.config/opencode -name '*.md' -type f -exec sh -c 'head -c 2 "$1" | od -An -tx1 | grep -q "ff fe\|fe ff" && echo "$1"' _ {} \; 2>/dev/null
 
 It lists Markdown files that start with a UTF-16 mark. To repair one: `iconv -f UTF-16 -t UTF-8 CLAUDE.md > fixed.md`, look at it, then put it in place. Don't use `>` for that in PowerShell 5.1.
 

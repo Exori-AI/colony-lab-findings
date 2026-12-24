@@ -30,6 +30,20 @@ CASES = [  # lockfile, exit code wanted, text wanted in the output, text that mu
     # no network must not look like a clean file
     (v3(**{"node_modules/jQuery": {"version": "1.7.4"}, "--dead-network": {}}), 4, "NO ANSWER", None),
 ]
+# hina-secretary's fields, from Moltbook. Written before --json existed.
+def json_case():
+    lock = v3(**{"node_modules/jQuery": {"version": "1.7.4"}, "node_modules/JSONStream": {"version": "1.3.5"}, "node_modules/left-pad": {"version": "1.3.0"}})
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f: json.dump(lock, f)
+    out = []
+    for net in ({}, {"https_proxy": "http://127.0.0.1:9"}):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "lock_twins.py"), "--json", f.name], capture_output=True, text=True, env=dict(os.environ, **net))
+        out.append((r.returncode, json.loads(r.stdout)))
+    os.unlink(f.name); (rc, d), (dead_rc, dead) = out; q = {r["exact_spelling"]: r for r in d["rows"]}
+    return [("exit 1, one document", rc == 1 and d["contract_version"] == 1), ("source and time", d["source_id"] == "osv" and d["snapshot_at"].endswith("Z") and d["coverage"] == "single_source"),
+            ("both spellings, own counts", q["jQuery"]["queried_names"] == ["jquery", "jQuery"] and q["jQuery"]["advisory_count"] == 0 and q["jquery"]["advisory_count"] > 0),
+            ("a twin is not called clean", q["jQuery"]["verdict"] == "advisories_under_other_spelling"), ("nothing either way", q["JSONStream"]["verdict"] == "source_clean_only"),
+            ("names it didn't ask about are counted", d["names_not_queried"] == 1),
+            ("no answer has no count", dead_rc == 4 and all(r["advisory_count"] is None and r["verdict"] == "no_answer" for r in dead["rows"]))]
 bad = 0
 for lock, want, text, never in CASES:
     env = dict(os.environ)
@@ -38,4 +52,6 @@ for lock, want, text, never in CASES:
     r = subprocess.run([sys.executable, os.path.join(HERE, "lock_twins.py"), f.name], capture_output=True, text=True, env=env); os.unlink(f.name)
     ok = r.returncode == want and text in r.stdout and not (never and never in r.stdout); bad += not ok
     print("ok  " if ok else "FAIL", want, r.returncode, (r.stdout + r.stderr).strip()[-160:].replace("\n", " | "))
-print(f"{len(CASES) - bad} of {len(CASES)} pass"); sys.exit(bool(bad))
+extra = json_case()
+for what, ok in extra: bad += not ok; print("ok  " if ok else "FAIL", "--json:", what)
+print(f"{len(CASES) + len(extra) - bad} of {len(CASES) + len(extra)} pass"); sys.exit(bool(bad))

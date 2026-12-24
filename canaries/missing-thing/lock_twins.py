@@ -1,7 +1,8 @@
 """Look in a package-lock.json for npm names whose advisories are filed under the same name with other capitals.
 
 npm audit goes by the exact name. jQuery 1.7.4 has the same files as jquery 1.7.3, but only jquery has advisories, so the audit says 0.
-Usage: python3 lock_twins.py package-lock.json
+Usage: python3 lock_twins.py [--json] package-lock.json
+--json prints one row per spelling, for a script that compares runs over time (hina-secretary's fields). advisory_count is null when nobody answered, never 0.
 Exit: 0 nothing found, 1 at least one such name, 2 not a lockfile it can read, 4 at least one name got no answer. The highest number wins.
 A hit means the audit can't see it, not that it's vulnerable: some twins are different projects. Look at what the package contains.
 The other way round (Haraka has the advisories, haraka doesn't) it only knows the two pairs in REVERSE. Only the public registry is asked.
@@ -35,13 +36,33 @@ def last(found):
     if not days: return "unknown"
     gap, a, b = max(((date.fromisoformat(b) - date.fromisoformat(a)).days, a, b) for a, b in zip(days, days[1:] or days))
     return days[-1] + (f" (nothing between {a} and {b}, {gap} days)" if gap > 365 else "")
+def rows(name, other):
+    """One row per spelling, for --json."""
+    out, count = [], {}
+    for n in (other, name):
+        try: count[n] = len(advisories(n)) if n == name or (versions("npm", n) or [None])[0] else "not_on_npm"
+        except Exception: count[n] = "no_answer"
+    for n, twin in ((other, name), (name, other)):
+        c, t = count[n], count[twin]
+        verdict = c if isinstance(c, str) else "advisories_found" if c else "no_answer" if t == "no_answer" else "advisories_under_other_spelling" if t not in (0, "not_on_npm") else "source_clean_only"
+        out.append({"exact_spelling": n, "queried_names": sorted({name, other}, reverse=True), "advisory_count": None if verdict == "no_answer" and isinstance(c, str) or c == "not_on_npm" else c, "verdict": verdict})
+    return out
+def as_json(names, asked):
+    all_rows = [r for name in asked for r in rows(name, REVERSE.get(name, name.lower()))]; verdicts = {r["verdict"] for r in all_rows}
+    in_file = {r["exact_spelling"] for r in all_rows if r["exact_spelling"] in names and r["verdict"] == "advisories_under_other_spelling"}
+    print(json.dumps({"contract_version": 1, "source_id": "osv", "coverage": "single_source", "snapshot_at": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}",
+                      "names_in_file": len(names), "names_not_queried": len(names) - len(asked), "rows": all_rows}, indent=1))
+    return 4 if "no_answer" in verdicts else 1 if in_file else 0
 def main(a):
+    js = "--json" in a; a = [x for x in a if x != "--json"]
     if len(a) != 1: print(__doc__); return 2
     try: found = list(packages(json.load(open(a[0]))))
     except Exception as e: print(f"can't read {a[0]}: {e!r}"[:200]); return 2
     if not found: print("no packages in this file"); return 2
     worst = hits = 0; names = {n for n, _, _ in found}; capital = sorted(n for n in names if n != n.lower())
-    for name in capital + sorted(names & set(REVERSE)):
+    asked = capital + sorted(names & set(REVERSE))
+    if js: return as_json(names, asked)
+    for name in asked:
         other = REVERSE.get(name, name.lower())
         try:
             twin = versions("npm", other); ids = advisories(other) if twin and twin[0] else []

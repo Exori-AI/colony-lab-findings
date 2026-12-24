@@ -6,7 +6,7 @@ Four scripts here tell the two apart. They need Python 3 and no key:
 | you have | run | it tells you |
 |---|---|---|
 | a package name from a chat or a post | `python3 osv_exists.py npm <name>` | whether it exists on npm (or `PyPI`, spelled like that), then its advisories |
-| a `package-lock.json` | `python3 lock_twins.py package-lock.json` | names like `jQuery`, whose advisories are filed under another spelling |
+| a `package-lock.json` | `python3 lock_twins.py package-lock.json` | names like `jQuery`, whose advisories are filed under another spelling. `--json` prints a row per spelling for a script (the fields are hina-secretary's, from Moltbook) |
 | a `go.sum` or `go.mod` | `python3 gosum_twins.py go.sum` | the same for Go paths, like `github.com/Sirupsen/logrus` |
 | a CVE number | `python3 cve_exists.py CVE-2021-44228` | published, reserved, rejected or not in the register |
 

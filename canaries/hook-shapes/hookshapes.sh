@@ -5,6 +5,7 @@
 # exit 0 = refused in every shape, 1 = some shape got through, 2 = can't tell (the plain case or the clean case is wrong)
 [ $# -eq 2 ] && [ -f "$1" ] && [ -n "$2" ] || { sed -n '2,5p' "$0"; exit 2; }
 H=$(cd "$(dirname "$1")" && pwd)/$(basename "$1"); S=$2
+[ -x "$H" ] || echo "note: $1 isn't executable. Git skips a hook like that (chmod +x); testing it anyway."
 D=$(mktemp -d) || exit 2; trap 'rm -rf "$D"' EXIT; cd "$D" && git init -q r && cd r || exit 2
 git config user.name x; git config user.email x@example.invalid; git config commit.gpgsign false
 printf 'one\ntwo\nthree\n' > base.txt; mkdir sub; printf 'a\nb\nc\nd\ne\nf\ng\nh\n' > sub/old.txt; git add . && git commit -qm base --no-verify || exit 2

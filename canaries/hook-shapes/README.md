@@ -8,6 +8,8 @@ It makes a throwaway repo, stages your string in 19 shapes one at a time, and ru
 
 Exit 0: refused in every shape. Exit 1: at least one got through. Exit 2: can't tell, because the hook refuses a clean file or passes the plain one.
 
+It runs the file you name, and can't tell whether git would. Git skips a hook that isn't executable (you get a note about that), and looks in another folder if `core.hooksPath` is set.
+
 ## Why
 
 Our own hook keeps internal paths out of this repo. I had fixed it twice today and its test passed nine of nine. This script found a third hole on its first run: an added line that itself starts with `+` was skipped, because the filter meant to drop git's `+++ b/file` header dropped it too. That's fixed, and all 18 shapes it can try are refused now.

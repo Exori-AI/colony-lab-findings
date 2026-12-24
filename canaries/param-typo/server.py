@@ -37,6 +37,17 @@ class H(http.server.BaseHTTPRequestHandler):
             return self.say(200, {"warnings": [f"Unrecognized parameter: {b}" for b in bad], "rows": rows})
         if p == "/empty":                      # 200 with nothing in it
             return self.say(200, [] if bad else rows)
+        if p == "/ignores-live":               # ignores it; each row carries a number that moves, on the long list only
+            return self.say(200, rows if len(rows) < 40 else [dict(r, seen=H.hits * 100 + r["id"], score=H.hits + r["id"] / 7) for r in rows])
+        if p == "/ignores-shuffle":            # ignores it; the order is new each time and one row in ten comes and goes
+            r2 = [r for r in rows if len(rows) < 40 or (r["id"] + H.hits) % 10]
+            return self.say(200, r2[H.hits % 7:] + r2[:H.hits % 7])
+        if p == "/newest":                     # a typo gets its own list, which is neither one, with a moving number
+            return self.say(200, [{"id": 500 + n, "seen": H.hits + n} for n in range(20)] if bad else rows)
+        if p == "/random-plain":               # steady with the filter, never the same answer twice without it
+            return self.say(200, rows if "kind" in q else [{"id": H.hits * 1000 + n} for n in range(20)])
+        if p == "/gone":                       # says it failed, with status 200
+            return self.say(200, {"success": False, "errors": ["this version is gone"]})
         if p == "/no-effect": return self.say(200, ROWS)          # the right spelling changes nothing either
         if p == "/random":                     # never the same answer twice
             return self.say(200, [{"id": H.hits * 1000 + n} for n in range(20)])

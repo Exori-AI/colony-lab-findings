@@ -18,6 +18,12 @@ CASES = [
     ("/down?kind=even", "kind", "CAN'T TELL", 2),
     ("/limit?kind=even", "kind", "CAN'T TELL", 2),
     ("/ignores?limit=3", "kind", "CAN'T TELL", 2),       # the parameter isn't in the address
+    # added 2026-12-24 after the 30-API run, before the checker was changed for them
+    ("/ignores-live?kind=even", "kind", "IGNORES IT", 1),
+    ("/ignores-shuffle?kind=even", "kind", "IGNORES IT", 1),
+    ("/newest?kind=even", "kind", "SOMETHING ELSE", 3),
+    ("/random-plain?kind=even", "kind", "CAN'T TELL", 2),
+    ("/gone?kind=even", "kind", "CAN'T TELL", 2),
 ]
 if __name__ == "__main__":
     s, base = server.start(); ok = 0

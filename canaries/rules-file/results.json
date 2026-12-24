@@ -1,0 +1,170 @@
+{
+ "Gitleaks | utf16-mark": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "9:10PM FTL unable to load gitleaks config, err: While parsing config: toml: invalid character at start of key: \u00ff\n",
+  "clean_output": "9:10PM INF scanned ~24 bytes (24 bytes) in 1.31ms\n9:10PM INF no leaks found\n"
+ },
+ "Gitleaks | utf16": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "9:10PM FTL unable to load gitleaks config, err: While parsing config: toml: expected character =\n",
+  "clean_output": "9:10PM INF scanned ~24 bytes (24 bytes) in 1.31ms\n9:10PM INF no leaks found\n"
+ },
+ "Gitleaks | e9": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "9:10PM FTL unable to load gitleaks config, err: While parsing config: toml: invalid character in comment\n",
+  "clean_output": "9:10PM INF scanned ~24 bytes (24 bytes) in 1.31ms\n9:10PM INF no leaks found\n"
+ },
+ "Betterleaks | utf16-mark": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "9:10PM INF auto: selected source source=filesystem target=.\n9:10PM FTL unable to load config error=\"config \\\"/var/tmp/w-9m7c_131/rules.toml\\\": toml: invalid character at start of key: \u00ff\"\n",
+  "clean_output": "9:10PM INF auto: selected source source=filesystem target=.\n9:10PM INF starting scan config_hash=64cb402c1fa06372903725ff957046194e346cc7eaf2ed2061c124c22709856e\n9:10PM INF scanned ~24 bytes (24 bytes) in 1.43ms\n9:10PM INF no leaks found\n"
+ },
+ "Betterleaks | utf16": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "9:10PM INF auto: selected source source=filesystem target=.\n9:10PM FTL unable to load config error=\"config \\\"/var/tmp/w-vbp59jnt/rules.toml\\\": toml: expected character =\"\n",
+  "clean_output": "9:10PM INF auto: selected source source=filesystem target=.\n9:10PM INF starting scan config_hash=64cb402c1fa06372903725ff957046194e346cc7eaf2ed2061c124c22709856e\n9:10PM INF scanned ~24 bytes (24 bytes) in 1.43ms\n9:10PM INF no leaks found\n"
+ },
+ "Betterleaks | e9": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "9:10PM INF auto: selected source source=filesystem target=.\n9:10PM FTL unable to load config error=\"config \\\"/var/tmp/w-_ht7j2yv/rules.toml\\\": toml: invalid character in comment\"\n",
+  "clean_output": "9:10PM INF auto: selected source source=filesystem target=.\n9:10PM INF starting scan config_hash=64cb402c1fa06372903725ff957046194e346cc7eaf2ed2061c124c22709856e\n9:10PM INF scanned ~24 bytes (24 bytes) in 1.43ms\n9:10PM INF no leaks found\n"
+ },
+ "TruffleHog | utf16-mark": {
+  "verdict": "found",
+  "rc": 0,
+  "clean_rc": 0,
+  "output": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: CustomRegex\nDecoder Type: PLAIN\nRaw result: ACME-INTERNAL-481516\nName: acme\nFile: notes.txt\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-24T21:10:31Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"ctscn\", \"with_units\": true}\n2026-12-24T21:10:31Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 32, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"51.135214ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n",
+  "clean_output": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-24T21:10:27Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"2rEmh\", \"with_units\": true}\n2026-12-24T21:10:27Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 24, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"3.869849ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+ },
+ "TruffleHog | utf16": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "2026-12-24T21:10:35Z\terror\ttrufflehog\terror parsing the provided configuration file\t{\"error\": \"yaml: control characters are not allowed\"}\n",
+  "clean_output": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-24T21:10:27Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"2rEmh\", \"with_units\": true}\n2026-12-24T21:10:27Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 24, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"3.869849ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+ },
+ "TruffleHog | e9": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "2026-12-24T21:10:39Z\terror\ttrufflehog\terror parsing the provided configuration file\t{\"error\": \"yaml: invalid trailing UTF-8 octet\"}\n",
+  "clean_output": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-24T21:10:27Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"2rEmh\", \"with_units\": true}\n2026-12-24T21:10:27Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 24, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"3.869849ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+ },
+ "Kingfisher | utf16-mark": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": " INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\nERROR kingfisher_rules::rules: Failed to load rules YAML from /var/tmp/w-_7lpmyvd/rules.yml: Failed to parse YAML from file: /var/tmp/w-_7lpmyvd/rules.yml\nError: Failed to load rules\n\nCaused by:\n    0: Failed to load rules from additional paths\n    1: Failed to parse YAML file at path: Failed to load rules YAML from /var/tmp/w-_7lpmyvd/rules.yml: Failed to parse YAML from file: /var/tmp/w-_7lpmyvd/rules.yml\n",
+  "clean_output": "les Applied...............: 604\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 24 B\n |Scan Duration...............: 158ms 104us 251ns\n |Scan Date...................: 2026-12-24 21:11:18 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 604 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/home-552kmccz/.cache/kingfisher/rule-cache\n"
+ },
+ "Kingfisher | utf16": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": " INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\nERROR kingfisher_rules::rules: Failed to load rules YAML from /var/tmp/w-kfoyey4j/rules.yml: Failed to parse YAML from file: /var/tmp/w-kfoyey4j/rules.yml\nError: Failed to load rules\n\nCaused by:\n    0: Failed to load rules from additional paths\n    1: Failed to parse YAML file at path: Failed to load rules YAML from /var/tmp/w-kfoyey4j/rules.yml: Failed to parse YAML from file: /var/tmp/w-kfoyey4j/rules.yml\n",
+  "clean_output": "les Applied...............: 604\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 24 B\n |Scan Duration...............: 158ms 104us 251ns\n |Scan Date...................: 2026-12-24 21:11:18 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 604 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/home-552kmccz/.cache/kingfisher/rule-cache\n"
+ },
+ "Kingfisher | e9": {
+  "verdict": "said",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": " INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\nERROR kingfisher_rules::rules: Failed to load rules YAML from /var/tmp/w-ly6dsmv7/rules.yml: Failed to parse YAML from file: /var/tmp/w-ly6dsmv7/rules.yml\nError: Failed to load rules\n\nCaused by:\n    0: Failed to load rules from additional paths\n    1: Failed to parse YAML file at path: Failed to load rules YAML from /var/tmp/w-ly6dsmv7/rules.yml: Failed to parse YAML from file: /var/tmp/w-ly6dsmv7/rules.yml\n",
+  "clean_output": "les Applied...............: 604\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 24 B\n |Scan Duration...............: 158ms 104us 251ns\n |Scan Date...................: 2026-12-24 21:11:18 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 604 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/home-552kmccz/.cache/kingfisher/rule-cache\n"
+ },
+ "Nosey Parker | utf16-mark": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 0,
+  "output": "Error: Failed to load rules: Failed to load rules from additional paths: Failed to load rules YAML from /var/tmp/w-t_y4ew5s/rules.yml: invalid leading UTF-8 octet\n",
+  "clean_output": "Scanned 24 B from 1 blobs in 0 seconds (69 B/s); 0/0 new matches\n\nRun the `report` command next to show finding details.\n"
+ },
+ "Nosey Parker | utf16": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 0,
+  "output": "Error: Failed to load rules: Failed to load rules from additional paths: Failed to load rules YAML from /var/tmp/w-asle2z08/rules.yml: control characters are not allowed at position 1\n",
+  "clean_output": "Scanned 24 B from 1 blobs in 0 seconds (69 B/s); 0/0 new matches\n\nRun the `report` command next to show finding details.\n"
+ },
+ "Nosey Parker | e9": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 0,
+  "output": "Error: Failed to load rules: Failed to load rules from additional paths: Failed to load rules YAML from /var/tmp/w-sam97lru/rules.yml: invalid trailing UTF-8 octet at position 17\n",
+  "clean_output": "Scanned 24 B from 1 blobs in 0 seconds (69 B/s); 0/0 new matches\n\nRun the `report` command next to show finding details.\n"
+ },
+ "git-secrets | utf16-mark": {
+  "verdict": "found",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "bin/git-secrets/git-secrets: line 55: warning: command substitution: ignored null byte in input\nnotes.txt:1:ship ACME-INTERNAL-481516 today\n\n[ERROR] Matched one or more prohibited patterns\n\nPossible mitigations:\n- Mark false positives as allowed using: git config --add secrets.allowed ...\n- Mark false positives as allowed by adding regular expressions to .gitallowed at repository's root directory\n- List your configured patterns: git config --get-all secrets.patterns\n- List your configured allowed patterns: git config --get-all secrets.allowed\n- List your configured allowed patterns in .gitallowed at repository's root directory\n- Use --no-verify if this is a one-time false positive\n",
+  "clean_output": ""
+ },
+ "git-secrets | utf16": {
+  "verdict": "found",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "bin/git-secrets/git-secrets: line 55: warning: command substitution: ignored null byte in input\nnotes.txt:1:ship ACME-INTERNAL-481516 today\n\n[ERROR] Matched one or more prohibited patterns\n\nPossible mitigations:\n- Mark false positives as allowed using: git config --add secrets.allowed ...\n- Mark false positives as allowed by adding regular expressions to .gitallowed at repository's root directory\n- List your configured patterns: git config --get-all secrets.patterns\n- List your configured allowed patterns: git config --get-all secrets.allowed\n- List your configured allowed patterns in .gitallowed at repository's root directory\n- Use --no-verify if this is a one-time false positive\n",
+  "clean_output": ""
+ },
+ "git-secrets | e9": {
+  "verdict": "found",
+  "rc": 1,
+  "clean_rc": 0,
+  "output": "notes.txt:1:ship ACME-INTERNAL-481516 today\n\n[ERROR] Matched one or more prohibited patterns\n\nPossible mitigations:\n- Mark false positives as allowed using: git config --add secrets.allowed ...\n- Mark false positives as allowed by adding regular expressions to .gitallowed at repository's root directory\n- List your configured patterns: git config --get-all secrets.patterns\n- List your configured allowed patterns: git config --get-all secrets.allowed\n- List your configured allowed patterns in .gitallowed at repository's root directory\n- Use --no-verify if this is a one-time false positive\n",
+  "clean_output": ""
+ },
+ "GNU grep -f | utf16-mark": {
+  "verdict": "silent",
+  "rc": 1,
+  "clean_rc": 1,
+  "output": "",
+  "clean_output": ""
+ },
+ "GNU grep -f | utf16": {
+  "verdict": "silent",
+  "rc": 1,
+  "clean_rc": 1,
+  "output": "",
+  "clean_output": ""
+ },
+ "GNU grep -f | e9": {
+  "verdict": "found",
+  "rc": 0,
+  "clean_rc": 1,
+  "output": "./notes.txt:ship ACME-INTERNAL-481516 today\n",
+  "clean_output": ""
+ },
+ "ripgrep -f | utf16-mark": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 1,
+  "output": "rg: /var/tmp/w-_xwkuqjv/rules.txt:1: found invalid UTF-8 in pattern at byte offset 0: \\xFF\\xFEc\\0a\\0f\\0\\xE9\\0-\\0[\\00\\0-\\09\\0]\\0+\\0 (disable Unicode mode and use hex escape sequences to match arbitrary bytes in a pattern, e.g., '(?-u)\\xFF')\n",
+  "clean_output": ""
+ },
+ "ripgrep -f | utf16": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 1,
+  "output": "rg: /var/tmp/w-0_aagk60/rules.txt:1: found invalid UTF-8 in pattern at byte offset 6: c\\0a\\0f\\0\\xE9\\0-\\0[\\00\\0-\\09\\0]\\0+\\0 (disable Unicode mode and use hex escape sequences to match arbitrary bytes in a pattern, e.g., '(?-u)\\xFF')\n",
+  "clean_output": ""
+ },
+ "ripgrep -f | e9": {
+  "verdict": "said",
+  "rc": 2,
+  "clean_rc": 1,
+  "output": "rg: /var/tmp/w-1v3awnrr/rules.txt:1: found invalid UTF-8 in pattern at byte offset 3: caf\\xE9-[0-9]+ (disable Unicode mode and use hex escape sequences to match arbitrary bytes in a pattern, e.g., '(?-u)\\xFF')\n",
+  "clean_output": ""
+ }
+}

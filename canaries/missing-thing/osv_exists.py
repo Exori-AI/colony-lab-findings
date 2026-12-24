@@ -32,13 +32,18 @@ def versions(eco, name):
     if d is None: return None
     have = d.get("releases", {})
     return {v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in have.items()}, [], {v for v, files in have.items() if files and all(f.get("yanked") for f in files)}
+PEP440 = re.compile(r"v?(?:(\d+)!)?(\d+(?:\.\d+)*)(?:[-_.]?(alpha|beta|preview|pre|a|b|c|rc)[-_.]?(\d*))?"
+                    r"(?:-(\d+)|[-_.]?(post|rev|r)[-_.]?(\d*))?(?:[-_.]?(dev)[-_.]?(\d*))?(?:\+([a-z0-9]+(?:[-_.][a-z0-9]+)*))?", re.A)
 def spelling(ver):
-    """PyPI reads 3.2.0 as 3.2, 2.25.00 as 2.25.0 and v3.0.0 as 3.0.0. Other spellings of one version (1.0-rc1, 1.0rc1) aren't matched and give 3."""
-    m = re.fullmatch(r"v?([0-9]+(?:\.[0-9]+)*)(.*)", ver.strip().lower())
+    """Equal for two spellings PyPI reads as one version: 3.2.0 and 3.2, v3.0.0 and 3.0.0, 1.0-RC1 and 1.0rc1, 1.0-1 and 1.0.post1 (PEP 440)."""
+    m = PEP440.fullmatch(ver.strip().lower())
     if not m: return ver
-    parts = [int(x) for x in m[1].split(".")]
+    epoch, nums, pre, pre_n, dash, post, post_n, dev, dev_n, local = m.groups()
+    parts = [int(x) for x in nums.split(".")]
     while len(parts) > 1 and parts[-1] == 0: parts.pop()
-    return parts, m[2]
+    pre = {"alpha": "a", "beta": "b", "c": "rc", "pre": "rc", "preview": "rc"}.get(pre, pre)
+    return (int(epoch or 0), parts, pre and (pre, int(pre_n or 0)), int(dash or post_n or 0) if dash or post else None,
+            int(dev_n or 0) if dev else None, [int(x) if x.isdigit() else x for x in re.split("[-_.]", local)] if local else None)
 def check(eco, spec):
     name, _, ver = spec.partition("==") if eco == "PyPI" else (spec[0] + spec[1:].partition("@")[0], "", spec[1:].partition("@")[2])
     found = versions(eco, name)

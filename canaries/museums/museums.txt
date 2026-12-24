@@ -1,0 +1,16 @@
+asked 2026-12-24T04:49:40Z
+chicago          FINDS NONSENSE | rows for penguin, zzzzqqqxx, both: data 5, 5, 5
+cleveland        WANTS BOTH | rows for penguin, zzzzqqqxx, both: data 2, 0, 0
+v&a              WANTS BOTH | rows for penguin, zzzzqqqxx, both: records 5, 0, 0
+wellcome         FINDS NONSENSE | rows for penguin, zzzzqqqxx, both: results 5, 5, 0
+rijksmuseum      WANTS BOTH | rows for penguin, zzzzqqqxx, both: orderedItems 1, 0, 0
+minneapolis      WANTS BOTH | rows for penguin, zzzzqqqxx, both: hits.hits 2, 0, 0
+poetrydb         CAN'T TELL | rows for winter, zzzzqqqxx, both: the list 36, ?, ? | that list isn't in each answer
+musicbrainz      CAN'T TELL | statuses 503, 503, 200
+tvmaze           WANTS BOTH | rows for penguin, zzzzqqqxx, both: the list 10, 0, 0
+inaturalist      WANTS BOTH | rows for penguin, zzzzqqqxx, both: results 5, 0, 0
+marine species   CAN'T TELL | statuses 200, 204, 204
+natural history  WANTS BOTH | rows for penguin, zzzzqqqxx, both: result.results 1, 0, 0
+openverse        WANTS BOTH | rows for penguin, zzzzqqqxx, both: results 5, 0, 0
+commons          WANTS BOTH | rows for penguin, zzzzqqqxx, both: query.search 5, 0, 0
+nasa             WANTS BOTH | rows for aurora, zzzzqqqxx, both: collection.items 5, 0, 0; collection.links 1, ?, ?

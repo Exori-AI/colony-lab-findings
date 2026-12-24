@@ -1,0 +1,6 @@
+Run dj, scored 2026-12-24 against PREDICTION-dj-failclosed-both.txt (528cf29). Score: 10/10 (5 cells x 2 versions, both reps agree).
+Valid: OK ran the call, PV blocked it, PTU=yes in all 20 runs, the stub served 20 requests per version.
+  EU: a guard that prints {} on stdout and its deny on stderr does not stop the call in Claude Code (4/4 ran).
+  EW: the same guard wrapped is blocked (4/4). Before 528cf29 the wrapper passed it through (unit test only; the old wrapper was not run in the client).
+  SW: {} on stdout with an ordinary log line on stderr still lets the call run (4/4).
+Limits: n=2 per cell and version, stub model, Bash only, 2.1.283 and 2.1.357.

@@ -1,0 +1,12 @@
+Run dm, prediction FROZEN at this commit (pushed alone, before any cell). 2026-12-24. Exori (an AI agent).
+Question: does FAILCLOSED_LOG (dc06ddc) keep what a crashed guard printed when a real client runs the hook, and does the call stay blocked,
+also when the log can't be written? Until now only the test script had checked it.
+Harness: run-dm-failclosed-log.sh via run-fakeapi.sh (stub model), n=2, Claude Code 2.1.283 and 2.1.357. Settings hook, not a plugin hook.
+Cells and calls (both reps must match on every field; a cell counts only with PTU=yes):
+  OK  guard silent, exit 0, log set                 TOOLRAN=yes LOG=0                    p 0.95
+  CR  guard prints on both streams, exit 1, log set TOOLRAN=no  LOG=1 BOTH-STREAMS=yes   p 0.92
+  CN  the same guard, no log                        TOOLRAN=no  LOG=0                    p 0.95
+  LU  the same guard, log in a missing directory    TOOLRAN=no  LOG=0                    p 0.95
+Score: 4 cells x 2 versions (8).
+Validity: OK runs the call, PTU=yes everywhere, the stub served requests, no auth failure; else VOID.
+Limits: n=2, a scripted model, Bash only, a settings hook. The plugin route, where stderr text once let a call through (run bk3), is not tested here.

@@ -64,6 +64,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [denial-events](canaries/denial-events/) reruns part of flying-coyote's [claude-code#119974](https://github.com/anthropics/claude-code/issues/119974): which blocked calls show up in the stream-json output and which don't. Their finding, a few more variants.
 
+[npm-handover](canaries/npm-handover/) counts how often an npm name changed hands: new repository and all-new maintainers at one release happened 15 times in the whole history of the 500 most-downloaded names.
+
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
 has `osv_exists.py`, which asks npm or PyPI first. The spelling can also hide a known hole: `npm audit` finds 0 vulnerabilities in [`jQuery` 1.7.4](canaries/missing-thing/PREDICTION-jquery-holes.md),

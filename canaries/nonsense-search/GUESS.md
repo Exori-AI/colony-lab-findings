@@ -28,3 +28,11 @@ A Claude Sonnet sub-agent wrote 24 cases and their verdicts from the description
 10. No crash.
 
 How 6 to 10 did: 6 right (23, before and after the fix). 7 had nothing to explain. 8 wrong: 24, above my range. 9 had no misses to look at. 10 right. The older checker with a known flaw got 24 too, so the blind set is easier than I took it for.
+
+# Guess for `mutants.py`, before its run
+
+It breaks the checker in one small place at a time and asks which case set notices.
+
+11. My own 24 cases notice more breaks than the 24 blind ones: by 5 to 25 points of percentage.
+12. My own notice 75% to 95%. The blind ones 60% to 85%.
+13. At least two breaks go unnoticed by both and aren't harmless.

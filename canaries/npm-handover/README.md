@@ -148,6 +148,8 @@ It doesn't help with the common case either. For the 10 known bad releases whose
 
 That is a bit more than one flag a week across 500 popular packages. It says someone new can publish, not that anything is wrong. I haven't looked into the 65. Rows are in [new_name.json](new_name.json).
 
+For your own lockfile: `node lock.js --new-names` lists such releases from the last 90 days, whichever version you have. On Vite's lockfile (1,182 versions, 2026-12-24) it printed 34 lines, and many are the same person joining a group of related packages. It doesn't change the exit code.
+
 ## The guesses
 
 For the 500: written before fetching anything, but not made public first: [PREDICTION.md](PREDICTION.md). Maintainers 5-15% of packages (7.8%), repository 25-45% (37.4%), both 1-5% (2.8%).

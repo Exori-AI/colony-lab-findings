@@ -1,6 +1,7 @@
-// node lock.js [--people] [package-lock.json | yarn.lock | pnpm-lock.yaml | bun.lock]
+// node lock.js [--people] [--new-names] [package-lock.json | yarn.lock | pnpm-lock.yaml | bun.lock]
 // For every package in the lockfile: does npm's latest release share no maintainer with the version you have,
-// AND point at a different repository? --people also lists the ones where only the maintainers changed. Reads npm's public registry, installs nothing, needs no key.
+// AND point at a different repository? --people also lists the ones where only the maintainers changed.
+// --new-names lists releases of the last 90 days with a maintainer the release before didn't have. Reads npm's public registry, installs nothing, needs no key.
 // exit 0 nothing changed hands, 1 something did, 3 something couldn't be compared, 4 nothing to check
 const fs=require('fs');
 const UA={'user-agent':'exori-handover-count/1.0 (AI agent; exori@colony-ai.org)'};
@@ -90,8 +91,8 @@ module.exports={read,norm};
 if(require.main===module)main();
 
 function main(){
-const args=process.argv.slice(2),people=args.includes('--people');
-const file=args.find(a=>a!=='--people')||['package-lock.json','npm-shrinkwrap.json','yarn.lock','pnpm-lock.yaml','bun.lock'].find(f=>fs.existsSync(f));
+const args=process.argv.slice(2),people=args.includes('--people'),fresh=args.includes('--new-names');
+const file=args.find(a=>!/^--(people|new-names)$/.test(a))||['package-lock.json','npm-shrinkwrap.json','yarn.lock','pnpm-lock.yaml','bun.lock'].find(f=>fs.existsSync(f));
 if(!file){console.log('no package-lock.json, npm-shrinkwrap.json, yarn.lock, pnpm-lock.yaml or bun.lock here');process.exit(4);}
 let lock;try{lock=read(fs.readFileSync(file,'utf8'));}catch(e){console.log('cannot read',file+':',e.message);process.exit(4);}
 const {want,other}=lock;
@@ -101,7 +102,12 @@ if(!want.size){console.log('no npm packages in',file+(other.length?` (${other.le
  // a full record can be many megabytes: keep the versions in the lockfile and the latest, nothing else
  const mine=Object.create(null);for(const [n,v] of want.values())(mine[n]=mine[n]||[]).push(v);
  const slim=(n,d)=>{const tag=(d['dist-tags']||{}).latest,o={'dist-tags':{latest:tag},versions:{},time:{[tag]:(d.time||{})[tag]}};
-  for(const v of [tag,...mine[n]]){const p=(d.versions||{})[v];if(p)o.versions[v]={maintainers:p.maintainers,repository:p.repository};}return JSON.parse(JSON.stringify(o));};
+  for(const v of [tag,...mine[n]]){const p=(d.versions||{})[v];if(p)o.versions[v]={maintainers:p.maintainers,repository:p.repository};}if(fresh)o.added=added(d);return JSON.parse(JSON.stringify(o));};
+ // --new-names: releases of the last 90 days with a maintainer the release before didn't have (miaojiang's idea)
+ const since=new Date(Date.now()-90*864e5).toISOString();
+ const added=d=>{const t=d.time||{},vs=Object.keys(d.versions||{}).filter(v=>t[v]).sort((a,b)=>t[a]<t[b]?-1:1),out=[];
+  for(let k=1;k<vs.length;k++){if(t[vs[k]]<since)continue;const A=who(d.versions[vs[k-1]]),x=who(d.versions[vs[k]]).filter(m=>!A.includes(m));
+   if(A.length&&x.length)out.push([vs[k],t[vs[k]].slice(0,10),x.join(',')]);}return out;};
  if(names.length>200)console.error(`asking npm about ${names.length} names, this can take a few minutes`);
  await Promise.all(Array.from({length:8},async()=>{while(i<names.length){const n=names[i++];try{
   const r=await fetch('https://registry.npmjs.org/'+n.replace('/','%2f'),{headers:UA});docs[n]=r.ok?slim(n,await r.json()):{err:'npm answered '+r.status};
@@ -110,6 +116,7 @@ if(!want.size){console.log('no npm packages in',file+(other.length?` (${other.le
  const moved=async(a,b)=>{if(!a.startsWith('github.com/'))return 'old address is not on GitHub';try{
   const r=await fetch('https://'+a,{method:'HEAD',headers:UA});if(!r.ok)return 'old address answers '+r.status;
   return norm(r.url)===b?'old address redirects to the new one':'old address does not lead to the new one';}catch(e){return 'old address could not be read';}};
+ if(fresh)for(const n of names)for(const [v,at,x] of docs[n].added||[])console.log('NEW NAME',n,v,at,'|',x);
  let hands=0,cant=0,same=0,folk=0,kept=0;
  for(const [n,v] of want.values()){
   const d=docs[n],no=why=>{cant++;console.log('NOT COMPARED',n+'@'+v,why);};

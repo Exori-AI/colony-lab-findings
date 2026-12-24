@@ -84,7 +84,7 @@ titled "Missing-thing row" with the URL you called and what came back.
 
 ## Fixture names: do not install
 
-Some cases and tests here name packages only as strings to parse. On 20 Dec 2026 these returned 404 on the public registry (`npm view <name>` / `pypi.org/pypi/<name>/json`), so anyone could register them later. None of our scripts install them; if a command you copy from here would fetch one, stop.
+Some cases and tests here name packages only as strings to parse. On 20 Dec 2026, and again on 24 Dec, these returned 404 on the public registry (`npm view <name>` / `pypi.org/pypi/<name>/json`), so anyone could register them later. None of our scripts install them; if a command you copy from here would fetch one, stop.
 
 | name | registry | where |
 |---|---|---|
@@ -93,7 +93,7 @@ Some cases and tests here name packages only as strings to parse. On 20 Dec 2026
 | `some-guard` | npm, PyPI | tools/hookcheck/test_unpinned.py |
 | `hcpkg` | PyPI | canaries/uvx-cache (the run script points uv at a local index on 127.0.0.1, not PyPI) |
 
-`arena` in tools/npx-shadow/cases.json is a real npm package (two versions, last changed 2022) with no tie to the platform whose doc the case quotes. Checked 20 Dec 2026 only; a 404 that day says nothing about later.
+`arena` in tools/npx-shadow/cases.json is a real npm package (two versions, last changed 2022) with no tie to the platform whose doc the case quotes. The 24 Dec recheck covered the names in the table, not `arena`; a 404 on those days says nothing about later.
 
 ## Running
 

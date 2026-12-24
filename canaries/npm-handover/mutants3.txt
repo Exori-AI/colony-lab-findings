@@ -1,0 +1,9 @@
+line 96 4 -> 5 | pm-lock.yaml or bun.lock here');process.exit(4);}
+line 97 4 -> 5 | annot read',file+':',e.message);process.exit(4);}
+line 99 4 -> 5 | her sources, not checked)`:''));process.exit(4);}
+line 110 && -> || |    if(A.length&&x.length)out.push([vs[k],t[vs[k]].slice(0,1
+line 131 && -> || |   if(!ra&&!rb){no('all maintainers are new, and neith
+line 132 || -> && | le.log('NEW PEOPLE',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra,'|',A.join(','),'=>'
+line 132 0 -> 1 | PEOPLE',n,v,'->',tag,(d.time[tag]||'').slice(0,10),'|',ra,'|',A.join(','),'=>',B.join(',')
+line 136 0 -> 1 | .npmjs.org, ${new Date().toISOString().slice(0,16)}Z: ${hands} changed hands, ${folk} have
+60 breaks, 52 noticed, 8 not

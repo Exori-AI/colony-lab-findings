@@ -24,3 +24,10 @@ Until now no offline test covered the half of `lock.js` that asks npm and prints
 
 - 20 to 22 of 22 pass, point 21. The one I expect to fail: new people while neither release names a repository. Reading the code, it counts that as "the same repository", and nothing supports that. It should be NOT COMPARED.
 - With that fixed, the 22 cases notice 70% to 90% of the breaks in this half, point 80%.
+
+**What came out, 04:37Z.**
+- 21 of 22 passed, and the one that failed is the one I expected. Fixed: NOT COMPARED when neither release names a repository.
+- With the fix, 52 of 60 breaks noticed, 87% (`mutants3.txt`). Inside the range.
+- The eight it missed: three exit codes for "nothing to check" (two of them are tested in `one_file.test.js`, which this run doesn't use), one that only swaps the wording of a NOT COMPARED line, three that touch the printed date or time, and one real gap. `--new-names` on a recent release by the same people had no case. It has one now, and the date in the NEW PEOPLE line is checked too.
+
+With those two changes 55 of 60 are noticed (`mutants4.txt`).

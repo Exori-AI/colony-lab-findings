@@ -16,7 +16,7 @@ const cases={
  'an email address on both lists':[{'npm:x':pkg(rel('anna=A@x.org',A),rel('annab=a@x.org',B)),[GA]:GB},[],1,['CHANGED HANDS','| an email address is on both lists |'],['x.org']],
  'one maintainer stayed, new repository':[{'npm:x':pkg(rel('anna bo',A),rel('bo cy',B))},[],0,['0 changed hands','1 did neither'],['CHANGED HANDS']],
  'new people, same repository':[{'npm:x':pkg(rel('anna',A),rel('bo',GA))},[],0,['0 changed hands, 1 have all-new maintainers in the same repository (--people lists them)'],['NEW PEOPLE']],
- 'the same with --people':[{'npm:x':pkg(rel('anna=q@x.org',A),rel('bo=q@x.org',GA))},['--people'],0,['NEW PEOPLE x 1.0.0 -> 2.0.0','anna => bo | an email address is on both lists','1 of them with an email address on both lists'],['(--people','x.org']],
+ 'the same with --people':[{'npm:x':pkg(rel('anna=q@x.org',A),rel('bo=q@x.org',GA))},['--people'],0,['NEW PEOPLE x 1.0.0 -> 2.0.0 '+day(200).slice(0,10)+' | github.com/anna/x | anna => bo |','anna => bo | an email address is on both lists','1 of them with an email address on both lists'],['(--people','x.org']],
  'new people, only the old one names a repository':[{'npm:x':pkg(rel('anna',A),rel('bo'))},[],3,['NOT COMPARED x@1.0.0','1 not compared'],['CHANGED HANDS']],
  'new people, only the new one names a repository':[{'npm:x':pkg(rel('anna'),rel('bo',B))},[],3,['NOT COMPARED x@1.0.0'],['CHANGED HANDS']],
  'new people, neither names a repository':[{'npm:x':pkg(rel('anna'),rel('bo'))},[],3,['NOT COMPARED x@1.0.0','1 not compared'],['in the same repository (']],
@@ -29,6 +29,8 @@ const cases={
  'one handed over, one 404':[{'npm:x':over,'npm:@s%2fy':404,[GA]:GB},[],1,['1 changed hands','1 not compared'],[]],
  'a new name last month':[{'npm:x':pkg(rel('anna',A),rel('anna bo',A),{time:{'1.0.0':day(400),'2.0.0':day(30)}})},['--new-names'],0,['NEW NAME x 2.0.0 '+day(30).slice(0,10)+' | bo'],['| anna']],
  'the same without the flag':[{'npm:x':pkg(rel('anna',A),rel('anna bo',A),{time:{'1.0.0':day(400),'2.0.0':day(30)}})},[],0,['1 did neither'],['NEW NAME']],
+ // added after mutants.js
+ 'a release last month by the same people':[{'npm:x':pkg(rel('anna',A),rel('anna',A),{time:{'1.0.0':day(400),'2.0.0':day(30)}})},['--new-names'],0,['1 did neither'],['NEW NAME']],
  'a new name last year':[{'npm:x':pkg(rel('anna',A),rel('anna bo',A))},['--new-names'],0,['1 did neither'],['NEW NAME']],
 };
 let bad=0;

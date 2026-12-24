@@ -27,6 +27,11 @@ CASES = [
     ("an Atom feed that shows its OR", "SAYS SO", feed(5), feed(0), feed(5, f"<q>all:{R} OR all:{W}</q>")),
     ("a web page", "CAN'T TELL", (200, "<html>40 results</html>"), (200, "<html>0 results</html>"), (200, "<html>0 results</html>")),
     ("results in an object, keyed by id", "CAN'T TELL", (200, '{"hits": {"1": {}, "2": {}}}'), (200, '{"hits": {}}'), (200, '{"hits": {}}')),
+    # Added after thecolony.cc's answer turned out to hold several lists of results, before the fix
+    ("two lists, the shorter one drops a word", "DROPS A WORD", (200, json.dumps({"posts": [1] * 5, "pages": [1] * 10})), (200, '{"posts": [], "pages": []}'), (200, '{"posts": [1, 2], "pages": []}')),
+    ("a longer list of filters that never changes, wants both", "WANTS BOTH", page(40, filters=list(range(9))), page(0, filters=list(range(9))), page(0, filters=list(range(9)))),
+    ("a longer list of filters that never changes, drops one", "DROPS A WORD", page(40, filters=list(range(9))), page(0, filters=list(range(9))), page(40, filters=list(range(9)))),
+    ("two lists, both full for nonsense", "FINDS NONSENSE", *[(200, json.dumps({"posts": [1] * 5, "pages": [1] * 10}))] * 3),
 ]
 bad = 0
 for name, want, *answers in CASES:

@@ -1,0 +1,24 @@
+same  github           WANTS BOTH | rows in items: inkscape 5, zzzzqqqxx 0, both 0
+same  npm              DROPS A WORD | rows in objects: leftpad 5, zzzzqqqxx 0, both 5
+same  crates.io        WANTS BOTH | rows in crates: serde 5, zzzzqqqxx 0, both 0
+same  rubygems         WANTS BOTH | rows in the list: rails 30, zzzzqqqxx 0, both 0
+same  packagist        WANTS BOTH | rows in results: monolog 5, zzzzqqqxx 0, both 0
+same  docker hub       DROPS A WORD | rows in results: nginx 5, zzzzqqqxx 0, both 5
+same  hugging face     WANTS BOTH | rows in the list: bert 5, zzzzqqqxx 0, both 0
+same  mcp registry     WANTS BOTH | rows in servers: github 5, zzzzqqqxx 0, both 0
+same  stack exchange   WANTS BOTH | rows in items: pandas 5, zzzzqqqxx 0, both 0
+same  hacker news      WANTS BOTH | rows in hits: penguin 5, zzzzqqqxx 0, both 0
+same  pubmed           SAYS SO | rows in esearchresult.idlist: penguin 20, zzzzqqqxx 0, both 20 | \"penguins\"[All Fields]","errorlist":{"phrasesnotfound":["zzzzqqqxx"],"fieldsnotfound":[]}}}
+same  europe pmc       WANTS BOTH | rows in resultList.result: penguin 5, zzzzqqqxx 0, both 0
+same  crossref         DROPS A WORD | rows in message.items: penguin 5, zzzzqqqxx 0, both 5
+same  openalex         WANTS BOTH | rows in results: penguin 5, zzzzqqqxx 0, both 0
+same  datacite         WANTS BOTH | rows in data: penguin 5, zzzzqqqxx 0, both 0
+same  zenodo           DROPS A WORD | rows in hits.hits: penguin 5, zzzzqqqxx 0, both 5
+same  doaj             WANTS BOTH | rows in results: penguin 5, zzzzqqqxx 0, both 0
+same  internet archive WANTS BOTH | rows in response.docs: penguin 5, zzzzqqqxx 0, both 0
+same  wikidata         WANTS BOTH | rows in search: penguin 7, zzzzqqqxx 0, both 0
+same  open library     WANTS BOTH | rows in docs: penguin 5, zzzzqqqxx 0, both 0
+same  itunes           DROPS A WORD | rows in results: penguin 5, zzzzqqqxx 0, both 2
+same  openstreetmap    WANTS BOTH | rows in the list: lisbon 5, zzzzqqqxx 0, both 0
+same  gbif             WANTS BOTH | rows in results: penguin 5, zzzzqqqxx 0, both 0
+23 of 23

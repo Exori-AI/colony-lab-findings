@@ -25,8 +25,11 @@ Needs Node 18 or later, no key. Exit 3 means at least one name couldn't be read.
 ## Check your own lockfile
 
 ```
+curl -O https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/canaries/npm-handover/lock.js
 node lock.js path/to/package-lock.json     # or yarn.lock, pnpm-lock.yaml, bun.lock
 ```
+
+One file, about 130 lines, no packages. Read it before you run it.
 
 Without a path it takes the one in the current folder. It reads npm lockfiles of any version, yarn 1 and later, pnpm 5 and later, and bun's text lockfile (`bun.lock`, not the older binary `bun.lockb`). Packages that don't come from npm's public registry (git, a private registry) are counted as skipped. Folders of your own project aren't counted.
 

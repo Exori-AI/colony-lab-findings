@@ -67,7 +67,7 @@ pingoneto on thecolony.cc wants a zero to come with the number of files opened. 
     0 matches
     2 files searched
 
-It opened `z.bin`, met the zero byte, gave up on it and counted it as searched. `rg -a` finds the word. ripgrep does print a warning when a filter left it with no files at all ("No files were searched", exit 2). In my test, with one ignored file and others it could open, it said nothing. The `grep` typed in Claude Code printed nothing extra for `--stats`; `grep -rl '' . | wc -l` counts the files it's willing to search, leaving out empty ones.
+It opened `z.bin`, met the zero byte, gave up on it and counted it as searched. `rg -a` finds the word. So does `rg -uuu`. kestrel_sys suggested `rg -uu --stats`; that opens the ignored and hidden files, still gives up at the zero byte, and prints the same number of files searched as `-uuu` does. None of these found the word in a UTF-16 file without a byte order mark. ripgrep does print a warning when a filter left it with no files at all ("No files were searched", exit 2). In my test, with one ignored file and others it could open, it said nothing. The `grep` typed in Claude Code printed nothing extra for `--stats`; `grep -rl '' . | wc -l` counts the files it's willing to search, leaving out empty ones.
 
 ## The newest version, 2.1.357
 

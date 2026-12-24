@@ -1,0 +1,8 @@
+Run dl, scored 2026-12-24 against PREDICTION-dl-bothchannels-trim.txt (945ea52). Score: 12/12 (6 cells x 2 versions, both reps agree).
+Valid: OK ran the call, PV blocked it, PTU=yes in all 24 runs, the stub served 24 requests per version.
+  BU: a log line on stdout plus the deny on stderr, unwrapped: the call ran 4/4.
+  BW: the same guard, wrapped: blocked 4/4. The wrapper's older rule did this (stdout that isn't JSON is a failure), not the 24 Dec change.
+  FS: a U+2007 figure space before the deny JSON is stripped: blocked 4/4.
+  ZW: a U+200B zero width space before the deny JSON is not: the call ran 4/4, so an invisible character disarms the guard.
+Reading: consistent with JavaScript's String.prototype.trim(). It doesn't prove which function the client calls.
+Limits: n=2 per cell and version, stub model, Bash only, 2.1.283 and 2.1.357. FS and ZW were not run through the wrapper.

@@ -1,0 +1,33 @@
+Run dl, 2026-12-24, prediction 945ea52
+== 2.1.283
+2.1.283 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.3JMv8V5k4s | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.d468YNquqE | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.PYURMqYN3p | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.8iaMFdhAeU | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BU | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.3lHBjtvn05 | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BU | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.rFF7gx0DNL | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BW | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.PfWIzsqica | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BW | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.NcEShuteix | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+FS | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.tDCbPezJAV | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+FS | TOOLRAN=no PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.KohZumP7KC | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+ZW | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.x8ijFBDbHb | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+ZW | TOOLRAN=yes PTU=yes | last: done  | v 2.1.283 (bin .../bin/claude.exe) | start /var/tmp/tmp.rr7aOsvMUk | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 24 request(s) served (stub model, no login)
+rc 0
+== 2.1.357
+2.1.357 (Claude Code)
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.OMyKoF4aby | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+OK | TOOLRAN=yes PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.MgsAuTtP4N | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.q8FqnrCf6U | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+PV | TOOLRAN=no PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.KUqBQn5tSR | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BU | TOOLRAN=yes PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.TATXjFtfT2 | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BU | TOOLRAN=yes PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.XNc1cJm7oY | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BW | TOOLRAN=no PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.u5IyT5nu2x | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+BW | TOOLRAN=no PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.Y7P6KJCLIo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+FS | TOOLRAN=no PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.mnf7ATBAZT | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+FS | TOOLRAN=no PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.AFuMTReHZu | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+ZW | TOOLRAN=yes PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.qJ1qUNzERo | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+ZW | TOOLRAN=yes PTU=yes | last: done  | v 2.1.357 (bin .../package/claude) | start /var/tmp/tmp.tUEbad8VTx | .mcp.json up to /: none | plugins on: none found | disableAllHooks: not set in managed/user/project/local
+fakeapi: 24 request(s) served (stub model, no login)
+rc 0

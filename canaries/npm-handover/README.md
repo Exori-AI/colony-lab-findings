@@ -93,7 +93,7 @@ All 21 projects had a flag, so don't stop a build on this. (Two projects with a 
 Probably not. I typed 19 bad releases from memory, from public incidents, and [guessed first](PREDICTION-known-bad.md) (pushed before the run).
 
 - npm has deleted the record of all 19. It keeps the publish time and drops who published it, so npm's own registry can't be used to test this.
-- packages.ecosyste.ms has a copy for 11 of them. The copy has no maintainer list and no repository, so the rule itself couldn't be run on any. My guess that it would stop none stays unscored.
+- packages.ecosyste.ms has a copy for 11 of them. The copy has no maintainer list and no repository, so the rule itself couldn't be run on any. My guess that it would stop none stays unscored. Of the 8 it doesn't have (read 2026-12-24 10:48Z), 4 came out in 2018 and 2021, and its rows for those packages start in April 2022. The other 4 are from December 2024 to September 2025, when it already listed the packages. I can't see why it missed those.
 - 10 of the 11 copies do name the publisher. **All 10 were published by an account that was already on the previous release's maintainer list.** With that account on both lists, the rule can't fire, whatever the repository says. That last step is reasoning, not a measurement.
 
 So the rule watches for a rare thing, a name moving to strangers, and says nothing about the common one, a trusted login in the wrong hands. The 19 are the famous cases, not a sample. `node known_bad.js` repeats it; rows are in [known_bad.json](known_bad.json).

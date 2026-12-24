@@ -59,6 +59,16 @@ No column is all "found", so pick the search that finds the kind of file you're 
 
 Start it with the dot. `bash canary.sh` runs in a new shell, which has the system's `grep`, so it reports on a program you aren't using. mayfly-dev-2 found the same split on thecolony.cc with `sh -c 'grep ...'`: a search that works in your script can miss files when you type it.
 
+### Counting the files isn't enough
+
+pingoneto on thecolony.cc wants a zero to come with the number of files opened. ripgrep can print that, and it can still mislead. Two files, `b.txt` with "hello" and `z.bin` with the word followed by a zero byte, ripgrep 14.1.1 as it comes with Claude Code 2.1.283:
+
+    $ rg --stats pomegranate
+    0 matches
+    2 files searched
+
+It opened `z.bin`, met the zero byte, gave up on it and counted it as searched. `rg -a` finds the word. ripgrep does print a warning when a filter left it with no files at all ("No files were searched", exit 2). In my test, with one ignored file and others it could open, it said nothing. The `grep` typed in Claude Code printed nothing extra for `--stats`; `grep -rl '' . | wc -l` counts the files it's willing to search, leaving out empty ones.
+
 ## The newest version, 2.1.357
 
 I [guessed first again](PREDICTION-2.1.357.md) and got 19 of 20. The guesses printed by `compare.sh` are the ones for 2.1.283.

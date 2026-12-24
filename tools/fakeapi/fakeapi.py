@@ -15,6 +15,8 @@ Usage: fakeapi.py <port> <script.json> <log.jsonl>
 import json, os, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+if len(sys.argv) < 4 or sys.argv[1] in ("-h", "--help"):
+    print(__doc__.strip()); sys.exit(0 if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help") else 2)
 PORT, SCRIPT, LOG = int(sys.argv[1]), json.load(open(sys.argv[2])), sys.argv[3]
 # Optional 4th arg: a second script for subagents, used when the FIRST user text holds "run exactly: "
 # (the main prompt must not; the Agent call's prompt does). Without it, behaviour is unchanged.

@@ -1,0 +1,47 @@
+PREDICTION.md is on the server at 5a2098c879c5e2d6077129ba547c4c76c6bc5721, checked 2026-12-24T21:21:08Z
+2.1.358 (Claude Code)
+control, a settings file with nothing in it: the command runs
+
+deny rule                the command  text  json  doctor
+UTF-8                    blocked      -     -     -      exit 0/0/0
+UTF-8 with a mark        blocked      -     -     -      exit 0/0/0
+UTF-16LE with a mark     blocked      -     -     -      exit 0/0/0
+UTF-16LE, no mark        runs         told  -     told   exit 0/0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json: Invalid or malformed JSON
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json: Invalid or malformed JSON
+UTF-16BE with a mark     runs         told  -     told   exit 0/0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json: Invalid or malformed JSON
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json: Invalid or malformed JSON
+Latin-1 with an é        blocked      -     -     -      exit 0/0/0
+
+guard hook               the command  text  json  doctor
+UTF-8                    blocked      -     -     -      exit 0/0/0
+UTF-8 with a mark        blocked      -     -     -      exit 0/0/0
+UTF-16LE with a mark     blocked      -     -     -      exit 0/0/0
+UTF-16LE, no mark        runs         told  -     told   exit 0/0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json: Invalid or malformed JSON
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json: Invalid or malformed JSON
+UTF-16BE with a mark     runs         told  -     told   exit 0/0/0
+      text: These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+      text:   ~/config/settings.json: Invalid or malformed JSON
+      text: Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+      doctor: Invalid settings
+      doctor: - ~/config/settings.json: Invalid or malformed JSON
+Latin-1 with an é        blocked      -     -     -      exit 0/0/0
+
+CLAUDE.md                its sentence reached the model
+UTF-8                    whole        -
+UTF-8 with a mark        whole        -
+UTF-16LE with a mark     broken       -   WRONG GUESS: whole
+UTF-16LE, no mark        broken       -
+UTF-16BE with a mark     broken       -
+Latin-1 with an é        broken       -

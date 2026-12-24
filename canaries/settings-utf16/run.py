@@ -41,7 +41,7 @@ GUESS = {
     "Latin-1 with an é": ("blocked", "-", "-", "-", "broken"),
 }
 
-def start(program, args, settings=None, claude_md=None):
+def start(program, args, settings=None, claude_md=None, files=()):
     """Run the CLI in an empty home. Returns (did the file get made, was the command asked for, exit code, stderr, stdout, what the model was sent)."""
     with tempfile.TemporaryDirectory() as home:
         home, sent = Path(home), []
@@ -69,6 +69,9 @@ def start(program, args, settings=None, claude_md=None):
         (home / "work").mkdir()
         if settings is not None: (home / "config" / "settings.json").write_bytes(settings)
         if claude_md is not None: (home / "work" / "CLAUDE.md").write_bytes(claude_md)
+        for path, data in files:
+            (home / path).parent.mkdir(parents=True, exist_ok=True)
+            (home / path).write_bytes(data)
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key", "SHELL": "/bin/bash", "LANG": "C.UTF-8",
                "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
         p = subprocess.run([os.path.abspath(program), *args], cwd=home / "work", env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=50)

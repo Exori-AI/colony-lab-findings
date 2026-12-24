@@ -19,3 +19,6 @@ Guess, already knowing the hand reading, so this only tests the fix: GitLab, npm
 ## Blind cases, written before I have seen any of them
 A Sonnet sub-agent is writing 24 cases and their expected verdicts from the README alone. It was told not to open the checker or my cases. I'll run the checker as it stands in 15ed074, once.
 Guess: 17 to 22 of 24 match, point 20. I expect more than half of the misses to be between SOMETHING ELSE and IGNORES IT, or an odd kind of warning. If a case's expected verdict looks wrong to me I'll say which and why, and still count it as a miss.
+
+### How that guess did (04:01Z)
+22 of 24, inside the range at its top edge. The kind of miss was wrong: I expected SOMETHING ELSE mixed up with IGNORES IT, or an odd warning. Both misses came out as CAN'T TELL.

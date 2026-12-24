@@ -4,6 +4,7 @@
   python3 param_typo.py "https://api.example.org/items?kind=even&limit=3" kind
 
 Asks five times: as given, with that one parameter's name misspelled, twice without it, and as given again.
+A question that gets a 5xx is asked once more.
 Prints one verdict and exits with its code:
 
   NAMES IT        0  an error, and the misspelled word is in it
@@ -29,13 +30,18 @@ def misspell(name, taken):
     return name + name[-1]
 
 
-def ask(url):
+def ask(url, tries=2):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, */*;q=0.5"})
     try: r = urllib.request.urlopen(req, timeout=40)
     except urllib.error.HTTPError as e: r = e
     except Exception as e: return None, repr(e)[:200], ""
-    try: return r.getcode(), r.read(5_000_000).decode("utf-8", "replace"), "\n".join(f"{k}: {v}" for k, v in r.headers.items())
+    try: body = r.read(5_000_000)
     except Exception as e: return None, repr(e)[:200], ""
+    if r.getcode() >= 500 and tries > 1:                    # a bad moment, or its answer to this question? Ask once more
+        time.sleep(1); return ask(url, tries - 1)
+    size = r.headers.get("Content-Length", "")              # read(n) doesn't complain when the connection breaks off
+    if size.isdigit() and len(body) < min(int(size), 5_000_000): return None, f"broke off after {len(body)} of {size} bytes", ""
+    return r.getcode(), body.decode("utf-8", "replace"), "\n".join(f"{k}: {v}" for k, v in r.headers.items())
 
 
 def leaves(text):
@@ -83,7 +89,7 @@ def judge(param, typo, value, right, wrong, none, none2, again):
     codes = f"{param} -> {typo} | as given {rs}, misspelled {ts}, left out {ns} and {n2s}, as given again {r2s}"
     good = lambda s: s is not None and 200 <= s < 300
     if not good(rs) or not good(r2s): return "CAN'T TELL", 2, codes + " | the address as given didn't work"
-    if ts is None or ts == 429 or ts >= 500: return "CAN'T TELL", 2, codes + " | the misspelled question got no usable answer"
+    if ts is None or ts in (429, 502, 503, 504): return "CAN'T TELL", 2, codes + " | the misspelled question got no usable answer"
     word = find_word(typo, value, tt, th)
     if ts >= 400: return ("NAMES IT", 0, codes + " | " + word) if word else ("REFUSES", 0, codes + " | " + " ".join(tt.split())[:120])
     R, R2, T, N, N2 = (leaves(t) for t in (rt, r2t, tt, nt, n2t))
@@ -95,8 +101,9 @@ def judge(param, typo, value, right, wrong, none, none2, again):
     R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
     if word: return "WARNS", 0, codes + " | " + word
     if not good(ns) and not good(n2s): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
-    if R == N: return "CAN'T TELL", 2, codes + " | leaving it out changes nothing I can see"
     steady = like(N, N2)                                    # how much the plain answer agrees with itself
+    if R == N and like(T, N) < 0.9 * steady: return "SOMETHING ELSE", 3, codes + " | leaving it out changes nothing, misspelling it does"
+    if R == N: return "CAN'T TELL", 2, codes + " | leaving it out changes nothing I can see"
     if not good(ns) or not good(n2s) or not N or steady < 0.5: return "CAN'T TELL", 2, codes + " | without the parameter the answer changes each time"
     a, b = like(T, N), like(T, R)
     how = f" | {a:.0%} like leaving it out ({steady:.0%} is what two plain answers share), {b:.0%} like the right spelling"

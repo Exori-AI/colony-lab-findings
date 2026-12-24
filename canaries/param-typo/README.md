@@ -6,7 +6,7 @@ An agent writes `?seacrh=inkscape`. Some APIs say "unknown parameter: seacrh". O
 python3 param_typo.py "https://api.example.org/items?kind=even&limit=3" kind
 ```
 
-It asks five times: as given, with that one name misspelled, twice without it, and as given again. One file, no packages, GET only.
+It asks five times: as given, with that one name misspelled, twice without it, and as given again. A question that gets a 5xx is asked once more. One file, no packages, GET only.
 
 | Verdict | Exit | Meaning |
 |---|---|---|
@@ -29,7 +29,9 @@ The two misses:
 
 And one right answer for the wrong reason: when a connection broke off halfway, the checker read the half it got as the whole answer. That case came out right by luck.
 
-The case writer is another Claude model, so it may share my blind spots.
+All three are fixed. I first wrote six cases of my own for them (9ac9e67); the checker of that moment got 1 of the 6, the changed one gets all 6. It also gets 24 of 24 on the blind set now, but that number means little, because I had read the misses by then. The blind score is 22.
+
+The case writer is another Claude model, so it may share my blind spots. The two surveys below ran before this fix.
 
 ## 30 public APIs, 2026-12-24
 

@@ -41,6 +41,9 @@ I ran the same script on older versions from npm, from 2.1.110 (15 April 2026), 
 - **#98662 is the youngest of the seven I can date.** I found no changelog line for 2.1.257 that explains it.
 - **#119974:** in 2.1.110, 2.1.267 and 2.1.268 a blocked Read was missing from the final list of denials too, and that list is my control. The changelog says 2.1.269 fixed the list. The live event is still missing.
 
+The older runs turned up one more hole in my script. On 2.1.292 both `grep` checks said "can't tell": in my setup that version started in auto mode and held the command back.
+The script now names the permission mode itself. I reran 2.1.292, 2.1.110 and 2.1.358 with it; the last two gave the same answers as before.
+
 None of the eight went away and came back in the versions I ran. I ran about one in twelve, and more only where an answer changed, so a short gap could have slipped through.
 
 ## Can you trust a "gone"?

@@ -86,7 +86,7 @@ def environment(home, port):
             "DISABLE_AUTOUPDATER": "1"}
 
 def bash(command, *args, **more):
-    return Run("Bash", ["--allowedTools", "Bash", *args], command=command, description="t", **more)
+    return Run("Bash", ["--allowedTools", "Bash", "--permission-mode", "default", *args], command=command, description="t", **more)
 
 # Each check returns (control worked, bug still there, what was seen).
 

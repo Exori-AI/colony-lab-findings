@@ -9,6 +9,8 @@
 # Usage in hooks.json:  "command": "sh failclosed.sh python3 guard.py"
 # Env: FAILCLOSED_TIMEOUT seconds (default 20; keep it under your client's hook limit).
 #      FAILCLOSED_FORMAT=claude for Claude Code: a failure exits 2 with the reason on stderr instead of the spec deny JSON.
+#      FAILCLOSED_LOG=<file>: on a failure, append the rule that fired and the first 2000 bytes of the guard's stdout and stderr.
+#                             Off by default: a guard's output can quote the command it judged, secrets included. New files are mode 600.
 #
 # Rules:
 #   guard exits 0, stdout blank            -> pass through (no opinion), unless stderr holds a deny/block verdict (below)
@@ -21,7 +23,16 @@
 # that is a failure here too. Until 24 Dec 2026 only blank stdout was checked. Needs python3; other stderr is ignored.
 # Limits: without python3 the '{...}' test is a shape check only; with python3 the output must parse. stdin is passed to the guard once.
 
+# A log that can't be written must not change the verdict, so every error in here is dropped.
+keep() {
+  [ -n "${FAILCLOSED_LOG:-}" ] || return 0
+  ( umask 077
+    { printf '== %s %s\n-- stdout\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1"; head -c 2000 "${out:-/dev/null}"
+      printf '\n-- stderr\n'; head -c 2000 "${err:-/dev/null}"; echo; } >>"$FAILCLOSED_LOG" ) 2>/dev/null || :
+}
+
 reason() {
+  keep "$1"
   # FAILCLOSED_FORMAT=claude: Claude Code ignores {"decision":"deny"} on UserPromptSubmit (run bi, 2.1.283 and 2.1.351,
   # 17 Dec 2026: the prompt went through), but exit 2 blocks (run be). Use it there. The spec default stays: in spec
   # clients a nonzero exit "contributes no decision", so exit 2 would fail open.

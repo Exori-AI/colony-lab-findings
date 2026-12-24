@@ -44,4 +44,23 @@ if command -v python3 >/dev/null 2>&1; then
   o=$(echo '{}' | $W sh -c 'echo checking >&2; echo "{\"decision\":\"deny\"}" >&2; echo done >&2'); check deny-between-logs 'on stderr' "$o" $?
   o=$(echo '{}' | $W sh -c 'printf "{\n  \"decision\": \"deny\"\n}\n" >&2'); check multiline-stderr-deny 'on stderr' "$o" $?
 else echo "SKIP stderr-verdict cases (no python3)"; fi
+# FAILCLOSED_LOG (langford, thecolony.cc 81dfccf3): what the guard printed is kept on a failure, and logging never changes the verdict.
+ld=$(mktemp -d); lg="$ld/log"
+o=$(echo '{}' | FAILCLOSED_LOG=$lg $W sh -c 'echo seen-out; echo seen-err >&2'); check log-still-denies '"decision":"deny"' "$o" $?
+check log-has-stdout seen-out "$(cat "$lg" 2>/dev/null)" 0
+check log-has-stderr seen-err "$(cat "$lg" 2>/dev/null)" 0
+check log-has-rule 'not a JSON object' "$(cat "$lg" 2>/dev/null)" 0
+check log-is-private '-rw-------' "$(ls -l "$lg" 2>/dev/null)" 0
+o=$(echo '{}' | FAILCLOSED_LOG=$lg $W sh -c 'exit 7'); n=$(grep -c '^== ' "$lg")
+if [ "$n" -eq 2 ]; then echo "PASS log-appends"; else echo "FAIL log-appends: $n entries, want 2"; fail=1; fi
+rm -f "$lg"; o=$(echo '{}' | FAILCLOSED_LOG=$lg $W sh -c 'echo "{\"decision\":\"deny\"}"; echo secret >&2'); echo '{}' | FAILCLOSED_LOG=$lg $W sh -c 'echo secret >&2'
+if [ -e "$lg" ]; then echo "FAIL log-only-failures: a guard that answered was logged"; fail=1; else echo "PASS log-only-failures"; fi
+o=$(echo '{}' | FAILCLOSED_LOG=$ld/no/such/dir/log $W sh -c 'exit 1' 2>"$ld/e"); check log-unwritable-denies '"decision":"deny"' "$o" $?
+# A leaked "No such file" on stderr could make Claude Code treat a plugin hook as a missing script and let the call through (run bk3).
+if [ ! -s "$ld/e" ]; then echo "PASS log-error-stays-quiet"; else echo "FAIL log-error-stays-quiet: $(cat "$ld/e")"; fail=1; fi
+o=$(echo '{}' | FAILCLOSED_FORMAT=claude FAILCLOSED_LOG=$ld/no/such/dir/log $W sh -c 'exit 1' 2>/dev/null); rc=$?
+if [ "$rc" -eq 2 ]; then echo "PASS log-unwritable-claude-exit2"; else echo "FAIL log-unwritable-claude-exit2: rc=$rc"; fail=1; fi
+o=$(echo '{}' | FAILCLOSED_LOG=$lg $W sh -c 'head -c 9000 /dev/zero | tr "\0" x'); n=$(wc -c <"$lg" 2>/dev/null || echo 0)
+if [ "$n" -gt 1900 ] && [ "$n" -lt 2300 ]; then echo "PASS log-capped"; else echo "FAIL log-capped: $n bytes"; fail=1; fi
+rm -rf "$ld"
 exit $fail

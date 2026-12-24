@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Does this API tell you when you misspell a parameter, or does it answer as if you never sent it?
+
+  python3 param_typo.py "https://api.example.org/items?kind=even&limit=3" kind
+
+Asks four times: as given, with that one parameter's name misspelled, without it, and as given again.
+Prints one verdict and exits with its code:
+
+  NAMES IT        0  an error, and the misspelled word is in it
+  REFUSES         0  an error that doesn't say which word was wrong
+  WARNS           0  an answer, with the misspelled word somewhere in it. Read the line it prints
+  IGNORES IT      1  the same answer as leaving the parameter out, and no word about it
+  CAN'T TELL      2  the address failed, or changes by itself, or the parameter changes nothing you can see
+  SOMETHING ELSE  3  an answer that matches neither. Look at it yourself
+
+--typo WORD picks the misspelling (default: two neighbouring letters swapped). --pause N waits N seconds between
+questions (default 1). GET only. One typo in one parameter: another one may be treated differently.
+"""
+import argparse, json, re, sys, time, urllib.error, urllib.parse as U, urllib.request
+
+UA = "param-typo (+https://github.com/Exori-AI/colony-lab-findings)"
+
+
+def misspell(name, taken):
+    spots = [i for i in range(len(name) - 1) if name[i].isalpha() and name[i + 1].isalpha() and name[i] != name[i + 1]]
+    for i in sorted(spots, key=lambda i: abs(i - len(name) // 2)):
+        w = name[:i] + name[i + 1] + name[i] + name[i + 2:]
+        if len(name) > 2 and w not in taken: return w
+    return name + name[-1]
+
+
+def ask(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, */*;q=0.5"})
+    try: r = urllib.request.urlopen(req, timeout=40)
+    except urllib.error.HTTPError as e: r = e
+    except Exception as e: return None, repr(e)[:200], ""
+    try: return r.getcode(), r.read(5_000_000).decode("utf-8", "replace"), "\n".join(f"{k}: {v}" for k, v in r.headers.items())
+    except Exception as e: return None, repr(e)[:200], ""
+
+
+def leaves(text):
+    """The answer as a set of (where, value). Lists don't keep positions, so a shifted row still counts as the same row."""
+    out = set()
+    def walk(o, at):
+        if isinstance(o, dict):
+            for k, v in o.items(): walk(v, at + "." + k)
+        elif isinstance(o, list):
+            for v in o: walk(v, at + "[]")
+        else: out.add((at, json.dumps(o)))
+    try: walk(json.loads(text), "")
+    except ValueError: out = {("", l) for l in text.splitlines() if l.strip()}
+    return out
+
+
+def strip_echo(text, typo, value):
+    """Cut the places where the server only repeats our own address, as name=value or as "name": "value"."""
+    text = re.sub(r"[^\s\"'<>]*(?<![A-Za-z])" + re.escape(typo) + r"=[^\s\"'<>]*", "", text)
+    return re.sub(r'"' + re.escape(typo) + r'"\s*:\s*\[?\s*"?' + re.escape(value) + r'"?', "", text)
+
+
+def find_word(typo, value, *texts):
+    for t in texts:
+        t = strip_echo(U.unquote(t), typo, value)
+        m = re.search(r"(?<![A-Za-z])" + re.escape(typo) + r"(?![A-Za-z])", t)
+        if m: return " ".join(t[max(0, m.start() - 70):m.end() + 50].split())
+
+
+def like(a, b): return len(a & b) / len(a | b) if a | b else 1.0
+
+
+def plan(url, param, typo=None):
+    """The three different addresses to ask, or None if the parameter isn't there."""
+    p = U.urlsplit(url); q = U.parse_qsl(p.query, keep_blank_values=True); names = [k for k, _ in q]
+    if param not in names: return None
+    typo = typo or misspell(param, names)
+    def build(pairs): return U.urlunsplit(p._replace(query=U.urlencode(pairs, safe="$:,/()*")))
+    return typo, dict(q)[param], url, build([(typo if k == param else k, v) for k, v in q]), build([x for x in q if x[0] != param])
+
+
+def judge(param, typo, value, right, wrong, none, again):
+    """Each of the last four is (status, body, headers)."""
+    (rs, rt, _), (ts, tt, th), (ns, nt, _), (r2s, r2t, _) = right, wrong, none, again
+    codes = f"{param} -> {typo} | as given {rs}, misspelled {ts}, left out {ns}, as given again {r2s}"
+    good = lambda s: s is not None and 200 <= s < 300
+    if not good(rs) or not good(r2s): return "CAN'T TELL", 2, codes + " | the address as given didn't work"
+    if ts is None or ts == 429 or ts >= 500: return "CAN'T TELL", 2, codes + " | the misspelled question got no usable answer"
+    word = find_word(typo, value, tt, th)
+    if ts >= 400: return ("NAMES IT", 0, codes + " | " + word) if word else ("REFUSES", 0, codes + " | " + " ".join(tt.split())[:120])
+    R, R2, T, N = leaves(rt), leaves(r2t), leaves(tt), leaves(nt)
+    if like(R, R2) < 0.5: return "CAN'T TELL", 2, codes + " | the same question gives a different answer each time"
+    moving = {at for at, _ in R ^ R2} - {""}                # clocks, request numbers
+    R, T, N = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N))
+    if word: return "WARNS", 0, codes + " | " + word
+    if not good(ns): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
+    if R == N: return "CAN'T TELL", 2, codes + " | leaving it out changes nothing I can see"
+    a, b = like(T, N), like(T, R); how = f" | {a:.0%} like leaving it out, {b:.0%} like the right spelling"
+    return ("IGNORES IT", 1, codes + how) if a >= 0.9 and a > b else ("SOMETHING ELSE", 3, codes + how)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("url"); a.add_argument("param"); a.add_argument("--typo"); a.add_argument("--pause", type=float, default=1.0)
+    o = a.parse_args(); got = plan(o.url, o.param, o.typo)
+    if not got: print(f"CAN'T TELL | {o.param} is not in the address"); return 2
+    typo, value, *urls = got; answers = []
+    for u in urls + [o.url]:
+        if answers: time.sleep(o.pause)
+        answers.append(ask(u))
+    v, code, why = judge(o.param, typo, value, *answers); print(f"{v} | {why}"); return code
+
+
+if __name__ == "__main__": sys.exit(main())

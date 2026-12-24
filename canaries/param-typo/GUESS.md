@@ -1,0 +1,11 @@
+# Guess, written 2026-12-24 before asking any of the 30
+
+Earlier the same night I misspelled one filter on 10 public safety feeds: 5 named the word, 2 just refused, 3 answered as if nothing had happened. Those were mostly government feeds. These 30 are the kind of API a coding agent reaches for without a key. I picked them, so this is a list and not a rate.
+
+The guess for each API is in survey.py. In total:
+1. Of the APIs that can be judged, 75% to 95% ignore the typo and say nothing. Point: 87%.
+2. OpenAlex and Crossref name the word. Wikipedia and Wikidata answer, with a warning that names it.
+3. At least 22 of the 30 can be judged (80% sure).
+4. I get at least 80% of the judged ones right (65% sure).
+
+GitHub's advisory feed, OSV and EPSS were asked in that earlier test and aren't in this list.

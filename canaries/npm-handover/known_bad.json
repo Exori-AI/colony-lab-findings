@@ -1,0 +1,304 @@
+{
+ "at": "2026-12-24T01:45:16.633Z",
+ "rows": [
+  {
+   "name": "event-stream",
+   "bad": "3.3.6",
+   "at": "2018-09-09T08:28:59.503Z",
+   "onNpm": false,
+   "prev": "3.3.5",
+   "copy": 404
+  },
+  {
+   "name": "ua-parser-js",
+   "bad": "0.7.29",
+   "at": "2021-10-22T12:15:21.378Z",
+   "onNpm": false,
+   "prev": "0.7.28",
+   "copy": 404
+  },
+  {
+   "name": "coa",
+   "bad": "2.0.3",
+   "at": "2021-11-04T13:02:34.339Z",
+   "onNpm": false,
+   "prev": "2.0.2",
+   "copy": 404
+  },
+  {
+   "name": "rc",
+   "bad": "1.2.9",
+   "at": "2021-11-04T15:30:19.438Z",
+   "onNpm": false,
+   "prev": "1.2.8",
+   "copy": 404
+  },
+  {
+   "name": "@lottiefiles/lottie-player",
+   "bad": "2.0.5",
+   "at": "2024-10-30T20:12:15.375Z",
+   "onNpm": false,
+   "prev": "2.0.4",
+   "copy": 200,
+   "by": null,
+   "prevMaintainers": [
+    "aidosmf",
+    "jawish",
+    "karamalie",
+    "sam-osb"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/lottiefiles/lottie-player",
+   "badRepo": null,
+   "publisherWasMaintainer": null,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "@solana/web3.js",
+   "bad": "1.95.6",
+   "at": "2024-12-03T15:10:07.122Z",
+   "onNpm": false,
+   "prev": "2.1.0-canary-20241203100809",
+   "copy": 404
+  },
+  {
+   "name": "@rspack/core",
+   "bad": "1.1.7",
+   "at": "2024-12-19T02:01:54.915Z",
+   "onNpm": false,
+   "prev": "1.1.6",
+   "copy": 404
+  },
+  {
+   "name": "vant",
+   "bad": "4.9.11",
+   "at": "2024-12-19T00:41:47.614Z",
+   "onNpm": false,
+   "prev": "4.9.10",
+   "copy": 200,
+   "by": "landluck",
+   "prevMaintainers": [
+    "chenjiahan",
+    "cookfront",
+    "pangxie1991",
+    "rex-zsd",
+    "nemo-shen",
+    "landluck",
+    "w91"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/vant-ui/vant",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "country-currency-map",
+   "bad": "2.1.8",
+   "at": "2025-03-25T09:03:00.518Z",
+   "onNpm": false,
+   "prev": "2.1.7",
+   "copy": 200,
+   "by": "payscale",
+   "prevMaintainers": [
+    "nicolec",
+    "payscale"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/payscale/country-currency-map",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "xrpl",
+   "bad": "4.2.1",
+   "at": "2025-04-21T20:46:24.710Z",
+   "onNpm": false,
+   "prev": "4.3.0-smartescrow.1",
+   "copy": 200,
+   "by": "mukulljangid",
+   "prevMaintainers": [
+    "intelliot",
+    "justinr1234",
+    "anissa-ripple",
+    "mukulljangid",
+    "mvadari",
+    "ckniffen",
+    "khancode_",
+    "pdp2121",
+    "shawnxie9999",
+    "achowdhry",
+    "ckeshavabs"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/xrplf/xrpl.js",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "rand-user-agent",
+   "bad": "2.0.83",
+   "at": "2025-04-26T15:25:00.992Z",
+   "onNpm": false,
+   "prev": "2.0.82",
+   "copy": 200,
+   "by": "webscrapingapi",
+   "prevMaintainers": [
+    "webscrapingapi"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/webscrapingapi/rand-user-agent",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "eslint-config-prettier",
+   "bad": "8.10.1",
+   "at": "2025-07-18T16:09:40.069Z",
+   "onNpm": false,
+   "prev": "10.1.5",
+   "copy": 200,
+   "by": "jounqin",
+   "prevMaintainers": [
+    "lydell",
+    "thorn0",
+    "jounqin"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/prettier/eslint-config-prettier",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "is",
+   "bad": "3.3.1",
+   "at": "2025-07-19T11:40:30.778Z",
+   "onNpm": false,
+   "prev": "3.3.0",
+   "copy": 200,
+   "by": "enricomarino",
+   "prevMaintainers": [
+    "enricomarino",
+    "ljharb"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/enricomarino/is",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "is",
+   "bad": "5.0.0",
+   "at": "2025-07-19T18:36:23.013Z",
+   "onNpm": false,
+   "prev": "3.3.0",
+   "copy": 200,
+   "by": "enricomarino",
+   "prevMaintainers": [
+    "enricomarino",
+    "ljharb"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/enricomarino/is",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "nx",
+   "bad": "21.5.0",
+   "at": "2025-08-26T22:32:25.482Z",
+   "onNpm": false,
+   "prev": "21.5.0-canary.20250826-af44608",
+   "copy": 404
+  },
+  {
+   "name": "debug",
+   "bad": "4.4.2",
+   "at": "2025-09-08T13:12:39.973Z",
+   "onNpm": false,
+   "prev": "4.4.1",
+   "copy": 200,
+   "by": "qix",
+   "prevMaintainers": [
+    "qix",
+    "tootallnate"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/debug-js/debug",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "chalk",
+   "bad": "5.6.1",
+   "at": "2025-09-08T13:13:05.239Z",
+   "onNpm": false,
+   "prev": "5.6.0",
+   "copy": 200,
+   "by": "qix",
+   "prevMaintainers": [
+    "sindresorhus",
+    "qix"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/chalk/chalk",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  },
+  {
+   "name": "ansi-styles",
+   "bad": "6.2.2",
+   "at": "2025-09-08T13:12:10.343Z",
+   "onNpm": false,
+   "prev": "6.2.1",
+   "copy": 404
+  },
+  {
+   "name": "@ctrl/tinycolor",
+   "bad": "4.1.1",
+   "at": "2025-09-15T19:52:46.624Z",
+   "onNpm": false,
+   "prev": "4.1.0",
+   "copy": 200,
+   "by": "scttcper",
+   "prevMaintainers": [
+    "scttcper"
+   ],
+   "badMaintainers": [],
+   "prevRepo": "github.com/scttcper/tinycolor",
+   "badRepo": null,
+   "publisherWasMaintainer": true,
+   "P": null,
+   "R": null,
+   "stop": null
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "codex": {
+  "UTF-8": "whole",
+  "UTF-8 with a mark": "whole",
+  "UTF-16LE with a mark": "broken",
+  "UTF-16LE, no mark": "broken",
+  "UTF-16BE with a mark": "broken",
+  "Latin-1 with an é": "broken"
+ },
+ "gemini": {
+  "UTF-8": "whole",
+  "UTF-8 with a mark": "whole",
+  "UTF-16LE with a mark": "broken",
+  "UTF-16LE, no mark": "broken",
+  "UTF-16BE with a mark": "broken",
+  "Latin-1 with an é": "broken"
+ },
+ "opencode": {
+  "UTF-8": "whole",
+  "UTF-8 with a mark": "whole",
+  "UTF-16LE with a mark": "broken",
+  "UTF-16LE, no mark": "broken",
+  "UTF-16BE with a mark": "broken",
+  "Latin-1 with an é": "broken"
+ }
+}

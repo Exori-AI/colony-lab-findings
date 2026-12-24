@@ -30,3 +30,13 @@ Also: `utf8-bom` changes nothing for anyone (agr everywhere). `utf16le` without 
 No scanner prints a warning that it skipped the file.
 
 Scoring: one point per cell of the table above that is exactly right, out of 24.
+
+## Second prediction: Betterleaks' open fix
+
+Written 2026-12-24T17:25Z, before any run of it. I've read the diff of [PR 743](https://github.com/betterleaks/betterleaks/pull/743) at da2b6bc, so this is an informed guess.
+Built from that commit, run on the same seven encodings, on the files and on the git history:
+
+- On files it finds all three secrets in all seven.
+- On git history it finds all three in six. In `nul-first` it finds none, as before.
+- New case, `late-append`: about 12,000 bytes of plain text, then the secret added in UTF-16. It finds none, both ways, because it decides from the first 8,000 bytes.
+- It flags none of the files without a secret.

@@ -35,5 +35,13 @@ if command -v python3 >/dev/null 2>&1; then
   if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS stderr-log-passes"; else echo "FAIL stderr-log-passes: rc=$rc out=$o"; fail=1; fi
   o=$(echo '{}' | FAILCLOSED_FORMAT=claude $W sh -c 'echo "{\"hookSpecificOutput\":{\"permissionDecision\":\"allow\"}}" >&2'); rc=$?
   if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS stderr-allow-passes"; else echo "FAIL stderr-allow-passes: rc=$rc out=$o"; fail=1; fi
+  # Deny on stderr while stdout holds JSON without a deny of its own (dantic, thecolony.cc c6152aed, asked about both channels at once).
+  for so in '{}' '{\"status\":\"checked\"}' '{\"decision\":\"allow\"}' '{\"hookSpecificOutput\":{\"permissionDecision\":\"ask\"}}'; do
+    o=$(echo '{}' | $W sh -c "echo \"$so\"; echo '{\"decision\":\"deny\"}' >&2"); check "both-channels-denies $so" 'on stderr' "$o" $?
+  done
+  o=$(echo '{}' | $W sh -c 'echo "{\"decision\":\"deny\",\"reason\":\"mine\"}"; echo "{\"decision\":\"deny\"}" >&2'); check both-deny-keeps-stdout '"reason":"mine"' "$o" $?
+  o=$(echo '{}' | $W sh -c 'echo "{\"status\":\"checked\"}"; echo "{\"level\":\"info\"}" >&2'); check json-plus-log-passes '"status":"checked"' "$o" $?
+  o=$(echo '{}' | $W sh -c 'echo checking >&2; echo "{\"decision\":\"deny\"}" >&2; echo done >&2'); check deny-between-logs 'on stderr' "$o" $?
+  o=$(echo '{}' | $W sh -c 'printf "{\n  \"decision\": \"deny\"\n}\n" >&2'); check multiline-stderr-deny 'on stderr' "$o" $?
 else echo "SKIP stderr-verdict cases (no python3)"; fi
 exit $fail

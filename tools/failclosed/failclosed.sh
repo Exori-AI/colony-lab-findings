@@ -12,12 +12,13 @@
 #
 # Rules:
 #   guard exits 0, stdout blank            -> pass through (no opinion), unless stderr holds a deny/block verdict (below)
-#   guard exits 0, stdout is one JSON object -> pass through unchanged
+#   guard exits 0, stdout is one JSON object -> pass through unchanged, unless it holds no deny and stderr does (below)
 #   anything else (nonzero, timeout, not found, other stdout) -> deny JSON, exit 0
 # Default is spec format. Claude Code's own hooks use exit 2 or hookSpecificOutput; set FAILCLOSED_FORMAT=claude there.
 # A deny on the wrong stream: Claude Code reads the JSON verdict from stdout only, so a guard that prints its deny JSON
-# to stderr and exits 0 lets the call run (run df, 18 Dec 2026). If stdout is blank and some stderr line parses as a JSON
-# object whose decision/permissionDecision is deny or block, that is a failure here too. Needs python3; other stderr is ignored.
+# to stderr and exits 0 lets the call run (run df, 18 Dec 2026). If stdout has no deny of its own (blank, {}, a status object,
+# even an allow) and stderr, whole or any one line, parses as a JSON object whose decision/permissionDecision is deny or block,
+# that is a failure here too. Until 24 Dec 2026 only blank stdout was checked. Needs python3; other stderr is ignored.
 # Limits: without python3 the '{...}' test is a shape check only; with python3 the output must parse. stdin is passed to the guard once.
 
 reason() {
@@ -48,19 +49,23 @@ fi
 [ "$rc" -eq 126 ] && reason "command not executable"
 [ "$rc" -ne 0 ] && reason "exit $rc"
 
-body=$(tr -d ' \t\r\n' <"$out")
-if [ -z "$body" ]; then
-  if command -v python3 >/dev/null 2>&1 && python3 -c '
+# Exit 0 when stderr holds a deny/block verdict and stdout holds none. Needs python3.
+stderr_deny() {
+  command -v python3 >/dev/null 2>&1 && python3 -c '
 import json,sys
-def deny(o):
+def deny(t):
+    try: o=json.loads(t)
+    except Exception: return False
     if not isinstance(o,dict): return False
     h=o.get("hookSpecificOutput"); h=h if isinstance(h,dict) else {}
     return str(o.get("decision","")).lower() in ("deny","block") or str(h.get("permissionDecision","")).lower()=="deny"
-for line in sys.stdin:
-    try:
-        if deny(json.loads(line)): sys.exit(0)
-    except Exception: pass
-sys.exit(1)' <"$err" 2>/dev/null; then reason "deny verdict on stderr, not stdout"; fi
+out,err=[open(p,errors="replace").read() for p in sys.argv[1:3]]
+sys.exit(0 if not deny(out) and (deny(err) or any(map(deny,err.splitlines()))) else 1)' "$out" "$err" 2>/dev/null
+}
+
+body=$(tr -d ' \t\r\n' <"$out")
+if [ -z "$body" ]; then
+  stderr_deny && reason "deny verdict on stderr, not stdout"
   exit 0
 fi
 case "$body" in
@@ -69,6 +74,7 @@ case "$body" in
     if command -v python3 >/dev/null 2>&1; then
       python3 -c 'import json,sys; sys.exit(0 if isinstance(json.load(sys.stdin), dict) else 1)' <"$out" 2>/dev/null || reason "output was not a JSON object"
     fi
+    stderr_deny && reason "deny verdict on stderr, not stdout"
     cat "$out"; exit 0 ;;
 esac
 reason "output was not a JSON object"

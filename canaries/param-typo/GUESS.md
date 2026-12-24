@@ -53,3 +53,7 @@ It breaks the checker in one small place at a time and asks which case set notic
 ## The same 30, with the self-link fix, 04:33Z, 2026-12-24
 
 Written before asking. Compared with `survey3.json`: 0 to 2 of the 30 verdicts change, point 0. GitLab stays SOMETHING ELSE, because its list moves. No API goes from IGNORES IT to SOMETHING ELSE.
+
+## My own 25 parameters again, same fix, 04:33Z, 2026-12-24
+
+Written before asking. thecolony.cc keeps its 6 WARNS. On Moltbook 0 to 2 of the 19 verdicts change, point 0.

@@ -70,8 +70,8 @@ class H(http.server.BaseHTTPRequestHandler):
             return self.say(200, {"self": "http://x" + self.path, "rows": [r["id"] for r in rows[:2]]})
         if p == "/small-echo-honest":          # the same small answer, but a typo gives rows of its own
             return self.say(200, {"self": "http://x" + self.path, "rows": [77, 78] if bad else [r["id"] for r in rows[:2]]})
-        if p == "/noisy-plain":                # ignores it; without a filter each row has three numbers that change every time
-            return self.say(200, rows if len(rows) < 40 else [dict(r, a=H.hits + r["id"] / 7, b=H.hits + r["id"] / 9, c=H.hits + r["id"] / 11, d=H.hits + r["id"] / 13) for r in rows])
+        if p == "/noisy-plain":                # ignores it; without a filter each row has four numbers that change every time
+            return self.say(200, rows if len(rows) < 40 else [dict(r, **{k: H.hits * 1000 + r["id"] + i / 7 for i, k in enumerate("abcd")}) for r in rows])
         if p == "/needs-one":                  # leaving it out is an error, misspelling it isn't
             return self.say(200, rows) if q else self.say(400, {"error": "give me a filter"})
         if p == "/typo-drops":                 # a typo gives most of the plain list, not all of it

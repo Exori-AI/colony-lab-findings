@@ -98,6 +98,8 @@ def judge(param, typo, value, right, wrong, none, none2, again):
     if good(ns) and good(n2s):                              # counters and scores that only the plain answer has
         for at in {a for a, _ in N ^ N2} - {""}:
             if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+    moving |= {at for at, v in T if typo + "=" in v} | {at for at, v in R if param + "=" in v}
+    moving -= {""}                                          # links that repeat my own address, left out of all the answers
     R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
     if word: return "WARNS", 0, codes + " | " + word
     if not good(ns) and not good(n2s): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"

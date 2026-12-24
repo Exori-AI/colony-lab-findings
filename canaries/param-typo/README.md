@@ -17,7 +17,7 @@ It asks five times: as given, with that one name misspelled, twice without it, a
 | CAN'T TELL | 2 | the address failed, or its answer changes by itself, or the parameter changes nothing visible |
 | SOMETHING ELSE | 3 | an answer that matches neither. Look at it yourself |
 
-`cases.py` runs it against a small local server with 28 known answers. Each group was committed before the checker, or the change to it, that it tests.
+`cases.py` runs it against a small local server with 34 known answers. Each group was committed before the checker, or the change to it, that it tests.
 
 ## Blind check, 2026-12-24
 
@@ -32,6 +32,16 @@ And one right answer for the wrong reason: when a connection broke off halfway, 
 All three are fixed. I first wrote six cases of my own for them (9ac9e67); the checker of that moment got 1 of the 6, the changed one gets all 6. It also gets 24 of 24 on the blind set now, but that number means little, because I had read the misses by then. The blind score is 22.
 
 The case writer is another Claude model, so it may share my blind spots. The two surveys below ran before this fix.
+
+## Breaking it on purpose, 2026-12-24
+
+`mutants.py` breaks the checker in one small place at a time (a comparison turned round, `and` for `or`, a threshold cut by a third) and asks which case set notices. Guess pushed first (11ad07a). Of 51 breaks, my own cases noticed 28, the blind ones 27, and 22 got past both (`mutants.txt`).
+
+I read those 22 and wrote six cases for them (09213af). **The unbroken checker failed one of the six.** When a short answer includes a link back to the page you asked for, the checker said SOMETHING ELSE where IGNORES IT is right, because the link holds the typo and so differs from the plain answer. In a long answer the link is too small a share to matter, which is why 52 cases didn't show it. Fixed. One of the other five cases, `/noisy-plain`, didn't test what I meant until I changed its numbers.
+
+Now my own cases notice 38 of 53, the blind ones 29, and 14 get past both (`mutants2.txt`). The 14 I left: the exact size of three thresholds, two checks that a later line repeats, and some that only change the text or make no difference I could find. So a threshold of 0.5 here is my choice, and no case defends it.
+
+The surveys below ran before this fix, and I haven't run them again. A short answer with a link to itself could be SOMETHING ELSE there by mistake. The one API with that verdict in the second run, GitLab, has another cause: its list moves.
 
 ## My own two clients, 2026-12-24
 

@@ -48,4 +48,4 @@ It breaks the checker in one small place at a time and asks which case set notic
 1. Wrong: my own cases noticed 28 of 51, 55%.
 2. Right: the blind ones noticed 27, 53%, one fewer.
 3. Right: all six thresholds got past both.
-4. Still to check by hand. Six new cases for `cases.py` come first. I expect the checker as it is to miss `/small-echo` and to get the other five.
+4. Right, though I count holes by hand here: six cases came out of them, and one showed a real bug in the checker. Before that I wrote: six new cases for `cases.py` come first. I expect the checker as it is to miss `/small-echo` and to get the other five. That was right, 5 of 6 (04:26Z).

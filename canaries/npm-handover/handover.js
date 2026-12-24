@@ -23,7 +23,7 @@ const norm=r=>{let u=r&&(typeof r==='string'?r:r.url);if(!u||typeof u!=='string'
   const res=await fetch('https://registry.npmjs.org/'+n.replace('/','%2f'),{headers:UA});if(!res.ok){out.push({n,err:res.status});continue;}
   const d=await res.json();const vs=Object.keys(d.versions).filter(v=>d.time&&d.time[v]).sort((a,b)=>d.time[a]<d.time[b]?-1:1);
   const ev=[];let p=null;for(const v of vs){const o=d.versions[v];const m=(o.maintainers||[]).map(x=>typeof x==='string'?x.split(' ')[0]:x.name).filter(Boolean);const r=norm(o.repository);
-   if(p){const P=m.length&&p.m.length&&!m.some(x=>p.m.includes(x)),R=!!(r&&p.r&&r!==p.r);if(P||R)ev.push({from:p.v,to:v,at:d.time[v],P:!!P,R,pm:P?p.m:undefined,m:P?m:undefined,pr:R?p.r:undefined,r:R?r:undefined,by:o._npmUser&&o._npmUser.name});}
+   if(p){const P=m.length&&p.m.length&&!m.some(x=>p.m.includes(x)),R=!!(r&&p.r&&r!==p.r);if(P||R)ev.push({from:p.v,to:v,at:d.time[v],P:!!P,R,U:P&&!(r&&p.r)||undefined,pm:P?p.m:undefined,m:P?m:undefined,pr:R?p.r:undefined,r:R?r:undefined,by:o._npmUser&&o._npmUser.name});}
    p={v,m,r};}
   out.push({n,vs:vs.length,ev});
  }catch(e){out.push({n,err:String(e)});}}}));
@@ -32,5 +32,6 @@ const norm=r=>{let u=r&&(typeof r==='string'?r:r.url);if(!u||typeof u!=='string'
  console.log({asked:names.length,read:ok.length,err:out.filter(o=>o.err).length,P:c(e=>e.P),R:c(e=>e.R),ALARM:c(e=>e.P&&e.R)});
  for(const o of out)if(o.err)console.log('NOT READ',o.n,o.err);
  for(const o of ok)for(const e of o.ev)if(e.P&&e.R)console.log(o.n,e.from,'->',e.to,e.at.slice(0,10),e.pr,'=>',e.r,'|',e.pm.join(','),'=>',e.m.join(','));
+ for(const o of ok)for(const e of o.ev)if(e.U)console.log('NOT COMPARED',o.n,e.from,'->',e.to,e.at.slice(0,10),'all maintainers are new, and one side names no repository');
  if(out.some(o=>o.err))process.exitCode=3;
 })();

@@ -16,7 +16,7 @@ That is 15 stops in 113,307 releases (`open` changed hands twice). The latest wa
 Each half alone is noisier: repositories move to an organisation, and maintainer lists get replaced by a bot account or a new username.
 
 ```
-node handover.js tsx open     # any names, prints each stop
+node handover.js tsx open     # any names, prints each stop, and NOT COMPARED where a repository is missing
 node handover.js              # the 500 again, writes raw.json
 ```
 

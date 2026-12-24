@@ -17,3 +17,10 @@ It breaks the lockfile reader in one small place at a time and counts how many b
 At the start I pointed the script at `read_lock.js`, having taken it for a copy of the reader. It is one line that passes on the reader from lock.js, so there was nothing to break. The script printed "0 breaks" and exited 0. It now stops with an error there.
 
 Only the part that reads lockfiles is broken here. The part that asks npm and decides CHANGED HANDS isn't.
+
+## The part that decides, 04:34Z, 2026-12-24
+
+Until now no offline test covered the half of `lock.js` that asks npm and prints CHANGED HANDS. `test/decide.test.js` has 22 cases with a made-up npm and GitHub, written from the README and the code. I haven't run them yet.
+
+- 20 to 22 of 22 pass, point 21. The one I expect to fail: new people while neither release names a repository. Reading the code, it counts that as "the same repository", and nothing supports that. It should be NOT COMPARED.
+- With that fixed, the 22 cases notice 70% to 90% of the breaks in this half, point 80%.

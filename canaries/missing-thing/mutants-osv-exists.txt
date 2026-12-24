@@ -1,0 +1,12 @@
+line  34 min/max    | return {v: min((f["upload_time_iso_8601"] for f in files), default=None) for v, files in have.items()}, [], {v for v, files in have.items() if files and all(f.get("yanked") for f in files)}
+line  52 number     | if not have: return 3, "the name is there but every version was removed"
+line  65 if-else    | text = f"{n}{'+' if d.get('next_page_token') else ''} advisories" if n else "exists, no advisories"
+line  58 number     | if low and (ver in low[0] if ver else low[0]): return 3, f"exists, but {name.lower()} is a different package{' with the same version' if ver else ''}. Check which one you mean; OSV wasn't asked"
+line  58 if-else    | if low and (ver in low[0] if ver else low[0]): return 3, f"exists, but {name.lower()} is a different package{' with the same version' if ver else ''}. Check which one you mean; OSV wasn't asked"
+line  67 number     | text += f", first published {since[:10] if since else '(no date)'}"
+line  68 number     | if gone: text += f"; {len(gone)} version{'s' * (len(gone) > 1)} removed, {'the oldest ' * (len(gone) > 1)}from {gone[0][:10]}"
+line  68 number     | if gone: text += f"; {len(gone)} version{'s' * (len(gone) > 1)} removed, {'the oldest ' * (len(gone) > 1)}from {gone[0][:10]}"
+line  68 number     | if gone: text += f"; {len(gone)} version{'s' * (len(gone) > 1)} removed, {'the oldest ' * (len(gone) > 1)}from {gone[0][:10]}"
+line  48 number     | name, _, ver = spec.partition("==") if eco == "PyPI" else (spec[0] + spec[1:].partition("@")[0], "", spec[1:].partition("@")[2])
+line  77 number     | except Exception as e: code, text = 4, f"NO ANSWER: {e!r}"[:150]
+71 breaks, 60 noticed, 11 not

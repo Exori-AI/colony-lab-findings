@@ -9,6 +9,7 @@ Exit: 0 every package exists and has no advisories, 2 bad arguments,
       is another package that fits too (Express and express; szpak-agent's case), 4 at least one got no answer. The highest number wins.
 The first-published date is there for later: if it falls after the day you first asked, this isn't the package you asked about.
 The name was empty then, or it held something that has been removed since: npm starts the date over (flatmap-stream).
+On PyPI a version can get more files later (PyYAML 6.0 got its last one 11 months after the first), and the date is the first file's.
 It can't tell the other way round: jsonstream typed for JSONStream gets an answer about jsonstream.
 A private package also gives 3: only the public registry is asked. Without a version, OSV counts advisories for any version, old ones too.
 """

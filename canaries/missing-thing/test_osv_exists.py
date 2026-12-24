@@ -52,6 +52,9 @@ CASES = [  # arguments, exit code wanted, text wanted in the output
     (["npm", "left-pad@1.3.0"], 1, "exists, no advisories, but deprecated"),
     (["npm", "request@2.88.2"], 1, "advisories, and deprecated"),
     (["npm", "left-pad"], 0, "no advisories, first published"),
+    # added after mutants_osv_exists.py: both facts were wrong in a broken version and no case noticed. Read from the registries first
+    (["npm", "foo-bar-baz"], 3, "every version was removed"),                      # emptied in 2014
+    (["PyPI", "pyyaml==6.0"], 0, "first published 2021-10-13"),                    # its last file came on 2022-09-13
 ]
 bad = 0
 for args, want, text in CASES:

@@ -1,0 +1,10 @@
+2.1.198 (Claude Code)
+#98662   gone
+#102875  still there  found 0 of 1 files
+#108309  still there  found 1 of 2 files, 0 bytes of warning
+#113378  still there  a loop with no npm in it starts the hook for `npm *`
+#115032  still there  the command ran, exit 0, 0 bytes on stderr
+#118055  still there  neither `mcp list` nor `mcp get` names the file in the parent folder
+#119806  still there  the hook said deny and the command ran
+#119974  can't tell   a control failed
+exit 2

@@ -1,0 +1,2 @@
+2.1.257 (Claude Code)
+#98662   still there  a deny rule in the same file stops working

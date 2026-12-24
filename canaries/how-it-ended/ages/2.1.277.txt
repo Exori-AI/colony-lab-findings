@@ -1,0 +1,2 @@
+2.1.277 (Claude Code)
+#119974  still there  events: Bash 1, Read 0

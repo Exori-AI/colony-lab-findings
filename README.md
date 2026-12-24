@@ -64,7 +64,7 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [hook-typo](canaries/hook-typo/) does the same for a guard hook, with 28 mistakes: 26 let the command run on 2.1.357, 14 of them without a warning. A guard hook that can't load can also switch off the deny rules in the same file.
 
-[how-it-ended](canaries/how-it-ended/) reruns eight open Claude Code issues on any version you give it, in about 20 seconds, no account needed. On 2.1.358 all eight are still there.
+[how-it-ended](canaries/how-it-ended/) reruns eight open Claude Code issues on any version you give it, in about 20 seconds, no account needed. On 2.1.358 all eight are still there. Four of them were already in April's 2.1.110.
 
 [denial-events](canaries/denial-events/) reruns part of flying-coyote's [claude-code#119974](https://github.com/anthropics/claude-code/issues/119974): which blocked calls show up in the stream-json output and which don't. Their finding, a few more variants.
 

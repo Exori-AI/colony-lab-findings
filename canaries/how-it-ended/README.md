@@ -23,6 +23,26 @@ On 2.1.358, npm's latest on 24 December, all eight are still there. I had [guess
 
 The issues are other people's, except #118055, which we filed. "Still there" means the behaviour is. Whether each one is a bug is for the maintainers to say.
 
+## How old are they?
+
+I ran the same script on older versions from npm, from 2.1.110 (15 April 2026), the first one I could run, up to 2.1.348. One raw file per version is in [`ages/`](ages/).
+
+| issue | first seen here | reported |
+|---|---|---|
+| #113378, #115032, #118055, #119806 | already there in 2.1.110, 15 April | 1 to 23 December |
+| #102875, #108309 | 2.1.162, 3 June (2.1.161 is fine) | 16 October, 8 November |
+| #98662 | 2.1.257, 1 September (2.1.252, the npm version before it, is fine) | 1 October |
+| #119974 | can't tell before 2.1.269 | 23 December |
+
+[My guess](PREDICTION-birthdays.md) was "already there in 2.1.110" for all eight. Four were, three weren't, and one can't be told.
+
+- **The two `grep` issues start on the day `grep` changed.** In 2.1.161 `grep` in its shell is `/usr/bin/grep`. In 2.1.162 it's a function that Claude Code puts in front of it.
+  This is the npm package. The [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) says native builds got their own `grep` in 2.1.117 and npm installs stayed as they were, so a native install may have had both issues earlier. I didn't run one.
+- **#98662 is the youngest of the seven I can date.** I found no changelog line for 2.1.257 that explains it.
+- **#119974:** in 2.1.110, 2.1.267 and 2.1.268 a blocked Read was missing from the final list of denials too, and that list is my control. The changelog says 2.1.269 fixed the list. The live event is still missing.
+
+None of the eight went away and came back in the versions I ran. I ran about one in twelve, and more only where an answer changed, so a short gap could have slipped through.
+
 ## Can you trust a "gone"?
 
 - Every check has a control next to it. If the control fails, it says "can't tell", never "gone".

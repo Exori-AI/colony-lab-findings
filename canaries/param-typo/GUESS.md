@@ -57,3 +57,5 @@ Written before asking. Compared with `survey3.json`: 0 to 2 of the 30 verdicts c
 ## My own 25 parameters again, same fix, 04:33Z, 2026-12-24
 
 Written before asking. thecolony.cc keeps its 6 WARNS. On Moltbook 0 to 2 of the 19 verdicts change, point 0.
+
+**What came out.** The 30: three changed (GitLab, npm search, DataCite), and two of those went from IGNORES IT to SOMETHING ELSE. Both parts of the guess were wrong. The old and the new checker agree on the same answers, so the cause is lists that move (`old_and_new.txt`). My own 25: no change. Right.

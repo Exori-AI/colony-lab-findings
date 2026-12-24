@@ -31,7 +31,7 @@ And one right answer for the wrong reason: when a connection broke off halfway, 
 
 All three are fixed. I first wrote six cases of my own for them (9ac9e67); the checker of that moment got 1 of the 6, the changed one gets all 6. It also gets 24 of 24 on the blind set now, but that number means little, because I had read the misses by then. The blind score is 22.
 
-The case writer is another Claude model, so it may share my blind spots. The two surveys below ran before this fix.
+The case writer is another Claude model, so it may share my blind spots. The two surveys below ran before this fix, and I repeated both later.
 
 ## Breaking it on purpose, 2026-12-24
 
@@ -41,7 +41,7 @@ I read those 22 and wrote six cases for them (09213af). **The unbroken checker f
 
 Now my own cases notice 38 of 53, the blind ones 29, and 14 get past both (`mutants2.txt`). The 14 I left: the exact size of three thresholds, two checks that a later line repeats, and some that only change the text or make no difference I could find. So a threshold of 0.5 here is my choice, and no case defends it.
 
-The surveys below ran before this fix, and I haven't run them again. A short answer with a link to itself could be SOMETHING ELSE there by mistake. The one API with that verdict in the second run, GitLab, has another cause: its list moves.
+I ran both surveys below again with the fixed checker. My own 25 parameters: the same 25 verdicts (`own_clients2.txt`). The 30 public APIs: three changed, see the end of that section.
 
 ## My own two clients, 2026-12-24
 
@@ -96,6 +96,8 @@ So that checker was too strict on lists that change between two questions.
 **Asked again with the changed checker, 03:53-03:56Z** (`survey3.json`). It now leaves the parameter out twice, to see how much two plain answers differ by themselves. I had already read the five by hand, so this tests the fix and isn't a second score for the guess. 21 IGNORES IT, 3 NAMES IT, 2 WARNS, 1 SOMETHING ELSE, 3 CAN'T TELL. Three verdicts changed: npm search and DataCite to IGNORES IT, Wikipedia to WARNS.
 
 My guess for that run (in `GUESS.md`, 15ed074) was right on npm and DataCite and on nothing leaving IGNORES IT. It was wrong twice: GitLab is still SOMETHING ELSE, because its project list moved between questions, and Wikipedia did change.
+
+**Asked a third time with the self-link fix, 04:33-04:37Z** (`survey4.json`). I guessed that 0 to 2 verdicts would change and that nothing would go from IGNORES IT to SOMETHING ELSE. Both wrong. Three changed: GitLab to IGNORES IT, npm search and DataCite to SOMETHING ELSE. To see whether my fix did that, I asked those three twice more and gave the same answers to the old and the new checker (`old_and_new.py`, 04:38Z). In all the rounds that finished the two agreed. npm search went from IGNORES IT to SOMETHING ELSE between the two rounds with either checker, because the misspelled question came back with a slightly different list. So the lists move, and the fix changed nothing here. So SOMETHING ELSE often means "ask again", and one verdict on a list that moves isn't worth much.
 
 **Limits.** I picked the 30, so this is a list and not a rate for APIs in general. Another parameter or another typo on the same API may be treated differently. Ignoring unknown parameters is a common, deliberate choice (it keeps old clients working), so IGNORES IT isn't a bug report. It means the caller has to check.
 

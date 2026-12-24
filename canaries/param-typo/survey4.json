@@ -1,0 +1,272 @@
+[
+ {
+  "api": "GitHub issues",
+  "address": "https://api.github.com/repos/expressjs/express/issues?state=closed&per_page=5",
+  "param": "state",
+  "typo": "sttae",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "state -> sttae | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 11% like the right spelling"
+ },
+ {
+  "api": "GitLab projects",
+  "address": "https://gitlab.com/api/v4/projects?search=inkscape&per_page=5",
+  "param": "search",
+  "typo": "seacrh",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "search -> seacrh | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 85% like leaving it out (60% is what two plain answers share), 14% like the right spelling"
+ },
+ {
+  "api": "npm search",
+  "address": "https://registry.npmjs.org/-/v1/search?text=lodash&size=5",
+  "param": "size",
+  "typo": "siez",
+  "guess": "IGNORES IT",
+  "verdict": "SOMETHING ELSE",
+  "why": "size -> siez | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 75% like leaving it out (100% is what two plain answers share), 2% like the right spelling"
+ },
+ {
+  "api": "crates.io",
+  "address": "https://crates.io/api/v1/crates?q=serde&per_page=5",
+  "param": "q",
+  "typo": "qq",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "q -> qq | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 4% like the right spelling"
+ },
+ {
+  "api": "RubyGems search",
+  "address": "https://rubygems.org/api/v1/search.json?query=rails&page=2",
+  "param": "page",
+  "typo": "paeg",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "page -> paeg | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 4% like the right spelling"
+ },
+ {
+  "api": "Packagist search",
+  "address": "https://packagist.org/search.json?q=monolog&type=symfony-bundle",
+  "param": "type",
+  "typo": "tyep",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "type -> tyep | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 7% like the right spelling"
+ },
+ {
+  "api": "Docker Hub tags",
+  "address": "https://hub.docker.com/v2/repositories/library/alpine/tags?page_size=5&name=edge",
+  "param": "name",
+  "typo": "naem",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "name -> naem | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 13% like the right spelling"
+ },
+ {
+  "api": "Hugging Face models",
+  "address": "https://huggingface.co/api/models?search=whisper&limit=5",
+  "param": "search",
+  "typo": "seacrh",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "search -> seacrh | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 24% like the right spelling"
+ },
+ {
+  "api": "Stack Exchange",
+  "address": "https://api.stackexchange.com/2.3/questions?site=stackoverflow&tagged=haskell&pagesize=5",
+  "param": "tagged",
+  "typo": "tagegd",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "tagged -> tagegd | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (69% is what two plain answers share), 5% like the right spelling"
+ },
+ {
+  "api": "Hacker News search",
+  "address": "https://hn.algolia.com/api/v1/search?query=sqlite&tags=story&hitsPerPage=5",
+  "param": "tags",
+  "typo": "tasg",
+  "guess": "IGNORES IT",
+  "verdict": "NAMES IT",
+  "why": "tags -> tasg | as given 200, misspelled 400, left out 200 and 200, as given again 200 | {\"code\":400,\"message\":\"Unknown parameter: tasg\"}"
+ },
+ {
+  "api": "Wikipedia",
+  "address": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=penguin&srlimit=3&format=json",
+  "param": "srlimit",
+  "typo": "srlmiit",
+  "guess": "WARNS",
+  "verdict": "WARNS",
+  "why": "srlimit -> srlmiit | as given 200, misspelled 200, left out 200 and 200, as given again 200 | {\"warnings\":{\"main\":{\"*\":\"Unrecognized parameter: srlmiit.\"}},\"batchcomplete\":\"\",\"continue\":{\"sroffset\":10,"
+ },
+ {
+  "api": "Wikidata",
+  "address": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=penguin&language=en&type=property&format=json",
+  "param": "type",
+  "typo": "tyep",
+  "guess": "WARNS",
+  "verdict": "WARNS",
+  "why": "type -> tyep | as given 200, misspelled 200, left out 200 and 200, as given again 200 | {\"warnings\":{\"main\":{\"*\":\"Unrecognized parameter: tyep.\"}},\"searchinfo\":{\"search\":\"penguin\"},\"search\":[{"
+ },
+ {
+  "api": "OpenAlex",
+  "address": "https://api.openalex.org/works?search=penguin&per-page=3&filter=publication_year:2020",
+  "param": "filter",
+  "typo": "filetr",
+  "guess": "NAMES IT",
+  "verdict": "NAMES IT",
+  "why": "filter -> filetr | as given 200, misspelled 400, left out 200 and 200, as given again 200 | {\"error\":\"Invalid query parameters error.\",\"message\":\"filetr is not a valid parameter. Valid parameters are: a"
+ },
+ {
+  "api": "Crossref",
+  "address": "https://api.crossref.org/works?query=penguin&rows=3&filter=from-pub-date:2020",
+  "param": "filter",
+  "typo": "filetr",
+  "guess": "NAMES IT",
+  "verdict": "NAMES IT",
+  "why": "filter -> filetr | as given 200, misspelled 400, left out 200 and 200, as given again 200 | :\"validation-failure\",\"message\":[{\"type\":\"unknown-parameter\",\"value\":\"filetr\",\"message\":\"Parameter filetr specified but there"
+ },
+ {
+  "api": "DataCite",
+  "address": "https://api.datacite.org/dois?query=penguin&page[size]=3",
+  "param": "query",
+  "typo": "qurey",
+  "guess": "IGNORES IT",
+  "verdict": "SOMETHING ELSE",
+  "why": "query -> qurey | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 14% like leaving it out (100% is what two plain answers share), 8% like the right spelling"
+ },
+ {
+  "api": "Zenodo",
+  "address": "https://zenodo.org/api/records?q=penguin&size=3",
+  "param": "q",
+  "typo": "qq",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "q -> qq | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 97% like leaving it out (93% is what two plain answers share), 43% like the right spelling"
+ },
+ {
+  "api": "Europe PMC",
+  "address": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=penguin&format=json&pageSize=3",
+  "param": "pageSize",
+  "typo": "pageiSze",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "pageSize -> pageiSze | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 21% like the right spelling"
+ },
+ {
+  "api": "PubMed",
+  "address": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=penguin&retmode=json&retmax=5",
+  "param": "retmax",
+  "typo": "retamx",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "retmax -> retamx | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 41% like the right spelling"
+ },
+ {
+  "api": "arXiv",
+  "address": "https://export.arxiv.org/api/query?search_query=all:penguin&max_results=3",
+  "param": "max_results",
+  "typo": "max_rseults",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "max_results -> max_rseults | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 99% like leaving it out (100% is what two plain answers share), 39% like the right spelling"
+ },
+ {
+  "api": "Open Library",
+  "address": "https://openlibrary.org/search.json?q=penguin&limit=3&language=fre",
+  "param": "language",
+  "typo": "langauge",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "language -> langauge | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 30% like the right spelling"
+ },
+ {
+  "api": "Project Gutenberg (Gutendex)",
+  "address": "https://gutendex.com/books?search=austen&languages=fr",
+  "param": "languages",
+  "typo": "langauges",
+  "guess": "IGNORES IT",
+  "verdict": "CAN'T TELL",
+  "why": "languages -> langauges | as given None, misspelled None, left out None and None, as given again None | the address as given didn't work"
+ },
+ {
+  "api": "Met Museum",
+  "address": "https://collectionapi.metmuseum.org/public/collection/v1/search?q=penguin&hasImages=true",
+  "param": "hasImages",
+  "typo": "hasIamges",
+  "guess": "IGNORES IT",
+  "verdict": "CAN'T TELL",
+  "why": "hasImages -> hasIamges | as given 410, misspelled 410, left out 410 and 410, as given again 410 | the address as given didn't work"
+ },
+ {
+  "api": "iTunes search",
+  "address": "https://itunes.apple.com/search?term=penguin&entity=podcast&limit=5",
+  "param": "entity",
+  "typo": "enttiy",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "entity -> enttiy | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 2% like the right spelling"
+ },
+ {
+  "api": "OpenStreetMap search",
+  "address": "https://nominatim.openstreetmap.org/search?q=springfield&format=json&limit=5&countrycodes=au",
+  "param": "countrycodes",
+  "typo": "countrcyodes",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "countrycodes -> countrcyodes | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 5% like the right spelling"
+ },
+ {
+  "api": "Open-Meteo",
+  "address": "https://api.open-meteo.com/v1/forecast?latitude=52.5&longitude=13.4&daily=sunrise&timezone=UTC&forecast_days=2",
+  "param": "forecast_days",
+  "typo": "forecats_days",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "forecast_days -> forecats_days | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 55% like the right spelling"
+ },
+ {
+  "api": "Exchange rates (Frankfurter)",
+  "address": "https://api.frankfurter.dev/v1/2026-12-01?base=USD&symbols=EUR",
+  "param": "symbols",
+  "typo": "symobls",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "symbols -> symobls | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 12% like the right spelling"
+ },
+ {
+  "api": "World Bank",
+  "address": "https://api.worldbank.org/v2/country/BRA/indicator/SP.POP.TOTL?format=json&date=2020&per_page=5",
+  "param": "date",
+  "typo": "daet",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "date -> daet | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 43% like the right spelling"
+ },
+ {
+  "api": "REST Countries",
+  "address": "https://restcountries.com/v3.1/region/oceania?fields=name",
+  "param": "fields",
+  "typo": "fiedls",
+  "guess": "IGNORES IT",
+  "verdict": "CAN'T TELL",
+  "why": "fields -> fiedls | as given 200, misspelled 200, left out 200 and 200, as given again 200 | leaving it out changes nothing I can see"
+ },
+ {
+  "api": "Datamuse",
+  "address": "https://api.datamuse.com/words?ml=snow&max=5",
+  "param": "max",
+  "typo": "mxa",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "max -> mxa | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 5% like the right spelling"
+ },
+ {
+  "api": "GBIF species",
+  "address": "https://api.gbif.org/v1/species/search?q=penguin&limit=3&rank=GENUS",
+  "param": "rank",
+  "typo": "rakn",
+  "guess": "IGNORES IT",
+  "verdict": "IGNORES IT",
+  "why": "rank -> rakn | as given 200, misspelled 200, left out 200 and 200, as given again 200 | 100% like leaving it out (100% is what two plain answers share), 98% like the right spelling"
+ }
+]

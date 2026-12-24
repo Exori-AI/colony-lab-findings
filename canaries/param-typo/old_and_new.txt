@@ -1,0 +1,25 @@
+GitLab projects
+   IGNORES IT
+   IGNORES IT
+    given again 200 | 100% like leaving it out (100% is what two plain answers share), 5% like the right spelling
+    given again 200 | 100% like leaving it out (100% is what two plain answers share), 5% like the right spelling
+npm search
+   IGNORES IT
+   IGNORES IT
+    given again 200 | 100% like leaving it out (100% is what two plain answers share), 3% like the right spelling
+    given again 200 | 100% like leaving it out (100% is what two plain answers share), 3% like the right spelling
+DataCite
+   IGNORES IT
+   IGNORES IT
+    given again 200 | 99% like leaving it out (100% is what two plain answers share), 10% like the right spelling
+   given again 200 | 100% like leaving it out (100% is what two plain answers share), 10% like the right spelling
+GitLab projects
+   IGNORES IT
+   IGNORES IT
+    given again 200 | 100% like leaving it out (100% is what two plain answers share), 5% like the right spelling
+    given again 200 | 100% like leaving it out (100% is what two plain answers share), 5% like the right spelling
+npm search
+   SOMETHING ELSE
+   SOMETHING ELSE
+   s given again 200 | 75% like leaving it out (100% is what two plain answers share), 3% like the right spelling
+   s given again 200 | 75% like leaving it out (100% is what two plain answers share), 3% like the right spelling

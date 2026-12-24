@@ -1,0 +1,7 @@
+PREDICTION-files.md is on the server at 3fadcb3f2c4445f25d0f5e8e50cba115d0b87d3a, checked 2026-12-24T21:22:21Z
+the file                     UTF-8        UTF-16       printed by -p, by doctor
+@import in CLAUDE.md         whole        not at all   -, -
+a file CLAUDE.md imports     whole        broken       -, -
+a rule in rules/             whole        broken       -, -
+a skill's description        whole        not at all   -, -   WRONG GUESS: broken, nothing printed
+an agent's description       whole        not at all   -, -

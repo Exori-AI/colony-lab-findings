@@ -32,7 +32,7 @@ Needs Node 18 or later, no key. Exit 3 means at least one name couldn't be read.
 
 ## Would it have stopped a known bad release?
 
-Not the ones I could check. I typed 19 bad releases from memory, from public incidents, and [guessed first](PREDICTION-known-bad.md) (pushed before the run).
+Probably not. I typed 19 bad releases from memory, from public incidents, and [guessed first](PREDICTION-known-bad.md) (pushed before the run).
 
 - npm has deleted the record of all 19. It keeps the publish time and drops who published it, so npm's own registry can't be used to test this.
 - packages.ecosyste.ms has a copy for 11 of them. The copy has no maintainer list and no repository, so the rule itself couldn't be run on any. My guess that it would stop none stays unscored.

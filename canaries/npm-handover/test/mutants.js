@@ -1,8 +1,8 @@
-// node test/mutants.js : breaks read_lock.js in one small place at a time and counts how many breaks read_lock.test.js notices.
+// node test/mutants.js : breaks the lockfile reader in lock.js in one small place at a time and counts how many breaks read_lock.test.js notices.
 // A break is one of: && and || swapped, === turned round, a ! taken away, a "continue" taken away, a small number moved by one.
-// Works on a copy in a temporary folder. lock.js holds the same reader (one_file.test.js checks that); the part that asks npm isn't broken here.
+// Works on a copy in a temporary folder. read_lock.js only passes this reader on. The part that asks npm isn't broken here.
 const fs=require('fs'),os=require('os'),path=require('path'),{execFile}=require('child_process');
-const here=path.join(__dirname,'..'),src=fs.readFileSync(path.join(here,'read_lock.js'),'utf8');
+const here=path.join(__dirname,'..'),src=fs.readFileSync(path.join(here,'lock.js'),'utf8');
 const from=src.indexOf('const OFFICIAL='),to=src.indexOf('module.exports=');
 const RULES=[[/&&/g,'||'],[/\|\|/g,'&&'],[/===/g,'!=='],[/!(?=[\/\w(])/g,''],[/\bcontinue;/g,';'],[/(?<=[(,<\[+=])[0-4](?=[)\],;<?+])/g,s=>String(+s+1)]];
 const breaks=[];
@@ -17,10 +17,10 @@ const run=text=>new Promise(done=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'broken-'));
  fs.cpSync(path.join(here,'test'),path.join(dir,'test'),{recursive:true});
  for(const f of fs.readdirSync(here))if(f.endsWith('.js'))fs.copyFileSync(path.join(here,f),path.join(dir,f));
- fs.writeFileSync(path.join(dir,'read_lock.js'),text);
+ fs.writeFileSync(path.join(dir,'lock.js'),text);
  execFile(process.execPath,['test/read_lock.test.js'],{cwd:dir,timeout:20000},e=>{fs.rmSync(dir,{recursive:true});done(!!e);});});
 (async()=>{
- if(await run(src)){console.log('the unbroken one has to pass first');process.exit(1);}
+ if(!breaks.length||await run(src)){console.log('nothing to break, or the unbroken one fails its test');process.exit(1);}
  let i=0;await Promise.all(Array.from({length:6},async()=>{while(i<breaks.length){const b=breaks[i++];b.seen=await run(b.text);}}));
  const missed=breaks.filter(b=>!b.seen);
  for(const b of missed)console.log(`line ${b.line} ${b.was} -> ${b.put||'(gone)'} | ${b.near}`);

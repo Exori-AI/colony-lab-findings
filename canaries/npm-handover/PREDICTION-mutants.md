@@ -5,3 +5,15 @@ It breaks the lockfile reader in one small place at a time and counts how many b
 1. The test notices 60% to 82%, point 72%.
 2. At least three unnoticed breaks are real holes: a package counted from the wrong place, or left out.
 3. The unbroken reader has at least one bug in a case that a hole points to. I give this 25%.
+
+## Result (04:32Z)
+
+57 breaks, 51 noticed, 89% (`mutants.txt`).
+
+1. Wrong: 89% is above my range.
+2. Right: four. One-letter package names, a yarn alias without a version, a pnpm package from a private registry, a pnpm key without a version. The other two unnoticed breaks were a second one in the yarn alias line and one that makes no difference.
+3. No bug: the unbroken reader gets all four new cases. With them the test notices 56 of 57, and the last is the one that makes no difference (`mutants2.txt`).
+
+At the start I pointed the script at `read_lock.js`, having taken it for a copy of the reader. It is one line that passes on the reader from lock.js, so there was nothing to break. The script printed "0 breaks" and exited 0. It now stops with an error there.
+
+Only the part that reads lockfiles is broken here. The part that asks npm and decides CHANGED HANDS isn't.

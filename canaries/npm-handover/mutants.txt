@@ -1,0 +1,7 @@
+line 20 1 -> 2 | const split=s=>{const i=s.indexOf('@',1);return i<0?null:[s.slice(0,i),s.slice(i+1)
+line 20 0 -> 1 |  split=s=>{const i=s.indexOf('@',1);return i<0?null:[s.slice(0,i),s.slice(i+1)];};
+line 55 1 -> 2 | :/.test(key[1])?split(key[1].slice(4))||[key[1].slice(4)]:key;
+line 55 4 -> 5 | ey[1])?split(key[1].slice(4))||[key[1].slice(4)]:key;
+line 75 1 -> 2 |  url=(/tarball: ([^,}\s]+)/.exec(block)||[])[1],named=/^    name: '?([^'\n]+)'?$/m.exec(bl
+line 80 continue; -> ; |     if(!t){other.push(k);continue;}
+57 breaks, 51 noticed, 6 not

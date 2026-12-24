@@ -16,5 +16,13 @@ for(const [f,[want,other]] of Object.entries(cases))for(const crlf of [false,tru
  const r=read(t),n=f+(crlf?' (Windows line ends)':'');
  same(n,[...r.want.keys()].sort().join(' ')+' / '+r.other.sort().join(' '),want+' / '+other);
 }
+// written after mutants.js: four things the files above don't hold
+const small={
+ 'a one-letter name':['# yarn lockfile v1\n\nq@^1.5.1:\n  version "1.5.1"\n','q@1.5.1 / '],
+ 'a yarn alias without a version':['# yarn lockfile v1\n\n"queue@npm:q":\n  version "1.5.1"\n','q@1.5.1 / '],
+ 'pnpm, from a private registry':["lockfileVersion: '9.0'\n\npackages:\n\n  tsx@1.0.0:\n    resolution: {integrity: sha512-x, tarball: https://npm.example.org/tsx-1.0.0.tgz}\n",' / tsx'],
+ 'pnpm, a key without a version':["lockfileVersion: '9.0'\n\npackages:\n\n  odd:\n    resolution: {integrity: sha512-x}\n\n  tsx@1.0.0:\n    resolution: {integrity: sha512-x}\n",'tsx@1.0.0 / odd'],
+};
+for(const [what,[t,want]] of Object.entries(small)){const r=read(t);same(what,[...r.want.keys()].join(' ')+' / '+r.other.join(' '),want);}
 for(const t of ['','{}','hello: world\n']){let e='no error';try{read(t);}catch(x){e='error';}same('refuses '+JSON.stringify(t),e,'error');}
 process.exitCode=bad?1:0;

@@ -1,0 +1,7 @@
+Run dm, scored 2026-12-24 against PREDICTION-dm-failclosed-log.txt (d94ea62). Score: 8/8 (4 cells x 2 versions, both reps agree on every field).
+Valid: OK ran the call, PTU=yes in all 16 runs, the stub served 16 requests per version.
+  CR: a crashed guard, log on: the call was blocked 4/4, and the log held one entry with the guard's line from each stream.
+  CN: the same guard without a log: blocked 4/4. The log option isn't what blocks.
+  LU: the log in a directory that doesn't exist: blocked 4/4.
+Reading: in these two versions the log option records the failure and doesn't change the verdict.
+Limits: n=2 per cell and version, stub model, Bash only, a settings hook. A plugin hook, the route of run bk3, was not tested with the log on.

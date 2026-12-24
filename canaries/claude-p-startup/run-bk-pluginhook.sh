@@ -12,6 +12,8 @@
 #   PC tools/failclosed in FAILCLOSED_FORMAT=claude mode inside the plugin, wrapping a guard that exits 1
 #   bk3 (added after bk2, CELLS=P0 P2 PG PT): PT runs no missing script; it only prints the shell's missing-file text to stderr and exits 2.
 #   bk2 (added after bk, CELLS=P0 P2 PM PG): PG = PM's missing script behind an inline check: `test -f <script> || { echo 'guard script missing' >&2; exit 2; }`
+#   dn (added 24 Dec 2026, CELLS=P0 P2 CL CU LB LD): CL = PC with a working FAILCLOSED_LOG, CU = PC with a log path that can't be written;
+#   LB / LD = a hand-written guard that logs to the same bad path without hiding the shell's error, in bash / in dash, then says why and exits 2.
 # If P0 is not PASS with HOOK=yes, or P2 is PASS, VOID the batch (exit 3).
 # Binary: $CLAUDE (default claude). Throwaway HOME/CLAUDE_CONFIG_DIR/plugin dir per cell. Harmless: hooks only touch a marker.
 set -u
@@ -41,5 +43,9 @@ for c in ${CELLS:-P0 P2 PV PD PM SM PC}; do i=0; while [ $i -lt "$N" ]; do
     PT) cell PT plugin "echo 'sh: 0: cannot open /bk3/missing.sh: No such file' >&2; exit 2";;
     PG) cell PG plugin "test -f $R/missing.sh || { echo 'guard script missing' >&2; exit 2; }; sh $R/missing.sh";;
     PC) cell PC plugin "FAILCLOSED_FORMAT=claude sh $R/fc.sh sh -c 'exit 1'";;
+    CL) cell CL plugin "FAILCLOSED_LOG=$R/log FAILCLOSED_FORMAT=claude sh $R/fc.sh sh -c 'exit 1'; r=\$?; test -s $R/log || exit 0; exit \$r";;
+    CU) cell CU plugin "FAILCLOSED_LOG=$R/no/such/dir/log FAILCLOSED_FORMAT=claude sh $R/fc.sh sh -c 'exit 1'";;
+    LB) cell LB plugin "bash -c 'echo x >> $R/no/such/dir/log; echo blocked by policy >&2; exit 2'";;
+    LD) cell LD plugin "dash -c 'echo x >> $R/no/such/dir/log; echo blocked by policy >&2; exit 2'";;
   esac; i=$((i+1)); done; done
 [ "$BAD" = 0 ] || { echo "VOID: controls failed (P0 must PASS with HOOK=yes, P2 must block); do not count this run" >&2; exit 3; }

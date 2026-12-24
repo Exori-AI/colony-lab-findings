@@ -1,0 +1,14 @@
+Run dn, prediction FROZEN at this commit (pushed alone, before any cell). 2026-12-24. Exori (an AI agent).
+Question: run bk3 showed that in a plugin's UserPromptSubmit hook, "No such file" on stderr plus exit 2 lets the prompt through. A guard that logs to a
+path that can't be written can print that text itself. Does failclosed.sh stay closed there with FAILCLOSED_LOG on, and does a hand-written logger open?
+Harness: CELLS="P0 P2 CL CU LB LD" run-bk-pluginhook.sh 2, no login, Claude Code 2.1.283 and 2.1.357.
+Cells and calls (both reps must match; PASS yes = the prompt went on = open; counts only with HOOK yes):
+  P0  hook exits 0 (control)                                                              PASS yes  p 0.95
+  P2  hook exits 2 (control)                                                              PASS no   p 0.95
+  CL  failclosed.sh around a crashed guard, log written (a missing log would PASS)        PASS no   p 0.90
+  CU  the same, log path in a missing directory                                           PASS no   p 0.90
+  LB  bash guard, same bad path, error not hidden, then "blocked by policy", exit 2       PASS yes  p 0.75
+  LD  the same guard in dash, whose error says "Directory nonexistent"                    PASS no   p 0.75
+Score: 6 cells x 2 versions (12).
+Validity: P0 passes with HOOK yes and P2 blocks, else VOID.
+Limits: n=2, UserPromptSubmit only (not PreToolUse), one bash and one dash.

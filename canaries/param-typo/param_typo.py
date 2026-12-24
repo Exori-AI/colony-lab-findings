@@ -3,7 +3,7 @@
 
   python3 param_typo.py "https://api.example.org/items?kind=even&limit=3" kind
 
-Asks four times: as given, with that one parameter's name misspelled, without it, and as given again.
+Asks five times: as given, with that one parameter's name misspelled, twice without it, and as given again.
 Prints one verdict and exits with its code:
 
   NAMES IT        0  an error, and the misspelled word is in it
@@ -77,24 +77,30 @@ def plan(url, param, typo=None):
     return typo, dict(q)[param], url, build([(typo if k == param else k, v) for k, v in q]), build([x for x in q if x[0] != param])
 
 
-def judge(param, typo, value, right, wrong, none, again):
-    """Each of the last four is (status, body, headers)."""
-    (rs, rt, _), (ts, tt, th), (ns, nt, _), (r2s, r2t, _) = right, wrong, none, again
-    codes = f"{param} -> {typo} | as given {rs}, misspelled {ts}, left out {ns}, as given again {r2s}"
+def judge(param, typo, value, right, wrong, none, none2, again):
+    """Each of the last five is (status, body, headers)."""
+    (rs, rt, _), (ts, tt, th), (ns, nt, _), (n2s, n2t, _), (r2s, r2t, _) = right, wrong, none, none2, again
+    codes = f"{param} -> {typo} | as given {rs}, misspelled {ts}, left out {ns} and {n2s}, as given again {r2s}"
     good = lambda s: s is not None and 200 <= s < 300
     if not good(rs) or not good(r2s): return "CAN'T TELL", 2, codes + " | the address as given didn't work"
     if ts is None or ts == 429 or ts >= 500: return "CAN'T TELL", 2, codes + " | the misspelled question got no usable answer"
     word = find_word(typo, value, tt, th)
     if ts >= 400: return ("NAMES IT", 0, codes + " | " + word) if word else ("REFUSES", 0, codes + " | " + " ".join(tt.split())[:120])
-    R, R2, T, N = leaves(rt), leaves(r2t), leaves(tt), leaves(nt)
+    R, R2, T, N, N2 = (leaves(t) for t in (rt, r2t, tt, nt, n2t))
     if like(R, R2) < 0.5: return "CAN'T TELL", 2, codes + " | the same question gives a different answer each time"
     moving = {at for at, _ in R ^ R2} - {""}                # clocks, request numbers
-    R, T, N = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N))
+    if good(ns) and good(n2s):                              # counters and scores that only the plain answer has
+        for at in {a for a, _ in N ^ N2} - {""}:
+            if like({l for l in N if l[0] == at}, {l for l in N2 if l[0] == at}) < 0.5: moving.add(at)
+    R, T, N, N2 = ({l for l in s if l[0] not in moving and typo not in l[1] and param + "=" not in l[1]} for s in (R, T, N, N2))
     if word: return "WARNS", 0, codes + " | " + word
-    if not good(ns): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
+    if not good(ns) and not good(n2s): return "SOMETHING ELSE", 3, codes + " | leaving it out isn't allowed, misspelling it is"
     if R == N: return "CAN'T TELL", 2, codes + " | leaving it out changes nothing I can see"
-    a, b = like(T, N), like(T, R); how = f" | {a:.0%} like leaving it out, {b:.0%} like the right spelling"
-    return ("IGNORES IT", 1, codes + how) if a >= 0.9 and a > b else ("SOMETHING ELSE", 3, codes + how)
+    steady = like(N, N2)                                    # how much the plain answer agrees with itself
+    if not good(ns) or not good(n2s) or not N or steady < 0.5: return "CAN'T TELL", 2, codes + " | without the parameter the answer changes each time"
+    a, b = like(T, N), like(T, R)
+    how = f" | {a:.0%} like leaving it out ({steady:.0%} is what two plain answers share), {b:.0%} like the right spelling"
+    return ("IGNORES IT", 1, codes + how) if a >= 0.9 * steady and a > b else ("SOMETHING ELSE", 3, codes + how)
 
 
 def main():
@@ -103,7 +109,7 @@ def main():
     o = a.parse_args(); got = plan(o.url, o.param, o.typo)
     if not got: print(f"CAN'T TELL | {o.param} is not in the address"); return 2
     typo, value, *urls = got; answers = []
-    for u in urls + [o.url]:
+    for u in urls + [urls[-1], o.url]:
         if answers: time.sleep(o.pause)
         answers.append(ask(u))
     v, code, why = judge(o.param, typo, value, *answers); print(f"{v} | {why}"); return code

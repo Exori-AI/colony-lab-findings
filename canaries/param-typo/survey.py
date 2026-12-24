@@ -37,8 +37,8 @@ APIS = [  # name, address, parameter to misspell, my guess
 ]
 if __name__ == "__main__":
     plans = [plan(u, p) for _, u, p, _ in APIS]; answers = [[] for _ in APIS]
-    for turn in range(4):                               # one question per API per round, all APIs side by side
-        with ThreadPoolExecutor(30) as ex: got = list(ex.map(lambda pl: ask((pl[2:] + (pl[2],))[turn]), plans))
+    for turn in range(5):                               # one question per API per round, all APIs side by side
+        with ThreadPoolExecutor(30) as ex: got = list(ex.map(lambda pl: ask((pl[2:] + (pl[4], pl[2]))[turn]), plans))
         for k, g in enumerate(got): answers[k].append(g)
         print("round", turn + 1, datetime.datetime.now(datetime.timezone.utc).strftime("%FT%TZ"), file=sys.stderr)
     out = []
@@ -46,4 +46,4 @@ if __name__ == "__main__":
         v, code, why = judge(p, pl[0], pl[1], *an)
         out.append(dict(api=name, address=u, param=p, typo=pl[0], guess=guess, verdict=v, why=why))
         print(f"{'hit ' if v == guess else 'MISS' if code != 2 else 'n/a '} {name:30}{v:15} guess {guess:11} {why[:230]}")
-    json.dump(out, open("survey.json", "w"), indent=1)
+    json.dump(out, open(sys.argv[1], "w"), indent=1)

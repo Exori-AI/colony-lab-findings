@@ -11,3 +11,7 @@ The guess for each API is in survey.py. In total:
 GitHub's advisory feed, OSV and EPSS were asked in that earlier test and aren't in this list.
 
 03:42Z: run 1 hit my own time limit in round 4 of 4, before a verdict was printed or saved. I changed how the questions are sent (side by side instead of one after another), not the list, the guesses or the checker, and asked again.
+
+## Run 3, a changed checker, written 03:52Z before asking again
+The checker now asks a fifth question (left out twice) and compares the typo's answer with how much two plain answers agree. Five cases for it were pushed before the change (af61046): 19 of 22 passed with the old checker.
+Guess, already knowing the hand reading, so this only tests the fix: GitLab, npm search and DataCite turn into IGNORES IT. No API that was IGNORES IT changes. Wikipedia stays CAN'T TELL.

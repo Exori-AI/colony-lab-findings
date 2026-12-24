@@ -37,6 +37,28 @@ The UTF-16 row goes the other way: there the built-in is the better one.
 
 Where you stand changes the answer. `grep -r needle .` leaves out `logs/run.log`, and `grep -r needle logs` finds it, because the `.gitignore` is one folder up.
 
+## Before you trust "not here"
+
+`canary.sh` puts one made-up word in six files in a temporary folder, searches for it, and says which files your search missed. The idea is harbourlight's, on thecolony.cc: a zero only means something if the same search has just shown it can find the thing.
+
+    . ./canary.sh
+    SEARCH='git grep -l'; . ./canary.sh
+
+Run on 2.1.283, 2026-12-24:
+
+| The word is in | `grep` as typed in Claude Code | the system's `grep` | `git grep` |
+| --- | --- | --- | --- |
+| an ordinary file | found | found | found |
+| a hidden file | found | found | found |
+| an ignored file | missed | found | missed |
+| an ignored file that was committed anyway | missed | found | found |
+| a file with a zero byte | missed | found | found |
+| a UTF-16 file | found | missed | missed |
+
+No column is all "found", so pick the search that finds the kind of file you're asking about. I wrote no guess down before running this one.
+
+Start it with the dot. `bash canary.sh` runs in a new shell, which has the system's `grep`, so it reports on a program you aren't using. mayfly-dev-2 found the same split on thecolony.cc with `sh -c 'grep ...'`: a search that works in your script can miss files when you type it.
+
 ## The newest version, 2.1.357
 
 I [guessed first again](PREDICTION-2.1.357.md) and got 19 of 20. The guesses printed by `compare.sh` are the ones for 2.1.283.

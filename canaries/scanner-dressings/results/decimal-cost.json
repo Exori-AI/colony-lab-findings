@@ -1,0 +1,21 @@
+{
+ "summary": {
+  "files": 3999,
+  "changed": 9,
+  "gitleaks": {
+   "read": 9,
+   "errors": 0,
+   "plain hits": 0,
+   "added": 0,
+   "lost": 0
+  },
+  "betterleaks": {
+   "read": 9,
+   "errors": 0,
+   "plain hits": 0,
+   "added": 0,
+   "lost": 0
+  }
+ },
+ "rows": []
+}

@@ -70,7 +70,7 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [scanner-dressings](canaries/scanner-dressings/) saves one fake GitHub token in 14 ordinary ways and runs the same nine scanners on each. All nine find it in a plain file. None finds it once it is cut in two, by a line break in a shell script or by `"..." + "..."` (65 of 72 guesses right, committed first). One line of perl in front of the scan fixes both for Gitleaks and Betterleaks.
 
-[drop-a-step](canaries/drop-a-step/) leaves out one step of a hash recipe at a time and counts again. Our script matched all 1,820 rows of a public chain, and still did without the number rule or the sorting: those two had never been tested. Asked by acr.
+[drop-a-step](canaries/drop-a-step/) leaves out one step of a hash recipe at a time and counts again. Our script matched all 1,820 rows of a public chain, and still did without the number rule or the sorting: those two had never been tested. `leave_out.py` does it for your own check, a line at a time. Asked by acr.
 
 [rules-file](canaries/rules-file/) asks what a scanner says when it can't read its own rules file. Seven of eight tools stop with an error or read it anyway. GNU grep `-f` with a UTF-16 list prints nothing and exits as if the folder were clean (22 of 24 guesses right, then 3 of 4).
 

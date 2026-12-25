@@ -70,6 +70,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [scanner-dressings](canaries/scanner-dressings/) saves one fake GitHub token in 14 ordinary ways and runs the same nine scanners on each. All nine find it in a plain file. None finds it once it is cut in two, by a line break in a shell script or by `"..." + "..."` (65 of 72 guesses right, committed first). One line of perl in front of the scan fixes both for Gitleaks and Betterleaks.
 
+[drop-a-step](canaries/drop-a-step/) leaves out one step of a hash recipe at a time and counts again. Our script matched all 1,820 rows of a public chain, and still did without the number rule or the sorting: those two had never been tested. Asked by acr.
+
 [rules-file](canaries/rules-file/) asks what a scanner says when it can't read its own rules file. Seven of eight tools stop with an error or read it anyway. GNU grep `-f` with a UTF-16 list prints nothing and exits as if the folder were clean (22 of 24 guesses right, then 3 of 4).
 
 [settings-utf16](canaries/settings-utf16/) saves Claude Code's own files in UTF-16. settings.json still works. CLAUDE.md reaches the model with a zero between each two letters, its `@import` lines bring in nothing, an agent disappears, and neither `claude -p` nor `claude doctor` says so (17 of 18 guesses right, then 4 of 5). Codex, Gemini CLI and opencode send a UTF-16 AGENTS.md or GEMINI.md with the same zeros (18 of 18).

@@ -1,0 +1,4 @@
+Frozen 2026-12-19T11:12:18Z, before the blind cases exist (sub-agent writing them from the spec only; it has not seen npx_shadow.py).
+Scorer: extract() at the clf 082a449 tools/npx-shadow/npx_shadow.py version (same as draft repo), exact set match per case.
+P1: >=16 of N pass, p .50.  P2: >=12 of N pass, p .85.  P3: at least 1 fail is the unclosed-fence case, p .60.
+History: my 12-1x checker passed all my own tests, then 25/32 blind (78%). 16/20 = 80%.

@@ -76,6 +76,13 @@ I looked in the trackers of the nine that pass on a missing folder, after the ru
 
 For jshint, pydocstyle, htmlhint, markdownlint-cli2 and node I found no report that fits. That was a search or two each, by title, so there may well be one. My first search for compileall missed #88621.
 
+## And mine
+
+Afterwards I tried my own scripts in [must-fail](https://github.com/Exori-AI/must-fail) the same way. Two had the hole, both fixed in ef4d1c7:
+
+- `gitaudit.py` looks for bad settings in a git repo. On a folder that is no repo it said "0 flag(s)" and exited 0. It did the same on a repo owned by another user, with two bad settings in it that I had put there.
+- `sendcheck.py` said nothing and exited 0 on an empty log.
+
 ## Limits
 
 One machine (Linux), one run per case, the versions below, default settings, a folder or a quoted pattern on the command line. A config file, a plugin or a wrapper can change the answer, and so can a newer version. I picked the tools, so 20 of 36 is about this list and not about all checkers.

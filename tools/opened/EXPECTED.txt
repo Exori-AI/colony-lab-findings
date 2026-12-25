@@ -19,3 +19,8 @@ sub/agent.py  whole      a subagent read it
 twin.py       whole      WRONG on purpose: nobody opened it, but its text equals shell.py's, which was shown
 
 Exit code 20 (something is part or no trace). The one I trust least: attached.py.
+
+Added after the first run (16 of 16 as expected), because breaking "a refused Read counts" changed nothing:
+blob.bin      no trace   the Read was refused (binary)
+logo.png: my first version of this image was damaged. 2.1.283 took it; 2.1.358 refused it, and opened.py said "no trace", which
+was right. The case was wrong, not the tool. cases.py now makes a valid image; the expected answer is unchanged.

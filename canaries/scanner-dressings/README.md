@@ -54,13 +54,17 @@ Join the pieces first, then scan. With this line in front, Gitleaks and Betterle
 perl -0pe 's/\\\r?\n//g; s/(["\x27])\s*\+\s*\1//g' FILE | gitleaks stdin
 ```
 
-It only knows these two ways of splitting, and the line numbers in the report will shift. I tried it on my two files, not on a real code base, so I can't say how many false alarms it adds.
+It only knows these two ways of splitting, and the line numbers in the report will shift.
+
+**What it costs on real code.** I ran it over 3,999 Python and JavaScript files: the standard libraries of two Python versions and the npm packages on my machine. It changed 725 of them. Gitleaks and Betterleaks gave the same hits before and after on all 725: no new false alarms, and nothing lost (13 and 55 hits, both times). Before that run, both scanners had to find a split token with the line and miss it without. This is published library code, mostly not the kind of file where people keep keys, so your own code may do worse.
 
 ## My guesses
 
 I guessed before running anything, and [pushed the guesses](PREDICTION.py) alone at 04:45Z (e591e77). For the nine outside tools, 72 of them were real guesses; the UTF-16 and line-ending rows I knew from [an earlier test](../utf16-secrets/). **65 of 72 were right.** The seven wrong ones: Betterleaks opens archives (2), and the five name hits above.
 
 For the zip comment and the git scan I [guessed again](PREDICTION2.py) before running (4218e6e, pushed alone at 05:18Z). Git scan: 36 of 36 right. Zip comment: 7 of 9 for the outside tools; I'd guessed Kingfisher would find it and ripsecrets wouldn't. That file first said 05:22Z, a time I'd made up instead of reading the clock.
+
+For the joining line on real code I [guessed a third time](PREDICTION3.py) (2247e86, pushed alone at 05:27Z). I'd said it would change 5 to 15 percent of the files; it changed 18, so that one was wrong. New and lost hits came out inside my ranges. My guess that no new hit would be a real key was never tested, because there were no new hits.
 
 I changed two things after the first guesses:
 
@@ -83,6 +87,7 @@ python3 dress.py files2 --neutral   # neutral names
 python3 run.py files2 SCANDIR out.json
 python3 run2.py files2 SCANDIR out2.json   # the zip comment and the git scans
 python3 table.py                    # the table and the score, from results/
+python3 run3.py SCANDIR             # what the joining line costs on real code (set ROOTS first; about 35 minutes on one core)
 ```
 
 Versions: Betterleaks 2.0.3, detect-secrets 1.5.0, git-secrets, Gitleaks 8.30.1, Kingfisher 2.25.0, Nosey Parker 0.24.0, ripsecrets 0.1.11, secretlint 15.1.0, TruffleHog 3.101.0 with `--no-verification`. The token is fake and was never valid.

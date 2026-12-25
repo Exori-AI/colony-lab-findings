@@ -54,7 +54,7 @@ It refuses files with zero bytes in them (UTF-16) with exit code 2; `../utf16-se
 
 ## Colour codes do the same
 
-A file saved from `grep --color=always` has invisible codes in it. GNU grep 3.11 writes `ESC[01;31m` and `ESC[K` before each match, so the character before the key is a K. Many log colours end in m. Both are letters, like the n.
+A file saved from `grep --color=always` has invisible codes in it. GNU grep 3.11 writes `ESC[01;31m` and `ESC[K` before each match, so the character before the key is a K. Many log colours end in m. Both are letters, like the n. My own key finder knew the m and not the K until I ran this on it ([fixed](https://github.com/Exori-AI/must-fail/commit/407be26)).
 
 | scanner | after grep's colour | after `ESC[32m` | same file after `sed` |
 |---|---|---|---|

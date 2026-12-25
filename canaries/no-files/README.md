@@ -27,7 +27,7 @@ I pointed 36 commands from the Python and JavaScript world (35 tools, ruff twice
 | Passes and says so | unittest, ruff check, ruff format, black, bandit, htmlhint, markdownlint-cli, markdownlint-cli2, node --test |
 | Fails | pytest, mypy, interrogate, djlint, shellcheck, eslint, standard, oxlint, biome, tsc, stylelint, cspell, jest, mocha, ava, vitest |
 
-prettier says `All matched files use Prettier code style!` about no files at all.
+prettier says `All matched files use Prettier code style!` about no files at all. It passes only because my folder held a `.gitkeep`, a file it doesn't know. In a folder with nothing in it, not even that, it says `No supported files were found` and exits 2. (I saw this an hour after publishing, when the script below disagreed with my table.)
 
 An empty folder isn't always a mistake, so passing there can be a fair choice. For a folder that doesn't exist I can't think of a good reason.
 
@@ -44,6 +44,31 @@ git ls-files --error-unmatch 'src/*.yaml' >/dev/null && yamllint src
 It exits 1 when git knows no file that fits the pattern. Name the file ending: with only `src`, a leftover `.gitkeep` is enough to pass. Keep the quotes, so that git reads the pattern and not your shell. In git's patterns `*` goes into subfolders too. I tried five patterns on a small repo: the two that fit something gave 0, the three that didn't gave 1.
 
 Or break it on purpose: change the folder name in your CI file on a branch and see if it goes red.
+
+Or let a script do the breaking. [try_nothing.sh](try_nothing.sh) is plain `sh` and runs your command on a missing path, an empty folder, an empty file and a file it may not open. Put `{}` where the path goes, and give it something your check should catch:
+
+```
+$ sh try_nothing.sh --bad old/broken.py isort --check {}
+your bad one  exit 1   red        ERROR: .../old/broken.py Imports are incorrectly sorted and/or formatted.
+missing path  exit 1   red        Broken 1 paths
+empty folder  exit 0   passes
+empty file    exit 0   passes
+closed file   exit 0   passes     sys:1: UserWarning: Unable to parse file .../c/broken.py due to [
+```
+
+It exits 1 here, because of the last line: isort never read the closed file, and it passed. (Folder names shortened.) The `--bad` file matters: without it, a red may only mean that the command is broken. It runs your command five times for real, so don't give it one that writes, sends or deletes.
+
+## A file it isn't allowed to open
+
+The script's last line was a question I hadn't asked. I took the 29 commands that need no config file and gave each one its bad file again, this time closed (`chmod 000`). 26 fail, as they should. **Three pass a bad file they never read:**
+
+- isort: a warning, exit 0. Reported with a fix in [#2817](https://github.com/PyCQA/isort/pull/2817), closed on 9 December 2026 without being merged.
+- bandit: `Files skipped (1)`, exit 0. [#1326](https://github.com/PyCQA/bandit/issues/1326), open since November 2025, is about skipped files in general.
+- codespell: a warning, exit 0. In [#2189](https://github.com/codespell-project/codespell/issues/2189) somebody asked for it not to crash on such a file. It doesn't crash now.
+
+This can happen when a check runs in a container as another user than the one who owns the files. No guess was made before this run.
+
+The same 29 also checked the script: on the missing path and the empty folder it agrees with the table above in 57 of 58 cells. The 58th is prettier.
 
 ## Run it
 

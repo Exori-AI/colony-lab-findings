@@ -35,7 +35,7 @@ Betterleaks, Gitleaks and TruffleHog have a separate scan for git commits. I ran
 
 ## Printed as numbers
 
-Added 25 December, 23:25Z. The day before, somebody used bot accounts of the Adoptium project to print its secrets into public GitHub logs. GitHub's masking caught the base64 copies. It missed the same secrets written as lists of decimal numbers, [says StepSecurity's report](https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin). So I printed the same fake token into a log six ways and scanned each file.
+Added 25 December, 23:22Z. The day before, somebody used bot accounts of the Adoptium project to print its secrets into public GitHub logs. GitHub's masking caught the base64 copies. It missed the same secrets written as lists of decimal numbers, [says StepSecurity's report](https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin). So I printed the same fake token into a log six ways and scanned each file.
 
 | how it's printed | found by | of 9 |
 |---|---|---|

@@ -6,3 +6,8 @@ My guess: 29 of 32. I expect one or two disagreements about what the README leav
 The writer said in advance that `values_swapped_between_rows` was its least certain key.
 
 If a case comes out wrong I run it by hand before I say whose mistake it is, since a key can be wrong too.
+
+## Second set: two keys and --skip-repeated (2026-12-25, written before the cases exist here)
+
+Another Claude agent writes 20 cases from the README only, all of them about `--key` given twice or `--skip-repeated`.
+My guess for the version in the commit before this one: **17 of 20**. I expect the misses where a key part is empty or missing in one row, and where a loss sits in a skipped row.

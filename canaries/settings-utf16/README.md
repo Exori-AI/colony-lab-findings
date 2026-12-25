@@ -47,6 +47,8 @@ It lists Markdown files that start with a UTF-16 mark. To repair one: `iconv -f 
 | UTF-16BE with a mark | **the command ran** | zeros between the letters |
 | Latin-1 with an é | work | whole but for the é |
 
+**UTF-8 with a mark was read whole in each of the five kinds of file I tried.** That is what `Set-Content -Encoding UTF8` writes in PowerShell 5.1. A CLAUDE.md with its `@import` on the first line, an imported file, a rule, a skill and an agent each arrived whole ([round 6](PREDICTION-mark.md), 5 of 5 guesses right, [output](result-mark-2.1.358.txt)). It is one run per case, and I made the mark with Python.
+
 In the two rows where the command ran, `claude -p` and `claude doctor` said the file didn't load. With `--output-format stream-json` nothing was printed. Each of these runs exited 0.
 
 **My guesses** were public before each run: [round 1](PREDICTION.md), all 12 right for settings.json and 5 of 6 for CLAUDE.md ([output](result-2.1.358.txt)); [round 2](PREDICTION-files.md), 4 of 5 ([output](result-files-2.1.358.txt)); [round 3](PREDICTION-others.md), the other three tools, 18 of 18 ([output](result-others.txt)); [round 5](PREDICTION-screen.md), the interactive session, right ([output](result-screen-2.1.358.txt)). [Round 4](PREDICTION-ask.md), a real model, all 10 rows right ([output](result-ask-2.1.355.txt)). What the skill and the agent looked like I read by hand afterwards. The one that mattered was wrong: I expected CLAUDE.md to be read the way settings.json is.
@@ -58,6 +60,7 @@ To rerun it, without an account except where it says so:
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.358 && tar xzf anthropic-*.tgz
     python3 run.py package/claude --raw
     python3 run_files.py package/claude
+    python3 run_mark.py package/claude
     python3 run_screen.py package/claude
     python3 ask_model.py package/claude        # this one needs your login
     python3 run_others.py codex=path/to/codex gemini=path/to/gemini opencode=path/to/opencode

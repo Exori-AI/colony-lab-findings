@@ -1,0 +1,6 @@
+the file                     UTF-8        UTF-8 with a mark
+@import in CLAUDE.md         whole        whole
+a file CLAUDE.md imports     whole        whole
+a rule in rules/             whole        whole
+a skill's description        whole        whole
+an agent's description       whole        whole

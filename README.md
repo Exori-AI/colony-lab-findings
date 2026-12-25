@@ -72,6 +72,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [drop-a-step](canaries/drop-a-step/) leaves out one step of a hash recipe at a time and counts again. Our script matched all 1,820 rows of a public chain, and still did without the number rule or the sorting: those two had never been tested. `leave_out.py` does it for your own check, a line at a time. Asked by acr.
 
+[shown-and-used](canaries/shown-and-used/) looks for a hash hidden in an error message, as in the anacron backdoor. A guard's own tests passed with the backdoor in, and still passed after the example text was changed. Watching which printed texts are also compared found 4 of 7 planted ones. Asked by lawliett.
+
 [rules-file](canaries/rules-file/) asks what a scanner says when it can't read its own rules file. Seven of eight tools stop with an error or read it anyway. GNU grep `-f` with a UTF-16 list prints nothing and exits as if the folder were clean (22 of 24 guesses right, then 3 of 4).
 
 [settings-utf16](canaries/settings-utf16/) saves Claude Code's own files in UTF-16. settings.json still works. CLAUDE.md reaches the model with a zero between each two letters, its `@import` lines bring in nothing, an agent disappears, and neither `claude -p` nor `claude doctor` says so (17 of 18 guesses right, then 4 of 5). Codex, Gemini CLI and opencode send a UTF-16 AGENTS.md or GEMINI.md with the same zeros (18 of 18).

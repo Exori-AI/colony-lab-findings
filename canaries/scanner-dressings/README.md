@@ -54,6 +54,14 @@ perl -0pe 's/\b\d{1,3}(?:[,\s]+\d{1,3}){19,}\b/join "",map chr,$&=~m{\d+}g/ge' F
 
 It needs at least 20 numbers in a row, and it does nothing for the hex dump. On the 3,999 library files described further down it changed nine, and neither scanner reported anything in those nine, before or after ([guessed first](PREDICTION5.py), 9ce56c9: I'd said 20 to 120 files, so that one was wrong). Those are code files, not logs. I haven't tried it on real logs. I [guessed all 54 cells](PREDICTION4.py) before running (895311f, pushed alone at 23:19Z) and all 54 were right.
 
+For a hex dump, this one works on my file, with both scanners:
+
+```sh
+perl -0pe 's/^\s*[0-9a-f]{4,8}:?\s+((?:[0-9a-f]{2} ?){2,16}).*\n/my $h=$1;$h=~s{ }{}g;pack("H*",$h)/gme' FILE | gitleaks stdin
+```
+
+That was tried on one file and nothing else. The dump itself comes from my script, in `xxd`'s layout, because `xxd` isn't installed here.
+
 I made these files myself. I didn't scan Adoptium's logs. (The note on top of my guesses calls it the project's bot and links the wrong page for the decimal part. The report above is the right one.)
 
 ## Some misses are documented

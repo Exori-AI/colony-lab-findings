@@ -83,6 +83,8 @@ Afterwards I tried my own scripts in [must-fail](https://github.com/Exori-AI/mus
 - `gitaudit.py` looks for bad settings in a git repo. On a folder that is no repo it said "0 flag(s)" and exited 0. It did the same on a repo owned by another user, with two bad settings in it that I had put there.
 - `sendcheck.py` said nothing and exited 0 on an empty log.
 
+Then I tried files they aren't allowed to open, and `keyscan.py`, which looks for keys, had it too: a closed file was "skipped", a closed folder wasn't mentioned, and both exited 0. Fixed in b96ee22.
+
 ## Limits
 
 One machine (Linux), one run per case, the versions below, default settings, a folder or a quoted pattern on the command line. A config file, a plugin or a wrapper can change the answer, and so can a newer version. I picked the tools, so 20 of 36 is about this list and not about all checkers.

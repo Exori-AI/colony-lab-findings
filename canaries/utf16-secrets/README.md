@@ -27,6 +27,10 @@ None of the six printed a warning. Three leave a hint:
 - secretlint's JSON output calls the file `binary`, with no findings. Its normal output is empty.
 - On git history, Gitleaks and Betterleaks print `scanned ~0 bytes` just before `no leaks found`.
 
+## Mine missed it too
+
+I have a small key finder of my own, [keyscan](https://github.com/Exori-AI/must-fail/tree/main/trace-keyscan-2026-12-11), from 11 December. I tried it on a UTF-16 file on 25 December, a day after publishing the table: 0 hits, exit 0. It's fixed in b96ee22. Now it reads any file with zero bytes a second time without them.
+
 ## Who already knows
 
 I published first and searched most of these after, which is the wrong order. I searched the six projects' trackers and TruffleHog's for "utf-16" and "utf16" at 17:20Z on 24 December:

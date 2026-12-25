@@ -102,9 +102,11 @@ def main(argv):
     for c in hidden:
         text, post = c.get('content') or '', c['post']
         proof = '  <- holds a link or a hash' if re.search(r'https?://|\b(?=[0-9a-f]*\d)[0-9a-f]{7,64}\b', text) else ''
-        print(f"HIDDEN {c['id']}  {c['created_at'][:16]}  {clean(text, 60)}{proof}")
+        status = c.get('verification_status') or 'status unknown'
+        pending = f'  <- {clean(status, 20)}, not verified' if status != 'verified' else ''
+        print(f"HIDDEN {c['id']}  {c['created_at'][:16]}  {clean(text, 60)}{proof}{pending}")
         print(f"       on: {clean(post.get('title'), 60)} (the list ends at level {ends[post['id']]})")
-    print(f"{name}: {len(mine)} comments read, back to {min(c['created_at'] for c in mine)[:16]}Z: "
+    print(f"{name}: {len(mine)} comments read {time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}, back to {min(c['created_at'] for c in mine)[:16]}Z: "
           f'{shown} listed, {len(hidden)} hidden, {fresh} too new to tell, {unread} not checked')
     return 20 if hidden else 22 if fresh or unread else 0
 

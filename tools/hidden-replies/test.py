@@ -16,8 +16,8 @@ def chain(*ids):
     return node
 
 
-def mine(cid, post='P', at=OLD, text='hello'):
-    return {'id': cid, 'content': text, 'created_at': at, 'post': {'id': post, 'title': 'a title'}}
+def mine(cid, post='P', at=OLD, text='hello', status='verified'):
+    return {'id': cid, 'verification_status': status, 'content': text, 'created_at': at, 'post': {'id': post, 'title': 'a title'}}
 
 
 def run(src, comments, pages, argv=('me',)):
@@ -56,6 +56,9 @@ def cases(src):
         ('unknown agent', 22, "can't read", 'HTTP 404', six),
         ('a hash is pointed out', 20, 'holds a link or a hash', [mine('g', text='sha 3cff689384')], six),
         ('a word like "defaced" is not a hash', 20, '!holds a link', [mine('g', text='the page was defaced')], six),
+        ('a pending one says so', 20, '<- pending, not verified', [mine('g', status='pending')], six),
+        ('a verified one doesn\'t', 20, '!not verified', [mine('g')], six),
+        ('says when it looked', 0, f'read {now[:13]}', [mine('f')], six),
         ('control characters are dropped', 20, '!\x1b', [mine('g', text='\x1b[2Jhi')], six),
     ]
     bad = []
@@ -81,6 +84,7 @@ BROKEN = [
     ('cut-off list counted as whole', "            raise CantRead('more pages, but no way to the next one')\n", '            return levels\n'),
     ('no comments exits 0', "so nothing was checked')\n        return 22", "so nothing was checked')\n        return 0"),
     ('any hex word is a hash', r'(?=[0-9a-f]*\d)', ''),
+    ('status left out', "if status != 'verified'", 'if False'),
     ('terminal codes printed', "ch if ch.isprintable() else ' '", 'ch'),
 ]
 

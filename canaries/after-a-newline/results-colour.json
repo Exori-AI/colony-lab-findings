@@ -1,0 +1,1934 @@
+[
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "grepK",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "grepK",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "grepK",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "logm",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "logm",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "logm",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "grepK",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "grepK",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "grepK",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "logm",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "logm",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "logm",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "grepK",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "grepK",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "grepK",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "logm",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "logm",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "logm",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "grepK",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "grepK",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "grepK",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "logm",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "logm",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "logm",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "grepK",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "grepK",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "grepK",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "logm",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "logm",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "logm",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "sed",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "sed",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "sed",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "grepK",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "grepK",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "grepK",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "logm",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "logm",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "logm",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "sed",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "sed",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "sed",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "grepK",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "logm",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "logm",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "logm",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "sed",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "sed",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "sed",
+"key": 2,
+"n": 0,
+"rules": []
+}
+]

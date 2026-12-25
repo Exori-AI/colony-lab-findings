@@ -1,0 +1,9 @@
+scanner      key         %0A  \\n  plain
+gitleaks     github      y   y   y
+gitleaks     aws         y   n   y
+gitleaks     stripe      y   n   y
+gitleaks     anthropic   y   n   y
+betterleaks  github      y   y   y
+betterleaks  aws         y   n   y
+betterleaks  stripe      y   n   y
+betterleaks  anthropic   y   n   y

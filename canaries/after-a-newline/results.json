@@ -1,0 +1,4490 @@
+[
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "nl",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "nl",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "nl",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "tab",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "tab",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "tab",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "u003d",
+"key": 0,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "u003d",
+"key": 1,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "u003d",
+"key": 2,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "pct3D",
+"key": 0,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "pct3D",
+"key": 1,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "pct3D",
+"key": 2,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "github",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "aws",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "stripe",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "gitleaks",
+"kind": "anthropic",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "nl",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "nl",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "nl",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "tab",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "tab",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "tab",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "u003d",
+"key": 0,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "u003d",
+"key": 1,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "u003d",
+"key": 2,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "pct3D",
+"key": 0,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "pct3D",
+"key": 1,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "pct3D",
+"key": 2,
+"n": 2,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "github",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "aws",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "stripe",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "betterleaks",
+"kind": "anthropic",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"Github/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"Github/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"Github/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"Github/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "github",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "aws",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "nl",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "nl",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "nl",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "tab",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "tab",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "tab",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "stripe",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic/PLAIN"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic/ESCAPED_UNICODE"
+]
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "trufflehog",
+"kind": "anthropic",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"GitHub Personal Access Token"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "github",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"AWS API Credentials"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "aws",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"Stripe API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "stripe",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"Anthropic API Key"
+]
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "noseyparker",
+"kind": "anthropic",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "nl",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "nl",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "nl",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "tab",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "tab",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "tab",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"github-pat"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "github",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"aws-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "aws",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"stripe-access-token"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "stripe",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"anthropic-api-key"
+]
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "kingfisher",
+"kind": "anthropic",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "nl",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "nl",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "nl",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "tab",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "tab",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "tab",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "github",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "line",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "line",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "line",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "json",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "json",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "json",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "aws",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "line",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "line",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "line",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "json",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "json",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "json",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "nl",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "nl",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "nl",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "tab",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "tab",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "tab",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "u003d",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "u003d",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "u003d",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 0,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 1,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "pct3D",
+"key": 2,
+"n": 1,
+"rules": [
+"match"
+]
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "stripe",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "line",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "line",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "line",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "json",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "json",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "json",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "nl",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "nl",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "nl",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "tab",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "tab",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "tab",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "u003d",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "pct3D",
+"key": 2,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "none",
+"key": 0,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "none",
+"key": 1,
+"n": 0,
+"rules": []
+},
+{
+"tool": "ripsecrets",
+"kind": "anthropic",
+"frame": "none",
+"key": 2,
+"n": 0,
+"rules": []
+}
+]

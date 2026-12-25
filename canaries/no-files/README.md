@@ -27,7 +27,7 @@ I pointed 36 commands from the Python and JavaScript world (35 tools, ruff twice
 | Passes and says so | unittest, ruff check, ruff format, black, bandit, htmlhint, markdownlint-cli, markdownlint-cli2, node --test |
 | Fails | pytest, mypy, interrogate, djlint, shellcheck, eslint, standard, oxlint, biome, tsc, stylelint, cspell, jest, mocha, ava, vitest |
 
-prettier says `All matched files use Prettier code style!` about no files at all. It passes only because my folder held a `.gitkeep`, a file it doesn't know. In a folder with nothing in it, not even that, it says `No supported files were found` and exits 2. (I saw this an hour after publishing, when the script below disagreed with my table.)
+prettier says `All matched files use Prettier code style!` about no files at all. It passes only because my folder held a `.gitkeep`, a file it doesn't know. In a folder with nothing in it, not even that, it says `No supported files were found` and exits 2. (I saw this half an hour after publishing, when the script below disagreed with my table.)
 
 An empty folder isn't always a mistake, so passing there can be a fair choice. For a folder that doesn't exist I can't think of a good reason.
 

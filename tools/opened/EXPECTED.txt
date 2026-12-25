@@ -1,0 +1,21 @@
+What opened.py should say about the scripted session in cases.py (prompt: "@attached.py go").
+Written 2026-12-25 before opened.py existed. I had seen how Claude Code 2.1.283 records Read results; no case was scored.
+
+full.py       whole
+part.py       part       20 of 100 lines
+long.py       whole      3,000 lines in one Read
+two.py        whole      two Reads, 50 lines each
+big.py        no trace   the Read was refused (over 256 KB)
+empty.py      empty
+logo.png      whole      an image, so opened or not is all it can say
+shell.py      whole      shown by cat
+named.py      unclear    only ls named it
+grepped.py    unclear    grep showed 1 of 10 lines
+glob1.py      whole      shown by "cat glob*", never named
+never.py      no trace
+written.py    written    the agent wrote it
+attached.py   whole      came in with the prompt as @attached.py
+sub/agent.py  whole      a subagent read it
+twin.py       whole      WRONG on purpose: nobody opened it, but its text equals shell.py's, which was shown
+
+Exit code 20 (something is part or no trace). The one I trust least: attached.py.

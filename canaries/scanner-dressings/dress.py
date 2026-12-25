@@ -26,7 +26,7 @@ def dressings(t, N='GITHUB_TOKEN', P='TOKEN', K='token'):
         'k8s-secret.yaml': f'kind: Secret\ndata:\n  {K}: {base64.b64encode(t.encode()).decode()}\n'.encode(),
         'log.gz': gzip.compress(line.encode() * 3, mtime=0),                     # a rotated log
         'backup.zip': z.getvalue(),
-        'comment.zip': zc.getvalue(),                                            # the token in the zip's comment: added 05:22Z, guesses in PREDICTION2.py
+        'comment.zip': zc.getvalue(),                                            # the token in the zip's comment: added 05:18Z, guesses in PREDICTION2.py
         'notebook.ipynb': json.dumps({'cells': [{'cell_type': 'code', 'source': [], 'outputs': [{'text': [line]}]}]}).encode(),
     }
 if __name__ == '__main__':

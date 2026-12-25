@@ -1,0 +1,291 @@
+{
+ "comment": {
+  "gitleaks": {
+   "n": 0,
+   "why": []
+  },
+  "betterleaks": {
+   "n": 0,
+   "why": []
+  },
+  "trufflehog": {
+   "n": 0,
+   "why": []
+  },
+  "noseyparker": {
+   "n": 1,
+   "why": [
+    "GitHub Personal Access Token"
+   ]
+  },
+  "kingfisher": {
+   "n": 0,
+   "why": []
+  },
+  "detect_secrets": {
+   "n": 0,
+   "why": []
+  },
+  "git_secrets": {
+   "n": 0,
+   "why": []
+  },
+  "ripsecrets": {
+   "n": 1,
+   "why": [
+    "match"
+   ]
+  },
+  "secretlint": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "history": {
+  "gitleaks": {
+   "plain.env": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "utf16le-mark.env": {
+    "n": 0,
+    "why": []
+   },
+   "utf16be-mark.env": {
+    "n": 0,
+    "why": []
+   },
+   "utf16le-nomark.env": {
+    "n": 0,
+    "why": []
+   },
+   "utf8-mark.env": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "crlf.env": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "split.sh": {
+    "n": 0,
+    "why": []
+   },
+   "joined.py": {
+    "n": 0,
+    "why": []
+   },
+   "unicode-escape.json": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "url.txt": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "k8s-secret.yaml": {
+    "n": 2,
+    "why": [
+     "github-pat",
+     "kubernetes-secret-yaml"
+    ]
+   },
+   "log.gz": {
+    "n": 0,
+    "why": []
+   },
+   "backup.zip": {
+    "n": 0,
+    "why": []
+   },
+   "notebook.ipynb": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "comment.zip": {
+    "n": 0,
+    "why": []
+   }
+  },
+  "betterleaks": {
+   "plain.env": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "utf16le-mark.env": {
+    "n": 0,
+    "why": []
+   },
+   "utf16be-mark.env": {
+    "n": 0,
+    "why": []
+   },
+   "utf16le-nomark.env": {
+    "n": 0,
+    "why": []
+   },
+   "utf8-mark.env": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "crlf.env": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "split.sh": {
+    "n": 0,
+    "why": []
+   },
+   "joined.py": {
+    "n": 0,
+    "why": []
+   },
+   "unicode-escape.json": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "url.txt": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "k8s-secret.yaml": {
+    "n": 2,
+    "why": [
+     "github-pat",
+     "kubernetes-secret-yaml"
+    ]
+   },
+   "log.gz": {
+    "n": 3,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "backup.zip": {
+    "n": 3,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "notebook.ipynb": {
+    "n": 1,
+    "why": [
+     "github-pat"
+    ]
+   },
+   "comment.zip": {
+    "n": 0,
+    "why": []
+   }
+  },
+  "trufflehog": {
+   "plain.env": {
+    "n": 1,
+    "why": [
+     "Github/PLAIN"
+    ]
+   },
+   "utf16le-mark.env": {
+    "n": 1,
+    "why": [
+     "Github/UTF16"
+    ]
+   },
+   "utf16be-mark.env": {
+    "n": 1,
+    "why": [
+     "Github/UTF16"
+    ]
+   },
+   "utf16le-nomark.env": {
+    "n": 1,
+    "why": [
+     "Github/UTF16"
+    ]
+   },
+   "utf8-mark.env": {
+    "n": 1,
+    "why": [
+     "Github/PLAIN"
+    ]
+   },
+   "crlf.env": {
+    "n": 1,
+    "why": [
+     "Github/PLAIN"
+    ]
+   },
+   "split.sh": {
+    "n": 0,
+    "why": []
+   },
+   "joined.py": {
+    "n": 0,
+    "why": []
+   },
+   "unicode-escape.json": {
+    "n": 1,
+    "why": [
+     "Github/ESCAPED_UNICODE"
+    ]
+   },
+   "url.txt": {
+    "n": 2,
+    "why": [
+     "Github/PLAIN",
+     "URI/PLAIN"
+    ]
+   },
+   "k8s-secret.yaml": {
+    "n": 1,
+    "why": [
+     "Github/BASE64"
+    ]
+   },
+   "log.gz": {
+    "n": 3,
+    "why": [
+     "Github/PLAIN"
+    ]
+   },
+   "backup.zip": {
+    "n": 3,
+    "why": [
+     "Github/PLAIN"
+    ]
+   },
+   "notebook.ipynb": {
+    "n": 1,
+    "why": [
+     "Github/PLAIN"
+    ]
+   },
+   "comment.zip": {
+    "n": 0,
+    "why": []
+   }
+  }
+ }
+}

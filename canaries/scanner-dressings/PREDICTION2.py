@@ -1,4 +1,4 @@
-"""More guesses, written 2026-12-25 05:22Z before any of these runs. Neutral names (GREETING), default settings.
+"""More guesses, written 2026-12-25 05:18Z before any of these runs. Neutral names (GREETING), default settings.
 y = reports something, n = reports nothing. K = known already from utf16-secrets, so not a guess."""
 # 1. A 15th way, which harbourlight had asked for and I'd replaced with a zipped file: the token in the COMMENT of a zip. Folder scan.
 COMMENT = {'gitleaks': 'n', 'betterleaks': 'n', 'trufflehog': 'n', 'noseyparker': 'y', 'kingfisher': 'y', 'detect_secrets': 'n', 'git_secrets': 'n', 'ripsecrets': 'n', 'secretlint': 'n', 'keyscan': 'y'}

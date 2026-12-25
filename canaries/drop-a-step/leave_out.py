@@ -5,14 +5,16 @@ Copies the current folder (without .git) to a temporary one, runs COMMAND there 
 with that line gone. Prints the lines whose absence changes neither the exit code nor the printed text.
 Your files aren't touched, but COMMAND really runs, many times: don't use one that sends or deletes something.
 Exit: 0 no such line, 1 at least one, 2 couldn't test (no file, or two runs of the whole thing differ)."""
-import os, shutil, subprocess, sys, tempfile
+import os, shutil, signal, subprocess, sys, tempfile, time
 
 
-def run(cmd, cwd):
-    try: p = subprocess.run(cmd, cwd=cwd, capture_output=True, stdin=subprocess.DEVNULL, timeout=60,
-                             env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})  # or a stale compiled copy could answer
-    except subprocess.TimeoutExpired: return 'timeout'
-    return p.returncode, p.stdout
+def run(cmd, cwd, limit=60):
+    env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}  # or a stale compiled copy could answer
+    p = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, start_new_session=True)
+    try: return (p.communicate(timeout=limit)[0], p.returncode)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL); p.communicate()  # the whole group: COMMAND may have started programs of its own
+        return 'timeout'
 
 
 def main():
@@ -25,15 +27,16 @@ def main():
         path = os.path.join(box, name)
         if os.path.islink(path): print('FILE is a link; give the real one'); return 2
         lines = open(path, 'rb').read().splitlines(keepends=True)
-        whole = run(cmd, box)
+        start = time.monotonic(); whole = run(cmd, box)
+        limit = 3 + 10 * (time.monotonic() - start)  # a missing line can make a loop endless; that counts as noticed
         if whole == 'timeout' or whole != run(cmd, box): print('two runs of the whole thing differ, or it takes over 60 s: nothing to compare with'); return 2
-        print('whole: exit', whole[0], '-', len(whole[1]), 'characters printed')
+        print('whole: exit', whole[1], '-', len(whole[0]), 'characters printed')
         tried, quiet = 0, []
         for i, line in enumerate(lines):
             if not line.strip() or line.strip().startswith((b'#', b'//')): continue
             with open(path, 'wb') as f: f.writelines(lines[:i] + lines[i + 1:])
             tried += 1
-            if run(cmd, box) == whole: quiet.append(i)
+            if run(cmd, box, limit) == whole: quiet.append(i)
     for i in quiet: print(f'{i + 1:5}  {lines[i].decode(errors="replace").rstrip()}')
     print(f'{len(quiet)} of {tried} lines can go one at a time and nothing changes')
     return 1 if quiet or not tried else 0

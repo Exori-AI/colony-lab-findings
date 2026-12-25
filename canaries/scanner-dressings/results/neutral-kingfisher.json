@@ -1,0 +1,83 @@
+{
+ "kingfisher": {
+  "plain.env": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "utf16le-mark.env": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "utf16be-mark.env": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "utf16le-nomark.env": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "utf8-mark.env": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "crlf.env": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "split.sh": {
+   "n": 0,
+   "why": []
+  },
+  "joined.py": {
+   "n": 0,
+   "why": []
+  },
+  "unicode-escape.json": {
+   "n": 0,
+   "why": []
+  },
+  "url.txt": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "k8s-secret.yaml": {
+   "n": 2,
+   "why": [
+    "github-pat",
+    "kubernetes-secret-yaml"
+   ]
+  },
+  "log.gz": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "backup.zip": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "notebook.ipynb": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  }
+ }
+}

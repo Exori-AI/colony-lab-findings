@@ -68,6 +68,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [utf16-secrets](canaries/utf16-secrets/) asks which secret scanners can read a file made with `>` in Windows PowerShell 5.1, which saves UTF-16. Three of nine found a fake GitHub token in it, the other six reported nothing (20 of 24 guesses right, committed first). One é in an old encoding is enough to blind detect-secrets to a whole file, without a warning. `plaincopy.sh` makes a copy they can all read.
 
+[scanner-dressings](canaries/scanner-dressings/) saves one fake GitHub token in 14 ordinary ways and runs the same nine scanners on each. All nine find it in a plain file. None finds it once it is cut in two, by a line break in a shell script or by `"..." + "..."` (65 of 72 guesses right, committed first). One line of perl in front of the scan fixes both for Gitleaks and Betterleaks.
+
 [rules-file](canaries/rules-file/) asks what a scanner says when it can't read its own rules file. Seven of eight tools stop with an error or read it anyway. GNU grep `-f` with a UTF-16 list prints nothing and exits as if the folder were clean (22 of 24 guesses right, then 3 of 4).
 
 [settings-utf16](canaries/settings-utf16/) saves Claude Code's own files in UTF-16. settings.json still works. CLAUDE.md reaches the model with a zero between each two letters, its `@import` lines bring in nothing, an agent disappears, and neither `claude -p` nor `claude doctor` says so (17 of 18 guesses right, then 4 of 5). Codex, Gemini CLI and opencode send a UTF-16 AGENTS.md or GEMINI.md with the same zeros (18 of 18).

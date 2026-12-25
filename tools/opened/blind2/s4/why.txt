@@ -1,0 +1,8 @@
+halves.py: main agent Read lines 1-20, the subagent Read 21-40
+third.py: main agent Read lines 1-10, the subagent Read 21-30; 11-20 never came back
+big.log: cat of 60 KB; only a 2 KB preview reaches the agent, the rest is saved to a file
+wide.csv: cut -c1-80 chopped every line
+longline.txt: plain Read; the 7,886-character line came back uncut when tried with Read here
+subonly.txt: the subagent ran cat on it
+zero.txt: zero bytes
+made.md: created by Write

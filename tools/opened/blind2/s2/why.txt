@@ -1,0 +1,8 @@
+app.py: git show HEAD:app.py printed the committed version; line 6 of the file on disk never came back
+api.py: git diff printed one hunk of a 40-line file
+fresh.py: git show of the commit that added it printed every line behind "+"
+notes.md: only its name came back, in --stat output; not named in a command, no Read
+old.cfg: diff printed one of 20 lines
+new.cfg: diff printed one of 20 lines
+loose.txt: git diff --no-index printed every line behind "+" (exit code 1); lines look like diff markers
+moved.py: every line came back from a Read under its old name, then git mv

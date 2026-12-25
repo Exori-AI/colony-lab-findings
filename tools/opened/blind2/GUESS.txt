@@ -1,0 +1,5 @@
+Second blind set for opened.py as in 4bdaedf, written before the run, 2026-12-25.
+38 files in 5 sessions, by another Claude agent that saw the README and not the code, my cases or the first blind set (it was told which ideas that set had covered).
+My guess: 31 of 38 as the case writer expected.
+I expect misses where the lines come back changed: diff and git show with "+" in front, paste, a file renamed after a Read, form feeds.
+The number that counts is this first run. expected.json stays as written; a wrong expected answer gets named next to the score.

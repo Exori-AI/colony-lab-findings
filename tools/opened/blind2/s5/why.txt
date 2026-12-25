@@ -1,0 +1,8 @@
+left.txt: paste printed every line, joined by a tab to a line of right.txt
+right.txt: paste printed every line after a tab
+code.c: nl -ba printed every line behind a number and a tab
+hist.txt: tac printed every line in reverse order; no final newline, so tac glues the last two lines
+good.txt: cat printed it all, then failed on a missing second file
+pairs.txt: awk printed only the second field; no full line came back
+data.json: only data.json.bak was named and shown; different content
+data.json.bak: cat

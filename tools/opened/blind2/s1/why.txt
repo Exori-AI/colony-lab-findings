@@ -1,0 +1,8 @@
+src/one.py: its only non-blank line came back through grep -rn TODO src
+src/two.py: one of four lines came back through grep -r; no Read, name not in any command
+conf/app.yaml: grep -rn '' printed every line behind path:N: ; "name: value" lines, tabs, trailing blanks
+conf/steps.txt: same command; lines themselves start with "12: ", no final newline
+ports.txt: only wc -l; its short lines are merely substrings of server.log lines, never lines that were shown
+server.log: cat
+util.py: only test_util.py was named, util.py is a tail of that name
+test_util.py: only wc -l

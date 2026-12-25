@@ -1,0 +1,6 @@
+paint.txt: Read gave lines 1-10 of 30; the replace_all Edit touched lines 2 and 20 only, the rest never came back
+feed.txt: plain Read; form feed, vertical tab and U+2028 sit inside lines
+win.txt: plain Read; CRLF, tabs, trailing blanks, no final newline
+twice.ini: plain Read, sed -i changed line 6, a second Read showed the new line 6
+again.txt: Read, then deleted and recreated by the shell; 5 of 7 current lines were shown, the new tail was not
+real.md: plain Read through the symlink link.md

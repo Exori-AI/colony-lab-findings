@@ -60,7 +60,11 @@ python3 never_needed.py check.py -- python3 run_tests.py
 
 `score.py` is the one whose tests I had written a few hours earlier by leaving out its steps one at a time.
 
-It did pay off once. In `beat_witness.py`, a log checker, no test removed a whole row from the log and none held a failed read. The code got both right, and since [the same day](https://github.com/Exori-AI/must-fail/tree/main/beat-witness-2026-12-03) its tests check them (31 of 49 now).
+It did pay off. In `beat_witness.py`, a log checker, no test removed a whole row from the log and none held a failed read. The code got both right, and since [the same day](https://github.com/Exori-AI/must-fail/tree/main/beat-witness-2026-12-03) its tests check them (31 of 49 now).
+
+Writing tests for the listed parts of two others found real holes, both fixed the same day:
+- [`gitaudit.py`](https://github.com/Exori-AI/must-fail/tree/main/git-audit-2026-12-10) with a list of allowed hosts said nothing about a remote written as `https::https://host/x`, which git accepts.
+- [`sendcheck.py`](https://github.com/Exori-AI/must-fail/tree/main/send-ledger-2026-12-03) said it was safe to send again when the log had an answer but had lost the line about the attempt. Reading on from there, I found two more ways it could have led to a double post.
 
 A part on this list isn't a backdoor, and mostly isn't a mistake either. Many are plain fallbacks, like an empty text when a value is missing. On a whole file the list is too long to stop anything. On the lines one patch adds, it's short enough to read.
 

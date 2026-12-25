@@ -9,7 +9,7 @@ Each file gets one word:
 
 | word | meaning |
 |---|---|
-| whole | every non-blank line came back to the agent, from a Read (the main agent or a subagent), from an `@file` in the prompt, or from a shell command such as `cat` |
+| whole | every non-blank line came back to the agent, from a Read (the main agent or a subagent), from its own Edit, from an `@file` in the prompt, or from a shell command such as `cat` |
 | part | a Read showed some lines; the count is printed |
 | unclear | the name is in a shell command, but not every line came back |
 | no trace | no Read that worked, not named in a command |
@@ -23,12 +23,14 @@ It runs locally, uses only Python's standard library and prints file names and c
 **What it can't tell you**
 - Shown isn't read with care, and it isn't remembered: a long session may have been summarised since.
 - Shell output is matched by text. A file whose lines all appear in another file that was shown counts as whole. `twin.py` in the test is that case, wrong on purpose.
-- It compares with the file as it is now. If lines were added after the session, a whole file can turn into a part.
+- It compares with the file as it is now. If someone else changed lines after the session, a whole file can turn into a part.
 - A file written through a shell command (`cat > x`) isn't "written" here; it shows as unclear.
 - The separate Grep tool isn't counted, and I haven't tested a session that used it.
 - "No trace" is a lead: ask the agent about that file, or open it yourself.
 
-**Tested.** `python3 test.py` runs a scripted session in a real Claude Code against [fakeapi](../fakeapi/) (no login, no model): 17 of 17 files as expected on 2.1.283 and 2.1.358, Linux, 25 Dec 2026. The expected answers for 16 were pushed before the tool existed (e4d736f); the 17th came after a deliberate break went unnoticed. Six deliberate breaks, all six caught. These are my own cases; nobody else has written any yet.
+**Tested.** On 35 files another Claude agent chose from this page without seeing the code, the first version got 29 right. Two of its six mistakes said "whole" for a file that wasn't. All six are fixed, but the fixed version has no blind score yet: [blind/RESULT.md](blind/RESULT.md).
+
+My own cases: `python3 test.py` runs a scripted session in a real Claude Code against [fakeapi](../fakeapi/) (no login, no model), 17 of 17 files as expected on 2.1.283, Linux, 25 Dec 2026. The first version also got 17 of 17 on 2.1.358.
 
 On my own session that day, for a folder I had been changing: 13 files, 3 whole, 2 unclear, 8 no trace.
 

@@ -31,7 +31,7 @@ missed = 0
 for name, a, b in (("subagents not read", '[path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True)', "[path]"),
                    ("@files not read", 'a.get("type") == "file"', 'a.get("type") == "none"'),
                    ("a refused Read counts", 'elif b.get("is_error"):', 'elif b.get("is_error") and name != "Read":'),
-                   ("shell output ignored", "x in out}", "x in ()}"),
+                   ("shell output ignored", "back = set(), out.copy()", "back = set(), collections.Counter()"),
                    ("a name in a command is a read", 'return "unclear",', 'return "whole",'),
                    ("any Read is a whole Read", "if both == n:", "if both == n or by_read:")):
     if src.count(a) != 1: sys.exit(f"cannot break it: {name}")

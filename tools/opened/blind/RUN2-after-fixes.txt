@@ -1,0 +1,36 @@
+s1  ok    src/índice de datos.py: expected whole, got whole
+s1  ok    a/config.py: expected whole, got whole
+s1  ok    b/config.py: expected no trace, got no trace
+s1  ok    docs/release notes (v2).md: expected whole, got whole
+s1  ok    gap_brace.js: expected part, got part
+s1  ok    gap_blank.py: expected whole, got whole
+s1  ok    mixed.py: expected whole, got whole
+s2  ok    edited.py: expected whole, got whole
+s2  ok    part_edited.py: expected part, got part
+s2  ok    table.py: expected part, got part
+s2  ok    win.ini: expected whole, got whole
+s2  ok    bom.csv: expected whole, got whole
+s2  ok    past_end.py: expected no trace, got no trace
+s2  ok    summary.md: expected written, got written
+s3  ok    numbered.py: expected whole, got whole
+s3  ok    oneliner.py: expected whole, got whole
+s3  ok    wide.json: expected unclear, got unclear
+s3  ok    big.log: expected unclear, got unclear
+s3  ok    schedule.csv: expected unclear, got unclear
+s3  ok    flags.txt: expected unclear, got unclear
+s3  ok    ids.tsv: expected whole, got whole
+s4  ok    build/gen.py: expected whole, got whole
+s4  ok    conf/v2.yaml: expected whole, got whole
+s4  ok    pkg/alpha.py: expected whole, got whole
+s4  ok    pkg/gamma.py: expected unclear, got unclear
+s4  ok    pkg/data.py: expected no trace, got no trace
+s4  ok    pkg/test_data.py: expected whole, got whole
+s4  ok    lib/alpha.py: expected no trace, got no trace
+s5  ok    app/[id]/page.tsx: expected whole, got whole
+s5  ok    app/page.tsx: expected no trace, got no trace
+s5  ok    mods/one.js: expected whole, got whole
+s5  ok    top.py: expected whole, got whole
+s5  WRONG long.py: expected part, got whole
+s5  ok    feed.c: expected whole, got whole
+s5  ok    nothing.txt: expected empty, got empty
+34 of 35 right

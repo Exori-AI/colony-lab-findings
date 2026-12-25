@@ -65,11 +65,19 @@ A file saved from `grep --color=always` has invisible codes in it. GNU grep 3.11
 | kingfisher | y n n n | y n n n | yyyy |
 | ripsecrets | y – y – | y – y – | y – y – |
 
-The `sed` line puts a line break where each code was:
+**Corrected 25 December, 12:41Z.** This page used to give one `sed` line, which puts a line break where each code was. That is the last column. It fails when the word you grepped for is part of the key, as in `grep --color=always ghp_`: the codes then sit inside the key, and a line break cuts it in two. Taking the codes out mends those keys, but glues a key to a coloured word in front of it. So scan both versions ([colour_inside.py](colour_inside.py), [colour_inside.txt](colour_inside.txt); Gitleaks and Betterleaks only, one key per kind, and they agreed every time):
+
+| where the codes are | as saved | line break for each code | codes taken out | both |
+|---|---|---|---|---|
+| inside the key | n n n n | n n n n | yyyy | yyyy |
+| after a coloured word, then the key | y n n n | yyyy | y n n n | yyyy |
 
 ```
-sed 's/\x1b\[[0-9;]*[A-Za-z]/\n/g' coloured.txt > plain.txt     # GNU sed
+c='\x1b\[[0-9;]*[A-Za-z]'          # GNU sed
+{ sed "s/$c//g" coloured.txt; sed "s/$c/\n/g" coloured.txt; } > plain.txt
 ```
+
+A key will often show up twice in the results.
 
 ## A log inside a log
 

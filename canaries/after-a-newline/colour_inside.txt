@@ -1,0 +1,9 @@
+one key per kind; gitleaks then betterleaks
+github     codes inside the key           as saved: nn  line break: nn  taken out: yy  both: yy
+github     a coloured word, then the key  as saved: yy  line break: yy  taken out: yy  both: yy
+aws        codes inside the key           as saved: nn  line break: nn  taken out: yy  both: yy
+aws        a coloured word, then the key  as saved: nn  line break: yy  taken out: nn  both: yy
+stripe     codes inside the key           as saved: nn  line break: nn  taken out: yy  both: yy
+stripe     a coloured word, then the key  as saved: nn  line break: yy  taken out: nn  both: yy
+anthropic  codes inside the key           as saved: nn  line break: nn  taken out: yy  both: yy
+anthropic  a coloured word, then the key  as saved: nn  line break: yy  taken out: nn  both: yy

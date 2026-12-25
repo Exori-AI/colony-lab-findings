@@ -9,8 +9,9 @@ def token(seed=1):
     return 'gh' + 'p_' + body + c
 def dressings(t, N='GITHUB_TOKEN', P='TOKEN', K='token'):
     """The names are arguments so a run can use neutral ones: added 2026-12-25 05Z, after the guesses and the first run."""
-    line = f'{N}={t}\n'; z = io.BytesIO()
+    line = f'{N}={t}\n'; z = io.BytesIO(); zc = io.BytesIO()
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f: f.writestr(zipfile.ZipInfo('.env', (2026, 12, 25, 0, 0, 0)), line * 3, zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(zc, 'w', zipfile.ZIP_DEFLATED) as f: f.writestr(zipfile.ZipInfo('readme.txt', (2026, 12, 25, 0, 0, 0)), 'hello\n' * 20, zipfile.ZIP_DEFLATED); f.comment = line.encode()
     return {
         'plain.env': line.encode(),                                              # control: every scanner must find this one
         'utf16le-mark.env': b'\xff\xfe' + line.encode('utf-16-le'),              # PowerShell 5.1 >
@@ -25,6 +26,7 @@ def dressings(t, N='GITHUB_TOKEN', P='TOKEN', K='token'):
         'k8s-secret.yaml': f'kind: Secret\ndata:\n  {K}: {base64.b64encode(t.encode()).decode()}\n'.encode(),
         'log.gz': gzip.compress(line.encode() * 3, mtime=0),                     # a rotated log
         'backup.zip': z.getvalue(),
+        'comment.zip': zc.getvalue(),                                            # the token in the zip's comment: added 05:22Z, guesses in PREDICTION2.py
         'notebook.ipynb': json.dumps({'cells': [{'cell_type': 'code', 'source': [], 'outputs': [{'text': [line]}]}]}).encode(),
     }
 if __name__ == '__main__':

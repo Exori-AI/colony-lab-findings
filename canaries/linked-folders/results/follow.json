@@ -1,0 +1,152 @@
+{
+ "gitleaks": {
+  "folder": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "Finding:     GREETING=\u001b[1;3;mTOKEN\u001b[0m\nSecret:      \u001b[1;3;mTOKEN\u001b[0m\nRuleID:      github-pat\nEntropy:     4.953056\nFile:        W/folder/proj/logs/app.log\nLine:        1\nFingerprint: W/folder/proj/logs/app.log:github-pat:1\n\n9:08AM INF scanned ~63 bytes (63 bytes) in 8.78ms\n9:08AM WRN leaks found: 1\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:08AM INF scanned ~13 bytes (13 bytes) in 8.24ms\n9:08AM INF no leaks found\n"
+  },
+  "linked-file": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": true,
+   "out": "Finding:     GREETING=\u001b[1;3;mTOKEN\u001b[0m\nSecret:      \u001b[1;3;mTOKEN\u001b[0m\nRuleID:      github-pat\nEntropy:     4.953056\nFile:        W/linked-file/outside/app.log\nLine:        1\nFingerprint: W/linked-file/outside/app.log:github-pat:1\n\n9:08AM INF scanned ~63 bytes (63 bytes) in 9.04ms\n9:08AM WRN leaks found: 1\n"
+  },
+  "link-by-name": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:08AM INF scanned ~0 bytes (0) in 8.05ms\n9:08AM INF no leaks found\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:08AM INF scanned ~13 bytes (13 bytes) in 2.9ms\n9:08AM INF no leaks found\n"
+  },
+  "link-slash": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "Finding:     GREETING=\u001b[1;3;mTOKEN\u001b[0m\nSecret:      \u001b[1;3;mTOKEN\u001b[0m\nRuleID:      github-pat\nEntropy:     4.953056\nFile:        W/link-slash/proj/logs/app.log\nLine:        1\nFingerprint: W/link-slash/proj/logs/app.log:github-pat:1\n\n9:08AM INF scanned ~50 bytes (50 bytes) in 11.8ms\n9:08AM WRN leaks found: 1\n"
+  }
+ },
+ "betterleaks": {
+  "folder": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "\u250c\u2500github-pat\u2500\u2500\u25cb\n\u2502\n\u2502 1 \u2502 GREETING=TOKEN\n\u2502   \u2502          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u2502\n\u2502   path ............ W/folder/proj/logs/app.log\n\u2502   confidence ...... HIGH\n\u2502 attributes:\n\u2502   resource ...... fs.content\n\u2514\u25cb\n\n\n9:08AM INF auto: selected source source=filesystem target=W/folder/proj\n9:08AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:08AM INF scanned ~63 bytes (63 bytes) in 210ms\n9:08AM WRN leaks found: 1\n"
+  },
+  "linked-folder": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": true,
+   "out": "\u250c\u2500github-pat\u2500\u2500\u25cb\n\u2502\n\u2502 1 \u2502 GREETING=TOKEN\n\u2502   \u2502          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u2502\n\u2502   path ............ W/linked-folder/proj/logs/app.log\n\u2502   confidence ...... HIGH\n\u2502 attributes:\n\u2502   resource ...... fs.content\n\u2514\u25cb\n\n\n9:08AM INF auto: selected source source=filesystem target=W/linked-folder/proj\n9:08AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:08AM INF scanned ~63 bytes (63 bytes) in 193ms\n9:08AM WRN leaks found: 1\n"
+  },
+  "linked-file": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": true,
+   "out": "\u250c\u2500github-pat\u2500\u2500\u25cb\n\u2502\n\u2502 1 \u2502 GREETING=TOKEN\n\u2502   \u2502          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u2502\n\u2502   path ............ W/linked-file/outside/app.log\n\u2502   confidence ...... HIGH\n\u2502 attributes:\n\u2502   fs.symlink ...... W/linked-file/proj/app.log\n\u2502   resource ........ fs.content\n\u2514\u25cb\n\n\n9:08AM INF auto: selected source source=filesystem target=W/linked-file/proj\n9:08AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:08AM INF scanned ~63 bytes (63 bytes) in 196ms\n9:08AM WRN leaks found: 1\n"
+  },
+  "link-by-name": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "\u250c\u2500github-pat\u2500\u2500\u25cb\n\u2502\n\u2502 1 \u2502 GREETING=TOKEN\n\u2502   \u2502          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u2502\n\u2502   path ............ W/link-by-name/proj/logs/app.log\n\u2502   confidence ...... HIGH\n\u2502 attributes:\n\u2502   resource ...... fs.content\n\u2514\u25cb\n\n\n9:08AM INF auto: selected source source=filesystem target=W/link-by-name/proj/logs\n9:08AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:08AM INF scanned ~50 bytes (50 bytes) in 259ms\n9:08AM WRN leaks found: 1\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:08AM INF auto: selected source source=filesystem target=W/clean/proj\n9:08AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:08AM INF scanned ~13 bytes (13 bytes) in 185ms\n9:08AM INF no leaks found\n"
+  },
+  "link-slash": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "\u250c\u2500github-pat\u2500\u2500\u25cb\n\u2502\n\u2502 1 \u2502 GREETING=TOKEN\n\u2502   \u2502          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u2502\n\u2502   path ............ W/link-slash/proj/logs/app.log\n\u2502   confidence ...... HIGH\n\u2502 attributes:\n\u2502   resource ...... fs.content\n\u2514\u25cb\n\n\n9:08AM INF auto: selected source source=filesystem target=W/link-slash/proj/logs/\n9:08AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:08AM INF scanned ~50 bytes (50 bytes) in 211ms\n9:08AM WRN leaks found: 1\n"
+  }
+ },
+ "trufflehog": {
+  "folder": {
+   "found": true,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: Github\nDecoder Type: PLAIN\nRaw result: TOKEN\nRotation_guide: https://howtorotate.com/docs/tutorials/github/\nVersion: 2\nToken_type: Personal Access Token (classic)\nFile: W/folder/proj/logs/app.log\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:08:47Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"cdL5X\", \"with_units\": true}\n2026-12-25T09:08:47Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 2, \"bytes\": 63, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"39.014726ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "linked-folder": {
+   "found": true,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: Github\nDecoder Type: PLAIN\nRaw result: TOKEN\nRotation_guide: https://howtorotate.com/docs/tutorials/github/\nVersion: 2\nToken_type: Personal Access Token (classic)\nFile: W/linked-folder/outside/app.log\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:08:50Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"OG9Sk\", \"with_units\": true}\n2026-12-25T09:08:50Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 2, \"bytes\": 63, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"41.85506ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "linked-file": {
+   "found": true,
+   "exit": [
+    0
+   ],
+   "says": true,
+   "out": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: Github\nDecoder Type: PLAIN\nRaw result: TOKEN\nRotation_guide: https://howtorotate.com/docs/tutorials/github/\nVersion: 2\nToken_type: Personal Access Token (classic)\nFile: W/linked-file/outside/app.log\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:08:54Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"ExFWz\", \"with_units\": true}\n2026-12-25T09:08:54Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 2, \"bytes\": 63, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"38.93567ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "link-by-name": {
+   "found": true,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: Github\nDecoder Type: PLAIN\nRaw result: TOKEN\nToken_type: Personal Access Token (classic)\nRotation_guide: https://howtorotate.com/docs/tutorials/github/\nVersion: 2\nFile: W/link-by-name/outside/app.log\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:08:58Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"77x3V\", \"with_units\": true}\n2026-12-25T09:08:58Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 50, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"44.219971ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:09:01Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"BviVO\", \"with_units\": true}\n2026-12-25T09:09:01Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 13, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"4.414196ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "link-slash": {
+   "found": true,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: Github\nDecoder Type: PLAIN\nRaw result: TOKEN\nRotation_guide: https://howtorotate.com/docs/tutorials/github/\nVersion: 2\nToken_type: Personal Access Token (classic)\nFile: W/link-slash/outside/app.log\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:09:04Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"AfvTC\", \"with_units\": true}\n2026-12-25T09:09:04Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 50, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"37.997598ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  }
+ }
+}

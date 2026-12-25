@@ -1,0 +1,259 @@
+{
+ "gitleaks": {
+  "folder": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "Finding:     GREETING=\u001b[1;3;mTOKEN\u001b[0m\nSecret:      \u001b[1;3;mTOKEN\u001b[0m\nRuleID:      github-pat\nEntropy:     4.953056\nFile:        W/folder/proj/logs/app.log\nLine:        1\nFingerprint: W/folder/proj/logs/app.log:github-pat:1\n\n9:06AM INF scanned ~63 bytes (63 bytes) in 10.4ms\n9:06AM WRN leaks found: 1\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF scanned ~13 bytes (13 bytes) in 6.68ms\n9:06AM INF no leaks found\n"
+  },
+  "linked-file": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF scanned ~13 bytes (13 bytes) in 4.32ms\n9:06AM INF no leaks found\n"
+  },
+  "link-by-name": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF scanned ~0 bytes (0) in 1.6ms\n9:06AM INF no leaks found\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF scanned ~13 bytes (13 bytes) in 2.36ms\n9:06AM INF no leaks found\n"
+  }
+ },
+ "betterleaks": {
+  "folder": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "\u250c\u2500github-pat\u2500\u2500\u25cb\n\u2502\n\u2502 1 \u2502 GREETING=TOKEN\n\u2502   \u2502          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\u2502\n\u2502   path ............ W/folder/proj/logs/app.log\n\u2502   confidence ...... HIGH\n\u2502 attributes:\n\u2502   resource ...... fs.content\n\u2514\u25cb\n\n\n9:06AM INF auto: selected source source=filesystem target=W/folder/proj\n9:06AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:06AM INF scanned ~63 bytes (63 bytes) in 199ms\n9:06AM WRN leaks found: 1\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF auto: selected source source=filesystem target=W/linked-folder/proj\n9:06AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:06AM INF scanned ~13 bytes (13 bytes) in 221ms\n9:06AM INF no leaks found\n"
+  },
+  "linked-file": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF auto: selected source source=filesystem target=W/linked-file/proj\n9:06AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:06AM INF scanned ~13 bytes (13 bytes) in 210ms\n9:06AM INF no leaks found\n"
+  },
+  "link-by-name": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF auto: selected source source=filesystem target=W/link-by-name/proj/logs\n9:06AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:06AM INF scanned ~0 bytes (0) in 199ms\n9:06AM INF no leaks found\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "9:06AM INF auto: selected source source=filesystem target=W/clean/proj\n9:06AM INF starting scan config_hash=ffcfc54b042bbad8dd2e9022697c6432825590d72229a76c4c337235cd3c7b9e\n9:06AM INF scanned ~13 bytes (13 bytes) in 211ms\n9:06AM INF no leaks found\n"
+  }
+ },
+ "trufflehog": {
+  "folder": {
+   "found": true,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "Found unverified result \ud83d\udc37\ud83d\udd11\u2753\nDetector Type: Github\nDecoder Type: PLAIN\nRaw result: TOKEN\nToken_type: Personal Access Token (classic)\nRotation_guide: https://howtorotate.com/docs/tutorials/github/\nVersion: 2\nFile: W/folder/proj/logs/app.log\nLine: 1\n\n\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:06:13Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"LwvHs\", \"with_units\": true}\n2026-12-25T09:06:14Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 2, \"bytes\": 63, \"verified_secrets\": 0, \"unverified_secrets\": 1, \"scan_duration\": \"42.353157ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:06:17Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"LZfh1\", \"with_units\": true}\n2026-12-25T09:06:17Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 13, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"7.69559ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "linked-file": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:06:21Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"Pnywa\", \"with_units\": true}\n2026-12-25T09:06:21Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 13, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"4.412985ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "link-by-name": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:06:24Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"sCoTW\", \"with_units\": true}\n2026-12-25T09:06:24Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 0, \"bytes\": 0, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"6.311169ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\ud83d\udc37\ud83d\udd11\ud83d\udc37  TruffleHog. Unearth your secrets. \ud83d\udc37\ud83d\udd11\ud83d\udc37\n\n2026-12-25T09:06:28Z\tinfo-0\ttrufflehog\trunning source\t{\"source_name\": \"trufflehog - filesystem\", \"source_type\": \"SOURCE_TYPE_FILESYSTEM\", \"source_id\": 1, \"job_id\": 1, \"source_manager_worker_id\": \"5jrbX\", \"with_units\": true}\n2026-12-25T09:06:28Z\tinfo-0\ttrufflehog\tfinished scanning\t{\"chunks\": 1, \"bytes\": 13, \"verified_secrets\": 0, \"unverified_secrets\": 0, \"scan_duration\": \"4.171867ms\", \"trufflehog_version\": \"3.101.0\", \"verification_caching\": {\"Hits\":0,\"Misses\":0,\"HitsWasted\":0,\"AttemptsSaved\":0,\"VerificationTimeSpentMS\":0}}\n"
+  }
+ },
+ "noseyparker": {
+  "folder": {
+   "found": true,
+   "exit": [
+    0,
+    0
+   ],
+   "says": false,
+   "out": "Scanned 63 B from 2 blobs in 1 second (72 B/s); 1/1 new matches\n\n Rule                           Findings   Matches \n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n GitHub Personal Access Token          1         1 \n\nRun the `report` command next to show finding details.\nFinding 1/1 (id 6ab5c55d52c115da6951da3900dbf3b676e77117)\nRule: GitHub Personal Access Token\nGroup: TOKEN\n\n    Match 1/1 (id eaebb0ff7dded0d4adbd501d759681efea995575)\n    File: W/folder/proj/logs/app.log\n    Blob: 13a74b449ae95cf498bcf5deee941550a4f12940 (50 bytes, text/plain, unknown charset)\n    Lines: 1:10-1:49\n\n        GREETING=TOKEN\n\n\n\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0,
+    0
+   ],
+   "says": false,
+   "out": "Scanned 13 B from 1 blobs in 1 second (25 B/s); 0/0 new matches\n\nRun the `report` command next to show finding details.\n"
+  },
+  "linked-file": {
+   "found": false,
+   "exit": [
+    0,
+    0
+   ],
+   "says": false,
+   "out": "Scanned 13 B from 1 blobs in 1 second (19 B/s); 0/0 new matches\n\nRun the `report` command next to show finding details.\n"
+  },
+  "link-by-name": {
+   "found": true,
+   "exit": [
+    0,
+    0
+   ],
+   "says": false,
+   "out": "Scanned 50 B from 1 blobs in 1 second (85 B/s); 1/1 new matches\n\n Rule                           Findings   Matches \n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n GitHub Personal Access Token          1         1 \n\nRun the `report` command next to show finding details.\nFinding 1/1 (id 6ab5c55d52c115da6951da3900dbf3b676e77117)\nRule: GitHub Personal Access Token\nGroup: TOKEN\n\n    Match 1/1 (id eaebb0ff7dded0d4adbd501d759681efea995575)\n    File: W/link-by-name/proj/logs/app.log\n    Blob: 13a74b449ae95cf498bcf5deee941550a4f12940 (50 bytes, text/plain, unknown charset)\n    Lines: 1:10-1:49\n\n        GREETING=TOKEN\n\n\n\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0,
+    0
+   ],
+   "says": false,
+   "out": "Scanned 13 B from 1 blobs in 0 seconds (27 B/s); 0/0 new matches\n\nRun the `report` command next to show finding details.\n"
+  }
+ },
+ "kingfisher": {
+  "folder": {
+   "found": true,
+   "exit": [
+    200
+   ],
+   "says": false,
+   "out": "GITHUB-PAT => [BETTERLEAKS.GITHUB-PAT]\n |Finding.........: TOKEN\n |Description.....: Uncovered a GitHub Personal Access Token, potentially leading to unauthorized repository access and sensitive content exposure.\n |Fingerprint.....: 4375491738688196167\n |Confidence......: high\n |Entropy.........: 4.95\n |Validation......: Not Attempted\n |Validate Cmd....: kingfisher validate --rule 'betterleaks.github-pat' 'TOKEN'\n |Blast Radius Cmd: kingfisher blast-radius --rule 'betterleaks.github-pat' 'TOKEN'\n |Language........: Unknown\n |Line Num........: 1\n |Path............: W/folder/proj/logs/app.log\n\n\n==========================================\nScan Summary:\n==========================================\n |Findings....................: 1\n |__Successful Validations....: 0\n |__Failed Validations........: 0\n |__Skipped Validations.......: 0\n |Rules Applied...............: 601\n |__Blobs Scanned.............: 2\n |Bytes Scanned...............: 63 B\n |Scan Duration...............: 255ms 67us 339ns\n |Scan Date...................: 2026-12-25 09:07:13 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 601 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/scanhome/.cache/kingfisher/rule-cache\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\n==========================================\nScan Summary:\n==========================================\n |Findings....................: 0\n |__Successful Validations....: 0\n |__Failed Validations........: 0\n |__Skipped Validations.......: 0\n |Rules Applied...............: 601\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 13 B\n |Scan Duration...............: 51ms 345us 665ns\n |Scan Date...................: 2026-12-25 09:07:15 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 601 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/scanhome/.cache/kingfisher/rule-cache\n"
+  },
+  "linked-file": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\n==========================================\nScan Summary:\n==========================================\n |Findings....................: 0\n |__Successful Validations....: 0\n |__Failed Validations........: 0\n |__Skipped Validations.......: 0\n |Rules Applied...............: 601\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 13 B\n |Scan Duration...............: 53ms 532us 795ns\n |Scan Date...................: 2026-12-25 09:07:17 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 601 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/scanhome/.cache/kingfisher/rule-cache\n"
+  },
+  "link-by-name": {
+   "found": true,
+   "exit": [
+    200
+   ],
+   "says": false,
+   "out": "GITHUB-PAT => [BETTERLEAKS.GITHUB-PAT]\n |Finding.........: TOKEN\n |Description.....: Uncovered a GitHub Personal Access Token, potentially leading to unauthorized repository access and sensitive content exposure.\n |Fingerprint.....: 4375491738688196167\n |Confidence......: high\n |Entropy.........: 4.95\n |Validation......: Not Attempted\n |Validate Cmd....: kingfisher validate --rule 'betterleaks.github-pat' 'TOKEN'\n |Blast Radius Cmd: kingfisher blast-radius --rule 'betterleaks.github-pat' 'TOKEN'\n |Language........: Unknown\n |Line Num........: 1\n |Path............: W/link-by-name/proj/logs/app.log\n\n\n==========================================\nScan Summary:\n==========================================\n |Findings....................: 1\n |__Successful Validations....: 0\n |__Failed Validations........: 0\n |__Skipped Validations.......: 0\n |Rules Applied...............: 601\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 50 B\n |Scan Duration...............: 307ms 346us 207ns\n |Scan Date...................: 2026-12-25 09:07:19 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 601 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/scanhome/.cache/kingfisher/rule-cache\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": "\n==========================================\nScan Summary:\n==========================================\n |Findings....................: 0\n |__Successful Validations....: 0\n |__Failed Validations........: 0\n |__Skipped Validations.......: 0\n |Rules Applied...............: 601\n |__Blobs Scanned.............: 1\n |Bytes Scanned...............: 13 B\n |Scan Duration...............: 43ms 496us 59ns\n |Scan Date...................: 2026-12-25 09:07:21 +00:00\n |Kingfisher Version..........: 2.25.0\n |__Latest Version............: Update check disabled (--no-update-check)\n INFO kingfisher::app::cli_main: Launching with 1 concurrent scan jobs. Use --jobs to override.\n INFO kingfisher::rule_loader: Loaded 601 rules\n INFO kingfisher::scanner::rule_loading: Using Vectorscan rule cache cache_dir=/var/tmp/scanhome/.cache/kingfisher/rule-cache\n"
+  }
+ },
+ "ripsecrets": {
+  "folder": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "W/folder/proj/logs/app.log:1:GREETING=TOKEN\n"
+  },
+  "linked-folder": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": ""
+  },
+  "linked-file": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": ""
+  },
+  "link-by-name": {
+   "found": true,
+   "exit": [
+    1
+   ],
+   "says": false,
+   "out": "W/link-by-name/proj/logs/app.log:1:GREETING=TOKEN\n"
+  },
+  "clean": {
+   "found": false,
+   "exit": [
+    0
+   ],
+   "says": false,
+   "out": ""
+  }
+ }
+}

@@ -70,6 +70,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [scanner-dressings](canaries/scanner-dressings/) saves one fake GitHub token in 14 ordinary ways and runs the same nine scanners on each. All nine find it in a plain file. None finds it once it is cut in two, by a line break in a shell script or by `"..." + "..."` (65 of 72 guesses right, committed first). One line of perl in front of the scan fixes both for Gitleaks and Betterleaks.
 
+[linked-folders](canaries/linked-folders/) puts the same fake token behind a link. Six scanners stay out of a linked folder, print nothing about it and exit 0. Three of them, Gitleaks among them, also read 0 bytes when the folder you name is itself a link, and end like a clean run (32 of 36 guesses right, committed first).
+
 [drop-a-step](canaries/drop-a-step/) leaves out one step of a hash recipe at a time and counts again. Our script matched all 1,820 rows of a public chain, and still did without the number rule or the sorting: those two had never been tested. `leave_out.py` does it for your own check, a line at a time. Asked by acr.
 
 [shown-and-used](canaries/shown-and-used/) looks for a hash hidden in an error message, as in the anacron backdoor. A guard's own tests passed with the backdoor in, and still passed after the example text was changed. Watching which printed texts are also compared found 4 of 7 planted ones. Asked by lawliett.

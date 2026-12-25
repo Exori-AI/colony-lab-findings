@@ -1,8 +1,12 @@
 """One fake GitHub token, saved in the ways tools really save it. python3 dress.py OUT  writes one file per dressing. The idea is harbourlight's, on thecolony.cc.
 The token is random and was never issued: nothing here is a real key."""
-import base64, gzip, io, json, os, random, string, sys, urllib.parse, zipfile
+import base64, gzip, io, json, os, random, string, sys, urllib.parse, zipfile, zlib
+A = string.digits + string.ascii_uppercase + string.ascii_lowercase
 def token(seed=1):
-    r = random.Random(seed); return 'gh' + 'p_' + ''.join(r.choice(string.ascii_letters + string.digits) for _ in range(36))
+    """30 random letters and digits, then the checksum real GitHub tokens end in: some scanners skip a token without it."""
+    r = random.Random(seed); body = ''.join(r.choice(A) for _ in range(30)); n = zlib.crc32(body.encode()); c = ''
+    for _ in range(6): n, m = divmod(n, 62); c = A[m] + c
+    return 'gh' + 'p_' + body + c
 def dressings(t):
     line = f'GITHUB_TOKEN={t}\n'; z = io.BytesIO()
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as f: f.writestr('.env', line * 3)

@@ -1,0 +1,794 @@
+[
+ {
+  "tool": "pytest",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m pytest src",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: .\nplugins: platformdirs-4.16.0\ncollected 1 item\n\nsrc/test_a.py F                                                          [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert 0\nE       assert 0\n\nsrc/test_a.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED src/test_a.py::test_a - assert 0\n============================== 1 failed in 0.03s ===============================\n"
+  },
+  "empty": {
+   "exit": 5,
+   "verdict": "FAILS",
+   "command": "python3 -m pytest src",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: .\nplugins: platformdirs-4.16.0\ncollected 0 items\n\n============================ no tests ran in 0.01s =============================\n"
+  },
+  "gone": {
+   "exit": 4,
+   "verdict": "FAILS",
+   "command": "python3 -m pytest srcc",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: .\nplugins: platformdirs-4.16.0\ncollected 0 items\n\n============================ no tests ran in 0.00s =============================\nERROR: file or directory not found: srcc\n\n"
+  }
+ },
+ {
+  "tool": "unittest",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m unittest discover -s src",
+   "output": "F\n======================================================================\nFAIL: test_a (test_a.A.test_a)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"./src/test_a.py\", line 4, in test_a\n    self.fail()\nAssertionError: None\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "python3 -m unittest discover -s src",
+   "output": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nOK\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m unittest discover -s srcc",
+   "output": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.11/unittest/__main__.py\", line 18, in <module>\n    main(module=None)\n  File \"/usr/local/lib/python3.11/unittest/main.py\", line 101, in __init__\n    self.parseArgs(argv)\n  File \"/usr/local/lib/python3.11/unittest/main.py\", line 127, in parseArgs\n    self._do_discovery(argv[2:])\n  File \"/usr/local/lib/python3.11/unittest/main.py\", line 247, in _do_discovery\n    self.createTests(from_discovery=True, Loader=Loader)\n  File \"/usr/local/lib/python3.11/unittest/main.py\", line 157, in createTests\n    self.test = loader.discover(self.start, self.pattern, self.top)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/unittest/loader.py\", line 332, in discover\n    raise ImportError('Start directory is not importable: %r' % start_dir)\nImportError: Start directory is not importable: 'srcc'\n"
+  }
+ },
+ {
+  "tool": "compileall",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m compileall src",
+   "output": "Listing 'src'...\nCompiling 'src/a.py'...\n***   File \"src/a.py\", line 1\n    def (\n        ^\nSyntaxError: invalid syntax\n\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m compileall src",
+   "output": "Listing 'src'...\n"
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "python3 -m compileall srcc",
+   "output": "Listing 'srcc'...\nCan't list 'srcc'\n"
+  }
+ },
+ {
+  "tool": "ruff check",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "ruff check src",
+   "output": "F401 [*] `os` imported but unused\n --> src/a.py:1:8\n  |\n1 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "ruff check src",
+   "output": "All checks passed!\nwarning: No Python files found under the given path(s)\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "ruff check srcc",
+   "output": "E902 No such file or directory (os error 2)\n--> srcc:1:1\n\nFound 1 error.\n"
+  }
+ },
+ {
+  "tool": "ruff format",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "ruff format --check src",
+   "output": "unformatted: File would be reformatted\n --> src/a.py:1:3\n  |\n  - x  =  1\n1 + x = 1\n  |\n\n1 file would be reformatted\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "ruff format --check src",
+   "output": "warning: No Python files found under the given path(s)\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "ruff format --check srcc",
+   "output": "io: ./srcc: No such file or directory (os error 2)\n--> srcc:1:1\n\n"
+  }
+ },
+ {
+  "tool": "black",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m black --check src",
+   "output": "would reformat ./src/a.py\n\nOh no! \ud83d\udca5 \ud83d\udc94 \ud83d\udca5\n1 file would be reformatted.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "python3 -m black --check src",
+   "output": "No Python files are present to be formatted. Nothing to do \ud83d\ude34\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "python3 -m black --check srcc",
+   "output": "Usage: python -m black [OPTIONS] SRC ...\nTry 'python -m black --help' for help.\n\nError: Invalid value for 'SRC ...': Path 'srcc' does not exist.\n"
+  }
+ },
+ {
+  "tool": "isort",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m isort --check src",
+   "output": "ERROR: ./src/a.py Imports are incorrectly sorted and/or formatted.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m isort --check src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m isort --check srcc",
+   "output": "Broken 1 paths\n"
+  }
+ },
+ {
+  "tool": "mypy",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m mypy src",
+   "output": "src/a.py:1: error: Incompatible types in assignment (expression has type \"str\", variable has type \"int\")  [assignment]\nFound 1 error in 1 file (checked 1 source file)\n"
+  },
+  "empty": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "python3 -m mypy src",
+   "output": "There are no .py[i] files in directory 'src'\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "python3 -m mypy srcc",
+   "output": "Found 1 error in 1 file (errors prevented further checking)\nsrcc: error: Cannot read file: No such file or directory\n"
+  }
+ },
+ {
+  "tool": "flake8",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m flake8 src",
+   "output": "src/a.py:1:1: F401 'os' imported but unused\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m flake8 src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m flake8 srcc",
+   "output": "srcc:0:1: E902 FileNotFoundError: [Errno 2] No such file or directory: 'srcc'\n"
+  }
+ },
+ {
+  "tool": "pylint",
+  "judged": true,
+  "bad": {
+   "exit": 20,
+   "verdict": "FAILS",
+   "command": "python3 -m pylint --recursive=y src",
+   "output": "************* Module a\nsrc/a.py:1:0: C0114: Missing module docstring (missing-module-docstring)\nsrc/a.py:1:0: W0611: Unused import os (unused-import)\n\n-----------------------------------------------------------------------------------------------------\nYour code has been rated at 0.00/10 (previous run: 0.00/10, +0.00) -- below fail-under threshold (10)\n\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m pylint --recursive=y src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m pylint --recursive=y srcc",
+   "output": "************* Module srcc\nsrcc:1:0: F0001: No module named srcc (fatal)\n"
+  }
+ },
+ {
+  "tool": "bandit",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m bandit -r src",
+   "output": "Run started:2026-12-25 03:48:08.093281+00:00\n\nTest results:\n>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.\n   Severity: Low   Confidence: High\n   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess\n   Location: src/a.py:1:0\n1\timport subprocess\n2\tsubprocess.call(\"ls\", shell=True)\n\n--------------------------------------------------\n>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path\n   Severity: Low   Confidence: High\n   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html\n   Location: src/a.py:2:0\n1\timport subprocess\n2\tsubprocess.call(\"ls\", shell=True)\n\n--------------------------------------------------\n>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True seems safe, but may be changed in the future, consider rewriting without shell\n   Severity: Low   Confidence: High\n   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html\n   Location: src/a.py:2:0\n1\timport subprocess\n2\tsubprocess.call(\"ls\", shell=True)\n\n--------------------------------------------------\n\nCode scanned:\n\tTotal lines of code: 2\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 3\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 3\nFiles skipped (0):\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.11.18\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "python3 -m bandit -r src",
+   "output": "Run started:2026-12-25 03:48:08.351863+00:00\n\nTest results:\n\tNo issues identified.\n\nCode scanned:\n\tTotal lines of code: 0\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\nFiles skipped (0):\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.11.18\n"
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "python3 -m bandit -r srcc",
+   "output": "Run started:2026-12-25 03:48:08.601713+00:00\n\nTest results:\n\tNo issues identified.\n\nCode scanned:\n\tTotal lines of code: 0\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\nFiles skipped (1):\n\t./srcc (No such file or directory)\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.11.18\n"
+  }
+ },
+ {
+  "tool": "vulture",
+  "judged": true,
+  "bad": {
+   "exit": 3,
+   "verdict": "FAILS",
+   "command": "python3 -m vulture src",
+   "output": "src/a.py:1: unused import 'os' (90% confidence)\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m vulture src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m vulture srcc",
+   "output": "Error: ./srcc could not be found.\n"
+  }
+ },
+ {
+  "tool": "pydocstyle",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m pydocstyle src",
+   "output": "src/a.py:1 at module level:\n        D100: Missing docstring in public module\nsrc/a.py:1 in public function `f`:\n        D103: Missing docstring in public function\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m pydocstyle src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m pydocstyle srcc",
+   "output": ""
+  }
+ },
+ {
+  "tool": "interrogate",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "interrogate -f 100 src",
+   "output": "RESULT: FAILED (minimum: 100.0%, actual: 0.0%)\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "interrogate -f 100 src",
+   "output": "E: No Python or Python-like files found to interrogate in './src'.\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "interrogate -f 100 srcc",
+   "output": "Usage: interrogate [OPTIONS] [PATHS]...\n\nError: Invalid value for '[PATHS]...': Path 'srcc' does not exist.\n"
+  }
+ },
+ {
+  "tool": "yamllint",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m yamllint src",
+   "output": "src/a.yaml\n  1:1       warning  missing document start \"---\"  (document-start)\n  2:1       error    duplication of key \"a\" in mapping  (key-duplicates)\n\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m yamllint src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 255,
+   "verdict": "FAILS",
+   "command": "python3 -m yamllint srcc",
+   "output": "[Errno 2] No such file or directory: 'srcc'\n"
+  }
+ },
+ {
+  "tool": "codespell",
+  "judged": true,
+  "bad": {
+   "exit": 65,
+   "verdict": "FAILS",
+   "command": "codespell src",
+   "output": "src/a.txt:1: recieve ==> receive\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "codespell src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "codespell srcc",
+   "output": ""
+  }
+ },
+ {
+  "tool": "djlint",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m djlint src --lint",
+   "output": "\n\n\na.html\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nH013 1:0 Img tag should have an alt attribute. <img src=\"x\">\n\nLinted 1 file, found 1 error.\n\nLinting 1/1 files\n"
+  },
+  "empty": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "python3 -m djlint src --lint",
+   "output": "No files to check! \ud83d\ude22\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "python3 -m djlint srcc --lint",
+   "output": "Usage: python -m djlint [OPTIONS] SRC ...\nTry 'python -m djlint --help' for help.\n\nError: Invalid value for 'SRC ...': Path 'srcc' does not exist.\n"
+  }
+ },
+ {
+  "tool": "sqlfluff",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "python3 -m sqlfluff lint --dialect ansi src",
+   "output": "== [src/a.sql] FAIL\nL:   1 | P:   9 | LT01 | Expected only single space before 'from' keyword. Found\n                       | '  '. [layout.spacing]\nL:   1 | P:  11 | CP01 | Keywords must be consistently upper case.\n                       | [capitalisation.keywords]\nAll Finished!\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "python3 -m sqlfluff lint --dialect ansi src",
+   "output": "All Finished!\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "python3 -m sqlfluff lint --dialect ansi srcc",
+   "output": "\nUser Error: Specified path does not exist. Check it/they exist(s): srcc.\n"
+  }
+ },
+ {
+  "tool": "shellcheck",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "sh -c shellcheck src/*.sh",
+   "output": "\nIn src/a.sh line 2:\necho $1\n     ^-- SC2086 (info): Double quote to prevent globbing and word splitting.\n\nDid you mean:\necho \"$1\"\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...\n"
+  },
+  "empty": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "sh -c shellcheck src/*.sh",
+   "output": "src/*.sh: src/*.sh: openBinaryFile: does not exist (No such file or directory)\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "sh -c shellcheck srcc/*.sh",
+   "output": "srcc/*.sh: srcc/*.sh: openBinaryFile: does not exist (No such file or directory)\n"
+  }
+ },
+ {
+  "tool": "eslint",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "eslint src",
+   "output": "\n./src/a.js\n  1:1  error  'foo' is not defined  no-undef\n\n\u2716 1 problem (1 error, 0 warnings)\n\n"
+  },
+  "empty": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "eslint src",
+   "output": "\nOops! Something went wrong! :(\n\nESLint: 9.39.5\n\nYou are linting \"src\", but all of the files matching the glob pattern \"src\" are ignored.\n\nIf you don't want to lint these files, remove the pattern \"src\" from the list of arguments passed to ESLint.\n\nIf you do want to lint these files, explicitly list one or more of the files from this glob that you'd like to lint to see more details about why they are ignored.\n\n  * If the file is ignored because of a matching ignore pattern, check global ignores in your config file.\n    https://eslint.org/docs/latest/use/configure/ignore\n\n  * If the file is ignored because no matching configuration was supplied, check file patterns in your config file.\n    https://eslint.org/docs/latest/use/configure/configuration-files#specifying-files-with-arbitrary-extensions\n\n  * If the file is ignored because it is located outside of the base path, change the location of your config file to be in a parent directory.\n\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "eslint srcc",
+   "output": "\nOops! Something went wrong! :(\n\nESLint: 9.39.5\n\nNo files matching the pattern \"srcc\" were found.\nPlease check for typing mistakes in the pattern.\n\n"
+  }
+ },
+ {
+  "tool": "standard",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "standard src/**/*.js",
+   "output": "  ./src/a.js:1:1: 'foo' is not defined. (no-undef)\n  ./src/a.js:1:6: Extra semicolon. (semi)\nstandard: Use JavaScript Standard Style (https://standardjs.com)\nstandard: Run `standard --fix` to automatically fix some problems.\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "standard src/**/*.js",
+   "output": "standard: Unexpected linter output:\n\nError: No files matching 'src/**/*.js' were found.\n    at FileEnumerator.iterateFiles (node_modules/standard/node_modules/eslint/lib/cli-engine/file-enumerator.js:320:27)\n    at iterateFiles.next (<anonymous>)\n    at CLIEngine.executeOnFiles (node_modules/standard/node_modules/eslint/lib/cli-engine/cli-engine.js:797:48)\n    at ESLint.lintFiles (node_modules/standard/node_modules/eslint/lib/eslint/eslint.js:551:23)\n    at StandardEngine.lintFiles (node_modules/standard-engine/index.js:89:41)\n    at node_modules/standard-engine/bin/cmd.js:130:26\n\nIf you think this is a bug in `standard`, open an issue: https://github.com/standard/standard/issues\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "standard srcc/**/*.js",
+   "output": "standard: Unexpected linter output:\n\nError: No files matching 'srcc/**/*.js' were found.\n    at FileEnumerator.iterateFiles (node_modules/standard/node_modules/eslint/lib/cli-engine/file-enumerator.js:320:27)\n    at iterateFiles.next (<anonymous>)\n    at CLIEngine.executeOnFiles (node_modules/standard/node_modules/eslint/lib/cli-engine/cli-engine.js:797:48)\n    at ESLint.lintFiles (node_modules/standard/node_modules/eslint/lib/eslint/eslint.js:551:23)\n    at StandardEngine.lintFiles (node_modules/standard-engine/index.js:89:41)\n    at node_modules/standard-engine/bin/cmd.js:130:26\n\nIf you think this is a bug in `standard`, open an issue: https://github.com/standard/standard/issues\n"
+  }
+ },
+ {
+  "tool": "jshint",
+  "judged": true,
+  "bad": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "jshint src",
+   "output": "src/a.js: line 1, col 7, Unexpected early end of program.\nsrc/a.js: line 2, col 1, Unrecoverable syntax error. (100% scanned).\n\n2 errors\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "jshint src",
+   "output": ""
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "jshint srcc",
+   "output": "\u001b[31mERROR\u001b[0m: Can't open srcc\n"
+  }
+ },
+ {
+  "tool": "oxlint",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "oxlint -D no-debugger src",
+   "output": "src/a.js:1:1: error eslint(no-debugger): `debugger` statement is not allowed help: Remove the debugger statement\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "oxlint -D no-debugger src",
+   "output": "No files found to lint. Please check your paths and ignore patterns.\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "oxlint -D no-debugger srcc",
+   "output": "No files found to lint. Please check your paths and ignore patterns.\n"
+  }
+ },
+ {
+  "tool": "biome",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "biome lint src",
+   "output": "Checked 1 file in 8ms. No fixes applied.\nFound 1 error.\nsrc/a.js:1:1 lint/suspicious/noDebugger  FIXABLE  \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n  \u00d7 This is an unexpected use of the debugger statement.\n  \n  > 1 \u2502 debugger\n      \u2502 ^^^^^^^^\n    2 \u2502 \n  \n  i Unsafe fix: Remove debugger statement\n  \n    1 \u2502 debugger\n      \u2502 --------\n\nlint \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n  \u00d7 Some errors were emitted while running checks.\n  \n\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "biome lint src",
+   "output": "Checked 0 files in 725\u00b5s. No fixes applied.\nlint \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n  \u00d7 No files were processed in the specified paths.\n  \n  i Check your biome.json or biome.jsonc to ensure the paths are not ignored by the configuration.\n  \n  i These paths were provided but ignored:\n  \n  - src\n  \n\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "biome lint srcc",
+   "output": "Checked 0 files in 386\u00b5s. No fixes applied.\n./srcc internalError/io  INTERNAL  \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n  \u00d7 No such file or directory (os error 2)\n  \n  ! This diagnostic was derived from an internal Biome error. Potential bug, please report it if necessary.\n  \n\nlint \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n  \u00d7 No files were processed in the specified paths.\n  \n  i Check your biome.json or biome.jsonc to ensure the paths are not ignored by the configuration.\n  \n  i These paths were provided but ignored:\n  \n  - srcc\n  \n\n"
+  }
+ },
+ {
+  "tool": "prettier",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "prettier --check src",
+   "output": "Checking formatting...\n[warn] src/a.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SILENT",
+   "command": "prettier --check src",
+   "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "prettier --check srcc",
+   "output": "Checking formatting...\nAll matched files use Prettier code style!\n[error] No files matching the pattern were found: \"srcc\".\n"
+  }
+ },
+ {
+  "tool": "tsc",
+  "judged": true,
+  "bad": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "tsc -p .",
+   "output": "src/a.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\n"
+  },
+  "empty": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "tsc -p .",
+   "output": "error TS18003: No inputs were found in config file './tsconfig.json'. Specified 'include' paths were '[\"src\"]' and 'exclude' paths were '[]'.\n"
+  },
+  "gone": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "tsc -p .",
+   "output": "error TS18003: No inputs were found in config file './tsconfig.json'. Specified 'include' paths were '[\"srcc\"]' and 'exclude' paths were '[]'.\n"
+  }
+ },
+ {
+  "tool": "stylelint",
+  "judged": true,
+  "bad": {
+   "exit": 2,
+   "verdict": "FAILS",
+   "command": "stylelint src/**/*.css",
+   "output": "\nsrc/a.css\n  1:3  \u2716  Empty block  block-no-empty\n\n\u2716 1 problem (1 error, 0 warnings)\n\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "stylelint src/**/*.css",
+   "output": "NoFilesFoundError: No files matching the pattern \"src/**/*.css\" were found.\n    at standalone (file://node_modules/stylelint/lib/standalone.mjs:347:43)\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "stylelint srcc/**/*.css",
+   "output": "NoFilesFoundError: No files matching the pattern \"srcc/**/*.css\" were found.\n    at standalone (file://node_modules/stylelint/lib/standalone.mjs:347:43)\n"
+  }
+ },
+ {
+  "tool": "htmlhint",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "htmlhint src/**/*.html",
+   "output": "\n   ./src/a.html\n\u001b[37m      L1 |\u001b[90m<p>\u001b[39m\n\u001b[37m          ^ \u001b[31mDoctype must be declared before any non-comment content. (doctype-first)\u001b[39m\n\u001b[37m      L2 |\u001b[90m\u001b[39m\n\u001b[37m          ^ \u001b[31mTag must be paired, missing: [ </p> ], open tag match failed [ <p> ] on line 1. (tag-pair)\u001b[39m\n\nScanned 1 files, found 2 errors in 1 files (15 ms)\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "htmlhint src/**/*.html",
+   "output": "\nScanned 0 files, no errors found (10 ms).\n"
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "htmlhint srcc/**/*.html",
+   "output": "\nScanned 0 files, no errors found (8 ms).\n"
+  }
+ },
+ {
+  "tool": "markdownlint-cli",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "markdownlint src/**/*.md",
+   "output": "src/a.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \"# a\"]\nsrc/a.md:2 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Above] [Context: \"# b\"]\nsrc/a.md:2 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \"b\"]\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "markdownlint src/**/*.md",
+   "output": "No matching files found\n"
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "markdownlint srcc/**/*.md",
+   "output": "No matching files found\n"
+  }
+ },
+ {
+  "tool": "markdownlint-cli2",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "markdownlint-cli2 src/**/*.md",
+   "output": "markdownlint-cli2 v0.25.0 (markdownlint v0.42.2)\nFinding: src/**/*.md\nLinting: 1 file\nSummary: 3 issues in 1 file\nsrc/a.md:1 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Below] [Context: \"# a\"]\nsrc/a.md:2 error MD022/blanks-around-headings Headings should be surrounded by blank lines [Expected: 1; Actual: 0; Above] [Context: \"# b\"]\nsrc/a.md:2 error MD025/single-title/single-h1 Multiple top-level headings in the same document [Context: \"b\"]\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "markdownlint-cli2 src/**/*.md",
+   "output": "markdownlint-cli2 v0.25.0 (markdownlint v0.42.2)\nFinding: src/**/*.md\nLinting: 0 files\nSummary: 0 issues in 0 files\n"
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "markdownlint-cli2 srcc/**/*.md",
+   "output": "markdownlint-cli2 v0.25.0 (markdownlint v0.42.2)\nFinding: srcc/**/*.md\nLinting: 0 files\nSummary: 0 issues in 0 files\n"
+  }
+ },
+ {
+  "tool": "cspell",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "cspell src/**",
+   "output": "src/a.txt:1:1 - Unknown word (recieve) fix: (receive)\n1/1 src/a.txt 2208.12ms X\nCSpell: Files checked: 1, Issues found: 1 in 1 file.\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "cspell src/**",
+   "output": "CSpell: Files checked: 0, Issues found: 0 in 0 files.\nNo files found to check.\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "cspell srcc/**",
+   "output": "CSpell: Files checked: 0, Issues found: 0 in 0 files.\nNo files found to check.\n"
+  }
+ },
+ {
+  "tool": "jest",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "jest src",
+   "output": "FAIL src/a.test.js\n  \u25cf x\n\n    thrown: 1\n\n      at _getError (../..node_modules/jest-circus/build/jestAdapterInit.js:1985:12)\n          at Array.map (<anonymous>)\n\n    Cause:\n        thrown: 1\n\n        > 1 | test('x',()=>{throw 1})\n            | ^\n          2 |\n\n          at Object.test (src/a.test.js:1:1)\n\nTest Suites: 1 failed, 1 total\nTests:       1 failed, 1 total\nSnapshots:   0 total\nTime:        0.864 s\nRan all test suites matching src.\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "jest src",
+   "output": "No tests found, exiting with code 1\nRun with `--passWithNoTests` to exit with code 0\nIn .\n  1 file checked.\n  testMatch: **/__tests__/**/*.?([mc])[jt]s?(x), **/?(*.)+(spec|test).?([mc])[jt]s?(x) - 0 matches\n  testPathIgnorePatterns: /node_modules/ - 1 match\n  testRegex:  - 0 matches\nPattern: src - 0 matches\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "jest srcc",
+   "output": "No tests found, exiting with code 1\nRun with `--passWithNoTests` to exit with code 0\nIn .\n  1 file checked.\n  testMatch: **/__tests__/**/*.?([mc])[jt]s?(x), **/?(*.)+(spec|test).?([mc])[jt]s?(x) - 0 matches\n  testPathIgnorePatterns: /node_modules/ - 1 match\n  testRegex:  - 0 matches\nPattern: srcc - 0 matches\n"
+  }
+ },
+ {
+  "tool": "mocha",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "mocha src",
+   "output": "\n\n  1) x\n\n  0 passing (4ms)\n  1 failing\n\n  1) x:\n     Error: x\n      at Context.<anonymous> (src/a.js:1:19)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "mocha src",
+   "output": "Error: No test files found\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "mocha srcc",
+   "output": "Error: No test files found: \"srcc\"\n"
+  }
+ },
+ {
+  "tool": "ava",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "ava src/**/*.test.js",
+   "output": "\n  \u2718 [fail]: x Test failed via `t.fail()`\n  \u2500\n\n  x\n\n  src/a.test.js:1\n\n   1: import t from 'ava';t('x',a=>a.fail())\n   2:                                       \n\n  Test failed via `t.fail()`\n\n  \u203a file://src/a.test.js:1:32\n  \u203a async Promise.all (index 0)\n\n  \u2500\n\n  1 test failed\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "ava src/**/*.test.js",
+   "output": "\n  \u2718 Couldn\u2019t find any files to test\n\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "ava srcc/**/*.test.js",
+   "output": "\n  \u2718 Couldn\u2019t find any files to test\n\n"
+  }
+ },
+ {
+  "tool": "vitest",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "vitest run src",
+   "output": "\n RUN  v5.1.2 .\n\n \u276f src/a.test.js (1 test | 1 failed) 15ms\n   \u00d7 x 12ms\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  03:48:37\n   Duration  456ms (transform 44%, import 27%, tests 21%, worker 8%)\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  src/a.test.js > x\nError: x\n \u276f src/a.test.js:1:95\n\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\n\n"
+  },
+  "empty": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "vitest run src",
+   "output": "\n RUN  v5.1.2 .\n\nNo test files found, exiting with code 1\n\nfilter: src\ninclude: **/*.{test,spec}.?(c|m)[jt]s?(x)\nexclude:  **/node_modules/**, **/.git/**\n\n"
+  },
+  "gone": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "vitest run srcc",
+   "output": "\n RUN  v5.1.2 .\n\nNo test files found, exiting with code 1\n\nfilter: srcc\ninclude: **/*.{test,spec}.?(c|m)[jt]s?(x)\nexclude:  **/node_modules/**, **/.git/**\n\n"
+  }
+ },
+ {
+  "tool": "node --test",
+  "judged": true,
+  "bad": {
+   "exit": 1,
+   "verdict": "FAILS",
+   "command": "node --test src/**/*.test.js",
+   "output": "TAP version 13\n# Subtest: x\nnot ok 1 - x\n  ---\n  duration_ms: 1.030663\n  type: 'test'\n  location: './src/a.test.js:1:30'\n  failureType: 'testCodeFailure'\n  error: 'x'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    TestContext.<anonymous> (./src/a.test.js:1:47)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 105.757155\n"
+  },
+  "empty": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "node --test src/**/*.test.js",
+   "output": "TAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 22.300027\n"
+  },
+  "gone": {
+   "exit": 0,
+   "verdict": "PASSES, SAYS",
+   "command": "node --test srcc/**/*.test.js",
+   "output": "TAP version 13\n1..0\n# tests 0\n# suites 0\n# pass 0\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 10.513456\n"
+  }
+ }
+]

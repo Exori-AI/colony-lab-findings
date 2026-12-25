@@ -36,7 +36,7 @@ T = [
  ('codespell', {}, 'a.txt', 'recieve\n', ['codespell', 'D']),
  ('djlint', {}, 'a.html', '<img src="x">\n', M + ['djlint', 'D', '--lint']),
  ('sqlfluff', {}, 'a.sql', 'SELECT a  from b\n', M + ['sqlfluff', 'lint', '--dialect', 'ansi', 'D']),
- ('shellcheck', {}, 'a.sh', '#!/bin/sh\necho $1\n', ['shellcheck', 'D/*.sh']),
+ ('shellcheck', {}, 'a.sh', '#!/bin/sh\necho $1\n', ['sh', '-c', 'shellcheck D/*.sh']),
  ('eslint', {'eslint.config.js': ESL}, 'a.js', 'foo()\n', ['eslint', 'D']),
  ('standard', {}, 'a.js', 'foo();\n', ['standard', 'D/**/*.js']),
  ('jshint', {}, 'a.js', 'var a = \n', ['jshint', 'D']),
@@ -51,7 +51,7 @@ T = [
  ('cspell', {}, 'a.txt', 'recieve\n', ['cspell', 'D/**']),
  ('jest', {'package.json': '{}'}, 'a.test.js', "test('x',()=>{throw 1})\n", ['jest', 'D']),
  ('mocha', {'package.json': '{}'}, 'a.js', "it('x',()=>{throw new Error('x')})\n", ['mocha', 'D']),
- ('ava', {'package.json': '{}'}, 'a.test.js', "const t=require('ava');t('x',a=>a.fail())\n", ['ava', 'D/**/*.test.js']),
+ ('ava', {'package.json': '{"type":"module"}'}, 'a.test.js', "import t from 'ava';t('x',a=>a.fail())\n", ['ava', 'D/**/*.test.js']),
  ('vitest', {'package.json': '{}'}, 'a.test.js', "import {test} from 'vitest';test('x',()=>{throw new Error('x')})\n", ['vitest', 'run', 'D']),
  ('node --test', {}, 'a.test.js', TEST, ['node', '--test', 'D/**/*.test.js']),
 ]
@@ -65,7 +65,7 @@ def run(t, case):
         for f, s in extra.items(): open(f'{d}/{f}', 'w').write(s.replace('"D"', f'"{D}"'))
         if name in ('jest', 'mocha', 'ava', 'vitest'): os.symlink(os.path.dirname(JS), d + '/node_modules')
         if case == 'bad': open(f'{d}/src/{bad}', 'w').write(text)
-        c = [re.sub(r'^D(?=/|$)', D, a) for a in cmd]
+        c = [re.sub(r'(?:^|(?<=shellcheck ))D(?=/|$)', D, a) for a in cmd]
         env = {**os.environ, 'PYTHONPATH': PY, 'PATH': f'{PY}/bin:{JS}:' + os.environ['PATH'], 'NO_COLOR': '1', 'CI': '1', 'PYTHONDONTWRITEBYTECODE': '1'}
         p = subprocess.run(c, cwd=d, env=env, capture_output=True, text=True, timeout=90, stdin=subprocess.DEVNULL)
         return p.returncode, (p.stdout + p.stderr).replace(d, '.')[:3000], ' '.join(c).replace(sys.executable, 'python3')

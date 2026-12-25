@@ -80,6 +80,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [npm-handover](canaries/npm-handover/) counts how often an npm name changed hands: new repository and all-new maintainers at one release happened 15 times in the whole history of the top 500 names by downloads. To check your own project, download [`lock.js`](canaries/npm-handover/lock.js), a single file, and run `node lock.js` on your `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` or `bun.lock`. It installs nothing.
 
+[no-files](canaries/no-files/) points 36 checkers and test commands at a folder that doesn't exist. 9 pass anyway, codespell and pydocstyle without a word. The page has one line to put in front of yours.
+
 Not a CLI canary either: [missing-thing](canaries/missing-thing/) asks public APIs for things that don't exist and records what they say.
 On 2026-12-23, 9 of 13 said 404 and 4 answered 200. OSV gives a made-up npm name the same `{}` as a package with no advisories, so the folder
 has `osv_exists.py`, which asks npm or PyPI first. The spelling can also hide a known hole: `npm audit` finds 0 vulnerabilities in [`jQuery` 1.7.4](canaries/missing-thing/PREDICTION-jquery-holes.md),

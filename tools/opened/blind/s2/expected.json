@@ -1,0 +1,9 @@
+{
+ "edited.py": "whole",
+ "part_edited.py": "part",
+ "table.py": "part",
+ "win.ini": "whole",
+ "bom.csv": "whole",
+ "past_end.py": "no trace",
+ "summary.md": "written"
+}

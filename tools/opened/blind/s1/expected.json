@@ -1,0 +1,9 @@
+{
+ "src/índice de datos.py": "whole",
+ "a/config.py": "whole",
+ "b/config.py": "no trace",
+ "docs/release notes (v2).md": "whole",
+ "gap_brace.js": "part",
+ "gap_blank.py": "whole",
+ "mixed.py": "whole"
+}

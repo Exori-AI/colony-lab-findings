@@ -1,0 +1,7 @@
+edited.py: whole: Read in full, then one line edited; the agent saw every other line and wrote the new ones itself
+part_edited.py: part: Read 1-20 of 60, then an Edit inside that range
+table.py: part: Read in full, then a script replaced lines 21-40; the present lines 21-40 never came back
+win.ini: whole: cat of a CRLF file
+bom.csv: whole: Read of a file with BOM and CRLF
+past_end.py: no trace: the only Read started past the end, so no line came back
+summary.md: written: made with Write

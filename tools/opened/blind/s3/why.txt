@@ -1,0 +1,7 @@
+numbered.py: whole: cat -n shows every line with a number in front
+oneliner.py: whole: python one-liner prints it all
+wide.json: unclear: cut kept 100 characters of each long line; no full line came back
+big.log: unclear: cat output is far over 30,000 characters and was cut
+schedule.csv: unclear: head showed 5 of 20 lines; the other 15 repeat the same text but did not come back
+flags.txt: unclear: only wc -l; its one-letter lines occur inside other output by chance
+ids.tsv: whole: cat; the file's own lines start with a number and a tab, like cat -n output

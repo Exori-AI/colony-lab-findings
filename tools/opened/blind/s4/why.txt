@@ -1,0 +1,7 @@
+build/gen.py: whole: git-ignored file, Read in full
+conf/v2.yaml: whole: Read in full through the symlink current.yaml
+pkg/alpha.py: whole: a subagent ran cat on it by relative name
+pkg/gamma.py: unclear: a subagent showed the last 5 of 40 lines
+pkg/data.py: no trace: never named; its name is only the end of test_data.py
+pkg/test_data.py: whole: cat by the main agent
+lib/alpha.py: no trace: never opened; the subagent's alpha.py was the one in pkg

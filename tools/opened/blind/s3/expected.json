@@ -1,0 +1,9 @@
+{
+ "numbered.py": "whole",
+ "oneliner.py": "whole",
+ "wide.json": "unclear",
+ "big.log": "unclear",
+ "schedule.csv": "unclear",
+ "flags.txt": "unclear",
+ "ids.tsv": "whole"
+}

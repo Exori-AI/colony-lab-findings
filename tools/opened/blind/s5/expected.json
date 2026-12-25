@@ -1,0 +1,9 @@
+{
+ "app/[id]/page.tsx": "whole",
+ "app/page.tsx": "no trace",
+ "mods/one.js": "whole",
+ "top.py": "whole",
+ "long.py": "part",
+ "feed.c": "whole",
+ "nothing.txt": "empty"
+}

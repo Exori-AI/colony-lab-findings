@@ -1,0 +1,7 @@
+app/[id]/page.tsx: whole: cat of a path with brackets
+app/page.tsx: no trace: never opened; only the page.tsx under [id] was named
+mods/one.js: whole: cat mods/*.js returned all of it, though the name is not in the command
+top.py: whole: Read in full through a path with .. in it
+long.py: part: one plain Read returns 2000 of 2500 lines
+feed.c: whole: Read in full; form feeds inside must not count as line ends
+nothing.txt: empty: zero bytes

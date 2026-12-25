@@ -1,0 +1,7 @@
+src/índice de datos.py: whole: Read in full; name has spaces and a decomposed accent
+a/config.py: whole: cd into a, then cat config.py
+b/config.py: no trace: never opened or named; the command named only a's config.py
+docs/release notes (v2).md: whole: cat with a quoted path holding spaces and parentheses
+gap_brace.js: part: line 45, a lone }, was skipped between two Reads; other } lines were shown
+gap_blank.py: whole: only blank lines 31-33 were skipped between the two Reads
+mixed.py: whole: head 1-40 plus sed 41-80 cover all lines

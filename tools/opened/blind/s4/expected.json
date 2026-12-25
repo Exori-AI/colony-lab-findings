@@ -1,0 +1,9 @@
+{
+ "build/gen.py": "whole",
+ "conf/v2.yaml": "whole",
+ "pkg/alpha.py": "whole",
+ "pkg/gamma.py": "unclear",
+ "pkg/data.py": "no trace",
+ "pkg/test_data.py": "whole",
+ "lib/alpha.py": "no trace"
+}

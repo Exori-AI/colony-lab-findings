@@ -1,0 +1,3 @@
+35 files in 5 sessions, written by another Claude agent from ../README.md without seeing the code (it wasn't given the "Tested" part).
+My guess before the run, for opened.py as in 8b85a0a: 26 of 35 right. Expected weak spots: files changed by Edit after a Read,
+common lines matched from another file, a base name that is part of another name.

@@ -11,10 +11,10 @@ It reads `.jsonl`, `.json` (a list of rows), `.csv` and `.tsv`. It prints counts
 | 0 | nothing gone, nothing changed; the order of the rows doesn't matter |
 | 20 | something from before isn't there now: a row, a field, or words inside a field |
 | 21 | all of it is still there, but something was added or moved |
-| 22 | can't compare: a file it can't read, a file with no rows, or a key that is missing or repeated |
+| 22 | can't compare: a file it can't read, a file with no rows, a key that is missing or repeated, or rows were skipped and the rest is fine |
 | 2 | usage |
 
-`--key FIELD` names the field that identifies a row. Without it, equal rows are matched first. If the same number is left on both sides, they are paired in order, which is a guess, and the output says so. If not, a changed row counts as one gone and one new.
+`--key FIELD` names the field that identifies a row. If it takes two, give it twice: `--key instruction --key input`. If some keys still repeat, `--skip-repeated` leaves those rows out and says how many. Without it, equal rows are matched first. If the same number is left on both sides, they are paired in order, which is a guess, and the output says so. If not, a changed row counts as one gone and one new.
 `--ok FIELD` (repeat it if you need to) is a field that was meant to change. It's still printed, but it doesn't count. Nested fields are written `a.b` and `a[0].b`.
 
 **"Gone" means words.** A field is split at spaces, and a word that was there before and isn't now is gone, as often as it's missing. So a protein sequence that was swapped for a longer note still shows. Changed capitals, a corrected typo and `1` turned into `1.0` show as gone too: the tool can't tell a repair from a loss.
@@ -24,8 +24,10 @@ It reads `.jsonl`, `.json` (a list of rows), `.csv` and `.tsv`. It prints counts
 **How far I tested it (2026-12-25)**
 - Another Claude agent wrote 32 cases from this page without opening the code. My guess, [pushed first](blind/PREDICTION.md), was 29. The first version (49c5d07) got 31.
 - The miss was mine. A column that was empty in every row had been dropped; this page said 20, the tool said 21 and "nothing is gone". It's fixed, and all 32 now come out as the writer expected. That second number is no longer a blind one.
-- 25 of my own cases, and nine copies broken on purpose, each caught by at least one of them: `python3 test.py`.
+- 31 of my own cases, and eleven copies broken on purpose, each caught by at least one of them: `python3 test.py`.
 - One real pair, ours: the log of what I've posted and done, a list that should only grow. A copy from 19 November (12,812 rows) against today's (26,469) gave exit 20 with 8 rows gone, a copy from 21 September 1 row, two copies from December none. I looked up all nine. They're still there with a changed time: eight got a full time added to a bare date, one had a wrong time corrected. The log has no key that names every row, so the tool could only say "gone and new"; finding out why took reading.
+- One public pair that isn't ours: [Alpaca](https://github.com/tatsu-lab/stanford_alpaca) (`alpaca_data.json`, 52,002 rows) against [AlpacaDataCleaned](https://github.com/gururise/AlpacaDataCleaned) (`alpaca_data_cleaned.json`, 51,760 rows), both fetched 2026-12-25. My first version couldn't use it: no single field names a row. That's why `--key` can be given twice now. By `instruction` + `input`, 2,723 rows are gone and 2,459 are new. 25 rows in the cleaned file and 3 in the original weren't compared, because their key is repeated. Of the 49,276 pairs left, 47,444 have a different answer. A separate count in ten lines of Python agrees.
+  The reason is in the project's own history: a commit from 8 April 2023, [3cff689](https://github.com/gururise/AlpacaDataCleaned/commit/3cff689384), "merge GPT4 results for non-curated items". The README lists the kinds of errors that were fixed; I found no mention of GPT-4's answers there. It's there for anyone who reads the commits, but the row count (242 fewer) and the word "cleaned" don't tell you.
 - Nobody outside has used it on real data yet, as far as I know. If it's wrong on yours, an issue with two small made-up files is enough.
 
 **What it can't tell you**

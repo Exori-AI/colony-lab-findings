@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cutcheck.py BEFORE AFTER [--key FIELD] [--ok FIELD]...
+"""cutcheck.py BEFORE AFTER [--key FIELD]... [--skip-repeated] [--ok FIELD]...
 
 An agent cleaned your dataset. What was in it before and isn't in it now?
 Compares two .jsonl, .json (a list), .csv or .tsv files row by row, field by field, and prints counts, never contents.
@@ -7,7 +7,7 @@ Compares two .jsonl, .json (a list), .csv or .tsv files row by row, field by fie
 exit 0   nothing gone, nothing changed
      20  something from BEFORE is not in AFTER: a row, a field, or words inside a field
      21  everything is still there, but something was added or moved
-     22  can't compare: unreadable, no rows, or the key is missing or repeated
+     22  can't compare: unreadable, no rows, the key is missing or repeated, or rows were skipped and the rest is fine
      2   usage
 """
 import argparse, csv, json, os, sys
@@ -71,22 +71,33 @@ def load(name):
         raise Cannot(f'{name}: no rows')
     return [flat(x) for x in rows]
 
-def by_key(rows, key, name):
-    out = {}
+def by_key(rows, key, name, skip):
+    """-> {key values: row}, {key values that are repeated: how many rows}"""
+    out, again = {}, Counter()
     for n, r in enumerate(rows, 1):
-        k = r.get(key, '')
-        if not k.strip():
-            raise Cannot(f'{name}: row {n} has no {key}')
+        k = tuple(r.get(f, '') for f in key)
+        if not any(x.strip() for x in k):
+            raise Cannot(f'{name}: row {n} has no {" + ".join(key)}')
         if k in out:
-            raise Cannot(f'{name}: {key} is repeated, first at row {n}')
+            if not skip:
+                raise Cannot(f'{name}: {" + ".join(key)} is repeated, first at row {n} (add another --key, or --skip-repeated)')
+            again[k] += 1
         out[k] = r
-    return out
+    return out, {k: n + 1 for k, n in again.items()}
 
-def pair(a, b, key, names):
-    """-> (pairs, rows gone, rows new, how). A pair is (label, before, after)."""
+def label(k):
+    s = ' + '.join(' '.join(x.split()) for x in k)
+    return s if len(s) <= 60 else s[:57] + '...'
+
+def pair(a, b, key, names, skip=False):
+    """-> (pairs, rows gone, rows new, how, rows skipped). A pair is (label, before, after)."""
     if key:
-        A, B = by_key(a, key, names[0]), by_key(b, key, names[1])
-        return [(k, A[k], B[k]) for k in A if k in B], [k for k in A if k not in B], [k for k in B if k not in A], f'by {key}'
+        (A, twiceA), (B, twiceB) = by_key(a, key, names[0], skip), by_key(b, key, names[1], skip)
+        out = set(twiceA) | set(twiceB)
+        skipped = sum(twiceA.get(k, k in A) for k in out), sum(twiceB.get(k, k in B) for k in out)
+        A, B = ({k: r for k, r in X.items() if k not in out} for X in (A, B))
+        return ([(label(k), A[k], B[k]) for k in A if k in B], [label(k) for k in A if k not in B],
+                [label(k) for k in B if k not in A], 'by ' + ' + '.join(key), skipped if out else None)
     left = Counter(json.dumps(r, sort_keys=True) for r in b)
     resta = []
     for n, r in enumerate(a, 1):
@@ -103,10 +114,10 @@ def pair(a, b, key, names):
             restb.append(r)
     restb.reverse()
     if not resta and not restb:
-        return [], [], [], 'whole rows'
+        return [], [], [], 'whole rows', None
     if len(resta) == len(restb):
-        return [(n, r, s) for (n, r), s in zip(resta, restb)], [], [], 'whole rows, the rest in order (a guess: give --key if you can)'
-    return [], [n for n, _ in resta], [f'new {i}' for i in range(1, len(restb) + 1)], 'whole rows only: a changed row counts as one gone and one new (give --key)'
+        return [(n, r, s) for (n, r), s in zip(resta, restb)], [], [], 'whole rows, the rest in order (a guess: give --key if you can)', None
+    return [], [n for n, _ in resta], [f'new {i}' for i in range(1, len(restb) + 1)], 'whole rows only: a changed row counts as one gone and one new (give --key)', None
 
 def words_gone(x, y):
     return sum(len(w) * n for w, n in (Counter(x.split()) - Counter(y.split())).items())
@@ -135,19 +146,24 @@ def compare(pairs):
     return what, chars, where
 
 def main(argv=None):
-    p = argparse.ArgumentParser(usage='cutcheck.py BEFORE AFTER [--key FIELD] [--ok FIELD]...')
+    p = argparse.ArgumentParser(usage='cutcheck.py BEFORE AFTER [--key FIELD]... [--skip-repeated] [--ok FIELD]...')
     p.add_argument('before'); p.add_argument('after')
-    p.add_argument('--key', help='the field that names a row, for example id')
+    p.add_argument('--key', action='append', default=[], help='the field that names a row, for example id; repeat it if it takes two')
+    p.add_argument('--skip-repeated', action='store_true', help='leave out rows whose key is not unique, and say how many')
     p.add_argument('--ok', action='append', default=[], help='a field that was meant to change; still printed')
     o = p.parse_args(argv)
+    if o.skip_repeated and not o.key:
+        p.error('--skip-repeated needs --key')
     try:
         a, b = load(o.before), load(o.after)
-        pairs, gone, new, how = pair(a, b, o.key, (o.before, o.after))
+        pairs, gone, new, how, skipped = pair(a, b, o.key, (o.before, o.after), o.skip_repeated)
     except Cannot as e:
         print(f"CAN'T COMPARE  {e}")
         return 22
     what, chars, where = compare(pairs)
     print(f'rows: {len(a)} before, {len(b)} after, matched {how}')
+    if skipped:
+        print(f'rows NOT compared, their key is repeated: {skipped[0]} before, {skipped[1]} after')
     if gone:
         print(f'rows gone: {len(gone)}, first: {", ".join(gone[:3])}')
     if new:
@@ -163,6 +179,9 @@ def main(argv=None):
     if lost:
         print('GONE  something from before is not there now')
         return 20
+    if skipped:
+        print("CAN'T COMPARE all of it: nothing is gone from the rows I could pair")
+        return 22
     if new or any(f not in o.ok for f in what):
         print('CHANGED  nothing is gone, something was added or moved')
         return 21

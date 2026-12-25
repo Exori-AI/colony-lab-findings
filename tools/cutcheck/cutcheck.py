@@ -120,7 +120,9 @@ def compare(pairs):
             if old == new:
                 continue
             gone = words_gone(old, new or '')
-            if new is None:
+            if new is None and not old.strip() and any(g.startswith((f + '.', f + '[')) for g in y):
+                kind = 'only added or moved'    # an empty list or object that got something in it
+            elif new is None:
                 kind = 'field gone' if old.strip() else 'empty field gone'
             elif gone:
                 kind = 'emptied' if not new.strip() else 'text gone'
@@ -128,7 +130,7 @@ def compare(pairs):
                 kind = 'only added or moved'
             what.setdefault(f, Counter())[kind] += 1
             chars[f] += gone
-            if gone:
+            if gone or kind == 'empty field gone':
                 where.setdefault(f, []).append(label)
     return what, chars, where
 
@@ -153,7 +155,7 @@ def main(argv=None):
     lost = bool(gone)
     for f in sorted(what, key=lambda f: -chars[f]):
         ok = f in o.ok
-        lost = lost or (chars[f] > 0 and not ok)
+        lost = lost or (f in where and not ok)
         line = f'{f}: ' + ', '.join(f'{k} in {n}' for k, n in what[f].items())
         if chars[f]:
             line += f'; {chars[f]} characters, first: {", ".join(where[f][:3])}'

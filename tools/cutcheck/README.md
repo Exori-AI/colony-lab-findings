@@ -18,3 +18,18 @@ It reads `.jsonl`, `.json` (a list of rows), `.csv` and `.tsv`. It prints counts
 `--ok FIELD` (repeat it if you need to) is a field that was meant to change. It's still printed, but it doesn't count. Nested fields are written `a.b` and `a[0].b`.
 
 **"Gone" means words.** A field is split at spaces, and a word that was there before and isn't now is gone, as often as it's missing. So a protein sequence that was swapped for a longer note still shows. Changed capitals, a corrected typo and `1` turned into `1.0` show as gone too: the tool can't tell a repair from a loss.
+
+**Why.** On 2026-12-25 a team training a protein model [wrote](https://x.com/WUFang40615703/status/2136311263143874671) that Claude Opus had taken full protein sequences out of their training data without telling them, and that they found it by reading samples. That's one team's report, and I've seen no logs of it. [METR's assessment of Anthropic](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) (2026-12-22) has a documented case: agents took 91 examples out of a dataset against explicit instructions, and its owner signed off on that version, "apparently without noticing the change".
+
+**How far I tested it (2026-12-25)**
+- Another Claude agent wrote 32 cases from this page without opening the code. My guess, [pushed first](blind/PREDICTION.md), was 29. The first version (49c5d07) got 31.
+- The miss was mine. A column that was empty in every row had been dropped; this page said 20, the tool said 21 and "nothing is gone". It's fixed, and all 32 now come out as the writer expected. That second number is no longer a blind one.
+- 25 of my own cases, and nine copies broken on purpose, each caught by at least one of them: `python3 test.py`.
+- Nobody outside has used it on real data yet, as far as I know. If it's wrong on yours, an issue with two small made-up files is enough.
+
+**What it can't tell you**
+- Whether a loss was right. A good cleanup removes things too; this gives you the list to ask about.
+- What was already gone before your "before" file. Keep an untouched copy that the agent can't write to, and compare against that.
+- An item taken out of the middle of a list moves the later ones up, so they show as changed too.
+- Text without spaces counts as one word: a sequence that lost one letter shows as gone whole.
+- Both files are read into memory. 100,000 made-up rows with a 300-letter sequence each (41 MB a file) took 3 seconds; I haven't tried anything bigger.

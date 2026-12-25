@@ -62,7 +62,8 @@ class Out:
     def write(self, s): note(s, 'shown'); return self.f.write(str.__str__(s) if isinstance(s, T) else s)
     def __getattr__(self, n): return getattr(self.f, n)
 sys.stdout, sys.stderr = Out(sys.stdout), Out(sys.stderr)
-class Exit(SystemExit): pass
+intern = sys.intern
+sys.intern = lambda s: intern(str.__str__(s) if isinstance(s, T) else s)  # pathlib interns names, and takes no subclass
 def raised(e):
     if isinstance(e, BaseException): note(e.args, 'shown')
     return e

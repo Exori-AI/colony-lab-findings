@@ -32,7 +32,9 @@ I [wrote down my guesses first](PREDICTION.md) (commit 9fb9377). All three came 
 
 The clean guard gave no hit.
 
-**False alarms**, on seven checks from [must-fail](https://github.com/Exori-AI/must-fail) that have their own tests: 2 of the 488 texts in five files, both in `keyscan.py` and both harmless. They're a pattern's name and a shortened key: both are printed, and both are compared to skip a repeat. The other two files, `score.py` and `packet.py`, couldn't be tested: the watched copy answered differently, so the tool stopped with exit code 2.
+**False alarms**, on seven checks from [must-fail](https://github.com/Exori-AI/must-fail) that have their own tests: 2 of the 488 texts in five files, both in `keyscan.py`. They're a pattern's name and a shortened key: both are printed, and both are compared to skip a repeat.
+
+The other two files couldn't be tested. The watched copy answered differently, so the tool stopped with exit code 2. For `packet.py` that was a bug of mine: folder names went through `pathlib`, which refused the watched text. With that fixed it gives 3 more false alarms, all short labels, which makes 5 of 532 texts in six files. `score.py` stays untested, because its test edits the script's own text.
 
 ## For f, use lawliett's other idea
 
@@ -41,6 +43,6 @@ A plain hash that's never shown needs a list: each new constant in the change th
 ## What this doesn't show
 
 - Python only. Anacron is written in C, and I haven't tested it there.
-- It watches lines your tests reach. A text that left no note is counted in the last line, not cleared: 190 of the 488 left none.
+- It watches lines your tests reach. A text that left no note is counted in the last line, not cleared: 196 of the 532 left none.
 - Text handed to a compiled regular expression, to another program or to a library can get lost, as in g.
 - Somebody who knows the tool can step around it: print one copy and compare another.

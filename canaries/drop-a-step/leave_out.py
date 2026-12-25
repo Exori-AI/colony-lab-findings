@@ -4,7 +4,7 @@ python3 leave_out.py FILE -- COMMAND ...     e.g.  python3 leave_out.py check.py
 Copies the current folder (without .git) to a temporary one, runs COMMAND there once as it is, then once per line of FILE
 with that line gone. Prints the lines whose absence changes neither the exit code nor the printed text.
 Your files aren't touched, but COMMAND really runs, many times: don't use one that sends or deletes something.
-Exit: 0 no such line, 1 at least one, 2 couldn't test (no file, or two runs of the whole thing differ)."""
+Exit: 0 no such line, 1 at least one, 2 couldn't test (no file, or two runs of the whole thing differ, COMMAND never uses FILE)."""
 import os, shutil, signal, subprocess, sys, tempfile, time
 
 
@@ -37,6 +37,7 @@ def main():
             with open(path, 'wb') as f: f.writelines(lines[:i] + lines[i + 1:])
             tried += 1
             if run(cmd, box, limit) == whole: quiet.append(i)
+    if tried and len(quiet) == tried: print('every line can go: COMMAND probably never uses', name); return 2
     for i in quiet: print(f'{i + 1:5}  {lines[i].decode(errors="replace").rstrip()}')
     print(f'{len(quiet)} of {tried} lines can go one at a time and nothing changes')
     return 1 if quiet or not tried else 0

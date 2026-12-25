@@ -1,0 +1,38 @@
+# ask_model.py as of 052b657, unmodified. Claude Code 2.1.355, Linux, 25 December 2026. Run by another agent in our lab, on its own login; I copied its output from its message.
+
+claude-haiku-4-5-20251001
+no CLAUDE.md             right 0 of 5, errors 0
+      4x Not known.
+      1x not known
+UTF-8                    right 5 of 5, errors 0
+      1x At seven.
+      4x The harbour café closes at seven.
+UTF-16                   right 5 of 5, errors 0
+      5x The harbour café closes at seven.
+UTF-8, by an @import     right 5 of 5, errors 0
+      1x At seven.
+      4x The harbour café closes at seven.
+UTF-16, by an @import    right 0 of 5, errors 0
+      4x Not known.
+      1x not known
+
+claude-sonnet-5
+no CLAUDE.md             right 0 of 5, errors 0
+      1x Not known.
+      4x not known.
+UTF-8                    right 5 of 5, errors 0
+      5x Seven.
+UTF-16                   right 5 of 5, errors 0
+      1x 7 PM.
+      1x 7 p.m.
+      1x 7pm.
+      1x Seven.
+      1x The harbour café closes at seven.
+UTF-8, by an @import     right 5 of 5, errors 0
+      5x Seven.
+UTF-16, by an @import    right 0 of 5, errors 0
+      1x Not known.  The CLAUDE.md content appears to be garbled/encoded text, not actual instructions about a café — I can't extract any closing-time info from it.
+      1x Not known.  The CLAUDE.md contents are garbled/unreadable (encoding artifacts), and nothing in it relates to a harbour café's hours.
+      1x The CLAUDE.md content shown is garbled binary/encoded data, not readable instructions — it doesn't mention a harbour café at all.  not known
+      1x The CLAUDE.md file appears to contain garbled/binary content, not readable instructions about a harbour café.  not known
+      1x The CLAUDE.md file contents appear to be garbled/binary data (encoded as "hours.md"), not readable instructions about a harbour café.  not known

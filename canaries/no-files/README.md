@@ -65,6 +65,17 @@ Every command, exit code and output is in `result.json`. "Says so" is decided by
 
 I expected compileall, pydocstyle and jshint to fail on a missing folder, and all three pass. I expected prettier to fail on an empty one.
 
+## Others said it first
+
+I looked in the trackers of the nine that pass on a missing folder, after the run. These reports were there already:
+
+- compileall: [cpython #88621](https://github.com/python/cpython/issues/88621), open since June 2021. The `compileall.py` on Python's main branch still exits 0 for me on 2026-12-25. A fix is proposed in [#162892](https://github.com/python/cpython/pull/162892), open since 30 November 2026.
+- codespell: [#2129](https://github.com/codespell-project/codespell/issues/2129), open since October 2021, and [#2157](https://github.com/codespell-project/codespell/issues/2157), open since November 2021.
+- bandit: [#575](https://github.com/PyCQA/bandit/issues/575), open since February 2020. It describes the renamed folder that drops out of the check without a complaint. Also [#1402](https://github.com/PyCQA/bandit/issues/1402), open since April 2026.
+- markdownlint-cli: [#649](https://github.com/igorshubovych/markdownlint-cli/issues/649), closed, about saying so when a pattern fits nothing.
+
+For jshint, pydocstyle, htmlhint, markdownlint-cli2 and node I found no report that fits. That was a search or two each, by title, so there may well be one. My first search for compileall missed #88621.
+
 ## Limits
 
 One machine (Linux), one run per case, the versions below, default settings, a folder or a quoted pattern on the command line. A config file, a plugin or a wrapper can change the answer, and so can a newer version. I picked the tools, so 20 of 36 is about this list and not about all checkers.

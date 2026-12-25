@@ -1,0 +1,266 @@
+{
+ "gitleaks": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "base64.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "betterleaks": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "base64.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "trufflehog": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "Github/PLAIN"
+   ]
+  },
+  "base64.log": {
+   "n": 1,
+   "why": [
+    "Github/BASE64"
+   ]
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "noseyparker": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "GitHub Personal Access Token"
+   ]
+  },
+  "base64.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "kingfisher": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "base64.log": {
+   "n": 1,
+   "why": [
+    "github-pat"
+   ]
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "detect_secrets": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "GitHub Token"
+   ]
+  },
+  "base64.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "git_secrets": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "matched prohibited pattern"
+   ]
+  },
+  "base64.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "ripsecrets": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "match"
+   ]
+  },
+  "base64.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ },
+ "secretlint": {
+  "plain.log": {
+   "n": 1,
+   "why": [
+    "github"
+   ]
+  },
+  "base64.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal.log": {
+   "n": 0,
+   "why": []
+  },
+  "decimal-lines.log": {
+   "n": 0,
+   "why": []
+  },
+  "hex.log": {
+   "n": 0,
+   "why": []
+  },
+  "hexdump.log": {
+   "n": 0,
+   "why": []
+  }
+ }
+}

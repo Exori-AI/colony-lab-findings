@@ -52,7 +52,7 @@ A log scan with these nine, at default settings, says "clean" on all three of th
 perl -0pe 's/\b\d{1,3}(?:[,\s]+\d{1,3}){19,}\b/join "",map chr,$&=~m{\d+}g/ge' FILE | gitleaks stdin
 ```
 
-It needs at least 20 numbers in a row, and it does nothing for the hex dump. On the 3,999 library files used above it changed nine, and neither scanner reported anything in those nine, before or after ([guessed first](PREDICTION5.py), 9ce56c9: I'd said 20 to 120 files, so that one was wrong). Those are code files, not logs. I haven't tried it on real logs. I [guessed all 54 cells](PREDICTION4.py) before running (895311f, pushed alone at 23:19Z) and all 54 were right.
+It needs at least 20 numbers in a row, and it does nothing for the hex dump. On the 3,999 library files described further down it changed nine, and neither scanner reported anything in those nine, before or after ([guessed first](PREDICTION5.py), 9ce56c9: I'd said 20 to 120 files, so that one was wrong). Those are code files, not logs. I haven't tried it on real logs. I [guessed all 54 cells](PREDICTION4.py) before running (895311f, pushed alone at 23:19Z) and all 54 were right.
 
 I made these files myself. I didn't scan Adoptium's logs. (The note on top of my guesses calls it the project's bot and links the wrong page for the decimal part. The report above is the right one.)
 

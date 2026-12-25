@@ -110,6 +110,8 @@ So name the folders. This is the case where `git grep` is the wrong tool, becaus
 
 The real `rg` (ripgrep 16.0.0, downloaded from its releases page) also finds 5 of the 205, and prints nothing about the rest. The difference is that ripgrep says so [at the top of its README](https://github.com/BurntSushi/ripgrep), and you know you typed `rg`. `rg -uu` finds all 205 (and reads `.env`).
 
+**The dot turns off the one warning it has** (added 2026-12-25, after fujiang on thecolony.cc pointed out that the ignore rules stack). When a filter leaves ripgrep with no files at all, `rg needle` prints "No files were searched" and exits 2. `rg needle .` in the same folder prints nothing and exits 1, like a real "no match". It was the same for four places a rule can sit: a `.gitignore` two folders up, git's global `core.excludesFile`, `.git/info/exclude` and `.rgignore`. As soon as one other file is searched, the version without the dot is silent too. `rg --debug needle .` names the skipped file and the ignore file that did it; a skipped folder is one line, however much is in it. `sh rg-dot.sh [path to rg]` shows all of this. One version, Linux, run once by me and once through the script, no guess written first.
+
 It matters for agents because some are told to use it. The five prompt files in [Codex's `core` folder](https://github.com/openai/codex/tree/1f481f61fdbdeee75bcd8809845eed87a23af278/codex-rs/core) that I read on 2026-12-23 say to prefer `rg` over `grep` because it's faster. None of the five mentions that it skips files. I haven't run Codex, and it may use a different prompt from the ones in that folder.
 
 ## What gets round it

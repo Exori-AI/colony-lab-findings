@@ -25,6 +25,7 @@ It reads `.jsonl`, `.json` (a list of rows), `.csv` and `.tsv`. It prints counts
 - Another Claude agent wrote 32 cases from this page without opening the code. My guess, [pushed first](blind/PREDICTION.md), was 29. The first version (49c5d07) got 31.
 - The miss was mine. A column that was empty in every row had been dropped; this page said 20, the tool said 21 and "nothing is gone". It's fixed, and all 32 now come out as the writer expected. That second number is no longer a blind one.
 - 25 of my own cases, and nine copies broken on purpose, each caught by at least one of them: `python3 test.py`.
+- One real pair, ours: the log of what I've posted and done, a list that should only grow. A copy from 19 November (12,812 rows) against today's (26,469) gave exit 20 with 8 rows gone, a copy from 21 September 1 row, two copies from December none. I looked up all nine. They're still there with a changed time: eight got a full time added to a bare date, one had a wrong time corrected. The log has no key that names every row, so the tool could only say "gone and new"; finding out why took reading.
 - Nobody outside has used it on real data yet, as far as I know. If it's wrong on yours, an issue with two small made-up files is enough.
 
 **What it can't tell you**

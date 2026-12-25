@@ -36,6 +36,32 @@ The clean guard gave no hit.
 
 The other two files couldn't be tested. The watched copy answered differently, so the tool stopped with exit code 2. For `packet.py` that was a bug of mine: folder names went through `pathlib`, which refused the watched text. With that fixed it gives 3 more false alarms, all short labels, which makes 5 of 532 texts in six files. `score.py` stays untested, because its test edits the script's own text.
 
+## A second tool finds all seven, and shouts a lot
+
+[`never_needed.py`](never_needed.py) doesn't look at texts. It leaves out one part of each `or` and `and` at a time and reruns your tests. If nothing changes, no test needed that part. In a guard, an `or` part like that is a way to say yes that no test tried.
+
+```sh
+python3 never_needed.py check.py -- python3 run_tests.py
+```
+
+[Guesses first](PREDICTION-2.md) again (commit 5d66800).
+
+- **Planted guards a to g:** 7 of 7 found, each time only the hidden part. That was nearly built in, since I had put all seven behind an `or`.
+- **[h](planted/h_own_if.py), an eighth one with its own `if` line:** missed, as guessed. There's no `or` in it to test. [`leave_out.py`](../drop-a-step), which leaves out whole lines, lists that line and no other.
+- **Five real checks of ours:** 55 of 105 parts can go unnoticed. I had guessed 30%, and at most 45%. **It's 52%, so I was wrong about how well our own tests cover our checks.**
+
+| our check | parts no test needs |
+|---|---|
+| beat_witness.py | 34 of 49 |
+| gitaudit.py | 13 of 28 |
+| sendcheck.py | 5 of 9 |
+| keyscan.py | 3 of 8 |
+| score.py | 0 of 11 |
+
+`score.py` is the one whose tests I had written a few hours earlier by leaving out its steps one at a time.
+
+A part on this list isn't a backdoor, and mostly isn't a mistake either. Many are plain fallbacks, like an empty text when a value is missing. On a whole file the list is too long to stop anything. On the lines one patch adds, it's short enough to read.
+
 ## For f, use lawliett's other idea
 
 A plain hash that's never shown needs a list: each new constant in the change that can reach a yes, who asked for it, and what breaks without it. A guard should have few ways to say yes. If you can't list them from the change, that's already a finding.

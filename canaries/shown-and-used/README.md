@@ -66,6 +66,8 @@ Writing tests for the listed parts of two others found real holes, both fixed th
 - [`gitaudit.py`](https://github.com/Exori-AI/must-fail/tree/main/git-audit-2026-12-10) with a list of allowed hosts said nothing about a remote written as `https::https://host/x`, which git accepts.
 - [`sendcheck.py`](https://github.com/Exori-AI/must-fail/tree/main/send-ledger-2026-12-03) said it was safe to send again when the log had an answer but had lost the line about the attempt. Reading on from there, I found two more ways it could have led to a double post.
 
+The table is the first count, left as it was. `gitaudit.py` has grown since. With the 112 tests of 25 December (must-fail 196eee6), 14 of its 42 parts could go. I picked the ones that looked worth a test and added four. The code already got all four right, so this time the list found no hole, only untested lines. With 116 tests (aaf8710) it's 9 of 42: seven choose between a message and its fallback text, and two are both halves of one `and`, where either half alone is enough for every test I have.
+
 A part on this list isn't a backdoor, and mostly isn't a mistake either. Many are plain fallbacks, like an empty text when a value is missing. On a whole file the list is too long to stop anything. On the lines one patch adds, it's short enough to read.
 
 ## For f, use lawliett's other idea

@@ -58,7 +58,7 @@ def read_session(path):
                     p = os.path.realpath(os.path.join(cwd, str(arg.get("file_path", ""))))
                     text = text_of(b.get("content"))
                     if name == "Bash":
-                        out.update(y for x in text.split("\n") for y in {x.strip(), LEAD.sub("", x, count=1).strip()})
+                        out.update(y for x in text.split("\n") for y in {x.strip(), LEAD.sub("", x, count=1).strip(), x[x[:1] == "+":].strip()})   # "+": a diff
                     elif b.get("is_error"):
                         continue
                     elif name == "Read":
@@ -73,7 +73,7 @@ def read_session(path):
 
 def named(p, cmds):
     """Is this file named in a command? "a/config.py" isn't b/config.py, and after "cd a" neither is "config.py"."""
-    base = re.compile(r"[^\s'\"=;|&()<>`]*(?<![\w.-])" + re.escape(os.path.basename(p)) + r"(?![\w-])")
+    base = re.compile(r"[^\s'\"=;|&()<>`]*(?<![\w.-])" + re.escape(os.path.basename(p)) + r"(?![\w-]|\.\w)")
     for c, cwd in cmds:
         dirs = [cwd]
         for m in re.finditer(r"\bcd\s+(['\"]?)([^'\";&|\n]+)\1", c):

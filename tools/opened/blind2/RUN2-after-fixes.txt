@@ -1,0 +1,40 @@
+s1  ok    src/one.py: expected whole, got whole
+s1  ok    src/two.py: expected no trace, got no trace
+s1  ok    conf/app.yaml: expected whole, got whole
+s1  ok    conf/steps.txt: expected whole, got whole
+s1  ok    ports.txt: expected unclear, got unclear
+s1  ok    server.log: expected whole, got whole
+s1  ok    util.py: expected no trace, got no trace
+s1  ok    test_util.py: expected unclear, got unclear
+s2  ok    app.py: expected unclear, got unclear
+s2  ok    api.py: expected unclear, got unclear
+s2  ok    fresh.py: expected whole, got whole
+s2  ok    notes.md: expected no trace, got no trace
+s2  ok    old.cfg: expected unclear, got unclear
+s2  ok    new.cfg: expected unclear, got unclear
+s2  ok    loose.txt: expected whole, got whole
+s2  WRONG moved.py: expected whole, got unclear
+s3  ok    paint.txt: expected part, got part
+s3  ok    feed.txt: expected whole, got whole
+s3  ok    win.txt: expected whole, got whole
+s3  ok    twice.ini: expected whole, got whole
+s3  ok    again.txt: expected part, got part
+s3  ok    real.md: expected whole, got whole
+s4  ok    halves.py: expected whole, got whole
+s4  ok    third.py: expected part, got part
+s4  ok    big.log: expected unclear, got unclear
+s4  ok    wide.csv: expected unclear, got unclear
+s4  ok    longline.txt: expected whole, got whole
+s4  ok    subonly.txt: expected whole, got whole
+s4  ok    zero.txt: expected empty, got empty
+s4  ok    made.md: expected written, got written
+s5  WRONG left.txt: expected whole, got unclear
+s5  WRONG right.txt: expected whole, got unclear
+s5  ok    code.c: expected whole, got whole
+s5  WRONG hist.txt: expected whole, got unclear
+s5  ok    good.txt: expected whole, got whole
+s5  ok    pairs.txt: expected unclear, got unclear
+s5  ok    data.json: expected no trace, got no trace
+s5  ok    data.json.bak: expected whole, got whole
+34 of 38 right
+exit 0

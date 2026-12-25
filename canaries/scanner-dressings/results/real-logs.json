@@ -1,0 +1,714 @@
+{
+ "Android_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Apache_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "BGL_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "HDFS_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": true,
+   "gitleaks": {
+    "added": 0,
+    "lost": 0
+   },
+   "betterleaks": {
+    "added": 0,
+    "lost": 0
+   }
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "HPC_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": true,
+   "gitleaks": {
+    "added": 0,
+    "lost": 0
+   },
+   "betterleaks": {
+    "added": 0,
+    "lost": 0
+   }
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Hadoop_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "HealthApp_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Linux_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Mac_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": true,
+   "gitleaks": {
+    "added": 0,
+    "lost": 0
+   },
+   "betterleaks": {
+    "added": 0,
+    "lost": 0
+   }
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "OpenSSH_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "OpenStack_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Proxifier_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Spark_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Thunderbird_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Windows_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ },
+ "Zookeeper_2k.log": {
+  "lines": 2000,
+  "plain hits": {
+   "gitleaks": 0,
+   "betterleaks": 0
+  },
+  "decimal line": {
+   "changed": false
+  },
+  "hex dump line": {
+   "changed": false
+  },
+  "decimal.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "decimal-lines.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  },
+  "hexdump.log": {
+   "gitleaks": {
+    "as printed": false,
+    "after the line": true
+   },
+   "betterleaks": {
+    "as printed": false,
+    "after the line": true
+   }
+  }
+ }
+}

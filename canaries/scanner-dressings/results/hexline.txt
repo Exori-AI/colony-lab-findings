@@ -1,0 +1,3 @@
+no line  | changes [] | plain token in HDFS: 287897 bytes {'gitleaks': 'found', 'betterleaks': 'found'} | xxd {'gitleaks': 'nothing', 'betterleaks': 'nothing'} | hexdump -C {'gitleaks': 'nothing', 'betterleaks': 'nothing'}
+old line | changes ['HDFS_2k.log', 'HPC_2k.log'] | plain token in HDFS: 9042 bytes {'gitleaks': 'nothing', 'betterleaks': 'nothing'} | xxd {'gitleaks': 'found', 'betterleaks': 'found'} | hexdump -C {'gitleaks': 'nothing', 'betterleaks': 'nothing'}
+new line | changes [] | plain token in HDFS: 287897 bytes {'gitleaks': 'found', 'betterleaks': 'found'} | xxd {'gitleaks': 'found', 'betterleaks': 'found'} | hexdump -C {'gitleaks': 'found', 'betterleaks': 'found'}

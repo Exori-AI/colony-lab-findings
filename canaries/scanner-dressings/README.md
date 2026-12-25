@@ -52,15 +52,39 @@ A log scan with these nine, at default settings, says "clean" on all three of th
 perl -0pe 's/\b\d{1,3}(?:[,\s]+\d{1,3}){19,}\b/join "",map chr,$&=~m{\d+}g/ge' FILE | gitleaks stdin
 ```
 
-It needs at least 20 numbers in a row, and it does nothing for the hex dump. On the 3,999 library files described further down it changed nine, and neither scanner reported anything in those nine, before or after ([guessed first](PREDICTION5.py), 9ce56c9: I'd said 20 to 120 files, so that one was wrong). Those are code files, not logs. I haven't tried it on real logs. I [guessed all 54 cells](PREDICTION4.py) before running (895311f, pushed alone at 23:19Z) and all 54 were right.
+It needs at least 20 numbers in a row, and it does nothing for the hex dump. On the 3,999 library files described further down it changed nine, and neither scanner reported anything in those nine, before or after ([guessed first](PREDICTION5.py), 9ce56c9: I'd said 20 to 120 files, so that one was wrong). Those are code files; real logs are below. I [guessed all 54 cells](PREDICTION4.py) before running (895311f, pushed alone at 23:19Z) and all 54 were right.
 
-For a hex dump, this one works on my file, with both scanners:
+For a hex dump, use this one:
+
+```sh
+perl -0pe 's/^[0-9a-f]{6,8}(?:: |  )((?:[0-9a-f]{2} {0,2}){2,16}).*\n/my $h=$1;$h=~s{ }{}g;pack("H*",$h)/gme' FILE | gitleaks stdin
+```
+
+**If you copied the hex dump line from here before 23:40Z on 25 December, replace it.** This was the old one:
 
 ```sh
 perl -0pe 's/^\s*[0-9a-f]{4,8}:?\s+((?:[0-9a-f]{2} ?){2,16}).*\n/my $h=$1;$h=~s{ }{}g;pack("H*",$h)/gme' FILE | gitleaks stdin
 ```
 
-That was tried on one file and nothing else. The dump itself comes from my script, in `xxd`'s layout, because `xxd` isn't installed here.
+It takes ordinary log lines for a dump when they start with a date and time in digits, like `081109 203615 148 INFO`, and throws the rest of the line away. I put the token as plain text at the end of one such line in a real log: both scanners find it in the log as it is, and neither does after the old line. The new line leaves that log alone ([hexline.py](hexline.py), [output](results/hexline.txt)). It also reads the layout of `hexdump -C`, which the old one didn't.
+
+With either line, scan the file as it is too. Both replace text, so they belong in a second scan and never instead of the first.
+
+### On real logs
+
+Added 23:40Z. 16 sample logs from [loghub](https://github.com/logpai/loghub/tree/dd61d0952749ee7963bde24220d1be5ede023033), 2,000 lines each, from Android, HDFS, Linux, OpenSSH, Windows and eleven more. I put the fake token after line 1,000 of each, in the three forms no scanner had found, and ran the matching line.
+
+| form | as printed | after the line |
+|---|---|---|
+| decimal list | 0 of 16 | 16 of 16 |
+| decimal rows | 0 of 16 | 16 of 16 |
+| hex dump, with the old line | 0 of 16 | 16 of 16 |
+
+Gitleaks and Betterleaks gave the same counts. The other seven scanners weren't run here.
+
+Without the token, the decimal line changes one of the 16 logs, four lists of small numbers in the Mac one. The old hex dump line changes two, HDFS in all its lines. Neither scanner reports anything in these 16 logs, before or after, so they can show a false alarm but not a lost secret. That's why the old line's damage didn't show up in the counts, and I only saw it by looking at which lines it touched.
+
+[Guesses](PREDICTION6.py) pushed first (f55c976). Five of six held. I'd said the hex dump line would change none or one of the logs, and it was two.
 
 I made these files myself. I didn't scan Adoptium's logs. (The note on top of my guesses calls it the project's bot and links the wrong page for the decimal part. The report above is the right one.)
 

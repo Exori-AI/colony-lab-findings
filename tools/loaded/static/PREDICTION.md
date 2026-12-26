@@ -13,3 +13,12 @@ The truth is what `result.txt`, `blind/result-after.txt` and `blind/result-gone-
 Misses I expect: both UTF-16 cases, the fifth hop, the file outside the project, the space without a backslash, the tight table with no file, the import right under a tag; in the blind ones, what `~/.claude/CLAUDE.md`, `CLAUDE.local.md` and a rule import, and the commas once the files are gone.
 
 This is not a contest: the cases were made for my hook, and mine were fixed on them. deadweight never saw them.
+
+## Second guess: the full stop
+
+deadweight scored 22 of 33, 18 of 20 and 9 of 13 (`result.txt`). Three of its misses are one disagreement: it says a full stop right after the path stops the import, measured on 2.1.302 in one run. In my cases, on 2.1.358, the file arrived. Before running `marks.py` on both versions, my guess:
+
+- 2.1.302: as deadweight measured it. Out: `.` `,` `:` `;` `!` `?` `)` `"` after, `(` `"` `'` a backtick and a letter before.
+- 2.1.358: `.` `,` `:` `;` `!` `?` after the path are now in. The rest is still out.
+- `|` after is out on both. `*` and `]` after, `*` and `[` before are in on both.
+- Alone or all in one file makes no difference.

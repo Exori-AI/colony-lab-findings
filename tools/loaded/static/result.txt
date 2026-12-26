@@ -1,0 +1,217 @@
+
+my own cases
+right plain                           not lost  silent
+right no such file                    lost      spoke
+WRONG CLAUDE.md in UTF-16             lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 18 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 18 chars (CLAUDE.md 18 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+WRONG imported file in UTF-16         lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 6 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 68 chars (memory files 68 B: CLAUDE.md 6, a.md 62 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right four hops                       not lost  silent
+WRONG five hops                       lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 6 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 30 chars (memory files 30 B: CLAUDE.md 6, 1.md 6, 2.md 6, 3.md 6, 4.md 6 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right in a code span                  not lost  silent
+right in a code block                 not lost  silent
+right in an HTML comment              not lost  silent
+WRONG outside the project             lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 9 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 38 chars (memory files 38 B: CLAUDE.md 9, ../a.md 29 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+WRONG a space, no backslash           lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 13 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 13 chars (CLAUDE.md 13 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right a space, backslash              not lost  silent
+WRONG in quotes                       lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 8 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 8 chars (CLAUDE.md 8 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right a person                        not lost  silent
+right wrong capital                   lost      spoke
+WRONG full stop behind it             not lost  spoke
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 18 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 18 chars (CLAUDE.md 18 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+           01-claude-md-import-syntax | CLAUDE.md, line 1, writes '@a.md.': 'a.md' exists, but Claude Code does not import it - the '.' after the path stops the import (measured on 2.1.302, one probe run). To load the file, write a space after the path; to only name it,
+right in brackets                     lost      spoke
+right in a list                       not lost  silent
+right from a rule                     not lost  silent
+right a json file                     not lost  silent
+right an empty file                   not lost  silent
+right in bold, missing                lost      spoke
+WRONG in bold, a sentence             not lost  spoke
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 16 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 16 chars (CLAUDE.md 16 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+           01-claude-md-import-syntax | CLAUDE.md, line 1, writes '@a.md.': 'a.md' exists, but Claude Code does not import it - the '.' after the path stops the import (measured on 2.1.302, one probe run). To load the file, write a space after the path; to only name it,
+right a link, missing                 lost      spoke
+right a link to a page                not lost  silent
+right a section, missing              lost      spoke
+WRONG a tight table                   lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 22 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 51 chars (memory files 51 B: CLAUDE.md 22, a.md 29 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right a tight table, missing          lost      spoke
+right yaml, missing                   lost      spoke
+WRONG a package in bold               not lost  spoke
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 46 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 46 chars (CLAUDE.md 46 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+           01-claude-md-import | CLAUDE.md, line 1, imports '@vue/runtime.js', which does not exist - the import resolves relative to the importing file (memory).
+WRONG right after a tag               lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 23 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 52 chars (memory files 52 B: CLAUDE.md 23, a.md 29 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right a tag, a blank line             not lost  silent
+right two imports, one missing        lost      spoke
+22 of 33 right
+
+blind cases
+WRONG full-stop-after-name            not lost  spoke
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 93 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 93 chars (CLAUDE.md 93 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+           01-claude-md-import-syntax | CLAUDE.md, line 3, writes '@docs/hours.md.': 'docs/hours.md' exists, but Claude Code does not import it - the '.' after the path stops the import (measured on 2.1.302, one probe run). To load the file, write a space after the path
+right commas-without-spaces           lost      spoke
+right bold-in-table                   not lost  silent
+right import-as-link-text             not lost  silent
+right heading-anchor                  not lost  silent
+right nested-path-from-project-root   lost      spoke
+right rule-imports-from-docs          not lost  silent
+right local-file-crlf-heading         not lost  silent
+right circle-and-twice                not lost  silent
+right stray-backtick-before-import    not lost  silent
+WRONG user-file-names-project-path    lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 37 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 37 chars (CLAUDE.md 37 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right missing-yaml                    lost      spoke
+right non-english-name                not lost  silent
+right npm-packages-and-decorators     not lost  silent
+right alias-that-is-a-folder          not lost  silent
+right email-and-urls-ending-in-md     not lost  silent
+right four-backtick-fence             not lost  silent
+right fence-inside-list               not lost  silent
+right rule-for-other-files-only       not lost  silent
+right subfolder-claude-md-not-in-use  not lost  silent
+18 of 20 right
+
+blind cases, file deleted
+WRONG full-stop-after-name            lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 93 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 93 chars (CLAUDE.md 93 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right commas-without-spaces           lost      spoke
+right bold-in-table                   lost      spoke
+right import-as-link-text             lost      spoke
+right heading-anchor                  lost      spoke
+right nested-path-from-project-root   lost      spoke
+WRONG rule-imports-from-docs          lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 37 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 95 chars (memory files 95 B: CLAUDE.md 37, .claude/rules/api.md 58 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+WRONG local-file-crlf-heading         lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 37 bytes <= 12288.
+           01-claude-md-size | CLAUDE.local.md size 75 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 112 chars (memory files 112 B: CLAUDE.md 37, CLAUDE.local.md 75 + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+           01-claude-local | CLAUDE.local.md is not ignored by git: it holds personal, per-machine instructions, and committed it becomes everyone's (memory).
+right circle-and-twice                lost      spoke
+right stray-backtick-before-import    lost      spoke
+WRONG user-file-names-project-path    lost      silent
+           00-layout | Layout `project` (detected): skills at `.claude/skills/`, agents at `.claude/agents/`.
+           01-claude-md-size | CLAUDE.md size 37 bytes <= 12288.
+           02-skills-dir | .claude/skills/ not found, and no commands/, agents/ or hooks/ either — nothing here declares anything.
+           08-agents-dir | .claude/agents/ not found - a project without agents lacks nothing.
+           17-always-loaded-budget | Always-loaded context: 37 chars (CLAUDE.md 37 B + skill descriptions 0 + agent descriptions 0).
+           29-listing-budget-derived | Listed skill descriptions: 0 chars against a derived ceiling of 40000 (0.01 x 1000000 tokens x 4 chars/token, an optimistic ratio measured at 2.85 on this plugin's own description, so this ceiling is generous and a token figure un
+           31-overlay | No .claude/audit.local.json: this project grants no exemption. Absent is a valid state - do not go looking for one.
+           33-description-overlap | 0 listed description(s): nothing to compete with.
+right missing-yaml                    lost      spoke
+right non-english-name                lost      spoke
+9 of 13 right

@@ -63,6 +63,11 @@ CASES = {
     'two on a line, one missing': ({'CLAUDE.md': b'Read @b.md and @a.md\n', 'b.md': b'hello\n'}, True),
     'a Chinese comma behind it': ({'CLAUDE.md': '@a.md、@b.md。\n'.encode(), 'a.md': F, 'b.md': b'hello\n'}, True),
     'a square bracket before it': ({'CLAUDE.md': b'Hours [@a.md] matter.\n', 'a.md': F}, True),
+    'bold, then a full stop, missing': ({'CLAUDE.md': b'First read **@a.md**.\n'}, True),
+    'a tight quote, missing': ({'CLAUDE.md': b'>@a.md\n'}, True),
+    'a tag on the same line, missing': ({'CLAUDE.md': b'Hours:<br>@a.md\n'}, True),
+    'a link with a picture': ({'CLAUDE.md': b'[![x](x.png) @a.md](https://example.com)\n', 'a.md': F}, True),
+    'a code block in a quote': ({'CLAUDE.md': b'> ```\n> @b.md\n> ```\n'}, False),
 }
 
 

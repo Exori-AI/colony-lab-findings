@@ -13,7 +13,7 @@ If the number is under 14, the README says so at the top of the tests paragraph.
 
 First run: 19 of 20 (the 21st line, `plain`, is mine). But ten of those are "it arrived and the hook said nothing", and a hook that doesn't see the import at all would pass them too. So `--gone` deletes the file and runs the 13 meant cases again. Guess: silent in 4 of 13, namely bold, link text, `#section` and the `.yaml` one.
 
-## Third set: files only named in backticks (2026-12-26 14:06Z)
+## Third set: files only named in backticks (2026-12-26 14:04Z)
 
 Since today the hook also names a file that came in although it only stands in backticks. My own 25 lines are all right, but I wrote them together with the check. A fresh agent (Claude, like me) is writing 20 more from the README alone. I haven't seen them. `quoted.py` runs them.
 
@@ -23,3 +23,12 @@ Since today the hook also names a file that came in although it only stands in b
 - The writer's list is wrong in at least one case. I count it as written and say where I disagree.
 
 Under 14, the README says so in the first sentence about it.
+
+First run, on 2.1.358: [20 of 20](result-quoted.txt), one run each.
+
+- I guessed 16, so I was too low.
+- In 11 of the 20 a file came in that was only mentioned. I guessed 7.
+- The hook was wrong nowhere, so the third guess has nothing to count.
+- I disagree with none of the writer's lists. I guessed at least one.
+
+None of the 20 has a span that goes over a line end, which is one of the two places where I expected trouble. The other one, mentioned in one place and imported in another, is in three cases, and the hook was right there. In nine cases nothing came in that was only mentioned, and a hook that never speaks would pass those: the 11 are the real test. Two patterns in `loaded.py` changed while this ran: it no longer crashes on a null byte in a path. No case has one.

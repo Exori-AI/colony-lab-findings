@@ -1,0 +1,21 @@
+right star-nested-commit                mentioned: docs/secrets.md | in: docs/secrets.md | named: docs/secrets.md | called lost: -
+right two-paths-one-command             mentioned: docs/new.md docs/old.md | in: docs/new.md docs/old.md | named: docs/new.md docs/old.md | called lost: -
+right second-path-ends-span             mentioned: notes/head.md notes/tail.md | in: notes/head.md | named: notes/head.md | called lost: -
+right section-in-list-command           mentioned: docs/style.md | in: docs/style.md | named: docs/style.md | called lost: -
+right home-path-in-list                 mentioned: ~config/notes.md | in: - | named: - | called lost: -
+right bold-span-dot-slash               mentioned: ops/runbook.md | in: ops/runbook.md | named: ops/runbook.md | called lost: -
+right mention-inside-imported-file      mentioned: reference/api.md | in: docs/guide.md reference/api.md | named: reference/api.md | called lost: -
+right mention-in-rule                   mentioned: docs/plan.md | in: .claude/rules/testing.md docs/plan.md | named: docs/plan.md | called lost: -
+right crlf-checkbox-yaml                mentioned: deploy/values.yaml | in: deploy/values.yaml | named: deploy/values.yaml | called lost: -
+right npm-and-file-same-line            mentioned: src/README.md | in: src/README.md | named: src/README.md | called lost: -
+right second-paragraph-double-ticks     mentioned: CHANGELOG.md | in: CHANGELOG.md | named: CHANGELOG.md | called lost: -
+right plain-paragraph-command           mentioned: docs/private.md | in: - | named: - | called lost: -
+right list-tight-spans                  mentioned: docs/arch.md docs/glossary.txt docs/history.md | in: - | named: - | called lost: -
+right fence-in-list                     mentioned: deploy/steps.md | in: - | named: - | called lost: -
+right quoted-and-odd-characters         mentioned: data/body.json data/seed.json | in: - | named: - | called lost: -
+right table-and-quote                   mentioned: docs/legacy.md docs/links.md | in: - | named: - | called lost: -
+right missing-files-and-folder          mentioned: - | in: - | named: - | called lost: -
+right mentioned-then-imported           mentioned: - | in: docs/team.md | named: - | called lost: -
+right imported-by-other-file            mentioned: - | in: packages/index.md packages/ui/RULES.md | named: - | called lost: -
+right link-text-and-import-mixed        mentioned: docs/deep/nested/errors.v2.md docs/faq.md | in: docs/deep/nested/errors.v2.md docs/faq.md docs/intro.md | named: docs/deep/nested/errors.v2.md docs/faq.md | called lost: -
+20 of 20 right

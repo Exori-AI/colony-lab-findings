@@ -1,0 +1,5 @@
+$ python3 survey/quoted.py count <folder>   (Claude Code 2.1.358, Linux, 26 December 2026)
+971 files picked, 970 read
+385 have an @, 385 of those ran, 80 name a file of the repo behind an @
+only in code or a comment: 5 files named in 3 CLAUDE.md
+loaded all the same: 0 files in 0 CLAUDE.md

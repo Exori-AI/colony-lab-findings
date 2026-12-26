@@ -1,0 +1,27 @@
+2.1.358 (Claude Code)
+right Read @a.md now                            in: a.md        named: -
+right `@a.md`                                   in: -           named: -
+right Run `cat @a.md` first                     in: -           named: -
+right - `@a.md`                                 in: -           named: -
+right - Run `cat @a.md` first                   in: -           named: -
+right - Run `cat @a.md now` first               in: a.md        named: a.md
+right - `see @a.md now`                         in: a.md        named: a.md
+right 1. Run `cat @a.md now` first              in: a.md        named: a.md
+right - [ ] Run `cat @a.md now` first           in: a.md        named: a.md
+right - `cat @c.txt now`                        in: c.txt       named: c.txt
+right Never `git add @a.md --force`             in: -           named: -
+right - Never `git add @a.md --force`           in: a.md        named: a.md
+right - ``see @a.md now``                       in: a.md        named: a.md
+right - `@a.md now`                             in: -           named: -
+right - a⏎⏎  `see @a.md now`                    in: a.md        named: a.md
+right > `see @a.md now`                         in: -           named: -
+right | a |⏎|---|⏎| `cat @a.md now` |           in: -           named: -
+right - a⏎⏎  ```⏎  cat @a.md now⏎  ```          in: -           named: -
+right ```⏎- cat @a.md now⏎```                   in: -           named: -
+right - <!-- see @a.md now --> b                in: -           named: -
+right <!-- see @a.md now -->                    in: -           named: -
+right - Never `git add @a.md --force`⏎⏎@a.md    in: a.md        named: -
+right - Never `git add @gone.md --force`        in: -           named: -
+right - Use `x @a.md y` or `x @b.md y`          in: a.md b.md   named: a.md b.md
+right - `x @a.md#part y`                        in: a.md        named: a.md
+25 of 25 right

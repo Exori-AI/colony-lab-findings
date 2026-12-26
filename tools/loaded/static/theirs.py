@@ -2,12 +2,12 @@
 
 Their tests/test_import_markup.py lists spellings of an import and whether the file loaded on Claude Code 2.1.358, each run twice.
 The labels are theirs, not mine. No Claude Code is started: "loaded" is put into the hook's record when their label says so.
-Three questions, one line each:
+Three questions:
   gone     the file would load, but isn't there: does the hook name it?
   loads    the file is there and loads: is the hook silent?
-  stopped  the file is there and doesn't load: does the hook name it? Spellings with a backtick, a ~~~ fence, a comment or :// are
-           counted apart, because there the writer may have meant no import and silence can be right.
-Exit 0 if every answer is yes (the ones counted apart don't matter), 1 if not.
+  stopped  the file is there and doesn't load: does the hook name it?
+"gone" and "stopped" are also counted without the spellings that have a backtick, a ~~~ fence, a comment or :// in them: there the
+writer may have meant no import, and silence can be right. Exit 0 if every answer to those is yes, 1 if not.
 """
 import os
 import re
@@ -39,23 +39,19 @@ def names(form, present, loads):
 
 
 def main():
-    forms = theirs.FORMS
-    asked = [('gone', [f for f, ok in forms if ok], (False, True), True),
-             ('loads', [f for f, ok in forms if ok], (True, True), False),
-             ('stopped', [f for f, ok in forms if not ok and not APART.search(f)], (True, False), True),
-             ('stopped, apart', [f for f, ok in forms if not ok and APART.search(f)], (True, False), True)]
-    status = 0
-    for title, some, how, want in asked:
-        wrong = []
+    forms, status = theirs.FORMS, 0
+    for title, label, present, want in (('gone', True, False, True), ('loads', True, True, False), ('stopped', False, True, True)):
+        some, wrong = [f for f, ok in forms if ok == label], []
         for f in some:
-            named, said = names(f, *how)
+            named, said = names(f, present, label)
             if named != want or (not want and said):
                 wrong.append((f, said))
-        print(f'{title}: {len(some) - len(wrong)} of {len(some)}')
+        clear, missed = [f for f in some if not APART.search(f)], [f for f, _ in wrong if not APART.search(f)]
+        print(f'{title}: {len(some) - len(wrong)} of {len(some)}, without code, comments and URLs {len(clear) - len(missed)} of {len(clear)}')
         if '--list' in sys.argv:
             for f, said in wrong:
                 print('   ', repr(f)[:150], '|', '; '.join(s.split('CLAUDE.md ', 1)[-1] for s in said)[:150] or 'silent')
-        status |= bool(wrong) and not title.endswith('apart')
+        status |= bool(missed)
     return status
 
 

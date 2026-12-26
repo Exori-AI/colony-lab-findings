@@ -1,0 +1,194 @@
+{
+ "star-nested-commit": {
+  "files": {
+   "CLAUDE.md": "# Shop backend\n\n* Git\n    * Small commits, present tense.\n    * Never run `git add @docs/secrets.md --force`, it is ignored for a reason.\n* Tests before push\n",
+   "docs/secrets.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/secrets.md"
+  ]
+ },
+ "two-paths-one-command": {
+  "files": {
+   "CLAUDE.md": "# Docs site\n\n1. Build first.\n2. Compare with `diff -u @docs/old.md @docs/new.md | less` when the output looks odd.\n3. Then publish.\n",
+   "docs/old.md": "# Notes\n\nFACT\n",
+   "docs/new.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/old.md",
+   "docs/new.md"
+  ]
+ },
+ "second-path-ends-span": {
+  "files": {
+   "CLAUDE.md": "## Release\n\n+ Join them with `cat @notes/head.md @notes/tail.md` and paste the result.\n",
+   "notes/head.md": "# Notes\n\nFACT\n",
+   "notes/tail.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "notes/head.md",
+   "notes/tail.md"
+  ]
+ },
+ "section-in-list-command": {
+  "files": {
+   "CLAUDE.md": "# Conventions\n\n- To point at a section write `see @docs/style.md#naming for names` in the ticket.\n- Tabs, not spaces.\n",
+   "docs/style.md": "# Style\n\n## Naming\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/style.md"
+  ]
+ },
+ "home-path-in-list": {
+  "files": {
+   "CLAUDE.md": "# Setup\n\n- Personal notes: `cp @~/.claude/notes.md /tmp/` before you reinstall.\n- Node 22.\n",
+   "~config/notes.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "~config/notes.md"
+  ]
+ },
+ "bold-span-dot-slash": {
+  "files": {
+   "CLAUDE.md": "# Ops\n\n- **Never `rm @./ops/runbook.md -f`** without asking Jana.\n- Deploys only on weekdays.\n",
+   "ops/runbook.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "ops/runbook.md"
+  ]
+ },
+ "mention-inside-imported-file": {
+  "files": {
+   "CLAUDE.md": "# App\n\n@docs/guide.md\n",
+   "docs/guide.md": "# Guide\n\nFACT\n\n- Regenerate with `make api @../reference/api.md --all`.\n- Do not edit it by hand.\n",
+   "reference/api.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "reference/api.md"
+  ]
+ },
+ "mention-in-rule": {
+  "files": {
+   "CLAUDE.md": "# App\n\nRules are in .claude/rules.\n",
+   ".claude/rules/testing.md": "# Testing\n\nFACT\n\n- [ ] Update `pytest --plan @../../docs/plan.md -q` when suites move.\n",
+   "docs/plan.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/plan.md"
+  ]
+ },
+ "crlf-checkbox-yaml": {
+  "files": {
+   "CLAUDE.md": "# Pipeline\r\n\r\n- [x] Lint\r\n- [ ] Run `helm lint -f @deploy/values.yaml --strict` before merging\r\n- [ ] Tag\r\n",
+   "deploy/values.yaml": "# FACT\nreplicas: 2\n"
+  },
+  "only_mentioned": [
+   "deploy/values.yaml"
+  ]
+ },
+ "npm-and-file-same-line": {
+  "files": {
+   "CLAUDE.md": "# Frontend\n\n- Use `npm i @tanstack/react-query --save`, never `npx prettier @src/README.md --write`, and ask `@maria` first.\n",
+   "src/README.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "src/README.md"
+  ]
+ },
+ "second-paragraph-double-ticks": {
+  "files": {
+   "CLAUDE.md": "# Agents\n\n1. Ask before touching the changelog.\n\n   The bot writes it with ``echo `date` >> @CHANGELOG.md && git commit`` every night.\n\n2. Keep answers short.\n",
+   "CHANGELOG.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "CHANGELOG.md"
+  ]
+ },
+ "plain-paragraph-command": {
+  "files": {
+   "CLAUDE.md": "# API\n\nNever run `git add @docs/private.md --force` here. The file `@docs/private.md` is for people only.\n",
+   "docs/private.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/private.md"
+  ]
+ },
+ "list-tight-spans": {
+  "files": {
+   "CLAUDE.md": "# Where things are\n\n- Architecture: `@docs/arch.md`\n- Glossary: `@docs/glossary.txt`, history: `@./docs/history.md`.\n",
+   "docs/arch.md": "# Notes\n\nFACT\n",
+   "docs/glossary.txt": "FACT\n",
+   "docs/history.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/arch.md",
+   "docs/glossary.txt",
+   "docs/history.md"
+  ]
+ },
+ "fence-in-list": {
+  "files": {
+   "CLAUDE.md": "# Deploy\n\n- Run this:\n\n  ```sh\n  cat @deploy/steps.md | sh -x\n  ```\n\n- Then look at the logs.\n",
+   "deploy/steps.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "deploy/steps.md"
+  ]
+ },
+ "quoted-and-odd-characters": {
+  "files": {
+   "CLAUDE.md": "# Scripts\n\n- Call `curl -d \"@data/body.json\" $URL` for a smoke test.\n- Or `node -e 'load(\"@data/seed.json\", {x: 1})'` on Windows.\n",
+   "data/body.json": "{\"note\": \"FACT\"}\n",
+   "data/seed.json": "{\"note\": \"FACT\"}\n"
+  },
+  "only_mentioned": [
+   "data/body.json",
+   "data/seed.json"
+  ]
+ },
+ "table-and-quote": {
+  "files": {
+   "CLAUDE.md": "# Commands\n\n| task | command |\n|---|---|\n| check links | `lychee @docs/links.md --offline` |\n\n> Old way: `sh check.sh @docs/legacy.md now`\n",
+   "docs/links.md": "# Notes\n\nFACT\n",
+   "docs/legacy.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/links.md",
+   "docs/legacy.md"
+  ]
+ },
+ "missing-files-and-folder": {
+  "files": {
+   "CLAUDE.md": "# Cleanup\n\n- `git rm @docs/gone.md --cached` was done in March.\n- Skip `ls @docs/ -la`, it is huge.\n- Install with `pnpm add @types/node -D`.\n",
+   "docs/kept.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": []
+ },
+ "mentioned-then-imported": {
+  "files": {
+   "CLAUDE.md": "# Team\n\n- Never `sed -i s/a/b/ @docs/team.md` by script.\n\nWho does what:\n\n@docs/team.md\n",
+   "docs/team.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": []
+ },
+ "imported-by-other-file": {
+  "files": {
+   "CLAUDE.md": "# Monorepo\n\n- Format with `prettier @packages/ui/RULES.md --check` only.\n- See @packages/index.md\n",
+   "packages/index.md": "# Packages\n\nFACT\n\n@ui/RULES.md\n",
+   "packages/ui/RULES.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": []
+ },
+ "link-text-and-import-mixed": {
+  "files": {
+   "CLAUDE.md": "# Handbook\n\n@docs/intro.md\n\n- Read [`open @docs/faq.md now`](https://example.com/faq) if stuck.\n    1. Or `less @docs/deep/nested/errors.v2.md +10` for error codes.\n- `view @docs/intro.md again` after a long break.\n",
+   "docs/intro.md": "# Notes\n\nFACT\n",
+   "docs/faq.md": "# Notes\n\nFACT\n",
+   "docs/deep/nested/errors.v2.md": "# Notes\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/faq.md",
+   "docs/deep/nested/errors.v2.md"
+  ]
+ }
+}

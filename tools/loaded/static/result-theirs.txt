@@ -1,0 +1,119 @@
+gone: 178 of 220, without code, comments and URLs 149 of 155
+    '**P**x' | silent
+    '- `see P now`' | silent
+    '- `see P now`\n\n- b' | silent
+    '- a\n\n  `see P now`' | silent
+    '- a\n  - `see P now`' | silent
+    '1. `see P now`' | silent
+    '- [a](x.md "see P now")' | silent
+    '*a**P*' | silent
+    '-\t`see P now`' | silent
+    '- a\n\n\t`see P now`' | silent
+    '> - `see P now`' | silent
+    '- a\n  - b\n  `see P now`' | silent
+    '- a <!-- see P now --> b' | silent
+    'P\\x' | silent
+    'P\\' | silent
+    '    ```\nsee P now\n    ```' | silent
+    '- [ ] `see P now`' | silent
+    'a\n- `see P now`' | silent
+    'P/_x_' | silent
+    '- Run `npm test\n- The `cat P x`' | silent
+    'Run `npm test\nThe `cat P x` x' | silent
+    '- a\n</div>\n> ~~~ts\n> - P\n> ~~~' | silent
+    '- a\n</div>\n> ~~~ts\n> P\n> ~~~' | silent
+    '- a\n> ~~~\n> P\n> ~~~' | silent
+    '- a\n> ~~~\n> - P\n> ~~~' | silent
+    '- a\n</div>\n> ```md\n> P\n> ```' | silent
+    "- | b '@@s\n</div>\n> ~~~ts\n> - P\n> ~~~" | silent
+    '- a\n</div>\n> ~~~ts\n> - @docs/b.md\n> P\n> ~~~' | silent
+    '- a\n> ```\n> P\n> ```' | silent
+    '* a\n> ~~~\n> P\n> ~~~' | silent
+    '* a\n> ```\n> P\n> ```' | silent
+    '- a\n  - b\n> ~~~\n> P\n> ~~~' | silent
+    '- a\n  - b\n> ```\n> P\n> ```' | silent
+    '1. a\n   - b\n> ~~~\n> P\n> ~~~' | silent
+    '1. a\n   - b\n> ```\n> P\n> ```' | silent
+    '- a\n</div>\n> ~~~\n> P\n> ~~~' | silent
+    '- a\n</div>\n> ```\n> P\n> ```' | silent
+    '1. a\n>  ```\n> P\n>  ```' | silent
+    '- a\n>  ```\n> P\n>  ```' | silent
+    '- a\n> x\n> ```\n> P\n> ```' | silent
+    '- a\nb\n> ```\n> P\n> ```' | silent
+    '- a\n> ```\n> x\n\nP' | silent
+loads: 207 of 220, without code, comments and URLs 155 of 155
+    '- `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- `see P now`\n\n- b' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- a\n\n  `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- a\n  - `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '1. `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '-\t`see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- a\n\n\t`see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '> - `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- a\n  - b\n  `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- [ ] `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    'a\n- `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- Run `npm test\n- The `cat P x`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    'Run `npm test\nThe `cat P x` x' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+stopped: 140 of 201, without code, comments and URLs 131 of 141
+    '__P__x' | silent
+    '_P_x' | silent
+    'x_P_' | silent
+    '- `P`' | silent
+    '- a\n\n  ```\n  P\n  ```' | silent
+    '- <!-- see P now -->' | silent
+    '`see P now`' | silent
+    '[a](x.md "see P now")' | silent
+    '## `see P now`' | silent
+    'P_x_' | silent
+    '<!-- see P now -->' | silent
+    'a <!-- see P now --> b' | silent
+    '*a**P**b*' | silent
+    '| a |\n|---|\n| `see P now` |' | silent
+    '- a\n  - b\n\n  `see P now`' | silent
+    '- > `see P now`' | silent
+    '- # `see P now`' | silent
+    '[a](P)' | silent
+    '[a]( P )' | silent
+    '> ```\n> P\n> ```' | silent
+    'P&nbsp;x' | silent
+    '```md\n```bash\nx\n```\ny\n```\n\n## R\n\nP' | silent
+    '```\nP' | silent
+    '```\nP\n```' | silent
+    'See P_x_y' | silent
+    '<rules>\n- `P`\n</rules>' | silent
+    '<!-- `P` -->' | silent
+    '- a\n</rules>\n`P`' | silent
+    '- ```md\n  P\n  ```' | silent
+    '> ```md\n> P\n> ```' | silent
+    '- Run `npm test\n- The `P`, x' | silent
+    'Run `npm test\nThe `P` x' | silent
+    '- a\n>```\n>P\n>```' | silent
+    '* a\n>```\n>P\n>```' | silent
+    '1. a\n> ~~~\n> P\n> ~~~' | silent
+    '1. a\n> ```\n> P\n> ```' | silent
+    '1. a\n>```\n>P\n>```' | silent
+    '10. a\n> ~~~\n> P\n> ~~~' | silent
+    '10. a\n> ```\n> P\n> ```' | silent
+    '10. a\n>```\n>P\n>```' | silent
+    '  - a\n> ~~~\n> P\n> ~~~' | silent
+    '  - a\n> ```\n> P\n> ```' | silent
+    '  - a\n>```\n>P\n>```' | silent
+    '   - a\n> ~~~\n> P\n> ~~~' | silent
+    '   - a\n> ```\n> P\n> ```' | silent
+    '   - a\n>```\n>P\n>```' | silent
+    '-   a\n> ~~~\n> P\n> ~~~' | silent
+    '-   a\n> ```\n> P\n> ```' | silent
+    '-   a\n>```\n>P\n>```' | silent
+    '- a\n  - b\n>```\n>P\n>```' | silent
+    '1. a\n   - b\n>```\n>P\n>```' | silent
+    '- a\n\n  b\n> ~~~\n> P\n> ~~~' | silent
+    '- a\n\n  b\n> ```\n> P\n> ```' | silent
+    '- a\n\n  b\n>```\n>P\n>```' | silent
+    '- a\n</div>\n>```\n>P\n>```' | silent
+    '1. a\n</div>\n> ~~~\n> P\n> ~~~' | silent
+    '1. a\n</div>\n> ```\n> P\n> ```' | silent
+    '1. a\n</div>\n>```\n>P\n>```' | silent
+    '- a\n>    ```\n> P' | silent
+    '1. a\n> x\n> ```\n> P\n> ```' | silent
+    '- a\n> ## h\n> ```\n> P\n> ```' | silent

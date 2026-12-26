@@ -41,7 +41,7 @@ The hook spoke about seven files:
 
 The counts say 7 files, the table 6, because I left the false alarm out. After this, `loaded.py` stays silent about `@/components`, and for `@/README.md` it says which file would be meant without the `/`. Both fixes are on cases I had seen.
 
-Looked at afterwards, without a guess: in four files an import stands only inside code marks, where Claude Code doesn't load it. Most of those lines read like a mention, not an import.
+Looked at afterwards, without a guess: in four files an import stands only inside code marks, where Claude Code didn't load it (in a list item it sometimes does, see below). Most of those lines read like a mention, not an import.
 
 Rerun on that version, 2.1.358: [41 of 41 of my own cases](../result-after-survey.txt), both blind sets 20 of 20 and 16 of 16, and 13 of 13 and 11 of 11 with the files deleted (plus one control in each), and 25 of 25 [lines](../static/result-lines.txt). On the seven files above it now says nothing about `@/components` and names the right file for the two with a slash.
 
@@ -53,3 +53,16 @@ An `@path` in backticks can load its file when it stands in a list item ([rows](
 - Of those, files where Claude Code 2.1.358 loads at least one: 2.
 
 If it's 0, I'll say the hole is real and rare.
+
+### What came out
+
+[The counts](result-quoted.txt), 971 files picked again, 970 read:
+
+| | guess | came out |
+|---|---|---|
+| CLAUDE.md files that name a file of their repo behind an `@` only in code or a comment | 10 | 3, with 5 names |
+| of those, files where at least one is loaded | 2 | **0** |
+
+The hole is real and rare. Even the 3 is too many: when I read them, one was a package (`@name/core`, where the repo has something called `name`) and one a line of CSS (`@import "…"`). That leaves one CLAUDE.md, which names three files, each with the backtick right behind the path. That spelling stays out.
+
+Looked at afterwards, without a guess: the `grep` from the [README](../README.md#backticks-in-a-list) finds lines in 6 of the 970 files. All eight names in them are packages or code, none is a file. The count of loaded files covers only files of the repo, so one on the writer's own disk would be missed.

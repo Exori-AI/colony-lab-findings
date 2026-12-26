@@ -6,8 +6,9 @@ By hand, the newest session as a table:     python3 loaded.py --last
 One session, by the id you gave it:         python3 loaded.py --session ID
 
 InstructionsLoaded tells it what Claude Code really loaded. At the prompt, a tool call and the end of an answer it reads
-those files again, looks for import lines, and says which ones Claude Code did not report: nothing while all is well, each
-problem once (LOADED_OK=1 makes it say one line then too). The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
+those files again, looks for import lines, and says which ones Claude Code did not report, and which files came in though
+they were only named in backticks: nothing while all is well, each problem once (LOADED_OK=1 makes it say one line then
+too). The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
 --last and --session exit 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
 """
 import json
@@ -19,6 +20,7 @@ from pathlib import Path
 
 HOME = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'loaded'
 MARKS = [(b'\xff\xfe', 'utf-16-le', 'UTF-16'), (b'\xfe\xff', 'utf-16-be', 'UTF-16'), (b'\xef\xbb\xbf', 'utf-8', 'UTF-8')]
+LOADED_ANYWAY = 'loaded all the same'
 SETTLED = float(os.environ.get('LOADED_SETTLED', 1))      # seconds since the last report
 PATHLIKE = re.compile(r'^(~|\.{1,2})/|\.(md|mdc|txt|rst|adoc|ya?ml|json|toml|csv)$', re.I)      # no .js: npm names end so; no @/components: a path alias
 
@@ -37,23 +39,41 @@ def read(path):
         return raw.decode('utf-8', 'replace'), 'not UTF-8', len(raw)
 
 
+SPAN = re.compile(r'(`+)(?!`)(.*?)(?<!`)\1(?!`)')
+
+
+def outside_blocks(text):
+    text = re.sub(r'^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(```+|~~~+).*?(^[ \t>]*\1[`~]*[ \t]*$|\Z)', '', text, flags=re.M | re.S)
+    return re.sub(r'<!--.*?-->', '', text, flags=re.S)
+
+
+def quoted(text, folder):
+    """(name, path) for each @path in backticks. Claude Code loads some of those: in a list item, with a space behind the path."""
+    for span in SPAN.finditer(outside_blocks(text)):
+        for m in re.finditer(r'(?<!\S)@((?:\\ |[^\s\0])+)', span[2]):
+            name = m[1].replace('\\ ', ' ').split('#')[0]
+            yield name, os.path.realpath(os.path.join(folder, os.path.expanduser(name)))
+
+
 def imports(text, folder):
     """(name, path, marks touching it) for each import. Code and HTML comments are skipped, as Claude Code does."""
-    text = re.sub(r'^ {0,3}(```+|~~~+).*?(^ {0,3}\1|\Z)', '', text, flags=re.M | re.S)
-    text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
-    text = re.sub(r'(`+)(?!`).*?(?<!`)\1(?!`)', '', text)
-    text = re.sub(r'!?\[([^\]\n]*)\](\([^)\n]*\)|\[[^\]\n]*\])', r' \1 ', text)      # a link counts by its text
+    text = SPAN.sub('', outside_blocks(text))
+    text = re.sub(r'^[ \t]*(>[ \t]*)+', ' ', text, flags=re.M)      # a quote
+    for _ in range(3):      # a link counts by its text, and there can be an image in it
+        text = re.sub(r'!?\[((?:[^\[\]\n]|\[[^\[\]\n]*\])*)\](\([^)\n]*\)|\[[^\]\n]*\])', r' \1 ', text)
+    text = re.sub(r'</?[a-zA-Z][^<>@\n]*>', ' ', text)      # tags
+    text = re.sub(r'\\[*_~!<>\[\]]', ' ', text)
     text = re.sub(r'^\s*\|.*', lambda m: m[0].replace('|', ' '), text, flags=re.M)      # table cells
-    text = re.sub(r'(?<![^\s(])(\*+|_+|~~)(?=@)', ' ', text)      # bold and the like
-    for m in re.finditer(r'(^|\W)@((?:\\ |(?![,;/|+&]@)[^\s、，。；：）」》])+)', text, flags=re.M):
+    text = re.sub(r'(?<![^\s("\'\[])[*_~]+(?=@)', ' ', text)      # bold and the like
+    for m in re.finditer(r'(^|\W)@((?:\\ |(?![,;/|+&]@|\]\()[^\s\0、，。；：）」》])+)', text, flags=re.M):
         before, raw, rest = m[1], m[2], text[m.end():].split('\n', 1)[0]      # there can be more on the line
         name = raw.replace('\\ ', ' ').split('#')[0].rstrip(',;:!?)*_~"\'|<>]').lstrip('"\'')
-        name = name if PATHLIKE.search(name) else name.rstrip('.')
+        name = name if PATHLIKE.search(name) else name.rstrip('.,;:!?)*_~"\'|<>]')
         whole = (name + rest).strip().strip('"\'')
         if rest and not PATHLIKE.search(name) and os.path.isfile(os.path.join(folder, whole)):
             name = whole      # a space without a backslash: Claude Code stops at it
         path = os.path.join(folder, os.path.expanduser(name))
-        if os.path.isfile(path) or PATHLIKE.search(name) and (not before.strip() or before == '('):      # "@someone" is not a file
+        if os.path.isfile(path) or PATHLIKE.search(name) and (not before.strip() or before in '(['):      # "@someone" is not a file
             tail = '' if '#' in raw else re.search(r'[.,;:!?)*_~"\'|<>\]]*$', raw)[0] + rest[:1].strip()
             if name.endswith('.md'):      # these don't stop it since 2.1.339
                 tail = tail.strip('.,;:!?)]')
@@ -83,7 +103,7 @@ def rows(log):
 
 def look(seen):
     """[(file, why, encoding, size, imports named, [problems])]"""
-    out = []
+    out, meant, mentioned = [], set(), []
     for path, why in seen.items():
         try:
             text, encoding, size = read(path)
@@ -91,6 +111,8 @@ def look(seen):
             out.append((path, why, '?', 0, 0, [f"{path} was loaded, but I can't read it now: {e.strerror}"]))
             continue
         wanted, bad = list(imports(text, os.path.dirname(path))), []
+        meant.update(target for _, target, _ in wanted)
+        mentioned += [(bad, path, *q) for q in quoted(text, os.path.dirname(path))]
         if encoding == 'UTF-16':
             bad.append(f'{path} is saved as UTF-16, so it arrives with a zero between the letters')
         if encoding == 'not UTF-8':
@@ -99,6 +121,9 @@ def look(seen):
             if target not in seen and not empty(target):
                 bad.append(f'{path} imports @{name}, and it was not loaded ({reason(name, target, marks, os.path.dirname(path))})')
         out.append((path, why, encoding, size, len(wanted), bad))
+    for bad, path, name, target in mentioned:
+        if seen.get(target) == 'include' and target not in meant:
+            bad.append(f'{path} only names @{name} in backticks, and it was {LOADED_ANYWAY}: end the backticks right behind the path, or leave out the @')
     return out
 
 
@@ -134,7 +159,7 @@ def hook(data):
         text = 'Instruction files that did not arrive as written:\n- ' + '\n- '.join(new)
         out = {'systemMessage': text}
         if event != 'Stop':      # there it would make the model go on
-            out['hookSpecificOutput'] = {'hookEventName': event, 'additionalContext': text + '\nTell the user which rules may be missing before you rely on them.'}
+            out['hookSpecificOutput'] = {'hookEventName': event, 'additionalContext': text + '\nTell the user about this before you rely on those files.'}
         print(json.dumps(out))
 
 
@@ -151,7 +176,7 @@ def show(session=None):
         print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
     bad = [b for row in table for b in row[5]] if logs else unreported(start.read_text())
     for b in bad:
-        print('MISSING ' + b)
+        print(('EXTRA ' if LOADED_ANYWAY in b else 'MISSING ') + b)
     return 20 if bad else 0
 
 

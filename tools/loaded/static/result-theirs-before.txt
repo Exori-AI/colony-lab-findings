@@ -1,0 +1,81 @@
+gone: 177 of 220, without code, comments and URLs 131 of 155
+    '[P]\n\n[P]: https://example.com' | silent
+    '[a [b] P](https://example.com)' | silent
+    '<b>P</b>' | silent
+    '\\*P' | silent
+    '\\*P\\*' | silent
+    'P\\*' | silent
+    'x\\!P' | silent
+    '**P**.' | silent
+    '**P**x' | silent
+    '- `see P now`' | silent
+    '- `see P now`\n\n- b' | silent
+    '- a\n\n  `see P now`' | silent
+    '- a\n  - `see P now`' | silent
+    '1. `see P now`' | silent
+    '- [a](x.md "see P now")' | silent
+    '>P' | silent
+    'a <b>P' | silent
+    '[![a](x.png) P](y.md)' | imports @docs/shop-x.md](y.md, and it was not loaded (there is no such file)
+    '[a [b](c) P](d)' | silent
+    'a<br>P' | silent
+    '<https://x.y>P' | silent
+    'P<https://x.y>' | silent
+    '*__P__*' | silent
+    '**_P_**' | silent
+    '*a**P*' | silent
+    '*a P\\*' | silent
+    '-\t`see P now`' | silent
+    '- a\n\n\t`see P now`' | silent
+    '> - `see P now`' | silent
+    '- a\n  - b\n  `see P now`' | silent
+    '- a <!-- see P now --> b' | silent
+    'P\\x' | silent
+    'P\\' | silent
+    '```md\n```sh\nx\n```\nsee P now\n```' | silent
+    '- [ ] `see P now`' | silent
+    'a\n- `see P now`' | silent
+    '"**P**"' | silent
+    '~~**P**~~' | silent
+    '**See P**.' | silent
+    'text [P] text\n\n[P]: x.md' | silent
+    'P/_x_' | silent
+    '- Run `npm test\n- The `cat P x`' | silent
+    'Run `npm test\nThe `cat P x` x' | silent
+loads: 218 of 220, without code, comments and URLs 154 of 155
+    '[![a](x.png) P](y.md)' | imports @docs/shop-x.md](y.md, and it was not loaded (there is no such file)
+    '- a\n</div>\n> ~~~ts\n> - @docs/b.md\n> P\n> ~~~' | imports @docs/b.md, and it was not loaded (there is no such file)
+stopped: 168 of 201, without code, comments and URLs 126 of 141
+    '__P__x' | silent
+    '_P_x' | silent
+    'x_P_' | silent
+    '- `P`' | silent
+    '- a\n\n  ```\n  P\n  ```' | silent
+    '- <!-- see P now -->' | silent
+    '`see P now`' | silent
+    '[a](x.md "see P now")' | silent
+    '## `see P now`' | silent
+    'P_x_' | silent
+    '[P](x.md' | silent
+    '<div>P</div>' | silent
+    '<!-- see P now -->' | silent
+    'a <!-- see P now --> b' | silent
+    '**_P**' | silent
+    '*_P*' | silent
+    '*a**P**b*' | silent
+    '*P\\*' | silent
+    '| a |\n|---|\n| `see P now` |' | silent
+    '- a\n  - b\n\n  `see P now`' | silent
+    '- > `see P now`' | silent
+    '- # `see P now`' | silent
+    '[a](P)' | silent
+    '[a]( P )' | silent
+    'P&nbsp;x' | silent
+    '```\nP' | silent
+    '```\nP\n```' | silent
+    'See P_x_y' | silent
+    '<rules>\n- `P`\n</rules>' | silent
+    '<!-- `P` -->' | silent
+    '- a\n</rules>\n`P`' | silent
+    '- Run `npm test\n- The `P`, x' | silent
+    'Run `npm test\nThe `P` x' | silent

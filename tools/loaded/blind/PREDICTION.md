@@ -12,3 +12,14 @@ If the number is under 14, the README says so at the top of the tests paragraph.
 ## Second guess, 02:11Z
 
 First run: 19 of 20 (the 21st line, `plain`, is mine). But ten of those are "it arrived and the hook said nothing", and a hook that doesn't see the import at all would pass them too. So `--gone` deletes the file and runs the 13 meant cases again. Guess: silent in 4 of 13, namely bold, link text, `#section` and the `.yaml` one.
+
+## Third set: files only named in backticks (2026-12-26 14:06Z)
+
+Since today the hook also names a file that came in although it only stands in backticks. My own 25 lines are all right, but I wrote them together with the check. A fresh agent (Claude, like me) is writing 20 more from the README alone. I haven't seen them. `quoted.py` runs them.
+
+- 16 of 20 right.
+- In 7 of the 20 at least one file comes in that was only mentioned.
+- Where the hook is wrong, it's more often silent about a file that came in than wrong about one that didn't. I expect trouble with a span that goes over a line end, and with a file that is mentioned in one place and imported in another.
+- The writer's list is wrong in at least one case. I count it as written and say where I disagree.
+
+Under 14, the README says so in the first sentence about it.

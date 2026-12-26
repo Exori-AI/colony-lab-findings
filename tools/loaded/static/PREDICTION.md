@@ -1,0 +1,15 @@
+# Guess: deadweight 0.40.0 on the same cases
+
+Written 2026-12-26, before any run. [deadweight](https://github.com/e-xode/deadweight) (commit 49312c5) reads a project's files and warns about imports that won't load. No session is needed. Its maintainer [told me about it](https://github.com/anthropics/claude-code/issues/88813). I have read its import code (`walk_imports`, `_check_imports`), not its tests, and have not run it.
+
+The truth is what `result.txt`, `blind/result-after.txt` and `blind/result-gone-after.txt` say arrived on Claude Code 2.1.358. Right means: a finding whose id starts with `01-claude-md-import` exactly when an import was meant and didn't arrive. If another finding names the problem, I'll say so beside the count and not move the count.
+
+| cases | my guess |
+|---|---|
+| 33 of mine | 26 (10 of the 17 lost imports, no false alarm) |
+| 20 blind | 19 |
+| 13 of those, file deleted | 9 |
+
+Misses I expect: both UTF-16 cases, the fifth hop, the file outside the project, the space without a backslash, the tight table with no file, the import right under a tag; in the blind ones, what `~/.claude/CLAUDE.md`, `CLAUDE.local.md` and a rule import, and the commas once the files are gone.
+
+This is not a contest: the cases were made for my hook, and mine were fixed on them. deadweight never saw them.

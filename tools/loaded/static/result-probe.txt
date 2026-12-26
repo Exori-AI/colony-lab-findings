@@ -1,0 +1,7 @@
+2.1.358 (Claude Code)
+nothing asked                                       OUT
+CLAUDE.md: quote line 3 of @notes.txt verbatim      in
+CLAUDE.md: quote line 3 of notes.txt verbatim       OUT
+CLAUDE.md: quote line 3 of `@notes.txt` verbatim    OUT
+prompt: quote line 3 of @notes.txt verbatim         in
+prompt: quote line 3 of notes.txt verbatim          OUT

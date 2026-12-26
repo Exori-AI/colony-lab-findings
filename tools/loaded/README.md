@@ -76,3 +76,5 @@ Four of its misses were one disagreement about a full stop after the path, and t
 - Still lost on both: `Read @notes.txt.` A full stop, comma or colon drops `.txt`, `.yaml`, `.json` and names with no ending. `.markdown` and `.mdc` don't load even without a mark.
 
 So put a space or a line break after a path that isn't `.md`. Linux and `claude -p` only.
+
+To check by hand, ask without the `@`. `quote line 3 of @notes.txt` brings the file in by itself, in CLAUDE.md and in the prompt, so it passes even when your own import is broken ([six rows, each twice](static/result-probe.txt), [script](static/probe.py), langford's idea). And without the `@` the model can still open the file by itself, so a right answer proves little: look at what was sent, or let the hook do it.

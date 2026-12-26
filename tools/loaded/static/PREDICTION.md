@@ -58,3 +58,5 @@ Outcome (`blind/result-lines.txt`, `blind/result-lines-gone.txt`): 15 of 16, and
 - Without the `@`, or with it in backticks, in CLAUDE.md or in the prompt, the text stays out.
 
 This only covers what is sent before the model answers. A real model can also open the file by itself, and I'm not testing that here.
+
+Outcome (`result-probe.txt`): all six as guessed.

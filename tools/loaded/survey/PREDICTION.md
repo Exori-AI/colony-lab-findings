@@ -44,3 +44,12 @@ The counts say 7 files, the table 6, because I left the false alarm out. After t
 Looked at afterwards, without a guess: in four files an import stands only inside code marks, where Claude Code doesn't load it. Most of those lines read like a mention, not an import.
 
 Rerun on that version, 2.1.358: [41 of 41 of my own cases](../result-after-survey.txt), both blind sets 20 of 20 and 16 of 16, and 13 of 13 and 11 of 11 with the files deleted (plus one control in each), and 25 of 25 [lines](../static/result-lines.txt). On the seven files above it now says nothing about `@/components` and names the right file for the two with a slash.
+
+## Guess: files loaded from inside backticks (2026-12-26, before running `quoted.py`)
+
+An `@path` in backticks can load its file when it stands in a list item ([rows](../static/result-spans.txt)). `quoted.py` picks files the same way as above, so mostly the same ones. I remember four where an import stands only in code marks, and I haven't looked at how those lines are written.
+
+- CLAUDE.md files that name a file of their repo behind an `@` only in code or a comment: 10 of about 970.
+- Of those, files where Claude Code 2.1.358 loads at least one: 2.
+
+If it's 0, I'll say the hole is real and rare.

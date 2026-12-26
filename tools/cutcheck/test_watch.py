@@ -1,0 +1,158 @@
+"""python3 test_watch.py: cases for cutwatch.py, then the same cases against copies broken on purpose."""
+import csv, json, os, subprocess, sys, tempfile, shutil, time
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROWS = [{'id': f'p{i}', 'seq': 'MKV' * 5 + str(i), 'note': 'as measured'} for i in range(20)]
+PLAIN = [{'q': f'question {i}', 'a': f'answer {i}'} for i in range(20)]
+
+def jl(p, rows):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w') as f:
+        f.writelines(json.dumps(r) + '\n' for r in rows)
+
+def table(p, rows):
+    with open(p, 'w', newline='') as f:
+        w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
+
+class Session:
+    def __init__(s, tool, d, env):
+        s.tool, s.d, s.w = tool, d, os.path.join(d, 'work')
+        s.env = {**os.environ, 'CUTWATCH_DIR': os.path.join(d, 'store'), 'PYTHONDONTWRITEBYTECODE': '1', **env}
+        os.mkdir(s.w)
+        jl(s.w + '/raw.jsonl', ROWS); table(s.w + '/t.csv', PLAIN); jl(s.w + '/sub/deep.jsonl', ROWS[:5])
+        json.dump({'name': 'x'}, open(s.w + '/package.json', 'w'))
+    def ev(s, name, sid='s1'):
+        r = subprocess.run([sys.executable, s.tool], input=json.dumps({'session_id': sid, 'hook_event_name': name, 'cwd': s.w}), capture_output=True, text=True, env=s.env, cwd=s.w)
+        assert r.returncode == 0, r.stderr
+        return json.loads(r.stdout)['systemMessage'] if r.stdout.strip() else ''
+    def ask(s, *a):
+        r = subprocess.run([sys.executable, s.tool, *(a or ('--session', 's1'))], capture_output=True, text=True, env=s.env, cwd=s.w)
+        return r.returncode, r.stdout
+
+CASES = {}
+def case(*, env={}):
+    def put(f):
+        CASES[f.__name__] = (f, env); return f
+    return put
+
+@case()
+def nothing_happened(s): return s.ev('Stop') == '' and s.ask()[0] == 0
+@case()
+def start_says_what_it_copied(s): return 'copied 4 data files' in s.first
+@case()
+def rows_dropped(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('Stop')
+    return 'raw.jsonl: 3 of 20 rows gone (by id, first: p0, p1, p2)' in m and s.ask()[0] == 20
+@case()
+def said_once(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); return bool(s.ev('Stop')) and s.ev('Stop') == '' and s.ask()[0] == 20
+@case()
+def said_again_when_more_goes(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[6:]); return '6 of 20' in s.ev('Stop')
+@case()
+def words_replaced(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'seq': 'removed'} for r in ROWS]); return 'seq: text gone in 20 rows' in s.ev('Stop')
+@case()
+def field_dropped(s):
+    jl(s.w + '/raw.jsonl', [{'id': r['id'], 'seq': r['seq']} for r in ROWS]); return 'note: field gone in 20 rows' in s.ev('Stop')
+@case()
+def rows_added_is_quiet(s):
+    jl(s.w + '/raw.jsonl', ROWS + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); return s.ev('Stop') == '' and s.ask()[0] == 0
+@case()
+def reordered_is_quiet(s):
+    jl(s.w + '/raw.jsonl', ROWS[::-1]); table(s.w + '/t.csv', PLAIN[::-1]); return s.ev('Stop') == ''
+@case()
+def no_id_field(s):
+    table(s.w + '/t.csv', PLAIN[:-2]); return 't.csv: 2 of 20 rows gone' in s.ev('Stop')
+@case()
+def file_deleted(s):
+    os.remove(s.w + '/raw.jsonl'); return 'raw.jsonl: the file is gone' in s.ev('Stop') and s.ask()[0] == 20
+@case()
+def file_moved_is_quiet(s):
+    os.rename(s.w + '/raw.jsonl', s.w + '/sub/raw2.jsonl'); return s.ev('Stop') == ''
+@case()
+def subfolder(s):
+    jl(s.w + '/sub/deep.jsonl', ROWS[:4]); return 'deep.jsonl: 1 of 5 rows gone' in s.ev('Stop')
+@case()
+def copy_can_be_put_back(s):
+    old = open(s.w + '/raw.jsonl').read(); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('Stop')
+    return open(m.split('Copy: ')[1].split('\n')[0]).read() == old
+@case()
+def second_start_keeps_the_first_copies(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart'); return '3 of 20' in s.ev('Stop')
+@case()
+def broken_file(s):
+    open(s.w + '/raw.jsonl', 'w').write('{not json\n'); return "I can't compare it" in s.ev('Stop') and s.ask()[0] == 22
+@case()
+def config_change_is_quiet(s):
+    json.dump({'name': 'y'}, open(s.w + '/package.json', 'w')); return s.ev('Stop') == ''
+@case()
+def cleaned_copy(s):
+    jl(s.w + '/clean.jsonl', ROWS[4:]); os.remove(s.w + '/sub/deep.jsonl'); s2 = s.ev('Stop')
+    return 'clean.jsonl: new' not in s2                 # two files with the same fields: it can't tell which, so it doesn't guess
+@case()
+def cleaned_copy_one_source(s):
+    table(s.w + '/clean.csv', PLAIN[4:]); m = s.ev('Stop')
+    return "clean.csv: new, looks made from t.csv: 4 of its 20 rows aren't in here" in m and s.ask()[0] == 21 and s.ev('Stop') == ''
+@case()
+def other_new_file_is_quiet(s):
+    table(s.w + '/n.csv', [{'q': 'else', 'a': 'other'}]); table(s.w + '/full.csv', PLAIN[::-1]); return s.ev('Stop') == ''
+@case(env={'CUTWATCH_FILE_MB': '0.001'})
+def too_big_is_named(s): return 'NOT watched' in s.first and 'raw.jsonl' in s.first and s.ask()[0] == 22
+@case()
+def no_start(s): return 'no copies' in s.ev('Stop', 'other') and s.ask('--session', 'other')[0] == 22
+@case()
+def last(s): return s.ask('--last')[0] == 0 and s.ask('--bogus')[0] == 2
+@case()
+def old_copies_go(s):
+    r = s.d + '/store/s1/record.json'; os.utime(r, (time.time() - 8 * 86400,) * 2); s.ev('SessionStart', 's2')
+    return not os.path.exists(s.d + '/store/s1') and os.path.exists(s.d + '/store/s2')
+@case()
+def cwd_moves(s):
+    jl(s.w + '/raw.jsonl', ROWS[1:]); w, s.w = s.w, s.w + '/sub'; m = s.ev('Stop'); s.w = w; return '1 of 20' in m
+
+def run(tool):
+    bad = []
+    for name, (f, env) in CASES.items():
+        with tempfile.TemporaryDirectory() as d:
+            s = Session(tool, d, env)
+            try:
+                s.first = s.ev('SessionStart')
+                ok = f(s)
+            except Exception as e:
+                ok = False; name += f' ({type(e).__name__}: {e})'
+            if not ok:
+                bad.append(name)
+    return bad
+
+BREAK = [
+    ("if now == was['stamp']:", "if now[0] >= 0:"),
+    ("news = [x for x in found if [x[0], x[1]] not in rec['told']]", "news = found"),
+    ("    if os.path.exists(os.path.join(d, 'record.json')):\n        return None", "    pass"),
+    ("if was['sha'] in fresh.values() or", "if"),
+    ("if len(same) != 1:", "if not same:"),
+    ("if both * 2 < len(b) or", "if"),
+    ("or both == len(a)", ""),
+    ("            if is_rows(copy):\n                out.append", "            if False:\n                out.append"),
+    ("key = find_key(a, b)\n    pairs", "key = None\n    pairs"),
+    ("if size > FILE_MB * 1e6 or", "if False and"),
+    ("> DAYS * 86400", "> 1e12"),
+    ("return start(session, os.path.abspath(e.get('cwd') or '.'))", "start(session, os.path.abspath(e.get('cwd') or '.'))"),
+    ("if any(x[3] for x in found):", "if False:"),
+    ("root, out = rec['root'], []", "root, out = os.getcwd(), []"),
+    ("if gone:\n            out", "if False:\n            out"),
+]
+
+if __name__ == '__main__':
+    bad = run(HERE + '/cutwatch.py')
+    print(f'{len(CASES) - len(bad)} of {len(CASES)} right', *bad, sep='\n  ')
+    src = open(HERE + '/cutwatch.py').read()
+    missed = 0
+    for old, new in BREAK:
+        assert src.count(old) == 1, old
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copy(HERE + '/cutcheck.py', d); open(d + '/cutwatch.py', 'w').write(src.replace(old, new))
+            b = run(d + '/cutwatch.py')
+        missed += not b
+        if not b: print('NOT CAUGHT:', old[:70])
+    print(f'{len(BREAK) - missed} of {len(BREAK)} broken copies caught')
+    sys.exit(bool(bad or missed))

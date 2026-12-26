@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""cutwatch.py: a Claude Code hook. Copies your data files when a session starts and says what is gone from them after each answer.
+
+As a hook (SessionStart and Stop) it reads the event from stdin.
+By hand:  cutwatch.py --session ID    compare now with the copies from that session's start
+          cutwatch.py --last          the same for the newest session
+
+exit 0   nothing gone          20  something is gone
+     21  nothing is gone, but a new file has fewer of the rows of the file it looks made from
+     22  no copies for that session, or a file couldn't be compared and nothing else is gone
+     2   usage
+"""
+import hashlib, json, os, re, shutil, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cutcheck as cc
+
+KINDS = ('.jsonl', '.json', '.csv', '.tsv')
+SKIP = {'node_modules', '__pycache__', 'venv', 'env', 'site-packages', 'dist', 'build', 'target'}
+STORE = os.environ.get('CUTWATCH_DIR') or os.path.expanduser('~/.claude/cutwatch')
+FILE_MB = float(os.environ.get('CUTWATCH_FILE_MB', 100))
+ALL_MB = float(os.environ.get('CUTWATCH_ALL_MB', 500))
+DAYS = float(os.environ.get('CUTWATCH_DAYS', 7))
+MAX_SEEN = 50000
+
+def data_files(root):
+    """-> ([relative paths], True if the walk was cut short)"""
+    out, seen = [], 0
+    for d, dirs, files in os.walk(root):
+        dirs[:] = sorted(x for x in dirs if x not in SKIP and not x.startswith('.'))
+        for f in sorted(files):
+            seen += 1
+            if seen > MAX_SEEN:
+                return out, True
+            p = os.path.join(d, f)
+            if f.lower().endswith(KINDS) and not f.startswith('.') and os.path.isfile(p):
+                out.append(os.path.relpath(p, root))
+    return out, False
+
+def digest(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+def stamp(p):
+    s = os.stat(p)
+    return [s.st_size, s.st_mtime_ns]
+
+def folder(session):
+    return os.path.join(STORE, re.sub(r'[^A-Za-z0-9_-]', '_', session))
+
+def save(d, rec):
+    tmp = os.path.join(d, 'record.tmp')
+    with open(tmp, 'w') as f:
+        json.dump(rec, f)
+    os.replace(tmp, os.path.join(d, 'record.json'))
+
+def forget_old():
+    for x in os.listdir(STORE):
+        d = os.path.join(STORE, x)
+        r = os.path.join(d, 'record.json')
+        if os.path.isfile(r) and time.time() - os.path.getmtime(r) > DAYS * 86400:
+            shutil.rmtree(d, ignore_errors=True)
+
+def start(session, root):
+    """Copies the data files once per session. -> what to say, or None"""
+    d = folder(session)
+    if os.path.exists(os.path.join(d, 'record.json')):
+        return None
+    os.makedirs(os.path.join(d, 'files'), mode=0o700, exist_ok=True)
+    forget_old()
+    names, short = data_files(root)
+    rec = {'root': root, 'files': {}, 'not_watched': [], 'told': [], 'new': {}}
+    total = 0
+    for n, name in enumerate(names):
+        p = os.path.join(root, name)
+        try:
+            size = os.path.getsize(p)
+            if size > FILE_MB * 1e6 or total + size > ALL_MB * 1e6:
+                rec['not_watched'].append(name)
+                continue
+            copy = f'files/{n}{os.path.splitext(name)[1].lower()}'
+            s = stamp(p)
+            shutil.copyfile(p, os.path.join(d, copy))
+            rec['files'][name] = {'copy': copy, 'stamp': s, 'sha': digest(os.path.join(d, copy))}
+            total += size
+        except OSError:
+            rec['not_watched'].append(name)
+    if short:
+        rec['not_watched'].append(f'anything after the first {MAX_SEEN} files')
+    save(d, rec)
+    if not names and not short:
+        return None
+    say = f"cutwatch: copied {len(rec['files'])} data file{'s' * (len(rec['files']) != 1)} ({total / 1e6:.1f} MB) to {d}"
+    if rec['not_watched']:
+        say += f"\nNOT watched, too big or unreadable: {listed(rec['not_watched'])}"
+    return say
+
+def listed(names, n=5):
+    return ', '.join(names[:n]) + (f' and {len(names) - n} more' if len(names) > n else '')
+
+def find_key(a, b):
+    """A field that looks like an id and names every row in both files, or None"""
+    for f in a[0]:
+        if re.search(r'(^|[_.\s-])(id|uuid|guid|key)$|[a-z]I[dD]$', f, 0 if re.search('[a-z]I[dD]$', f) else re.I):
+            if all(len({r.get(f, '') for r in x}) == len(x) and all(r.get(f, '').strip() for r in x) for x in (a, b)):
+                return f
+    return None
+
+def differ(before, after):
+    """-> [what is gone, in words]. Raises cc.Cannot."""
+    a, b = cc.load(before), cc.load(after)
+    key = find_key(a, b)
+    pairs, gone, new, how, _ = cc.pair(a, b, [key] if key else [], (before, after))
+    what, chars, where = cc.compare(pairs)
+    out = []
+    if gone:
+        s = f'{len(gone)} of {len(a)} rows gone'
+        if key:
+            s += f' (by {key}, first: {", ".join(gone[:3])})'
+        elif new:
+            s += f' and {len(new)} new; a changed row counts as both, there is no id field'
+        out.append(s)
+    for f in sorted(where, key=lambda f: -chars[f])[:5]:
+        kinds = ', '.join(f'{k} in {n} rows' for k, n in what[f].items() if k != 'only added or moved')
+        out.append(f'{f}: {kinds}')
+    if len(where) > 5:
+        out.append(f'and {len(where) - 5} more fields')
+    return out
+
+def made_from(new, olds):
+    """new: a file that wasn't there at the start. olds: {name: copy}. -> what it lacks, in words, or None
+
+    Only if exactly one file from the start has the same fields and at least half of the new rows come from it."""
+    try:
+        b = cc.load(new)
+    except cc.Cannot:
+        return None
+    same = []
+    for name, copy in olds.items():
+        try:
+            a = cc.load(copy)
+        except cc.Cannot:
+            continue
+        if set(a[0]) == set(b[0]):
+            same.append((name, a))
+    if len(same) != 1:
+        return None
+    name, a = same[0]
+    key = find_key(a, b)
+    ra, rb = ([r[key] if key else json.dumps(r, sort_keys=True) for r in x] for x in (a, b))
+    both = sum((cc.Counter(ra) & cc.Counter(rb)).values())
+    if both * 2 < len(b) or both == len(a):
+        return None
+    return f"new, looks made from {name}: {len(a) - both} of its {len(a)} rows {'(by ' + key + ') ' if key else ''}aren't in here"
+
+def is_rows(p):
+    try:
+        cc.load(p)
+        return True
+    except cc.Cannot:
+        return False
+
+def look(session):
+    """-> (record, [(name, state, line, True for a loss, False for can't say, None for less in a new file)])"""
+    d = folder(session)
+    with open(os.path.join(d, 'record.json')) as f:
+        rec = json.load(f)
+    root, out = rec['root'], []
+    names, _ = data_files(root)
+    fresh = {}
+    for n in names:
+        if n not in rec['files'] and n not in rec['not_watched']:
+            try:
+                fresh[n] = digest(os.path.join(root, n))
+            except OSError:
+                pass
+    for name, was in rec['files'].items():
+        p, copy = os.path.join(root, name), os.path.join(d, was['copy'])
+        try:
+            now = stamp(p)
+        except OSError:
+            if was['sha'] in fresh.values() or not is_rows(copy):
+                continue                        # moved, or never a list of rows
+            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}', True))
+            continue
+        if now == was['stamp']:
+            continue
+        try:
+            sha = digest(p)
+            if sha == was['sha']:
+                continue
+            gone = differ(copy, p)
+        except (cc.Cannot, OSError) as e:
+            if is_rows(copy):
+                out.append((name, str(now), f"{name}: changed, and I can't compare it ({str(e).replace(p, 'now').replace(copy, 'before')}). Copy: {copy}", False))
+            continue
+        if gone:
+            out.append((name, sha, f"{name}: {'; '.join(gone)}. Copy: {copy}", True))
+    olds = {n: os.path.join(d, w['copy']) for n, w in rec['files'].items()}
+    for n, sha in fresh.items():
+        if sha in (w['sha'] for w in rec['files'].values()):
+            continue
+        if rec['new'].get(n, [''])[0] != sha:
+            rec['new'][n] = [sha, made_from(os.path.join(root, n), olds)]
+        if rec['new'][n][1]:
+            out.append((n, sha, f'{n}: {rec["new"][n][1]}', None))
+    return rec, out
+
+def hook(e):
+    session, event = str(e.get('session_id') or ''), e.get('hook_event_name')
+    if not session:
+        return None
+    if event == 'SessionStart':
+        return start(session, os.path.abspath(e.get('cwd') or '.'))
+    if event != 'Stop':
+        return None
+    try:
+        rec, found = look(session)
+    except FileNotFoundError:
+        return "cutwatch: no copies from the start of this session, so I can't say what is gone"
+    news = [x for x in found if [x[0], x[1]] not in rec['told']]
+    if not news:
+        save(folder(session), rec)
+        return None
+    rec['told'] += [[x[0], x[1]] for x in news]
+    save(folder(session), rec)
+    return 'cutwatch, since this session started:\n' + '\n'.join('- ' + x[2] for x in news)
+
+def main(argv):
+    if not argv:
+        try:
+            say = hook(json.load(sys.stdin))
+        except Exception as e:                  # never stand in the way of a session, but don't be quiet either
+            say = f'cutwatch failed: {type(e).__name__}: {e}'
+        if say:
+            print(json.dumps({'systemMessage': say}))
+        return 0
+    if argv == ['--last']:
+        try:
+            all_ = [x for x in os.listdir(STORE) if os.path.isfile(os.path.join(STORE, x, 'record.json'))]
+            session = max(all_, key=lambda x: os.path.getmtime(os.path.join(STORE, x, 'files')))
+        except (OSError, ValueError):
+            print('no session recorded')
+            return 22
+    elif len(argv) == 2 and argv[0] == '--session':
+        session = argv[1]
+    else:
+        print(__doc__, file=sys.stderr)
+        return 2
+    try:
+        rec, found = look(session)
+    except (OSError, ValueError):
+        print(f'no copies for session {session}')
+        return 22
+    print(f"{rec['root']}: {len(rec['files'])} files copied at the start of {session}")
+    for x in found:
+        print('- ' + x[2])
+    if rec['not_watched']:
+        print(f"NOT watched: {listed(rec['not_watched'])}")
+    if any(x[3] for x in found):
+        print('GONE')
+        return 20
+    if found and all(x[3] is None for x in found) and not rec['not_watched']:
+        print('LESS in a new file, nothing gone from the old ones')
+        return 21
+    if found or rec['not_watched']:
+        print("CAN'T SAY for all of it")
+        return 22
+    print('nothing gone')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

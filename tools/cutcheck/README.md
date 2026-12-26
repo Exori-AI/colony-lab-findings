@@ -1,3 +1,51 @@
+# cutwatch.py: the same, without having to think of it
+
+`cutcheck.py` needs the file from before, and by the time you want it, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares, and speaks up if something is gone:
+
+    cutwatch, since this session started:
+    - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
+
+**Install.** Save `cutwatch.py` and `cutcheck.py` in the same folder, and put this in `~/.claude/settings.json` (Python 3, no packages):
+
+```json
+{"hooks": {
+  "SessionStart": [{"hooks": [{"type": "command", "command": "python3 /path/to/cutwatch.py"}]}],
+  "Stop":         [{"hooks": [{"type": "command", "command": "python3 /path/to/cutwatch.py"}]}]
+}}
+```
+
+Start a session in a folder with a data file: it says how many it copied. No such line means there are no data files, or the hook isn't running.
+
+**What it says**
+- rows gone from a `.jsonl`, `.json` (a list of rows), `.csv` or `.tsv` file, and words or fields gone from the rows that are left. "Gone" means the same as for `cutcheck.py`, below.
+- a data file that was deleted. One that was moved or renamed inside the folder, unchanged, isn't mentioned.
+- a file it can't read any more.
+- a new file that looks made from one that was there at the start, with fewer of its rows: same fields, at least half of its rows from there. If two old files have those same fields it can't tell which, and says nothing.
+
+Each thing is said once, and again when that file changes further. Added rows and a new order are not mentioned. The agent isn't told; only you see it.
+
+**After a script.** Plain `claude -p` and `--output-format json` don't show what hooks say. Ask right after: `python3 cutwatch.py --last`, or `--session ID` if more than one session may be running.
+
+| exit | meaning |
+|---|---|
+| 0 | nothing gone |
+| 20 | something is gone |
+| 21 | nothing is gone, but a new file has fewer rows than the one it looks made from |
+| 22 | no copies for that session, or some file wasn't watched or couldn't be compared, and the rest is fine |
+| 2 | usage |
+
+**Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. Otherwise whole rows are matched, and a changed row can count as one gone and one new.
+
+**Limits**
+- It tells you, it doesn't stop anything. The copy is your way back.
+- **It copies your data**, to `~/.claude/cutwatch/`, readable only by you. Copies are deleted when a session starts and they are more than 7 days old (`CUTWATCH_DAYS`). It sends nothing.
+- Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
+- It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.
+- An agent that runs as you can also change the copies.
+- What you change yourself during the session counts too. A resumed session is compared with its first start.
+
+**How far I tested it (2026-12-26, Linux, Claude Code 2.1.358):** [25 cases of my own](test_watch.py), and 15 copies broken on purpose, each caught by at least one of them. In Claude Code itself, with a local server in the model's place ([live.py](live.py)): shown in an ordinary session and with `stream-json`, not shown with plain `-p` or `json`, `--last` right in all four. Cases by another writer: [guess first](blind/PREDICTION-watch.md), result to follow. I haven't run it with a real model, on Windows or on macOS.
+
 # cutcheck.py
 
 An agent cleaned your dataset. What was in it before and isn't in it now? This compares the two files, so you don't have to rely on the agent's summary.

@@ -72,10 +72,7 @@ def score(title, cases, results):
     print(f'{right} of {len(cases)} right')
 
 
-if __name__ == '__main__':
-    if '--raw' in sys.argv:
-        print(json.dumps(audit(c.CASES['no such file'][0]), indent=1)[:3000])
-        sys.exit()
+def main():
     blind, gone = {}, {}
     for name, case in json.loads((HERE.parent / 'blind/cases.json').read_text()).items():
         files = {}
@@ -88,3 +85,10 @@ if __name__ == '__main__':
     score('marks in pairs', {l.replace('\n', '⏎')[:31]: ({'CLAUDE.md': f'# Notes\n\n{l}\n'.encode(), 'a.md': c.FACT.encode(), 'b.md': c.FACT.encode(), 'c.txt': c.FACT.encode()}, l) for l in pairs.lines.LINES}, None)
     score('blind cases', blind, 'blind/result-after.txt')
     score('blind cases, file deleted', gone, 'blind/result-gone-after.txt')
+
+
+if __name__ == '__main__':
+    if '--raw' in sys.argv:
+        print(json.dumps(audit(c.CASES['no such file'][0]), indent=1)[:3000])
+        sys.exit()
+    main()

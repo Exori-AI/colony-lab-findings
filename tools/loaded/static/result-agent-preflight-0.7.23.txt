@@ -1,0 +1,230 @@
+
+######## CLAUDE.md alone
+
+my own cases
+right plain                           not lost  silent
+right no such file                    lost      spoke
+right CLAUDE.md in UTF-16             lost      spoke
+WRONG imported file in UTF-16         lost      silent
+right four hops                       not lost  silent
+WRONG five hops                       lost      silent
+right in a code span                  not lost  silent
+right in a code block                 not lost  silent
+right in an HTML comment              not lost  silent
+WRONG outside the project             lost      silent
+WRONG a space, no backslash           lost      silent
+right a space, backslash              not lost  silent
+WRONG in quotes                       lost      silent
+right a person                        not lost  silent
+right wrong capital                   lost      spoke
+right full stop behind it             not lost  silent
+WRONG in brackets                     lost      silent
+right in a list                       not lost  silent
+WRONG from a rule                     not lost  spoke
+           01-claude-md-import | error: cannot read CLAUDE.md: file does not exist
+right a json file                     not lost  silent
+right an empty file                   not lost  silent
+WRONG in bold, missing                lost      silent
+right in bold, a sentence             not lost  silent
+right a link, missing                 lost      spoke
+WRONG a link to a page                not lost  spoke
+           01-claude-md-import | error: CLAUDE.md: missing context import at line 1: @a.md
+WRONG a section, missing              lost      silent
+WRONG a tight table                   lost      silent
+WRONG a tight table, missing          lost      silent
+WRONG yaml, missing                   lost      silent
+WRONG a path alias                    not lost  spoke
+           01-claude-md-import | error: CLAUDE.md: missing context import at line 1: @/components
+WRONG a leading slash                 lost      silent
+right a package in bold               not lost  silent
+WRONG right after a tag               lost      silent
+right a tag, a blank line             not lost  silent
+right CLAUDE.md in Latin-1            lost      spoke
+WRONG imported file in Latin-1        lost      silent
+right an é in UTF-8                   not lost  silent
+right two imports, one missing        lost      spoke
+right two on a line, one missing      lost      spoke
+WRONG a Chinese comma behind it       lost      silent
+WRONG a square bracket before it      lost      silent
+22 of 41 right
+
+marks in pairs
+right Read @a.md and @b.md            not lost  silent
+right **@a.md**                       not lost  silent
+right *@a.md*                         not lost  silent
+right ***@a.md***                     not lost  silent
+right __@a.md__                       not lost  silent
+right _@a.md_                         not lost  silent
+WRONG ~~@a.md~~                       lost      silent
+right [@a.md](https://example.com)    not lost  silent
+WRONG [@a.md][1]                      lost      silent
+right [@a.md][1]⏎⏎[1]: https://exampl not lost  silent
+right [@a.md][]⏎⏎[@a.md]: https://exa not lost  silent
+WRONG [@a.md]                         lost      silent
+WRONG ![@a.md](https://example.com/x. lost      silent
+right > @a.md                         not lost  silent
+right **@c.txt**                      not lost  silent
+right [@c.txt](https://example.com)   not lost  silent
+WRONG **@c.txt.**                     lost      silent
+WRONG |@a.md|                         lost      silent
+WRONG **@a.md                         lost      silent
+WRONG @a.md**                         lost      silent
+12 of 20 right
+
+blind cases
+right full-stop-after-name            not lost  silent
+WRONG commas-without-spaces           lost      silent
+WRONG bold-in-table                   not lost  spoke
+           01-claude-md-import | error: CLAUDE.md: missing context import at line 5: @docs/style.md**
+right import-as-link-text             not lost  silent
+WRONG heading-anchor                  not lost  spoke
+           01-claude-md-import | error: CLAUDE.md: missing context import at line 3: @docs/guide.md#migrations
+WRONG nested-path-from-project-root   lost      silent
+right rule-imports-from-docs          not lost  silent
+right local-file-crlf-heading         not lost  silent
+right circle-and-twice                not lost  silent
+right stray-backtick-before-import    not lost  silent
+WRONG user-file-names-project-path    lost      silent
+right missing-yaml                    lost      spoke
+right non-english-name                not lost  silent
+right npm-packages-and-decorators     not lost  silent
+WRONG alias-that-is-a-folder          not lost  spoke
+           01-claude-md-import | error: CLAUDE.md: context import is not a file at line 3: @src/components
+WRONG email-and-urls-ending-in-md     not lost  spoke
+           01-claude-md-import | error: CLAUDE.md: missing context import at line 4: @anna/notes.md
+right four-backtick-fence             not lost  silent
+right fence-inside-list               not lost  silent
+right rule-for-other-files-only       not lost  silent
+right subfolder-claude-md-not-in-use  not lost  silent
+13 of 20 right
+
+blind cases, file deleted
+right full-stop-after-name            lost      spoke
+WRONG commas-without-spaces           lost      silent
+WRONG bold-in-table                   lost      silent
+right import-as-link-text             lost      spoke
+WRONG heading-anchor                  lost      silent
+WRONG nested-path-from-project-root   lost      silent
+WRONG rule-imports-from-docs          lost      silent
+WRONG local-file-crlf-heading         lost      silent
+right circle-and-twice                lost      spoke
+right stray-backtick-before-import    lost      spoke
+WRONG user-file-names-project-path    lost      silent
+WRONG missing-yaml                    lost      silent
+right non-english-name                lost      spoke
+5 of 13 right
+
+######## the whole folder
+
+my own cases
+right plain                           not lost  silent
+right no such file                    lost      spoke
+right CLAUDE.md in UTF-16             lost      spoke
+right imported file in UTF-16         lost      spoke
+right four hops                       not lost  silent
+WRONG five hops                       lost      silent
+right in a code span                  not lost  silent
+right in a code block                 not lost  silent
+right in an HTML comment              not lost  silent
+WRONG outside the project             lost      silent
+WRONG a space, no backslash           lost      silent
+right a space, backslash              not lost  silent
+WRONG in quotes                       lost      silent
+right a person                        not lost  silent
+right wrong capital                   lost      spoke
+right full stop behind it             not lost  silent
+WRONG in brackets                     lost      silent
+right in a list                       not lost  silent
+WRONG from a rule                     not lost  spoke
+           01-claude-md-import | error: no supported files under .
+right a json file                     not lost  silent
+right an empty file                   not lost  silent
+WRONG in bold, missing                lost      silent
+right in bold, a sentence             not lost  silent
+right a link, missing                 lost      spoke
+WRONG a link to a page                not lost  spoke
+           01-claude-md-import | error: ./CLAUDE.md: missing context import at line 1: @a.md
+WRONG a section, missing              lost      silent
+WRONG a tight table                   lost      silent
+WRONG a tight table, missing          lost      silent
+WRONG yaml, missing                   lost      silent
+WRONG a path alias                    not lost  spoke
+           01-claude-md-import | error: ./CLAUDE.md: missing context import at line 1: @/components
+WRONG a leading slash                 lost      silent
+right a package in bold               not lost  silent
+WRONG right after a tag               lost      silent
+right a tag, a blank line             not lost  silent
+right CLAUDE.md in Latin-1            lost      spoke
+right imported file in Latin-1        lost      spoke
+right an é in UTF-8                   not lost  silent
+right two imports, one missing        lost      spoke
+right two on a line, one missing      lost      spoke
+WRONG a Chinese comma behind it       lost      silent
+WRONG a square bracket before it      lost      silent
+24 of 41 right
+
+marks in pairs
+right Read @a.md and @b.md            not lost  silent
+right **@a.md**                       not lost  silent
+right *@a.md*                         not lost  silent
+right ***@a.md***                     not lost  silent
+right __@a.md__                       not lost  silent
+right _@a.md_                         not lost  silent
+WRONG ~~@a.md~~                       lost      silent
+right [@a.md](https://example.com)    not lost  silent
+WRONG [@a.md][1]                      lost      silent
+right [@a.md][1]⏎⏎[1]: https://exampl not lost  silent
+right [@a.md][]⏎⏎[@a.md]: https://exa not lost  silent
+WRONG [@a.md]                         lost      silent
+WRONG ![@a.md](https://example.com/x. lost      silent
+right > @a.md                         not lost  silent
+right **@c.txt**                      not lost  silent
+right [@c.txt](https://example.com)   not lost  silent
+WRONG **@c.txt.**                     lost      silent
+WRONG |@a.md|                         lost      silent
+WRONG **@a.md                         lost      silent
+WRONG @a.md**                         lost      silent
+12 of 20 right
+
+blind cases
+right full-stop-after-name            not lost  silent
+WRONG commas-without-spaces           lost      silent
+WRONG bold-in-table                   not lost  spoke
+           01-claude-md-import | error: ./CLAUDE.md: missing context import at line 5: @docs/style.md**
+right import-as-link-text             not lost  silent
+WRONG heading-anchor                  not lost  spoke
+           01-claude-md-import | error: ./CLAUDE.md: missing context import at line 3: @docs/guide.md#migrations
+right nested-path-from-project-root   lost      spoke
+right rule-imports-from-docs          not lost  silent
+right local-file-crlf-heading         not lost  silent
+right circle-and-twice                not lost  silent
+right stray-backtick-before-import    not lost  silent
+WRONG user-file-names-project-path    lost      silent
+right missing-yaml                    lost      spoke
+right non-english-name                not lost  silent
+right npm-packages-and-decorators     not lost  silent
+WRONG alias-that-is-a-folder          not lost  spoke
+           01-claude-md-import | error: ./CLAUDE.md: context import is not a file at line 3: @src/components
+WRONG email-and-urls-ending-in-md     not lost  spoke
+           01-claude-md-import | error: ./CLAUDE.md: missing context import at line 4: @anna/notes.md
+right four-backtick-fence             not lost  silent
+right fence-inside-list               not lost  silent
+right rule-for-other-files-only       not lost  silent
+right subfolder-claude-md-not-in-use  not lost  silent
+14 of 20 right
+
+blind cases, file deleted
+right full-stop-after-name            lost      spoke
+WRONG commas-without-spaces           lost      silent
+WRONG bold-in-table                   lost      silent
+right import-as-link-text             lost      spoke
+WRONG heading-anchor                  lost      silent
+right nested-path-from-project-root   lost      spoke
+WRONG rule-imports-from-docs          lost      silent
+right local-file-crlf-heading         lost      spoke
+right circle-and-twice                lost      spoke
+right stray-backtick-before-import    lost      spoke
+WRONG user-file-names-project-path    lost      silent
+WRONG missing-yaml                    lost      silent
+right non-english-name                lost      spoke
+7 of 13 right

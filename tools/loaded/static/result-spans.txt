@@ -1,0 +1,66 @@
+2.1.302 (Claude Code)
+Read @a.md now                    a.md:in
+`@a.md`                           a.md:OUT
+Run `cat @a.md` first             a.md:OUT
+- `@a.md`                         a.md:OUT
+- Run `cat @a.md` first           a.md:OUT
+- Run `cat @a.md now` first       a.md:in
+- `see @a.md now`                 a.md:in
+1. Run `cat @a.md now` first      a.md:in
+- [ ] Run `cat @a.md now` first   a.md:in
+- `cat @c.txt now`                c.txt:in
+Never `git add @a.md --force`     a.md:OUT
+- Never `git add @a.md --force`   a.md:in
+- ``see @a.md now``               a.md:in
+- `@a.md now`                     a.md:OUT
+- a⏎⏎  `see @a.md now`            a.md:in
+> `see @a.md now`                 a.md:OUT
+| a |⏎|---|⏎| `cat @a.md now` |   a.md:OUT
+- a⏎⏎  ```⏎  cat @a.md now⏎  ```  a.md:OUT
+```⏎- cat @a.md now⏎```           a.md:OUT
+- <!-- see @a.md now --> b        a.md:OUT
+<!-- see @a.md now -->            a.md:OUT
+2.1.352 (Claude Code)
+Read @a.md now                    a.md:in
+`@a.md`                           a.md:OUT
+Run `cat @a.md` first             a.md:OUT
+- `@a.md`                         a.md:OUT
+- Run `cat @a.md` first           a.md:OUT
+- Run `cat @a.md now` first       a.md:in
+- `see @a.md now`                 a.md:in
+1. Run `cat @a.md now` first      a.md:in
+- [ ] Run `cat @a.md now` first   a.md:in
+- `cat @c.txt now`                c.txt:in
+Never `git add @a.md --force`     a.md:OUT
+- Never `git add @a.md --force`   a.md:in
+- ``see @a.md now``               a.md:in
+- `@a.md now`                     a.md:OUT
+- a⏎⏎  `see @a.md now`            a.md:in
+> `see @a.md now`                 a.md:OUT
+| a |⏎|---|⏎| `cat @a.md now` |   a.md:OUT
+- a⏎⏎  ```⏎  cat @a.md now⏎  ```  a.md:OUT
+```⏎- cat @a.md now⏎```           a.md:OUT
+- <!-- see @a.md now --> b        a.md:OUT
+<!-- see @a.md now -->            a.md:OUT
+2.1.358 (Claude Code)
+Read @a.md now                    a.md:in
+`@a.md`                           a.md:OUT
+Run `cat @a.md` first             a.md:OUT
+- `@a.md`                         a.md:OUT
+- Run `cat @a.md` first           a.md:OUT
+- Run `cat @a.md now` first       a.md:in
+- `see @a.md now`                 a.md:in
+1. Run `cat @a.md now` first      a.md:in
+- [ ] Run `cat @a.md now` first   a.md:in
+- `cat @c.txt now`                c.txt:in
+Never `git add @a.md --force`     a.md:OUT
+- Never `git add @a.md --force`   a.md:in
+- ``see @a.md now``               a.md:in
+- `@a.md now`                     a.md:OUT
+- a⏎⏎  `see @a.md now`            a.md:in
+> `see @a.md now`                 a.md:OUT
+| a |⏎|---|⏎| `cat @a.md now` |   a.md:OUT
+- a⏎⏎  ```⏎  cat @a.md now⏎  ```  a.md:OUT
+```⏎- cat @a.md now⏎```           a.md:OUT
+- <!-- see @a.md now --> b        a.md:OUT
+<!-- see @a.md now -->            a.md:OUT

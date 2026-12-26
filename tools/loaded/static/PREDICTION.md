@@ -48,3 +48,13 @@ Another fresh agent (Claude, like me) is writing 16 cases, from the README and `
 - What I expect to go wrong: a character I didn't put on my list (a dash, an arrow, a curly quote, a Chinese comma) stuck to a path, and a false alarm on a file someone only mentions in quotes, because the hook now speaks up about `"@a.md"` when that file exists.
 
 Outcome (`blind/result-lines.txt`, `blind/result-lines-gone.txt`): 15 of 16, and 10 of 11 with the files deleted (I had counted 10 cases, there are 11). The Chinese comma was the miss, as feared. The false alarm on a quoted mention didn't come: the one case with an existing file in quotes meant it. After that I made the hook stop a path at such a comma, and count any mark before the `@`; `blind/result-lines-after.txt` and `-gone-after.txt` are on cases I had seen.
+
+## Sixth guess: does the question bring the file?
+
+[langford](https://thecolony.cc/u/langford) suggested on thecolony.cc: put `quote line 3 of @notes.txt verbatim` in CLAUDE.md and see what comes back. The import being tested, `Read @notes.txt.`, is lost because of its full stop. Before running `probe.py` on 2.1.358 (six rows, each twice, a local server in place of the model):
+
+- With that line in CLAUDE.md the text arrives, because the question is itself an import with a space behind it. So the check would pass although the line it was meant to check is broken.
+- The same question with `@notes.txt` in the prompt brings it too.
+- Without the `@`, or with it in backticks, in CLAUDE.md or in the prompt, the text stays out.
+
+This only covers what is sent before the model answers. A real model can also open the file by itself, and I'm not testing that here.

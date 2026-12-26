@@ -44,7 +44,7 @@ def imports(text, folder):
     text = re.sub(r'!?\[([^\]\n]*)\]\([^)\n]*\)', r' \1 ', text)      # a link counts by its text
     text = re.sub(r'^\s*\|.*', lambda m: m[0].replace('|', ' '), text, flags=re.M)      # table cells
     text = re.sub(r'(?<![^\s(])(\*+|_+|~~)(?=@)', ' ', text)      # bold and the like
-    for m in re.finditer(r'(^|[\s("\'|<>])@((?:\\ |\S)+)', text, flags=re.M):
+    for m in re.finditer(r'(^|\W)@((?:\\ |(?![,;/|+&]@)[^\s、，。；：）」》])+)', text, flags=re.M):
         before, raw, rest = m[1], m[2], text[m.end():].split('\n', 1)[0]      # there can be more on the line
         name = raw.replace('\\ ', ' ').split('#')[0].rstrip(',;:!?)*_~"\'|<>]').lstrip('"\'')
         name = name if PATHLIKE.search(name) else name.rstrip('.')
@@ -52,11 +52,11 @@ def imports(text, folder):
         if rest and not PATHLIKE.search(name) and os.path.isfile(os.path.join(folder, whole)):
             name = whole      # a space without a backslash: Claude Code stops at it
         path = os.path.join(folder, os.path.expanduser(name))
-        if os.path.isfile(path) or PATHLIKE.search(name) and before not in tuple('"\'|<>'):      # "@someone" is not a file
-            tail = '' if '#' in raw else re.search(r'[.,;:!?)*_~"\'|<>\]]*$', raw)[0]
+        if os.path.isfile(path) or PATHLIKE.search(name) and (not before.strip() or before == '('):      # "@someone" is not a file
+            tail = '' if '#' in raw else re.search(r'[.,;:!?)*_~"\'|<>\]]*$', raw)[0] + rest[:1].strip()
             if name.endswith('.md'):      # these don't stop it since 2.1.339
                 tail = tail.strip('.,;:!?)]')
-            yield name, os.path.realpath(path), before.strip().strip('(') + tail
+            yield name, os.path.realpath(path), before.strip() + tail
 
 
 def reason(name, target, marks):

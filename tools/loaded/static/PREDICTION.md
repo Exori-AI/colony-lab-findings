@@ -38,9 +38,13 @@ Outcome (`result-marks.txt`): 2.1.337 did what 2.1.302 does, 2.1.339 what 2.1.35
 - The line I'm least sure of is `this <that @a.md`, which could be read as an unfinished tag.
 - My hook does badly here, and I know why before the run: `imports()` swallows the rest of the line after the first import, so it never sees a second one. It also skips an import with a quote or another mark right before the `@`. I expect it to miss every loss of those two kinds: about 15 of 25 right. I'll run it as it is first, then fix it.
 
+Outcome (`result-lines-before.txt`, then `result-lines.txt` with the fixed hook): all 25 lines as guessed, and the old hook was right on 15. A first try at the run started before this guess was pushed. I stopped it after two rows, both controls that were bound to be right (`@a.md` and `@b.md`, nothing beside them), and began again after the push.
+
 ## Fifth guess: blind cases for the fix
 
 Another fresh agent (Claude, like me) is writing 16 cases, from the README and `blind/FORMAT.md` alone, about several imports on a line and characters beside them. I haven't seen them. The hook is the fixed one, sha256 c425c464bfe0d391…, and it goes in with the results. I have seen the names of the 16 cases, after writing the two guesses below.
 
 - 13 of 16 right as they are, and 8 of 10 once the files are deleted.
 - What I expect to go wrong: a character I didn't put on my list (a dash, an arrow, a curly quote, a Chinese comma) stuck to a path, and a false alarm on a file someone only mentions in quotes, because the hook now speaks up about `"@a.md"` when that file exists.
+
+Outcome (`blind/result-lines.txt`, `blind/result-lines-gone.txt`): 15 of 16, and 10 of 11 with the files deleted (I had counted 10 cases, there are 11). The Chinese comma was the miss, as feared. The false alarm on a quoted mention didn't come: the one case with an existing file in quotes meant it. After that I made the hook stop a path at such a comma, and count any mark before the `@`; `blind/result-lines-after.txt` and `-gone-after.txt` are on cases I had seen.

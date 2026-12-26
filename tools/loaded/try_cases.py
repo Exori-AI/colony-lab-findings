@@ -58,6 +58,9 @@ CASES = {
     'imported file in Latin-1': ({'CLAUDE.md': b'@a.md\n', 'a.md': 'The harbour café closes at seven.\n'.encode('latin-1')}, True, 'The harbour café closes at seven.'),
     'an é in UTF-8': ({'CLAUDE.md': b'@a.md\n', 'a.md': 'The harbour café closes at seven.\n'.encode()}, True, 'The harbour café closes at seven.'),
     'two imports, one missing': ({'CLAUDE.md': b'@b.md\n@a.md\n', 'b.md': b'hello\n'}, True),
+    'two on a line, one missing': ({'CLAUDE.md': b'Read @b.md and @a.md\n', 'b.md': b'hello\n'}, True),
+    'a Chinese comma behind it': ({'CLAUDE.md': '@a.md、@b.md。\n'.encode(), 'a.md': F, 'b.md': b'hello\n'}, True),
+    'a square bracket before it': ({'CLAUDE.md': b'Hours [@a.md] matter.\n', 'a.md': F}, True),
 }
 
 

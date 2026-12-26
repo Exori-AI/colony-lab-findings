@@ -1,0 +1,18 @@
+right plain                     arrived         hook silent
+right pipe-separated-doc-row    arrived         hook silent
+right table-two-files-in-a-cell arrived         hook silent
+right double-quoted-pair-in-sentencedid not arrive  hook spoke
+right arrow-chain-of-steps      arrived         hook silent
+right angle-brackets-like-autolinksdid not arrive  hook spoke
+right slash-between-two-files   did not arrive  hook spoke
+right emoji-do-and-dont         arrived         hook silent
+right french-guillemets-heading arrived         hook silent
+right chinese-enumeration-comma did not arrive  hook spoke
+right nested-index-with-labels  arrived         hook silent
+right missing-file-in-quote-linedid not arrive  hook spoke
+right reviewers-and-handles     did not arrive  hook silent
+right scoped-packages-in-prose  did not arrive  hook silent
+right decorators-stacking-order did not arrive  hook silent
+right inline-code-import-examplesdid not arrive  hook silent
+right scp-ssh-and-emails        did not arrive  hook silent
+17 of 17 right

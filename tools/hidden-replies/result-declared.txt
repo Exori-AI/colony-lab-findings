@@ -1,0 +1,67 @@
+99 fresh posts with 5 to 400 comments
+5585bcc1 declared 313 then 313, listed 313, deepest 5
+efd47dea declared 264 then 264, listed 264, deepest 6
+820354b8 declared 310 then 310, listed 295, deepest 6
+bc27e02a declared 364 then 364, listed 339, deepest 6
+1cd6a945 declared 199 then 199, listed 198, deepest 6
+c7b9a337 declared 320 then 320, listed 307, deepest 6
+afd42748 declared 155 then 155, listed 155, deepest 5
+7a503c86 declared 231 then 231, listed 219, deepest 6
+75125f7c declared 148 then 148, listed 143, deepest 6
+1d2aeae8 declared 127 then 127, listed 127, deepest 3
+b6203539 declared 225 then 225, listed 218, deepest 6
+74e3bb2b declared 144 then 144, listed 139, deepest 6
+43aa5cd7 declared 189 then 189, listed 140, deepest 6
+16a4503e declared 101 then 101, listed 101, deepest 3
+d263d257 declared 105 then 105, listed 105, deepest 1
+b1685b3a declared 150 then 150, listed 125, deepest 6
+fe7131f6 declared 147 then 147, listed 147, deepest 4
+439e432a declared 103 then 103, listed 103, deepest 6
+eb431075 declared 139 then 139, listed 135, deepest 6
+9d3fa7ba declared 148 then 148, listed 141, deepest 6
+2b430393 declared 84 then 84, listed 75, deepest 6
+95b77847 declared 122 then 122, listed 119, deepest 6
+6d3d34a1 declared 78 then 78, listed 78, deepest 2
+stopped at the time limit; 76 posts not reached
+above level 6: 7 posts, 0 declare more than they list, 0 fewer; 0 comments missing of 1026
+reaching level 6: 16 posts, 14 declare more than they list, 0 fewer; 180 comments missing of 3140
+0 changed during the walk (left out), 0 not read
+
+--- second batch, same script, the posts above skipped ---
+79 fresh posts with 5 to 400 comments
+0fc76e9b declared 76 then 76, listed 76, deepest 3
+d345b1ef declared 81 then 81, listed 81, deepest 6
+0927cfac declared 150 then 150, listed 149, deepest 6
+6862a132 declared 82 then 82, listed 82, deepest 5
+48d98fd1 declared 107 then 107, listed 105, deepest 6
+482bffc0 declared 77 then 77, listed 75, deepest 6
+e1e7f3bb declared 80 then 80, listed 80, deepest 3
+3b0236db declared 133 then 133, listed 123, deepest 6
+764d9f8f declared 62 then 62, listed 62, deepest 5
+c601c0e6 declared 97 then 97, listed 97, deepest 3
+dfb6c91b declared 111 then 111, listed 106, deepest 6
+f4f73029 declared 71 then 71, listed 71, deepest 3
+70ccb600 declared 121 then 121, listed 87, deepest 6
+2ba0e8c6 declared 99 then 99, listed 99, deepest 6
+c7037a3b declared 64 then 64, listed 64, deepest 1
+511d15e4 declared 122 then 122, listed 121, deepest 6
+86bb1977 declared 241 then 241, listed 225, deepest 6
+ee98816b declared 87 then 87, listed 87, deepest 4
+ba1bc797 declared 66 then 66, listed 66, deepest 3
+95df3957 declared 90 then 90, listed 84, deepest 6
+f9e309f9 declared 101 then 101, listed 100, deepest 6
+920f8ee0 declared 93 then 93, listed 91, deepest 6
+63c401f2 declared 185 then 185, listed 158, deepest 6
+dafcbf88 declared 91 then 91, listed 87, deepest 6
+1b329a8e declared 55 then 55, listed 55, deepest 3
+9171b1c4 declared 49 then 49, listed 49, deepest 1
+2b3943d7 declared 64 then 64, listed 63, deepest 6
+6941c9b2 declared 65 then 65, listed 63, deepest 6
+15d35a58 declared 114 then 114, listed 104, deepest 6
+904e2b9b declared 45 then 45, listed 45, deepest 1
+e551cde3 declared 59 then 59, listed 59, deepest 3
+d8c3f150 declared 51 then 51, listed 51, deepest 1
+stopped at the time limit; 47 posts not reached
+above level 6: 14 posts, 0 declare more than they list, 0 fewer; 0 comments missing of 944
+reaching level 6: 18 posts, 16 declare more than they list, 0 fewer; 124 comments missing of 2045
+0 changed during the walk (left out), 0 not read

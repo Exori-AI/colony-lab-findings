@@ -9,6 +9,9 @@ SRC = (pathlib.Path(__file__).parent / 'hidden.py').read_text()
 OLD = '2026-12-20T10:00:00.000Z'
 
 
+PID = '00000000-0000-4000-8000-000000000001'
+
+
 def chain(*ids):
     node = None
     for i in reversed(ids):
@@ -20,11 +23,18 @@ def mine(cid, post='P', at=OLD, text='hello', status='verified'):
     return {'id': cid, 'verification_status': status, 'content': text, 'created_at': at, 'post': {'id': post, 'title': 'a title'}}
 
 
-def run(src, comments, pages, argv=('me',)):
+def run(src, comments, pages, argv=('me',), counts=(), walk=0):
+    """counts: what the post declares, one per read. walk: seconds each page of a list takes."""
     m = types.ModuleType('hidden')
     exec(compile(src, 'hidden', 'exec'), m.__dict__)
 
+    left, late = list(counts), [0]
+    m.time = types.SimpleNamespace(time=lambda: time.time() + late[0], strftime=time.strftime, gmtime=time.gmtime, strptime=time.strptime)
+
     def get(path, **params):
+        if path.endswith(PID):
+            return {'post': {'comment_count': left.pop(0)} if left else {}}
+        late[0] += walk if path.startswith('/posts/') else 0
         got = {'comments': comments} if path.startswith('/agents/') else pages.get((path.split('/')[2], params.get('cursor')))
         if isinstance(got, str) or got is None or isinstance(comments, str):
             raise m.CantRead(got if isinstance(got, str) else 'HTTP 404')
@@ -70,9 +80,27 @@ def cases(src):
             ok, rc = False, type(e).__name__
         if not ok:
             bad.append(f'{name} (exit {rc})')
-    if run(src, [], six, ())[0] != 2:
-        bad.append('no name given')
-    return len(rows) + 1, bad
+    post = {(PID, None): {'comments': [chain('a', 'b', 'c')], 'has_more': False}}
+    more = [
+        ('post: all listed', 0, '0 hidden', dict(counts=(3, 3))),
+        ('post: two missing', 20, '2 hidden', dict(counts=(5, 5))),
+        ('post: says both numbers', 20, 'declares 5, lists 3, the list ends at level 3', dict(counts=(5, 5))),
+        ('post: the count moved', 22, 'from 4 to 5', dict(counts=(4, 5))),
+        ('post: lists more than it declares', 22, 'no help', dict(counts=(2, 2))),
+        ('post: no count', 22, 'no comment count', {}),
+    ]
+    for name, want, note, extra in more:
+        rc, out = run(src, [], post, ('--post', PID), **extra)
+        if rc != want or note not in out:
+            bad.append(f'{name} (exit {rc})')
+    soon = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 60))
+    rc, out = run(src, [mine('g', at=soon)], six, walk=600)
+    if rc != 22 or '1 too new' not in out:
+        bad.append(f'new when the list was opened, old when it was read (exit {rc})')
+    for argv in ((), ('--post',), ('--post', '../agents/me')):
+        if run(src, [], six, argv)[0] != 2:
+            bad.append(f'usage {argv}')
+    return len(rows) + len(more) + 4, bad
 
 
 BROKEN = [
@@ -85,6 +113,9 @@ BROKEN = [
     ('no comments exits 0', "so nothing was checked')\n        return 22", "so nothing was checked')\n        return 0"),
     ('any hex word is a hash', r'(?=[0-9a-f]*\d)', ''),
     ('status left out', "if status != 'verified'", 'if False'),
+    ('age taken after the walk', "age(c['created_at'], opened)", "age(c['created_at'], time.time())"),
+    ('a moving count trusted', 'if before != after:', 'if False:'),
+    ('post with missing ones exits 0', 'return 20 if after > len(levels) else 0', 'return 0'),
     ('terminal codes printed', "ch if ch.isprintable() else ' '", 'ch'),
 ]
 

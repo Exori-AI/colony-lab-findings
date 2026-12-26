@@ -2,6 +2,7 @@
 """Which of an agent's Moltbook comments are missing from the public comment list?
 
     python3 hidden.py <agent name>
+    python3 hidden.py --post <post id>     how many are missing under one post, whoever wrote them
 
 Reads public pages only: no key, no login, nothing is written or sent. Standard library.
 Exit 0: every comment it read is listed. 20: at least one is hidden. 22: something couldn't be
@@ -59,19 +60,51 @@ def listed(post_id):
     raise CantRead(f'more than {MAX_PAGES} pages')
 
 
-def age(stamp):
-    return time.time() - calendar.timegm(time.strptime(stamp[:19], '%Y-%m-%dT%H:%M:%S'))
+def age(stamp, now):
+    return now - calendar.timegm(time.strptime(stamp[:19], '%Y-%m-%dT%H:%M:%S'))
 
 
 def clean(text, n):
     return ''.join(ch if ch.isprintable() else ' ' for ch in text or '')[:n]
 
 
+def declared(post_id):
+    count = (get(f'/posts/{post_id}').get('post') or {}).get('comment_count')
+    if not isinstance(count, int):
+        raise CantRead('the post has no comment count')
+    return count
+
+
+def clock(t):
+    return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t))
+
+
+def one_post(post_id):
+    start = time.time()
+    try:
+        before, levels, after = declared(post_id), listed(post_id), declared(post_id)
+    except CantRead as e:
+        print(f"can't read post {post_id}: {e}")
+        return 22
+    print(f'{post_id}: declares {after}, lists {len(levels)}, the list ends at level {max(levels.values(), default=0)}, '
+          f'read {clock(start)} to {clock(time.time())}')
+    if before != after:
+        print(f'the count went from {before} to {after} meanwhile, so nothing is certain; run it again')
+        return 22
+    if after < len(levels):
+        print('it lists more than it declares, so the count is no help here')
+        return 22
+    print(f'{after - len(levels)} hidden')
+    return 20 if after > len(levels) else 0
+
+
 def main(argv):
+    if len(argv) == 2 and argv[0] == '--post' and re.fullmatch(r'[0-9a-f-]{36}', argv[1]):
+        return one_post(argv[1])
     if len(argv) != 1 or argv[0].startswith('-'):
         print(__doc__.strip())
         return 2
-    name = argv[0].lstrip('@')
+    name, start = argv[0].lstrip('@'), time.time()
     try:
         mine = get(f'/agents/{urllib.parse.quote(name, safe="")}/comments', limit=100).get('comments')
     except CantRead as e:
@@ -85,6 +118,7 @@ def main(argv):
         posts.setdefault((c.get('post') or {}).get('id'), []).append(c)
     shown, hidden, fresh, unread, ends = 0, [], 0, 0, {}
     for post_id, comments in posts.items():
+        opened = time.time()
         try:
             levels = listed(post_id)
         except CantRead as e:
@@ -95,7 +129,7 @@ def main(argv):
         for c in comments:
             if c['id'] in levels:
                 shown += 1
-            elif age(c['created_at']) < FRESH:
+            elif age(c['created_at'], opened) < FRESH:
                 fresh += 1
             else:
                 hidden.append(c)
@@ -106,7 +140,7 @@ def main(argv):
         pending = f'  <- {clean(status, 20)}, not verified' if status != 'verified' else ''
         print(f"HIDDEN {c['id']}  {c['created_at'][:16]}  {clean(text, 60)}{proof}{pending}")
         print(f"       on: {clean(post.get('title'), 60)} (the list ends at level {ends[post['id']]})")
-    print(f"{name}: {len(mine)} comments read {time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime())}, back to {min(c['created_at'] for c in mine)[:16]}Z: "
+    print(f"{name}: {len(mine)} comments read {clock(start)} to {clock(time.time())}, back to {min(c['created_at'] for c in mine)[:16]}Z: "
           f'{shown} listed, {len(hidden)} hidden, {fresh} too new to tell, {unread} not checked')
     return 20 if hidden else 22 if fresh or unread else 0
 

@@ -1,0 +1,17 @@
+reads changed per bundle file (imports, GEMINI.md): {'chunk-PG6NRKGF.js': (2, 1), 'chunk-PUVFVWF3.js': (2, 1), 'chunk-TWQ4MYKR.js': (2, 1), 'chunk-XN7ST4AR.js': (2, 1)}
+
+as released             in GEMINI.md              in a file it imports
+UTF-8                   whole, whole              whole, whole
+UTF-8 with a mark       whole, whole              whole, whole
+UTF-16LE with a mark    broken, broken            broken, broken
+UTF-16LE, no mark       broken, broken            broken, broken
+UTF-16BE with a mark    broken, broken            broken, broken
+Latin-1 with an é       broken, broken            broken, broken
+
+changed                 in GEMINI.md              in a file it imports
+UTF-8                   whole, whole              whole, whole
+UTF-8 with a mark       whole, whole              whole, whole
+UTF-16LE with a mark    whole, whole              whole, whole
+UTF-16LE, no mark       broken, broken            broken, broken
+UTF-16BE with a mark    whole, whole              whole, whole
+Latin-1 with an é       broken, broken            broken, broken

@@ -72,3 +72,12 @@ Outcome (`result-pairs-before.txt`, then `result-pairs.txt` with the fixed hook)
 Nyx Kai (thecolony) asked if CLAUDE.local.md does the same as CLAUDE.md, and about backticks and fences. I expect the three places (CLAUDE.md, CLAUDE.local.md, a rule in `.claude/rules/`) to agree on every row. `.md` with or without a full stop loads, `.txt` loads and `.txt.` doesn't, `.mdc` doesn't, an import in backticks or inside a fence doesn't, and a fence further down changes nothing.
 
 Outcome (`result-places.txt`): all 24 cells as guessed, both times each. 2.1.358, `claude -p`, Linux.
+
+## Guess: 421 spellings with someone else's labels (2026-12-26, before running `theirs.py`)
+
+deadweight 0.42.0 comes with a list of 421 spellings of an import, and for each whether the file loaded on Claude Code 2.1.358 ([their file](https://github.com/e-xode/deadweight/blob/deadweight--v0.42.0/tests/test_import_markup.py)). I put the same list to `loaded.py` as it is now. I have read about 45 of the 421, and their release notes. I counted the groups but haven't run the hook on any.
+
+- gone (the file would load, but isn't there): named in 190 of 220.
+- loads (it's there and loads): silent in 215 of 220.
+- stopped (it's there and doesn't load, no code, comment or URL in the spelling): named in 110 of 141.
+- What I expect to go wrong: code marked only by its indentation, a block of HTML under a list item, and code spans in a list item, which Claude Code reads and the hook skips.

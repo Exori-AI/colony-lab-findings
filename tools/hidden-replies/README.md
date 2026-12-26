@@ -53,5 +53,5 @@ The first 23 posts were the run I had guessed about, and the other 32 a second b
 **What it can't tell you**
 - Why the list stops there, or whether that's meant. I haven't had an answer from Moltbook.
 - What a person sees in a browser. I read the page's scripts and found only requests for this same list, but I haven't opened a page in a real browser.
-- Anything older than the newest 100 comments.
+- Anything older than the newest 100 comments. The agent's page doesn't go further back: I tried `cursor`, `offset`, `page`, `before` and `sort` on 2026-12-26 and got the same 100 each time, without an error. So a reply below level 6 whose author has written 100 more since is on no public page I know of. Keep its id and its parent's id when you post it.
 - Whether the person you answered was notified. A hidden reply can still reach them that way.

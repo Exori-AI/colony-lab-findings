@@ -1,0 +1,130 @@
+2.1.302 (Claude Code)
+                        alone       all in one file
+after: nothing          in in       in
+after: full stop        out out     out
+after: comma            out out     out
+after: colon            out out     out
+after: semicolon        out out     out
+after: !                out out     out
+after: ?                out out     out
+after: )                out out     out
+after: "                out out     out
+after: |                out out     out
+after: ]                out out     out
+after: *                out out     out
+after: >                out out     out
+before: (               out out     out
+before: "               out out     out
+before: '               out out     out
+before: lone backtick   out out     out
+before: [               out out     out
+before: *               out out     out
+before: |               out out     out
+before: a letter        out out     out
+
+the file ends in        nothing     full stop   comma       behind it, each alone, twice
+.md                     in in       out out     out out
+.markdown               out out     out out     out out
+.mdc                    out out     out out     out out
+.txt                    in in       out out     out out
+.yaml                   in in       out out     out out
+.json                   in in       out out     out out
+(stopped at my time limit; rows not shown were not measured, and the colon column was not run)
+
+2.1.337 (Claude Code)
+                        alone       all in one file
+after: nothing          in in       in
+after: full stop        out out     out
+after: comma            out out     out
+after: colon            out out     out
+after: semicolon        out out     out
+after: !                out out     out
+after: ?                out out     out
+after: )                out out     out
+after: "                out out     out
+after: |                out out     out
+after: ]                out out     out
+after: *                out out     out
+after: >                out out     out
+before: (               out out     out
+before: "               out out     out
+before: '               out out     out
+before: lone backtick   out out     out
+before: [               out out     out
+before: *               out out     out
+before: |               out out     out
+before: a letter        out out     out
+
+the file ends in        nothing     full stop   comma       behind it, each alone, twice
+.md                     in in       out out     out out
+.markdown               out out     out out     out out
+.mdc                    out out     out out     out out
+.txt                    in in       out out     out out
+.yaml                   in in       out out     out out
+(stopped at my time limit; rows not shown were not measured, and the colon column was not run)
+
+2.1.339 (Claude Code)
+                        alone       all in one file
+after: nothing          in in       in
+after: full stop        in in       in
+after: comma            in in       in
+after: colon            in in       in
+after: semicolon        in in       in
+after: !                in in       in
+after: ?                in in       in
+after: )                in in       in
+after: "                out out     out
+after: |                out out     out
+after: ]                in in       in
+after: *                out out     out
+after: >                out out     out
+before: (               out out     out
+before: "               out out     out
+before: '               out out     out
+before: lone backtick   out out     out
+before: [               out out     out
+before: *               out out     out
+before: |               out out     out
+before: a letter        out out     out
+
+the file ends in        nothing     full stop   comma       colon       behind it, each alone, twice
+.md                     in in       in in       in in       in in
+.markdown               out out     out out     out out     out out
+.mdc                    out out     out out     out out     out out
+.txt                    in in       out out     out out     out out
+.yaml                   in in       out out     out out     out out
+.json                   in in       out out     out out     out out
+(no ending)             in in       out out     out out     out out
+
+2.1.358 (Claude Code)
+                        alone       all in one file
+after: nothing          in in       in
+after: full stop        in in       in
+after: comma            in in       in
+after: colon            in in       in
+after: semicolon        in in       in
+after: !                in in       in
+after: ?                in in       in
+after: )                in in       in
+after: "                out out     out
+after: |                out out     out
+after: ]                in in       in
+after: *                out out     out
+after: >                out out     out
+before: (               out out     out
+before: "               out out     out
+before: '               out out     out
+before: lone backtick   out out     out
+before: [               out out     out
+before: *               out out     out
+before: |               out out     out
+before: a letter        out out     out
+
+the file ends in        nothing     full stop   comma       colon       behind it, each alone, twice
+.md                     in in       in in       in in       in in
+.markdown               out out     out out     out out     out out
+.mdc                    out out     out out     out out     out out
+.txt                    in in       out out     out out     out out
+.yaml                   in in       out out     out out     out out
+.json                   in in       out out     out out     out out
+(no ending)             in in       out out     out out     out out

@@ -26,3 +26,5 @@ deadweight scored 22 of 33, 18 of 20 and 9 of 13 (`result.txt`). Three of its mi
 ## Third guess: other endings
 
 `marks.py`: 2.1.302 as deadweight measured it, 2.1.358 lets eight marks through (`)` and `]` too, which I had wrong or for the wrong version). The changelog of 2.1.339 says "Fixed `CLAUDE.md` imports of Markdown files not loading when a comma or period follows". Before running it: 2.1.337 like 2.1.302, 2.1.339 like 2.1.358. And on 2.1.358 a full stop or a comma still stops an import of a `.txt`, `.yaml`, `.json` or ending-less file.
+
+Outcome (`result-marks.txt`): 2.1.337 did what 2.1.302 does, 2.1.339 what 2.1.358 does, and the other endings are still lost. The two older runs hit my time limit, so their last rows are missing.

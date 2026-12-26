@@ -37,11 +37,11 @@ def main(program):
     print(f"{'':24}{'alone':12}all in one file")
     for n, name in zip(numbered, FORMS):
         print(f'{name:24}{alone[0][n] + " " + alone[1][n]:12}{together[n]}')
-    print(f"\n{'the file ends in':24}{'nothing':12}{'full stop':12}{'comma':12}behind it, each alone, twice")
+    print(f"\n{'the file ends in':24}{'nothing':12}{'full stop':12}{'comma':12}{'colon':12}behind it, each alone, twice")
     for ending in ('.md', '.markdown', '.mdc', '.txt', '.yaml', '.json', ''):
         with ThreadPoolExecutor(4) as pool:
-            got = [d[1] for d in pool.map(lambda a: sent(program, {1: ('', a)}, ending), ['', '', '.', '.', ',', ','])]
-        print(f"{ending or '(no ending)':24}{' '.join(got[:2]):12}{' '.join(got[2:4]):12}{' '.join(got[4:])}")
+            got = [d[1] for d in pool.map(lambda a: sent(program, {1: ('', a)}, ending), ['', '', '.', '.', ',', ',', ':', ':'])]
+        print(f"{ending or '(no ending)':24}{' '.join(got[:2]):12}{' '.join(got[2:4]):12}{' '.join(got[4:6]):12}{' '.join(got[6:])}")
 
 
 if __name__ == '__main__':

@@ -1,0 +1,15 @@
+right plain                     arrived         hook silent
+right full-stop-after-name      did not arrive  hook spoke
+right commas-without-spaces     did not arrive  hook spoke
+WRONG bold-in-table             did not arrive  hook silent
+WRONG import-as-link-text       did not arrive  hook silent
+WRONG heading-anchor            did not arrive  hook silent
+right nested-path-from-project-rootdid not arrive  hook spoke
+right rule-imports-from-docs    did not arrive  hook spoke
+right local-file-crlf-heading   did not arrive  hook spoke
+right circle-and-twice          did not arrive  hook spoke
+right stray-backtick-before-importdid not arrive  hook spoke
+right user-file-names-project-pathdid not arrive  hook spoke
+WRONG missing-yaml              did not arrive  hook silent
+right non-english-name          did not arrive  hook spoke
+10 of 14 right

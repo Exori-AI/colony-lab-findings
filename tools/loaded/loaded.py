@@ -19,7 +19,7 @@ from pathlib import Path
 HOME = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'loaded'
 MARKS = [(b'\xff\xfe', 'utf-16-le', 'UTF-16'), (b'\xfe\xff', 'utf-16-be', 'UTF-16'), (b'\xef\xbb\xbf', 'utf-8', 'UTF-8')]
 SETTLED = float(os.environ.get('LOADED_SETTLED', 1))      # seconds since the last report
-PATHLIKE = re.compile(r'^(~/|\.{1,2}/|/)|\.(md|txt|mdc)$', re.I)
+PATHLIKE = re.compile(r'^(~/|\.{1,2}/|/)|\.(md|mdc|txt|rst|adoc|ya?ml|json|toml|csv)$', re.I)      # no .js: npm names end so
 
 
 def read(path):
@@ -38,8 +38,11 @@ def imports(text, folder):
     text = re.sub(r'^ {0,3}(```+|~~~+).*?(^ {0,3}\1|\Z)', '', text, flags=re.M | re.S)
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
     text = re.sub(r'(`+)(?!`).*?(?<!`)\1(?!`)', '', text)
+    text = re.sub(r'!?\[([^\]\n]*)\]\([^)\n]*\)', r' \1 ', text)      # a link counts by its text
+    text = re.sub(r'^\s*\|.*', lambda m: m[0].replace('|', ' '), text, flags=re.M)      # table cells
+    text = re.sub(r'(?<![^\s(])(\*+|_+|~~)(?=@)', ' ', text)      # bold and the like
     for before, name, rest in re.findall(r'(^|[\s(])@((?:\\ |\S)+)(.*)', text, flags=re.M):
-        name = name.replace('\\ ', ' ').rstrip(',;:!?)').strip('"\'')
+        name = name.replace('\\ ', ' ').split('#')[0].rstrip(',;:!?)*_~').strip('"\'')
         name = name if PATHLIKE.search(name) else name.rstrip('.')
         whole = (name + rest).strip().strip('"\'')
         if rest and not PATHLIKE.search(name) and os.path.isfile(os.path.join(folder, whole)):

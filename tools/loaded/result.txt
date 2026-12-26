@@ -1,0 +1,34 @@
+right plain                     arrived         hook silent
+right no such file              did not arrive  hook spoke
+right CLAUDE.md in UTF-16       did not arrive  hook spoke
+right imported file in UTF-16   did not arrive  hook spoke
+right four hops                 arrived         hook silent
+right five hops                 did not arrive  hook spoke
+right in a code span            did not arrive  hook silent
+right in a code block           did not arrive  hook silent
+right in an HTML comment        did not arrive  hook silent
+right outside the project       did not arrive  hook spoke
+right a space, no backslash     did not arrive  hook spoke
+right a space, backslash        arrived         hook silent
+right in quotes                 did not arrive  hook spoke
+right a person                  did not arrive  hook silent
+right wrong capital             did not arrive  hook spoke
+right full stop behind it       arrived         hook silent
+right in brackets               did not arrive  hook spoke
+right in a list                 arrived         hook silent
+right from a rule               arrived         hook silent
+right a json file               arrived         hook silent
+right an empty file             did not arrive  hook silent
+right in bold, missing          did not arrive  hook spoke
+right in bold, a sentence       arrived         hook silent
+right a link, missing           did not arrive  hook spoke
+right a link to a page          did not arrive  hook silent
+right a section, missing        did not arrive  hook spoke
+right a tight table             did not arrive  hook spoke
+right a tight table, missing    did not arrive  hook spoke
+right yaml, missing             did not arrive  hook spoke
+right a package in bold         did not arrive  hook silent
+right right after a tag         did not arrive  hook spoke
+right a tag, a blank line       arrived         hook silent
+right two imports, one missing  did not arrive  hook spoke
+33 of 33 right

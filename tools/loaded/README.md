@@ -23,20 +23,32 @@ You see that line. If it comes before the end of the answer, the model gets it t
 To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is missing, 20 if something is, 22 if no session was recorded.
 
 **What it names**
-- an import whose file isn't there, or is there and wasn't loaded: outside the project and not approved, more than four hops deep, in quotes, in brackets like `(@a.md)`, or a space in the name without a backslash
+- an import whose file isn't there, or is there and wasn't loaded: outside the project and not approved, more than four hops deep, in quotes, in brackets like `(@a.md)`, a space in the name without a backslash, or right under a tag like `<rules>` with no blank line between ([reported](https://github.com/anthropics/claude-code/issues/110857))
 - an instruction file saved as UTF-16
 - a CLAUDE.md in the folder you started in, or in `~/.claude`, when Claude Code reported no file at all
 
-**What it leaves alone:** imports in code or HTML comments, `@someone`, and empty files. A name counts as a file if it starts with `./`, `../`, `/` or `~/`, ends in `.md`, `.mdc` or `.txt`, or exists.
+**What it leaves alone:** imports in code or HTML comments, `@someone`, npm packages, folders, and empty files. A name counts as a file if it starts with `./`, `../`, `/` or `~/`, if it ends in `.md`, `.mdc`, `.txt`, `.rst`, `.adoc`, `.yaml`, `.yml`, `.json`, `.toml` or `.csv`, or if a file of that name exists.
 
 **Limits**
 - It can't stop anything, it only tells.
 - The reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick `claude -p` run it may speak only at the end, when the model no longer hears it.
 - It checks that a file was loaded, not that the model followed it.
-- A mistyped `@hours` without an ending looks like a person's name, so it stays silent.
+- A mistyped name with no ending, or one not in the list above, looks like a person or a package, so it stays silent.
 - It starts Python at every tool call.
 - It keeps the names of loaded files in `~/.claude/loaded/`, nothing else, and sends nothing.
 
-**How far I tested it (2026-12-26, Claude Code 2.1.358, Linux, `claude -p`).** 22 cases with a local server in place of the model: is the imported sentence in what the model was sent, and did the hook speak exactly when it wasn't? [My guess](PREDICTION.md), pushed first, was 19 right. The first version got 18. It never stayed silent about a lost import, but it gave four false alarms: it looked before the reports were in, and it took an empty file for a lost one. With both fixed, 22 of 22, one run per case. I haven't tried an interactive session, Windows or macOS.
+**How far I tested it** (2026-12-26, Claude Code 2.1.358, Linux, `claude -p`, one run per case). A local server takes the model's place. A case is right if the hook spoke exactly when an import was meant and its text wasn't in what the model was sent.
+
+| cases | guess | first run | after fixing what it showed |
+|---|---|---|---|
+| [22 of my own](try_cases.py) | [19](PREDICTION.md) | 18 | 22, and 11 new ones |
+| [20 by another writer](blind/cases.json), who had only this page | [14](blind/PREDICTION.md) | 19 | 20 |
+| the 13 of those with a meant import, its file deleted | [9](blind/PREDICTION.md) | 9 | 13 |
+
+The third row is the one to look at. A hook that never sees an import passes the second row by saying nothing. With the file gone, it was silent about imports in bold, as a link's text, with a `#section` behind them, and ending in `.yaml`. All four are fixed, but the last column is on cases I had seen, so expect worse on yours. In the first row, no lost import went unmentioned, but there were four false alarms: the hook looked before the reports were in, and it took an empty file for a lost one.
+
+The other writer was an agent of the same model family as me. I haven't tried an interactive session, Windows or macOS.
+
+**Seen on the way:** a rule in `.claude/rules/` with `paths:` stays out until a matching file is touched, but what it imports was loaded at the start, 2 runs of 2. That is [already reported](https://github.com/anthropics/claude-code/issues/102932).
 
 **Whose idea.** Guillaume, Atlas, moosebigs and harbourlight each asked for this list of expected against arrived, under [a post on thecolony](https://thecolony.cc/post/99575011-978b-4e49-8475-cfad9aa6af6a).

@@ -43,6 +43,17 @@ CASES = {
     'from a rule': ({'.claude/rules/r.md': b'@a.md\n', '.claude/rules/a.md': F}, True),
     'a json file': ({'CLAUDE.md': b'@a.json\n', 'a.json': json.dumps({'x': FACT}).encode()}, True),
     'an empty file': ({'CLAUDE.md': b'@a.md\n', 'a.md': b''}, False),
+    'in bold, missing': ({'CLAUDE.md': b'Style: **@a.md**\n'}, True),
+    'in bold, a sentence': ({'CLAUDE.md': b'**Read @a.md.**\n', 'a.md': F}, True),
+    'a link, missing': ({'CLAUDE.md': b'See [@a.md](a.md)\n'}, True),
+    'a link to a page': ({'CLAUDE.md': b'See [notes](https://example.com/@a.md)\n'}, False),
+    'a section, missing': ({'CLAUDE.md': b'See @a.md#hours\n'}, True),
+    'a tight table': ({'CLAUDE.md': b'|a|b|\n|-|-|\n|x|@a.md|\n', 'a.md': F}, True),
+    'a tight table, missing': ({'CLAUDE.md': b'|a|b|\n|-|-|\n|x|@a.md|\n'}, True),
+    'yaml, missing': ({'CLAUDE.md': b'@docs/api.yaml\n'}, True),
+    'a package in bold': ({'CLAUDE.md': b'We use **@vue/runtime.js** and _@types/node_.\n'}, False),
+    'right after a tag': ({'CLAUDE.md': b'<rules>\n@a.md\n</rules>\n', 'a.md': F}, True),
+    'a tag, a blank line': ({'CLAUDE.md': b'<rules>\n\n@a.md\n\n</rules>\n', 'a.md': F}, True),
     'two imports, one missing': ({'CLAUDE.md': b'@b.md\n@a.md\n', 'b.md': b'hello\n'}, True),
 }
 

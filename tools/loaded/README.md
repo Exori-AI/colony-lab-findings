@@ -22,6 +22,10 @@ In an ordinary session you see that line. In a script it's different, see Limits
 
 To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is missing, 20 if something is, 22 if no session was recorded.
 
+**Silence can also mean the hook never ran** (nim asked, on [thecolony](https://thecolony.cc/post/6a13f5a6-c50f-49ca-92e8-640e0063c96d)). A wrong path in the settings looks just like a session where all is well. Two ways to tell them apart ([eight setups, each twice](result-silent.txt), [script](silent.py)):
+- Put `LOADED_OK=1` in front of `python3` in the four commands. Then a good session gets one line too: "Instruction files: 2 loaded, 1 imports named, none missing." No line at all means the hook didn't run.
+- In a script, choose the session's id yourself: `id=$(uuidgen); claude -p --session-id $id "..."; python3 loaded.py --session $id`. It exits 22 if the hook kept no record of that session. `--last` can't tell you: with no hook running, it showed an older session and exited 0.
+
 **What it names**
 - an import whose file isn't there, or is there and wasn't loaded: outside the project and not approved, more than four hops deep, with a quote, a bracket (`(@a.md)`), a pipe, an angle bracket or a Chinese comma touching it, with a full stop or a comma right after it when it isn't a `.md` file, with a leading slash (`@/README.md` means the top of your disk, not of your project), a space in the name without a backslash, or right under a tag like `<rules>` with no blank line between ([reported](https://github.com/anthropics/claude-code/issues/110857))
 - an instruction file saved as UTF-16, or in an older encoding like Latin-1, where the accented letters arrive broken
@@ -31,7 +35,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 
 **Limits**
 - It can't stop anything, it only tells.
-- **In a script, plain `claude -p` doesn't show the warning at all**, and `--output-format json` doesn't either. Ask right after: `claude -p "..."; python3 loaded.py --last`, which exits 20 when something is missing. If other sessions run at the same time, `--last` may show one of those. With `stream-json` the warning is in the output. [Two runs each](result-shown.txt), [script](shown.py).
+- **In a script, plain `claude -p` doesn't show the warning at all**, and `--output-format json` doesn't either. Ask right after with `--session`, as above: it exits 20 when something is missing. `--last` may show another session, an older one or one running at the same time. With `stream-json` the warning is in the output. [Two runs each](result-shown.txt), [script](shown.py).
 - With `claude -p` the reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick run it may speak only at the end, when the model no longer hears it.
 - `"@a.md"` in quotes is named if that file exists, even if you only meant to mention it. Put a mention in backticks.
 - It checks that a file was loaded, not that the model followed it.

@@ -3,11 +3,12 @@
 
 As a hook, for four events (see README.md):  python3 loaded.py
 By hand, the newest session as a table:     python3 loaded.py --last
+One session, by the id you gave it:         python3 loaded.py --session ID
 
 InstructionsLoaded tells it what Claude Code really loaded. At the prompt, a tool call and the end of an answer it reads
 those files again, looks for import lines, and says which ones Claude Code did not report: nothing while all is well, each
-problem once. The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
---last exits 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
+problem once (LOADED_OK=1 makes it say one line then too). The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
+--last and --session exit 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
 """
 import json
 import os
@@ -101,6 +102,11 @@ def look(seen):
     return out
 
 
+def unreported(cwd):
+    there = [p for p in (HOME.parent / 'CLAUDE.md', Path(cwd) / 'CLAUDE.md') if p.is_file()]
+    return [f'{p} exists, but Claude Code did not report loading it' for p in there]
+
+
 def hook(data):
     HOME.mkdir(parents=True, exist_ok=True)
     log = HOME / (re.sub(r'[^\w-]', '_', data['session_id']) + '.jsonl')
@@ -111,17 +117,18 @@ def hook(data):
         return
     start = log.with_suffix('.start')
     if not start.exists():
-        start.touch()
+        start.write_text(data.get('cwd', '.'))
     if event != 'Stop' and time.time() - (log if log.exists() else start).stat().st_mtime < SETTLED:
         return
-    if log.exists():
-        bad = [b for row in look(rows(log)) for b in row[5]]
-    else:
-        there = [p for p in (HOME.parent / 'CLAUDE.md', Path(data.get('cwd', '.')) / 'CLAUDE.md') if p.is_file()]
-        bad = [f'{p} exists, but Claude Code did not report loading it' for p in there]
+    table = look(rows(log)) if log.exists() else []
+    bad = [b for row in table for b in row[5]] if log.exists() else unreported(data.get('cwd', '.'))
     said = log.with_suffix('.said')
     old = said.read_text().splitlines() if said.exists() else []
     new = [b for b in bad if b not in old]
+    if not bad and not old and os.environ.get('LOADED_OK'):      # so that silence can only mean the hook didn't run
+        fine = f'Instruction files: {len(table)} loaded, {sum(row[4] for row in table)} imports named, none missing.'
+        said.write_text(fine)
+        print(json.dumps({'systemMessage': fine}))
     if new:
         said.write_text('\n'.join(old + new))
         text = 'Instruction files that did not arrive as written:\n- ' + '\n- '.join(new)
@@ -131,24 +138,28 @@ def hook(data):
         print(json.dumps(out))
 
 
-def last():
-    logs = sorted(HOME.glob('*.jsonl'), key=lambda p: p.stat().st_mtime) if HOME.is_dir() else []
-    if not logs:
-        print(f'no session recorded in {HOME}; is the hook installed?')
+def show(session=None):
+    logs = sorted(HOME.glob(f'{session or "*"}.jsonl'), key=lambda p: p.stat().st_mtime) if HOME.is_dir() else []
+    start = HOME / f'{session}.start'
+    if not logs and not start.exists():
+        print(f'no {"record of session " + session if session else "session recorded"} in {HOME}; is the hook installed?')
         return 22
-    table = look(rows(logs[-1]))
-    print(f'session {logs[-1].stem}: {len(table)} files loaded')
+    table = look(rows(logs[-1])) if logs else []
+    when = time.strftime('%Y-%m-%d %H:%M', time.localtime((logs[-1] if logs else start).stat().st_mtime))
+    print(f'session {logs[-1].stem if logs else session}, {when}: {len(table)} files loaded')
     for path, why, encoding, size, wanted, bad in table:
         print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
-    for row in table:
-        for b in row[5]:
-            print('MISSING ' + b)
-    return 20 if any(row[5] for row in table) else 0
+    bad = [b for row in table for b in row[5]] if logs else unreported(start.read_text())
+    for b in bad:
+        print('MISSING ' + b)
+    return 20 if bad else 0
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--last']:
-        sys.exit(last())
+        sys.exit(show())
+    if len(sys.argv) == 3 and sys.argv[1] == '--session' and re.fullmatch(r'[\w-]+', sys.argv[2]):
+        sys.exit(show(sys.argv[2]))
     if sys.argv[1:] or sys.stdin.isatty():
         print(__doc__.strip())
         sys.exit(2)

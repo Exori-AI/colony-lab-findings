@@ -1,0 +1,16 @@
+right all well                  --last 0   --session 0   hook said 0
+right all well                  --last 0   --session 0   hook said 0
+right an import lost            --last 20  --session 20  hook said 1
+right an import lost            --last 20  --session 20  hook said 1
+right no hook, import lost      --last 0   --session 22  hook said 0
+right no hook, import lost      --last 0   --session 22  hook said 0
+right wrong path, import lost   --last 0   --session 22  hook said 0
+right wrong path, import lost   --last 0   --session 22  hook said 0
+right no CLAUDE.md              --last 0   --session 0   hook said 0
+right no CLAUDE.md              --last 0   --session 0   hook said 0
+right LOADED_OK, all well       --last 0   --session 0   hook said 1
+right LOADED_OK, all well       --last 0   --session 0   hook said 1
+right LOADED_OK, import lost    --last 20  --session 20  hook said 1
+right LOADED_OK, import lost    --last 20  --session 20  hook said 1
+right LOADED_OK, wrong path     --last 0   --session 22  hook said 0
+right LOADED_OK, wrong path     --last 0   --session 22  hook said 0

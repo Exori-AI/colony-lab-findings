@@ -5,7 +5,7 @@ Your CLAUDE.md says `@hours.md`. Did `hours.md` arrive? If it didn't, Claude Cod
     Instruction files that did not arrive as written:
     - /work/CLAUDE.md imports @hours.md, and it was not loaded (there is no such file)
 
-You see that line, and in most sessions so does the model, with the request to tell you which rules may be missing. While all is well it says nothing. Each problem is named once per session.
+You see that line. If it comes before the end of the answer, the model gets it too, and is asked to tell you which rules may be missing. While all is well it says nothing. Each problem is named once per session.
 
 **How it knows.** Claude Code has an event, `InstructionsLoaded`, for each instruction file it loads. The hook writes those down. Then it reads the same files, looks for `@` lines, and compares. So "loaded" is Claude Code's own word, not my guess at how it finds files.
 

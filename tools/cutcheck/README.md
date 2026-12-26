@@ -18,9 +18,9 @@ Start a session in a folder with a data file: it says how many it copied. No suc
 
 **What it says**
 - rows gone from a `.jsonl`, `.json` (a list of rows), `.csv` or `.tsv` file, and words or fields gone from the rows that are left. "Gone" means the same as for `cutcheck.py`, below.
-- a data file that was deleted. One that was moved or renamed inside the folder, unchanged, isn't mentioned.
+- a data file that was emptied, or deleted. Moved out of the folder, or saved as another type with the first one removed, counts as deleted. One that was moved or renamed inside the folder, not a byte changed, isn't mentioned.
 - a file it can't read any more.
-- a new file that looks made from one that was there at the start, with fewer of its rows: same fields, at least half of its rows from there. If two old files have those same fields it can't tell which, and says nothing.
+- a new file that looks made from one that was there at the start, with fewer of its rows: same field names, and at least half of the new file's rows are from there. The type may differ. If two old files have those same fields it can't tell which, and says nothing.
 
 Each thing is said once, and again when that file changes further. Added rows and a new order are not mentioned. The agent isn't told; only you see it.
 
@@ -34,17 +34,18 @@ Each thing is said once, and again when that file changes further. Added rows an
 | 22 | no copies for that session, or some file wasn't watched or couldn't be compared, and the rest is fine |
 | 2 | usage |
 
-**Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. Otherwise whole rows are matched, and a changed row can count as one gone and one new.
+**Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. The line names the field: `by sample_id`. Otherwise whole rows are matched, and a changed row can count as one gone and one new.
 
 **Limits**
 - It tells you, it doesn't stop anything. The copy is your way back.
 - **It copies your data**, to `~/.claude/cutwatch/`, readable only by you. Copies are deleted when a session starts and they are more than 7 days old (`CUTWATCH_DAYS`). It sends nothing.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
 - It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.
+- A `.json` file that isn't a list of rows is never mentioned, whatever happens to it.
 - An agent that runs as you can also change the copies.
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
-**How far I tested it (2026-12-26, Linux, Claude Code 2.1.358):** [25 cases of my own](test_watch.py), and 15 copies broken on purpose, each caught by at least one of them. In Claude Code itself, with a local server in the model's place ([live.py](live.py)): shown in an ordinary session and with `stream-json`, not shown with plain `-p` or `json`, `--last` right in all four. Cases by another writer: [guess first](blind/PREDICTION-watch.md), result to follow. I haven't run it with a real model, on Windows or on macOS.
+**How far I tested it (2026-12-26, Linux, Claude Code 2.1.358):** [26 cases of my own](test_watch.py), and 17 copies broken on purpose, each caught by at least one of them. In Claude Code itself, with a local server in the model's place ([live.py](live.py)): shown in an ordinary session and with `stream-json`, not shown with plain `-p` or `json`, `--last` right in all four. [24 cases](blind/cases_watch.py) by another Claude agent that had only this page: [my guess](blind/PREDICTION-watch.md) was 19, the first run got 22. In both misses the right line came, but it said "by uuid" or "by sample_id" where the writer expected "by id", as in the example above. I left the tool as it is and added a sentence. The writer also listed 14 things this page didn't settle. One led me to a fault: a file with all its rows taken out was only "can't compare". It's now "all rows gone". I haven't run it with a real model doing the cleaning, or on Windows or macOS.
 
 # cutcheck.py
 

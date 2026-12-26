@@ -110,7 +110,13 @@ def find_key(a, b):
 
 def differ(before, after):
     """-> [what is gone, in words]. Raises cc.Cannot."""
-    a, b = cc.load(before), cc.load(after)
+    a = cc.load(before)
+    try:
+        b = cc.load(after)
+    except cc.Cannot as e:
+        if str(e).endswith(': no rows') or not os.path.getsize(after):
+            return [f'all {len(a)} rows gone']
+        raise
     key = find_key(a, b)
     pairs, gone, new, how, _ = cc.pair(a, b, [key] if key else [], (before, after))
     what, chars, where = cc.compare(pairs)

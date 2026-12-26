@@ -83,6 +83,10 @@ def second_start_keeps_the_first_copies(s):
 def broken_file(s):
     open(s.w + '/raw.jsonl', 'w').write('{not json\n'); return "I can't compare it" in s.ev('Stop') and s.ask()[0] == 22
 @case()
+def emptied(s):
+    open(s.w + '/raw.jsonl', 'w').close(); open(s.w + '/t.csv', 'w').close(); m = s.ev('Stop')
+    return 'raw.jsonl: all 20 rows gone' in m and 't.csv: all 20 rows gone' in m and s.ask()[0] == 20
+@case()
 def config_change_is_quiet(s):
     json.dump({'name': 'y'}, open(s.w + '/package.json', 'w')); return s.ev('Stop') == ''
 @case()
@@ -125,6 +129,8 @@ def run(tool):
     return bad
 
 BREAK = [
+    ("endswith(': no rows')", "endswith('?')"),
+    (" or not os.path.getsize(after)", ""),
     ("if now == was['stamp']:", "if now[0] >= 0:"),
     ("news = [x for x in found if [x[0], x[1]] not in rec['told']]", "news = found"),
     ("    if os.path.exists(os.path.join(d, 'record.json')):\n        return None", "    pass"),

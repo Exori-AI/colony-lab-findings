@@ -1,0 +1,35 @@
+codex-cli 0.140.0
+
+prompt through stdin
+UTF-8                   whole, whole
+UTF-8 with a mark       whole, whole
+UTF-16LE with a mark    whole, whole
+UTF-16LE, no mark       no request, no request
+      Failed to read prompt from stdin: input is not valid UTF-8 (invalid byte at offset 30). Convert it to UTF-8 and retry (e.g., `iconv -f <ENC> -t UTF-8 prompt.txt`).
+UTF-16BE with a mark    whole, whole
+Latin-1 with an é       no request, no request
+      Failed to read prompt from stdin: input is not valid UTF-8 (invalid byte at offset 15). Convert it to UTF-8 and retry (e.g., `iconv -f <ENC> -t UTF-8 prompt.txt`).
+
+AGENTS.md in the project
+UTF-8                   whole, whole
+UTF-8 with a mark       whole, whole
+UTF-16LE with a mark    broken, broken
+      warning: Project AGENTS.md instructions from `~/work/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 0. Invalid byte sequences were replaced.
+UTF-16LE, no mark       broken, broken
+      warning: Project AGENTS.md instructions from `~/work/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 30. Invalid byte sequences were replaced.
+UTF-16BE with a mark    broken, broken
+      warning: Project AGENTS.md instructions from `~/work/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 0. Invalid byte sequences were replaced.
+Latin-1 with an é       broken, broken
+      warning: Project AGENTS.md instructions from `~/work/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 15. Invalid byte sequences were replaced.
+
+AGENTS.md in ~/.codex
+UTF-8                   whole, whole
+UTF-8 with a mark       whole, whole
+UTF-16LE with a mark    broken, broken
+      warning: Global AGENTS.md instructions from `~/.codex/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 0. Invalid byte sequences were replaced.
+UTF-16LE, no mark       broken, broken
+      warning: Global AGENTS.md instructions from `~/.codex/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 30. Invalid byte sequences were replaced.
+UTF-16BE with a mark    broken, broken
+      warning: Global AGENTS.md instructions from `~/.codex/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 0. Invalid byte sequences were replaced.
+Latin-1 with an é       broken, broken
+      warning: Global AGENTS.md instructions from `~/.codex/AGENTS.md` contain invalid UTF-8: invalid utf-8 sequence of 1 bytes from index 15. Invalid byte sequences were replaced.

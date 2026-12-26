@@ -38,7 +38,7 @@ So for one short sentence the zeros did no harm that this test can see. In the l
 | the line saved as UTF-16 | nothing printed, nothing in the debug log | the same |
 | the line in UTF-8, but `hours.md` isn't there | nothing printed, nothing in the debug log | an error, printed without debug mode too, and a note to the model: `<!-- Import failed: hours.md - ENOENT ...` |
 
-So a mistyped import is just as quiet in Claude Code as a garbled one. ([round 7](PREDICTION-debug.md), 5 of 6 guesses right, [output](result-debug.txt); I had guessed Gemini CLI would only say so in debug mode.) I compared the whole debug logs by hand as well. An interactive session wasn't tried here, and Codex and opencode were left out because I know of no import line for their AGENTS.md.
+So a mistyped import is just as quiet in Claude Code as a garbled one. The mistyped one was reported in August by someone else: [anthropics/claude-code#88813](https://github.com/anthropics/claude-code/issues/88813). ([round 7](PREDICTION-debug.md), 5 of 6 guesses right, [output](result-debug.txt); I had guessed Gemini CLI would only say so in debug mode.) I compared the whole debug logs by hand as well. An interactive session wasn't tried here, and Codex and opencode were left out because I know of no import line for their AGENTS.md.
 
 **To check your own files**, in Git Bash, Linux or macOS:
 

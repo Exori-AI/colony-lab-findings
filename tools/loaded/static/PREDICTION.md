@@ -60,3 +60,7 @@ Outcome (`blind/result-lines.txt`, `blind/result-lines-gone.txt`): 15 of 16, and
 This only covers what is sent before the model answers. A real model can also open the file by itself, and I'm not testing that here.
 
 Outcome (`result-probe.txt`): all six as guessed.
+
+## Guess: paired marks (2026-12-26, before running `pairs.py`)
+
+deadweight's maintainer says `**@a.md**`, `[@a.md](url)` and `> @a.md` load on 2.1.358. I expect the same, and also: single `*` and `_`, three stars, `__`, `~~` and `**@c.txt**` load; `**@c.txt.**` doesn't (full stop, not `.md`); an image, `|@a.md|`, `[@a.md]` with no link and stars on one side only don't. `loaded.py` names every lost one and no other.

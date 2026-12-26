@@ -1,0 +1,25 @@
+right | all listed: top level, nested, two posts 
+right | reply at level 6 listed, its child at level 7 missing 
+right | comments only on later pages, one of them at level 6 
+right | one hidden, another post refused 
+right | one post listed, another refused 
+right | absent from page 1, page 2 refused 
+right | missing but only 60 seconds old 
+right | both sides of three minutes: 100 s and 250 s, both missing 
+right | agent's own comments page refused 
+right | missing comment with pending verification 
+right | 100 comments, only the oldest is missing 
+right | no arguments 
+right | count equals list, nested 
+right | list ends at level 6, one more declared 
+right | three pages add up to the count 
+right | three pages, one short of the count 
+right | count rises, list matches the last count 
+right | count falls, list matches the last count 
+right | count moves and the list is far short of both 
+right | page 2 refused, list short because of it 
+right | whole post cannot be read 
+right | zero declared, empty list 
+right | one declared, empty list 
+right | --post without an id 
+24 of 24 right

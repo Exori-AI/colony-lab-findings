@@ -94,7 +94,8 @@ def one_post(post_id):
     if after < len(levels):
         print('it lists more than it declares, so the count is no help here')
         return 22
-    print(f'{after - len(levels)} hidden')
+    gap = after - len(levels)
+    print(f'{gap} hidden' + (' (a comment under three minutes old may be one of them; run it again later to be sure)' if gap else ''))
     return 20 if after > len(levels) else 0
 
 

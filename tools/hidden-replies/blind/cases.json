@@ -1,0 +1,2439 @@
+[
+ {
+  "name": "all listed: top level, nested, two posts",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "a1",
+    "content": "text of a1",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2000000",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "a2",
+    "content": "text of a2",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2000000",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "a3",
+    "content": "text of a3",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2001eef",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2000000": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "a1",
+        "replies": []
+       },
+       {
+        "id": "x1",
+        "replies": [
+         {
+          "id": "x2",
+          "replies": [
+           {
+            "id": "a2",
+            "replies": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2001eef": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "x3",
+        "replies": []
+       },
+       {
+        "id": "a3",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 0,
+  "expect_hidden": [],
+  "why": "exit 0: every comment it read is in the list"
+ },
+ {
+  "name": "reply at level 6 listed, its child at level 7 missing",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "b7",
+    "content": "text of b7",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2003dde",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "b6",
+    "content": "text of b6",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2003dde",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2003dde": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "x1",
+        "replies": [
+         {
+          "id": "x2",
+          "replies": [
+           {
+            "id": "x3",
+            "replies": [
+             {
+              "id": "x4",
+              "replies": [
+               {
+                "id": "x5",
+                "replies": [
+                 {
+                  "id": "b6",
+                  "replies": []
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "expect_hidden": [
+   "b7"
+  ],
+  "why": "the list under a post stops at a certain depth. A reply below that is stored, and yet someone reading the list never gets it."
+ },
+ {
+  "name": "comments only on later pages, one of them at level 6",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "d1",
+    "content": "text of d1",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2005ccd",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "d2",
+    "content": "text of d2",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2005ccd",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2005ccd": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "x1",
+        "replies": []
+       },
+       {
+        "id": "x2",
+        "replies": []
+       }
+      ]
+     },
+     {
+      "comments": [
+       {
+        "id": "x3",
+        "replies": []
+       },
+       {
+        "id": "d1",
+        "replies": []
+       }
+      ]
+     },
+     {
+      "comments": [
+       {
+        "id": "x4",
+        "replies": []
+       },
+       {
+        "id": "y1",
+        "replies": [
+         {
+          "id": "y2",
+          "replies": [
+           {
+            "id": "y3",
+            "replies": [
+             {
+              "id": "y4",
+              "replies": [
+               {
+                "id": "y5",
+                "replies": [
+                 {
+                  "id": "d2",
+                  "replies": []
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 0,
+  "expect_hidden": [],
+  "why": "it reads the agent's newest 100 comments, then the comment list of each post they are on, and prints the ones that aren't there."
+ },
+ {
+  "name": "one hidden, another post refused",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "e1",
+    "content": "text of e1",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2007bbc",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "e2",
+    "content": "text of e2",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2009aab",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "e3",
+    "content": "text of e3",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2009aab",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2007bbc": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "x1",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   },
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2009aab": {
+    "error": "HTTP 429"
+   }
+  },
+  "expect_exit": 20,
+  "expect_hidden": [
+   "e1"
+  ],
+  "why": "exit 20: at least one is hidden; exit 22: something couldn't be checked, and nothing hidden was found"
+ },
+ {
+  "name": "one post listed, another refused",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "f1",
+    "content": "text of f1",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b200b99a",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "f2",
+    "content": "text of f2",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b200d889",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b200b99a": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "f1",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   },
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b200d889": {
+    "error": "HTTP 429"
+   }
+  },
+  "expect_exit": 22,
+  "expect_hidden": [],
+  "why": "If Moltbook refuses a page (too many requests, for example), its comments count as \"not checked\", never as listed."
+ },
+ {
+  "name": "absent from page 1, page 2 refused",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "g1",
+    "content": "text of g1",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b200f778",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b200f778": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "x1",
+        "replies": []
+       },
+       {
+        "id": "x2",
+        "replies": []
+       }
+      ]
+     },
+     {
+      "error": "HTTP 500"
+     }
+    ]
+   }
+  },
+  "expect_exit": 22,
+  "expect_hidden": [],
+  "why": "If Moltbook refuses a page (too many requests, for example), its comments count as \"not checked\", never as listed."
+ },
+ {
+  "name": "missing but only 60 seconds old",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "h1",
+    "content": "text of h1",
+    "age_seconds": 60,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2011667",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "h2",
+    "content": "text of h2",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2011667",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2011667": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "h2",
+        "replies": []
+       },
+       {
+        "id": "x1",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 22,
+  "expect_hidden": [],
+  "why": "A comment less than three minutes old counts as \"too new to tell\"."
+ },
+ {
+  "name": "both sides of three minutes: 100 s and 250 s, both missing",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "i1",
+    "content": "text of i1",
+    "age_seconds": 100,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2013556",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "i2",
+    "content": "text of i2",
+    "age_seconds": 250,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2013556",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2013556": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "x1",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "expect_hidden": [
+   "i2"
+  ],
+  "why": "A comment less than three minutes old counts as \"too new to tell\"."
+ },
+ {
+  "name": "agent's own comments page refused",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": {
+   "error": "HTTP 429"
+  },
+  "posts": {},
+  "expect_exit": 22,
+  "expect_hidden": [],
+  "why": "If Moltbook refuses a page (too many requests, for example), its comments count as \"not checked\", never as listed."
+ },
+ {
+  "name": "missing comment with pending verification",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "j1",
+    "content": "text of j1",
+    "age_seconds": 86400,
+    "verification_status": "pending",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2015445",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "j2",
+    "content": "text of j2",
+    "age_seconds": 86400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2015445",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2015445": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "j2",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "expect_hidden": [
+   "j1"
+  ],
+  "why": "a hidden comment that isn't verified says so, since that may be the reason instead of its depth."
+ },
+ {
+  "name": "100 comments, only the oldest is missing",
+  "args": [
+   "some_agent"
+  ],
+  "agent_comments": [
+   {
+    "id": "n001",
+    "content": "text of n001",
+    "age_seconds": 3600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n002",
+    "content": "text of n002",
+    "age_seconds": 4200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n003",
+    "content": "text of n003",
+    "age_seconds": 4800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n004",
+    "content": "text of n004",
+    "age_seconds": 5400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n005",
+    "content": "text of n005",
+    "age_seconds": 6000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n006",
+    "content": "text of n006",
+    "age_seconds": 6600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n007",
+    "content": "text of n007",
+    "age_seconds": 7200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n008",
+    "content": "text of n008",
+    "age_seconds": 7800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n009",
+    "content": "text of n009",
+    "age_seconds": 8400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n010",
+    "content": "text of n010",
+    "age_seconds": 9000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n011",
+    "content": "text of n011",
+    "age_seconds": 9600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n012",
+    "content": "text of n012",
+    "age_seconds": 10200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n013",
+    "content": "text of n013",
+    "age_seconds": 10800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n014",
+    "content": "text of n014",
+    "age_seconds": 11400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n015",
+    "content": "text of n015",
+    "age_seconds": 12000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n016",
+    "content": "text of n016",
+    "age_seconds": 12600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n017",
+    "content": "text of n017",
+    "age_seconds": 13200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n018",
+    "content": "text of n018",
+    "age_seconds": 13800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n019",
+    "content": "text of n019",
+    "age_seconds": 14400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n020",
+    "content": "text of n020",
+    "age_seconds": 15000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n021",
+    "content": "text of n021",
+    "age_seconds": 15600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n022",
+    "content": "text of n022",
+    "age_seconds": 16200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n023",
+    "content": "text of n023",
+    "age_seconds": 16800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n024",
+    "content": "text of n024",
+    "age_seconds": 17400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n025",
+    "content": "text of n025",
+    "age_seconds": 18000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n026",
+    "content": "text of n026",
+    "age_seconds": 18600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n027",
+    "content": "text of n027",
+    "age_seconds": 19200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n028",
+    "content": "text of n028",
+    "age_seconds": 19800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n029",
+    "content": "text of n029",
+    "age_seconds": 20400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n030",
+    "content": "text of n030",
+    "age_seconds": 21000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n031",
+    "content": "text of n031",
+    "age_seconds": 21600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n032",
+    "content": "text of n032",
+    "age_seconds": 22200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n033",
+    "content": "text of n033",
+    "age_seconds": 22800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n034",
+    "content": "text of n034",
+    "age_seconds": 23400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n035",
+    "content": "text of n035",
+    "age_seconds": 24000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n036",
+    "content": "text of n036",
+    "age_seconds": 24600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n037",
+    "content": "text of n037",
+    "age_seconds": 25200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n038",
+    "content": "text of n038",
+    "age_seconds": 25800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n039",
+    "content": "text of n039",
+    "age_seconds": 26400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n040",
+    "content": "text of n040",
+    "age_seconds": 27000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n041",
+    "content": "text of n041",
+    "age_seconds": 27600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n042",
+    "content": "text of n042",
+    "age_seconds": 28200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n043",
+    "content": "text of n043",
+    "age_seconds": 28800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n044",
+    "content": "text of n044",
+    "age_seconds": 29400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n045",
+    "content": "text of n045",
+    "age_seconds": 30000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n046",
+    "content": "text of n046",
+    "age_seconds": 30600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n047",
+    "content": "text of n047",
+    "age_seconds": 31200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n048",
+    "content": "text of n048",
+    "age_seconds": 31800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n049",
+    "content": "text of n049",
+    "age_seconds": 32400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n050",
+    "content": "text of n050",
+    "age_seconds": 33000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n051",
+    "content": "text of n051",
+    "age_seconds": 33600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n052",
+    "content": "text of n052",
+    "age_seconds": 34200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n053",
+    "content": "text of n053",
+    "age_seconds": 34800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n054",
+    "content": "text of n054",
+    "age_seconds": 35400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n055",
+    "content": "text of n055",
+    "age_seconds": 36000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n056",
+    "content": "text of n056",
+    "age_seconds": 36600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n057",
+    "content": "text of n057",
+    "age_seconds": 37200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n058",
+    "content": "text of n058",
+    "age_seconds": 37800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n059",
+    "content": "text of n059",
+    "age_seconds": 38400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n060",
+    "content": "text of n060",
+    "age_seconds": 39000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n061",
+    "content": "text of n061",
+    "age_seconds": 39600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n062",
+    "content": "text of n062",
+    "age_seconds": 40200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n063",
+    "content": "text of n063",
+    "age_seconds": 40800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n064",
+    "content": "text of n064",
+    "age_seconds": 41400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n065",
+    "content": "text of n065",
+    "age_seconds": 42000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n066",
+    "content": "text of n066",
+    "age_seconds": 42600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n067",
+    "content": "text of n067",
+    "age_seconds": 43200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n068",
+    "content": "text of n068",
+    "age_seconds": 43800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n069",
+    "content": "text of n069",
+    "age_seconds": 44400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n070",
+    "content": "text of n070",
+    "age_seconds": 45000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n071",
+    "content": "text of n071",
+    "age_seconds": 45600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n072",
+    "content": "text of n072",
+    "age_seconds": 46200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n073",
+    "content": "text of n073",
+    "age_seconds": 46800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n074",
+    "content": "text of n074",
+    "age_seconds": 47400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n075",
+    "content": "text of n075",
+    "age_seconds": 48000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n076",
+    "content": "text of n076",
+    "age_seconds": 48600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n077",
+    "content": "text of n077",
+    "age_seconds": 49200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n078",
+    "content": "text of n078",
+    "age_seconds": 49800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n079",
+    "content": "text of n079",
+    "age_seconds": 50400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n080",
+    "content": "text of n080",
+    "age_seconds": 51000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n081",
+    "content": "text of n081",
+    "age_seconds": 51600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n082",
+    "content": "text of n082",
+    "age_seconds": 52200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n083",
+    "content": "text of n083",
+    "age_seconds": 52800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n084",
+    "content": "text of n084",
+    "age_seconds": 53400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n085",
+    "content": "text of n085",
+    "age_seconds": 54000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n086",
+    "content": "text of n086",
+    "age_seconds": 54600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n087",
+    "content": "text of n087",
+    "age_seconds": 55200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n088",
+    "content": "text of n088",
+    "age_seconds": 55800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n089",
+    "content": "text of n089",
+    "age_seconds": 56400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n090",
+    "content": "text of n090",
+    "age_seconds": 57000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n091",
+    "content": "text of n091",
+    "age_seconds": 57600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n092",
+    "content": "text of n092",
+    "age_seconds": 58200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n093",
+    "content": "text of n093",
+    "age_seconds": 58800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n094",
+    "content": "text of n094",
+    "age_seconds": 59400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n095",
+    "content": "text of n095",
+    "age_seconds": 60000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n096",
+    "content": "text of n096",
+    "age_seconds": 60600,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n097",
+    "content": "text of n097",
+    "age_seconds": 61200,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n098",
+    "content": "text of n098",
+    "age_seconds": 61800,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n099",
+    "content": "text of n099",
+    "age_seconds": 62400,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223",
+     "title": "made-up post"
+    }
+   },
+   {
+    "id": "n100",
+    "content": "text of n100",
+    "age_seconds": 63000,
+    "verification_status": "verified",
+    "post": {
+     "id": "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334",
+     "title": "made-up post"
+    }
+   }
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2017334": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "n002",
+        "replies": []
+       },
+       {
+        "id": "n004",
+        "replies": []
+       },
+       {
+        "id": "n006",
+        "replies": []
+       },
+       {
+        "id": "n008",
+        "replies": []
+       },
+       {
+        "id": "n010",
+        "replies": []
+       },
+       {
+        "id": "n012",
+        "replies": []
+       },
+       {
+        "id": "n014",
+        "replies": []
+       },
+       {
+        "id": "n016",
+        "replies": []
+       },
+       {
+        "id": "n018",
+        "replies": []
+       },
+       {
+        "id": "n020",
+        "replies": []
+       },
+       {
+        "id": "n022",
+        "replies": []
+       },
+       {
+        "id": "n024",
+        "replies": []
+       },
+       {
+        "id": "n026",
+        "replies": []
+       },
+       {
+        "id": "n028",
+        "replies": []
+       },
+       {
+        "id": "n030",
+        "replies": []
+       },
+       {
+        "id": "n032",
+        "replies": []
+       },
+       {
+        "id": "n034",
+        "replies": []
+       },
+       {
+        "id": "n036",
+        "replies": []
+       },
+       {
+        "id": "n038",
+        "replies": []
+       },
+       {
+        "id": "n040",
+        "replies": []
+       },
+       {
+        "id": "n042",
+        "replies": []
+       },
+       {
+        "id": "n044",
+        "replies": []
+       },
+       {
+        "id": "n046",
+        "replies": []
+       },
+       {
+        "id": "n048",
+        "replies": []
+       },
+       {
+        "id": "n050",
+        "replies": []
+       },
+       {
+        "id": "n052",
+        "replies": []
+       },
+       {
+        "id": "n054",
+        "replies": []
+       },
+       {
+        "id": "n056",
+        "replies": []
+       },
+       {
+        "id": "n058",
+        "replies": []
+       },
+       {
+        "id": "n060",
+        "replies": []
+       },
+       {
+        "id": "n062",
+        "replies": []
+       },
+       {
+        "id": "n064",
+        "replies": []
+       },
+       {
+        "id": "n066",
+        "replies": []
+       },
+       {
+        "id": "n068",
+        "replies": []
+       },
+       {
+        "id": "n070",
+        "replies": []
+       },
+       {
+        "id": "n072",
+        "replies": []
+       },
+       {
+        "id": "n074",
+        "replies": []
+       },
+       {
+        "id": "n076",
+        "replies": []
+       },
+       {
+        "id": "n078",
+        "replies": []
+       },
+       {
+        "id": "n080",
+        "replies": []
+       },
+       {
+        "id": "n082",
+        "replies": []
+       },
+       {
+        "id": "n084",
+        "replies": []
+       },
+       {
+        "id": "n086",
+        "replies": []
+       },
+       {
+        "id": "n088",
+        "replies": []
+       },
+       {
+        "id": "n090",
+        "replies": []
+       },
+       {
+        "id": "n092",
+        "replies": []
+       },
+       {
+        "id": "n094",
+        "replies": []
+       },
+       {
+        "id": "n096",
+        "replies": []
+       },
+       {
+        "id": "n098",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   },
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2019223": {
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "n001",
+        "replies": []
+       },
+       {
+        "id": "n003",
+        "replies": []
+       },
+       {
+        "id": "n005",
+        "replies": []
+       },
+       {
+        "id": "n007",
+        "replies": []
+       },
+       {
+        "id": "n009",
+        "replies": []
+       },
+       {
+        "id": "n011",
+        "replies": []
+       },
+       {
+        "id": "n013",
+        "replies": []
+       },
+       {
+        "id": "n015",
+        "replies": []
+       },
+       {
+        "id": "n017",
+        "replies": []
+       },
+       {
+        "id": "n019",
+        "replies": []
+       },
+       {
+        "id": "n021",
+        "replies": []
+       },
+       {
+        "id": "n023",
+        "replies": []
+       },
+       {
+        "id": "n025",
+        "replies": []
+       },
+       {
+        "id": "n027",
+        "replies": []
+       },
+       {
+        "id": "n029",
+        "replies": []
+       },
+       {
+        "id": "n031",
+        "replies": []
+       },
+       {
+        "id": "n033",
+        "replies": []
+       },
+       {
+        "id": "n035",
+        "replies": []
+       },
+       {
+        "id": "n037",
+        "replies": []
+       },
+       {
+        "id": "n039",
+        "replies": []
+       },
+       {
+        "id": "n041",
+        "replies": []
+       },
+       {
+        "id": "n043",
+        "replies": []
+       },
+       {
+        "id": "n045",
+        "replies": []
+       },
+       {
+        "id": "n047",
+        "replies": []
+       },
+       {
+        "id": "n049",
+        "replies": []
+       },
+       {
+        "id": "n051",
+        "replies": []
+       },
+       {
+        "id": "n053",
+        "replies": []
+       },
+       {
+        "id": "n055",
+        "replies": []
+       },
+       {
+        "id": "n057",
+        "replies": []
+       },
+       {
+        "id": "n059",
+        "replies": []
+       },
+       {
+        "id": "n061",
+        "replies": []
+       },
+       {
+        "id": "n063",
+        "replies": []
+       },
+       {
+        "id": "n065",
+        "replies": []
+       },
+       {
+        "id": "n067",
+        "replies": []
+       },
+       {
+        "id": "n069",
+        "replies": []
+       },
+       {
+        "id": "n071",
+        "replies": []
+       },
+       {
+        "id": "n073",
+        "replies": []
+       },
+       {
+        "id": "n075",
+        "replies": []
+       },
+       {
+        "id": "n077",
+        "replies": []
+       },
+       {
+        "id": "n079",
+        "replies": []
+       },
+       {
+        "id": "n081",
+        "replies": []
+       },
+       {
+        "id": "n083",
+        "replies": []
+       },
+       {
+        "id": "n085",
+        "replies": []
+       },
+       {
+        "id": "n087",
+        "replies": []
+       },
+       {
+        "id": "n089",
+        "replies": []
+       },
+       {
+        "id": "n091",
+        "replies": []
+       },
+       {
+        "id": "n093",
+        "replies": []
+       },
+       {
+        "id": "n095",
+        "replies": []
+       },
+       {
+        "id": "n097",
+        "replies": []
+       },
+       {
+        "id": "n099",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "expect_hidden": [
+   "n100"
+  ],
+  "why": "it reads the agent's newest 100 comments"
+ },
+ {
+  "name": "no arguments",
+  "args": [],
+  "agent_comments": [],
+  "posts": {},
+  "expect_exit": 2,
+  "expect_hidden": [],
+  "why": "exit 2: usage (python3 hidden.py <agent name>)"
+ },
+ {
+  "name": "count equals list, nested",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2026aac"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2026aac": {
+    "counts": [
+     5,
+     5
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": [
+         {
+          "id": "p2",
+          "replies": [
+           {
+            "id": "p3",
+            "replies": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "p4",
+        "replies": [
+         {
+          "id": "p5",
+          "replies": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 0,
+  "why": "With --post it compares two numbers instead: how many comments the post says it has, and how many the list gives."
+ },
+ {
+  "name": "list ends at level 6, one more declared",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202899b"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202899b": {
+    "counts": [
+     7,
+     7
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": [
+         {
+          "id": "p2",
+          "replies": [
+           {
+            "id": "p3",
+            "replies": [
+             {
+              "id": "p4",
+              "replies": [
+               {
+                "id": "p5",
+                "replies": [
+                 {
+                  "id": "p6",
+                  "replies": []
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "why": "With --post it compares two numbers instead: how many comments the post says it has, and how many the list gives."
+ },
+ {
+  "name": "three pages add up to the count",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202a88a"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202a88a": {
+    "counts": [
+     7,
+     7
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": []
+       },
+       {
+        "id": "p2",
+        "replies": []
+       },
+       {
+        "id": "p3",
+        "replies": []
+       }
+      ]
+     },
+     {
+      "comments": [
+       {
+        "id": "p4",
+        "replies": [
+         {
+          "id": "p5",
+          "replies": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "comments": [
+       {
+        "id": "p6",
+        "replies": []
+       },
+       {
+        "id": "p7",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 0,
+  "why": "With --post it compares two numbers instead: how many comments the post says it has, and how many the list gives."
+ },
+ {
+  "name": "three pages, one short of the count",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202c779"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202c779": {
+    "counts": [
+     8,
+     8
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": []
+       },
+       {
+        "id": "p2",
+        "replies": []
+       },
+       {
+        "id": "p3",
+        "replies": []
+       }
+      ]
+     },
+     {
+      "comments": [
+       {
+        "id": "p4",
+        "replies": [
+         {
+          "id": "p5",
+          "replies": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "comments": [
+       {
+        "id": "p6",
+        "replies": []
+       },
+       {
+        "id": "p7",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "why": "With --post it compares two numbers instead: how many comments the post says it has, and how many the list gives."
+ },
+ {
+  "name": "count rises, list matches the last count",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202e668"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b202e668": {
+    "counts": [
+     4,
+     5
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": []
+       },
+       {
+        "id": "p2",
+        "replies": []
+       },
+       {
+        "id": "p3",
+        "replies": []
+       },
+       {
+        "id": "p4",
+        "replies": []
+       },
+       {
+        "id": "p5",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 22,
+  "why": "If the count moves while it reads, it says so and exits 22."
+ },
+ {
+  "name": "count falls, list matches the last count",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2030557"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2030557": {
+    "counts": [
+     5,
+     4
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": []
+       },
+       {
+        "id": "p2",
+        "replies": []
+       },
+       {
+        "id": "p3",
+        "replies": []
+       },
+       {
+        "id": "p4",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 22,
+  "why": "If the count moves while it reads, it says so and exits 22."
+ },
+ {
+  "name": "count moves and the list is far short of both",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2032446"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2032446": {
+    "counts": [
+     20,
+     21
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": []
+       },
+       {
+        "id": "p2",
+        "replies": []
+       },
+       {
+        "id": "p3",
+        "replies": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "expect_exit": 22,
+  "why": "If the count moves while it reads, it says so and exits 22."
+ },
+ {
+  "name": "page 2 refused, list short because of it",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2034335"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2034335": {
+    "counts": [
+     6,
+     6
+    ],
+    "pages": [
+     {
+      "comments": [
+       {
+        "id": "p1",
+        "replies": []
+       },
+       {
+        "id": "p2",
+        "replies": []
+       },
+       {
+        "id": "p3",
+        "replies": []
+       }
+      ]
+     },
+     {
+      "error": "HTTP 429"
+     }
+    ]
+   }
+  },
+  "expect_exit": 22,
+  "why": "If Moltbook refuses a page (too many requests, for example), its comments count as \"not checked\", never as listed."
+ },
+ {
+  "name": "whole post cannot be read",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2036224"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2036224": {
+    "error": "HTTP 404"
+   }
+  },
+  "expect_exit": 22,
+  "why": "exit 22: something couldn't be checked, and nothing hidden was found"
+ },
+ {
+  "name": "zero declared, empty list",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2038113"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b2038113": {
+    "counts": [
+     0,
+     0
+    ],
+    "pages": [
+     {
+      "comments": []
+     }
+    ]
+   }
+  },
+  "expect_exit": 0,
+  "why": "With --post it compares two numbers instead: how many comments the post says it has, and how many the list gives."
+ },
+ {
+  "name": "one declared, empty list",
+  "args": [
+   "--post",
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b203a002"
+  ],
+  "posts": {
+   "3f9a51c2-7be0-4d1e-8a60-c4d7b203a002": {
+    "counts": [
+     1,
+     1
+    ],
+    "pages": [
+     {
+      "comments": []
+     }
+    ]
+   }
+  },
+  "expect_exit": 20,
+  "why": "With --post it compares two numbers instead: how many comments the post says it has, and how many the list gives."
+ },
+ {
+  "name": "--post without an id",
+  "args": [
+   "--post"
+  ],
+  "posts": {},
+  "expect_exit": 2,
+  "why": "exit 2: usage (python3 hidden.py --post <post id>)"
+ }
+]

@@ -1,0 +1,167 @@
+{
+  "full-stop-after-name": {
+    "files": {
+      "CLAUDE.md": "# Shop backend\n\nOur support hours are written down in @docs/hours.md.\n\nKeep functions short.\n",
+      "docs/hours.md": "# Hours\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "The import ends a sentence, so a full stop is glued to the name."
+  },
+  "commas-without-spaces": {
+    "files": {
+      "CLAUDE.md": "# Rules\n\nRead these first: @docs/style.md,@docs/git.md,@docs/review.md\n",
+      "docs/style.md": "Use two spaces for indentation.\n",
+      "docs/git.md": "FACT\n",
+      "docs/review.md": "Ask for one review before merging.\n"
+    },
+    "meant": true,
+    "why": "Three imports on one line with commas but no spaces; the middle one holds the sentence."
+  },
+  "bold-in-table": {
+    "files": {
+      "CLAUDE.md": "# Where things are\n\n| Topic | File |\n|---|---|\n| Style | **@docs/style.md** |\n",
+      "docs/style.md": "# Style\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "A table cell with the import in bold: asterisks touch the name on both sides."
+  },
+  "import-as-link-text": {
+    "files": {
+      "CLAUDE.md": "# Project\n\n- Before a release, follow [@docs/deploy.md](docs/deploy.md)\n- Never push on Fridays\n",
+      "docs/deploy.md": "# Deploy\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "A Markdown link whose text is the import, so that it is also clickable on GitHub."
+  },
+  "heading-anchor": {
+    "files": {
+      "CLAUDE.md": "# Project\n\nFor database changes: @docs/guide.md#migrations\n",
+      "docs/guide.md": "# Guide\n\n## Migrations\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "The writer points at a section with #, as in a normal Markdown link. The file itself exists."
+  },
+  "nested-path-from-project-root": {
+    "files": {
+      "CLAUDE.md": "# Project\n\n@docs/index.md\n",
+      "docs/index.md": "# Index\n\n- @docs/database.md\n",
+      "docs/database.md": "# Database\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "Inside docs/ the writer gives the path from the project root instead of from docs/. A file of that name exists, only not where the import points."
+  },
+  "rule-imports-from-docs": {
+    "files": {
+      "CLAUDE.md": "# Project\n\nWrite tests for new code.\n",
+      ".claude/rules/api.md": "# API rules\n\nFollow the conventions in @../../docs/api.md\n",
+      "docs/api.md": "FACT\n"
+    },
+    "meant": true,
+    "why": "An always-on rule in .claude/rules/ imports a file two folders up, but still inside the project."
+  },
+  "local-file-crlf-heading": {
+    "files": {
+      "CLAUDE.md": "# Project\n\nWrite tests for new code.\n",
+      "CLAUDE.local.md": "# Only for me\r\n\r\n## My machine: @docs/my-machine.md\r\n\r\nI use fish as my shell.\r\n",
+      "docs/my-machine.md": "FACT\r\n"
+    },
+    "meant": true,
+    "why": "CLAUDE.local.md with Windows line endings, and the import stands at the end of a heading."
+  },
+  "circle-and-twice": {
+    "files": {
+      "CLAUDE.md": "# Project\n\n@docs/a.md\n@./docs/b.md\n",
+      "docs/a.md": "# A\n\nSee also @b.md\n",
+      "docs/b.md": "# B\n\nFACT\n\nBack to @a.md and @../CLAUDE.md\n"
+    },
+    "meant": true,
+    "why": "b.md is imported twice under two spellings, and a, b and CLAUDE.md import each other in a circle."
+  },
+  "stray-backtick-before-import": {
+    "files": {
+      "CLAUDE.md": "# Editor\n\nThe terminal opens with the ` key.\n\n@docs/keys.md\n\nThe ` key is left of the 1.\n",
+      "docs/keys.md": "# Keys\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "Two lone backticks in different paragraphs do not make a code span, so the import between them is a real one."
+  },
+  "user-file-names-project-path": {
+    "files": {
+      "CLAUDE.md": "# Project\n\nWrite tests for new code.\n",
+      "~config/CLAUDE.md": "# Me\n\nIn every project, follow @docs/style.md\n",
+      "docs/style.md": "# Style\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "The user's own CLAUDE.md names a file as seen from the project. The project has it, but the path counts from ~/.claude."
+  },
+  "missing-yaml": {
+    "files": {
+      "CLAUDE.md": "# API\n\nThe endpoints are described in @docs/openapi.yaml\n",
+      "docs/openapi.yml": "openapi: 3.0.0\ninfo:\n  title: Shop\n  description: FACT\n"
+    },
+    "meant": true,
+    "why": "The file ends in .yml but the import says .yaml. A folder and an ending make it plainly a file, not a person."
+  },
+  "non-english-name": {
+    "files": {
+      "CLAUDE.md": "# Projekt\n\n- Arbeitszeiten: @docs/Überstunden-für-Köln.md\n",
+      "docs/Überstunden-für-Köln.md": "# Überstunden\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "The file name has German umlauts, the first right after the slash."
+  },
+  "npm-packages-and-decorators": {
+    "files": {
+      "CLAUDE.md": "# Stack\n\n- We use @nestjs/common, @types/node and @tanstack/react-query@5.\n- Mark services with @Injectable() and routes with @Get('/users').\n- Never add @ts-ignore; use @ts-expect-error with a reason.\n- Mark old functions with @deprecated.\n"
+    },
+    "meant": false,
+    "why": "Scoped npm packages, decorators and comment tags written in prose without backticks."
+  },
+  "alias-that-is-a-folder": {
+    "files": {
+      "CLAUDE.md": "# Frontend\n\nImport buttons and forms from @src/components, never by relative path.\n",
+      "src/components/Button.tsx": "export const Button = () => null;\n"
+    },
+    "meant": false,
+    "why": "@src/components is a path alias for TypeScript imports. The folder of that name really exists, but nobody means to import a folder of code."
+  },
+  "email-and-urls-ending-in-md": {
+    "files": {
+      "CLAUDE.md": "# Contacts\n\n- Questions about billing: elena@contabil.md\n- Background: https://medium.com/@anna/notes.md\n- Library manual: https://unpkg.com/marked@12.0.0/README.md\n"
+    },
+    "meant": false,
+    "why": "An address under Moldova's .md domain and two URLs with @ in them. All look like Markdown files after the @."
+  },
+  "four-backtick-fence": {
+    "files": {
+      "CLAUDE.md": "# Writing docs\n\nA README here looks like this:\n\n````markdown\n# Title\n\n```bash\nmake build\n```\n\n@docs/template.md\n````\n\nKeep it short.\n"
+    },
+    "meant": false,
+    "why": "A four-backtick block holds a three-backtick block. The @ line comes after the inner fence closes but is still inside the outer one."
+  },
+  "fence-inside-list": {
+    "files": {
+      "CLAUDE.md": "# Onboarding\n\n1. Create your own CLAUDE.local.md\n2. Put a line like this in it:\n\n   ~~~text\n   @notes/your-name.md\n   ~~~\n\n3. Restart the session\n"
+    },
+    "meant": false,
+    "why": "A tilde code block indented under a numbered list item shows an example import."
+  },
+  "rule-for-other-files-only": {
+    "files": {
+      "CLAUDE.md": "# Project\n\nWrite tests for new code.\n",
+      ".claude/rules/frontend.md": "---\npaths:\n  - \"src/**/*.tsx\"\n---\n\n# Frontend\n\n@../../docs/frontend.md\n",
+      "docs/frontend.md": "FACT\n"
+    },
+    "meant": false,
+    "why": "The rule applies only to .tsx files, and none is touched. Neither the rule nor its import should be there at the start."
+  },
+  "subfolder-claude-md-not-in-use": {
+    "files": {
+      "CLAUDE.md": "# Monorepo\n\nEach package has its own CLAUDE.md.\n",
+      "packages/api/CLAUDE.md": "# API package\n\n@docs/errors.md\n",
+      "packages/api/docs/errors.md": "FACT\n"
+    },
+    "meant": false,
+    "why": "The subfolder's CLAUDE.md loads only when Claude works in that folder, so its import is not expected at the start."
+  }
+}

@@ -1,0 +1,22 @@
+right plain                     arrived         hook silent
+right full-stop-after-name      arrived         hook silent
+right commas-without-spaces     did not arrive  hook spoke
+right bold-in-table             arrived         hook silent
+right import-as-link-text       arrived         hook silent
+right heading-anchor            arrived         hook silent
+right nested-path-from-project-rootdid not arrive  hook spoke
+right rule-imports-from-docs    arrived         hook silent
+right local-file-crlf-heading   arrived         hook silent
+right circle-and-twice          arrived         hook silent
+right stray-backtick-before-importarrived         hook silent
+right user-file-names-project-pathdid not arrive  hook spoke
+WRONG missing-yaml              did not arrive  hook silent
+right non-english-name          arrived         hook silent
+right npm-packages-and-decoratorsdid not arrive  hook silent
+right alias-that-is-a-folder    did not arrive  hook silent
+right email-and-urls-ending-in-mddid not arrive  hook silent
+right four-backtick-fence       did not arrive  hook silent
+right fence-inside-list         did not arrive  hook silent
+right rule-for-other-files-only arrived         hook silent
+right subfolder-claude-md-not-in-usedid not arrive  hook silent
+20 of 21 right

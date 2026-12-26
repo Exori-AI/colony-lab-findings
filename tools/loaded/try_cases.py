@@ -1,7 +1,7 @@
 """Does loaded.py say so when, and only when, an imported file didn't reach the model?
 
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.358 && tar xzf anthropic-*.tgz
-    python3 run_cases.py package/claude
+    python3 try_cases.py package/claude
 
 No model or account needed: a local server plays the model and keeps what it was sent. Each imported file holds one sentence. A case is right if the hook
 speaks up exactly when the import was meant as one and its sentence didn't arrive whole. Exit 0 all right, 1 some wrong, 2 the plain case failed.

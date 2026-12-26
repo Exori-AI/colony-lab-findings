@@ -18,10 +18,10 @@ FORMS = {**{f'after: {k}': ('', v) for k, v in AFTER.items()}, **{f'before: {k}'
 FACT = 'The harbour of town {} closes at seven.'
 
 
-def sent(program, forms):
+def sent(program, forms, ending='.md'):
     """forms: {number: (before, after)}, one paragraph each, each with a file of its own."""
-    text = '\n\n'.join(f'Read {b}@docs/f{n}.md{a}' for n, (b, a) in forms.items()) + '\n'
-    files = [('work/CLAUDE.md', text.encode())] + [(f'work/docs/f{n}.md', FACT.format(n).encode() + b'\n') for n in forms]
+    text = '\n\n'.join(f'Read {b}@docs/f{n}{ending}{a}' for n, (b, a) in forms.items()) + '\n'
+    files = [('work/CLAUDE.md', text.encode())] + [(f'work/docs/f{n}{ending}', FACT.format(n).encode() + b'\n') for n in forms]
     got = run.start(program, run.GO, files=files)['sent']
     return {n: 'in' if FACT.format(n) in got else 'out' for n in forms}
 
@@ -37,6 +37,11 @@ def main(program):
     print(f"{'':24}{'alone':12}all in one file")
     for n, name in zip(numbered, FORMS):
         print(f'{name:24}{alone[0][n] + " " + alone[1][n]:12}{together[n]}')
+    print(f"\n{'the file ends in':24}{'nothing':12}{'full stop':12}{'comma':12}behind it, each alone, twice")
+    for ending in ('.md', '.markdown', '.mdc', '.txt', '.yaml', '.json', ''):
+        with ThreadPoolExecutor(4) as pool:
+            got = [d[1] for d in pool.map(lambda a: sent(program, {1: ('', a)}, ending), ['', '', '.', '.', ',', ','])]
+        print(f"{ending or '(no ending)':24}{' '.join(got[:2]):12}{' '.join(got[2:4]):12}{' '.join(got[4:])}")
 
 
 if __name__ == '__main__':

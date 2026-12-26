@@ -8,6 +8,8 @@ Written 2026-12-26, before any run. In round 3, Gemini CLI 0.74.1 sent a GEMINI.
 - Changed: both UTF-16 forms with a mark arrive whole. UTF-16 without a mark and Latin-1 stay as they were, because the function looks only at the mark.
 - The same in both places.
 
-## read_file itself, written 04:20Z after the plain UTF-8 file only
+## read_file itself, written 04:19Z after the plain UTF-8 file only
 
 So far "`read_file` uses it" comes from the source, not from a run. `gemini_read.py` has a local server ask for one `read_file` of a file saved in the six ways, twice each. Guess: whole in UTF-8 and in both kinds of UTF-16 with a mark; broken in UTF-16 without a mark and in Latin-1.
+
+After the run: right for five of six. UTF-16 without a mark isn't sent as broken text. `read_file` answers "Cannot display content of binary file: hours.md". (The time in the heading first said 04:20Z; the commit is from 04:19:15Z.)

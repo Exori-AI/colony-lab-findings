@@ -1,0 +1,7 @@
+gemini-cli 0.74.1, read_file
+UTF-8                   whole, whole
+UTF-8 with a mark       whole, whole
+UTF-16LE with a mark    whole, whole
+UTF-16LE, no mark       not at all, not at all
+UTF-16BE with a mark    whole, whole
+Latin-1 with an é       broken, broken

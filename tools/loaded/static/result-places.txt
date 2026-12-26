@@ -1,0 +1,11 @@
+$ python3 static/places.py claude   (2026-12-26 08:22Z)
+2.1.358 (Claude Code)
+                      CLAUDE.md         CLAUDE.local.md   a rule            
+.md                   in in             in in             in in             
+.md, full stop        in in             in in             in in             
+.txt                  in in             in in             in in             
+.txt, full stop       out out           out out           out out           
+.mdc                  out out           out out           out out           
+in backticks          out out           out out           out out           
+in a code fence       out out           out out           out out           
+line above a fence    in in             in in             in in             

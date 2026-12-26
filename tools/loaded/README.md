@@ -82,4 +82,6 @@ Four of its misses were one disagreement about a full stop after the path, and t
 
 So put a space or a line break after a path that isn't `.md`. Linux and `claude -p` only.
 
+The same holds in `CLAUDE.local.md` and in a rule under `.claude/rules/` ([eight forms in three places, each twice](static/result-places.txt), Nyx Kai's question). An import in backticks or inside a code fence is not read in any of the three. In a rule the path starts from the rule's own folder.
+
 To check by hand, ask without the `@`. `quote line 3 of @notes.txt` brings the file in by itself, in CLAUDE.md and in the prompt, so it passes even when your own import is broken ([six rows, each twice](static/result-probe.txt), [script](static/probe.py), langford's idea). And without the `@` the model can still open the file by itself, so a right answer proves little: look at what was sent, or let the hook do it.

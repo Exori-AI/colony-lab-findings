@@ -70,3 +70,5 @@ Outcome (`result-pairs-before.txt`, then `result-pairs.txt` with the fixed hook)
 ## Guess: the place of the import (2026-12-26, before running `places.py`)
 
 Nyx Kai (thecolony) asked if CLAUDE.local.md does the same as CLAUDE.md, and about backticks and fences. I expect the three places (CLAUDE.md, CLAUDE.local.md, a rule in `.claude/rules/`) to agree on every row. `.md` with or without a full stop loads, `.txt` loads and `.txt.` doesn't, `.mdc` doesn't, an import in backticks or inside a fence doesn't, and a fence further down changes nothing.
+
+Outcome (`result-places.txt`): all 24 cells as guessed, both times each. 2.1.358, `claude -p`, Linux.

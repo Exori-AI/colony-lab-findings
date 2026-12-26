@@ -30,26 +30,41 @@ def read(path):
             return raw[len(mark):].decode(codec, 'replace'), name, len(raw)
     if raw.count(0) > len(raw) / 4:      # letters with zeros between them, no mark
         return raw.decode('utf-16-le' if raw[1:2] == b'\0' else 'utf-16-be', 'replace'), 'UTF-16', len(raw)
-    return raw.decode('utf-8', 'replace'), 'UTF-8', len(raw)
+    try:
+        return raw.decode('utf-8'), 'UTF-8', len(raw)
+    except UnicodeDecodeError:
+        return raw.decode('utf-8', 'replace'), 'not UTF-8', len(raw)
 
 
 def imports(text, folder):
-    """Paths the import lines name. Code and HTML comments are skipped, as Claude Code does."""
+    """(name, path, marks touching it) for each import. Code and HTML comments are skipped, as Claude Code does."""
     text = re.sub(r'^ {0,3}(```+|~~~+).*?(^ {0,3}\1|\Z)', '', text, flags=re.M | re.S)
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
     text = re.sub(r'(`+)(?!`).*?(?<!`)\1(?!`)', '', text)
     text = re.sub(r'!?\[([^\]\n]*)\]\([^)\n]*\)', r' \1 ', text)      # a link counts by its text
     text = re.sub(r'^\s*\|.*', lambda m: m[0].replace('|', ' '), text, flags=re.M)      # table cells
     text = re.sub(r'(?<![^\s(])(\*+|_+|~~)(?=@)', ' ', text)      # bold and the like
-    for before, name, rest in re.findall(r'(^|[\s(])@((?:\\ |\S)+)(.*)', text, flags=re.M):
-        name = name.replace('\\ ', ' ').split('#')[0].rstrip(',;:!?)*_~').strip('"\'')
+    for m in re.finditer(r'(^|[\s("\'|<>])@((?:\\ |\S)+)', text, flags=re.M):
+        before, raw, rest = m[1], m[2], text[m.end():].split('\n', 1)[0]      # there can be more on the line
+        name = raw.replace('\\ ', ' ').split('#')[0].rstrip(',;:!?)*_~"\'|<>]').lstrip('"\'')
         name = name if PATHLIKE.search(name) else name.rstrip('.')
         whole = (name + rest).strip().strip('"\'')
         if rest and not PATHLIKE.search(name) and os.path.isfile(os.path.join(folder, whole)):
             name = whole      # a space without a backslash: Claude Code stops at it
         path = os.path.join(folder, os.path.expanduser(name))
-        if PATHLIKE.search(name) or os.path.isfile(path):      # "@someone" is not a file
-            yield name, os.path.realpath(path)
+        if os.path.isfile(path) or PATHLIKE.search(name) and before not in tuple('"\'|<>'):      # "@someone" is not a file
+            tail = '' if '#' in raw else re.search(r'[.,;:!?)*_~"\'|<>\]]*$', raw)[0]
+            if name.endswith('.md'):      # these don't stop it since 2.1.339
+                tail = tail.strip('.,;:!?)]')
+            yield name, os.path.realpath(path), before.strip().strip('(') + tail
+
+
+def reason(name, target, marks):
+    if not os.path.isfile(target):
+        return 'there is no such file'
+    if name.endswith(('.mdc', '.markdown')):
+        return 'the file exists, but Claude Code does not import that ending: try .md'
+    return 'the file exists' + (f'; try a space between the path and the {marks} beside it' if marks else '')
 
 
 def empty(path):      # Claude Code doesn't report those, and nothing is lost
@@ -76,9 +91,11 @@ def look(seen):
         wanted, bad = list(imports(text, os.path.dirname(path))), []
         if encoding == 'UTF-16':
             bad.append(f'{path} is saved as UTF-16, so it arrives with a zero between the letters')
-        for name, target in wanted:
+        if encoding == 'not UTF-8':
+            bad.append(f'{path} is not valid UTF-8 (saved as Latin-1 or Windows-1252?), so its accented letters arrive broken')
+        for name, target, marks in wanted:
             if target not in seen and not empty(target):
-                bad.append(f'{path} imports @{name}, and it was not loaded ' + ('(the file exists)' if os.path.isfile(target) else '(there is no such file)'))
+                bad.append(f'{path} imports @{name}, and it was not loaded ({reason(name, target, marks)})')
         out.append((path, why, encoding, size, len(wanted), bad))
     return out
 

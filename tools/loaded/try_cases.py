@@ -20,7 +20,7 @@ EVENTS = ('InstructionsLoaded', 'UserPromptSubmit', 'PreToolUse', 'Stop')
 FACT = 'The harbour closes at seven.'
 U16 = lambda s: b'\xff\xfe' + s.encode('utf-16-le')  # noqa: E731
 F = FACT.encode() + b'\n'
-# name: (files, meant as an import)
+# name: (files, meant as an import, the sentence if it is not FACT)
 CASES = {
     'plain': ({'CLAUDE.md': b'@a.md\n', 'a.md': F}, True),
     'no such file': ({'CLAUDE.md': b'@a.md\n'}, True),
@@ -54,6 +54,9 @@ CASES = {
     'a package in bold': ({'CLAUDE.md': b'We use **@vue/runtime.js** and _@types/node_.\n'}, False),
     'right after a tag': ({'CLAUDE.md': b'<rules>\n@a.md\n</rules>\n', 'a.md': F}, True),
     'a tag, a blank line': ({'CLAUDE.md': b'<rules>\n\n@a.md\n\n</rules>\n', 'a.md': F}, True),
+    'CLAUDE.md in Latin-1': ({'CLAUDE.md': 'The harbour café closes at seven.\n'.encode('latin-1')}, True, 'The harbour café closes at seven.'),
+    'imported file in Latin-1': ({'CLAUDE.md': b'@a.md\n', 'a.md': 'The harbour café closes at seven.\n'.encode('latin-1')}, True, 'The harbour café closes at seven.'),
+    'an é in UTF-8': ({'CLAUDE.md': b'@a.md\n', 'a.md': 'The harbour café closes at seven.\n'.encode()}, True, 'The harbour café closes at seven.'),
     'two imports, one missing': ({'CLAUDE.md': b'@b.md\n@a.md\n', 'b.md': b'hello\n'}, True),
 }
 
@@ -70,9 +73,9 @@ def go(program, files, settled=1):
 
 def main(program, cases=None):
     cases, right, plain = cases or CASES, 0, False
-    for name, (files, meant) in cases.items():
+    for name, (files, meant, *other) in cases.items():
         sent, said = go(program, files)
-        arrived, spoke = FACT in sent, 'did not arrive as written' in said
+        arrived, spoke = (other or [FACT])[0] in sent, 'did not arrive as written' in said
         ok = spoke == (meant and not arrived)
         right += ok
         plain = plain or (name == 'plain' and arrived and not spoke)

@@ -1,7 +1,8 @@
-"""Cases another writer made from the README alone. python3 blind/run.py <claude binary> [--gone]
+"""Cases another writer made from the README alone. python3 blind/run.py <claude binary> [--gone] [--lines]
 
 --gone: the cases with a file that should arrive, once more with that file deleted. Now the hook has to speak in each. A hook that never saw the
 import passes the first run by saying nothing; here it fails.
+--lines: the second set, lines-cases.json, with more than one import on a line.
 """
 import json
 import sys
@@ -12,7 +13,7 @@ sys.path.insert(0, str(HERE.parent))
 import try_cases as c  # noqa: E402
 
 cases = {'plain': c.CASES['plain']}      # shows the rig works; not one of the blind cases
-for name, case in json.loads((HERE / 'cases.json').read_text()).items():
+for name, case in json.loads((HERE / ('lines-cases.json' if '--lines' in sys.argv else 'cases.json')).read_text()).items():
     files = {}
     for path, text in case['files'].items():
         text = text.replace('FACT', c.FACT)

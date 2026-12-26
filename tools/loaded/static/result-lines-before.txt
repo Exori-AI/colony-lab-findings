@@ -1,0 +1,27 @@
+2.1.358 (Claude Code)
+right Read @a.md and @b.md              a.md:in b.md:in             named: -
+right @a.md @b.md                       a.md:in b.md:in             named: -
+right Read @a.md and @c.txt             a.md:in c.txt:in            named: -
+WRONG Read @a.md and @c.txt.            a.md:in c.txt:OUT           named: -
+right Read @c.txt. Then @a.md           a.md:in c.txt:OUT           named: c.txt
+right Read @c.txt, @a.md and @b.md      a.md:in b.md:in c.txt:OUT   named: c.txt
+WRONG Read @a.md, @b.md and @c.txt.     a.md:in b.md:in c.txt:OUT   named: -
+right Read @gone.md and @a.md           a.md:in gone.md:OUT         named: gone.md
+WRONG Read @a.md and @gone.md           a.md:in gone.md:OUT         named: -
+right Read "this" and @a.md             a.md:in                     named: -
+right Read "this and @a.md              a.md:in                     named: -
+right this | that @a.md                 a.md:in                     named: -
+right this > that @a.md                 a.md:in                     named: -
+right this < that @a.md                 a.md:in                     named: -
+right this <that @a.md                  a.md:in                     named: -
+right > @a.md                           a.md:in                     named: -
+right >@a.md                            a.md:in                     named: -
+WRONG Read "@a.md" and @b.md            a.md:OUT b.md:in            named: -
+WRONG Read '@a.md' and @b.md            a.md:OUT b.md:in            named: -
+WRONG Read |@a.md and @b.md             a.md:OUT b.md:in            named: -
+WRONG Read >@a.md and @b.md             a.md:OUT b.md:in            named: -
+WRONG Read <@a.md> and @b.md            a.md:OUT b.md:in            named: -
+right Read @a.md" and @b.md             a.md:OUT b.md:in            named: a.md
+WRONG Read @a.md| and @b.md             a.md:OUT b.md:in            named: -
+WRONG Read @a.md> and @b.md             a.md:OUT b.md:in            named: -
+15 of 25 right

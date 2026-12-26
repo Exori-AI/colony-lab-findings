@@ -1,0 +1,145 @@
+{
+  "pipe-separated-doc-row": {
+    "files": {
+      "CLAUDE.md": "# Orders service\n\nNode 20, Postgres 15. Run `npm test` before you push.\n\nDocs: @docs/setup.md | @docs/testing.md | @docs/release.md\n",
+      "docs/setup.md": "# Setup\n\nCopy .env.example to .env and run `npm ci`.\n",
+      "docs/testing.md": "# Testing\n\nFACT\n",
+      "docs/release.md": "# Release\n\nReleases are tagged from main.\n"
+    },
+    "meant": true,
+    "why": "Someone lists three docs on one line with pipes between them, like a navigation bar, and the middle one matters."
+  },
+  "table-two-files-in-a-cell": {
+    "files": {
+      "CLAUDE.md": "# Project guide\n\n| Area | Read first | Owner |\n|------|------------|-------|\n| Backend | @guides/python.md, @guides/sql.md | Jonas |\n| Frontend | @guides/react.md | Mei |\n",
+      "guides/python.md": "Use type hints on public functions.\n",
+      "guides/sql.md": "Keywords in upper case.\n\nFACT\n",
+      "guides/react.md": "Function components only.\n"
+    },
+    "meant": true,
+    "why": "A table maps areas to guides, and one cell holds two imports separated by a comma."
+  },
+  "double-quoted-pair-in-sentence": {
+    "files": {
+      "CLAUDE.md": "This is the billing repo.\n\nAlways read \"@style.md\" and \"@naming.md\" before writing new code.\n",
+      "style.md": "# Style\n\nFACT\n",
+      "naming.md": "# Naming\n\nFiles are kebab-case, classes are PascalCase.\n"
+    },
+    "meant": true,
+    "why": "The writer puts quotes around file names out of habit and still expects both files to be read."
+  },
+  "arrow-chain-of-steps": {
+    "files": {
+      "CLAUDE.md": "# How we work\n\nOrder of work: @flow/plan.md → @flow/build.md → @flow/ship.md\n\nDon't skip a step.\n",
+      "flow/plan.md": "Write three bullet points before touching code.\n",
+      "flow/build.md": "Small commits, one topic each.\n",
+      "flow/ship.md": "Update the changelog.\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "The files describe steps in a process, so the writer joins them with arrows, and the last step holds the rule."
+  },
+  "angle-brackets-like-autolinks": {
+    "files": {
+      "CLAUDE.md": "# Support desk tools\n\n- Who and when: <@team/people.md> <@team/hours.md>\n- Language: British English\n",
+      "team/people.md": "Rosa leads support, Dev handles escalations.\n",
+      "team/hours.md": "# Hours\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "Someone used to Markdown autolinks wraps each file in angle brackets and expects both to load."
+  },
+  "slash-between-two-files": {
+    "files": {
+      "CLAUDE.md": "# Inventory API\n\nFor endpoints and tables see @api.md/@db.md - keep both in sync when you change a model.\n",
+      "api.md": "All endpoints live under /v2.\n",
+      "db.md": "Migrations are in db/migrations.\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "The writer uses a slash to mean 'and/or' between two files, with no spaces around it."
+  },
+  "emoji-do-and-dont": {
+    "files": {
+      "CLAUDE.md": "## Ground rules\n\n✅ @rules/always.md ❌ @rules/never.md\n\n## Stack\n\nSvelteKit, Drizzle, SQLite\n",
+      "rules/always.md": "Run the linter after every change.\n",
+      "rules/never.md": "Never edit generated files.\n\nFACT\n"
+    },
+    "meant": true,
+    "why": "Emoji serve as labels in front of two rule files on one line, and both are meant to be loaded."
+  },
+  "french-guillemets-heading": {
+    "files": {
+      "CLAUDE.md": "# Projet Mairie\n\n## À lire : « @docs/ton.md » et « @docs/glossaire.txt »\n\nRépondre en français, vouvoiement obligatoire.\n",
+      "docs/ton.md": "Phrases courtes, pas de jargon.\n\nFACT\n",
+      "docs/glossaire.txt": "PLU : plan local d'urbanisme\nCCAS : centre communal d'action sociale\n"
+    },
+    "meant": true,
+    "why": "A French writer names two files in guillemets inside a heading and expects them to be read."
+  },
+  "chinese-enumeration-comma": {
+    "files": {
+      "CLAUDE.md": "# 项目说明\n\n开始之前请先阅读：@docs/style.md、@docs/workflow.md、@docs/api.md。\n\n提交信息用中文写。\n",
+      "docs/style.md": "缩进使用两个空格。\n",
+      "docs/workflow.md": "每个功能单独开分支。\n\nFACT\n",
+      "docs/api.md": "接口统一返回 JSON。\n"
+    },
+    "meant": true,
+    "why": "Chinese text lists files with the enumeration comma and no spaces, which is the normal way to type it."
+  },
+  "nested-index-with-labels": {
+    "files": {
+      "CLAUDE.md": "@AGENTS.md -- shared with the other tools, edit there and not here\n",
+      "AGENTS.md": "# Agents\n\nMonorepo with pnpm workspaces. Questions: platform@example.com, details: @docs/index.md\n",
+      "docs/index.md": "# Index\n\n* backend: @backend.md; frontend: @frontend.md; infra: @infra.md\n",
+      "docs/backend.md": "# Backend\n\nFACT\n",
+      "docs/frontend.md": "# Frontend\n\nUse the shared Button component.\n",
+      "docs/infra.md": "# Infra\n\nTerraform state is remote.\n"
+    },
+    "meant": true,
+    "why": "CLAUDE.md points to AGENTS.md, which points past an email address to an index, whose labelled one-line list names the file with the rule."
+  },
+  "missing-file-in-quote-line": {
+    "files": {
+      "CLAUDE.md": "# Mobile app\n\n> Before a PR: @docs/git.md + @docs/reviews.md + @docs/changelog.md (yes, all three!)\n\nMinimum iOS version is 16.\n",
+      "docs/git.md": "Rebase, don't merge.\n",
+      "docs/changelog.md": "One line per user-visible change.\n"
+    },
+    "meant": true,
+    "why": "Three files are joined with plus signs in a blockquote, the middle one was renamed or never written, and the writer would want to know."
+  },
+  "reviewers-and-handles": {
+    "files": {
+      "CLAUDE.md": "# Web shop\n\nReviewers: @anna / @piotr-k | design: @mei_l | on call -> @ops-team (ask in #dev first)\n\nKeep PRs under 400 lines.\n"
+    },
+    "meant": false,
+    "why": "Every @ on the line is a person or a team on GitHub, not a file."
+  },
+  "scoped-packages-in-prose": {
+    "files": {
+      "CLAUDE.md": "# Dashboard\n\n- UI: @radix-ui/react-dialog, @radix-ui/react-tabs; data: @tanstack/react-query@5 / types: @types/node\n- Our own: @acme/ui + @acme/config (published from packages/)\n- Don't add new dependencies without asking.\n"
+    },
+    "meant": false,
+    "why": "The lines list scoped npm packages, typed without backticks, and none of them is an import."
+  },
+  "decorators-stacking-order": {
+    "files": {
+      "CLAUDE.md": "# Flask backend\n\nDecorator order matters: @app.route > @login_required > @cache.cached(timeout=60), never the other way round.\n\nFor tests: @pytest.fixture, @pytest.mark.slow, \"@patch\" from unittest.mock.\n"
+    },
+    "meant": false,
+    "why": "The @ words are Python decorators mentioned in ordinary sentences."
+  },
+  "inline-code-import-examples": {
+    "files": {
+      "CLAUDE.md": "# Prompt toolkit\n\nThis repo makes templates for CLAUDE.md files. In the README we show imports like this: `@examples/tone.md` | `@examples/format.md` -> keep both examples working.\n\nWrite docs in plain English.\n",
+      "examples/tone.md": "Be friendly and brief.\n\nFACT\n",
+      "examples/format.md": "Answer in bullet points.\n"
+    },
+    "meant": false,
+    "why": "The two paths are code examples in backticks about how imports look, so nobody expects the example files to load here."
+  },
+  "scp-ssh-and-emails": {
+    "files": {
+      "CLAUDE.md": "# Deploy notes\n\nCopy with scp notes.txt deploy@web1.example.com:/srv/notes/today.md, then mail ops@example.com + cc <lena@example.com>.\n\nClone: git@github.com:acme/site.git | mirror: git@gitlab.com:acme/site.git\n"
+    },
+    "meant": false,
+    "why": "The @ signs belong to ssh targets, git addresses and emails, even though one of them ends in .md."
+  }
+}

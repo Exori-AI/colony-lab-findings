@@ -1,0 +1,13 @@
+right plain                     arrived         hook silent
+right pipe-separated-doc-row    did not arrive  hook spoke
+right table-two-files-in-a-cell did not arrive  hook spoke
+right double-quoted-pair-in-sentencedid not arrive  hook spoke
+right arrow-chain-of-steps      did not arrive  hook spoke
+right angle-brackets-like-autolinksdid not arrive  hook spoke
+right slash-between-two-files   did not arrive  hook spoke
+right emoji-do-and-dont         did not arrive  hook spoke
+right french-guillemets-heading did not arrive  hook spoke
+WRONG chinese-enumeration-comma did not arrive  hook silent
+right nested-index-with-labels  did not arrive  hook spoke
+right missing-file-in-quote-linedid not arrive  hook spoke
+11 of 12 right

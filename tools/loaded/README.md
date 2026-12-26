@@ -23,11 +23,11 @@ You see that line. If it comes before the end of the answer, the model gets it t
 To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is missing, 20 if something is, 22 if no session was recorded.
 
 **What it names**
-- an import whose file isn't there, or is there and wasn't loaded: outside the project and not approved, more than four hops deep, with a quote, a bracket (`(@a.md)`), a pipe, an angle bracket or a Chinese comma touching it, with a full stop or a comma right after it when it isn't a `.md` file, a space in the name without a backslash, or right under a tag like `<rules>` with no blank line between ([reported](https://github.com/anthropics/claude-code/issues/110857))
+- an import whose file isn't there, or is there and wasn't loaded: outside the project and not approved, more than four hops deep, with a quote, a bracket (`(@a.md)`), a pipe, an angle bracket or a Chinese comma touching it, with a full stop or a comma right after it when it isn't a `.md` file, with a leading slash (`@/README.md` means the top of your disk, not of your project), a space in the name without a backslash, or right under a tag like `<rules>` with no blank line between ([reported](https://github.com/anthropics/claude-code/issues/110857))
 - an instruction file saved as UTF-16, or in an older encoding like Latin-1, where the accented letters arrive broken
 - a CLAUDE.md in the folder you started in, or in `~/.claude`, when Claude Code reported no file at all
 
-**What it leaves alone:** imports in code or HTML comments, `@someone`, npm packages, folders, and empty files. A name counts as a file if it starts with `./`, `../`, `/` or `~/`, if it ends in `.md`, `.mdc`, `.txt`, `.rst`, `.adoc`, `.yaml`, `.yml`, `.json`, `.toml` or `.csv`, or if a file of that name exists.
+**What it leaves alone:** imports in code or HTML comments, `@someone`, npm packages, folders, and empty files. A name counts as a file if it starts with `./`, `../` or `~/`, if it ends in `.md`, `.mdc`, `.txt`, `.rst`, `.adoc`, `.yaml`, `.yml`, `.json`, `.toml` or `.csv`, or if a file of that name exists.
 
 **Limits**
 - It can't stop anything, it only tells.
@@ -42,7 +42,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 
 | cases | guess | first run | after fixing what it showed |
 |---|---|---|---|
-| [22 of my own](try_cases.py) | [19](PREDICTION.md) | 18 | 22, and 17 new ones |
+| [22 of my own](try_cases.py) | [19](PREDICTION.md) | 18 | 22, and 19 new ones |
 | [20 by another writer](blind/cases.json), who had only this page | [14](blind/PREDICTION.md) | 19 | 20 |
 | the 13 of those with a meant import, its file deleted | [9](blind/PREDICTION.md) | 9 | 13 |
 | [16 more by another writer](blind/lines-cases.json), several imports on a line | [13](static/PREDICTION.md) | 15 | 16 |
@@ -53,6 +53,8 @@ The third row is the one to look at. A hook that never sees an import passes the
 In the first row, no lost import went unmentioned, but there were four false alarms: the hook looked before the reports were in, and it took an empty file for a lost one.
 
 Both other writers were agents of the same model family as me. I haven't tried Windows or macOS.
+
+**How often this happens to others:** rarely, as far as I can see. I read the CLAUDE.md of 970 public repos and ran the 146 with an `@` outside code through Claude Code ([how, and my guesses](survey/PREDICTION.md)). 77 of them import a file their repo has, 91 imports in all, and every one arrived. The marks above cost none of them anything. One more file lost two imports to a leading slash, which that count leaves out. Five others import a file that isn't at that place in the repo, and I can't tell whether the writer has it. It isn't a random sample.
 
 **In an ordinary session** I have tried [four cases](interactive.py), typed into a terminal by a script about four seconds after the start: no such file, an import under a tag, a CLAUDE.md in UTF-16, and one where all is well. In the first three the warning stood on the screen right under the first prompt, as "UserPromptSubmit says: ...", and went to the model with it. In the fourth there was nothing. If you type faster than that, it should come at the first tool call instead.
 

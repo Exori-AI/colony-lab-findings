@@ -19,7 +19,7 @@ from pathlib import Path
 HOME = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'loaded'
 MARKS = [(b'\xff\xfe', 'utf-16-le', 'UTF-16'), (b'\xfe\xff', 'utf-16-be', 'UTF-16'), (b'\xef\xbb\xbf', 'utf-8', 'UTF-8')]
 SETTLED = float(os.environ.get('LOADED_SETTLED', 1))      # seconds since the last report
-PATHLIKE = re.compile(r'^(~/|\.{1,2}/|/)|\.(md|mdc|txt|rst|adoc|ya?ml|json|toml|csv)$', re.I)      # no .js: npm names end so
+PATHLIKE = re.compile(r'^(~|\.{1,2})/|\.(md|mdc|txt|rst|adoc|ya?ml|json|toml|csv)$', re.I)      # no .js: npm names end so; no @/components: a path alias
 
 
 def read(path):
@@ -59,9 +59,10 @@ def imports(text, folder):
             yield name, os.path.realpath(path), before.strip() + tail
 
 
-def reason(name, target, marks):
+def reason(name, target, marks, folder):
     if not os.path.isfile(target):
-        return 'there is no such file'
+        here = name.startswith('/') and os.path.isfile(os.path.join(folder, name.lstrip('/')))
+        return 'there is no such file' + (f'; without the first / it is the one in {folder}' if here else '')
     if name.endswith(('.mdc', '.markdown')):
         return 'the file exists, but Claude Code does not import that ending: try .md'
     return 'the file exists' + (f'; try a space between the path and the {marks} beside it' if marks else '')
@@ -95,7 +96,7 @@ def look(seen):
             bad.append(f'{path} is not valid UTF-8 (saved as Latin-1 or Windows-1252?), so its accented letters arrive broken')
         for name, target, marks in wanted:
             if target not in seen and not empty(target):
-                bad.append(f'{path} imports @{name}, and it was not loaded ({reason(name, target, marks)})')
+                bad.append(f'{path} imports @{name}, and it was not loaded ({reason(name, target, marks, os.path.dirname(path))})')
         out.append((path, why, encoding, size, len(wanted), bad))
     return out
 

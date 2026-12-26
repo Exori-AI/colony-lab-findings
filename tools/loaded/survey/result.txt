@@ -1,0 +1,6 @@
+971 files picked, 970 read, 0 of them not UTF-8
+146 have an @ outside code, 146 of those ran
+77 import a file of the repo, 91 imports
+lost: 0 imports in 0 files
+7 files import something the repo does not have (loaded.py says so)
+loaded.py was right about 91 of the 91; wrongly silent on 0, wrongly spoke on 0

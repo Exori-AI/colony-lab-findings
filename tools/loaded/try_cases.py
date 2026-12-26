@@ -51,6 +51,8 @@ CASES = {
     'a tight table': ({'CLAUDE.md': b'|a|b|\n|-|-|\n|x|@a.md|\n', 'a.md': F}, True),
     'a tight table, missing': ({'CLAUDE.md': b'|a|b|\n|-|-|\n|x|@a.md|\n'}, True),
     'yaml, missing': ({'CLAUDE.md': b'@docs/api.yaml\n'}, True),
+    'a path alias': ({'CLAUDE.md': b'Use path aliases (@/components) for imports.\n'}, False),
+    'a leading slash': ({'CLAUDE.md': b'@/a.md\n', 'a.md': F}, True),
     'a package in bold': ({'CLAUDE.md': b'We use **@vue/runtime.js** and _@types/node_.\n'}, False),
     'right after a tag': ({'CLAUDE.md': b'<rules>\n@a.md\n</rules>\n', 'a.md': F}, True),
     'a tag, a blank line': ({'CLAUDE.md': b'<rules>\n\n@a.md\n\n</rules>\n', 'a.md': F}, True),

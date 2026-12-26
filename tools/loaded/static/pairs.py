@@ -17,6 +17,8 @@ lines.LINES = [
     '~~@a.md~~',
     '[@a.md](https://example.com)',
     '[@a.md][1]',
+    '[@a.md][1]\n\n[1]: https://example.com',
+    '[@a.md][]\n\n[@a.md]: https://example.com',
     '[@a.md]',
     '![@a.md](https://example.com/x.png)',
     '> @a.md',

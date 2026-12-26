@@ -41,7 +41,7 @@ def imports(text, folder):
     text = re.sub(r'^ {0,3}(```+|~~~+).*?(^ {0,3}\1|\Z)', '', text, flags=re.M | re.S)
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
     text = re.sub(r'(`+)(?!`).*?(?<!`)\1(?!`)', '', text)
-    text = re.sub(r'!?\[([^\]\n]*)\]\([^)\n]*\)', r' \1 ', text)      # a link counts by its text
+    text = re.sub(r'!?\[([^\]\n]*)\](\([^)\n]*\)|\[[^\]\n]*\])', r' \1 ', text)      # a link counts by its text
     text = re.sub(r'^\s*\|.*', lambda m: m[0].replace('|', ' '), text, flags=re.M)      # table cells
     text = re.sub(r'(?<![^\s(])(\*+|_+|~~)(?=@)', ' ', text)      # bold and the like
     for m in re.finditer(r'(^|\W)@((?:\\ |(?![,;/|+&]@)[^\s、，。；：）」》])+)', text, flags=re.M):

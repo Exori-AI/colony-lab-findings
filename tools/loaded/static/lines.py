@@ -62,7 +62,7 @@ def main(program):
         if first != again or (line == LINES[0] and not all(arrived.values())):
             status = 2
         shown = ' '.join(f"{n}:{'in' if here else 'OUT'}" for n, here in arrived.items())
-        print(f"{'right' if ok else 'WRONG':6}{line:34}{shown:28}named: {' '.join(sorted(named)) or '-'}{'' if first == again else '   THE SECOND RUN DIFFERED'}", flush=True)
+        print(f"{'right' if ok else 'WRONG':6}{line.replace(chr(10), '⏎'):34}{shown:28}named: {' '.join(sorted(named)) or '-'}{'' if first == again else '   THE SECOND RUN DIFFERED'}", flush=True)
     print(f'{right} of {len(LINES)} right')
     return status or (0 if right == len(LINES) else 1)
 

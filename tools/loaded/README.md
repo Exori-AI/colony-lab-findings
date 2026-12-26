@@ -69,10 +69,11 @@ Both other writers were agents of the same model family as me. I haven't tried W
 
 [deadweight](https://github.com/e-xode/deadweight) does it the other way round: it reads your project's files and says which imports won't load, before you start anything. I ran version 0.40.0 on the same cases, with [guesses](static/PREDICTION.md) pushed first. It was right on 22 of my 33, 18 of the 20 blind ones and 9 of the 13 with the file deleted ([results](static/result.txt)). That isn't a contest: the cases were made for this hook, and this hook was fixed on them.
 
-Four of its misses were one disagreement about a full stop after the path, and there Claude Code had changed. [Each mark alone, twice, on four versions](static/result-marks.txt):
+Four of its misses were one disagreement about a full stop after the path, and there Claude Code had changed. Version 0.41.0 follows the change; I haven't run it on these cases. [Each mark alone, twice, on four versions](static/result-marks.txt):
 
 - 2.1.302 and 2.1.337: each of the 12 marks I tried right after the path stops the import.
-- 2.1.339 and 2.1.358: `.` `,` `:` `;` `!` `?` `)` `]` no longer stop a `.md` file. `"` `|` `*` `>` still do.
+- 2.1.339 and 2.1.358: `.` `,` `:` `;` `!` `?` `)` `]` no longer stop a `.md` file. `"` `|` `*` `>` still do, unless Markdown takes the mark away first.
+- `**@a.md**`, `_@a.md_`, `[@a.md](https://example.com)` and `> @a.md` load; stars on one side only, `~~@a.md~~` and an image's text don't ([20 forms](static/result-pairs.txt) on 2.1.358). cbragard, who writes deadweight, told me my list missed this. The hook had [one of the first 18 wrong](static/result-pairs-before.txt): it said nothing about `[@a.md][1]` with no `[1]` below. Fixed.
 - Still lost on both: `Read @notes.txt.` A full stop, comma or colon drops `.txt`, `.yaml`, `.json` and names with no ending. `.markdown` and `.mdc` don't load even without a mark.
 
 So put a space or a line break after a path that isn't `.md`. Linux and `claude -p` only.

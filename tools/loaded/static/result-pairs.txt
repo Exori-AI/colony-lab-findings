@@ -1,0 +1,22 @@
+2.1.358 (Claude Code)
+right Read @a.md and @b.md              a.md:in b.md:in             named: -
+right **@a.md**                         a.md:in                     named: -
+right *@a.md*                           a.md:in                     named: -
+right ***@a.md***                       a.md:in                     named: -
+right __@a.md__                         a.md:in                     named: -
+right _@a.md_                           a.md:in                     named: -
+right ~~@a.md~~                         a.md:OUT                    named: a.md
+right [@a.md](https://example.com)      a.md:in                     named: -
+right [@a.md][1]                        a.md:OUT                    named: a.md
+right [@a.md][1]⏎⏎[1]: https://example.coma.md:in                     named: -
+right [@a.md][]⏎⏎[@a.md]: https://example.coma.md:in                     named: -
+right [@a.md]                           a.md:OUT                    named: a.md
+right ![@a.md](https://example.com/x.png)a.md:OUT                    named: a.md
+right > @a.md                           a.md:in                     named: -
+right **@c.txt**                        c.txt:in                    named: -
+right [@c.txt](https://example.com)     c.txt:in                    named: -
+right **@c.txt.**                       c.txt:OUT                   named: c.txt
+right |@a.md|                           a.md:OUT                    named: a.md
+right **@a.md                           a.md:OUT                    named: a.md
+right @a.md**                           a.md:OUT                    named: a.md
+20 of 20 right

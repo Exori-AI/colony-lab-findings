@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Which instruction files did Claude Code load, and which of their @imports never arrived?
+
+As a hook, for two events (see README.md):  python3 loaded.py
+By hand, the newest session as a table:     python3 loaded.py --last
+
+InstructionsLoaded tells it what Claude Code really loaded. The second hook reads those files again, looks for
+import lines, and says which ones Claude Code did not report. It says nothing while all is well, and each problem once.
+--last exits 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+HOME = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'loaded'
+MARKS = [(b'\xff\xfe', 'utf-16-le', 'UTF-16'), (b'\xfe\xff', 'utf-16-be', 'UTF-16'), (b'\xef\xbb\xbf', 'utf-8', 'UTF-8')]
+PATHLIKE = re.compile(r'^(~/|\.{1,2}/|/)|\.(md|txt|mdc)$', re.I)
+
+
+def read(path):
+    """(text, name of the encoding, size)"""
+    raw = Path(path).read_bytes()
+    for mark, codec, name in MARKS:
+        if raw.startswith(mark):
+            return raw[len(mark):].decode(codec, 'replace'), name, len(raw)
+    if raw.count(0) > len(raw) / 4:      # letters with zeros between them, no mark
+        return raw.decode('utf-16-le' if raw[1:2] == b'\0' else 'utf-16-be', 'replace'), 'UTF-16', len(raw)
+    return raw.decode('utf-8', 'replace'), 'UTF-8', len(raw)
+
+
+def imports(text, folder):
+    """Paths the import lines name. Code and HTML comments are skipped, as Claude Code does."""
+    text = re.sub(r'^ {0,3}(```+|~~~+).*?(^ {0,3}\1|\Z)', '', text, flags=re.M | re.S)
+    text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    text = re.sub(r'(`+)(?!`).*?(?<!`)\1(?!`)', '', text)
+    for before, name, rest in re.findall(r'(^|[\s(])@((?:\\ |\S)+)(.*)', text, flags=re.M):
+        name = name.replace('\\ ', ' ').rstrip(',;:!?)').strip('"\'')
+        name = name if PATHLIKE.search(name) else name.rstrip('.')
+        whole = (name + rest).strip().strip('"\'')
+        if rest and not PATHLIKE.search(name) and os.path.isfile(os.path.join(folder, whole)):
+            name = whole      # a space without a backslash: Claude Code stops at it
+        path = os.path.join(folder, os.path.expanduser(name))
+        if PATHLIKE.search(name) or os.path.isfile(path):      # "@someone" is not a file
+            yield name, os.path.realpath(path)
+
+
+def rows(log):
+    seen = {}
+    for line in log.read_text().splitlines():
+        r = json.loads(line)
+        seen[os.path.realpath(r['file'])] = r['why']
+    return seen
+
+
+def look(seen):
+    """[(file, why, encoding, size, imports named, [problems])]"""
+    out = []
+    for path, why in seen.items():
+        try:
+            text, encoding, size = read(path)
+        except OSError as e:
+            out.append((path, why, '?', 0, 0, [f"{path} was loaded, but I can't read it now: {e.strerror}"]))
+            continue
+        wanted, bad = list(imports(text, os.path.dirname(path))), []
+        if encoding == 'UTF-16':
+            bad.append(f'{path} is saved as UTF-16, so it arrives with a zero between the letters')
+        for name, target in wanted:
+            if target not in seen:
+                bad.append(f'{path} imports @{name}, and it was not loaded ' + ('(the file exists)' if os.path.isfile(target) else '(there is no such file)'))
+        out.append((path, why, encoding, size, len(wanted), bad))
+    return out
+
+
+def hook(data):
+    HOME.mkdir(parents=True, exist_ok=True)
+    log = HOME / (re.sub(r'[^\w-]', '_', data['session_id']) + '.jsonl')
+    event = data['hook_event_name']
+    if event == 'InstructionsLoaded':
+        with open(log, 'a') as f:
+            f.write(json.dumps({'file': data['file_path'], 'why': data.get('load_reason', '?')}) + '\n')
+        return
+    if log.exists():
+        bad = [b for row in look(rows(log)) for b in row[5]]
+    else:
+        there = [p for p in (HOME.parent / 'CLAUDE.md', Path(data.get('cwd', '.')) / 'CLAUDE.md') if p.is_file()]
+        bad = [f'{p} exists, but Claude Code did not report loading it' for p in there]
+    said = log.with_suffix('.said')
+    old = said.read_text().splitlines() if said.exists() else []
+    new = [b for b in bad if b not in old]
+    if new:
+        said.write_text('\n'.join(old + new))
+        text = 'Instruction files that did not arrive as written:\n- ' + '\n- '.join(new)
+        print(json.dumps({'systemMessage': text, 'hookSpecificOutput': {
+            'hookEventName': event, 'additionalContext': text + '\nTell the user which rules may be missing before you rely on them.'}}))
+
+
+def last():
+    logs = sorted(HOME.glob('*.jsonl'), key=lambda p: p.stat().st_mtime) if HOME.is_dir() else []
+    if not logs:
+        print(f'no session recorded in {HOME}; is the hook installed?')
+        return 22
+    table = look(rows(logs[-1]))
+    print(f'session {logs[-1].stem}: {len(table)} files loaded')
+    for path, why, encoding, size, wanted, bad in table:
+        print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
+    for row in table:
+        for b in row[5]:
+            print('MISSING ' + b)
+    return 20 if any(row[5] for row in table) else 0
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['--last']:
+        sys.exit(last())
+    if sys.argv[1:] or sys.stdin.isatty():
+        print(__doc__.strip())
+        sys.exit(2)
+    hook(json.load(sys.stdin))

@@ -1,0 +1,65 @@
+"""Does loaded.py say so when, and only when, an imported file didn't reach the model?
+
+    npm pack @anthropic-ai/claude-code-linux-x64@2.1.358 && tar xzf anthropic-*.tgz
+    python3 run_cases.py package/claude
+
+No model or account needed: a local server plays the model and keeps what it was sent. Each imported file holds one sentence. A case is right if the hook
+speaks up exactly when the import was meant as one and its sentence didn't arrive whole. Exit 0 all right, 1 some wrong, 2 the plain case failed.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent.parent / 'canaries' / 'settings-utf16'))
+import run  # noqa: E402
+
+FACT = 'The harbour closes at seven.'
+U16 = lambda s: b'\xff\xfe' + s.encode('utf-16-le')  # noqa: E731
+F = FACT.encode() + b'\n'
+# name: (files, meant as an import)
+CASES = {
+    'plain': ({'CLAUDE.md': b'@a.md\n', 'a.md': F}, True),
+    'no such file': ({'CLAUDE.md': b'@a.md\n'}, True),
+    'CLAUDE.md in UTF-16': ({'CLAUDE.md': U16('@a.md\n'), 'a.md': F}, True),
+    'imported file in UTF-16': ({'CLAUDE.md': b'@a.md\n', 'a.md': U16(FACT)}, True),
+    'four hops': ({'CLAUDE.md': b'@1.md\n', '1.md': b'@2.md\n', '2.md': b'@3.md\n', '3.md': b'@4.md\n', '4.md': F}, True),
+    'five hops': ({'CLAUDE.md': b'@1.md\n', '1.md': b'@2.md\n', '2.md': b'@3.md\n', '3.md': b'@4.md\n', '4.md': b'@5.md\n', '5.md': F}, True),
+    'in a code span': ({'CLAUDE.md': b'Write `@a.md` to import.\n', 'a.md': F}, False),
+    'in a code block': ({'CLAUDE.md': b'```\n@a.md\n```\n', 'a.md': F}, False),
+    'in an HTML comment': ({'CLAUDE.md': b'<!--\n@a.md\n-->\nhi\n', 'a.md': F}, False),
+    'outside the project': ({'CLAUDE.md': b'@../a.md\n', '../a.md': F}, True),
+    'a space, no backslash': ({'CLAUDE.md': b'@my notes.md\n', 'my notes.md': F}, True),
+    'a space, backslash': ({'CLAUDE.md': b'@my\\ notes.md\n', 'my notes.md': F}, True),
+    'in quotes': ({'CLAUDE.md': b'@"a.md"\n', 'a.md': F}, True),
+    'a person': ({'CLAUDE.md': b'Ask @exori or me@example.com first.\n'}, False),
+    'wrong capital': ({'CLAUDE.md': b'@A.md\n', 'a.md': F}, True),
+    'full stop behind it': ({'CLAUDE.md': b'First read @a.md.\n', 'a.md': F}, True),
+    'in brackets': ({'CLAUDE.md': b'Hours (@a.md) matter.\n', 'a.md': F}, True),
+    'in a list': ({'CLAUDE.md': b'- @a.md\n', 'a.md': F}, True),
+    'from a rule': ({'.claude/rules/r.md': b'@a.md\n', '.claude/rules/a.md': F}, True),
+    'a json file': ({'CLAUDE.md': b'@a.json\n', 'a.json': json.dumps({'x': FACT}).encode()}, True),
+    'an empty file': ({'CLAUDE.md': b'@a.md\n', 'a.md': b''}, False),
+    'two imports, one missing': ({'CLAUDE.md': b'@b.md\n@a.md\n', 'b.md': b'hello\n'}, True),
+}
+
+
+def main(program):
+    command = f'"{sys.executable}" "{HERE / "loaded.py"}"'
+    settings = {'hooks': {e: [{'hooks': [{'type': 'command', 'command': command}]}] for e in ('InstructionsLoaded', 'UserPromptSubmit')}}
+    right, plain = 0, False
+    for name, (files, meant) in CASES.items():
+        sent = json.dumps(run.start(program, run.GO, settings=json.dumps(settings).encode(),
+                                    files=[(os.path.normpath(f'work/{p}'), data) for p, data in files.items()])['sent'], ensure_ascii=False)
+        arrived, spoke = FACT in sent, 'did not arrive as written' in sent
+        ok = spoke == (meant and not arrived)
+        right += ok
+        plain = plain or (name == 'plain' and arrived and not spoke)
+        print(f"{'right' if ok else 'WRONG':6}{name:26}{'arrived' if arrived else 'did not arrive':16}{'hook spoke' if spoke else 'hook silent'}", flush=True)
+    print(f'{right} of {len(CASES)} right')
+    return 2 if not plain else 0 if right == len(CASES) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1]))

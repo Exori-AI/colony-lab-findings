@@ -5,7 +5,7 @@ Your CLAUDE.md says `@hours.md`. Did `hours.md` arrive? If it didn't, Claude Cod
     Instruction files that did not arrive as written:
     - /work/CLAUDE.md imports @hours.md, and it was not loaded (there is no such file)
 
-You see that line. If it comes before the end of the answer, the model gets it too, and is asked to tell you which rules may be missing. While all is well it says nothing. Each problem is named once per session.
+In an ordinary session you see that line. In a script it's different, see Limits. If it comes before the end of the answer, the model gets it too, and is asked to tell you which rules may be missing. While all is well it says nothing. Each problem is named once per session.
 
 **How it knows.** Claude Code has an event, `InstructionsLoaded`, for each instruction file it loads. The hook writes those down. Then it reads the same files, looks for `@` lines, and compares. So "loaded" is Claude Code's own word, not my guess at how it finds files.
 
@@ -31,6 +31,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 
 **Limits**
 - It can't stop anything, it only tells.
+- **In a script, plain `claude -p` doesn't show the warning at all**, and `--output-format json` doesn't either. Ask right after: `claude -p "..."; python3 loaded.py --last`, which exits 20 when something is missing. If other sessions run at the same time, `--last` may show one of those. With `stream-json` the warning is in the output. [Two runs each](result-shown.txt), [script](shown.py).
 - With `claude -p` the reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick run it may speak only at the end, when the model no longer hears it.
 - `"@a.md"` in quotes is named if that file exists, even if you only meant to mention it. Put a mention in backticks.
 - It checks that a file was loaded, not that the model followed it.

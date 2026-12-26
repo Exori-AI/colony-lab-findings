@@ -1,0 +1,6 @@
+plain        shown in: nothing    --last: 2 missing, exit 20
+plain        shown in: nothing    --last: 2 missing, exit 20
+json         shown in: nothing    --last: 2 missing, exit 20
+json         shown in: nothing    --last: 2 missing, exit 20
+stream-json  shown in: stdout     --last: 2 missing, exit 20
+stream-json  shown in: stdout     --last: 2 missing, exit 20

@@ -1,0 +1,5 @@
+right plain                 file arrived  on screen: nothing             model not told
+right no such file          file lost     on screen: UserPromptSubmit    model told
+right right after a tag     file lost     on screen: UserPromptSubmit    model told
+right CLAUDE.md in UTF-16   file lost     on screen: UserPromptSubmit    model told
+4 of 4 right

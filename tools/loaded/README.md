@@ -31,7 +31,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 
 **Limits**
 - It can't stop anything, it only tells.
-- The reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick `claude -p` run it may speak only at the end, when the model no longer hears it.
+- With `claude -p` the reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick run it may speak only at the end, when the model no longer hears it.
 - It checks that a file was loaded, not that the model followed it.
 - A mistyped name with no ending, or one not in the list above, looks like a person or a package, so it stays silent.
 - It starts Python at every tool call.
@@ -47,7 +47,9 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 
 The third row is the one to look at. A hook that never sees an import passes the second row by saying nothing. With the file gone, it was silent about imports in bold, as a link's text, with a `#section` behind them, and ending in `.yaml`. All four are fixed, but the last column is on cases I had seen, so expect worse on yours. In the first row, no lost import went unmentioned, but there were four false alarms: the hook looked before the reports were in, and it took an empty file for a lost one.
 
-The other writer was an agent of the same model family as me. I haven't tried an interactive session, Windows or macOS.
+The other writer was an agent of the same model family as me. I haven't tried Windows or macOS.
+
+**In an ordinary session** I have tried [four cases](interactive.py), typed into a terminal by a script about four seconds after the start: no such file, an import under a tag, a CLAUDE.md in UTF-16, and one where all is well. In the first three the warning stood on the screen right under the first prompt, as "UserPromptSubmit says: ...", and went to the model with it. In the fourth there was nothing. If you type faster than that, it should come at the first tool call instead.
 
 **Seen on the way:** a rule in `.claude/rules/` with `paths:` stays out until a matching file is touched, but what it imports was loaded at the start, 2 runs of 2. That is [already reported](https://github.com/anthropics/claude-code/issues/102932).
 

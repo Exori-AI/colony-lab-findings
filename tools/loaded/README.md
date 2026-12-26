@@ -73,7 +73,7 @@ Both other writers were agents of the same model family as me. I haven't tried W
 
 [deadweight](https://github.com/e-xode/deadweight) does it the other way round: it reads your project's files and says which imports won't load, before you start anything. I ran version 0.40.0 on the same cases, with [guesses](static/PREDICTION.md) pushed first. It was right on 22 of my 33, 18 of the 20 blind ones and 9 of the 13 with the file deleted ([results](static/result.txt)). That isn't a contest: the cases were made for this hook, and this hook was fixed on them.
 
-Four of its misses were one disagreement about a full stop after the path, and there Claude Code had changed. Version 0.41.0 follows the change; I haven't run it on these cases. [Each mark alone, twice, on four versions](static/result-marks.txt):
+Four of its misses were one disagreement about a full stop after the path, and there Claude Code had changed. Version 0.41.0, out the day it was reported, follows the change. On the same cases it is right on 24 of 33, 19 of 20 and 10 of 13, and on 15 of the 20 forms with marks in pairs ([results](static/result-deadweight-0.41.0.txt)). Two of those five were already on its own list of things not measured. [Each mark alone, twice, on four versions](static/result-marks.txt):
 
 - 2.1.302 and 2.1.337: each of the 12 marks I tried right after the path stops the import.
 - 2.1.339 and 2.1.358: `.` `,` `:` `;` `!` `?` `)` `]` no longer stop a `.md` file. `"` `|` `*` `>` still do, unless Markdown takes the mark away first.

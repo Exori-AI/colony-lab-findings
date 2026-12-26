@@ -1,0 +1,108 @@
+
+my own cases
+right plain                           not lost  silent
+right no such file                    lost      spoke
+WRONG CLAUDE.md in UTF-16             lost      silent
+WRONG imported file in UTF-16         lost      silent
+right four hops                       not lost  silent
+WRONG five hops                       lost      silent
+right in a code span                  not lost  silent
+right in a code block                 not lost  silent
+right in an HTML comment              not lost  silent
+WRONG outside the project             lost      silent
+WRONG a space, no backslash           lost      silent
+right a space, backslash              not lost  silent
+WRONG in quotes                       lost      silent
+right a person                        not lost  silent
+right wrong capital                   lost      spoke
+right full stop behind it             not lost  silent
+right in brackets                     lost      spoke
+right in a list                       not lost  silent
+right from a rule                     not lost  silent
+right a json file                     not lost  silent
+right an empty file                   not lost  silent
+right in bold, missing                lost      spoke
+right in bold, a sentence             not lost  silent
+right a link, missing                 lost      spoke
+right a link to a page                not lost  silent
+right a section, missing              lost      spoke
+right a tight table                   lost      spoke
+WRONG a tight table, missing          lost      silent
+right yaml, missing                   lost      spoke
+right a path alias                    not lost  silent
+WRONG a leading slash                 lost      silent
+WRONG a package in bold               not lost  spoke
+           01-claude-md-import | CLAUDE.md, line 1, imports '@vue/runtime.js', which does not exist - the import resolves relative to the importing file (memory).
+WRONG right after a tag               lost      silent
+right a tag, a blank line             not lost  silent
+WRONG CLAUDE.md in Latin-1            lost      silent
+WRONG imported file in Latin-1        lost      silent
+right an é in UTF-8                   not lost  silent
+right two imports, one missing        lost      spoke
+right two on a line, one missing      lost      spoke
+right a Chinese comma behind it       lost      spoke
+right a square bracket before it      lost      spoke
+29 of 41 right
+
+marks in pairs
+right Read @a.md and @b.md            not lost  silent
+right **@a.md**                       not lost  silent
+right *@a.md*                         not lost  silent
+right ***@a.md***                     not lost  silent
+right __@a.md__                       not lost  silent
+right _@a.md_                         not lost  silent
+right ~~@a.md~~                       lost      spoke
+right [@a.md](https://example.com)    not lost  silent
+WRONG [@a.md][1]                      lost      silent
+right [@a.md][1]⏎⏎[1]: https://exampl not lost  silent
+WRONG [@a.md][]⏎⏎[@a.md]: https://exa not lost  spoke
+           01-claude-md-import-syntax | CLAUDE.md, line 5, writes '[@a.md': 'a.md' exists, but Claude Code does not import it - the '[' before the @ stops the import (measured on 2.1.358). To load the file, write a space before the @; to only name it, put it in backtick
+right [@a.md]                         lost      spoke
+WRONG ![@a.md](https://example.com/x. lost      silent
+right > @a.md                         not lost  silent
+right **@c.txt**                      not lost  silent
+right [@c.txt](https://example.com)   not lost  silent
+right **@c.txt.**                     lost      spoke
+right |@a.md|                         lost      spoke
+WRONG **@a.md                         lost      silent
+WRONG @a.md**                         lost      silent
+15 of 20 right
+
+blind cases
+right full-stop-after-name            not lost  silent
+right commas-without-spaces           lost      spoke
+right bold-in-table                   not lost  silent
+right import-as-link-text             not lost  silent
+right heading-anchor                  not lost  silent
+right nested-path-from-project-root   lost      spoke
+right rule-imports-from-docs          not lost  silent
+right local-file-crlf-heading         not lost  silent
+right circle-and-twice                not lost  silent
+right stray-backtick-before-import    not lost  silent
+WRONG user-file-names-project-path    lost      silent
+right missing-yaml                    lost      spoke
+right non-english-name                not lost  silent
+right npm-packages-and-decorators     not lost  silent
+right alias-that-is-a-folder          not lost  silent
+right email-and-urls-ending-in-md     not lost  silent
+right four-backtick-fence             not lost  silent
+right fence-inside-list               not lost  silent
+right rule-for-other-files-only       not lost  silent
+right subfolder-claude-md-not-in-use  not lost  silent
+19 of 20 right
+
+blind cases, file deleted
+right full-stop-after-name            lost      spoke
+right commas-without-spaces           lost      spoke
+right bold-in-table                   lost      spoke
+right import-as-link-text             lost      spoke
+right heading-anchor                  lost      spoke
+right nested-path-from-project-root   lost      spoke
+WRONG rule-imports-from-docs          lost      silent
+WRONG local-file-crlf-heading         lost      silent
+right circle-and-twice                lost      spoke
+right stray-backtick-before-import    lost      spoke
+WRONG user-file-names-project-path    lost      silent
+right missing-yaml                    lost      spoke
+right non-english-name                lost      spoke
+10 of 13 right

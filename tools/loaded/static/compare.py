@@ -11,6 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+import pairs  # noqa: E402
 import try_cases as c  # noqa: E402
 
 AUDIT = Path(sys.argv[1], 'skills/config-auditor/scripts/audit.py').resolve()
@@ -31,6 +32,9 @@ def audit(files):
 
 
 def arrived(path, name):
+    if path is None:  # pairs.py's own result file: "in" or "OUT" for each line, in the same order
+        rows = (HERE / 'result-pairs.txt').read_text().splitlines()[1:]
+        return 'OUT' not in rows[[l.replace('\n', '⏎')[:31] for l in pairs.lines.LINES].index(name)]
     for line in (HERE.parent / path).read_text().splitlines():
         if line[6:].startswith(name) and line[6 + len(name):].strip().startswith(('arrived', 'did not')):
             return line[6 + len(name):].strip().startswith('arrived')
@@ -55,7 +59,7 @@ def findings(report):
 def score(title, cases, results):
     right = 0
     print(f'\n{title}')
-    for name, (files, meant) in cases.items():
+    for name, (files, meant, *_) in cases.items():
         found = findings(audit(files))
         spoke = any(i.startswith('01-claude-md-import') for i, _ in found)
         lost = meant and not arrived(results, name)
@@ -63,7 +67,8 @@ def score(title, cases, results):
         print(f"{'right' if spoke == lost else 'WRONG':6}{name:32}{'lost' if lost else 'not lost':10}{'spoke' if spoke else 'silent'}")
         if spoke != lost:
             for i, m in found:
-                print('          ', i, '|', m[:230])
+                if i.startswith('01-claude-md-import'):
+                    print('          ', i, '|', m[:230])
     print(f'{right} of {len(cases)} right')
 
 
@@ -79,6 +84,7 @@ if __name__ == '__main__':
         blind[name] = files, case['meant']
         if case['meant']:
             gone[name] = {p: d for p, d in files.items() if c.FACT.encode() not in d}, True
-    score('my own cases', c.CASES, 'result.txt')
+    score('my own cases', c.CASES, 'result-after-survey.txt')
+    score('marks in pairs', {l.replace('\n', '⏎')[:31]: ({'CLAUDE.md': f'# Notes\n\n{l}\n'.encode(), 'a.md': c.FACT.encode(), 'b.md': c.FACT.encode(), 'c.txt': c.FACT.encode()}, l) for l in pairs.lines.LINES}, None)
     score('blind cases', blind, 'blind/result-after.txt')
     score('blind cases, file deleted', gone, 'blind/result-gone-after.txt')

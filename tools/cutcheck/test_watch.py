@@ -84,7 +84,7 @@ def broken_file(s):
     open(s.w + '/raw.jsonl', 'w').write('{not json\n'); return "I can't compare it" in s.ev('Stop') and s.ask()[0] == 22
 @case()
 def emptied(s):
-    open(s.w + '/raw.jsonl', 'w').close(); open(s.w + '/t.csv', 'w').close(); m = s.ev('Stop')
+    open(s.w + '/raw.jsonl', 'w').write('\n'); open(s.w + '/t.csv', 'w').close(); m = s.ev('Stop')
     return 'raw.jsonl: all 20 rows gone' in m and 't.csv: all 20 rows gone' in m and s.ask()[0] == 20
 @case()
 def config_change_is_quiet(s):

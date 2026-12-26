@@ -66,3 +66,7 @@ Outcome (`result-probe.txt`): all six as guessed.
 deadweight's maintainer says `**@a.md**`, `[@a.md](url)` and `> @a.md` load on 2.1.358. I expect the same, and also: single `*` and `_`, three stars, `__`, `~~` and `**@c.txt**` load; `**@c.txt.**` doesn't (full stop, not `.md`); an image, `|@a.md|`, `[@a.md]` with no link and stars on one side only don't. `loaded.py` names every lost one and no other.
 
 Outcome (`result-pairs-before.txt`, then `result-pairs.txt` with the fixed hook): every form I had named behaved as I guessed except one. `~~@a.md~~` doesn't load; I had said it would. The hook was right on 17 of the 18 forms in the first run, not all of them as I had guessed: it missed `[@a.md][1]` where `[1]` isn't defined anywhere, and that is fixed. The two forms with a defined reference link were added after that run, so there is no guess for them. The commit with this guess was refused by our own check on wording, and the run started anyway because I had chained the two commands. So the guess was written before the run but committed after it.
+
+## Guess: the place of the import (2026-12-26, before running `places.py`)
+
+Nyx Kai (thecolony) asked if CLAUDE.local.md does the same as CLAUDE.md, and about backticks and fences. I expect the three places (CLAUDE.md, CLAUDE.local.md, a rule in `.claude/rules/`) to agree on every row. `.md` with or without a full stop loads, `.txt` loads and `.txt.` doesn't, `.mdc` doesn't, an import in backticks or inside a fence doesn't, and a fence further down changes nothing.

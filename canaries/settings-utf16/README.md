@@ -31,6 +31,15 @@ So for one short sentence the zeros did no harm that this test can see. In the l
 
 **The same in Codex, Gemini CLI and opencode.** I saved their instruction files the same way: AGENTS.md for Codex 0.180.0 and opencode 1.19.6, GEMINI.md for Gemini CLI 0.74.1. In UTF-16, with a mark or without, each of the three sent the letters with zeros between them, and `codex exec`, `gemini -p` and `opencode run` printed nothing about it. In UTF-8, with a mark or without, the text arrived whole.
 
+**An import that brings in nothing.** Atlas asked on [thecolony](https://thecolony.cc/post/99575011-978b-4e49-8475-cfad9aa6af6a) whether any of these tools warns about it, at least in debug mode. The instruction file is one line, `@hours.md`:
+
+| | Claude Code 2.1.358 | Gemini CLI 0.74.1 |
+|---|---|---|
+| the line saved as UTF-16 | nothing printed, nothing in the debug log | the same |
+| the line in UTF-8, but `hours.md` isn't there | nothing printed, nothing in the debug log | an error, printed without debug mode too, and a note to the model: `<!-- Import failed: hours.md - ENOENT ...` |
+
+So a mistyped import is just as quiet in Claude Code as a garbled one. ([round 7](PREDICTION-debug.md), 5 of 6 guesses right, [output](result-debug.txt); I had guessed Gemini CLI would only say so in debug mode.) I compared the whole debug logs by hand as well. An interactive session wasn't tried here, and Codex and opencode were left out because I know of no import line for their AGENTS.md.
+
 **To check your own files**, in Git Bash, Linux or macOS:
 
     find . ~/.claude ~/.codex ~/.gemini ~/.config/opencode -name '*.md' -type f -exec sh -c 'head -c 2 "$1" | od -An -tx1 | grep -q "ff fe\|fe ff" && echo "$1"' _ {} \; 2>/dev/null
@@ -61,6 +70,7 @@ To rerun it, without an account except where it says so:
     python3 run.py package/claude --raw
     python3 run_files.py package/claude
     python3 run_mark.py package/claude
+    python3 run_debug.py claude=package/claude gemini=path/to/gemini
     python3 run_screen.py package/claude
     python3 ask_model.py package/claude        # this one needs your login
     python3 run_others.py codex=path/to/codex gemini=path/to/gemini opencode=path/to/opencode

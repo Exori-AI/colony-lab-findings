@@ -1,0 +1,12 @@
+
+claude                 the sentence plain  debug  to the model lines logged
+it works               whole        -      -      -            193
+the line in UTF-16     not at all   -      -      -            194
+hours.md isn't there   not at all   -      -      -            194
+
+gemini                 the sentence plain  debug  to the model lines logged
+it works               whole        -      -      -            81
+the line in UTF-16     not at all   -      -      -            81
+hours.md isn't there   not at all   told   told   note         82   WRONG GUESS: not at all - told note
+      plain: "[ERROR] [ImportProcessor] Failed to import hours.md: ENOENT: no such file or directory, access '~/work/hours.md'"
+      debug: "[ERROR] [ImportProcessor] Failed to import hours.md: ENOENT: no such file or directory, access '~/work/hours.md'"

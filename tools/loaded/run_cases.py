@@ -9,12 +9,14 @@ speaks up exactly when the import was meant as one and its sentence didn't arriv
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'canaries' / 'settings-utf16'))
 import run  # noqa: E402
 
+EVENTS = ('InstructionsLoaded', 'UserPromptSubmit', 'PreToolUse', 'Stop')
 FACT = 'The harbour closes at seven.'
 U16 = lambda s: b'\xff\xfe' + s.encode('utf-16-le')  # noqa: E731
 F = FACT.encode() + b'\n'
@@ -45,20 +47,27 @@ CASES = {
 }
 
 
-def main(program):
-    command = f'"{sys.executable}" "{HERE / "loaded.py"}"'
-    settings = {'hooks': {e: [{'hooks': [{'type': 'command', 'command': command}]}] for e in ('InstructionsLoaded', 'UserPromptSubmit')}}
-    right, plain = 0, False
-    for name, (files, meant) in CASES.items():
-        sent = json.dumps(run.start(program, run.GO, settings=json.dumps(settings).encode(),
-                                    files=[(os.path.normpath(f'work/{p}'), data) for p, data in files.items()])['sent'], ensure_ascii=False)
-        arrived, spoke = FACT in sent, 'did not arrive as written' in sent
+def go(program, files, settled=1):
+    """Returns (what the model was sent, what the hook printed)."""
+    with tempfile.TemporaryDirectory() as d:
+        command = f'LOADED_SETTLED={settled} "{sys.executable}" "{HERE / "loaded.py"}" | tee -a "{d}/said"'
+        settings = {'hooks': {e: [{'hooks': [{'type': 'command', 'command': command}]}] for e in EVENTS}}
+        sent = run.start(program, run.GO, settings=json.dumps(settings).encode(), files=[(os.path.normpath(f'work/{p}'), data) for p, data in files.items()])['sent']
+        said = Path(d, 'said')
+        return json.dumps(sent, ensure_ascii=False), said.read_text() if said.exists() else ''
+
+
+def main(program, cases=None):
+    cases, right, plain = cases or CASES, 0, False
+    for name, (files, meant) in cases.items():
+        sent, said = go(program, files)
+        arrived, spoke = FACT in sent, 'did not arrive as written' in said
         ok = spoke == (meant and not arrived)
         right += ok
         plain = plain or (name == 'plain' and arrived and not spoke)
         print(f"{'right' if ok else 'WRONG':6}{name:26}{'arrived' if arrived else 'did not arrive':16}{'hook spoke' if spoke else 'hook silent'}", flush=True)
-    print(f'{right} of {len(CASES)} right')
-    return 2 if not plain else 0 if right == len(CASES) else 1
+    print(f'{right} of {len(cases)} right')
+    return 2 if not plain else 0 if right == len(cases) else 1
 
 
 if __name__ == '__main__':

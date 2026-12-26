@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """Which instruction files did Claude Code load, and which of their @imports never arrived?
 
-As a hook, for two events (see README.md):  python3 loaded.py
+As a hook, for four events (see README.md):  python3 loaded.py
 By hand, the newest session as a table:     python3 loaded.py --last
 
-InstructionsLoaded tells it what Claude Code really loaded. The second hook reads those files again, looks for
-import lines, and says which ones Claude Code did not report. It says nothing while all is well, and each problem once.
+InstructionsLoaded tells it what Claude Code really loaded. At the prompt, a tool call and the end of an answer it reads
+those files again, looks for import lines, and says which ones Claude Code did not report: nothing while all is well, each
+problem once. The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
 --last exits 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
 """
 import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 HOME = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'loaded'
 MARKS = [(b'\xff\xfe', 'utf-16-le', 'UTF-16'), (b'\xfe\xff', 'utf-16-be', 'UTF-16'), (b'\xef\xbb\xbf', 'utf-8', 'UTF-8')]
+SETTLED = float(os.environ.get('LOADED_SETTLED', 1))      # seconds since the last report
 PATHLIKE = re.compile(r'^(~/|\.{1,2}/|/)|\.(md|txt|mdc)$', re.I)
 
 
@@ -46,6 +49,10 @@ def imports(text, folder):
             yield name, os.path.realpath(path)
 
 
+def empty(path):      # Claude Code doesn't report those, and nothing is lost
+    return os.path.isfile(path) and not read(path)[0].strip()
+
+
 def rows(log):
     seen = {}
     for line in log.read_text().splitlines():
@@ -67,7 +74,7 @@ def look(seen):
         if encoding == 'UTF-16':
             bad.append(f'{path} is saved as UTF-16, so it arrives with a zero between the letters')
         for name, target in wanted:
-            if target not in seen:
+            if target not in seen and not empty(target):
                 bad.append(f'{path} imports @{name}, and it was not loaded ' + ('(the file exists)' if os.path.isfile(target) else '(there is no such file)'))
         out.append((path, why, encoding, size, len(wanted), bad))
     return out
@@ -81,6 +88,11 @@ def hook(data):
         with open(log, 'a') as f:
             f.write(json.dumps({'file': data['file_path'], 'why': data.get('load_reason', '?')}) + '\n')
         return
+    start = log.with_suffix('.start')
+    if not start.exists():
+        start.touch()
+    if event != 'Stop' and time.time() - (log if log.exists() else start).stat().st_mtime < SETTLED:
+        return
     if log.exists():
         bad = [b for row in look(rows(log)) for b in row[5]]
     else:
@@ -92,8 +104,10 @@ def hook(data):
     if new:
         said.write_text('\n'.join(old + new))
         text = 'Instruction files that did not arrive as written:\n- ' + '\n- '.join(new)
-        print(json.dumps({'systemMessage': text, 'hookSpecificOutput': {
-            'hookEventName': event, 'additionalContext': text + '\nTell the user which rules may be missing before you rely on them.'}}))
+        out = {'systemMessage': text}
+        if event != 'Stop':      # there it would make the model go on
+            out['hookSpecificOutput'] = {'hookEventName': event, 'additionalContext': text + '\nTell the user which rules may be missing before you rely on them.'}
+        print(json.dumps(out))
 
 
 def last():

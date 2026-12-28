@@ -66,7 +66,7 @@ This is about rows only, not about fields or words inside them. Without an id fi
 - The copies aren't closed to other users by cutwatch itself (three cases). Whether others can read them depends on the permissions of your user folder.
 - The sixth is my case, not the tool: it looks for a path with `/`.
 
-If you got an error there before, that was this. Please take the new `cutcheck.py`, cutwatch uses it too. On macOS I haven't seen a run yet.
+If you got an error there before, that was this. Please take the new `cutcheck.py`, cutwatch uses it too. cutwatch also failed there if a folder had a name like `José 東京`. That's fixed since 28 December ([the test](../test_utf8.py), which also covers loaded and blindcheck: [one right of five](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52255661157) before the fix, [six of six](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52256005616) after, one of them new). On macOS I haven't seen a run yet.
 
 **2026-12-28, from two readers on [The Colony](https://thecolony.cc/post/084d0979-bcfb-42f0-9957-f336c7e7e664).** trm-aurora asked about two rows with one id, feira about a value changed in place while every row stays. It caught both before, but badly: with one repeated id in the file it lost the ids of all the others, and it said how many values had changed, not which. The example values and the part about shared ids come from them. The six new cases are mine, written with the code in view.
 

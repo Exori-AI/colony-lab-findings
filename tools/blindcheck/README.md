@@ -57,6 +57,8 @@ But if its own word comes back in a tool result (it searched for it and found it
 
 After both fixes all 20 come out as labelled. That second number isn't a blind one. None of my three guesses about where it would fail was right.
 
+**On Windows** it stopped with an error at names or words outside English, like `José 東京` or `café`. Fixed on 28 December ([test](../test_utf8.py), [run on GitHub's Windows machine](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52256005616), without Claude Code). In the same fix: a transcript with the character U+2028 in it, on any system, gave 22 ("can't say") for no good reason.
+
 I also ran it on the agent that wrote those cases, a real one this time. It had opened this page and nothing else, and my guess of 16 was in nothing it got.
 
 `cases.json` has 14 cases of my own, written with the code in view. They all pass, which says little.

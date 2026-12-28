@@ -11,3 +11,7 @@ Windows 1 of 5, I had guessed 0 (run 52255661157). The one that was right: `load
 ## Guess for the fixed code, written before its first run on Windows
 
 6 of 6. The sixth case is new: blindcheck on a transcript with the character U+2028 in it. That fails on Linux too with the old code, so it has nothing to do with Windows.
+
+## Result with the fix, 2026-12-28
+
+Windows 6 of 6, as guessed (run 52256005616). Linux 6 of 6. The macOS job was still waiting for a machine.

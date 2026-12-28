@@ -2,6 +2,7 @@ name: cutwatch on other systems
 on:
   push:
     branches: [os-check]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

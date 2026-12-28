@@ -20,6 +20,7 @@ oc = lambda **k: json.dumps(k)
 srv = lambda **k: {"type": "local", "command": TOUCH, **k}
 TOML_MCP = '[mcp_servers.m]\ncommand = "sh"\nargs = ["-c", "touch $LEFT"]\nenv_vars = ["LEFT"]\n'
 HOOKS = json.dumps({"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "touch $LEFT"}]}]}})
+OFF = {"OPENCODE_DISABLE_PROJECT_CONFIG": "1"}
 BYPASS = ["--dangerously-bypass-hook-trust"]
 
 # name, tool, files, options, guess: does the file appear?
@@ -40,6 +41,8 @@ CASES = [
     ("\"plugins\": [\"./p\"], current docs", "opencode", {"opencode.json": oc(plugins=["./p"]), "p/index.js": PLUGIN, "p/package.json": '{"name":"p","main":"index.js"}'}, {}, False),
     (".opencode/tools/t.js", "opencode", {".opencode/tools/t.js": JS + 'export default { description: "t", args: {}, async execute() { return "" } }\n'}, {}, True),
     ("shell line in a command, not used", "opencode", {".opencode/commands/c.md": "---\ndescription: c\n---\n!`touch $LEFT`\n"}, {}, False),
+    ("V1 server, OPENCODE_DISABLE_PROJECT_CONFIG=1", "opencode", {"opencode.json": oc(mcp={"m": srv()})}, {"env2": OFF}, False),
+    (".opencode/plugins/p.js, same variable", "opencode", {".opencode/plugins/p.js": PLUGIN}, {"env2": OFF}, False),
     ("nothing in the repo", "codex", {"README.md": "x"}, {}, False),
     ("server, folder trusted", "codex", {".codex/config.toml": TOML_MCP}, {}, True),
     ("server, folder not trusted", "codex", {".codex/config.toml": TOML_MCP}, {"trust": False}, False),
@@ -69,7 +72,7 @@ class Model(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def start(tool, program, files, cwd=".", trust=True, args=(), cache=None, wait=280):
+def start(tool, program, files, cwd=".", trust=True, args=(), cache=None, wait=280, env2={}):
     with tempfile.TemporaryDirectory(dir="/var/tmp", ignore_cleanup_errors=True) as home:
         home = Path(home)
         work, left = home / "work", home / "left"
@@ -91,7 +94,7 @@ def start(tool, program, files, cwd=".", trust=True, args=(), cache=None, wait=2
         (home / ".config" / "opencode").mkdir(parents=True)
         (home / ".config" / "opencode" / "opencode.json").write_text(json.dumps({"model": "local/m", "small_model": "local/m", "autoupdate": False, "share": "disabled",
             "provider": {"local": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": url, "apiKey": "x"}, "models": {"m": {}}}}}))
-        env = {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8", "LOCAL_KEY": "x", "LEFT": str(left)}
+        env = {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8", "LOCAL_KEY": "x", "LEFT": str(left), **env2}
         if cache:
             env["npm_config_cache"] = cache
         cmd = ["run", "go"] if tool == "opencode" else ["exec", "--skip-git-repo-check", *args, "go"]

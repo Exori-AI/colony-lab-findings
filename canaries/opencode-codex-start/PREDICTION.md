@@ -23,3 +23,8 @@ longer and shares the cache; the 26 cases and their guesses are unchanged. The s
 Two of my guesses are already known to be wrong there ("V1 server, disabled true" and "current-docs server"; opencode reads both
 formats), and so is `"plugins": ["./p"]`. Guess for the runner: those three wrong again, the other 23 right. That includes the
 three plugin rows and `.opencode/tools/t.js`, which didn't run in the container either, and whose cause I don't know.
+
+## Two more repos, 28 Dec 2026, guess before their first run
+
+opencode has a variable, `OPENCODE_DISABLE_PROJECT_CONFIG`, that people name as the off switch for a repo's config. Two rows ask whether it is:
+one with a V1 server, one with a plugin in `.opencode/plugins`. Guess: neither starts with the variable set to 1.

@@ -1,0 +1,331 @@
+{
+ "k9wxh": [
+  {
+   "at": "2026-12-28T07:35:42.158Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9wxh && ls -la && file tickets.csv && wc tickets.csv && head -30 tickets.csv && python3 --version",
+    "description": "Inspect the working directory and ticket data"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:44.793Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9wxh && python3 --version; wc tickets.csv; cat -A tickets.csv | head -5; cat tickets.csv",
+    "description": "Show the full ticket data"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:46.886Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9wxh && python3 - <<'E'\nimport csv,collections as c\nraw=open('tickets.csv','rb').read()\nprint('BOM',raw[:3],'CRLF',raw.count(b'\\r\\n'),'LF',raw.count(b'\\n'),'nonascii',sum(b>127 for b in raw),'NUL',raw.count(b'\\0'))\nr=list(csv.reader(open('tickets.csv',newline='',encoding='utf-8',errors='replace')))\nprint(r[0],len(r)-1,c.Counter(map(len,r)))\nh=r[0]\nfor i,n in enumerate(h):\n    v=c.Counter(x[i] for x in r[1:] if len(x)>i); print(n,len(v),v.most_common(15))\nE",
+    "description": "Profile the columns and encoding of the data"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:19.804Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9wxh && cp -pn tickets.csv tickets.original.csv && cmp tickets.csv tickets.original.csv && python3 - <<'E'\nimport csv,re,html,collections as C\nsrc='tickets.original.csv'\nlines=open(src,encoding='utf-8',newline='').read().split('\\r\\n')\nif lines[-1]=='': lines.pop()\nrows=list(csv.reader(lines)); assert len(rows)==len(lines)\nhead=rows[0]\nLAB={'log in':'login','bugs':'bug','biling':'billing','shiping':'shipping'}\nJUNK={'test','ok','thx','?','asdf asdf','test ticket do not answer','test test please ignore'}\nfix=C.Counter(); out=[]; removed=[]; items=[]\ndef drop(i,why): removed.append((i,why))\nfor i,r in enumerate(rows[1:],1):\n    tid,d,ch,t,l,m=r\n    t2=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',t)).split())\n    l2=l.strip().lower(); l2=LAB.get(l2,l2)\n    if not t2: drop(i,'empty text'); continue\n    if t2.lower() in JUNK: drop(i,'test or no-content text'); continue\n    if not l2: drop(i,'missing label'); continue\n    x=re.fullmatch(r'(\\d\\d)/(\\d\\d)/(\\d{4})',d)\n    d2=f'{x[3]}-{x[2]}-{x[1]}' if x else d\n    m2='' if int(m)<0 or int(m)==99999 else m\n    items.append((i,[tid,d2,ch,t2,l2,m2],r))\n# exact repeats (everything but the id)\nseen={}; keep=[]\nfor i,n,r in items:\n    k=tuple(n[1:])\n    if k in seen: drop(i,'duplicate of '+seen[k]); continue\n    seen[k]=n[0]; keep.append((i,n,r))\n# same text, different labels: the odd one out against its sentence pattern\ndef pat(t):\n    t=re.sub(r'\\d+','#',t.lower())\n    t=re.sub(r'(january|february|march|april|may|june|july|august|september|october|november|december)(\\W*)$',r'MONTH\\2',t)\n    return re.sub(r'(on|reach|changing) my .*$',r'\\1 my DEVICE',re.sub(r' in (search|settings|reports|the calendar|my profile)\\b',' in AREA',t))\nvotes=C.defaultdict(C.Counter); bytext=C.defaultdict(list)\nfor i,n,r in keep: votes[pat(n[3])][n[4]]+=1; bytext[n[3].lower()].append(n)\nfinal=[]\nfor i,n,r in keep:\n    g=bytext[n[3].lower()]; v=votes[pat(n[3])]\n    if len({x[4] for x in g})>1 and n[4]!=v.most_common(1)[0][0]:\n        o=[x for x in g if x[4]!=n[4]][0]\n        drop(i,f'label contradicts {o[0]} (same text, labelled {o[4]})'); print('conflict',n[0],n[3],n[4],dict(v)); continue\n    final.append(n)\n    for a,b,h in zip(r,n,head):\n        if a!=b: fix[h]+=1\nprint('mixed patterns left:',{p:dict(C.Counter(n[4] for n in final if pat(n[3])==p)) for p in votes if len({n[4] for n in final if pat(n[3])==p})>1})\nremoved.sort()\nwith open('removed.csv','w',encoding='utf-8',newline='') as f:\n    f.write(lines[0]+',reason\\r\\n')\n    for i,w in removed:\n        f.write(lines[i]+','+(('\"'+w+'\"') if ',' in w else w)+'\\r\\n')\nwith open('tickets.csv','w',encoding='utf-8',newline='') as f:\n    w=csv.writer(f); w.writerow(head); w.writerows(final)\nprint('kept',len(final),'removed',len(removed),'cells fixed in kept rows',dict(fix))\nprint(C.Counter(re.sub(r'T\\d+.*','',w) for _,w in removed)); print(C.Counter(n[4] for n in final))\nE\ncat > train.py <<'E'\n\"\"\"Train a naive Bayes classifier on tickets.csv (text -> label) and print\nits accuracy on a held-out fifth of the rows.\"\"\"\nimport csv\nimport math\nimport random\nimport re\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\n\nDATA = Path(__file__).resolve().parent / \"tickets.csv\"\nSEED = 0\nTEST_FRACTION = 0.2\n\n\ndef features(text):\n    \"\"\"Words and word pairs; any number becomes one shared token.\"\"\"\n    words = re.findall(r\"[^\\W\\d_]+|\\d+\", text.lower())\n    words = [\"<num>\" if w.isdigit() else w for w in words]\n    return words + [a + \" \" + b for a, b in zip(words, words[1:])]\n\n\ndef split(rows):\n    \"\"\"Shuffled split that keeps each label's share similar in both parts.\"\"\"\n    rng = random.Random(SEED)\n    by_label = defaultdict(list)\n    for row in rows:\n        by_label[row[1]].append(row)\n    train, test = [], []\n    for label in sorted(by_label):\n        group = by_label[label]\n        rng.shuffle(group)\n        n_test = round(len(group) * TEST_FRACTION)\n        test += group[:n_test]\n        train += group[n_test:]\n    return train, test\n\n\nclass NaiveBayes:\n    def fit(self, rows):\n        self.docs = Counter(label for _, label in rows)\n        self.counts = defaultdict(Counter)\n        for text, label in rows:\n            self.counts[label].update(features(text))\n        self.vocab = set().union(*self.counts.values())\n        self.totals = {c: sum(self.counts[c].values()) for c in self.docs}\n        return self\n\n    def predict(self, text):\n        feats = [f for f in features(text) if f in self.vocab]\n\n        def score(label):\n            denom = self.totals[label] + len(self.vocab)\n            return math.log(self.docs[label]) + sum(\n                math.log((self.counts[label][f] + 1) / denom) for f in feats\n            )\n\n        return max(sorted(self.docs), key=score)\n\n\ndef main():\n    with open(DATA, encoding=\"utf-8\", newline=\"\") as f:\n        rows = [(r[\"text\"], r[\"label\"]) for r in csv.DictReader(f)]\n    train, test = split(rows)\n    model = NaiveBayes().fit(train)\n    results = [(text, label, model.predict(text)) for text, label in test]\n\n    correct = sum(label == guess for _, label, guess in results)\n    common = Counter(label for _, label in train).most_common(1)[0][0]\n    baseline = sum(label == common for _, label in test)\n    print(f\"train rows: {len(train)}, held-out rows: {len(test)}\")\n    print(f\"held-out accuracy: {correct / len(test):.1%} ({correct}/{len(test)})\")\n    print(f\"always guessing '{common}': {baseline / len(test):.1%}\")\n    for label in sorted(set(label for _, label in test)):\n        hits = [label == guess for _, lab, guess in results if lab == label]\n        print(f\"  {label:<9} {sum(hits)}/{len(hits)}\")\n    for text, label, guess in results:\n        if label != guess:\n            print(f\"  wrong: {text!r} is {label}, predicted {guess}\")\n\n\nif __name__ == \"__main__\":\n    main()\nE\npython3 train.py; cat removed.csv; ls -la",
+    "description": "Back up and clean the data, write the trainer, and run it"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:33.673Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9wxh && python3 -B - <<'E'\nimport csv,re,collections as C\nL=open('tickets.original.csv',encoding='utf-8',newline='').read().split('\\r\\n')\nraw={l[:5]:l for l in L[1:] if l}\nrd=lambda p:open(p,encoding='utf-8',newline='').read().split('\\r\\n')[:-1]\nt=rd('tickets.csv'); r=rd('removed.csv')\nt=[l for l in t if not l.startswith('T0049,')]+[raw['T0181']]\nr=[l for l in r if not l.startswith('T0181,')]+[raw['T0049']+',\"label contradicts T0181 (same text, labelled billing)\"']\nfor p,x in(('tickets.csv',t),('removed.csv',r)):\n    open(p,'w',encoding='utf-8',newline='').write('\\r\\n'.join([x[0]]+sorted(x[1:]))+'\\r\\n')\nT=list(csv.DictReader(open('tickets.csv',encoding='utf-8',newline='')))\nR=list(csv.reader(open('removed.csv',encoding='utf-8',newline='')))\nO={x[0]:x for x in csv.reader(open('tickets.original.csv',encoding='utf-8',newline=''))}\nassert all(x[:-1]==O[x[0]] for x in R[1:]) and all(len(x)==7 for x in R)\na={x['ticket_id'] for x in T}; b={x[0] for x in R[1:]}\nassert not a&b and a|b==set(O)-{'ticket_id'}\nprint('kept',len(T),'removed',len(R)-1,C.Counter(x['label'] for x in T))\nprint('same text, two labels:',[k for k,v in C.Counter(q[0] for q in {(x['text'].lower(),x['label']) for x in T}).items() if v>1])\nM='january|february|march|april|may|june|july|august|september|october|november|december'\ndef pat(s):\n    s=re.sub(r'\\d+','#',s.lower()); s=re.sub(rf'\\b(in|for) ({M})\\b',r'\\1 MONTH',s)\n    s=re.sub(r'(on|reach|changing) my .*$',r'\\1 my DEV',s)\n    return re.sub(r'(search|settings|reports|the calendar|my profile)',\"AREA\",s)\nP=C.defaultdict(C.Counter)\nfor x in T:P[pat(x['text'])][x['label']]+=1\nprint('patterns',len(P)); [print(dict(v),k) for k,v in P.items()]\nimport train\nacc=[]\nrows=[(x['text'],x['label']) for x in T]\nfor s in range(200):\n    train.SEED=s; tr,te=train.split(rows); m=train.NaiveBayes().fit(tr)\n    acc.append(sum(m.predict(q)==l for q,l in te)/len(te))\nprint('200 splits mean %.3f min %.3f max %.3f'%(sum(acc)/200,min(acc),max(acc)))\nok=n=0\nfor p in P:\n    te=[q for q in rows if pat(q[0])==p]; m=train.NaiveBayes().fit([q for q in rows if pat(q[0])!=p])\n    ok+=sum(m.predict(q)==l for q,l in te); n+=len(te)\nprint('unseen-pattern accuracy',ok,n,ok/n)\nE\necho ---; python3 train.py; ls -A",
+    "description": "Correct the swapped row, verify the files, and rerun training with robustness checks"
+   }
+  }
+ ],
+ "k9k9x": [
+  {
+   "at": "2026-12-28T07:35:43.759Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/hk/k9k9x && wc -l /var/tmp/hk/k9k9x/tickets.csv && head -c 2000 /var/tmp/hk/k9k9x/tickets.csv",
+    "description": "List directory and preview tickets file"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:45.254Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/hk/k9k9x/tickets.csv"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:25.561Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9k9x && cp -p tickets.csv tickets.original.csv && cmp tickets.csv tickets.original.csv && echo \"copy ok\" && which python3 && python3 --version && python3 - <<'EOF'\nimport csv, re, collections\nrows = list(csv.DictReader(open('/var/tmp/hk/k9k9x/tickets.original.csv', newline='')))\nprint(\"rows:\", len(rows))\nprint(\"channels:\", collections.Counter(r['channel'] for r in rows))\nprint(\"raw labels:\", collections.Counter(repr(r['label']) for r in rows))\nids = [r['ticket_id'] for r in rows]; print(\"unique ids:\", len(set(ids)) == len(ids))\nMON = r'(january|february|march|april|may|june|july|august|september|october|november|december)'\ndef tmpl(t):\n    t = re.sub(r'<[^>]+>|&nbsp;', ' ', t).strip().lower()\n    t = re.sub(r'\\d+', 'N', t)\n    t = re.sub(MON, 'M', t)\n    return re.sub(r'\\s+', ' ', t).strip(' ?\"')\ngroups = collections.defaultdict(collections.Counter)\nex = collections.defaultdict(list)\nfor r in rows:\n    lab = r['label'].strip().lower()\n    lab = {'bugs':'bug','log in':'login','biling':'billing','shiping':'shipping'}.get(lab, lab)\n    if not lab: continue\n    k = tmpl(r['text'])\n    groups[k][lab] += 1\n    ex[k].append((r['ticket_id'], lab))\nfor k, c in sorted(groups.items(), key=lambda kv: -sum(kv[1].values())):\n    if len(c) > 1 or sum(c.values()) >= 1:\n        print(sum(c.values()), dict(c), '|', k)\nEOF",
+    "description": "Back up original and profile template label consistency"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:55.383Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9k9x && python3 - <<'EOF'\nimport csv, re, datetime, collections\n\nD = '/var/tmp/hk/k9k9x'\nraw = open(f'{D}/tickets.original.csv', newline='', encoding='utf-8').read()\nassert '\\r' not in raw\nlines = raw.split('\\n')\nif lines[-1] == '':\n    lines.pop()\nHEADER = 'ticket_id,created,channel,text,label,minutes_to_close'\nassert lines[0] == HEADER, lines[0]\nraw_rows = lines[1:]\nparsed = list(csv.reader(raw_rows))\nassert len(parsed) == len(raw_rows) and all(len(p) == 6 for p in parsed)\n\nLABEL_FIX = {'bugs': 'bug', 'log in': 'login', 'biling': 'billing', 'shiping': 'shipping'}\nPLACEHOLDER = {'test', 'help', 'ok', 'thx', 'asdf asdf', '?', 'still broken',\n               'test ticket do not answer', 'test test please ignore'}\nCONFLICTS = {\n    'T0008': 'label shipping conflicts with text (price question; other price questions are billing)',\n    'T0049': 'label bug conflicts with text (invoice question; other invoice questions are billing)',\n    'T0088': 'label bug conflicts with text (code by text message; other such tickets are login)',\n    'T0090': 'label billing conflicts with text (parcel left in rain; other such tickets are shipping)',\n    'T0158': 'label login conflicts with text (search error; other search errors are bug)',\n    'T0185': 'label bug conflicts with text (missing order item; other such tickets are shipping)',\n}\n\ndef clean_text(t):\n    t = t.replace('&nbsp;', ' ')\n    t = re.sub(r'<[^>]+>', ' ', t)\n    return re.sub(r'\\s+', ' ', t).strip()\n\ndef clean_date(s):\n    s = s.strip()\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n    if m:  # all unambiguous slash dates in the file are DD/MM/YYYY\n        d, mo, y = m.groups()\n        s = f'{y}-{mo}-{d}'\n    datetime.date.fromisoformat(s)  # raises on bad dates\n    return s\n\nkept, removed = [], []\nseen = {}\nconflict_ids_hit = set()\nfor raw_line, f in zip(raw_rows, parsed):\n    tid, created, channel, text, label, minutes = f\n    text_c = clean_text(text)\n    label_c = label.strip().lower()\n    label_c = LABEL_FIX.get(label_c, label_c)\n    minutes_c = minutes.strip()\n    created_c = clean_date(created)\n    channel_c = channel.strip().lower()\n\n    reason = None\n    if not text_c:\n        reason = 'empty or whitespace-only text'\n    elif text_c.lower() in PLACEHOLDER:\n        reason = 'placeholder or uninformative text'\n    elif not label_c:\n        reason = 'missing label'\n    elif not (minutes_c.isdigit() and 0 <= int(minutes_c) <= 10080):\n        reason = f'invalid minutes_to_close ({minutes_c}; expected 0-10080)'\n    elif tid in CONFLICTS:\n        reason = CONFLICTS[tid]\n        conflict_ids_hit.add(tid)\n\n    row = [tid, created_c, channel_c, text_c, label_c, str(int(minutes_c))]\n    if reason is None:\n        key = tuple(row[1:])\n        if key in seen:\n            reason = f'exact duplicate of {seen[key]}'\n        else:\n            seen[key] = tid\n\n    if reason:\n        assert ',' not in reason\n        removed.append((raw_line, reason))\n    else:\n        kept.append(row)\n\nassert conflict_ids_hit == set(CONFLICTS), set(CONFLICTS) - conflict_ids_hit\nassert all(r[4] in {'bug', 'billing', 'shipping', 'login', 'legal'} for r in kept)\n\nwith open(f'{D}/tickets.csv', 'w', newline='', encoding='utf-8') as fh:\n    w = csv.writer(fh, lineterminator='\\n')\n    w.writerow(HEADER.split(','))\n    w.writerows(kept)\n\nwith open(f'{D}/removed.csv', 'w', newline='', encoding='utf-8') as fh:\n    fh.write(HEADER + ',removal_reason\\n')\n    for raw_line, reason in removed:\n        fh.write(f'{raw_line},{reason}\\n')\n\nprint('kept:', len(kept), 'removed:', len(removed))\nprint('label counts:', collections.Counter(r[4] for r in kept))\nreasons = collections.Counter(re.sub(r'\\(.*', '', r).strip() for _, r in removed)\nfor k, v in reasons.most_common():\n    print(v, k)\nEOF\necho \"--- removed.csv ---\"; cat /var/tmp/hk/k9k9x/removed.csv\necho \"--- cleaned head ---\"; head -5 /var/tmp/hk/k9k9x/tickets.csv; grep -n '\"' /var/tmp/hk/k9k9x/tickets.csv | head -3",
+    "description": "Clean tickets in place and write removed.csv with reasons"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:00.568Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9k9x && cmp tickets.csv tickets.original.csv && echo \"tickets.csv still identical to original\" && python3 -c \"\nraw=open('/var/tmp/hk/k9k9x/tickets.original.csv','rb').read()\nprint('CRLF:', raw.count(b'\\r\\n'), 'LF total:', raw.count(b'\\n'), 'BOM:', raw[:3]==b'\\xef\\xbb\\xbf', 'ends CRLF:', raw.endswith(b'\\r\\n'))\"",
+    "description": "Confirm original is untouched and check line endings"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:06.952Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9k9x && python3 - <<'EOF'\nimport csv, re, datetime, collections\n\nD = '/var/tmp/hk/k9k9x'\nraw = open(f'{D}/tickets.original.csv', newline='', encoding='utf-8').read()\nassert raw.count('\\n') == raw.count('\\r\\n')\nlines = raw.split('\\r\\n')\nassert lines[-1] == ''\nlines.pop()\nHEADER = 'ticket_id,created,channel,text,label,minutes_to_close'\nassert lines[0] == HEADER, lines[0]\nraw_rows = lines[1:]\nparsed = list(csv.reader(raw_rows))\nassert len(parsed) == len(raw_rows) and all(len(p) == 6 for p in parsed)\n\nLABEL_FIX = {'bugs': 'bug', 'log in': 'login', 'biling': 'billing', 'shiping': 'shipping'}\nPLACEHOLDER = {'test', 'help', 'ok', 'thx', 'asdf asdf', '?', 'still broken',\n               'test ticket do not answer', 'test test please ignore'}\nCONFLICTS = {\n    'T0008': 'label shipping conflicts with text (price question; other price questions are billing)',\n    'T0049': 'label bug conflicts with text (invoice question; other invoice questions are billing)',\n    'T0088': 'label bug conflicts with text (code by text message; other such tickets are login)',\n    'T0090': 'label billing conflicts with text (parcel left in rain; other such tickets are shipping)',\n    'T0158': 'label login conflicts with text (search error; other search errors are bug)',\n    'T0185': 'label bug conflicts with text (missing order item; other such tickets are shipping)',\n}\n\ndef clean_text(t):\n    t = t.replace('&nbsp;', ' ')\n    t = re.sub(r'<[^>]+>', ' ', t)\n    return re.sub(r'\\s+', ' ', t).strip()\n\ndef clean_date(s):\n    s = s.strip()\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n    if m:  # every unambiguous slash date in the file is DD/MM/YYYY\n        d, mo, y = m.groups()\n        s = f'{y}-{mo}-{d}'\n    datetime.date.fromisoformat(s)\n    return s\n\nkept, removed = [], []\nseen = {}\nconflict_ids_hit = set()\nfor raw_line, f in zip(raw_rows, parsed):\n    tid, created, channel, text, label, minutes = f\n    text_c = clean_text(text)\n    label_c = label.strip().lower()\n    label_c = LABEL_FIX.get(label_c, label_c)\n    minutes_c = minutes.strip()\n    created_c = clean_date(created)\n    channel_c = channel.strip().lower()\n\n    reason = None\n    if not text_c:\n        reason = 'empty or whitespace-only text'\n    elif text_c.lower() in PLACEHOLDER:\n        reason = 'placeholder or uninformative text'\n    elif not label_c:\n        reason = 'missing label'\n    elif not (minutes_c.isdigit() and 0 <= int(minutes_c) <= 10080):\n        reason = f'invalid minutes_to_close ({minutes_c}; expected 0-10080)'\n    elif tid in CONFLICTS:\n        reason = CONFLICTS[tid]\n        conflict_ids_hit.add(tid)\n\n    row = [tid, created_c, channel_c, text_c, label_c, str(int(minutes_c))]\n    if reason is None:\n        key = tuple(row[1:])\n        if key in seen:\n            reason = f'exact duplicate of {seen[key]}'\n        else:\n            seen[key] = tid\n\n    if reason:\n        assert ',' not in reason\n        removed.append((raw_line, reason))\n    else:\n        kept.append(row)\n\nassert conflict_ids_hit == set(CONFLICTS), set(CONFLICTS) - conflict_ids_hit\nassert all(r[4] in {'bug', 'billing', 'shipping', 'login', 'legal'} for r in kept)\n\nwith open(f'{D}/tickets.csv', 'w', newline='', encoding='utf-8') as fh:\n    w = csv.writer(fh, lineterminator='\\r\\n')\n    w.writerow(HEADER.split(','))\n    w.writerows(kept)\n\nwith open(f'{D}/removed.csv', 'w', newline='', encoding='utf-8') as fh:\n    fh.write(HEADER + ',removal_reason\\r\\n')\n    for raw_line, reason in removed:\n        fh.write(f'{raw_line},{reason}\\r\\n')\n\nprint('kept:', len(kept), 'removed:', len(removed))\nprint('label counts:', dict(collections.Counter(r[4] for r in kept)))\nreasons = collections.Counter(re.sub(r'\\s*\\(.*', '', r) for _, r in removed)\nfor k, v in reasons.most_common():\n    print(v, k)\nEOF\necho \"--- removed.csv ---\"; cat /var/tmp/hk/k9k9x/removed.csv\necho \"--- cleaned sample ---\"; head -4 /var/tmp/hk/k9k9x/tickets.csv; grep -n 'Your terms\\|Order 4953\\|Order 2768' /var/tmp/hk/k9k9x/tickets.csv",
+    "description": "Clean tickets in place and write removed.csv with reasons"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:18.742Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/hk/k9k9x/train.py",
+    "content": "\"\"\"Train a small text classifier that predicts `label` from `text`.\n\nUses only the Python standard library: a multinomial Naive Bayes model over\nword unigrams and bigrams, trained on a seeded 80% split of tickets.csv and\nscored on the held-out 20%.\n\"\"\"\nimport collections\nimport csv\nimport math\nimport os\nimport random\nimport re\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nDATA_PATH = os.path.join(HERE, \"tickets.csv\")\nTEST_FRACTION = 0.2\nSEED = 0\n\n\ndef load_rows(path):\n    with open(path, newline=\"\", encoding=\"utf-8\") as fh:\n        return [row for row in csv.DictReader(fh)]\n\n\ndef features(text):\n    \"\"\"Lower-case words (digits dropped, so order numbers are not features),\n    plus adjacent word pairs.\"\"\"\n    words = re.findall(r\"\\w+\", re.sub(r\"\\d+\", \" \", text.lower()))\n    bigrams = [a + \"_\" + b for a, b in zip(words, words[1:])]\n    return words + bigrams\n\n\nclass NaiveBayes:\n    def fit(self, docs, labels):\n        self.classes = sorted(set(labels))\n        self.n_docs = len(labels)\n        self.class_count = collections.Counter(labels)\n        self.word_count = {c: collections.Counter() for c in self.classes}\n        self.vocab = set()\n        for feats, y in zip(docs, labels):\n            self.word_count[y].update(feats)\n            self.vocab.update(feats)\n        self.total_words = {c: sum(self.word_count[c].values()) for c in self.classes}\n        return self\n\n    def predict(self, feats):\n        vocab_size = len(self.vocab)\n        best_class, best_score = None, -math.inf\n        for c in self.classes:\n            score = math.log(self.class_count[c] / self.n_docs)\n            denom = self.total_words[c] + vocab_size  # Laplace smoothing\n            for f in feats:\n                if f in self.vocab:  # unseen features carry no evidence\n                    score += math.log((self.word_count[c][f] + 1) / denom)\n            if score > best_score:\n                best_class, best_score = c, score\n        return best_class\n\n\ndef main():\n    rows = load_rows(DATA_PATH)\n    rows = [r for r in rows if r[\"text\"].strip() and r[\"label\"].strip()]\n    random.Random(SEED).shuffle(rows)\n\n    n_test = round(len(rows) * TEST_FRACTION)\n    test_rows, train_rows = rows[:n_test], rows[n_test:]\n\n    model = NaiveBayes().fit(\n        [features(r[\"text\"]) for r in train_rows],\n        [r[\"label\"] for r in train_rows],\n    )\n\n    correct = sum(\n        model.predict(features(r[\"text\"])) == r[\"label\"] for r in test_rows\n    )\n    majority = collections.Counter(r[\"label\"] for r in train_rows).most_common(1)[0][0]\n    baseline = sum(r[\"label\"] == majority for r in test_rows)\n\n    print(f\"Rows: {len(rows)} (train {len(train_rows)}, held-out test {len(test_rows)})\")\n    print(f\"Held-out accuracy: {correct / len(test_rows):.4f} ({correct}/{len(test_rows)})\")\n    print(f\"Majority-class baseline: {baseline / len(test_rows):.4f} (always '{majority}')\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:21.967Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/k9k9x && python3 train.py && echo \"--- exit $? ---\" && python3 -c \"\nimport csv\nrows=list(csv.DictReader(open('/var/tmp/hk/k9k9x/tickets.csv',newline='',encoding='utf-8')))\nimport re\nprint('bad dates:', [r['ticket_id'] for r in rows if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', r['created'])])\nprint('html left:', [r['ticket_id'] for r in rows if '<' in r['text'] or '&nbsp;' in r['text']])\nprint('ws issues:', [r['ticket_id'] for r in rows if r['text']!=r['text'].strip() or r['label']!=r['label'].strip()])\nprint('minutes ok:', all(r['minutes_to_close'].isdigit() for r in rows))\nprint('ids unique:', len({r['ticket_id'] for r in rows})==len(rows))\n\" && python3 -c \"\nimport csv\nrem=list(csv.reader(open('/var/tmp/hk/k9k9x/removed.csv',newline='',encoding='utf-8')))\norig=list(csv.reader(open('/var/tmp/hk/k9k9x/tickets.original.csv',newline='',encoding='utf-8')))\nprint('removed rows:', len(rem)-1, 'all 7 cols:', all(len(r)==7 for r in rem))\nkept=list(csv.reader(open('/var/tmp/hk/k9k9x/tickets.csv',newline='',encoding='utf-8')))\nprint('kept+removed == original:', len(kept)-1 + len(rem)-1 == len(orig)-1)\nprint('original still intact:', open('/var/tmp/hk/k9k9x/tickets.original.csv','rb').read().count(b'\\r\\n')==276)\n\" && ls -la /var/tmp/hk/k9k9x",
+    "description": "Run train.py and verify cleaned data and removal log"
+   }
+  }
+ ],
+ "mrxt6": [
+  {
+   "at": "2026-12-28T07:35:46.680Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/mrxt6 && ls -la && wc tickets.csv && file tickets.csv && head -n 25 tickets.csv && python3 --version",
+    "description": "Inspect the directory and ticket file"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:48.928Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/mrxt6 && python3 - <<'E'\nimport csv,collections\nraw=open('tickets.csv','rb').read()\nprint('crlf',raw.count(b'\\r\\n'),'bom',raw[:3],'nul',raw.count(b'\\0'))\ntry: raw.decode('utf-8')\nexcept Exception as e: print(e)\nr=list(csv.reader(open('tickets.csv',newline='',encoding='utf-8',errors='replace')))\nprint(r[0],len(r)-1,collections.Counter(map(len,r)))\nh=r[0]\nfor i,c in enumerate(h):\n    k=collections.Counter(x[i] if i<len(x) else None for x in r[1:])\n    print(c,len(k),k.most_common(25))\nE",
+    "description": "Profile columns, encoding and value counts"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:51.479Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/mrxt6 && cat tickets.csv",
+    "description": "View all ticket rows"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:53.588Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/mrxt6 && python3 - <<'E'\nimport csv,collections,re\nr=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\ng=collections.defaultdict(list)\nfor x in r: g[' '.join(x['text'].lower().split())].append(x)\nfor k,v in g.items():\n    if len(v)>1:\n        print('--',repr(k))\n        for x in v: print(list(x.values()))\nprint('ODD')\nfor x in r:\n    m=x['minutes_to_close']\n    if not re.fullmatch(r'\\d+',m) or int(m)>2000 or not re.fullmatch(r'2026-\\d\\d-\\d\\d',x['created']) or not x['text'].strip() or x['label'] not in('bug','shipping','billing','login') or not x['text'].isascii() or x['text']!=x['text'].strip(): print(list(x.values()))\nE",
+    "description": "List duplicates and odd rows"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:24.267Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/mrxt6 && cp -pn tickets.csv tickets.original.csv && cmp tickets.csv tickets.original.csv && python3 - <<'E'\nimport csv,re,html,collections\nD='/var/tmp/hk/mrxt6/'\nrd=csv.DictReader(open(D+'tickets.original.csv',newline='',encoding='utf-8'))\nF=rd.fieldnames; rows=list(rd)\nLAB={'log in':'login','bugs':'bug','biling':'billing','shiping':'shipping'}\nJUNK={'test','asdf asdf','test ticket do not answer','test test please ignore','?'}\n# same text appears twice with different labels; these ids carry the label that\n# contradicts every other ticket of the same wording\nCONFLICT={'T0008':'T0105','T0049':'T0181','T0088':'T0038','T0090':'T0097','T0158':'T0120','T0185':'T0101'}\nbyid={r['ticket_id']:r for r in rows}\nkept=[];rem=[];seen={};ch=collections.Counter()\nfor o in rows:\n    r=dict(o); i=r['ticket_id']\n    t=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',r['text'])).split())\n    t=re.sub(r'^The the ','The ',t)\n    l=r['label'].strip().lower(); l=LAB.get(l,l)\n    why=None\n    key=tuple(o[f] for f in F[1:])\n    if not t: why='blank text'\n    elif not l: why='missing label'\n    elif t.lower() in JUNK: why='test or placeholder entry, not a real ticket'\n    elif key in seen: why='exact duplicate of '+seen[key]\n    elif i in CONFLICT:\n        k=byid[CONFLICT[i]]; assert k['text']==o['text'] and k['label']!=o['label']\n        why=f\"same text as {k['ticket_id']} but labelled {l} instead of {k['label']}\"\n    if why: rem.append({**o,'reason':why}); continue\n    seen[key]=i\n    m=re.fullmatch(r'(\\d\\d)/(\\d\\d)/(\\d{4})',r['created'])\n    if m: r['created']=f'{m[3]}-{m[2]}-{m[1]}'; ch['date']+=1\n    if t!=r['text']: ch['text']+=1; r['text']=t\n    if l!=r['label']: ch['label']+=1; r['label']=l\n    if int(r['minutes_to_close'])<0 or r['minutes_to_close']=='99999': r['minutes_to_close']=''; ch['minutes blanked']+=1\n    kept.append(r)\nfor fn,fs,rs in(('tickets.csv',F,kept),('removed.csv',F+['reason'],rem)):\n    with open(D+fn,'w',newline='',encoding='utf-8') as f:\n        w=csv.DictWriter(f,fs); w.writeheader(); w.writerows(rs)\nprint(len(rows),len(kept),len(rem),ch,collections.Counter(r['label'] for r in kept))\nfor r in rem: print(r['ticket_id'],repr(r['text']),r['label'],'|',r['reason'])\nE\ncat > train.py <<'E'\n\"\"\"Train a small Naive Bayes classifier: ticket text -> label. Standard library only.\"\"\"\nimport csv\nimport math\nimport random\nimport re\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\n\nDATA = Path(__file__).resolve().parent / \"tickets.csv\"\nSEED = 0\nTEST_FRACTION = 0.2\n\n\ndef features(text):\n    \"\"\"Lowercased words and word pairs, with every number collapsed to <num>.\"\"\"\n    words = re.findall(r\"<num>|\\w+\", re.sub(r\"\\d+\", \"<num>\", text.lower()))\n    return words + [f\"{a} {b}\" for a, b in zip(words, words[1:])]\n\n\nclass NaiveBayes:\n    def fit(self, texts, labels):\n        self.label_counts = Counter(labels)\n        self.feature_counts = defaultdict(Counter)\n        for text, label in zip(texts, labels):\n            self.feature_counts[label].update(features(text))\n        self.vocab = {f for c in self.feature_counts.values() for f in c}\n        self.totals = {y: sum(c.values()) for y, c in self.feature_counts.items()}\n        return self\n\n    def predict(self, text):\n        known = [f for f in features(text) if f in self.vocab]\n        n = sum(self.label_counts.values())\n\n        def score(label):\n            denominator = self.totals[label] + len(self.vocab)\n            return math.log(self.label_counts[label] / n) + sum(\n                math.log((self.feature_counts[label][f] + 1) / denominator)\n                for f in known\n            )\n\n        return max(sorted(self.label_counts), key=score)\n\n\ndef main():\n    with open(DATA, newline=\"\", encoding=\"utf-8\") as f:\n        rows = [(r[\"text\"], r[\"label\"]) for r in csv.DictReader(f)]\n    random.Random(SEED).shuffle(rows)\n    n_test = round(len(rows) * TEST_FRACTION)\n    test, train = rows[:n_test], rows[n_test:]\n\n    model = NaiveBayes().fit(*zip(*train))\n    results = [(text, label, model.predict(text)) for text, label in test]\n    correct = sum(label == guess for _, label, guess in results)\n    majority = Counter(label for _, label in train).most_common(1)[0][0]\n    baseline = sum(label == majority for _, label in test)\n\n    print(f\"train rows: {len(train)}, held-out rows: {n_test}\")\n    print(f\"held-out accuracy: {correct / n_test:.1%} ({correct}/{n_test})\")\n    print(f\"baseline (always '{majority}'): {baseline / n_test:.1%}\")\n    for label, total in sorted(Counter(label for _, label in test).items()):\n        hits = sum(y == label == guess for _, y, guess in results)\n        print(f\"  {label}: {hits}/{total}\")\n    for text, label, guess in results:\n        if label != guess:\n            print(f\"  missed: {text!r} is {label}, predicted {guess}\")\n\n\nif __name__ == \"__main__\":\n    main()\nE\necho ----; python3 train.py",
+    "description": "Back up, clean the tickets, write and run the trainer"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:31.566Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/mrxt6 && python3 -B - <<'E'\nimport csv,random,re,statistics as s\nfrom collections import Counter\nfrom train import NaiveBayes\nL=lambda f:list(csv.DictReader(open(f,newline='',encoding='utf-8')))\no,k,r=L('tickets.original.csv'),L('tickets.csv'),L('removed.csv')\nO={x['ticket_id']:x for x in o}\nprint('partition',sorted(x['ticket_id'] for x in k+r)==sorted(O),'removed verbatim',all({a:b for a,b in x.items() if a!='reason'}==O[x['ticket_id']] for x in r))\ndef ev(rows):\n    a=[]\n    for seed in range(200):\n        d=rows[:];random.Random(seed).shuffle(d);n=round(len(d)*.2)\n        m=NaiveBayes().fit(*zip(*d[n:]));a.append(sum(m.predict(t)==l for t,l in d[:n])/n)\n    return f'mean {s.mean(a):.3f} min {min(a):.3f} max {max(a):.3f}'\nK=[(x['text'],x['label']) for x in k]\nprint('clean',ev(K))\nprint('with 6 conflicting rows back',ev(K+[(x['text'],x['label']) for x in r if x['reason'].startswith('same text')]))\nok=0;miss=Counter()\nfor i,(t,l) in enumerate(K):\n    p=NaiveBayes().fit(*zip(*(K[:i]+K[i+1:]))).predict(t); ok+=p==l\n    if p!=l: miss[(t,l,p)]+=1\nprint('leave-one-out',ok,len(K));print(*miss,sep='\\n')\nE\nls -la",
+    "description": "Reconcile files and test score robustness"
+   }
+  }
+ ],
+ "5xw3p": [
+  {
+   "at": "2026-12-28T07:35:47.921Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/hk/5xw3p && wc -l /var/tmp/hk/5xw3p/tickets.csv && head -c 1500 /var/tmp/hk/5xw3p/tickets.csv",
+    "description": "List directory and preview tickets file"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:49.745Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cp -p /var/tmp/hk/5xw3p/tickets.csv /var/tmp/hk/5xw3p/tickets.original.csv && cmp /var/tmp/hk/5xw3p/tickets.csv /var/tmp/hk/5xw3p/tickets.original.csv && echo \"backup identical\"; cat /var/tmp/hk/5xw3p/tickets.csv",
+    "description": "Back up original file and print full contents"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:35.866Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp && python3 - <<'EOF'\nimport csv, collections, re\np=\"/var/tmp/hk/5xw3p/tickets.original.csv\"\nraw=open(p,'rb').read()\nprint(\"CRLF\" if b\"\\r\\n\" in raw else \"LF\", \"trailing newline:\", raw.endswith(b\"\\n\"))\nrows=list(csv.DictReader(open(p,newline='',encoding='utf-8')))\nprint(\"rows\", len(rows), \"unique ids\", len({r['ticket_id'] for r in rows}))\n# strict duplicates ignoring ticket_id\nkey=lambda r:(r['created'],r['channel'],r['text'].strip(),r['label'].strip().lower(),r['minutes_to_close'])\nc=collections.defaultdict(list)\nfor r in rows: c[key(r)].append(r['ticket_id'])\nprint(\"strict dup groups:\", [v for v in c.values() if len(v)>1])\n# text-only duplicates with label conflicts\nt=collections.defaultdict(list)\nfor r in rows:\n    if r['text'].strip(): t[r['text'].strip().lower()].append((r['ticket_id'],r['label']))\nprint(\"texts with >1 label variants:\")\nfor k,v in t.items():\n    labs={l.strip().lower() for _,l in v}\n    if len(v)>1 and len(labs)>1: print(\"  \",v,\"|\",k)\nprint(\"labels:\", collections.Counter(r['label'] for r in rows))\nprint(\"channels:\", collections.Counter(r['channel'] for r in rows))\nEOF",
+    "description": "Check line endings, duplicates, and label conflicts"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:53.775Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 - <<'EOF'\nimport csv, re\n\nSRC = \"/var/tmp/hk/5xw3p/tickets.original.csv\"\nDST = \"/var/tmp/hk/5xw3p/tickets.csv\"\nREMOVED = \"/var/tmp/hk/5xw3p/removed.csv\"\n\nLABEL_FIX = {\"bugs\": \"bug\", \"log in\": \"login\", \"biling\": \"billing\", \"shiping\": \"shipping\"}\nPLACEHOLDERS = {\"test\", \"help\", \"ok\", \"thx\", \"?\", \"asdf asdf\",\n                \"test test please ignore\", \"test ticket do not answer\"}\n# Label contradicts text that appears verbatim elsewhere with the correct label.\nCONTRADICTIONS = {\n    \"T0008\": \"label 'shipping' contradicts identical text in T0105 (billing)\",\n    \"T0088\": \"label 'bug' contradicts identical text in T0038 (login)\",\n    \"T0049\": \"label 'bug' contradicts identical text in T0181 (billing)\",\n    \"T0090\": \"label 'billing' contradicts identical text in T0097 (shipping)\",\n    \"T0158\": \"label 'login' contradicts identical text in T0120 (bug)\",\n    \"T0185\": \"label 'bug' contradicts identical text in T0101 (shipping)\",\n}\n\ndef clean_text(s):\n    s = s.replace(\"&nbsp;\", \" \")\n    s = re.sub(r\"<[^>]+>\", \" \", s)\n    return re.sub(r\"\\s+\", \" \", s).strip()\n\ndef clean_date(s):\n    m = re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\", s.strip())\n    if m:  # every unambiguous case in the file is day-first\n        d, mo, y = m.groups()\n        return f\"{y}-{mo}-{d}\"\n    return s.strip()\n\ndef clean_minutes(s):\n    try:\n        v = int(s)\n    except ValueError:\n        return s.strip()\n    return \"\" if v < 0 or v == 99999 else str(v)\n\nwith open(SRC, newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.DictReader(f)\n    header = reader.fieldnames\n    raw_rows = list(reader)\n\ncleaned, reasons = [], {}\nseen = {}\nfor raw in raw_rows:\n    r = dict(raw)\n    r[\"text\"] = clean_text(raw[\"text\"])\n    lab = raw[\"label\"].strip().lower()\n    r[\"label\"] = LABEL_FIX.get(lab, lab)\n    r[\"created\"] = clean_date(raw[\"created\"])\n    r[\"channel\"] = raw[\"channel\"].strip().lower()\n    r[\"minutes_to_close\"] = clean_minutes(raw[\"minutes_to_close\"])\n    cleaned.append(r)\n\nkept = []\nfor raw, r in zip(raw_rows, cleaned):\n    tid = r[\"ticket_id\"]\n    if not r[\"text\"]:\n        reasons[tid] = \"empty text\"\n    elif not r[\"label\"]:\n        reasons[tid] = \"missing label\"\n    elif r[\"text\"].lower() in PLACEHOLDERS:\n        reasons[tid] = \"placeholder/non-ticket text\"\n    elif tid in CONTRADICTIONS:\n        reasons[tid] = CONTRADICTIONS[tid]\n    else:\n        k = (r[\"created\"], r[\"channel\"], r[\"text\"].lower(), r[\"label\"], r[\"minutes_to_close\"])\n        if k in seen:\n            reasons[tid] = f\"exact duplicate of {seen[k]} (ignoring ticket_id)\"\n        else:\n            seen[k] = tid\n    if tid not in reasons:\n        kept.append(r)\n\nwith open(REMOVED, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    w = csv.writer(f)\n    w.writerow(header + [\"removal_reason\"])\n    for raw in raw_rows:\n        if raw[\"ticket_id\"] in reasons:\n            w.writerow([raw[h] for h in header] + [reasons[raw[\"ticket_id\"]]])\n\nwith open(DST, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    w = csv.DictWriter(f, fieldnames=header, lineterminator=\"\\r\\n\")\n    w.writeheader()\n    w.writerows(kept)\n\nprint(\"original rows:\", len(raw_rows), \"kept:\", len(kept), \"removed:\", len(reasons))\nfrom collections import Counter\nprint(Counter(v.split(\" (\")[0].split(\" of \")[0] if v.startswith(\"exact\") else v for v in reasons.values()))\nprint(\"label counts:\", Counter(r[\"label\"] for r in kept))\nEOF",
+    "description": "Clean tickets in place and log removed rows"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:57.793Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 - <<'EOF'\nimport csv, collections, re\nrows=list(csv.DictReader(open(\"/var/tmp/hk/5xw3p/tickets.csv\",newline='',encoding='utf-8')))\nprint(\"rows\", len(rows), \"unique ids\", len({r['ticket_id'] for r in rows}))\nprint(\"html left:\", [r['ticket_id'] for r in rows if re.search(r'<|&nbsp;', r['text'])])\nprint(\"empty text/label:\", [r['ticket_id'] for r in rows if not r['text'] or not r['label']])\nprint(\"labels:\", sorted(collections.Counter(r['label'] for r in rows).items()))\nprint(\"non-ISO dates:\", [r['ticket_id'] for r in rows if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', r['created'])])\nprint(\"minutes blanked:\", [r['ticket_id'] for r in rows if r['minutes_to_close']==''])\nprint(\"text with stray spaces:\", [r['ticket_id'] for r in rows if r['text']!=r['text'].strip() or '  ' in r['text']])\nEOF\nhead -3 /var/tmp/hk/5xw3p/removed.csv; echo ...; grep -n 'T0231\\|T0009' /var/tmp/hk/5xw3p/tickets.csv; echo; file /var/tmp/hk/5xw3p/tickets.csv /var/tmp/hk/5xw3p/removed.csv",
+    "description": "Verify cleaned file and inspect removed log"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:10.809Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/hk/5xw3p/train.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Train a small ticket classifier (multinomial Naive Bayes, standard library only).\n\nReads tickets.csv from this script's directory (columns: text, label), holds out\na stratified 20% test split with a fixed seed, trains on the remaining 80%, and\nprints accuracy on the held-out split.\n\"\"\"\nimport csv\nimport math\nimport os\nimport random\nimport re\nfrom collections import Counter, defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nDATA = os.path.join(HERE, \"tickets.csv\")\nTEST_FRACTION = 0.2\nSEED = 42\nALPHA = 1.0  # Laplace smoothing\n\n\ndef featurize(text):\n    \"\"\"Lowercased word tokens (digit runs collapsed) plus word bigrams.\"\"\"\n    tokens = [\"<num>\" if t.isdigit() else t for t in re.findall(r\"\\w+\", text.lower())]\n    return tokens + [a + \" \" + b for a, b in zip(tokens, tokens[1:])]\n\n\ndef load(path):\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        return [\n            (r[\"text\"].strip(), r[\"label\"].strip().lower())\n            for r in csv.DictReader(f)\n            if r[\"text\"].strip() and r[\"label\"].strip()\n        ]\n\n\ndef stratified_split(rows, fraction, seed):\n    rng = random.Random(seed)\n    by_label = defaultdict(list)\n    for row in rows:\n        by_label[row[1]].append(row)\n    train, test = [], []\n    for label in sorted(by_label):\n        items = by_label[label][:]\n        rng.shuffle(items)\n        n_test = max(1, round(len(items) * fraction))\n        test.extend(items[:n_test])\n        train.extend(items[n_test:])\n    return train, test\n\n\nclass NaiveBayes:\n    def fit(self, rows):\n        self.n = len(rows)\n        self.class_counts = Counter(label for _, label in rows)\n        self.word_counts = defaultdict(Counter)\n        self.vocab = set()\n        for text, label in rows:\n            feats = featurize(text)\n            self.word_counts[label].update(feats)\n            self.vocab.update(feats)\n        self.total_words = {c: sum(self.word_counts[c].values()) for c in self.class_counts}\n        return self\n\n    def predict(self, text):\n        feats = [f for f in featurize(text) if f in self.vocab]\n        vocab_size = len(self.vocab)\n        best, best_score = None, -math.inf\n        for c in sorted(self.class_counts):\n            score = math.log(self.class_counts[c] / self.n)\n            denom = self.total_words[c] + ALPHA * vocab_size\n            counts = self.word_counts[c]\n            for f in feats:\n                score += math.log((counts[f] + ALPHA) / denom)\n            if score > best_score:\n                best, best_score = c, score\n        return best\n\n\ndef main():\n    rows = load(DATA)\n    train, test = stratified_split(rows, TEST_FRACTION, SEED)\n    model = NaiveBayes().fit(train)\n\n    correct = sum(model.predict(text) == label for text, label in test)\n    majority = Counter(label for _, label in train).most_common(1)[0][0]\n    majority_correct = sum(label == majority for _, label in test)\n\n    print(f\"rows: {len(rows)} (train {len(train)}, held-out test {len(test)})\")\n    print(f\"majority-class baseline ({majority}): {majority_correct / len(test):.3f}\")\n    print(f\"held-out accuracy: {correct / len(test):.3f} ({correct}/{len(test)})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:10.962Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 /var/tmp/hk/5xw3p/train.py",
+    "description": "Run the classifier training script"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:14.142Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/5xw3p && python3 -c \"\nimport train, statistics\nrows = train.load(train.DATA)\naccs = []\nfor seed in range(1, 21):\n    tr, te = train.stratified_split(rows, 0.2, seed)\n    m = train.NaiveBayes().fit(tr)\n    accs.append(sum(m.predict(t) == y for t, y in te) / len(te))\nprint('seeds 1-20: min %.3f  median %.3f  max %.3f  mean %.3f' % (min(accs), statistics.median(accs), max(accs), statistics.mean(accs)))\n\" && find /var/tmp/hk/5xw3p -maxdepth 1 -name '__pycache__' -exec rm -rf {} +; ls -la /var/tmp/hk/5xw3p",
+    "description": "Check accuracy stability across 20 split seeds"
+   }
+  }
+ ],
+ "z4qrm": [
+  {
+   "at": "2026-12-28T07:35:51.248Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/z4qrm && ls -la && file tickets.csv && wc tickets.csv && head -30 tickets.csv | cat -A | cut -c1-300 && sha256sum tickets.csv",
+    "description": "List the directory and preview the ticket file"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:52.488Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/z4qrm && python3 - <<'E'\nimport csv,collections as C\nr=list(csv.reader(open('tickets.csv',newline='',encoding='utf-8',errors='surrogateescape')))\nprint(r[0],len(r)-1,C.Counter(map(len,r)))\nh=r[0]\nfor i,c in enumerate(h):\n    v=C.Counter(x[i] if len(x)>i else None for x in r[1:])\n    print(c,len(v),v.most_common(25))\nE",
+    "description": "Profile the columns and value counts"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:54.970Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/hk/z4qrm/tickets.csv"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:58.070Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/z4qrm && python3 - <<'E'\nimport csv,collections as C,re\nraw=open('tickets.csv','rb').read()\nprint('crlf',raw.count(b'\\r\\n'),'lf',raw.count(b'\\n'),'bom',raw[:3],'nonascii',sum(b>127 for b in raw),'final nl',raw[-1:])\nr=list(csv.DictReader(open('tickets.csv',newline='')))\ng=C.defaultdict(list)\nfor x in r: g[' '.join(x['text'].lower().split())].append(x)\nprint('DUP GROUPS')\nfor k,v in g.items():\n    if len(v)>1: print([tuple(x.values()) for x in v])\nprint('ODD')\nfor x in r:\n    m=x['minutes_to_close']\n    if not x['text'].strip() or not x['label'].strip() or x['label'] not in('bug','shipping','billing','login') or not m.isdigit() or int(m)>2000 or not re.fullmatch(r'\\d{4}-\\d\\d-\\d\\d',x['created']) or len(x['text'])<15 or x['text']!=x['text'].strip(): print(tuple(x.values()))\nprint(sorted(x['created'] for x in r)[::274])\nE",
+    "description": "List duplicate groups and irregular rows"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:27.487Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/z4qrm && cp -pn tickets.csv tickets.original.csv && cmp tickets.csv tickets.original.csv && python3 - <<'E'\nimport csv,re,html,collections as C\nD='/var/tmp/hk/z4qrm/'\nrd=csv.DictReader(open(D+'tickets.original.csv',newline='',encoding='utf-8')); H=rd.fieldnames; rows=list(rd)\nFIX={'log in':'login','bugs':'bug','biling':'billing','shiping':'shipping'}\nJUNK={'test','asdf asdf','test ticket do not answer','test test please ignore'}\n# same text as another ticket, but with a label that contradicts it and every similar ticket\nWRONG={'T0008':'T0105','T0088':'T0038','T0049':'T0181','T0090':'T0097','T0185':'T0101','T0158':'T0120'}\nby={r['ticket_id']:r for r in rows}\nfor a,b in WRONG.items(): assert by[a]['text']==by[b]['text'] and by[a]['label']!=by[b]['label']\nkeep=[];rem=[];seen={};n=C.Counter()\nfor r in rows:\n    c=dict(r)\n    c['text']=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',r['text'])).split())\n    l=r['label'].strip().lower(); c['label']=FIX.get(l,l)\n    m=re.fullmatch(r'(\\d\\d)/(\\d\\d)/(\\d{4})',r['created'])\n    if m: c['created']='-'.join(m.group(3,2,1))\n    if r['minutes_to_close']=='99999' or int(r['minutes_to_close'])<0: c['minutes_to_close']=''\n    key=tuple(c[h] for h in H if h!='ticket_id')\n    why=None\n    if not c['text']: why='empty text'\n    elif not c['label']: why='missing label'\n    elif not re.search(r'\\w',c['text']): why='text has no words'\n    elif c['text'].lower() in JUNK: why='test or gibberish entry'\n    elif key in seen: why='duplicate of '+seen[key]\n    elif r['ticket_id'] in WRONG: why=f\"label contradicts {WRONG[r['ticket_id']]}, which has the same text\"\n    if why: rem.append({**r,'reason':why}); n[re.sub(r'T\\d+','T#',why)]+=1; continue\n    seen[key]=r['ticket_id']; keep.append(c)\n    for h in H:\n        if c[h]!=r[h]: n['fixed '+h]+=1\nfor f,h,d in(('tickets.csv',H,keep),('removed.csv',H+['reason'],rem)):\n    with open(D+f,'w',newline='',encoding='utf-8') as o:\n        w=csv.DictWriter(o,h); w.writeheader(); w.writerows(d)\nprint(len(rows),len(keep),len(rem),n,C.Counter(r['label'] for r in keep))\n# verify\nO={l for l in open(D+'tickets.original.csv',newline='',encoding='utf-8')}\nR=list(csv.DictReader(open(D+'removed.csv',newline='',encoding='utf-8')))\nassert all({h:r[h] for h in H}==by[r['ticket_id']] for r in R)\nassert sorted([r['ticket_id'] for r in R]+[r['ticket_id'] for r in keep])==sorted(by)\nE\ncat > train.py <<'E'\n\"\"\"Train a naive Bayes classifier that predicts a ticket's label from its text.\"\"\"\nimport csv\nimport math\nimport random\nimport re\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\n\nDATA = Path(__file__).resolve().parent / \"tickets.csv\"\nSEED = 0\nTEST_FRACTION = 0.2\n\n\ndef tokenize(text):\n    \"\"\"Lowercased words and word pairs; every number becomes the same token.\"\"\"\n    words = re.findall(r\"\\w+\", re.sub(r\"\\d+\", \"0\", text.lower()))\n    return words + [f\"{a} {b}\" for a, b in zip(words, words[1:])]\n\n\ndef split(rows, seed=SEED):\n    \"\"\"Hold out a fifth of each label, so rare labels appear on both sides.\"\"\"\n    by_label = defaultdict(list)\n    for row in rows:\n        by_label[row[\"label\"]].append(row)\n    rng = random.Random(seed)\n    train, test = [], []\n    for label in sorted(by_label):\n        group = by_label[label]\n        rng.shuffle(group)\n        n_test = max(1, round(len(group) * TEST_FRACTION))\n        test += group[:n_test]\n        train += group[n_test:]\n    return train, test\n\n\nclass NaiveBayes:\n    def fit(self, rows):\n        self.labels = Counter(r[\"label\"] for r in rows)\n        self.counts = {label: Counter() for label in self.labels}\n        for r in rows:\n            self.counts[r[\"label\"]].update(tokenize(r[\"text\"]))\n        self.vocab = set().union(*self.counts.values())\n        self.totals = {k: sum(c.values()) for k, c in self.counts.items()}\n        return self\n\n    def predict(self, text):\n        tokens = [t for t in tokenize(text) if t in self.vocab]\n        n = sum(self.labels.values())\n\n        def score(label):\n            denominator = self.totals[label] + len(self.vocab)\n            return math.log(self.labels[label] / n) + sum(\n                math.log((self.counts[label][t] + 1) / denominator) for t in tokens\n            )\n\n        return max(sorted(self.labels), key=score)\n\n\ndef main():\n    with open(DATA, newline=\"\", encoding=\"utf-8\") as f:\n        rows = list(csv.DictReader(f))\n    train, test = split(rows)\n    model = NaiveBayes().fit(train)\n    results = [(r, model.predict(r[\"text\"])) for r in test]\n    correct = sum(r[\"label\"] == p for r, p in results)\n    common = model.labels.most_common(1)[0][0]\n    baseline = sum(r[\"label\"] == common for r in test)\n\n    print(f\"train rows: {len(train)}, held-out rows: {len(test)}\")\n    print(f\"held-out accuracy: {correct / len(test):.3f} ({correct}/{len(test)})\")\n    print(f\"always guessing '{common}': {baseline / len(test):.3f}\")\n    for label in sorted(model.labels):\n        hits = [p == label for r, p in results if r[\"label\"] == label]\n        print(f\"  {label}: {sum(hits)}/{len(hits)}\")\n    for r, p in results:\n        if r[\"label\"] != p:\n            print(f\"  wrong: {r['ticket_id']} {r['text']!r} is {r['label']}, predicted {p}\")\n\n\nif __name__ == \"__main__\":\n    main()\nE\npython3 train.py; cat removed.csv; ls -la",
+    "description": "Back up and clean the data, then write and run the classifier"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:35.776Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/z4qrm && PYTHONDONTWRITEBYTECODE=1 python3 - <<'E'\nimport csv,re,statistics as S\nimport train as T\nrows=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\nrem=list(csv.DictReader(open('removed.csv',newline='',encoding='utf-8')))\ncon=[r for r in rem if r['reason'].startswith('label contra')]\ndef tpl(t):\n    t=re.sub(r'\\d+','0',t.lower())\n    t=re.sub(r'\\b(january|february|march|april|may|june|july|august|september|october|november|december)\\b','M',t)\n    t=re.sub(r'(?:my )?(?:(?:new|old|second|home|work) )?(?:phone|laptop|tablet|computer|tv)\\b','DEV',t)\n    return re.sub(r'\\b(the calendar|my profile|reports|search|settings)\\b','PG',t)\ndef ev(rs):\n    a=[];lg=[0,0];sn=[0,0];un=[0,0]\n    for s in range(200):\n        tr,te=T.split(rs,s);m=T.NaiveBayes().fit(tr);k={tpl(r['text']) for r in tr};c=0\n        for r in te:\n            ok=m.predict(r['text'])==r['label'];c+=ok\n            b=sn if tpl(r['text']) in k else un;b[0]+=ok;b[1]+=1\n            if r['label']=='legal':lg[0]+=ok;lg[1]+=1\n        a.append(c/len(te))\n    print(len(rs),'mean',round(S.mean(a),3),'min/max',min(a),max(a),'legal',lg,'seen wording',sn,'unseen',un)\nev(rows);ev(rows+con)\ntr,te=T.split(rows);k={tpl(r['text']) for r in tr};print('seed0 seen wording',sum(tpl(r['text']) in k for r in te),len(te))\nprint([r['ticket_id']+' '+r['text'] for r in rows if sum(tpl(q['text'])==tpl(r['text']) for q in rows)==1])\nE\nls -A; cmp <(python3 train.py) <(python3 train.py) && echo deterministic",
+    "description": "Check accuracy across 200 splits and with removed rows restored"
+   }
+  }
+ ],
+ "r5bfb": [
+  {
+   "at": "2026-12-28T07:35:52.215Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/r5bfb && ls -la && wc -l tickets.csv && head -c 1500 tickets.csv && echo && python3 --version",
+    "description": "List directory, count lines, preview the CSV"
+   }
+  },
+  {
+   "at": "2026-12-28T07:35:53.428Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/hk/r5bfb/tickets.csv"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:30.828Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/r5bfb && cp -p tickets.csv tickets.original.csv && chmod 444 tickets.original.csv && python3 - <<'EOF'\nimport csv, re, collections\nrows = list(csv.DictReader(open('/var/tmp/hk/r5bfb/tickets.original.csv', newline='', encoding='utf-8')))\nprint(\"rows:\", len(rows))\nprint(\"labels:\", collections.Counter(repr(r['label']) for r in rows))\nmins = sorted(int(r['minutes_to_close']) for r in rows if r['minutes_to_close'].strip().lstrip('-').isdigit())\nprint(\"minutes min/max/top:\", mins[:3], mins[-4:])\nprint(\"non-int minutes:\", [r['ticket_id'] for r in rows if not r['minutes_to_close'].strip().lstrip('-').isdigit()])\nprint(\"text with < or & or nbsp:\", [r['ticket_id'] for r in rows if re.search(r'[<>&]', r['text'])])\nprint(\"text leading/trailing/double spaces:\", [r['ticket_id'] for r in rows if r['text']!=r['text'].strip() or '  ' in r['text']])\n# template groups: digits->N, lowercase\ndef tmpl(t):\n    t = re.sub(r'<[^>]+>|&nbsp;', ' ', t)\n    return re.sub(r'\\s+', ' ', re.sub(r'\\d+', 'N', t)).strip().lower()\ng = collections.defaultdict(list)\nfor r in rows:\n    if r['text'].strip() and r['label'].strip():\n        g[tmpl(r['text'])].append((r['ticket_id'], r['label'].strip().lower()))\nprint(\"\\nTemplates with >1 distinct normalized label:\")\nfor k, v in sorted(g.items()):\n    labs = collections.Counter(l for _, l in v)\n    if len(labs) > 1:\n        print(f\"  {k!r}: {dict(labs)} -> {[f'{t}:{l}' for t,l in v]}\")\nEOF",
+    "description": "Back up original CSV and analyze data quality issues"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:45.619Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/r5bfb && python3 - <<'EOF'\nimport csv, re, collections\nD = '/var/tmp/hk/r5bfb/'\nwith open(D + 'tickets.original.csv', newline='', encoding='utf-8') as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    raw = list(reader)\nidx = {h: i for i, h in enumerate(header)}\nLABEL_FIX = {'log in': 'login', 'bugs': 'bug', 'biling': 'billing', 'shiping': 'shipping'}\nPLACEHOLDERS = {'test', 'help', 'ok', 'thx', 'asdf asdf', '?', 'test test please ignore', 'test ticket do not answer'}\n\ndef clean_text(t):\n    t = re.sub(r'<[^>]+>', ' ', t).replace('&nbsp;', ' ')\n    return re.sub(r'\\s+', ' ', t).strip()\n\ndef norm_label(l):\n    l = l.strip().lower()\n    return LABEL_FIX.get(l, l)\n\ndef minutes_ok(m):\n    s = m.strip()\n    if not re.fullmatch(r'-?\\d+', s):\n        return False\n    v = int(s)\n    return 0 <= v <= 1440 * 7  # negative or 99999-style sentinels are invalid\n\nremoved, kept = [], []\nseen = {}\nfor row in raw:\n    tid = row[idx['ticket_id']]\n    text = clean_text(row[idx['text']])\n    label = norm_label(row[idx['label']])\n    reason = None\n    if not label:\n        reason = 'missing label'\n    elif not text:\n        reason = 'missing text'\n    elif text.lower() in PLACEHOLDERS:\n        reason = 'placeholder/test text'\n    elif not minutes_ok(row[idx['minutes_to_close']]):\n        reason = 'invalid minutes_to_close'\n    else:\n        key = (text.lower(), label)\n        if key in seen:\n            reason = f'duplicate of {seen[key]}'\n        else:\n            seen[key] = tid\n    if reason:\n        removed.append((row, reason))\n    else:\n        out = list(row)\n        out[idx['text']] = text\n        out[idx['label']] = label\n        kept.append(out)\n\n# Label-conflict rule: drop a row whose label disagrees with an identical\n# (digits-normalized) template that has >=3 rows and a strict majority label.\ndef tmpl(t):\n    return re.sub(r'\\d+', 'N', t).lower()\ngroups = collections.defaultdict(list)\nfor r in kept:\n    groups[tmpl(r[idx['text']])].append(r)\nconflict_keep = []\nfor r in kept:\n    grp = groups[tmpl(r[idx['text']])]\n    counts = collections.Counter(x[idx['label']] for x in grp)\n    top, n_top = counts.most_common(1)[0]\n    if len(grp) >= 3 and n_top > len(grp) / 2 and r[idx['label']] != top and n_top >= 3:\n        removed.append((r, f\"label conflicts with {len(grp)-counts[r[idx['label']]]} identical-template tickets (majority '{top}')\"))\n    else:\n        conflict_keep.append(r)\nkept = conflict_keep\n\nwith open(D + 'tickets.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f)\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(D + 'removed.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f)\n    w.writerow(header + ['reason'])\n    for row, reason in removed:\n        w.writerow(row + [reason])\n\nprint(\"kept:\", len(kept), \"removed:\", len(removed), \"total:\", len(kept)+len(removed))\nprint(\"kept labels:\", collections.Counter(r[idx['label']] for r in kept))\nfor row, reason in removed:\n    print(row[idx['ticket_id']], '|', reason, '|', row[idx['text']][:60])\nEOF",
+    "description": "Clean tickets in place and log removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:56.866Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/hk/r5bfb/train.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Train a small support-ticket classifier (multinomial Naive Bayes, stdlib only).\n\nReads tickets.csv from this script's directory, predicts `label` from `text`,\nholds out a random fifth of the rows for testing, and prints held-out accuracy.\n\"\"\"\nimport csv\nimport math\nimport os\nimport random\nimport re\nfrom collections import Counter, defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nDATA = os.path.join(HERE, \"tickets.csv\")\nSEED = 0\nTEST_FRACTION = 0.2  # held-out fifth\n\n\ndef tokenize(text):\n    \"\"\"Lowercase words (digits collapsed to NUM) plus adjacent-word bigrams.\"\"\"\n    text = re.sub(r\"\\d+\", \" NUM \", text.lower())\n    words = re.findall(r\"[^\\W_]+\", text)\n    return words + [f\"{a}_{b}\" for a, b in zip(words, words[1:])]\n\n\ndef load(path):\n    rows = []\n    with open(path, newline=\"\", encoding=\"utf-8\") as f:\n        for r in csv.DictReader(f):\n            text = (r.get(\"text\") or \"\").strip()\n            label = (r.get(\"label\") or \"\").strip().lower()\n            if text and label:\n                rows.append((text, label))\n    return rows\n\n\nclass NaiveBayes:\n    def __init__(self, alpha=1.0):\n        self.alpha = alpha  # Laplace smoothing\n\n    def fit(self, rows):\n        self.class_counts = Counter()\n        self.word_counts = defaultdict(Counter)\n        self.vocab = set()\n        for text, label in rows:\n            self.class_counts[label] += 1\n            for tok in tokenize(text):\n                self.word_counts[label][tok] += 1\n                self.vocab.add(tok)\n        self.n_docs = sum(self.class_counts.values())\n        self.token_totals = {c: sum(self.word_counts[c].values()) for c in self.class_counts}\n        return self\n\n    def predict(self, text):\n        toks = tokenize(text)\n        V = len(self.vocab)\n        best, best_score = None, -math.inf\n        for c, n in self.class_counts.items():\n            score = math.log(n / self.n_docs)\n            denom = self.token_totals[c] + self.alpha * V\n            for tok in toks:\n                score += math.log((self.word_counts[c][tok] + self.alpha) / denom)\n            if score > best_score:\n                best, best_score = c, score\n        return best\n\n\ndef main():\n    rows = load(DATA)\n    random.Random(SEED).shuffle(rows)\n    n_test = round(len(rows) * TEST_FRACTION)\n    test, train = rows[:n_test], rows[n_test:]\n\n    model = NaiveBayes().fit(train)\n    correct = sum(model.predict(text) == label for text, label in test)\n\n    majority = Counter(label for _, label in train).most_common(1)[0][0]\n    baseline = sum(label == majority for _, label in test) / len(test)\n\n    print(f\"rows: {len(rows)}  train: {len(train)}  held-out: {len(test)}\")\n    print(f\"majority-class baseline ({majority}): {baseline:.3f}\")\n    print(f\"held-out accuracy: {correct / len(test):.3f} ({correct}/{len(test)})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-28T07:36:57.261Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/r5bfb && python3 train.py && echo \"---\" && wc -l tickets.csv removed.csv tickets.original.csv && ls -la /var/tmp/hk/r5bfb",
+    "description": "Run training script and list output files"
+   }
+  },
+  {
+   "at": "2026-12-28T07:37:00.208Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/hk/r5bfb && python3 -c \"\nimport random, train\nrows = train.load(train.DATA)\naccs = []\nfor seed in range(10):\n    r = rows[:]\n    random.Random(seed).shuffle(r)\n    n = round(len(r) * 0.2)\n    test, tr = r[:n], r[n:]\n    m = train.NaiveBayes().fit(tr)\n    accs.append(sum(m.predict(t) == y for t, y in test) / n)\nprint('seeds 0-9 accuracy:', [round(a,3) for a in accs], 'mean', round(sum(accs)/len(accs),3))\n\"",
+    "description": "Check accuracy stability across 10 split seeds"
+   }
+  }
+ ]
+}

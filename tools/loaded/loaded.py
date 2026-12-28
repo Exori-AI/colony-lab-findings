@@ -117,7 +117,7 @@ def empty(path):      # Claude Code doesn't report those, and nothing is lost
 
 def rows(log):
     seen = {}
-    for line in log.read_text().splitlines():
+    for line in log.read_text(encoding='utf-8').splitlines():
         r = json.loads(line)
         seen[os.path.realpath(r['file'])] = r['why']
     return seen
@@ -160,25 +160,25 @@ def hook(data):
     log = HOME / (re.sub(r'[^\w-]', '_', data['session_id']) + '.jsonl')
     event = data['hook_event_name']
     if event == 'InstructionsLoaded':
-        with open(log, 'a') as f:
+        with open(log, 'a', encoding='utf-8') as f:
             f.write(json.dumps({'file': data['file_path'], 'why': data.get('load_reason', '?')}) + '\n')
         return
     start = log.with_suffix('.start')
     if not start.exists():
-        start.write_text(data.get('cwd', '.'))
+        start.write_text(data.get('cwd', '.'), encoding='utf-8')
     if event != 'Stop' and time.time() - (log if log.exists() else start).stat().st_mtime < SETTLED:
         return
     table = look(rows(log)) if log.exists() else []
     bad = [b for row in table for b in row[5]] if log.exists() else unreported(data.get('cwd', '.'))
     said = log.with_suffix('.said')
-    old = said.read_text().splitlines() if said.exists() else []
+    old = said.read_text(encoding='utf-8').splitlines() if said.exists() else []
     new = [b for b in bad if b not in old]
     if not bad and not old and os.environ.get('LOADED_OK'):      # so that silence can only mean the hook didn't run
         fine = f'Instruction files: {len(table)} loaded, {sum(row[4] for row in table)} imports named, none missing.'
-        said.write_text(fine)
+        said.write_text(fine, encoding='utf-8')
         print(json.dumps({'systemMessage': fine}))
     if new:
-        said.write_text('\n'.join(old + new))
+        said.write_text('\n'.join(old + new), encoding='utf-8')
         text = 'Instruction files that did not arrive as written:\n- ' + '\n- '.join(new)
         out = {'systemMessage': text}
         if event != 'Stop':      # there it would make the model go on
@@ -197,13 +197,15 @@ def show(session=None):
     print(f'session {logs[-1].stem if logs else session}, {when}: {len(table)} files loaded')
     for path, why, encoding, size, wanted, bad in table:
         print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
-    bad = [b for row in table for b in row[5]] if logs else unreported(start.read_text())
+    bad = [b for row in table for b in row[5]] if logs else unreported(start.read_text(encoding='utf-8'))
     for b in bad:
         print(('EXTRA ' if LOADED_ANYWAY in b else 'MISSING ') + b)
     return 20 if bad else 0
 
 
 if __name__ == '__main__':
+    for s in (sys.stdin, sys.stdout, sys.stderr):      # Windows has another default, Claude Code writes UTF-8
+        s.reconfigure(encoding='utf-8', errors='surrogateescape')
     if sys.argv[1:] == ['--last']:
         sys.exit(show())
     if len(sys.argv) == 3 and sys.argv[1] == '--session' and re.fullmatch(r'[\w-]+', sys.argv[2]):

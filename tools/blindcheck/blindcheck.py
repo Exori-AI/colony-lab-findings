@@ -30,7 +30,7 @@ def read(path):
     """One sub-agent: ([(where it came from, text)], facts, [what I couldn't read])"""
     came, unread, calls, fact = [], [], {}, {"files": [], "opened": [], "git": False, "skills": 0, "started": False, "answered": False}
     first = True
-    for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+    for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
         if not line.strip(): continue
         try: d = json.loads(line)
         except ValueError: unread.append(f"line {n} of its transcript"); continue
@@ -103,7 +103,7 @@ def main():
         print("CAN'T SAY: it started no sub-agent, or kept no record of one"); return 22
     hit, blur = False, False
     for f in agents:
-        try: meta = json.loads(f.with_name(f.stem + ".meta.json").read_text())
+        try: meta = json.loads(f.with_name(f.stem + ".meta.json").read_text(encoding="utf-8"))
         except (OSError, ValueError): meta = {}
         came, fact, unread = read(f)
         print(f"\n{meta.get('agentType', 'unknown kind')}: {meta.get('description') or f.stem}")
@@ -125,4 +125,5 @@ def main():
 
 
 if __name__ == "__main__":
+    for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="surrogateescape")      # Windows has another default
     sys.exit(main())

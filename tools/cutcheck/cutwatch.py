@@ -467,4 +467,6 @@ def main(argv):
     return 0
 
 if __name__ == '__main__':
+    for s in (sys.stdin, sys.stdout, sys.stderr):      # Windows has another default, Claude Code writes UTF-8
+        s.reconfigure(encoding='utf-8', errors='surrogateescape')
     sys.exit(main(sys.argv[1:]))

@@ -1,4 +1,4 @@
-"""python3 test_utf8.py: do cutwatch, loaded and blindcheck work with names and words outside English? Claude Code writes UTF-8, but Python on Windows reads and prints in another encoding unless told. Exit 0 if all five are right."""
+"""python3 test_utf8.py: do cutwatch, loaded and blindcheck work with names and words outside English? Claude Code writes UTF-8, but Python on Windows reads and prints in another encoding unless told. Exit 0 if all are right."""
 import json, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'José 東京'
@@ -33,6 +33,12 @@ def blindcheck(d):
             f.write(json.dumps(x, ensure_ascii=False) + '\n')
     return run('blindcheck/blindcheck.py', '--session', 's1', '--word', 'café', cwd=d, CLAUDE_CONFIG_DIR=d)
 
+def line_separator(d):      # U+2028 is a line break to Python's splitlines, but not to Claude Code
+    s = os.path.join(d, 'projects', 'x', 's1', 'subagents')
+    with open(os.path.join(s, 'agent-1.jsonl'), 'a', encoding='utf-8') as f:
+        f.write(json.dumps({'type': 'user', 'message': {'content': 'one\u2028two'}}, ensure_ascii=False) + '\n')
+    return run('blindcheck/blindcheck.py', '--session', 's1', '--word', 'three', cwd=d, CLAUDE_CONFIG_DIR=d)
+
 def show(name, ok, got):
     print('right' if ok else 'WRONG', name); ok or print('     ', ascii(got)[:500]); return bool(ok)
 
@@ -45,5 +51,7 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, tem
               show('loaded prints it afterwards', code == 20 and NAME in out, (code, out))]
     code, out = blindcheck(c)
     right += [show('blindcheck finds an accented word', code == 20 and 'REACHED  "café"' in out and NAME in out, (code, out))]
+    code, out = line_separator(c)
+    right += [show('blindcheck reads a line with U+2028 in it', code == 0, (code, out))]
 print(f'{sum(right)} of {len(right)} right')
 sys.exit(not all(right))

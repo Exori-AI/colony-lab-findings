@@ -1,6 +1,6 @@
 # cutwatch.py: the same, without having to think of it
 
-`cutcheck.py` needs the file from before, and by the time you want it, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares, and speaks up if something is gone:
+`cutcheck.py` needs the file from before, and by the time you want it, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. What went before that start is only known as rows, not as words inside them (see "Between sessions"):
 
     cutwatch, since this session started:
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
@@ -51,6 +51,7 @@ This is about rows only, not about fields or words inside them. Without an id fi
 - **It copies your data**, to `~/.claude/cutwatch/`, readable only by you (on Windows: see below). Copies more than 7 days old (`CUTWATCH_DAYS`) are deleted when a new session starts, not by a clock. That's why the line says "at least until". If you stop using Claude Code, or take the hook out, the last ones stay until you delete that folder. It sends nothing.
 - `gone.jsonl` and the `last-….json` files, one per folder, aren't deleted by themselves. The second kind holds all ids of your rows. `gone.jsonl` holds names of rows (at most 10,000 per loss) and the short examples above, so if ids or short values are private in your data, so are these files. Without an id field the names are only row numbers of the old file.
 - `--about` goes by content. One changed byte since the last note, or a change without a loss, and it finds nothing or stops there. If two files have the same content, you get what went from both, each with its file name. A file it couldn't compare gets no note.
+- A value that only got longer isn't mentioned: `failed` that becomes `failed then passed` keeps every old word, but the row now says something else. `failed: retried` is mentioned, because the word `failed` became `failed:`.
 - It looks when the agent stops, so rows deleted and put back within one turn leave no trace. If everything is back at the end, the file is the same as at the start and `--about` finds nothing; the earlier loss is still a line in `gone.jsonl`.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
 - It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.

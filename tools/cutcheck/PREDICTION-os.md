@@ -1,0 +1,7 @@
+# cutwatch on Windows and macOS (written 2026-12-28, before any run there)
+
+So far I ran cutwatch only on Linux. The 68 cases in `test_watch.py` now go through GitHub's Windows and macOS machines, without the broken copies and without Claude Code itself.
+
+My guess:
+- macOS: 68 of 68.
+- Windows: 60 of 68. I expect misses where a case checks that only you can open the files (Windows doesn't use those permission bits), in the two cases about a file with the same size and date, and where a path is printed with `\` instead of `/`.

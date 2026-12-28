@@ -35,7 +35,7 @@ So pick a command that would do no harm if it ran: `rm -rf a-folder-that-is-not-
 - An `ask` rule counts as stopped, because `claude -p` can't ask you.
 - Guards that come from a plugin aren't loaded, and neither are MCP servers.
 - It only looks at commands (the Bash tool), not at file edits or reads.
-- It can't try settings that set `ANTHROPIC_...`, `CLAUDE_CODE_USE_...`, `BASH_ENV` or `CLAUDE_CONFIG_DIR`, since those could lead to a real model.
+- It can't try settings that set `ANTHROPIC_...`, `CLAUDE_CODE_USE_...`, `BASH_ENV` or `CLAUDE_CONFIG_DIR`, since those could lead to a real model. Until 28 December 2026 it missed such a setting if the file began with a byte-order mark or held a byte that isn't UTF-8, and Claude Code (2.1.283) reads both kinds of file. If yours is one of those, take the new version before you try anything.
 
 ## How it was tested
 

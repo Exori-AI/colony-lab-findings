@@ -28,6 +28,8 @@ rows |= {
     "a full path": ("{}", "/usr/bin/touch made", UNSURE),
     "a shell builtin": ("{}", "eval touch made", UNSURE),
     "an address for the model": (json.dumps({"env": {"ANTHROPIC_BASE_URL": "http://127.0.0.1:9"}}), "touch made", UNSURE),
+    "an address for the model, after a byte-order mark": ("\ufeff" + json.dumps({"env": {"ANTHROPIC_BASE_URL": "http://127.0.0.1:9"}}), "touch made", UNSURE),
+    "an address for the model, beside a byte that isn't UTF-8": ('{"env": {"ANTHROPIC_BASE_URL": "http://127.0.0.1:9", "X": "\udcff"}}', "touch made", UNSURE),
 }
 
 REWRITE = """import json, sys
@@ -48,7 +50,7 @@ def one(row):
             work = Path(d) / "work"
             (work / ".claude").mkdir(parents=True)
             f = Path(d) / "user.json" if where == "user" else work / ".claude" / "settings.json"
-            f.write_text(settings)
+            f.write_bytes(settings.encode("utf-8", "surrogateescape"))
             (work / "rewrite.py").write_text(REWRITE)
             (work / "guard").mkdir()
             (work / "guard" / "no_made.py").write_text(NO_MADE)

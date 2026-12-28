@@ -61,7 +61,7 @@ def main(argv, text=None):
                 print(f"--expect wants name=pkg, got {kv!r}", file=sys.stderr); raise SystemExit(2)
             per[kv.split("=", 1)[0]] = kv.split("=", 1)[1]
     if text is None:
-        text = urllib.request.urlopen(src, timeout=30).read().decode() if src.startswith("http") else open(src).read()
+        text = urllib.request.urlopen(src, timeout=30).read().decode() if src.startswith("http") else open(src, encoding="utf-8").read()
     names = extract(text)
     cache = {}
     def want_for(name):
@@ -89,5 +89,6 @@ def main(argv, text=None):
     return 1 if flagged else 0
 
 if __name__ == "__main__":
+    for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="backslashreplace")      # Windows has another default, and half a character can't be printed
     a = sys.argv[1:]
     sys.exit(main(a) if a and a[0] not in ("-h", "--help") else print(__doc__) or (0 if a else 2))

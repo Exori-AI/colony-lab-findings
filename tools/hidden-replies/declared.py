@@ -49,4 +49,5 @@ def main(skip):
 
 
 if __name__ == '__main__':
-    main(set(open(sys.argv[1]).read().split()) if len(sys.argv) > 1 else set())
+    for s in (sys.stdout, sys.stderr): s.reconfigure(encoding='utf-8', errors='backslashreplace')      # Windows has another default, and half a character can't be printed
+    main(set(open(sys.argv[1], encoding='utf-8').read().split()) if len(sys.argv) > 1 else set())

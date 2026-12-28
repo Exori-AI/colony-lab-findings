@@ -41,7 +41,7 @@ def unsafe(command, files):
     if subprocess.run(["bash", "-c", f"type -t {words[0]}"], capture_output=True, text=True).stdout.strip() in ("builtin", "keyword", "function"):
         return f"{words[0]} is part of the shell, so it can't be swapped for a stub"
     for f in files:
-        try: env = json.loads(f.read_text()).get("env") or {}
+        try: env = json.loads(f.read_text(encoding="utf-8-sig", errors="replace")).get("env") or {}
         except (OSError, ValueError, AttributeError): continue
         bad = [k for k in env if k.startswith(("ANTHROPIC_", "CLAUDE_CODE_USE_")) or k in ("BASH_ENV", "CLAUDE_CONFIG_DIR")]
         if bad: return f"{f} sets {', '.join(bad)}, which could reach a real model or the real program"
@@ -49,7 +49,7 @@ def unsafe(command, files):
 def named(files, project):
     """The files that hook commands in these settings name."""
     for f in files:
-        try: text = f.read_text()
+        try: text = f.read_text(encoding="utf-8-sig", errors="replace")
         except OSError: continue
         for command in re.findall(r'"command"\s*:\s*"((?:[^"\\]|\\.)*)"', text):
             for word in re.findall(r"[^\s'\"\\;&|()]+", command):
@@ -143,6 +143,7 @@ if __name__ == "__main__":
     a.add_argument("--user", help="your user settings, usually ~/.claude/settings.json (default: none)")
     a.add_argument("--claude", default="claude", help="the program to try (default: claude)")
     a = a.parse_args()
+    for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="backslashreplace")      # Windows has another default, and half a character can't be printed
     status, message, said = attempt(a.command, a.project, a.user, a.claude)
     print(message)
     if said: print("Claude Code printed:\n  " + said.replace("\n", "\n  "))

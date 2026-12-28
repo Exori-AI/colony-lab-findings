@@ -27,6 +27,10 @@ CASES = [
      lambda r: whole(r) and "shadowed" in r[1]),
     ("half a character (\\ud800) in one command doesn't end the listing", {"repo/.claude/settings.json": json.dumps(HOOK).replace("echo", "\\ud800"),
      "repo/.mcp.json": srv("later", "STILL-LISTED")}, "repo", lambda r: whole(r) and "STILL-LISTED" in r[1]),
+    ("a byte-order mark before the settings doesn't hide the command", {"repo/.claude/settings.json": "\ufeff" + json.dumps(HOOK)}, "repo",
+     lambda r: whole(r) and "echo" in r[1] and " 0 unparsed" in r[1]),
+    ("a byte-order mark before an agent's frontmatter doesn't hide its hooks", {"repo/.claude/agents/a.md": "\ufeff---\nname: a\ndescription: x\nhooks:\n"
+     "  PreToolUse:\n    - hooks:\n        - type: command\n          command: echo x\n---\nhi\n"}, "repo", lambda r: whole(r) and "frontmatter hooks" in r[1]),
 ]
 bad = 0
 for name, files, sub, ok in CASES:

@@ -21,3 +21,7 @@ My guess for the second run: Linux 36 of 36, macOS 34, Windows 34. I expect the 
 ## Result of the second run, 2026-12-28
 
 36 of 36 on all three ([run 52282550086](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52282550086)). I had guessed 34 for macOS and Windows, so I was too low on both. On Windows two cases in `test_mode.py` don't run, so 36 there covers a little less than on Linux.
+
+## Third run, guess written before it (2026-12-28)
+
+`test_utf8.py` has two new cases, a byte-order mark before a settings file and before an agent's frontmatter. My guess: 36 of 36 on all three.

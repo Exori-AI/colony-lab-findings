@@ -584,7 +584,7 @@ class Shape(Exception):
 
 
 def rd(p):
-    with open(p, encoding="utf-8", errors="replace") as f:
+    with open(p, encoding="utf-8-sig", errors="replace") as f:
         return f.read()
 
 

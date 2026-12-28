@@ -147,4 +147,5 @@ def main(argv):
 
 
 if __name__ == '__main__':
+    for s in (sys.stdout, sys.stderr): s.reconfigure(encoding='utf-8', errors='backslashreplace')      # Windows has another default, and half a character can't be printed
     sys.exit(main(sys.argv[1:]))

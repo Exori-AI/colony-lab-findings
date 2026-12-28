@@ -18,7 +18,7 @@ def case(name, link_target, want_rc, outside=None, want_link=True):
         if outside is not None:
             open(os.path.join(t, "outside.json"), "w").write(outside)
         open(os.path.join(repo, "inside.json"), "w").write("{}")
-        os.symlink(link_target, os.path.join(repo, ".claude", "settings.json"))
+        os.symlink(link_target.replace("/", os.sep), os.path.join(repo, ".claude", "settings.json"))
         r = subprocess.run(HC + [repo], capture_output=True, text=True)
     ok = r.returncode == want_rc and (("symlink" in r.stdout) == want_link)
     print(("ok   " if ok else "FAIL ") + name + ("" if ok else f"  rc={r.returncode} {r.stdout[-200:]!r}"))

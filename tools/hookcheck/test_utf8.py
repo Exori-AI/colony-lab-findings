@@ -12,7 +12,7 @@ def scan(files, sub="repo"):
     with tempfile.TemporaryDirectory() as d:
         for rel, body in files.items():
             p = os.path.join(d, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
-            with open(p, "w", encoding="utf-8") as f: f.write(json.dumps(body, ensure_ascii=False))
+            with open(p, "w", encoding="utf-8") as f: f.write(body if isinstance(body, str) else json.dumps(body, ensure_ascii=False))
         os.makedirs(os.path.join(d, sub), exist_ok=True)
         r = subprocess.run([sys.executable, HC, os.path.join(d, sub)], capture_output=True)
         return r.returncode, r.stdout.decode("utf-8", "replace"), r.stderr.decode("utf-8", "replace")[-300:]
@@ -25,6 +25,8 @@ CASES = [
     ("a repo folder outside English is scanned", {f"{NAME}/.claude/settings.json": HOOK}, NAME, lambda r: whole(r) and r[1].count(NAME) >= 2),
     ("a server one folder up with the same name outside English is marked shadowed", {".mcp.json": srv(NAME, "UP"), "repo/.mcp.json": srv(NAME, "OWN")}, "repo",
      lambda r: whole(r) and "shadowed" in r[1]),
+    ("half a character (\\ud800) in one command doesn't end the listing", {"repo/.claude/settings.json": json.dumps(HOOK).replace("echo", "\\ud800"),
+     "repo/.mcp.json": srv("later", "STILL-LISTED")}, "repo", lambda r: whole(r) and "STILL-LISTED" in r[1]),
 ]
 bad = 0
 for name, files, sub, ok in CASES:

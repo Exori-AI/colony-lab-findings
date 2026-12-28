@@ -8,7 +8,7 @@ import os, re, shutil, subprocess, sys, tempfile
 here = os.path.dirname(os.path.abspath(__file__))
 hc = os.path.join(here, "hookcheck.py")
 run = lambda d: subprocess.run([sys.executable, hc, d], capture_output=True, text=True).stdout
-ENV = ["-c", "user.name=t", "-c", "user.email=t@t"]
+ENV = ["-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false"]
 git = lambda d, *a: subprocess.run(["git", "-C", d, *ENV, *a], capture_output=True, text=True, check=True).stdout
 
 
@@ -23,7 +23,7 @@ def repo(d, fmt=None):
     files = {"a.txt": "a\n", "b.txt": "b\n", ".claude/settings.json": "{}\n",
              ".claude/agents/one.md": "1\n", ".claude/agents/onetwo.md": "12\n"}
     for k, v in files.items():
-        with open(os.path.join(d, k), "w") as f:
+        with open(os.path.join(d, k), "w", newline="\n") as f:
             f.write(v)
     os.symlink("a.txt", os.path.join(d, "link"))
     git(d, "add", ".")
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as t:
     os.remove(os.path.join(d, "link")); os.symlink("a.txt", os.path.join(d, "link"))
     out = run(d); case("symlink restored: 0 differ", "0 differ" in out, out)
 
-    with open(os.path.join(d, ".claude", "settings.local.json"), "w") as f:
+    with open(os.path.join(d, ".claude", "settings.local.json"), "w", newline="\n") as f:
         f.write("{}\n")
     out = run(d); case("untracked settings.local.json listed, no 'holds' line",
                        "not in the index (no commit has them): 1 config file(s): .claude/settings.local.json" in out
@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as t:
     git(d, "reset", "-q", "--hard")
 
     git(d, "update-index", "--assume-unchanged", ".claude/settings.json")
-    with open(os.path.join(d, ".claude", "settings.json"), "w") as f:
+    with open(os.path.join(d, ".claude", "settings.json"), "w", newline="\n") as f:
         f.write('{"hooks":{}}\n')
     hidden = git(d, "status", "--porcelain") == ""
     out = run(d); case("assume-unchanged edit: git status is silent, hookcheck lists it",
@@ -91,7 +91,7 @@ with tempfile.TemporaryDirectory() as t:
                        "1 differ: .claude/agents/onetwo.md" in out, out)
     git(d, "checkout", "--", ".claude/agents/onetwo.md"); git(d, "update-index", "--index-version", "2")
 
-    with open(os.path.join(d, "new.txt"), "w") as f:
+    with open(os.path.join(d, "new.txt"), "w", newline="\n") as f:
         f.write("n\n")
     git(d, "add", "-N", "new.txt")  # intent-to-add: v3 extended flag, no blob
     out = run(d); case("intent-to-add (v3 extended flags): parsed, entry skipped", "0 differ" in out, out)
@@ -119,7 +119,7 @@ with tempfile.TemporaryDirectory() as t:
     agents = os.path.join(d, ".claude", "agents")
     for k in ("a", "b"):
         for i in range(60):
-            with open(os.path.join(agents, f"agent-{i}.md"), "w") as f:
+            with open(os.path.join(agents, f"agent-{i}.md"), "w", newline="\n") as f:
                 f.write(f"{i} {k}\n")
         git(d, "add", "."); git(d, "commit", "-qm", k)
     for i in range(50, 60):
@@ -189,7 +189,7 @@ with tempfile.TemporaryDirectory() as t:
 
     d = os.path.join(t, "skipwt"); git(t, "clone", "-q", src, d)
     git(d, "update-index", "--skip-worktree", ".claude/settings.json")
-    with open(os.path.join(d, ".claude", "settings.json"), "w") as f:
+    with open(os.path.join(d, ".claude", "settings.json"), "w", newline="\n") as f:
         f.write('{"hooks":{}}\n')
     hidden = git(d, "status", "--porcelain") == ""
     out = run(d); case("skip-worktree edit: git status is silent, hookcheck lists it",
@@ -212,7 +212,7 @@ with tempfile.TemporaryDirectory() as t:
     real = b"weights " * 1000
     ptr = b"version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %d\n" % (
         hashlib.sha256(real).hexdigest().encode(), len(real))
-    with open(os.path.join(d, ".gitattributes"), "w") as f:
+    with open(os.path.join(d, ".gitattributes"), "w", newline="\n") as f:
         f.write("*.bin filter=lfs diff=lfs merge=lfs -text\n")
     with open(os.path.join(d, "model.bin"), "wb") as f:
         f.write(ptr)
@@ -226,15 +226,19 @@ with tempfile.TemporaryDirectory() as t:
     out = run(d); case("LFS file, same size, one byte changed: listed", "1 differ: model.bin" in out, out)
 
     d = os.path.join(t, "eol"); os.mkdir(d); repo(d)
-    with open(os.path.join(d, ".gitattributes"), "w") as f:
+    with open(os.path.join(d, ".gitattributes"), "w", newline="\n") as f:
         f.write("*.bat text eol=crlf\n")
-    with open(os.path.join(d, "run.bat"), "w") as f:
+    with open(os.path.join(d, "run.bat"), "w", newline="\n") as f:
         f.write("@echo off\necho hi\n")
     git(d, "add", "."); git(d, "commit", "-qm", "eol")
     d2 = os.path.join(t, "eolclone"); git(t, "clone", "-q", d, d2)
     clean = git(d2, "status", "--porcelain") == ""
     out = run(d2); case("eol=crlf checkout: git status clean, not an edit, counted apart",
                         clean and "0 differ, 1 match once CRLF line ends are read as LF" in out, out)
+    d3 = os.path.join(t, "autocrlf")  # Git for Windows' default
+    subprocess.run(["git", "clone", "-q", "-c", "core.autocrlf=true", d, d3], check=True)
+    out3 = run(d3); case("autocrlf=true checkout, subfolders too: 0 differ, counted apart",
+                         "0 differ, 7 match once CRLF line ends are read as LF" in out3, out3)
     case("eol=crlf checkout: verdict line says the bytes differ (verax c18)",
          "once CRLF is read as LF (1 file(s) differ byte-wise)" in out, out)
     with open(os.path.join(d2, "run.bat"), "ab") as f:
@@ -293,9 +297,9 @@ with tempfile.TemporaryDirectory() as t:
         f.write(b"module.exports = {}\n")
     rc, out = kscan(d); case("a small .github/setup.js: not named", ".github/setup.js  (disk)" not in out, out)
     os.makedirs(os.path.join(d, ".github", "workflows"))
-    with open(os.path.join(d, ".github", "workflows", "ci.yml"), "w") as f:
+    with open(os.path.join(d, ".github", "workflows", "ci.yml"), "w", newline="\n") as f:
         f.write("jobs:\n  b:\n    steps:\n      - uses: actions/checkout@v4\n")
-    with open(os.path.join(d, "README.md"), "w") as f:
+    with open(os.path.join(d, "README.md"), "w", newline="\n") as f:
         f.write("# demo\n<!-- a normal comment -->\n")
     rc, out = kscan(d); case("ordinary workflow and README comment: not named",
                              "ci.yml" not in out and "README.md  (disk)" not in out, out)
@@ -339,7 +343,7 @@ with tempfile.TemporaryDirectory() as t:
                               "(shallow clone: older history not here)" in out and "(history" not in out, out)
 
     d = os.path.join(t, "nocommit"); os.mkdir(d); git(d, "init", "-q")
-    with open(os.path.join(d, "a.txt"), "w") as f:
+    with open(os.path.join(d, "a.txt"), "w", newline="\n") as f:
         f.write("a\n")
     git(d, "add", "a.txt")
     out = run(d); case("no commits yet: index vs HEAD not checked", "index vs HEAD: no readable HEAD" in out, out)

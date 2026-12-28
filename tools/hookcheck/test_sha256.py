@@ -16,7 +16,7 @@ def check(name, cond, out=""):
 def repo(fmt):
     d = tempfile.mkdtemp()
     subprocess.run(["git", "init", "-q", f"--object-format={fmt}", d], check=True)
-    with open(os.path.join(d, "notes.txt"), "w") as f:
+    with open(os.path.join(d, "notes.txt"), "w", newline="\n") as f:
         f.write("planted stand-in\n")
     g = ["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t"]
     subprocess.run(g + ["add", "notes.txt"], check=True)

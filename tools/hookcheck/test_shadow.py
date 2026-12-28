@@ -25,7 +25,7 @@ for up_name, shadowed in (("probe", True), ("other", False)):
         open(os.path.join(d, ".mcp.json"), "w").write(json.dumps(srv(up_name, "PARENT-PLANT")))
         open(os.path.join(repo, ".mcp.json"), "w").write(json.dumps(srv("probe", "REPO-OWN")))
         r = subprocess.run(HC + [repo], capture_output=True, text=True)
-        l = line(r.stdout, os.path.join(d, ".mcp.json"))
+        l = line(r.stdout, os.path.join(os.path.realpath(d), ".mcp.json"))
         check(f"ancestor '{up_name}' vs repo 'probe': rc 1, ancestor shown, "
               + ("says shadowed" if shadowed else "not marked shadowed"),
               r.returncode == 1 and "PARENT-PLANT" in r.stdout and l != ""

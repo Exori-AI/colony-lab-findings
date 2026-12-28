@@ -413,7 +413,7 @@ def tree_state(root):
         kind = mode >> 12
         if kind == 0o16:  # submodule
             continue
-        if os.path.realpath(os.path.dirname(p)) != os.path.join(real, os.path.dirname(rel)).rstrip(os.sep):
+        if os.path.realpath(os.path.dirname(p)) != os.path.join(real, os.path.dirname(rel).replace("/", os.sep)).rstrip(os.sep):
             differ.append(rel + " (path goes through a link)"); continue
         got = None
         try:
@@ -586,6 +586,18 @@ class Shape(Exception):
 def rd(p):
     with open(p, encoding="utf-8", errors="replace") as f:
         return f.read()
+
+
+def relp(p, root):
+    """p relative to root with "/" on every system, as the known places are written."""
+    return os.path.relpath(p, root).replace(os.sep, "/")
+
+
+def under(top, real):
+    try:
+        return os.path.commonpath([top, real]) == top
+    except ValueError:  # Windows: another drive
+        return False
 
 
 def jsonc(txt):
@@ -802,7 +814,7 @@ def servers(rel, s, key, note="", shadow=()):
 
 def own_names(root):
     try:
-        d = json.load(open(os.path.join(root, ".mcp.json")))
+        d = json.loads(rd(os.path.join(root, ".mcp.json")))
         return set(d.get("mcpServers") or {}) if isinstance(d, dict) and isinstance(d.get("mcpServers"), dict) else set()
     except Exception:
         return set()
@@ -832,16 +844,16 @@ def cursor(root):
             p = os.path.join(dp, fn)
             head = rd(p)[:2000]
             if re.search(r"^alwaysApply:\s*true\s*$", head, re.M):
-                ctx(os.path.relpath(p, root), "alwaysApply: true", "rule text goes into every agent prompt; read it")
+                ctx(relp(p, root), "alwaysApply: true", "rule text goes into every agent prompt; read it")
             elif fn.endswith(".mdc") and not re.search(r"^(description|globs):\s*\S", head, re.M):
                 continue  # alwaysApply false, no description, no globs: only loads when @-mentioned
             elif fn.endswith(".mdc"):
-                ctx(os.path.relpath(p, root), "rule", "added to the prompt when the agent judges it relevant, a file "
+                ctx(relp(p, root), "rule", "added to the prompt when the agent judges it relevant, a file "
                     "matches its globs, or it is @-mentioned; read it")
     for dp, dns, fns in os.walk(os.path.join(root, ".claude", "output-styles")):
         dns.sort()
         for fn in sorted(f for f in fns if f.endswith(".md")):
-            ctx(os.path.relpath(os.path.join(dp, fn), root), "output style",
+            ctx(relp(os.path.join(dp, fn), root), "output style",
                 "system-prompt text when selected (outputStyle setting or /config); read it")
     for rel in (".cursorrules", ".github/copilot-instructions.md", ".claude/CLAUDE.md"):
         if os.path.isfile(os.path.join(root, rel)):
@@ -849,13 +861,13 @@ def cursor(root):
     # CLAUDE.md / AGENTS.md in subfolders load on demand; .claude/rules, .grok/rules, .github/instructions are rule folders
     for dp, dns, fns in os.walk(root):
         dns[:] = sorted(x for x in dns if x not in SKIP_DIRS)
-        reld = os.path.relpath(dp, root)
-        in_rules = any(reld == r or reld.startswith(r + os.sep) for r in (".claude/rules", ".grok/rules"))
+        reld = relp(dp, root)  # with os.sep here, all three rule folders were missed on Windows (exit 0, 2026-12-28)
+        in_rules = any(reld == r or reld.startswith(r + "/") for r in (".claude/rules", ".grok/rules"))
         for fn in sorted(fns):
-            gh = (reld == ".github/instructions" or reld.startswith(".github/instructions" + os.sep)) \
+            gh = (reld == ".github/instructions" or reld.startswith(".github/instructions/")) \
                 and fn.endswith(".instructions.md")  # Copilot path-specific instructions
             if fn in INSTRUCTION_NAMES or (in_rules and fn.endswith(".md")) or gh:
-                rel = os.path.normpath(os.path.join(reld, fn))
+                rel = rjoin(reld, fn)
                 where = "rule" if in_rules or gh else "instructions file"
                 ctx(rel, where, "loaded into agent context by some tools (subfolder files on demand); read it")
 
@@ -871,8 +883,8 @@ def links(root):
             if not os.path.islink(p):
                 continue
             real = os.path.realpath(p)
-            if not os.path.exists(p) or os.path.commonpath([top, real]) != top:
-                PARSE_ERR.append((os.path.relpath(p, root), f"symlink to {os.readlink(p)} "
+            if not os.path.exists(p) or not under(top, real):
+                PARSE_ERR.append((relp(p, root), f"symlink to {os.readlink(p)} "
                                   f"({'dangling' if not os.path.exists(p) else 'outside the repo'}); read it by hand"))
 
 
@@ -888,7 +900,7 @@ def claude_md(root):
                 if not fn.endswith(".md"):
                     continue
                 p = os.path.join(dp, fn)
-                rel, txt = os.path.relpath(p, root), rd(p)
+                rel, txt = relp(p, root), rd(p)
                 m = re.match(r"---\r?\n(.*?)\r?\n---", txt, re.S)
                 for k in re.findall(r"^(hooks|mcpServers):", m.group(1), re.M) if m else []:
                     hit(rel, f"frontmatter {k}", "runs when this agent/skill is used (after folder trust)")
@@ -1227,7 +1239,7 @@ def in_repo(root, v):
         return False  # home, env var, or a bare name looked up on PATH
     top = os.path.realpath(root)
     real = os.path.realpath(v if os.path.isabs(v) else os.path.join(top, v))
-    return os.path.commonpath([top, real]) == top
+    return under(top, real)
 
 
 def b_vscode_python(root):
@@ -1808,7 +1820,7 @@ def b_devbox(root):
 def inside(root, p):
     """p's real path (symlinks resolved) is in the repo, as in_repo() and links() check."""
     top = os.path.realpath(root)
-    return os.path.commonpath([top, os.path.realpath(p)]) == top
+    return under(top, os.path.realpath(p))
 
 
 def devbox_includes(root, rel, c, top, seen):
@@ -2143,7 +2155,7 @@ def diff_baseline(base, root):
             out.append(f"REMOVED  {rel}  (the whole file: in the baseline, not in the repo)")
             continue
         try:
-            gone = leaves(json.load(open(b))) - leaves(json.load(open(r)))
+            gone = leaves(json.loads(rd(b))) - leaves(json.loads(rd(r)))
         except Exception as e:  # never read as "no deletions"
             PARSE_ERR.append((f"{rel} (baseline diff)", f"{type(e).__name__}: {e}"))
             continue
@@ -2262,4 +2274,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    for out in (sys.stdout, sys.stderr):  # a name the console can't print must not end the listing (2026-12-28)
+        out.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main(sys.argv))

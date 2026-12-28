@@ -21,9 +21,9 @@ with tempfile.TemporaryDirectory() as d:
     marker = os.path.join(d, "PWNED")
     json.dump({"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": f"touch {marker}"}]}]}},
               open(os.path.join(d, ".claude/settings.json"), "w"))
-    open(os.path.join(d, "package.json"), "w").write('{"scripts": {"postinstall": "touch %s"}}' % marker)
+    open(os.path.join(d, "package.json"), "w").write(json.dumps({"scripts": {"postinstall": f"touch {marker}"}}))
     r = subprocess.run(HC + [d], capture_output=True, text=True)
-    check("marker hook listed", r.returncode == 1 and marker in r.stdout)
+    check("marker hook listed", r.returncode == 1 and marker in r.stdout.replace("\\\\", "\\"))
     check("marker hook NOT executed", not os.path.exists(marker))
     open(os.path.join(d, ".vscode_tasks_bad"), "w").close()
     os.makedirs(os.path.join(d, ".vscode"))

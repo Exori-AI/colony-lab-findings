@@ -21,7 +21,7 @@ for up in (1, 3, 25):
         open(os.path.join(d, ".mcp.json"), "w").write(json.dumps(PROBE))
         r = subprocess.run(HC + [repo], capture_output=True, text=True)
         check(f".mcp.json {up} folder(s) up: rc 1, command and full path shown",
-              r.returncode == 1 and "PARENT-PLANT" in r.stdout and os.path.join(d, ".mcp.json") in r.stdout, r)
+              r.returncode == 1 and "PARENT-PLANT" in r.stdout and os.path.join(os.path.realpath(d), ".mcp.json") in r.stdout, r)
 with tempfile.TemporaryDirectory() as d:
     repo = os.path.join(d, "repo"); os.makedirs(repo)
     open(os.path.join(d, ".mcp.json"), "w").write("{not json")

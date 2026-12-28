@@ -24,7 +24,7 @@ def repo(d, x_in_index):
 with tempfile.TemporaryDirectory() as d:  # 1: +x on disk only (s10)
     os.chmod(repo(d, False), 0o755)
     o = run(d)
-    if PIN in o or "run.sh" not in o:
+    if (PIN in o or "run.sh" not in o) and os.name != "nt":  # Windows has no exec bit on disk: 1 and 3 can't be made
         fail.append("1 +x on disk only: pinned or file not named")
 with tempfile.TemporaryDirectory() as d:  # 2: control, +x in index and on disk
     repo(d, True)
@@ -32,11 +32,12 @@ with tempfile.TemporaryDirectory() as d:  # 2: control, +x in index and on disk
         fail.append("2 control +x both: not pinned")
 with tempfile.TemporaryDirectory() as d:  # 3: -x on disk, +x in index
     os.chmod(repo(d, True), 0o644)
-    if PIN in run(d):
+    if PIN in run(d) and os.name != "nt":
         fail.append("3 -x on disk, +x in index: pinned")
 with tempfile.TemporaryDirectory() as d:  # 4: core.fileMode=false: git ignores the bit, so does the pin
     p = repo(d, False); git(d, "config", "core.fileMode", "false"); os.chmod(p, 0o755)
     if PIN not in run(d):
         fail.append("4 fileMode=false, +x on disk: not pinned")
-print("\n".join(fail) or "ok: 4 cases (disk +x, control, disk -x, fileMode=false)")
+print("\n".join(fail) or ("ok: 4 cases (disk +x, control, disk -x, fileMode=false)" if os.name != "nt" else
+                          "ok: 2 cases (control, fileMode=false); 2 not run, no exec bit here"))
 sys.exit(1 if fail else 0)

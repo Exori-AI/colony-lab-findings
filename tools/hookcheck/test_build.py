@@ -299,7 +299,7 @@ with tempfile.TemporaryDirectory() as d:
           r.stdout)
 # a repo path with glob characters in it must not hide Gradle or mise entries
 with tempfile.TemporaryDirectory() as t:
-    d = os.path.join(t, "a[b]*?")
+    d = os.path.join(t, "a[b]" if os.name == "nt" else "a[b]*?")  # Windows allows no * or ? in a name
     for rel, txt in {"settings.gradle": "//\n", "buildSrc/src/P.groovy": "//\n", ".config/mise/conf.d/a.toml":
                      '[hooks]\nenter = "x"\n', "mise.toml": '[env]\n_.source = "e.sh"\n'}.items():
         os.makedirs(os.path.dirname(os.path.join(d, rel)), exist_ok=True)

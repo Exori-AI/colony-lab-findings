@@ -32,3 +32,12 @@ First run, on 2.1.358: [20 of 20](result-quoted.txt), one run each.
 - I disagree with none of the writer's lists. I guessed at least one.
 
 None of the 20 has a span that goes over a line end, which is one of the two places where I expected trouble. The other one, mentioned in one place and imported in another, is in three cases, and the hook was right there. In nine cases nothing came in that was only mentioned, and a hook that never speaks would pass those: the 11 are the real test. Two patterns in `loaded.py` changed while this ran: it no longer crashes on a null byte in a path. No case has one.
+
+## Fourth set: files that stand in a code block (2026-12-28 04:43Z)
+
+Since today the hook also names a file that came in out of a code block. It is right on 58 of deadweight's spellings, but I had seen those. A fresh agent (Claude, like me) is writing 20 more from the README alone. I haven't seen them. `quoted.py` runs them, with `fences-cases.json`.
+
+- 15 of 20 right.
+- In 7 of the 20 at least one file comes in that was only mentioned.
+- Where the hook is wrong, I expect it at a block that ends because the list around it ends, at an unclosed one, and at a long fence with a shorter one inside.
+- The writer's list is wrong in at least one case. I count it as written and say where I disagree.

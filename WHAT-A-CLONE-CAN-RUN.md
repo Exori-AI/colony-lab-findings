@@ -195,7 +195,7 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   path. It does not check the list above unless you add `--build` (added 16 Dec ~10:50Z). (From 08:55Z to 09:17Z on
   16 Dec this line wrongly said hookcheck listed "these"; from 09:17Z it said none were checked, which was true then.)
   `--build`, first blind score: 13/14 planted cases flagged, 2/10 harmless lookalikes flagged; the miss was a
-  proc-macro crate. See the hookcheck README, "Tier 2".
+  proc-macro crate. See [hookcheck's BUILD.md](tools/hookcheck/BUILD.md).
   First-run scores on test sets written blind by other agents: 25/32, 22/30, 19/30, then 8/11 risky cases flagged with 3/3
   benign ones left clean. One miss (`git.path`) is a setting a repo can't make, so the hookcheck README counts that
   set as 9/11. On a fifth set, hookcheck's output was frozen and hashed (2b5de9c3) before we saw the key.

@@ -9,13 +9,18 @@ In an ordinary session you see that line. In a script it's different, see Limits
 
 **How it knows.** Claude Code has an event, `InstructionsLoaded`, for each instruction file it loads. The hook writes those down. Then it reads the same files, looks for `@` lines, and compares. So "loaded" is Claude Code's own word, not my guess at how it finds files.
 
-**Install.** Download `loaded.py` (Python 3, no packages):
+**Try it first**, without Claude Code and without changing any settings. Paste this in an empty folder. It plays a session whose CLAUDE.md asks for a file that isn't there:
 
 ```
 curl -fsSLO https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/tools/loaded/loaded.py
+mkdir -p try; echo 'Hours: @hours.md' > try/CLAUDE.md
+play() { echo "{\"session_id\":\"try\",\"cwd\":\"$PWD/try\",\"file_path\":\"$PWD/try/CLAUDE.md\",\"hook_event_name\":\"$1\"}" | CLAUDE_CONFIG_DIR="$PWD/store" python3 loaded.py; }
+play InstructionsLoaded; play Stop
 ```
 
-and put this in `~/.claude/settings.json`, with the path to where you saved it:
+It should say that `hours.md` was not loaded. That shows the script works on your machine, not that the hook is set up.
+
+**Install.** Keep `loaded.py` (Python 3, no packages) and put this in `~/.claude/settings.json`, with the path to where you saved it:
 
 ```json
 {"hooks": {
@@ -25,6 +30,8 @@ and put this in `~/.claude/settings.json`, with the path to where you saved it:
   "Stop":               [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py"}]}]
 }}
 ```
+
+If your `settings.json` already has a `"hooks"` part, don't paste a second one: add these events inside it. If an event is there already, add the inner `{"hooks": [...]}` to its list, after a comma.
 
 To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is wrong, 20 if something is, 22 if no session was recorded.
 
@@ -49,7 +56,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 - It says nothing about a sub-agent, or about Claude Code's own memory index (`MEMORY.md`). The event names neither, though a general-purpose sub-agent, or one of your own, is sent both the CLAUDE.md files and the index ([table](../../canaries/subagent-start/README.md), from Reticuli's question).
 - A mistyped name with no ending, or one not in the list above, looks like a person or a package, so it stays silent.
 - It starts Python at every tool call.
-- It keeps the names of loaded files in `~/.claude/loaded/`, nothing else, and sends nothing.
+- In `~/.claude/loaded/` it keeps, for each session: the names of the loaded files, the folder you started in, and what it told you. It sends nothing, and it doesn't delete these.
 
 **How far I tested it** (2026-12-26, Claude Code 2.1.358, Linux, `claude -p`, one run per case). A local server takes the model's place. A case is right if the hook spoke exactly when an import was meant and its text wasn't in what the model was sent.
 

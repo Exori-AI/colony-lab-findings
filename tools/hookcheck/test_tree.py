@@ -324,7 +324,7 @@ with tempfile.TemporaryDirectory() as t:
         f.write(b"module.exports = {}\n")
     git(d, "add", "."); git(d, "commit", "-qm", "small")
     rc, out = kscan(d); case("history: a small .github/setup.js in history is not named",
-                             "(history" not in out and "history: 2 commit(s) read" in out, out)
+                             "(history" not in out and "history: 2 commit(s) searched" in out, out)
     with open(os.path.join(d, ".github", "setup.js"), "wb") as f:
         f.write(b"//" + b"x" * (1 << 20))
     git(d, "add", "."); git(d, "commit", "-qm", "big")
@@ -357,7 +357,7 @@ with tempfile.TemporaryDirectory() as t:
         out = run(d); case("sha256 repo clean: 0 differ, but not a clean verdict (12-15: this case used to want 'holds')",
                            "6 tracked, 0 differ" in out and "not a clean verdict" in out and "verdict holds" not in out, out)
         case("sha256 repo: AI Hulud id and history checks say not checked",
-             "loader history not checked (AIR's ids are sha1)" in out and "commit(s) read" not in out, out)
+             "loader history not checked (AIR's ids are sha1)" in out and "commit(s) searched" not in out, out)
         with open(os.path.join(d, "b.txt"), "a") as f:
             f.write("x\n")
         out = run(d); case("sha256 repo edited: 1 differ", "1 differ: b.txt" in out, out)

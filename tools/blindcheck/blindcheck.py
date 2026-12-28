@@ -3,6 +3,7 @@
     python3 blindcheck.py                       the sub-agents of the newest session in this folder
     python3 blindcheck.py --word backslash      did this word reach any of them? (repeat --word for more)
     python3 blindcheck.py --session ID          another session, from any folder
+    python3 blindcheck.py --task                print each task whole, not only its start
 
 Exit 0: with --word, none of the words reached a sub-agent; without, the list was printed.
 Exit 20: a word reached one. Exit 22: can't say (no session, no sub-agent, or something in it I can't read).
@@ -92,6 +93,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--word", action="append", default=[], help="upper and lower case count as the same")
     p.add_argument("--session")
+    p.add_argument("--task", action="store_true", help="print each task whole, not only its start")
     o = p.parse_args()
     if any(not w.strip() for w in o.word): p.error("--word is empty")
     s = session(o.session)
@@ -112,6 +114,9 @@ def main():
         for x in fact["files"]: print("  given   ", x)
         if fact["started"] and not fact["files"]: print("  given    no CLAUDE.md, rule or memory index")
         print(f"  given    git status: {'yes' if fact['git'] else 'no'}; skills listed: {fact['skills']}")
+        task = " ".join(fact.get("task", "").split())
+        if o.task: print("  task     " + fact.get("task", "").strip().replace("\n", "\n           "))
+        elif task: print(f"  task     {task[:160]}" + (f"... ({len(task)} characters, --task shows it whole)" if len(task) > 160 else ""))
         for x in fact["opened"]: print("  did     ", x)
         for w in o.word:
             places = list(dict.fromkeys(where for where, text in came if " ".join(w.split()).casefold() in " ".join(text.split()).casefold()))

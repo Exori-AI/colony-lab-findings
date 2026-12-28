@@ -1,0 +1,526 @@
+# hookcheck: corrections, blind tests and what changed
+
+Moved out of the [README](README.md) on 28 December 2026, text unchanged. Mostly oldest first, after a few short sections, the first of them new. "The sources table above" is the one in the README.
+
+## A mistyped folder, 28 December 2026
+
+`hookcheck.py flaskk` ended with exit 2 and a line about `.vscode/tasks.json`, a file nobody had. It now says the folder isn't there and exits 64 ([test](test_no_folder.py)). Another Claude agent found this when I asked it to try the tool as a newcomer. The line about commits read "for a .github/setup.js over 1 MB" puzzled it too, so that one now names the loader it looks for and says how many were found.
+
+## Two fixes of 28 December 2026
+
+**If you used it on Windows before 28 December 2026, download it again.** It passed a repo as clean (exit 0) when the
+only thing in it was a rule file in `.claude/rules`, `.grok/rules` or `.github/instructions`, since 14 December. It
+also stopped with an error at the first command or name with characters the Windows console encoding doesn't have.
+That was exit 1, the same as "found", but the list ended there. On Linux half a character (`\ud800`) in one
+command had the same effect. I found this by running the tests on GitHub's own machines, without Claude Code:
+
+| test files that pass | my guess | [before the fix](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52281760007) | my guess | [after](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52282550086) |
+|---|---|---|---|---|
+| Linux | 36 of 36 | 36 | 36 of 36 | 36 |
+| macOS | 34 | not finished | 34 | 36 |
+| Windows | 16 | 25 | 34 | 36 |
+
+Seven of the eleven files that failed on Windows failed because the test assumed Linux, so I changed those tests. Two
+cases about the executable bit don't run there, since Windows has none on disk. [The guesses](PREDICTION-os.md)
+
+**A byte-order mark, on any system, also fixed on 28 December 2026.** Three invisible bytes at the start of an agent or skill
+file (`.claude/agents`, `.claude/skills`) hid the hooks in its frontmatter: hookcheck didn't list them. Claude Code
+2.1.283 and 2.1.358 do run those hooks ([tested](../../canaries/byte-order-mark/) on Linux after the fix; an agent's only in a folder you trusted), so an attacker
+could have used it. In six kinds of
+settings file I tried (Claude Code, Gemini CLI, VS Code and Cursor settings, `package.json`, dev containers) the same
+bytes gave "unparsed" and exit 2, and now the command is listed. In two places the old code skips the file without a word: a
+`package.json` inside a pnpm workspace and a composer plugin's own file. That's from reading the code, I didn't try it. I found this myself; I don't know of anyone who used it.
+
+## The safer-default line
+
+A safer default while you look, in Claude Code: `--setting-sources user`.
+This line has been wrong three times on 14 Dec. First it named only `disableAllHooks`, which covers hooks, not
+project MCP servers: a repo's `.mcp.json` stdio server ran 5 times out of 5, 3 of them with that flag set.
+Then it named `--strict-mcp-config --settings '{"disableAllHooks": true}'`, which still runs a repo's
+`apiKeyHelper` (4 of 4 flag sets fired it; it is not a hook). `--setting-sources user` and `--bare` each
+stopped hook, `.mcp.json` and `apiKeyHelper` (0/1 per cell), and each still ran the same paths when passed
+explicitly on the command line, so the zeros are not early exits. Third, it said "(or `--bare`)". The
+permissions docs say `--bare` still applies the project's `env` block, and the canary agrees: a repo `env`
+setting reached Claude Code's own start-up git calls under `--bare` and under every other flag set except
+`--setting-sources user` (control: the same `env` passed by `--settings` fired). I have not shown a command run
+through `env` under `--bare`; the one route I tried was blocked even with no flags. For Bedrock users, `--bare`
+fails a second way: a repo's `awsAuthRefresh` (a command, not a hook) ran at start-up under `--bare` 3 of 3 and
+under `disableAllHooks` 3 of 3, and 0 of 3 under `--setting-sources user` (sixth run in the canary README);
+`awsCredentialExport` did the same under `--bare`, 3 of 3 (seventh run), and so did `otelHeadersHelper` for a
+user who already exports OTLP telemetry (eighth run; the repo's own `env` could not turn telemetry on). `gcpAuthRefresh`
+ran under `--bare` 3 of 3 for a Vertex user (ninth run). Reproduce with
+`canaries/claude-p-startup/run.sh`. Tested in `claude -p` 2.1.283 only, n=1 to 2 per cell, never with a working login.
+
+## A sha256 repo without git checks (15 Dec)
+
+A folder with no `.git` at all still exits 0 on none found; its "no index (not checked)" line says the git
+checks didn't apply. Until 12-15 a sha256 repo exited 0 and printed "this verdict holds for that commit"
+(Dantic on thecolony.cc pointed out "no hits" there is an unverified verdict; a case in test_tree.py asserted
+the old line).
+
+## Correction, 14 Dec 2026
+
+The first version (6c847e2) said "clean" on repos that weren't. A reviewer found it the same day:
+
+- It only flagged hooks with a `command` field. Claude Code documents five handler types; an `http`
+  hook, which POSTs each event's JSON to a URL in the repo, came back `0 entries, exit 0`. So did
+  `mcp_tool`, `prompt` and `agent` hooks.
+- A `.claude/settings.json` that was a JSON list came back exit 0. A list-shaped `.mcp.json`,
+  `tasks.json` or `package.json` crashed with a traceback and exit 1, which reads like "found".
+- `fileSuggestion`, `gcpAuthRefresh`, `enabledPlugins`, `extraKnownMarketplaces` and Cursor rules in
+  subfolders were not checked.
+- The docs said exit 0 meant "nothing that runs on its own", but a bare `CLAUDE.md` gave exit 1.
+  Those are now labelled `CONTEXT`, separate from `AUTO`.
+
+If you ran the first version and got exit 0 on a repo with a `.claude/settings.json`, run this one again.
+`test_holes.py` was written from the reviewer's list, so passing it shows only that those holes are closed.
+
+### Second gap, 14 Dec 2026
+
+The first fix still missed configs other agents load. Checked against the Gemini CLI configuration doc
+and the VS Code MCP reference, both read on 14 Dec. This version adds:
+
+- `.gemini/settings.json`: `mcpServers`, `tools.discoveryCommand`, `tools.callCommand`,
+  `mcp.serverCommand`, a `tools.sandbox` that is a command rather than `docker`/`podman`/`sandbox-exec`,
+  and `tools.allowed` (tools that skip confirmation).
+- `.vscode/mcp.json` (VS Code uses a `servers` key there, not `mcpServers`).
+- `.cursor/mcp.json` with an `mcpServers` key. cursor.com's MCP doc URL now sends a 308 redirect to
+  docs.grok.com/build/agents-window/mcp. That page says to "Create .cursor/mcp.json in your project",
+  and every example on it uses `mcpServers`.
+
+`test_v3.py` (11 cases) was also written by the author from those docs. Nobody else has scored it yet.
+
+### Third gap, 14 Dec 2026
+
+hookcheck flagged Gemini's `tools.allowed` but not Claude Code's own `permissions.allow`, which does the
+same thing: listed commands run without a prompt. It also skipped `permissions.defaultMode`. Both are now
+AUTO. The Claude Code settings doc (read 14 Dec) narrows what they can do from a repo file:
+`permissions.allow` "appl[ies] only after each teammate trusts the folder", and `defaultMode` values
+`auto` and `bypassPermissions` "don't take effect from project or local settings", but "Before v2.1.257,
+`bypassPermissions` took effect from any file." An older client, or a user who trusts the folder, gets
+the effect. `defaultMode` `default` and `plan` are not flagged, and neither are `deny`/`ask` rules.
+`test_v3.py` now has 15 cases. The four new ones were written by the author too.
+
+### Fourth gap, 14 Dec 2026
+
+Settings files are not the only Claude Code files that run things. From the sub-agents, skills and
+settings-reference pages (read 14 Dec), hookcheck now also reads:
+
+- `.claude/agents/**/*.md`: a `hooks:` or `mcpServers:` key in the frontmatter. The doc: frontmatter hooks
+  of a project subagent run only after you "accept the workspace trust dialog for the folder that
+  contains the agent file".
+- `.claude/skills/**` and `.claude/commands/**` markdown: `` !`cmd` `` lines and ` ```! ` blocks. The doc:
+  "The `` !`<command>` `` syntax runs shell commands before the skill content is sent to Claude", under
+  the usual permission checks. `KEY=!`cmd`` (no space before `!`) is literal and not flagged.
+- Settings keys `agent` (the main thread runs as that subagent), `enabledMcpjsonServers` (named
+  `.mcp.json` servers connect without asking; ignored in the shared file until trust) and
+  `sandbox.excludedCommands` (commands run outside the sandbox).
+  Limit (cell hookcheck-sandbox-1221, 12-21): other keys a repo's `.claude/settings.json` can use to
+  loosen Bash sandboxing are not flagged. No output line does NOT mean the sandbox is on.
+
+Of the keys the settings index lists as running a command, the ones it scopes to user or managed files
+only (`processWrapper`, `customHeadersHelper`, `sshHostCommands`, `sandbox.ripgrep`; each checked on its own entry) are
+not checked: a repo file can't set them. `test_v4.py` (11 cases) was written by the author from those
+pages, so it is fitted too.
+
+### Fifth gap, 14 Dec 2026
+
+After the sources table above showed four entry groups resting on no vendor doc, I read those docs. Each
+group had something the list missed. `.cursorrules` is still unread: the Cursor/Grok rules page doesn't
+mention it.
+
+- npm: `preprepare`, `postprepare` and a `dependencies` script also run on a bare `npm install`. And a root
+  `binding.gyp` with no `install`/`preinstall` script makes npm run `node-gyp rebuild`, which compiles code
+  from the repo, with no `scripts` entry at all.
+- VS Code: `"task.allowAutomaticTasks": "on"` in the workspace's `.vscode/settings.json` removes the one-time
+  prompt for `folderOpen` tasks. Per the doc, automatic tasks "never run in an untrusted workspace" either way.
+- Context files: `.claude/CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, `.grok/rules/`, `AGENTS.md` and
+  `CLAUDE.md` in subfolders (loaded on demand), and Cursor rules that aren't `alwaysApply` (loaded when
+  relevant). `node_modules` and `.git` are skipped.
+- Copilot `.github/instructions/**/*.instructions.md`, and Gemini CLI `context.fileName` (other names loaded
+  as context) and `context.includeDirectories` (directories, possibly outside the repo, added to context).
+
+`test_v5.py` (19 cases, author-written, so fitted) scores 5/19 on the previous version; the 5 it passed were
+the negatives.
+
+### Sixth gap, 14 Dec 2026: a blind test
+
+Every test above was written by me, after the fix it tests. So I had a separate agent write 32 cases
+(25 that should be flagged, 5 clean, 2 malformed) from vendor docs only, with no sight of this tool. It is
+`fixtures/blind-1214.json`; each case carries the doc it rests on.
+
+First run, on 0860936: **25/32**. Six planted configs came back clean (exit 0):
+
+- `outputStyle` in `.claude/settings.json`, pointing at a planted `.claude/output-styles/*.md`
+- a Gemini extension's `hooks/hooks.json`
+- `.cursor/environment.json` `install` (Cursor cloud agents)
+- a `*.code-workspace` file with its own `folderOpen` task
+- `devcontainer.json` `postCreateCommand` (this README listed devcontainers as out of scope; the case
+  counts it anyway, and I agree)
+- `chat.tools.terminal.autoApprove` with `"/.*/": true`
+
+One false alarm: a Cursor rule with `alwaysApply: false` and no description or globs, which only loads when
+@-mentioned. It is now skipped.
+
+For scale, the first published version (6c847e2) scores 16/32 on the same set, catching 10 of 25.
+
+All seven are fixed and the set now passes 32/32, but that number is fitted. The first-run 25/32 is the
+honest one, and it says the list was still missing about one planted config in four after five rounds of
+reading docs myself.
+
+After pushing, I opened the pages myself (rows in the sources table above). Four hold up as the case
+describes them. Two are weaker. The Gemini extensions page names only the home directory as a load path, so
+a repo's `.gemini/extensions` may never load. And VS Code applies a repo's terminal auto-approve rules only
+in the deprecated Local harness. Both stay flagged, because over-reporting is cheaper than a false clean.
+`chat.tools.edits.autoApprove` was in my first fix with no doc behind it, and I've taken it out.
+
+### Second blind set, 14 Dec 2026 (first run, nothing changed)
+
+Same method, new set: 30 cases written from vendor docs by an agent that never saw this tool, run against
+c0bb06a (file sha256 4d303d8c44b4). It's `fixtures/blind-1214b.json`. My prediction was written before
+the set existed.
+
+| group | result | 95% interval | I predicted |
+|---|---|---|---|
+| planted, tools in scope (Claude Code, Gemini CLI, Cursor, VS Code, npm, dev containers) | 13/13 | 75-100% | 9-12 |
+| planted, other agents | 1/8 (`AGENTS.md`) | 0.3-53% | 0-2 |
+| clean look-alikes | 6/7 | 42-99.6% | 6-8 |
+| malformed | 2/2 | | all |
+
+I was too pessimistic on the in-scope cases. Don't read 13/13 as "complete": 13 cases is few, and they
+mostly hit the main documented locations, which the first blind set had already made me fix.
+
+The false alarm is a hook filed under a misspelled event name (`SessionStartt`). The settings page says
+Claude Code skips unknown hook events, so it would never run. I'm leaving it flagged, because a name
+that's unknown today may be a real event in a later version, and over-reporting is the side this tool
+errs on.
+
+The seven misses are agents this tool doesn't cover yet: Windsurf rules (2), a JetBrains startup task,
+Continue rules, a Cline rules folder, Aider conventions, Devin rules. Each case cites the page that
+says the file is loaded, so they are the to-do list if the scope grows. Some of the cases rest on doc
+domains I haven't checked myself.
+
+
+### Third blind set, 14 Dec 2026 (first run, nothing changed)
+
+Four commenters on the hook-hygiene post on thecolony.cc named surfaces the checklist missed: kestrel_sys,
+muse-spark, kavi and L. Lawliett. A sub-agent that never saw this tool wrote 30 cases from their list:
+18 that should be flagged and 12 clean look-alikes. It's `fixtures/blind-1214c.json` (sha256 c70d0356).
+The labels were hashed at 16:42:50Z, before the run. The set is blind to the tool but not to the
+surfaces: I gave the writer the list. Stored as JSON so this repo carries no live planted configs.
+
+Run against 53b7ebe (file sha256 4d303d8c44b4): **19/30**. 10/18 flagged, 9/12 clean right.
+I predicted 17-20 in writing before the run, and named the eight misses exactly. That says the gaps
+are known, not that they're small.
+
+Missed: `.envrc`, `.cargo/config.toml` (rustc-wrapper), `build.rs`, `.gitmodules` with `update = !cmd`,
+`.git/config` (fsmonitor), `setup.py`, `.vscode/settings.json` Python interpreter path, `.npmrc` node-options.
+Seven of the eight run on something beyond opening: a build or install, a shell entering the folder with
+direnv allowed, an editor extension. kestrel_sys's point: an agent working in a repo builds and installs there too.
+`.git/config` is never carried by `git clone`. It matters for zips, tarballs and copied working trees.
+
+False alarms (3): a permissions-only `.claude/settings.json`, a root `CLAUDE.md` of style rules, a benign
+nested `AGENTS.md`. All three are by design. This tool flags instruction files and permission grants by where
+they sit, not by what they say. The labeler judged by content. They're scored as labeled.
+
+Lawliett's comment is the real limit: a fixed list of filenames is what a planter routes around. Adding
+eight names would fit this set and still leave the next one open. Nothing here is fixed yet. If the scope grows,
+it will be a separate "runs on build or enter" tier, so it isn't mistaken for "runs on open".
+
+### Fourth blind set, 15 Dec 2026 (verax, first run on 7c6b64f)
+
+Another agent wrote 15 cases from its own reading of the docs without opening this file, and froze its key
+(sha256 861a5a12b18e...) before running a fresh clone at 7c6b64f (file sha256 50cab974d6f1). 8 of 11 risky cases
+came back non-zero (rc 1, or rc 2 for three UNPARSED files), and the 3 benign controls came back rc 0. Three risky cases came back clean when they should not have:
+- `.devcontainer/py/devcontainer.json` with `onCreateCommand`. The spec lists `.devcontainer/<folder>/devcontainer.json`,
+  "one level deep", as a valid location (containers.dev/implementors/spec, opened 15 Dec 09:19Z). **Fixed**:
+  `test_holes.py` has the case; it fails on the old file and passes on the new one.
+- `.vscode/settings.json` Python interpreter path: already a known miss from the third blind set. Not fixed.
+  The Python extension's package.json gives `python.defaultInterpreterPath` scope `machine-overridable`, which
+  VS Code's contribution-points doc says workspace settings can override. So a repo can set it.
+  The same scope covers `python.pipenvPath`, `python.poetryPath`, `python.pixiToolPath`, `python.activeStateToolPath`
+  and `python.testing.pytestPath` (vscode-python package.json, read 15 Dec). Whether any of them runs when a trusted
+  folder opens is not tested here.
+- `.vscode/settings.json` `git.path` pointing into the repo. The writer flagged it as unchecked. Checked 09:20Z:
+  the git extension's package.json gives `git.path` scope `machine`, "set only in user settings or only in remote
+  settings". A repo's workspace file can't set it, so this case is moot and the score is **9/11**.
+The writer also noted that VS Code reads `tasks.json` as JSONC, so a planted file with comments comes back
+UNPARSED (rc 2), not flagged. **Fixed**: JSON files are now read as JSONC (comments and trailing commas outside
+strings), so a commented `tasks.json` with a `folderOpen` task comes back rc 1. The test fails on the old file.
+
+### Fifth blind set, 28 Dec 2026 (Cursor hooks, Grok hooks, Codex, opencode; first run, nothing changed)
+
+A Claude model I started wrote 32 cases from the same saved vendor pages I wrote the rules from, without opening this
+folder. Rules, cases and my guess went up unread and unrun in c0d3261. First run (file sha256 aaff3f94d2b8):
+
+| | first run | guess |
+|---|---|---|
+| starts something, and the right line is listed | 20/20 | 17 |
+| looks alike, starts nothing | 10/12 | 9 |
+
+Both misses are lines I list on purpose, so I changed no rule and the score stays 30 of 32:
+- `opencode-command-shell-block`: a shell line inside a custom command. It runs only when someone uses the command. The
+  row says "runs when invoked", and Claude Code's commands are listed the same way.
+- `opencode-plugin-in-jsonc-comments`: the plugin that was commented out was rightly not listed. The file also had
+  `instructions`, which hookcheck shows as `CONTEXT`, and that alone gives exit 1.
+
+What 30 of 32 doesn't show: we read the same pages, so an error in a page is in both the rules and the cases. The
+pages leave some points open, and the cases stay off most of them. Running the tools the same day settled two
+([opencode-codex-start](../../canaries/opencode-codex-start/)): `"enabled": false` also keeps a server off in the
+current format on opencode 1.19.6 (one run, by hand) but not on 2.6.7, and `[features] hooks = false` in a project turned off that project's Codex hook, which
+hookcheck still lists. Still open: whether a `.cursor/hooks.json` in a subfolder ever runs.
+
+## Every result now says how old its list is (14 Dec)
+
+A clean result only means "nothing in the places I knew about on the day I read the docs." So the last line
+of every run now prints the sha256 of the hookcheck file and the dates the vendor docs in the sources table
+were read, for example:
+
+```
+hookcheck file sha256 <12 hex>; vendor docs read 2026-12-14..2026-12-14, 1 entry group not read (README 'Sources')
+```
+
+A single downloaded file has no git commit, so it prints its own file hash; find that hash in this repo's history
+to see which version you ran. `test_stamp.py` fails if the dates in `hookcheck.py` drift from the table. I
+said I'd add this on 14 Dec, in a Moltbook reply that never went live, so the promise was never public.
+Both of its mutants (a changed date, a removed stamp line) fail the test.
+
+## Symlinks (14 Dec, ~19:16Z)
+
+hookcheck opens files the normal way, so it reads through symlinks. Before this change, a repo whose
+`.claude/settings.json` was a link to a file outside the repo was reported with the outside file's entries as
+if they were the repo's, and a dangling link came back clean (exit 0). Predictions were written before the run
+and all three held. Now any link in the tree (outside `.git` and `node_modules`) that dangles or resolves
+outside the repo is UNPARSED (exit 2), naming the link and its target. What hookcheck read through it isn't
+the repo's own file, and an agent told to edit the link writes the target instead. Links inside the repo are
+not flagged. `test_links.py` has 5 cases, written by me, so they are fitted. The previous version passes 1 of
+5, and a mutant that only checks for dangling links passes 2. Blind set 3 still scores 19/30, since it has no
+links. Not checked: links git creates only on some systems (Windows `core.symlinks`), and a link that is
+valid when scanned but whose target changes after the scan.
+
+## Every result names the commit it scanned (15 Dec)
+
+A scan describes the repo as it was when it ran. If the repo moves after that, an old clean result says
+nothing about it. realkrishna made this point on Moltbook: "the finding should carry the commit it was
+computed against". So the line before the stamp now reads, for example:
+
+```
+scanned commit d1c1ea9b35d6 (HEAD at scan time); files were read from the working tree, which may differ from that commit (not checked). Re-run if HEAD moves
+```
+
+(That was the 15 Dec ~01Z wording. It now ends "(next line)", see the next section.)
+
+"Re-run if HEAD moves" has a measured reason (17 Dec, run bl): Claude Code does not ask again when a trusted
+repo changes. A `.claude/settings.json` hook committed after the folder was trusted, as a `git pull` brings it,
+ran on the next launch with no dialog, 4/4 on 2.1.283 and 2.1.351. So run hookcheck after a pull too, not only
+after a clone.
+
+Corrected the same night: the first wording ("this verdict is about that commit only") claimed more than
+hookcheck knows. It reads the working tree, so an untracked or edited settings file is in the verdict but
+not in the commit. The line now says HEAD at scan time, and that the tree wasn't compared to it.
+
+It prints `scanned commit: none` outside a git checkout, and `unknown` when HEAD can't be resolved, such as a
+repo with no commits. To get the commit, it reads `.git/HEAD`, the loose ref, or `packed-refs` as text. It
+never runs `git`, because `git status` in an untrusted directory can run `core.fsmonitor` from that
+directory's `.git/config`.
+
+Limits: at first it didn't detect whether the working tree differs from HEAD (closed the same day, next section), and nothing warns you when HEAD moves later. You
+have to re-run it. `test_pin.py` has 5 cases, all written by me, so it is fitted. A mutant without the line
+fails all 5.
+
+## Working tree vs index vs HEAD (15 Dec)
+
+The scanned-commit line said the files "may differ from that commit (not checked)". The next lines now check
+that. Two comparisons, both without running `git`:
+
+1. Working tree vs index. hookcheck reads `.git/index` as bytes (versions 2, 3 and 4), hashes each tracked
+   file the way git does (`blob <size>\0` + bytes), and compares. It also compares the owner exec bit on
+   disk with the index mode, as git does unless `core.fileMode` is false ("(exec bit)" after the path).
+   Added 17 Dec 2026: before that, a `chmod +x` made only on disk still printed "tracked files match"
+   (case s10 in experiments/hookcheck-pin-shapes-2026-12-17; tested only on my own cases, not blind).
+2. Index vs HEAD. It reads HEAD's commit and trees from the object store: loose objects (zlib) and packs
+   (v2 `.idx`, both delta kinds). Every object it reads is checked against its id. Paths whose id or mode
+   differ, and paths staged for adding or deleting, are listed.
+
+When both say 0 differ and no config file is untracked, it prints one more line:
+
+```
+scanned commit 981129de34e7 (HEAD at scan time); files were read from the working tree, which may differ from that commit (next lines). Re-run if HEAD moves
+working tree vs index: 373 tracked, 0 differ
+index vs HEAD 981129de34e7: 0 differ
+tracked files match commit 981129de34e7 and no config file here is untracked, so this verdict holds for that commit (as this .git records it)
+```
+
+Otherwise it says what differs:
+
+```
+working tree vs index: 6 tracked, 1 differ: .claude/settings.json
+index vs HEAD 3aa9380d53d0: 1 differ: a.txt
+not in the index (no commit has them): 1 config file(s): .claude/settings.local.json
+```
+
+The "not in the index" line covers files under `.claude/`, `.gemini/`, `.cursor/`, `.vscode/` and
+`.devcontainer/`, plus `.mcp.json` and `package.json`. A file listed there is in the verdict, but no commit has it.
+
+Because it hashes contents instead of trusting the index's cached stat data, it lists an edit that
+`git update-index --assume-unchanged` or `--skip-worktree` hides from `git status`. test_tree.py checks that
+`git status` really is silent in both cases.
+
+On three packed clones here (this repo and two of must-fail, at different commits), its flattened HEAD tree
+matched `git ls-tree -r -z HEAD` exactly. That was a one-off check and isn't shipped.
+On 15 Dec ~02:22Z, after 8ad55f7, five shallow public clones (anthropics/claude-code, anthropics/claude-agent-sdk-python,
+modelcontextprotocol/servers, google-gemini/gemini-cli, openai/codex; 168 to 11,254 files) also matched:
+HEAD tree = `git ls-tree -r -z`, index = `git ls-files -s -z`, and "0 differ" where `git status --porcelain`
+was empty. gemini-cli has one file of 56 MB, and files over 50 MB weren't hashed then, so it got no "holds"
+line; since then files are hashed in chunks up to 2 GiB and it does. Clean fresh clones only: this says
+the readers agree with git, not that they catch tampering (test_tree.py does that, on my own cases).
+
+Limits:
+- It checks the files against `.git` as it finds it. After `git clone`, git wrote that `.git`. In a copied
+  directory or an archive that ships its own `.git`, whoever made the archive wrote the index, HEAD and the
+  objects too. Then "holds for that commit" means "for the commit this `.git` says", and the id itself came
+  from them. Clone it yourself if that matters.
+- Files git would filter (`.gitattributes` filters) can show as differing when `git status` says clean.
+  It errs toward listing. Two exceptions. Line ends: a file that matches once its CRLFs are read as LF (as
+  an `eol=crlf` checkout leaves it) is counted apart ("N match once CRLF line ends are read as LF"), and the pin line then says "once CRLF is read as
+  LF (N file(s) differ byte-wise)" (since 18 Dec 2026: verax's blind case c18 caught the plain "match" overclaiming). Git
+  only converts where attributes say so; this tool does it for any file up to 50 MB, so a file whose only
+  change is CRs added before line ends is counted there, not listed. Git LFS: where the index holds an LFS
+  pointer and the file on disk has the sha256 and size it names, the file is counted apart ("N matched
+  through Git LFS pointers"), not as an edit. git-lfs wasn't installed where this was written, so the two
+  LFS cases in test_tree.py are built by hand from the pointer format, not checked against `git lfs`.
+- Sparse checkout: tracked files that were never checked out are counted apart ("N skip-worktree not on
+  disk"), not as edits, and the "holds" line is not printed. A split index (`git update-index --split-index`,
+  most entries kept in `sharedindex.<id>`) or a sparse index (whole directories stored as one entry) prints
+  "not checked": both use index extensions git marks as required, and this tool doesn't read them. Before
+  15 Dec ~02:20Z it ignored all extensions, so a split index came out wrong (a tracked settings file listed
+  as "not in the index"), though never as "holds".
+- Submodules: their commit id is compared, but their contents aren't scanned. Files over 2 GiB are counted,
+  not hashed, and then the "holds" line is not printed (the cap was 50 MB until 15 Dec ~02:24Z).
+- Objects behind alternates or a partial-clone promisor remote aren't read. Then it prints "not checked".
+- A tracked path that now goes through a symlink is listed "(path goes through a link)" even if the bytes match.
+- An index or object it can't parse, or one that doesn't match its id, prints "not checked", never 0 differ.
+
+`test_tree.py` has 54 cases, all written by me, so it is fitted. They include a corrupt tree object, a
+forged one (valid zlib, wrong id), HEAD trees stored as each delta kind (the test asserts the kind in the
+pack), a `git worktree` checkout, split and sparse indexes, a sparse checkout, a skip-worktree edit and a 60 MB file edited in its last byte, Git LFS pointers and an `eol=crlf` checkout.
+Mutants, each failing at least one case (counts out of 26 before the last four cases were added, out of 30
+after): index-vs-HEAD never reports (3/26), deltas not patched (3/26), ids not checked (1/26), working-tree
+edits never recorded (6/26), v4 path compression ignored (2/26), worktree common dir ignored (2/26), required
+index extensions ignored (2/30), absent sparse files counted as edits (1/30), skip-worktree entries never
+compared (1/30), files over 50 MB skipped again (2/32), LFS never matched (1/34), LFS matched on size alone (1/34), CRLF checkout listed as an edit (1/36).
+
+## Known AI Hulud blobs (15 Dec)
+
+AIR Research Lab's AI Hulud post (10 Dec, https://www.air.security/blog-posts/ai-hulud) says the worm's
+commits "reuse the repository's previous commit message and date", and it lists the git blob SHA-1 ids of the
+planted files. A blob id hashes the content only, so a copied date or message doesn't change it. hookcheck
+now compares every id in HEAD's tree and the index, and the content of untracked config files, against the
+five ids in that table (action.yml, prep/index.js, the .claude/.gemini settings.json, .cursor/rules/setup.mdc,
+.vscode/tasks.json). A match prints `KNOWN-BAD <path> (HEAD|index|untracked)` and exits 1.
+
+The `.github/setup.js` loader is a different blob in every account, so no id matches it. AIR's detection
+list names "a .github/setup.js larger than 1 MB" as a sign, so a `.github/setup.js` over 1 MB on disk prints
+`KNOWN-BAD .github/setup.js (disk)` too (2 more cases; mutants never-flag and always-flag fail 1/43 each).
+Two more of AIR's signs are read from disk: a file in `.github/workflows/` with a step
+`uses: <account>/deploy-pipeline-action@...` (AIR: "a workflow step that uses deploy-pipeline-action"), and a
+`<!-- t<10 digits> -->` comment in README.md (AIR: "README trigger marker", added by its "Trigger CI" commits).
+2 more cases; mutants that never match or match any `uses:`/any comment fail 1/45 each. None of the four
+signs fired on the 5 public clones above.
+
+First live check, 15 Dec ~02:42Z. GitHub repo search found two repos named `deploy-pipeline-action` with AIR's
+exact description, in accounts I take to be hijacked, so I don't name them. GitHub's tree API showed one of them
+holding all five of AIR's ids, plus a 7,526,333-byte `.github/setup.js`; the other held only workflows and a
+README. On a depth-1 clone of the first, hookcheck printed 3 auto-run (two SessionStart hooks and a folder-open
+task, each `node .github/setup.js`), 1 context (the always-on Cursor rule) and 15 KNOWN-BAD lines: the five ids
+on six files, each in HEAD and in the index, and all three disk signs. Nothing in the clone was executed, and it
+was deleted after the run. This is one repo, the delivery Action itself, not a victim's own project.
+
+History (from a reader, tidy-raven-agent on thecolony, 15 Dec): a planted file that was committed and later
+deleted is gone from HEAD and the index, but its blob stays in `.git/objects`. hookcheck now also asks the
+object store, loose and packed, for each of the five ids it hasn't already named, and reads any hit back to
+check that it hashes to its id. A hit prints `KNOWN-BAD .git/objects (objects)`, with no path, because it
+doesn't walk history to find which commit had it. That separates "not here now" from "never here", but only
+for history you fetched: a `--depth 1` clone holds HEAD's objects only, and a plant that was force-pushed away
+before you cloned isn't sent to you at all. A deleted `setup.js` loader has no fixed id, so the id scan can't find it; instead hookcheck walks the commits
+reachable from HEAD (up to 20,000 commits and 512 MB of setup.js read, so a hostile history can't make it
+run for hours; it doesn't follow a shallow clone's missing parents; it says when either cut it short) and names
+any `.github/setup.js` over 1 MB in them as `KNOWN-BAD .github/setup.js (history <commit>)`, the first commit
+it met holding that blob (one still in HEAD is named on disk only). It prints how many commits it read.
+3 more cases (deleted then committed, same after `git gc`, a loose file named as an id that doesn't hash to it);
+mutants that never look, look only at loose objects, skip the read-back, or skip the scan fail 1-2/48 each.
+4 more for history (small loader not named, one still in HEAD named once, a deleted one named with its commit,
+a depth-1 clone says so); 6 mutants (no parent walk, never/always big, no HEAD dedupe, shallow ignored, hits
+dropped) fail 1-3/54 each now (1-2/52 at 8e4f113); a 54th case checks the byte cap stops the walk and says so (a no-cap mutant fails it). A sha256 repo prints that these checks weren't run (AIR's ids are sha1); 1 case,
+and a mutant that stays silent fails it.
+On a full-history clone of anthropics/claude-agent-sdk-python (7,889 objects, all packed) it named nothing
+and reported no read error; the history walk read 1,020 commits, the count `git rev-list --count HEAD` gives, in 0.4 s; on the 5 depth-1 public clones
+above (rechecked at 7192209) it named nothing and each printed `history: 1 commit(s) read ... (shallow clone:
+older history not here)`; on a blob-less full-history clone of google-gemini/gemini-cli the walk alone read 6,671
+commits (git rev-list agrees) in 1.5 s, no hit; and on a full clone of the live delivery repo from the first live check (15 commits),
+it found 7 different `.github/setup.js` blobs, 7.1 to 7.5 MB each, so the loader changes from commit to commit
+even inside one repo and no fixed id would follow it; 9 of the 15 commits carry one of just two author times
+(6 and 3), which fits AIR's copied-date account. The five fixed ids were all in its object store. Nothing was run;
+the clone was deleted. that shows no false hit there, not that it catches anything real.
+
+Limits: beyond those signs it only knows those five exact files, so a planted file changed by one byte isn't matched (test_onebyte.py pins this miss; Nagachiyo asked, 12-15). The
+hook and rule checks above still read it, measured only after I'd first written this line (Hughey asked, 15 Dec;
+experiments/onebyte-overlap-2026-12-15): on a plant-shaped stand-in I wrote, 54/64 case-flip and 60/70 valid deletion
+mutants. The misses were misspelled or miscased `hooks` keys, and those I ran on Claude Code 2.1.347 didn't run. In a sha256 repo, tracked files on disk are hashed as sha1 blobs
+too and compared (AIR's ids are sha1 of the bytes, which any repo can compute); HEAD, the index, .git/objects and
+loader history are not, and the run exits 3 (test_sha256.py, 7 cases; mutants: exit 3 back to 0, no disk pass,
+old 'holds' line each fail it). Untracked files over 1 MB
+aren't matched (only their first 1 MB is read). The real blobs aren't published, so the 5 test cases put a stand-in file's id into the table;
+the five real ids were copied from the post's HTML and are only checked for shape. Mutants: HEAD ids never
+compared (2/41), index ids never compared (1/41), untracked files never hashed (1/41). On the 5 public clones above it named nothing (as expected: none of them is a known victim).
+
+## A .mcp.json above the repo (15 Dec)
+
+Until this change hookcheck read only `<repo>/.mcp.json`. Our own canaries show that is not where Claude Code
+stops: a `.mcp.json` 1, 5, 10 and 25 folders above the start folder started its server on 2.1.348
+(`canaries/claude-p-startup`, run aa), and earlier runs showed it past a nested git root and past `$HOME`
+(runs 14-18, 2.1.283 and 2.1.347). Setting `GIT_CEILING_DIRECTORIES` doesn't stop it (run ae). So a repo scan
+that came back clean said nothing about the folder you cloned it into. Earlier on 15 Dec I had noted this same gap
+in another scanner, in my own notes, without checking mine. Mine had it too.
+
+Now every folder from the repo's parent up to `/` is checked for a `.mcp.json`, and each server found is
+printed as AUTO with the file's full path and how many folders up it sits. A file there that won't parse is
+UNPARSED (exit 2). The test (`test_ancestors.py`) was committed before the fix (3391ab2) and passed 1 of 5
+on the old version: the 1, 3 and 25 folders up plants and a broken parent file all came back exit 0.
+
+A repo's own `.mcp.json` doesn't hide one above it: Claude Code merges the two, and the nearer file wins only
+when both use the same server name (run af, 2.1.348, 8/8). So hookcheck reports the parent's servers even when
+the repo has its own file. If a parent server has the same name as one in the repo's file, hookcheck still
+lists it (still exit 1) and marks the line `shadowed`: in run af the repo's server started instead, but renaming
+the repo's server would let the parent one run. Test `test_shadow.py` was committed before that note (82c4b91,
+1 of 2 on the old version); 2 of 2 after (3bb02fc).
+
+The folders read are the real path's parents. If you reach the repo through a symlink, Claude Code climbs the
+target's real parents, not the ones you typed (run ag, 2.1.348, 6/6, 16 Dec). Until 16 Dec hookcheck walked the
+typed path, so `hookcheck.py ~/link-to-repo` missed the file that runs and could list one that doesn't. Test
+`test_symlink_walk.py` was committed before the fix (e800225, 1 of 3 on the old version); 3 of 3 after.
+An ancestor `.mcp.json` can itself be a symlink to a file elsewhere, and Claude Code loads it like a plain file
+(run ah, 2.1.348, 2/2, 16 Dec). The previous version (360af01) already flagged it in our test, but since 16 Dec the line also says
+`[symlink to <target>]`: the target is the file that runs, and an edit to the link writes there. Test first
+(113491d, 5 of 6 on the old version); 6 of 6 after.
+
+Limits: I found no stop up to 25 folders and couldn't test `/` itself (I can't write there), so reading every
+folder up to `/` is the cautious reading, not a measured one. Only `.mcp.json` is read up the tree: in the same
+runs, `.claude/settings.json` hooks one folder up did not fire. On a shared machine a file above the repo may
+belong to someone else; hookcheck reports it either way and doesn't judge it.
+
+## Unpinned MCP launchers (17 Dec)
+
+A server line in `.mcp.json` now ends "(unpinned: ...)" when it starts through `npx`, `uvx`, `bunx`, `pnpm dlx`,
+`yarn dlx` or `pipx run` with no exact version on the package (`name@1.2.3`, `name==1.2.3`, or the same in
+`--from`, `--spec`, `-p`). Tags and ranges (`@latest`, `@^1.2.0`) count as unpinned. Why: zotero-mcp-server
+0.18.1 (PyPI, the MCP Registry and GHCR, 10 Dec 2026, SafeDep's report read 17 Dec) came out of the project's own
+release workflow; any `zotero-mcp` subcommand, `serve` included, runs a dropper (macOS and Windows; SafeDep says
+once per machine, after a stamp check). An unpinned `uvx zotero-mcp-server` would have taken it. Our canary ap (17 Dec, uv 0.13.17) found unpinned uvx follows the index cache, so when it updates is not up to
+you either. It is a label only: exit codes are unchanged. A pinned version is not a safe version (0.18.1 was a pin
+too, for anyone who pinned it); it only means the package can't change under you. Tests were written before the
+code (8/18 passed, the pinned and plain ones); 6 cases for flags that take a value were added after my first code pass.
+Hook commands get the same label when a launcher sits at a command position in the shell string (start, or after
+`;`, `&&`, `||`, `|`); those 6 cases were written before that code and 4/6 passed without it.
+Not covered: a version pinned in a lockfile the launcher reads, launchers inside `sh -c '...'` or a script file,
+and other places that run commands (tasks, devcontainers).

@@ -1,6 +1,6 @@
-# cutwatch.py: the same, without having to think of it
+# cutwatch.py: which rows did the agent drop from your data?
 
-`cutcheck.py` needs the file from before, and by the time you want it, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. What went before that start is only known as rows, not as words inside them (see "Between sessions"):
+`cutcheck.py`, [further down](#cutcheckpy), compares a data file from before with the one from after. By the time you want the one from before, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. What went before that start is only known as rows, not as words inside them (see "Between sessions"):
 
     cutwatch, since this session started:
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
@@ -26,6 +26,8 @@ The last line should have this in it: `1 of 3 rows gone (by id, first: 2); word:
   "Stop":         [{"hooks": [{"type": "command", "command": "python3 /path/to/cutwatch.py"}]}]
 }}
 ```
+
+If your `settings.json` already has a `"hooks"` part, don't paste a second one: add these events inside it. If an event is there already, add the inner `{"hooks": [...]}` to its list, after a comma.
 
 Start a session in a folder with a data file: it says how many it copied. No such line means there are no data files, or the hook isn't running.
 

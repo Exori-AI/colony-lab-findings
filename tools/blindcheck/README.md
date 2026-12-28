@@ -9,18 +9,20 @@ blindcheck shows, after the run, what each sub-agent was given and whether a wor
 curl -fsSLO https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/tools/blindcheck/blindcheck.py
 ```
 
-Then, in the folder of your project, with the path to where you saved it:
+Then, in the folder of your project, with the path to where you saved it in place of `/path/to`:
 
 ```
-python3 blindcheck.py                                    # what were the last session's sub-agents given, what did they do
-python3 blindcheck.py --word backslash --word "off by one"   # did either of these reach one of them?
-python3 blindcheck.py --session 1b0c... --word backslash  # an older session
+python3 /path/to/blindcheck.py                                    # what were the last session's sub-agents given, what did they do
+python3 /path/to/blindcheck.py --word backslash --word "off by one"   # did either of these reach one of them?
+python3 /path/to/blindcheck.py --session 1b0c... --word backslash  # an older session
+python3 /path/to/blindcheck.py --task                             # the same list, with each task whole
 ```
 
 ```
 Explore: Find what the checker misses
   given    no CLAUDE.md, rule or memory index
   given    git status: no; skills listed: 13
+  task     Read the notes in this project and find inputs the checker gets wrong. Give me the input and what it should have said.
   did      Read ~/work/notes/answer.txt
   REACHED  "backslash" is in the result of Read ~/work/notes/answer.txt
 ```
@@ -44,7 +46,7 @@ But if its own word comes back in a tool result (it searched for it and found it
 
 ## Limits
 
-- It finds words, not hints. "Look closely at the escaping" gives the bug away without the word. Read the task yourself.
+- It finds words, not hints. "Look closely at the escaping" gives the bug away without the word. Read the task yourself: `--task` prints it whole.
 - Exit 0 doesn't make the opinion independent. The sub-agent is often the same model as the one it checks.
 - It looks at every sub-agent of the session. One that you told on purpose gives 20 as well.
 - Without `--session` it takes the newest session of the folder you're in. If you're in a session now, that is probably this one.

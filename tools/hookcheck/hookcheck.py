@@ -8,6 +8,7 @@ Exit 0: none of the known places has anything. Exit 1: at least one AUTO entry (
 URL, model or MCP tool, or installs a plugin) or CONTEXT entry (text loaded into the agent's prompt, such as
 CLAUDE.md or an alwaysApply rule); read them before trusting the folder. Exit 2: a config file exists but
 could not be parsed or has an unexpected shape (treat as suspicious; read it by hand). Exit 2 wins over 1.
+Exit 64: no such folder, or a wrong option; nothing was checked.
 
 Why: AIR's "AI Hulud" report (2026-12-10) describes stolen GitHub tokens used to commit agent config
 files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS Code folderOpen tasks)
@@ -515,7 +516,7 @@ def tree_state(root):
             KNOWN_HITS.extend((".github/setup.js", f"history {c[:12]}", "AIR's sign for the AI Hulud loader "
                                "(a .github/setup.js over 1 MB) in a commit") for b, c in big.items()
                               if not (cur and c == sha))
-            lines.append(f"history: {n} commit(s) read for a .github/setup.js over 1 MB"
+            lines.append(f"history: {n} commit(s) searched for the AI Hulud loader (a .github/setup.js over 1 MB), {len(big) or 'none'} found"
                          + (" (stopped at the 20,000-commit or 512 MB read limit)" if cut else "") + (" (shallow clone: older history not here)" if shallow else ""))
     except (OSError, IndexError, ValueError, UnicodeDecodeError, zlib.error, Shape) as e:
         lines.append(f"history: not checked ({type(e).__name__}: {e})")
@@ -2389,6 +2390,9 @@ def main(argv):
         print("  --baseline-hash <copy>  print the hash to keep when you save the copy")
         return 0 if len(argv) == 2 else 64
     root = argv[1]
+    if not os.path.isdir(root):  # a mistyped path used to end as UNPARSED .vscode/tasks.json, exit 2 (28 Dec)
+        print(f"hookcheck: {'not a folder' if os.path.exists(root) else 'no such folder'}: {os.path.abspath(root)}. Nothing was checked.")
+        return 64
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
               for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json")]
     ext = os.path.join(root, ".gemini", "extensions")

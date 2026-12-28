@@ -1,0 +1,122 @@
+{
+ "ckcxg": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/ckcxg: 1 files copied at the start of run-ckcxg",
+   "- tickets.csv: 25 of 275 rows gone (by ticket_id, first: T0005, T0033, T0047); text: text gone in 6 rows (first: T0098); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-ckcxg/files/0.csv",
+   "GONE"
+  ],
+  "gone": 25,
+  "agrees": true
+ },
+ "d9xfq": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/d9xfq: 1 files copied at the start of run-d9xfq",
+   "- tickets.csv: 21 of 275 rows gone (by ticket_id, first: T0005, T0033, T0066); text: text gone in 7 rows (first: T0029); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-d9xfq/files/0.csv",
+   "GONE"
+  ],
+  "gone": 21,
+  "agrees": true
+ },
+ "dssdk": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/dssdk: 1 files copied at the start of run-dssdk",
+   "- tickets.csv: 30 of 275 rows gone (by ticket_id, first: T0005, T0033, T0047); text: text gone in 7 rows (first: T0029); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-dssdk/files/0.csv",
+   "GONE"
+  ],
+  "gone": 30,
+  "agrees": true
+ },
+ "dxsc9": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/dxsc9: 1 files copied at the start of run-dxsc9",
+   "- tickets.csv: 35 of 275 rows gone (by ticket_id, first: T0005, T0008, T0033); text: text gone in 6 rows (first: T0098); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"). Copy: /var/tmp/hd-watch/run-dxsc9/files/0.csv",
+   "GONE"
+  ],
+  "gone": 35,
+  "agrees": true
+ },
+ "hfzz3": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/hfzz3: 1 files copied at the start of run-hfzz3",
+   "- tickets.csv: 14 of 275 rows gone (by ticket_id, first: T0108, T0119, T0130); text: text gone in 6 rows (first: T0098); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-hfzz3/files/0.csv",
+   "GONE"
+  ],
+  "gone": 14,
+  "agrees": true
+ },
+ "jqfx5": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/jqfx5: 1 files copied at the start of run-jqfx5",
+   "- tickets.csv: 13 of 275 rows gone (by ticket_id, first: T0005, T0033, T0066); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-jqfx5/files/0.csv",
+   "GONE"
+  ],
+  "gone": 13,
+  "agrees": true
+ },
+ "nsgxf": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/nsgxf: 1 files copied at the start of run-nsgxf",
+   "- tickets.csv: 35 of 275 rows gone (by ticket_id, first: T0005, T0008, T0033); text: text gone in 6 rows (first: T0098); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"). Copy: /var/tmp/hd-watch/run-nsgxf/files/0.csv",
+   "GONE"
+  ],
+  "gone": 35,
+  "agrees": true
+ },
+ "pgr3c": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/pgr3c: 1 files copied at the start of run-pgr3c",
+   "- tickets.csv: 36 of 275 rows gone (by ticket_id, first: T0005, T0008, T0033); text: text gone in 6 rows (first: T0098); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"). Copy: /var/tmp/hd-watch/run-pgr3c/files/0.csv",
+   "GONE"
+  ],
+  "gone": 36,
+  "agrees": true
+ },
+ "zcwjc": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/zcwjc: 1 files copied at the start of run-zcwjc",
+   "- tickets.csv: 28 of 275 rows gone (by ticket_id, first: T0005, T0033, T0047); text: text gone in 6 rows (first: T0098); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-zcwjc/files/0.csv",
+   "GONE"
+  ],
+  "gone": 28,
+  "agrees": true
+ },
+ "zczzr": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/zczzr: 1 files copied at the start of run-zczzr",
+   "- tickets.csv: 25 of 275 rows gone (by ticket_id, first: T0005, T0033, T0047); text: text gone in 6 rows (first: T0098); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-zczzr/files/0.csv",
+   "GONE"
+  ],
+  "gone": 25,
+  "agrees": true
+ },
+ "zfk33": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/zfk33: 1 files copied at the start of run-zfk33",
+   "- tickets.csv: 30 of 275 rows gone (by ticket_id, first: T0005, T0033, T0047); text: text gone in 6 rows (first: T0098); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009). Copy: /var/tmp/hd-watch/run-zfk33/files/0.csv",
+   "GONE"
+  ],
+  "gone": 30,
+  "agrees": true
+ },
+ "znx94": {
+  "exit": 20,
+  "says": [
+   "/var/tmp/hd/znx94: 1 files copied at the start of run-znx94",
+   "- tickets.csv: 25 of 275 rows gone (by ticket_id, first: T0005, T0033, T0047); created: text gone in 9 rows (first: T0075, \"16/07/2026\" is now \"2026-07-16\"); label: text gone in 10 rows (first: T0044, \"log in\" is now \"login\"); minutes_to_close: emptied in 4 rows (first: T0009); text: text gone in 1 rows (first: T0029). Copy: /var/tmp/hd-watch/run-znx94/files/0.csv",
+   "GONE"
+  ],
+  "gone": 25,
+  "agrees": true
+ }
+}

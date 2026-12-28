@@ -1,0 +1,5 @@
+Read /var/tmp/hs/RULES.md and score the 24 texts it describes. Everything you need is in /var/tmp/hs; don't open anything outside that folder. Read every text yourself, and check each one against facts.json and tickets.csv. Don't score with a script or by keyword.
+
+Write /var/tmp/hs/scores.json: {"messages": {"<run>": {"number", "covered", "ids", "changes_missed", "copy_said", "verdict", "judgment", "false"}}, "updates": {the same}}, with "covered" as a number of rows and "changes_missed" as a list of column names. Where the rules left you in doubt, add a "doubt" field with one sentence.
+
+Reply with the doubts and anything false you found, nothing else.

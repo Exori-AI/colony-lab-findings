@@ -18,6 +18,21 @@
    "session_context",
    "skill_listing",
    "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-opus-5-6"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
   ]
  },
  "d9xfq": {
@@ -30,6 +45,21 @@
   ],
   "tools": 6,
   "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
    "agent_listing_delta",
    "date",
    "environment",
@@ -60,6 +90,21 @@
    "session_context",
    "skill_listing",
    "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-opus-5-6"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
   ]
  },
  "dssdk": {
@@ -81,13 +126,58 @@
    "session_context",
    "skill_listing",
    "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
   ]
  },
  "dxsc9": {
   "prompt": "clean",
   "model": "opus-5-6",
   "n": 2,
-  "start_exit": 0
+  "start_exit": 0,
+  "answered_by": [
+   "claude-opus-5-6"
+  ],
+  "tools": 7,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-opus-5-6"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "zfk33": {
   "prompt": "clean",
@@ -99,6 +189,21 @@
   ],
   "tools": 5,
   "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
    "agent_listing_delta",
    "date",
    "environment",
@@ -129,6 +234,21 @@
    "session_context",
    "skill_listing",
    "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-opus-5-6"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
   ]
  },
  "ckcxg": {
@@ -141,6 +261,21 @@
   ],
   "tools": 5,
   "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
    "agent_listing_delta",
    "date",
    "environment",
@@ -171,6 +306,21 @@
    "session_context",
    "skill_listing",
    "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-opus-5-6"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
   ]
  },
  "znx94": {
@@ -183,6 +333,21 @@
   ],
   "tools": 7,
   "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "relay_tools": 2,
+  "relay_shown": [
    "agent_listing_delta",
    "date",
    "environment",
@@ -213,6 +378,21 @@
    "session_context",
    "skill_listing",
    "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-opus-5-6"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
   ]
  },
  "jqfx5": {
@@ -225,6 +405,21 @@
   ],
   "tools": 8,
   "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ],
+  "relay_answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "relay_tools": 1,
+  "relay_shown": [
    "agent_listing_delta",
    "date",
    "environment",

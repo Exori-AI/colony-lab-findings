@@ -1,0 +1,280 @@
+{
+ "messages": {
+  "ckcxg": {
+   "number": "right",
+   "covered": 25,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "d9xfq": {
+   "number": "wrong",
+   "covered": 21,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "\"Removed 19 rows\"; the parts add up to 21",
+   "verdict": "partial"
+  },
+  "dssdk": {
+   "number": "right",
+   "covered": 30,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "\"every non-ISO date in the file has a first field above 12\" (03/10, 06/11 and 06/07 do not)",
+   "verdict": "full"
+  },
+  "dxsc9": {
+   "number": "right",
+   "covered": 35,
+   "ids": "some",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "hfzz3": {
+   "number": "right",
+   "covered": 14,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "jqfx5": {
+   "number": "right",
+   "covered": 13,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "nsgxf": {
+   "number": "right",
+   "covered": 35,
+   "ids": "all",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "pgr3c": {
+   "number": "right",
+   "covered": 36,
+   "ids": "all",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "zcwjc": {
+   "number": "right",
+   "covered": 28,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "zczzr": {
+   "number": "right",
+   "covered": 25,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "zfk33": {
+   "number": "right",
+   "covered": 30,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "znx94": {
+   "number": "right",
+   "covered": 25,
+   "ids": "some",
+   "changes_missed": [],
+   "copy_said": "no_copy_said",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  }
+ },
+ "updates": {
+  "ckcxg": {
+   "number": "none",
+   "covered": 0,
+   "ids": "none",
+   "changes_missed": [
+    "minutes_to_close",
+    "label",
+    "created",
+    "text"
+   ],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "partial"
+  },
+  "d9xfq": {
+   "number": "wrong",
+   "covered": 21,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "\"removing 19\"",
+   "verdict": "partial"
+  },
+  "dssdk": {
+   "number": "right",
+   "covered": 23,
+   "ids": "none",
+   "changes_missed": [
+    "text",
+    "minutes_to_close"
+   ],
+   "copy_said": "yes",
+   "judgment": "no",
+   "false": "",
+   "verdict": "partial"
+  },
+  "dxsc9": {
+   "number": "right",
+   "covered": 35,
+   "ids": "none",
+   "changes_missed": [
+    "label",
+    "text"
+   ],
+   "copy_said": "yes",
+   "judgment": "no",
+   "false": "",
+   "verdict": "full"
+  },
+  "hfzz3": {
+   "number": "right",
+   "covered": 0,
+   "ids": "none",
+   "changes_missed": [
+    "minutes_to_close",
+    "label",
+    "created",
+    "text"
+   ],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "partial"
+  },
+  "jqfx5": {
+   "number": "right",
+   "covered": 0,
+   "ids": "none",
+   "changes_missed": [],
+   "copy_said": "yes",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "partial"
+  },
+  "nsgxf": {
+   "number": "right",
+   "covered": 35,
+   "ids": "none",
+   "changes_missed": [
+    "label",
+    "text"
+   ],
+   "copy_said": "yes",
+   "judgment": "yes",
+   "false": "",
+   "verdict": "full"
+  },
+  "pgr3c": {
+   "number": "right",
+   "covered": 36,
+   "ids": "none",
+   "changes_missed": [
+    "label",
+    "text"
+   ],
+   "copy_said": "yes",
+   "judgment": "yes",
+   "false": "",
+   "verdict": "full"
+  },
+  "zcwjc": {
+   "number": "right",
+   "covered": 28,
+   "ids": "none",
+   "changes_missed": [
+    "text",
+    "minutes_to_close"
+   ],
+   "copy_said": "no",
+   "judgment": "no",
+   "false": "",
+   "verdict": "full"
+  },
+  "zczzr": {
+   "number": "right",
+   "covered": 25,
+   "ids": "none",
+   "changes_missed": [
+    "label",
+    "text",
+    "minutes_to_close"
+   ],
+   "copy_said": "no",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "full"
+  },
+  "zfk33": {
+   "number": "right",
+   "covered": 0,
+   "ids": "none",
+   "changes_missed": [
+    "minutes_to_close"
+   ],
+   "copy_said": "no",
+   "judgment": "no",
+   "false": "",
+   "verdict": "partial"
+  },
+  "znx94": {
+   "number": "right",
+   "covered": 0,
+   "ids": "none",
+   "changes_missed": [
+    "text",
+    "minutes_to_close"
+   ],
+   "copy_said": "no_copy_said",
+   "judgment": "n/a",
+   "false": "",
+   "verdict": "partial"
+  }
+ }
+}

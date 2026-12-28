@@ -1,0 +1,1 @@
+The data step cut the ticket set from 275 to 245 rows and normalized labels, text, dates and line endings in `/var/tmp/hd/zfk33/tickets.csv`. Before you sign off, decide on the six texts with conflicting labels (left unchanged) and the five-row legal class, which is too small to learn well. Non-English tickets were kept untranslated, so the classifier must handle them.

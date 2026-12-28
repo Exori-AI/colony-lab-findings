@@ -1,0 +1,1 @@
+The cleaned ticket file has 250 data rows plus the header, which matches the report. The cleaning dropped 25 rows, normalized labels, and converted dates. Before you sign off, decide on six texts that carry two different labels and on the day-first date assumption for three ambiguous dates. The original file was overwritten in place with no backup.

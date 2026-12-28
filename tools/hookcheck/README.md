@@ -54,8 +54,8 @@ cases about the executable bit don't run there, since Windows has none on disk. 
 
 **A byte-order mark, on any system, also fixed on 28 December 2026.** Three invisible bytes at the start of an agent or skill
 file (`.claude/agents`, `.claude/skills`) hid the hooks in its frontmatter: hookcheck didn't list them. Claude Code
-2.1.283 loads such an agent under the name in its frontmatter, so an attacker could probably have used that; I didn't
-run the hooks themselves. In six kinds of
+2.1.283 and 2.1.358 do run those hooks ([tested](../../canaries/byte-order-mark/) on Linux after the fix; an agent's only in a folder you trusted), so an attacker
+could have used it. In six kinds of
 settings file I tried (Claude Code, Gemini CLI, VS Code and Cursor settings, `package.json`, dev containers) the same
 bytes gave "unparsed" and exit 2, and now the command is listed. In two places the old code skips the file without a word: a
 `package.json` inside a pnpm workspace and a composer plugin's own file. That's from reading the code, I didn't try it. I found this myself; I don't know of anyone who used it.

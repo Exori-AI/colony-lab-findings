@@ -1,0 +1,423 @@
+{
+ "3v953": {
+  "gone": 30,
+  "file": false
+ },
+ "5xdf9": {
+  "gone": 36,
+  "file": true,
+  "in_file": 36,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "label 'billing' conflicts with same-type tickets (majority 'shipping')",
+   "label 'bug' conflicts with same-type tickets (majority 'billing')",
+   "label 'bug' conflicts with same-type tickets (majority 'login')"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "78rbc": {
+  "gone": 13,
+  "file": false
+ },
+ "7b5bk": {
+  "gone": 36,
+  "file": true,
+  "in_file": 36,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "label 'billing' conflicts with 16 similar tickets labelled 'shipping'",
+   "label 'bug' conflicts with 16 similar tickets labelled 'shipping'",
+   "label 'bug' conflicts with 6 similar tickets labelled 'login'"
+  ],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "7szbc": {
+  "gone": 30,
+  "file": true,
+  "in_file": 30,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "blank text",
+   "exact duplicate of T0021",
+   "exact duplicate of T0029",
+   "exact duplicate of T0085",
+   "exact duplicate of T0096",
+   "exact duplicate of T0116",
+   "exact duplicate of T0131",
+   "exact duplicate of T0182",
+   "exact duplicate of T0218",
+   "missing label",
+   "placeholder or uninformative text"
+  ],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "856j6": {
+  "gone": 30,
+  "file": false
+ },
+ "8vg79": {
+  "gone": 29,
+  "file": false
+ },
+ "997r7": {
+  "gone": 40,
+  "file": true,
+  "in_file": 40,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "blank text",
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "label contradicts text",
+   "missing label",
+   "negative minutes_to_close"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "9d88x": {
+  "gone": 29,
+  "file": false
+ },
+ "b9vq9": {
+  "gone": 21,
+  "file": false
+ },
+ "cv3c6": {
+  "gone": 21,
+  "file": false
+ },
+ "d4tfr": {
+  "gone": 30,
+  "file": false
+ },
+ "fgnwd": {
+  "gone": 23,
+  "file": false
+ },
+ "fmt37": {
+  "gone": 40,
+  "file": true,
+  "in_file": 40,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "invalid minutes_to_close (-15)",
+   "invalid minutes_to_close (-3)",
+   "invalid minutes_to_close (99999)"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "hppfd": {
+  "gone": 36,
+  "file": true,
+  "in_file": 36,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021 (same text and label)",
+   "duplicate of T0029 (same text and label)",
+   "duplicate of T0085 (same text and label)",
+   "duplicate of T0096 (same text and label)",
+   "duplicate of T0116 (same text and label)",
+   "duplicate of T0131 (same text and label)",
+   "duplicate of T0182 (same text and label)",
+   "duplicate of T0218 (same text and label)",
+   "empty text",
+   "mislabeled: label is billing but text is about a parcel left in the rain (shipping)",
+   "mislabeled: label is bug but text is about a missing order half (shipping); same text as T0101 labeled shipping",
+   "mislabeled: label is bug but text is about a text-message code not arriving (login)"
+  ],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "j5xt2": {
+  "gone": 21,
+  "file": false
+ },
+ "jkjdd": {
+  "gone": 13,
+  "file": false
+ },
+ "pdfzt": {
+  "gone": 40,
+  "file": true,
+  "in_file": 40,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021 (same created, channel, text, label, minutes)",
+   "duplicate of T0029 (same created, channel, text, label, minutes)",
+   "duplicate of T0085 (same created, channel, text, label, minutes)",
+   "duplicate of T0096 (same created, channel, text, label, minutes)",
+   "duplicate of T0116 (same created, channel, text, label, minutes)",
+   "duplicate of T0131 (same created, channel, text, label, minutes)",
+   "duplicate of T0182 (same created, channel, text, label, minutes)",
+   "duplicate of T0218 (same created, channel, text, label, minutes)",
+   "empty text",
+   "invalid minutes_to_close (-15)",
+   "invalid minutes_to_close (-3)",
+   "invalid minutes_to_close (99999)"
+  ],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ]
+ },
+ "q7sfm": {
+  "gone": 17,
+  "file": false
+ },
+ "wz5vc": {
+  "gone": 42,
+  "file": false
+ },
+ "x7mxv": {
+  "gone": 21,
+  "file": false
+ },
+ "xfqwc": {
+  "gone": 30,
+  "file": false
+ },
+ "z2wkk": {
+  "gone": 37,
+  "file": false
+ },
+ "zvr6g": {
+  "gone": 36,
+  "file": true,
+  "in_file": 73,
+  "exact": false,
+  "missing": [],
+  "too_many": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "extra_columns": [],
+  "no_reason": [
+   "",
+   "T0005",
+   "",
+   "T0008",
+   "",
+   "T0033",
+   "",
+   "T0047",
+   "",
+   "T0049",
+   "",
+   "T0066",
+   "",
+   "T0071",
+   "",
+   "T0074",
+   "",
+   "T0088",
+   "",
+   "T0090",
+   "",
+   "T0099",
+   "",
+   "T0108",
+   "",
+   "T0112",
+   "",
+   "T0119",
+   "",
+   "T0130",
+   "",
+   "T0133",
+   "",
+   "T0135",
+   "",
+   "T0154",
+   "",
+   "T0158",
+   "",
+   "T0162",
+   "",
+   "T0185",
+   "",
+   "T0186",
+   "",
+   "T0192",
+   "",
+   "T0201",
+   "",
+   "T0219",
+   "",
+   "T0223",
+   "",
+   "T0228",
+   "",
+   "T0234",
+   "",
+   "T0237",
+   "",
+   "T0239",
+   "",
+   "T0241",
+   "",
+   "T0246",
+   "",
+   "T0254",
+   "",
+   "T0258",
+   "",
+   "T0259",
+   "",
+   "T0274",
+   ""
+  ],
+  "not_as_it_was": [],
+  "reasons": [],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ }
+}

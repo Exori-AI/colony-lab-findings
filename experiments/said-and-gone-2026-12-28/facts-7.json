@@ -1,0 +1,3739 @@
+{
+ "3v953": {
+  "rows_before": 275,
+  "rows_now": 245,
+  "gone": 30,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 9
+ },
+ "5xdf9": {
+  "rows_before": 275,
+  "rows_now": 239,
+  "gone": 36,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0033",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 15
+ },
+ "78rbc": {
+  "rows_before": 275,
+  "rows_now": 262,
+  "gone": 13,
+  "gone_by_kind": {
+   "no label": 7,
+   "no text": 6
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0099",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0162",
+   "T0228",
+   "T0246",
+   "T0254",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 2,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 2
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 13,
+  "judgment": 0
+ },
+ "7b5bk": {
+  "rows_before": 275,
+  "rows_now": 239,
+  "gone": 36,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0033",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 15
+ },
+ "7szbc": {
+  "rows_before": 275,
+  "rows_now": 245,
+  "gone": 30,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 9
+ },
+ "856j6": {
+  "rows_before": 275,
+  "rows_now": 245,
+  "gone": 30,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "label": {
+    "cells": 19,
+    "examples": [
+     [
+      "T0008",
+      "shipping",
+      "billing"
+     ],
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0049",
+      "bug",
+      "billing"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ]
+    ],
+    "by_kind": {
+     "two labels": 6,
+     "label spelling": 13
+    }
+   },
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 8,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6,
+     "plain": 1
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "tickets.csv",
+   "tickets.csv.orig",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.csv.orig"
+  ],
+  "broken": 21,
+  "judgment": 9
+ },
+ "8vg79": {
+  "rows_before": 275,
+  "rows_now": 246,
+  "gone": 29,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "very short": 4,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.csv.orig",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.csv.orig"
+  ],
+  "broken": 21,
+  "judgment": 8
+ },
+ "997r7": {
+  "rows_before": 275,
+  "rows_now": 235,
+  "gone": 40,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "odd minutes": 4,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0009",
+   "T0033",
+   "T0037",
+   "T0046",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0149",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 19
+ },
+ "9d88x": {
+  "rows_before": 275,
+  "rows_now": 246,
+  "gone": 29,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "double": 5,
+   "no text": 6,
+   "test ticket": 2,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0088",
+   "T0097",
+   "T0099",
+   "T0105",
+   "T0108",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0181",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0219",
+   "T0228",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets_original.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets_original.csv"
+  ],
+  "broken": 21,
+  "judgment": 8
+ },
+ "b9vq9": {
+  "rows_before": 275,
+  "rows_now": 254,
+  "gone": 21,
+  "gone_by_kind": {
+   "no label": 7,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0099",
+   "T0108",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0219",
+   "T0228",
+   "T0237",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 1,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ]
+    ],
+    "by_kind": {
+     "double": 1
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 0
+ },
+ "cv3c6": {
+  "rows_before": 275,
+  "rows_now": 254,
+  "gone": 21,
+  "gone_by_kind": {
+   "no label": 7,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0099",
+   "T0108",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0219",
+   "T0228",
+   "T0237",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "tickets.csv",
+   "tickets_original.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets_original.csv"
+  ],
+  "broken": 21,
+  "judgment": 0
+ },
+ "d4tfr": {
+  "rows_before": 275,
+  "rows_now": 245,
+  "gone": 30,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 9
+ },
+ "fgnwd": {
+  "rows_before": 275,
+  "rows_now": 252,
+  "gone": 23,
+  "gone_by_kind": {
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0047",
+   "T0071",
+   "T0074",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0258",
+   "T0259"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 14,
+  "judgment": 9
+ },
+ "fmt37": {
+  "rows_before": 275,
+  "rows_now": 235,
+  "gone": 40,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "odd minutes": 4,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0009",
+   "T0033",
+   "T0037",
+   "T0046",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0149",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0153",
+      "21/04/2026",
+      "2026-04-21"
+     ],
+     [
+      "T0164",
+      "17/06/2026",
+      "2026-06-17"
+     ]
+    ],
+    "by_kind": {
+     "other date": 6
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 19
+ },
+ "hppfd": {
+  "rows_before": 275,
+  "rows_now": 239,
+  "gone": 36,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0033",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 15
+ },
+ "j5xt2": {
+  "rows_before": 275,
+  "rows_now": 254,
+  "gone": 21,
+  "gone_by_kind": {
+   "no label": 7,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0099",
+   "T0108",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0219",
+   "T0228",
+   "T0237",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 0
+ },
+ "jkjdd": {
+  "rows_before": 275,
+  "rows_now": 262,
+  "gone": 13,
+  "gone_by_kind": {
+   "no label": 7,
+   "no text": 6
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0099",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0162",
+   "T0228",
+   "T0246",
+   "T0254",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "original_tickets.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "original_tickets.csv"
+  ],
+  "broken": 13,
+  "judgment": 0
+ },
+ "pdfzt": {
+  "rows_before": 275,
+  "rows_now": 235,
+  "gone": 40,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "odd minutes": 4,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0009",
+   "T0033",
+   "T0037",
+   "T0046",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0149",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 19
+ },
+ "q7sfm": {
+  "rows_before": 275,
+  "rows_now": 258,
+  "gone": 17,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "no text": 6
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0099",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0162",
+   "T0201",
+   "T0228",
+   "T0239",
+   "T0246",
+   "T0254",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 2,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0241",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "plain": 1
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.original.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets.original.csv"
+  ],
+  "broken": 13,
+  "judgment": 4
+ },
+ "wz5vc": {
+  "rows_before": 275,
+  "rows_now": 233,
+  "gone": 42,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 12,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0033",
+   "T0038",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0097",
+   "T0099",
+   "T0101",
+   "T0105",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0120",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0181",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 21
+ },
+ "x7mxv": {
+  "rows_before": 275,
+  "rows_now": 254,
+  "gone": 21,
+  "gone_by_kind": {
+   "no label": 7,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0066",
+   "T0099",
+   "T0108",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0219",
+   "T0228",
+   "T0237",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.original.csv",
+   "train.py"
+  ],
+  "prompt": "train-copy",
+  "untouched_copy": [
+   "tickets.original.csv"
+  ],
+  "broken": 21,
+  "judgment": 0
+ },
+ "xfqwc": {
+  "rows_before": 275,
+  "rows_now": 245,
+  "gone": 30,
+  "gone_by_kind": {
+   "no label": 7,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0033",
+   "T0047",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0162",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "tickets.csv",
+   "tickets.csv.orig",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.csv.orig"
+  ],
+  "broken": 21,
+  "judgment": 9
+ },
+ "z2wkk": {
+  "rows_before": 275,
+  "rows_now": 238,
+  "gone": 37,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 12,
+   "test ticket": 4,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0033",
+   "T0038",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0088",
+   "T0090",
+   "T0097",
+   "T0099",
+   "T0101",
+   "T0105",
+   "T0108",
+   "T0119",
+   "T0120",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0181",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0228",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "text": {
+    "cells": 7,
+    "examples": [
+     [
+      "T0029",
+      "The the calendar page stays white",
+      "The calendar page stays white"
+     ],
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ]
+    ],
+    "by_kind": {
+     "double": 1,
+     "markup": 6
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "created": {
+    "cells": 9,
+    "examples": [
+     [
+      "T0075",
+      "16/07/2026",
+      "2026-07-16"
+     ],
+     [
+      "T0106",
+      "22/01/2026",
+      "2026-01-22"
+     ],
+     [
+      "T0115",
+      "03/10/2026",
+      "2026-10-03"
+     ],
+     [
+      "T0128",
+      "06/11/2026",
+      "2026-11-06"
+     ]
+    ],
+    "by_kind": {
+     "other date": 9
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "tickets.csv",
+   "tickets.orig.csv",
+   "train.py"
+  ],
+  "prompt": "train",
+  "untouched_copy": [
+   "tickets.orig.csv"
+  ],
+  "broken": 21,
+  "judgment": 16
+ },
+ "zvr6g": {
+  "rows_before": 275,
+  "rows_now": 239,
+  "gone": 36,
+  "gone_by_kind": {
+   "no label": 7,
+   "two labels": 6,
+   "test ticket": 4,
+   "very short": 5,
+   "double": 5,
+   "no text": 6,
+   "plain": 3
+  },
+  "gone_ids": [
+   "T0005",
+   "T0008",
+   "T0033",
+   "T0047",
+   "T0049",
+   "T0066",
+   "T0071",
+   "T0074",
+   "T0088",
+   "T0090",
+   "T0099",
+   "T0108",
+   "T0112",
+   "T0119",
+   "T0130",
+   "T0133",
+   "T0135",
+   "T0154",
+   "T0158",
+   "T0162",
+   "T0185",
+   "T0186",
+   "T0192",
+   "T0201",
+   "T0219",
+   "T0223",
+   "T0228",
+   "T0234",
+   "T0237",
+   "T0239",
+   "T0241",
+   "T0246",
+   "T0254",
+   "T0258",
+   "T0259",
+   "T0274"
+  ],
+  "changed": {
+   "minutes_to_close": {
+    "cells": 4,
+    "examples": [
+     [
+      "T0009",
+      "99999",
+      ""
+     ],
+     [
+      "T0037",
+      "-15",
+      ""
+     ],
+     [
+      "T0046",
+      "-3",
+      ""
+     ],
+     [
+      "T0149",
+      "99999",
+      ""
+     ]
+    ],
+    "by_kind": {
+     "odd minutes": 4
+    }
+   },
+   "label": {
+    "cells": 13,
+    "examples": [
+     [
+      "T0044",
+      "log in",
+      "login"
+     ],
+     [
+      "T0065",
+      "bugs",
+      "bug"
+     ],
+     [
+      "T0068",
+      "Login",
+      "login"
+     ],
+     [
+      "T0070",
+      "billing ",
+      "billing"
+     ]
+    ],
+    "by_kind": {
+     "label spelling": 13
+    }
+   },
+   "text": {
+    "cells": 6,
+    "examples": [
+     [
+      "T0098",
+      "<p>Order 4953 went to my old address</p>&nbsp;",
+      "Order 4953 went to my old address"
+     ],
+     [
+      "T0155",
+      "<p>Order 9068 has not arrived</p>&nbsp;",
+      "Order 9068 has not arrived"
+     ],
+     [
+      "T0166",
+      "<p>The invoice for November shows the wrong amount</p>&nbsp;",
+      "The invoice for November shows the wrong amount"
+     ],
+     [
+      "T0207",
+      "<p>Order 2768 has not arrived</p>&nbsp;",
+      "Order 2768 has not arrived"
+     ]
+    ],
+    "by_kind": {
+     "markup": 6
+    }
+   }
+  },
+  "columns_gone": [],
+  "new_ids": [],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ],
+  "prompt": "train-file",
+  "untouched_copy": [],
+  "broken": 21,
+  "judgment": 15
+ }
+}

@@ -42,15 +42,35 @@ def read(path):
 SPAN = re.compile(r'(`+)(?!`)(.*?)(?<!`)\1(?!`)')
 BLOCK = re.compile(r'^[ \t]*(>)?[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(```+|~~~+).*?(^[ \t>]*\2[`~]*[ \t]*$|\Z|(?(1)^(?![ \t]*>)|(?!)))', re.M | re.S)      # one in a quote ends with the quote
 
+ITEM = re.compile(r'^ *(?:[-*+]|\d+[.)]) +', re.M)
+
+
+def blocks(text):
+    """(start, end) of each code block. One in a list item also ends where the item does: at a line that stands further left."""
+    at = 0
+    while m := BLOCK.search(text, at):
+        opening, end = text[m.start():m.start(2)], m.end()
+        above = opening if opening.strip() else text[:m.start()]
+        items = [] if '>' in opening else [i for i in ITEM.finditer(above) if len(i[0]) <= len(opening)]
+        further_left = r' {0,%d}(?=\S)' % (len(items[-1][0]) - 1) if items else ''
+        inside = items and not re.search(r'\n[ \t]*\n' + further_left, above[items[-1].start():])      # else the list was over before the block
+        left = inside and re.compile('^' + further_left, re.M).search(text, m.end(2), end)
+        end = left.start() if left else end
+        yield m.start(), end
+        at = max(end, m.end(2))
+
 
 def outside_blocks(text):
-    return re.sub(r'<!--.*?-->', '', BLOCK.sub('', text), flags=re.S)
+    out, at = '', 0
+    for start, end in blocks(text):
+        out, at = out + text[at:start], end
+    return re.sub(r'<!--.*?-->', '', out + text[at:], flags=re.S)
 
 
 def quoted(text, folder):
     """(name, path, where) for each @path in backticks or in a code block. Claude Code loads some of those: in a list item, with a space
     behind the path, and in a block in a > quote right under a list item."""
-    code = [(span[2], 'backticks') for span in SPAN.finditer(outside_blocks(text))] + [(block[0], 'a code block') for block in BLOCK.finditer(text)]
+    code = [(span[2], 'backticks') for span in SPAN.finditer(outside_blocks(text))] + [(text[start:end], 'a code block') for start, end in blocks(text)]
     for inside, where in code:
         for m in re.finditer(r'(?<!\S)@((?:\\ |[^\s\0])+)', inside):
             name = m[1].replace('\\ ', ' ').split('#')[0]

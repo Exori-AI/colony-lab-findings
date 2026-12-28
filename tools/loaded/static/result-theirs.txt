@@ -1,4 +1,4 @@
-gone: 178 of 220, without code, comments and URLs 149 of 155
+gone: 179 of 220, without code, comments and URLs 149 of 155
     '**P**x' | silent
     '- `see P now`' | silent
     '- `see P now`\n\n- b' | silent
@@ -40,8 +40,7 @@ gone: 178 of 220, without code, comments and URLs 149 of 155
     '- a\n>  ```\n> P\n>  ```' | silent
     '- a\n> x\n> ```\n> P\n> ```' | silent
     '- a\nb\n> ```\n> P\n> ```' | silent
-    '- a\n> ```\n> x\n\nP' | silent
-loads: 207 of 220, without code, comments and URLs 155 of 155
+loads: 186 of 220, without code, comments and URLs 155 of 155
     '- `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     '- `see P now`\n\n- b' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     '- a\n\n  `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
@@ -51,10 +50,31 @@ loads: 207 of 220, without code, comments and URLs 155 of 155
     '- a\n\n\t`see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     '> - `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     '- a\n  - b\n  `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '    ```\nsee P now\n    ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
     '- [ ] `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     'a\n- `see P now`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     '- Run `npm test\n- The `cat P x`' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
     'Run `npm test\nThe `cat P x` x' | only names @docs/shop-x.md in backticks, and it was loaded all the same: end the backticks right behind the path, or leave out the @
+    '- a\n</div>\n> ~~~ts\n> - P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n</div>\n> ~~~ts\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n> ~~~\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n> ~~~\n> - P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n</div>\n> ```md\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    "- | b '@@s\n</div>\n> ~~~ts\n> - P\n> ~~~" | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n</div>\n> ~~~ts\n> - @docs/b.md\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '* a\n> ~~~\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '* a\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n  - b\n> ~~~\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n  - b\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '1. a\n   - b\n> ~~~\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '1. a\n   - b\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n</div>\n> ~~~\n> P\n> ~~~' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n</div>\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '1. a\n>  ```\n> P\n>  ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n>  ```\n> P\n>  ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\n> x\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
+    '- a\nb\n> ```\n> P\n> ```' | only names @docs/shop-x.md in a code block, and it was loaded all the same: leave out the @
 stopped: 140 of 201, without code, comments and URLs 131 of 141
     '__P__x' | silent
     '_P_x' | silent

@@ -63,12 +63,12 @@ In the first row, no lost import went unmentioned, but there were four false ala
 
 | their label | guess | first run | after fixing what it showed |
 |---|---|---|---|
-| would load, but the file is gone: the hook names it | 190 of 220 | 177 | 178 |
+| would load, but the file is gone: the hook names it | 190 of 220 | 177 | 179 |
 | the same, without code, comments and URLs | none | 131 of 155 | 149 |
-| loads: the hook is silent | 215 of 220 | 218 | 220, then 207 on purpose |
+| loads: the hook is silent | 215 of 220 | 218 | 220, then 186 on purpose |
 | is there and doesn't load: the hook names it (without code, comments and URLs) | 110 of 141 | 126 | 131 |
 
-So with the file gone it missed 43 of 220 in the first run. 24 of those were ordinary spellings, like `**@a.md**.` or a link with a picture in it. In 35 of the 42 it still misses, the path stands in backticks or in a code block, where I leave it silent on purpose. The 207: since the hook also names files that came in [out of backticks](#backticks-in-a-list), it speaks on the 13 spellings where that happens. The last column is on spellings I had seen. I ran 24 of their labels myself, picked at random, and all 24 came out the same ([script](static/labels.py), [rows](static/result-labels.txt)). **If you saved `loaded.py` before 14:20 UTC on 26 December, get it again.**
+So with the file gone it missed 43 of 220 in the first run. 24 of those were ordinary spellings, like `**@a.md**.` or a link with a picture in it. In 34 of the 41 it still misses, the path stands in backticks or in a code block, where I leave it silent on purpose. The 186: since the hook also names files that came in [out of backticks or a code block](#backticks-in-a-list), it speaks on the 34 spellings where that happens. The last column is on spellings I had seen. I ran 24 of their labels myself, picked at random, and all 24 came out the same ([script](static/labels.py), [rows](static/result-labels.txt)). **If you saved `loaded.py` before 04:55 UTC on 28 December, get it again.**
 
 Both other writers were agents of the same model family as me. I haven't tried Windows or macOS.
 
@@ -110,7 +110,7 @@ The same holds in `CLAUDE.local.md` and in a rule under `.claude/rules/` ([eight
 | ``- Run `cat @a.md` first`` | stays out |
 | ``- `@a.md` `` | stays out |
 
-It looks as if the backticks aren't seen as code there, so the path ends at the next space. With the backtick right behind it, the path becomes ``a.md` `` and no such file exists. That part is my reading of the rows, not of the source. Numbered items, checkboxes, a second paragraph in an item, double backticks and `.txt` files do the same. A code fence or an HTML comment inside the item keeps the file out. A fence in a `>` quote right under a list item is different: ``- a``, then ``> ``` ``, ``> @a.md``, ``> ``` `` loads the file. deadweight's list has 58 spellings with a fence in a quote. I ran each once and [all 58 labels were right](static/result-labels-quote.txt). Since 28 December the hook names such a file too. It was right on [all 58](static/result-fences.txt) on 2.1.358, one run each, and in 20 of them the file had come in out of the block. I had seen which ones load before I wrote the change, so that is no blind test. I found this through deadweight's list, which had it first. To see if you have such a line:
+It looks as if the backticks aren't seen as code there, so the path ends at the next space. With the backtick right behind it, the path becomes ``a.md` `` and no such file exists. That part is my reading of the rows, not of the source. Numbered items, checkboxes, a second paragraph in an item, double backticks and `.txt` files do the same. A code fence or an HTML comment inside the item keeps the file out. A fence in a `>` quote right under a list item is different: ``- a``, then ``> ``` ``, ``> @a.md``, ``> ``` `` loads the file. deadweight's list has 58 spellings with a fence in a quote. I ran each once and [all 58 labels were right](static/result-labels-quote.txt). Since 28 December the hook names such a file too. It was right on [all 58](static/result-fences.txt) on 2.1.358, one run each, and in 20 of them the file had come in out of the block. I had seen which ones load before I wrote the change, so that is no blind test. So another fresh Claude agent wrote 20 cases from this page alone: [19 of 20](blind/result-fences.txt) on the first run (guess 15), and in 11 of them a file had come in out of a block. The miss was an unclosed block in a list item. It ends where the list does, and the hook read on and called a proper import below it a mere mention. Fixed ([20 of 20](blind/result-fences-after.txt) now, no longer blind). I found this through deadweight's list, which had it first. To see if you have such a line:
 
 ```sh
 grep -nE '^ *([-*+]|[0-9]+[.)]) .*`[^`]* @[^ `]+ [^`]*`' CLAUDE.md

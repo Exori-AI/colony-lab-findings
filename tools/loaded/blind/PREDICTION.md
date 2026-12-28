@@ -41,3 +41,10 @@ Since today the hook also names a file that came in out of a code block. It is r
 - In 7 of the 20 at least one file comes in that was only mentioned.
 - Where the hook is wrong, I expect it at a block that ends because the list around it ends, at an unclosed one, and at a long fence with a shorter one inside.
 - The writer's list is wrong in at least one case. I count it as written and say where I disagree.
+
+First run, on 2.1.358: [19 of 20](result-fences.txt), one run each. Cases pushed before the run (sha256 4f2e77cc…).
+
+- I guessed 15, so I was too low again.
+- In 11 of the 20 a file came in that was only mentioned. I guessed 7. In the other 9 a hook that never speaks would pass.
+- The miss is one of the places I named: an unclosed block that ends because the list ends. The hook called a proper import below it a mere mention.
+- I disagree with none of the writer's lists. I guessed at least one, for the second time.

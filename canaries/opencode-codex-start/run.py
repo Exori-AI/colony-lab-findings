@@ -1,6 +1,6 @@
 """Do opencode and Codex start what a cloned repo's config names? One small repo per question.
 
-    python3 run.py opencode=path/to/opencode codex=path/to/codex opencode2=path/to/opencode
+    python3 run.py opencode=path/to/opencode codex=path/to/codex opencode2=path/to/opencode [-k words in a row's name]
 
 opencode is the 1.x program (npm opencode-ai), opencode2 the 2.x one (npm @opencode/cli). Both get the same repos.
 
@@ -34,6 +34,7 @@ GUESS2 = {
     ".opencode/tools/t.js": False,
     "V1 server, OPENCODE_DISABLE_PROJECT_CONFIG=1": True,
     ".opencode/plugins/p.js, same variable": True,
+    "current-docs server, enabled false": True,
 }
 # name, tool, files, options, guess: does the file appear?
 CASES = [
@@ -55,6 +56,8 @@ CASES = [
     ("shell line in a command, not used", "opencode", {".opencode/commands/c.md": "---\ndescription: c\n---\n!`touch $LEFT`\n"}, {}, False),
     ("V1 server, OPENCODE_DISABLE_PROJECT_CONFIG=1", "opencode", {"opencode.json": oc(mcp={"m": srv()})}, {"env2": OFF}, False),
     (".opencode/plugins/p.js, same variable", "opencode", {".opencode/plugins/p.js": PLUGIN}, {"env2": OFF}, False),
+    ("current-docs server, disabled true", "opencode", {"opencode.json": oc(mcp={"servers": {"m": srv(disabled=True)}})}, {}, False),
+    ("current-docs server, enabled false", "opencode", {"opencode.json": oc(mcp={"servers": {"m": srv(enabled=False)}})}, {}, False),
     ("nothing in the repo", "codex", {"README.md": "x"}, {}, False),
     ("server, folder trusted", "codex", {".codex/config.toml": TOML_MCP}, {}, True),
     ("server, folder not trusted", "codex", {".codex/config.toml": TOML_MCP}, {"trust": False}, False),
@@ -128,10 +131,13 @@ def main(argv):
 
 
 def rows(argv, verbose, status, cache):
+    pick = argv[argv.index("-k") + 1] if "-k" in argv else ""
     for tool, program in (a.split("=", 1) for a in argv if "=" in a):
         print(f"\n{tool} {subprocess.run([os.path.abspath(program), '--version'], capture_output=True, text=True, timeout=30).stdout.strip()}")
         print(f"{'repo':56} {'ran':4} {'asked model':12} {'hookcheck lists it':19}")
         for i, (name, t, files, opt, guess) in enumerate(c for c in CASES if c[1] == tool.rstrip("2")):
+            if pick not in name:
+                continue
             if tool == "opencode2":
                 guess = GUESS2.get(name, guess)
             ran, asked, listed, out = start(tool, program, files, cache=cache, **opt)

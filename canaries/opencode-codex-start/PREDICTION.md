@@ -29,7 +29,7 @@ three plugin rows and `.opencode/tools/t.js`, which didn't run in the container 
 opencode has a variable, `OPENCODE_DISABLE_PROJECT_CONFIG`, that people name as the off switch for a repo's config. Two rows ask whether it is:
 one with a V1 server, one with a plugin in `.opencode/plugins`. Guess: neither starts with the variable set to 1.
 
-## opencode 2.x, written 2026-12-28 at 14:20Z, before its first run
+## opencode 2.x, written 2026-12-28 at 14:18Z, before its first run
 
 I had missed that opencode 2.x exists. It is a different npm package (`@opencode/cli`, 2.6.7 today); `opencode-ai`, which I tested, stays at 1.19.6.
 So far I have run 2.6.7 on the empty repo only, to see that it reaches the stand-in model. It does.
@@ -42,3 +42,13 @@ Same 18 repos. I guess as I did for 1.x, except for these (from the 2.6.7 source
 - `OPENCODE_DISABLE_PROJECT_CONFIG=1`: both start, since I found no such variable in the files I read.
 
 I expect 14 of 18. Under 12 counts as wrong.
+
+## Two more rows for 2.x, written 2026-12-28 at 14:20Z, before their first run
+
+While the 2.6.7 run was still going it printed one row that matters for hookcheck: `"disabled": true` in the older format did not keep the server off.
+hookcheck skips that server, so on 2.x it would call the repo clean. Two rows decide the rule, both in the current format:
+
+- `"disabled": true`: stays off. That is the switch the current docs name.
+- `"enabled": false`: **starts**. I guess each format only knows its own switch.
+
+If both hold, hookcheck skips a server only for its own format's switch. On 1.19.6 all four stayed off, so there it will list some that don't start.

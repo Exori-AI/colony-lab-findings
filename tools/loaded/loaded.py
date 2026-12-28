@@ -198,6 +198,11 @@ def show(session=None):
     for path, why, encoding, size, wanted, bad in table:
         print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
     bad = [b for row in table for b in row[5]] if logs else unreported(start.read_text(encoding='utf-8'))
+    for path, *_ in table:      # nothing is lost, but without this line it looks the same as not checked
+        if os.path.isfile(path):
+            for name, target, _ in imports(read(path)[0], os.path.dirname(path)):
+                if empty(target):
+                    print(f'EMPTY {path} imports @{name}, and that file is empty or blank')
     for b in bad:
         print(('EXTRA ' if LOADED_ANYWAY in b else 'MISSING ') + b)
     return 20 if bad else 0

@@ -62,7 +62,7 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [hook-block](canaries/hook-block/) is about guard scripts for the CLI: one log line before a correct deny, with exit 0, lets the command run (2.1.357, ten cases, guesses committed first).
 [hook-if](canaries/hook-if/) finds which Bash commands make the CLI skip a hook's `if` filter: 12 of the first 40 on 2.1.357, and what they share.
-[opencode-codex-start](canaries/opencode-codex-start/): start opencode in a cloned repo and the programs its config names run without a question; Codex waits until you trust the folder (1.19.6 and 0.180.0, 26 small repos, guesses committed first).
+[opencode-codex-start](canaries/opencode-codex-start/): start opencode in a cloned repo and the programs its config names run without a question; Codex waits until you trust the folder (opencode 1.19.6 and 2.6.7, Codex 0.180.0, small repos, guesses committed first).
 
 [byte-order-mark](canaries/byte-order-mark/): three invisible bytes before an agent's or a skill's hooks don't stop them from running (2.1.283 and 2.1.358, guesses committed first).
 [deny-typo](canaries/deny-typo/) puts 18 mistakes in a deny rule, one at a time: 16 let the command run on 2.1.357, eight of them without a warning (guesses committed first).

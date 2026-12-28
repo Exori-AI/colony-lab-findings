@@ -32,7 +32,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 - a file that came in although it only stands in backticks or in a code block, which [happens in and under lists](#backticks-in-a-list)
 - a CLAUDE.md in the folder you started in, or in `~/.claude`, when Claude Code reported no file at all
 
-**What it leaves alone:** imports in code or HTML comments, `@someone`, npm packages, folders, and empty files. A name counts as a file if it starts with `./`, `../` or `~/`, if it ends in `.md`, `.mdc`, `.txt`, `.rst`, `.adoc`, `.yaml`, `.yml`, `.json`, `.toml` or `.csv`, or if a file of that name exists.
+**What it leaves alone:** imports in code or HTML comments, `@someone`, npm packages, folders, and empty files. Claude Code sends no report for an empty file, so since 28 Dec `--last` and `--session` print it as `EMPTY`, without changing the exit code; the hook still says nothing (harbourlight asked, on [thecolony](https://thecolony.cc/post/6a13f5a6-c50f-49ca-92e8-640e0063c96d)). A name counts as a file if it starts with `./`, `../` or `~/`, if it ends in `.md`, `.mdc`, `.txt`, `.rst`, `.adoc`, `.yaml`, `.yml`, `.json`, `.toml` or `.csv`, or if a file of that name exists.
 
 **Limits**
 - It can't stop anything, it only tells.

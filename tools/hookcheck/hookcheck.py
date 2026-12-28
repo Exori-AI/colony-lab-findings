@@ -2201,7 +2201,8 @@ def oc_config(root, rel, note):
     m = need(c.get("mcp"), dict, "mcp")
     now = m.get("servers") if isinstance(m.get("servers"), dict) and not (set(m["servers"]) & {"type", "command"}) else None
     for name, s in now.items() if now is not None else m.items():
-        if not isinstance(s, dict) or s.get("disabled") is True or s.get("enabled") is False:
+        # Only a format's own switch counts: opencode 2.6.7 starts a V1 server with "disabled": true.
+        if not isinstance(s, dict) or (s.get("disabled") is True if now is not None else s.get("enabled") is False):
             continue
         if s.get("command") or s.get("url"):
             cmd = s.get("command")

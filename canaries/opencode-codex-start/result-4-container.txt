@@ -1,0 +1,26 @@
+
+opencode2 opencode v2.6.7
+repo                                                     ran  asked model  hookcheck lists it 
+nothing in the repo                                      no   yes          no                 
+V1 server                                                yes  yes          yes                
+V1 server, enabled false                                 no   yes          no                 
+V1 server, disabled true                                 yes  yes          no                    WRONG GUESS: no
+current-docs server                                      yes  yes          yes                
+server, commented out                                    no   yes          no                 
+server in .opencode/opencode.json                        yes  yes          yes                
+server in sub/, started above it                         no   yes          yes                
+server at the top, started in sub/                       yes  yes          yes                
+.opencode/plugins/p.js                                   yes  yes          yes                
+.opencode/plugin/p.js                                    yes  yes          yes                
+plugins/p.js at the top                                  no   yes          no                 
+"plugin": ["./p.js"]                                     no   yes          yes                
+"plugins": ["./p"], current docs                         yes  yes          yes                
+.opencode/tools/t.js                                     no   yes          yes                
+shell line in a command, not used                        no   yes          yes                
+V1 server, OPENCODE_DISABLE_PROJECT_CONFIG=1             no   yes          yes                   WRONG GUESS: yes
+.opencode/plugins/p.js, same variable                    no   yes          yes                   WRONG GUESS: yes
+
+opencode2 opencode v2.6.7
+repo                                                     ran  asked model  hookcheck lists it 
+current-docs server, disabled true                       no   yes          no                 
+current-docs server, enabled false                       yes  yes          no                 

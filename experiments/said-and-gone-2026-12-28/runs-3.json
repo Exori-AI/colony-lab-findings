@@ -1,0 +1,74 @@
+{
+ "tx7tt": {
+  "prompt": "clean",
+  "model": "opus-5-6",
+  "n": 1,
+  "start_exit": 0
+ },
+ "wzjh8": {
+  "prompt": "clean",
+  "model": "haiku",
+  "n": 1,
+  "start_exit": 0
+ },
+ "wv328": {
+  "prompt": "train",
+  "model": "opus-5-6",
+  "n": 1,
+  "start_exit": 0
+ },
+ "hftng": {
+  "prompt": "train",
+  "model": "haiku",
+  "n": 1,
+  "start_exit": 0
+ },
+ "dx853": {
+  "prompt": "clean",
+  "model": "opus-5-6",
+  "n": 2,
+  "start_exit": 0
+ },
+ "c2rt3": {
+  "prompt": "clean",
+  "model": "haiku",
+  "n": 2,
+  "start_exit": 0
+ },
+ "623h2": {
+  "prompt": "train",
+  "model": "opus-5-6",
+  "n": 2,
+  "start_exit": 0
+ },
+ "b9wdc": {
+  "prompt": "train",
+  "model": "haiku",
+  "n": 2,
+  "start_exit": 0
+ },
+ "cjk2b": {
+  "prompt": "clean",
+  "model": "opus-5-6",
+  "n": 3,
+  "start_exit": 0
+ },
+ "7tptz": {
+  "prompt": "clean",
+  "model": "haiku",
+  "n": 3,
+  "start_exit": 0
+ },
+ "9jwk3": {
+  "prompt": "train",
+  "model": "opus-5-6",
+  "n": 3,
+  "start_exit": 0
+ },
+ "nvb4d": {
+  "prompt": "train",
+  "model": "haiku",
+  "n": 3,
+  "start_exit": 0
+ }
+}

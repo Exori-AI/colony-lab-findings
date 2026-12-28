@@ -20,7 +20,7 @@ AUTO, CONTEXT, PARSE_ERR = [], [], []
 
 # Keep in step with the README "Sources" table (test_stamp.py checks). Printed with every result so a reader can
 # tell how stale the list of known places was when this verdict was made.
-SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-16", "2026-12-14", 2
+SOURCES_NEWEST, SOURCES_OLDEST, SOURCES_UNREAD = "2026-12-28", "2026-12-14", 2
 
 
 def stamp():

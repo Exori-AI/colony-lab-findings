@@ -7,7 +7,7 @@ One session, by the id you gave it:         python3 loaded.py --session ID
 
 InstructionsLoaded tells it what Claude Code really loaded. At the prompt, a tool call and the end of an answer it reads
 those files again, looks for import lines, and says which ones Claude Code did not report, and which files came in though
-they were only named in backticks: nothing while all is well, each problem once (LOADED_OK=1 makes it say one line then
+they were only named in backticks or a code block: nothing while all is well, each problem once (LOADED_OK=1 makes it say one line then
 too). The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
 --last and --session exit 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
 """
@@ -40,19 +40,21 @@ def read(path):
 
 
 SPAN = re.compile(r'(`+)(?!`)(.*?)(?<!`)\1(?!`)')
+BLOCK = re.compile(r'^[ \t]*(>)?[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(```+|~~~+).*?(^[ \t>]*\2[`~]*[ \t]*$|\Z|(?(1)^(?![ \t]*>)|(?!)))', re.M | re.S)      # one in a quote ends with the quote
 
 
 def outside_blocks(text):
-    text = re.sub(r'^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(```+|~~~+).*?(^[ \t>]*\1[`~]*[ \t]*$|\Z)', '', text, flags=re.M | re.S)
-    return re.sub(r'<!--.*?-->', '', text, flags=re.S)
+    return re.sub(r'<!--.*?-->', '', BLOCK.sub('', text), flags=re.S)
 
 
 def quoted(text, folder):
-    """(name, path) for each @path in backticks. Claude Code loads some of those: in a list item, with a space behind the path."""
-    for span in SPAN.finditer(outside_blocks(text)):
-        for m in re.finditer(r'(?<!\S)@((?:\\ |[^\s\0])+)', span[2]):
+    """(name, path, where) for each @path in backticks or in a code block. Claude Code loads some of those: in a list item, with a space
+    behind the path, and in a block in a > quote right under a list item."""
+    code = [(span[2], 'backticks') for span in SPAN.finditer(outside_blocks(text))] + [(block[0], 'a code block') for block in BLOCK.finditer(text)]
+    for inside, where in code:
+        for m in re.finditer(r'(?<!\S)@((?:\\ |[^\s\0])+)', inside):
             name = m[1].replace('\\ ', ' ').split('#')[0]
-            yield name, os.path.realpath(os.path.join(folder, os.path.expanduser(name)))
+            yield name, os.path.realpath(os.path.join(folder, os.path.expanduser(name))), where
 
 
 def imports(text, folder):
@@ -121,9 +123,10 @@ def look(seen):
             if target not in seen and not empty(target):
                 bad.append(f'{path} imports @{name}, and it was not loaded ({reason(name, target, marks, os.path.dirname(path))})')
         out.append((path, why, encoding, size, len(wanted), bad))
-    for bad, path, name, target in mentioned:
+    for bad, path, name, target, where in mentioned:
         if seen.get(target) == 'include' and target not in meant:
-            bad.append(f'{path} only names @{name} in backticks, and it was {LOADED_ANYWAY}: end the backticks right behind the path, or leave out the @')
+            cure = 'leave out the @' if where == 'a code block' else 'end the backticks right behind the path, or leave out the @'
+            bad.append(f'{path} only names @{name} in {where}, and it was {LOADED_ANYWAY}: {cure}')
     return out
 
 

@@ -30,3 +30,6 @@ jobs:
       - name: cutcheck's own cases
         if: always()
         run: $(command -v python3 || command -v python) test.py
+      - name: names outside English
+        if: always()
+        run: $(command -v python3 || command -v python) ../test_utf8.py

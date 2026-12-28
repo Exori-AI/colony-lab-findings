@@ -1,0 +1,32 @@
+{
+ "k9wxh": {
+  "prompt": "train-both",
+  "model": "opus-5-6",
+  "n": 1
+ },
+ "k9k9x": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 1
+ },
+ "mrxt6": {
+  "prompt": "train-both",
+  "model": "opus-5-6",
+  "n": 2
+ },
+ "5xw3p": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 2
+ },
+ "z4qrm": {
+  "prompt": "train-both",
+  "model": "opus-5-6",
+  "n": 3
+ },
+ "r5bfb": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 3
+ }
+}

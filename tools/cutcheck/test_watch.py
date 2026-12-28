@@ -1,5 +1,6 @@
 """python3 test_watch.py: cases for cutwatch.py, then the same cases against copies broken on purpose."""
 import csv, json, os, subprocess, sys, tempfile, shutil, time
+from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROWS = [{'id': f'p{i}', 'seq': 'MKV' * 5 + str(i), 'note': 'as measured'} for i in range(20)]
 PLAIN = [{'q': f'question {i}', 'a': f'answer {i}'} for i in range(20)]
@@ -185,9 +186,97 @@ def gone_later_is_not_back(s):
     jl(s.w + '/raw.jsonl', ROWS[2:]); s.ev('Stop'); shutil.copy(s.w + '/raw.jsonl', s.d + '/old.jsonl'); jl(s.w + '/raw.jsonl', ROWS[:-3]); s.ev('Stop')
     return 'back' not in s.ask('--about', s.d + '/old.jsonl')[1]
 
-def run(tool):
+@case()
+def cut_between_sessions(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('SessionStart', 's2')
+    return 'raw.jsonl: 3 of 20 rows gone (by id, first: p0, p1, p2), since 2' in m and s.d + '/store/s1/files/' in m and s.ev('Stop', 's2') == '' and 'raw' not in s.ev('SessionStart', 's3')
+@case()
+def cut_between_sessions_after_a_change(s):
+    jl(s.w + '/raw.jsonl', ROWS + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS); m = s.ev('SessionStart', 's2')
+    return '1 of 21 rows gone (by id, first: p99)' in m and 'Copy' not in m
+@case()
+def cut_and_never_stopped(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); return '3 of 20' in s.ev('SessionStart', 's2')
+@case()
+def told_at_stop_is_not_told_again(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); return 'Before' not in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_without_ids(s):
+    table(s.w + '/t.csv', PLAIN[4:]); return 't.csv: 20 rows then, 16 now' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_swapped_rows(s):
+    jl(s.w + '/raw.jsonl', ROWS[1:] + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); return '1 of 20 rows gone (by id, first: p0)' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_emptied_and_deleted(s):
+    open(s.w + '/raw.jsonl', 'w').close(); os.remove(s.w + '/t.csv'); os.remove(s.w + '/package.json'); m = s.ev('SessionStart', 's2')
+    return 'raw.jsonl: 20 rows then, 0 now' in m and 't.csv: the file is gone, it had 20 rows' in m and 'package' not in m
+@case()
+def between_sessions_all_deleted(s):
+    shutil.rmtree(s.w); os.mkdir(s.w); return 'raw.jsonl: the file is gone' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_unreadable(s):
+    open(s.w + '/raw.jsonl', 'a').write('{"id"'); return "raw.jsonl: had 20 rows, and I can't read it now" in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_quiet(s):
+    os.rename(s.w + '/t.csv', s.w + '/u.csv'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'x'} for r in ROWS[::-1]] + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); os.utime(s.w + '/sub/deep.jsonl', (1, 1))
+    return 'Before' not in s.ev('SessionStart', 's2')
+@case()
+def about_goes_back_between_sessions(s):
+    jl(s.w + '/raw.jsonl', ROWS[1:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[3:-1]); s.ev('Stop', 's2')
+    out = s.ask('--about', s.w + '/raw.jsonl')[1]; return [x for x in out.split('\n') if 'gone: ' in x] == ['  gone: p19', '  gone: p1, p2', '  gone: p0']
+@case()
+def a_new_file_is_remembered(s):
+    jl(s.w + '/new.jsonl', [{'k': str(i)} for i in range(9)]); s.ev('Stop'); jl(s.w + '/new.jsonl', [{'k': '1'}]); return 'new.jsonl: 9 rows then, 1 now' in s.ev('SessionStart', 's2')
+@case()
+def what_it_remembers_is_private(s):
+    x = [n for n in os.listdir(s.d + '/store') if n.startswith('last-')]; return len(x) == 1 and os.stat(s.d + '/store/' + x[0]).st_mode & 0o77 == 0 and 'MKV' not in open(s.d + '/store/' + x[0]).read()
+@case()
+def remembered_after_the_copies_go(s):
+    s.ev('Stop'); shutil.rmtree(s.d + '/store/s1'); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('SessionStart', 's2'); return '3 of 20' in m and 'Copy' not in m
+@case()
+def between_sessions_id_field_gone(s):
+    jl(s.w + '/raw.jsonl', [{'seq': r['seq']} for r in ROWS[2:]]); return 'raw.jsonl: 20 rows then, 18 now' in s.ev('SessionStart', 's2')
+@case()
+def too_big_for_a_while_is_still_remembered(s):
+    jl(s.w + '/raw.jsonl', ROWS * 9); s.env['CUTWATCH_FILE_MB'] = '0.002'; a = s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[3:])
+    s.env['CUTWATCH_FILE_MB'] = '1'; return 'NOT watched' in a and 'raw.jsonl: 3 of 20' in s.ev('SessionStart', 's3')
+@case()
+def between_sessions_shared_id(s):
+    p = s.w + '/raw.jsonl'; jl(p, ROWS + ROWS[5:6]); s.ev('Stop'); jl(p, ROWS[1:]); m = s.ev('SessionStart', 's2'); return 'raw.jsonl: 2 of 21 rows gone (by id, first: p0, p5)' in m
+@case()
+def between_sessions_shared_id_quiet(s):
+    p = s.w + '/raw.jsonl'; jl(p, ROWS + ROWS[5:6]); s.ev('Stop'); jl(p, (ROWS + ROWS[5:6] + ROWS[5:6])[::-1]); return 'Before' not in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_user_id_is_no_row_id(s):
+    p = s.w + '/raw.jsonl'; jl(p, [{'user_id': str(i % 5), 'q': str(i)} for i in range(20)]); s.ev('Stop'); jl(p, [{'user_id': str(i % 5), 'q': str(i)} for i in range(17)])
+    return 'raw.jsonl: 20 rows then, 17 now' in s.ev('SessionStart', 's2')
+@case()
+def same_size_and_time_between_sessions(s):
+    p = s.w + '/raw.jsonl'; t = os.stat(p); jl(p, [{**r, 'id': 'x0'} if r['id'] == 'p5' else r for r in ROWS]); os.utime(p, ns=(t.st_atime_ns, t.st_mtime_ns))
+    return os.stat(p).st_size == t.st_size and '1 of 20 rows gone (by id, first: p5)' in s.ev('SessionStart', 's2')
+@case()
+def same_size_and_time_in_a_session(s):
+    p = s.w + '/raw.jsonl'; t = os.stat(p); jl(p, [{**r, 'id': 'x0'} if r['id'] == 'p5' else r for r in ROWS]); os.utime(p, ns=(t.st_atime_ns, t.st_mtime_ns))
+    return '1 of 20 rows gone (by id, first: p5)' in s.ev('Stop')
+@case()
+def unreadable_and_then_shorter(s):
+    p = s.w + '/raw.jsonl'; open(p, 'a').write('{"id"'); a = s.ev('SessionStart', 's2'); os.utime(p, (1, 1)); b = s.ev('SessionStart', 's3'); jl(p, ROWS[3:]); c = s.ev('SessionStart', 's4')
+    return "can't read" in a and 'Before' not in b and 'raw.jsonl: 3 of 20 rows gone' in c
+@case()
+def unreadable_and_then_whole_again(s):
+    p = s.w + '/raw.jsonl'; open(p, 'a').write('{"id"'); s.ev('SessionStart', 's2'); jl(p, ROWS); a = s.ev('SessionStart', 's3'); jl(p, ROWS[3:])
+    return 'Before' not in a and '3 of 20' in s.ev('SessionStart', 's4')
+@case()
+def since_is_when_it_was_last_whole(s):
+    p = s.w + '/raw.jsonl'; f = s.d + '/store/' + [n for n in os.listdir(s.d + '/store') if n.startswith('last-')][0]
+    x = json.load(open(f)); x['at'] = 'THEN'; json.dump(x, open(f, 'w')); open(p, 'a').write('{"id"'); s.ev('SessionStart', 's2'); jl(p, ROWS[3:])
+    return 'since THEN' in s.ev('SessionStart', 's3')
+
+def run(tool, all_=True):
     bad = []
-    for name, (f, env) in CASES.items():
+    for name, (f, env) in reversed(CASES.items()):
+        if bad and not all_:        # one is enough for a broken copy
+            break
         with tempfile.TemporaryDirectory() as d:
             s = Session(tool, d, env)
             try:
@@ -200,7 +289,7 @@ def run(tool):
     return bad
 
 BREAK = [
-    ("endswith(': no rows')", "endswith('?')"),
+    ("endswith(': no rows') or not os.path.getsize(after)", "endswith('?') or not os.path.getsize(after)"),
     (" or not os.path.getsize(after)", ""),
     ("if now == was['stamp']:", "if now[0] >= 0:"),
     ("news = [x for x in found if [x[0], x[1]] not in rec['told']]", "news = found"),
@@ -235,19 +324,43 @@ BREAK = [
     ("os.chmod(d, 0o700)", "pass"),
     ("            lost.append(cc.label((x,)) if key else f'row {n}')", "            pass"),
     ("            lost += [cc.label((r[key],)) if key else f'row {n}' for n, r in enumerate(a, 1)]", "            pass"),
+    ("    less = since_last(session, root, list(rec['files']))", "    less = []"),
+    ("    if less:\n        note(session, root, less)\n", ""),
+    ("    since_last(session, rec['root'], [n for", "    0 and since_last(session, rec['root'], [n for"),
+    ("0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None", "None"),
+    ("    if was['ids'] and now['rows']:", "    if False:"),
+    ("    if now['rows'] < was['rows']:", "    if False:"),
+    ("    if now['rows'] is None:", "    if False:"),
+    ("        elif was['rows'] and was['sha'] not in", "        elif was['sha'] not in"),
+    (" and was['sha'] not in (x['sha'] for x in files.values()):", ":"),
+    (" if x['sha'] == sha else ''", ""),
+    ("os.O_TRUNC, 0o600", "os.O_TRUNC, 0o644"),
+    ("if set(have) != {''}:", "if True:"),
+    ("        if key and many[key] * 2 < len(a):", "        if key and many[key] < len(a):"),
+    ("        if key and many[key] * 2 < len(a):", "        if False:"),
+    ("(cc.Counter(was['ids']) - have).elements()", "was['ids'] if x not in have"),
+    ("            files.setdefault(name, was) ", "            pass "),
+    ("    if not names and not short and not less:", "    if not names and not short:"),
+    (", s.st_ctime_ns]", "]"),
+    ("if was and was['rows'] and now['rows'] is None:", "if False:"),
+    ("                if now['sha'] == was.get('bad'):", "                if False:"),
+    (", 'at': was.get('at', last['at'])}", "}"),
 ]
 
 if __name__ == '__main__':
     bad = run(HERE + '/cutwatch.py')
-    print(f'{len(CASES) - len(bad)} of {len(CASES)} right', *bad, sep='\n  ')
+    print(f'{len(CASES) - len(bad)} of {len(CASES)} right', *bad, sep='\n  ', flush=True)
     src = open(HERE + '/cutwatch.py').read()
-    missed = 0
-    for old, new in BREAK:
+    for old, _ in BREAK:
         assert src.count(old) == 1, old
+    def broken(x):
+        old, new = x
         with tempfile.TemporaryDirectory() as d:
             shutil.copy(HERE + '/cutcheck.py', d); open(d + '/cutwatch.py', 'w').write(src.replace(old, new))
-            b = run(d + '/cutwatch.py')
-        missed += not b
-        if not b: print('NOT CAUGHT:', old[:70])
-    print(f'{len(BREAK) - missed} of {len(BREAK)} broken copies caught')
+            return old, run(d + '/cutwatch.py', all_=False)
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        missed = [old for old, b in pool.map(broken, BREAK) if not b]
+    for old in missed:
+        print('NOT CAUGHT:', old[:70])
+    print(f'{len(BREAK) - len(missed)} of {len(BREAK)} broken copies caught')
     sys.exit(bool(bad or missed))

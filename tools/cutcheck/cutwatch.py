@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cutwatch.py: a Claude Code hook. Copies your data files when a session starts and says what is gone from them after each answer.
+"""cutwatch.py: a Claude Code hook. Copies your data files when a session starts, says what is gone from them after each answer, and what went between two sessions.
 
 As a hook (SessionStart and Stop) it reads the event from stdin.
 By hand:  cutwatch.py --session ID    compare now with the copies from that session's start
@@ -47,7 +47,7 @@ def digest(p):
 
 def stamp(p):
     s = os.stat(p)
-    return [s.st_size, s.st_mtime_ns]
+    return [s.st_size, s.st_mtime_ns, s.st_ctime_ns]       # a tool can set mtime back, but not ctime
 
 def folder(session):
     return os.path.join(STORE, re.sub(r'[^A-Za-z0-9_-]', '_', session))
@@ -89,6 +89,85 @@ def back(n, earlier):
     out = [(x, [g for g in x['gone'] if g not in set(n['gone'])]) for x in same]
     return [x for x in out if x[1]]
 
+def last_file(root):
+    return os.path.join(STORE, f'last-{hashlib.sha256(root.encode()).hexdigest()[:16]}.json')
+
+def rows_in(p):
+    """-> the number of rows, the id field and the ids. rows is None if it isn't a list of rows."""
+    try:
+        a = cc.load(p)
+    except cc.Cannot as e:
+        return {'rows': 0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None, 'key': None, 'ids': None}
+    key = None
+    if len(a) <= MAX_IDS:
+        many = {f: len({r[f] for r in a}) for f in ids(a, a)}
+        key = max(many, key=many.get, default=None)         # some rows may share an id, as in split
+        if key and many[key] * 2 < len(a):
+            key = None
+    return {'rows': len(a), 'key': key, 'ids': [r[key] for r in a] if key else None}
+
+def fewer(was, p, now):
+    """-> (what is gone, in words, [names of the rows]) or None. Rows only: there is nothing left to compare the fields with."""
+    if now['rows'] is None:
+        return f"had {was['rows']} rows, and I can't read it now", []
+    if was['ids'] and now['rows']:
+        have = cc.Counter(r.get(was['key'], '') for r in cc.load(p))
+        if set(have) != {''}:                   # the field is still there
+            lost = [cc.label((x,)) for x in (cc.Counter(was['ids']) - have).elements()]
+            return (f"{len(lost)} of {was['rows']} rows gone (by {was['key']}, first: {', '.join(lost[:3])})", lost) if lost else None
+    if now['rows'] < was['rows']:
+        return f"{was['rows']} rows then, {now['rows']} now", [cc.label((x,)) for x in was['ids'] or []] if not now['rows'] else []
+
+def since_last(session, root, names):
+    """Compares each file with how it was when cutwatch last looked in this folder, and keeps how it is now. -> losses, as in look"""
+    try:
+        with open(last_file(root)) as f:
+            last = json.load(f)
+    except (OSError, ValueError):
+        last = {'at': None, 'session': session, 'files': {}}
+    old, files, out = last['files'], {}, []
+    for name in names:
+        p, was = os.path.join(root, name), old.get(name)
+        try:
+            now = {'stamp': stamp(p)}
+            if now['stamp'][0] > FILE_MB * 1e6:
+                continue
+            if was and was['stamp'] == now['stamp']:
+                files[name] = was
+                continue
+            now['sha'] = digest(p)
+            now.update({k: was[k] for k in ('rows', 'key', 'ids')} if was and was['sha'] == now['sha'] else rows_in(p))
+            files[name] = now
+            if was and was['rows'] and now['rows'] is None:     # keep the last version it could read, to compare with later
+                files[name] = {**was, 'stamp': now['stamp'], 'bad': now['sha'], 'at': was.get('at', last['at'])}
+                if now['sha'] == was.get('bad'):
+                    continue
+            less = fewer(was, p, now) if was and was['rows'] and was['sha'] != now['sha'] else None
+        except (OSError, cc.Cannot):
+            continue
+        if less:
+            out.append((name, now['sha'], f'{name}: {less[0]}, since {was.get("at", last["at"])}{copy_from(last["session"], name, was["sha"])}', True, {'before': was['sha'], 'after': now['sha'], 'gone': less[1]}))
+    for name, was in old.items():
+        if os.path.exists(os.path.join(root, name)):
+            files.setdefault(name, was)         # not looked at this time, too big for example
+        elif was['rows'] and was['sha'] not in (x['sha'] for x in files.values()):
+            out.append((name, 'no file', f'{name}: the file is gone, it had {was["rows"]} rows, since {was.get("at", last["at"])}{copy_from(last["session"], name, was["sha"])}', True, None))
+    tmp = f'{last_file(root)}.{os.getpid()}.tmp'
+    with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as f:
+        json.dump({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'files': files}, f)
+    os.replace(tmp, last_file(root))
+    return out
+
+def copy_from(session, name, sha):
+    """The copy that session made at its start, if it is of this same version"""
+    d = folder(session)
+    try:
+        with open(os.path.join(d, 'record.json')) as f:
+            x = json.load(f)['files'][name]
+    except (OSError, ValueError, KeyError):
+        return ''
+    return f". Copy: {os.path.join(d, x['copy'])}" if x['sha'] == sha else ''
+
 def forget_old():
     for x in os.listdir(STORE):
         d = os.path.join(STORE, x)
@@ -124,11 +203,16 @@ def start(session, root):
     if short:
         rec['not_watched'].append(f'anything after the first {MAX_SEEN} files')
     save(d, rec)
-    if not names and not short:
+    less = since_last(session, root, list(rec['files']))
+    if less:
+        note(session, root, less)
+    if not names and not short and not less:
         return None
     say = f"cutwatch: copied {len(rec['files'])} data file{'s' * (len(rec['files']) != 1)} ({total / 1e6:.1f} MB) to {d}"
     if rec['not_watched']:
         say += f"\nNOT watched, too big or unreadable: {listed(rec['not_watched'])}"
+    if less:
+        say += '\nBefore this session started:\n' + '\n'.join('- ' + x[2] for x in less)
     return say
 
 def listed(names, n=5):
@@ -315,6 +399,7 @@ def hook(e):
         rec, found = look(session)
     except FileNotFoundError:
         return "cutwatch: no copies from the start of this session, so I can't say what is gone"
+    since_last(session, rec['root'], [n for n in data_files(rec['root'])[0] if n not in rec['not_watched']])
     news = [x for x in found if [x[0], x[1]] not in rec['told']]
     if not news:
         save(folder(session), rec)

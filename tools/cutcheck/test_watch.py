@@ -173,6 +173,17 @@ def note_when_emptied(s):
 def two_files_end_the_same(s):
     for n in ('/raw.jsonl', '/t.csv'): open(s.w + n, 'w').close()
     s.ev('Stop'); out = s.ask('--about', s.w + '/raw.jsonl')[1]; return 'raw.jsonl: all 20' in out and 't.csv: all 20' in out
+@case()
+def gone_then_back_then_others(s):
+    jl(s.w + '/raw.jsonl', ROWS[:-3]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[2:]); s.ev('Stop')
+    out = s.ask('--about', s.w + '/raw.jsonl')[1]; return 'gone: p0, p1\n' in out and 'back in this version: p17, p18, p19\n' in out
+@case()
+def gone_and_then_more_is_not_back(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[6:]); s.ev('Stop'); return 'back' not in s.ask('--about', s.w + '/raw.jsonl')[1]
+@case()
+def gone_later_is_not_back(s):
+    jl(s.w + '/raw.jsonl', ROWS[2:]); s.ev('Stop'); shutil.copy(s.w + '/raw.jsonl', s.d + '/old.jsonl'); jl(s.w + '/raw.jsonl', ROWS[:-3]); s.ev('Stop')
+    return 'back' not in s.ask('--about', s.d + '/old.jsonl')[1]
 
 def run(tool):
     bad = []
@@ -215,7 +226,10 @@ BREAK = [
     ("    note(session, rec['root'], news)\n", ""),
     ("            shas.add(n['before'])", "            pass"),
     ("if n['after'] in shas:", "if True:"),
-    ("            out.append(n)\n", "            out.append(n); shas.discard(n['after'])\n"),
+    ("            out.append((n, back(n, notes[:i])))\n", "            out.append((n, back(n, notes[:i]))); shas.discard(n['after'])\n"),
+    ("back(n, notes[:i])", "[]"),
+    ("back(n, notes[:i])", "back(n, notes[:i] + notes[i + 1:])"),
+    ("for g in x['gone'] if g not in set(n['gone'])]", "for g in x['gone']]"),
     ("return 20 if notes else 22", "return 20"),
     ("os.O_CREAT, 0o600", "os.O_CREAT, 0o644"),
     ("os.chmod(d, 0o700)", "pass"),

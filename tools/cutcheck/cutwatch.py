@@ -68,18 +68,26 @@ def note(session, root, found):
                                     'says': line.split('. Copy: ')[0], **more, 'gone': more['gone'][:MAX_IDS], 'n': len(more['gone'])}) + '\n')
 
 def about(path):
-    """-> the notes that lead to this version, newest first"""
+    """-> the notes that lead to this version, newest first, each with the rows that were gone earlier in that session and are back"""
     try:
         with open(os.path.join(STORE, 'gone.jsonl')) as f:
             notes = [json.loads(x) for x in f if x.strip()]
     except FileNotFoundError:
         notes = []
     shas, out = {digest(path)}, []
-    for n in reversed(notes):       # each step back is also a step back in time
+    for i, n in reversed(list(enumerate(notes))):       # each step back is also a step back in time
         if n['after'] in shas:
-            out.append(n)
+            out.append((n, back(n, notes[:i])))
             shas.add(n['before'])
     return out
+
+def back(n, earlier):
+    """-> [(note, rows)]: gone at an earlier stop, measured from the same copy, and not gone in n"""
+    if n['n'] > len(n['gone']):     # not all names were kept, so a missing name says nothing
+        return []
+    same = [x for x in earlier if all(x[k] == n[k] for k in ('session', 'file', 'before'))]
+    out = [(x, [g for g in x['gone'] if g not in set(n['gone'])]) for x in same]
+    return [x for x in out if x[1]]
 
 def forget_old():
     for x in os.listdir(STORE):
@@ -338,10 +346,12 @@ def main(argv):
         except OSError as e:
             print(e, file=sys.stderr)
             return 2
-        for x in notes:
+        for x, was in notes:
             print(f"- {x['at']}, session {x['session']}: {x['says']}")
             if x['gone']:
                 print(f"  gone: {', '.join(x['gone'])}" + (f" and {x['n'] - len(x['gone'])} more" if x['n'] > len(x['gone']) else ''))
+            for y, rows in was:
+                print(f"  gone at {y['at']}, back in this version: {', '.join(rows)}")
         print('GONE' if notes else 'no note on this exact version. That is not the same as nothing gone.')
         return 20 if notes else 22
     elif len(argv) == 2 and argv[0] == '--session':

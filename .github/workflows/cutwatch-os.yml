@@ -1,0 +1,28 @@
+name: cutwatch on other systems
+on:
+  push:
+    branches: [os-check]
+permissions:
+  contents: read
+jobs:
+  cases:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/cutcheck
+    steps:
+      - uses: actions/checkout@v4
+      - name: 68 own cases
+        if: always()
+        run: |
+          PY=$(command -v python3 || command -v python); "$PY" --version
+          "$PY" -c "import os, sys, test_watch as t; b = t.run(os.path.abspath('cutwatch.py')); print(len(t.CASES) - len(b), 'of', len(t.CASES), 'right', *b, sep='\n  '); sys.exit(bool(b))"
+      - name: 16 blind cases, between sessions
+        if: always()
+        run: $(command -v python3 || command -v python) blind/run_between.py

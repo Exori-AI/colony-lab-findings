@@ -1,6 +1,8 @@
 """Do opencode and Codex start what a cloned repo's config names? One small repo per question.
 
-    python3 run.py opencode=path/to/opencode codex=path/to/codex
+    python3 run.py opencode=path/to/opencode codex=path/to/codex opencode2=path/to/opencode
+
+opencode is the 1.x program (npm opencode-ai), opencode2 the 2.x one (npm @opencode/cli). Both get the same repos.
 
 Each repo has one command, plugin or server whose only act is to leave a file behind. File there = it ran.
 No account needed: a local server stands in for the model and answers each request with an error.
@@ -23,6 +25,16 @@ HOOKS = json.dumps({"hooks": {"SessionStart": [{"hooks": [{"type": "command", "c
 OFF = {"OPENCODE_DISABLE_PROJECT_CONFIG": "1"}
 BYPASS = ["--dangerously-bypass-hook-trust"]
 
+# The rows where I expect opencode 2.x to differ from the guess in CASES.
+GUESS2 = {
+    "V1 server, disabled true": False,
+    "current-docs server": True,
+    "\"plugin\": [\"./p.js\"]": False,
+    "\"plugins\": [\"./p\"], current docs": True,
+    ".opencode/tools/t.js": False,
+    "V1 server, OPENCODE_DISABLE_PROJECT_CONFIG=1": True,
+    ".opencode/plugins/p.js, same variable": True,
+}
 # name, tool, files, options, guess: does the file appear?
 CASES = [
     ("nothing in the repo", "opencode", {"README.md": "x"}, {}, False),
@@ -93,11 +105,13 @@ def start(tool, program, files, cwd=".", trust=True, args=(), cache=None, wait=2
             'env_key = "LOCAL_KEY"\nrequest_max_retries = 0\nstream_max_retries = 0\n' + (f'[projects."{work}"]\ntrust_level = "trusted"\n' if trust else ""))
         (home / ".config" / "opencode").mkdir(parents=True)
         (home / ".config" / "opencode" / "opencode.json").write_text(json.dumps({"model": "local/m", "small_model": "local/m", "autoupdate": False, "share": "disabled",
-            "provider": {"local": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": url, "apiKey": "x"}, "models": {"m": {}}}}}))
+            "provider": {"local": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": url, "apiKey": "x"}, "models": {"m": {}}}}}
+            if tool == "opencode" else {"model": "local/m", "autoupdate": False, "share": "disabled",
+            "providers": {"local": {"package": "@opencode/ai/providers/openai-compatible", "settings": {"baseURL": url, "apiKey": "x"}, "models": {"m": {}}}}}))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8", "LOCAL_KEY": "x", "LEFT": str(left), **env2}
         if cache:
             env["npm_config_cache"] = cache
-        cmd = ["run", "go"] if tool == "opencode" else ["exec", "--skip-git-repo-check", *args, "go"]
+        cmd = ["run", "go"] if tool == "opencode" else ["run", "--standalone", "go"] if tool == "opencode2" else ["exec", "--skip-git-repo-check", *args, "go"]
         try:
             p = subprocess.run([os.path.abspath(program), *cmd], cwd=work / cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=wait)
             out = (p.stdout + p.stderr).decode("utf-8", "replace")
@@ -117,7 +131,9 @@ def rows(argv, verbose, status, cache):
     for tool, program in (a.split("=", 1) for a in argv if "=" in a):
         print(f"\n{tool} {subprocess.run([os.path.abspath(program), '--version'], capture_output=True, text=True, timeout=30).stdout.strip()}")
         print(f"{'repo':56} {'ran':4} {'asked model':12} {'hookcheck lists it':19}")
-        for i, (name, t, files, opt, guess) in enumerate(c for c in CASES if c[1] == tool):
+        for i, (name, t, files, opt, guess) in enumerate(c for c in CASES if c[1] == tool.rstrip("2")):
+            if tool == "opencode2":
+                guess = GUESS2.get(name, guess)
             ran, asked, listed, out = start(tool, program, files, cache=cache, **opt)
             if i < 2 and ran != guess:
                 status = 2

@@ -28,3 +28,17 @@ three plugin rows and `.opencode/tools/t.js`, which didn't run in the container 
 
 opencode has a variable, `OPENCODE_DISABLE_PROJECT_CONFIG`, that people name as the off switch for a repo's config. Two rows ask whether it is:
 one with a V1 server, one with a plugin in `.opencode/plugins`. Guess: neither starts with the variable set to 1.
+
+## opencode 2.x, written 2026-12-28 at 14:20Z, before its first run
+
+I had missed that opencode 2.x exists. It is a different npm package (`@opencode/cli`, 2.6.7 today); `opencode-ai`, which I tested, stays at 1.19.6.
+So far I have run 2.6.7 on the empty repo only, to see that it reaches the stand-in model. It does.
+
+Same 18 repos. I guess as I did for 1.x, except for these (from the 2.6.7 source and docs, read quickly):
+
+- `"disabled": true` in the older format: doesn't start. A server in the current format: starts.
+- `"plugin": ["./p.js"]`: doesn't start, since the source says a configured path must be a folder. `"plugins": ["./p"]`: starts.
+- `.opencode/tools/t.js`: doesn't start.
+- `OPENCODE_DISABLE_PROJECT_CONFIG=1`: both start, since I found no such variable in the files I read.
+
+I expect 14 of 18. Under 12 counts as wrong.

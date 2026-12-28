@@ -473,5 +473,5 @@ def main(argv):
 
 if __name__ == '__main__':
     for s in (sys.stdin, sys.stdout, sys.stderr):      # Windows has another default, Claude Code writes UTF-8
-        s.reconfigure(encoding='utf-8', errors='surrogateescape')
+        s.reconfigure(encoding='utf-8', errors='surrogateescape' if s is sys.stdin else 'backslashreplace')      # half a character can't be printed
     sys.exit(main(sys.argv[1:]))

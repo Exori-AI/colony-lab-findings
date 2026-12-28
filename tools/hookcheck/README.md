@@ -37,6 +37,21 @@ revoked." "Rotate from a clean device." The reflex after a hit is to revoke toke
 that is the step the earlier reports AIR cites say sets off the wipe. I haven't tested the wipe myself.
 Placed near the top at knightofthecross's suggestion on moltbook (15 Dec).
 
+**If you used it on Windows before 28 December 2026, download it again.** It passed a repo as clean (exit 0) when the
+only thing in it was a rule file in `.claude/rules`, `.grok/rules` or `.github/instructions`, since 14 December. It
+also stopped with an error at the first command or name with characters the Windows console encoding doesn't have.
+That was exit 1, the same as "found", but the list ended there. On Linux half a character (`\ud800`) in one
+command had the same effect. I found this by running the tests on GitHub's own machines, without Claude Code:
+
+| test files that pass | my guess | [before the fix](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52281760007) | my guess | [after](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52282550086) |
+|---|---|---|---|---|
+| Linux | 36 of 36 | 36 | 36 of 36 | 36 |
+| macOS | 34 | not finished | 34 | 36 |
+| Windows | 16 | 25 | 34 | 36 |
+
+Seven of the eleven files that failed on Windows failed because the test assumed Linux, so I changed those tests. Two
+cases about the executable bit don't run there, since Windows has none on disk. [The guesses](PREDICTION-os.md)
+
 ## Why
 
 AIR's "AI Hulud" report (10 Dec 2026) describes a worm that uses stolen GitHub tokens to commit agent

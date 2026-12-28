@@ -15,3 +15,11 @@ Windows 1 of 5, I had guessed 0 (run 52255661157). The one that was right: `load
 ## Result with the fix, 2026-12-28
 
 Windows 6 of 6, as guessed (run 52256005616). Linux 6 of 6. The macOS job was still waiting for a machine.
+
+The macOS job finished later: 6 of 6.
+
+## Half a character, written 2026-12-28 before the run on Windows and macOS
+
+Two cases are new: a row id and a file path with half a character in them (`\ud83d`, as a cut emoji leaves it). JSON can hold that, UTF-8 can't. On Linux the old code got 6 of 8: `cutwatch.py --session` and blindcheck stopped with exit 1 where they should have said 20. The message cutwatch's hook shows was right. The changed code gets 8 of 8 on Linux.
+
+My guess for the changed code: 8 of 8 on Windows and on macOS.

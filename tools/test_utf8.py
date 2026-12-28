@@ -39,6 +39,17 @@ def line_separator(d):      # U+2028 is a line break to Python's splitlines, but
         f.write(json.dumps({'type': 'user', 'message': {'content': 'one\u2028two'}}, ensure_ascii=False) + '\n')
     return run('blindcheck/blindcheck.py', '--session', 's1', '--word', 'three', cwd=d, CLAUDE_CONFIG_DIR=d)
 
+def half(d):      # half a character, as a cut emoji leaves it: valid in JSON, not in UTF-8
+    w = os.path.join(d, 'half'); os.mkdir(w); p = os.path.join(w, 'orte.jsonl'); rows = [json.dumps({'id': f'\ud83d {i}', 'n': i}) + '\n' for i in range(9)]
+    ev = lambda name: run('cutcheck/cutwatch.py', event={'session_id': 's2', 'hook_event_name': name, 'cwd': w}, cwd=d, CUTWATCH_DIR=os.path.join(d, 'store'))
+    open(p, 'w').writelines(rows); ev('SessionStart'); open(p, 'w').writelines(rows[2:]); ev('Stop')
+    s = os.path.join(d, 'projects', 'x', 's2', 'subagents'); os.makedirs(s); open(os.path.join(d, 'projects', 'x', 's2.jsonl'), 'w').close()
+    with open(os.path.join(s, 'agent-1.jsonl'), 'w') as f:
+        for x in ({'type': 'attachment', 'attachment': {'type': 'environment'}}, {'type': 'user', 'message': {'content': 'Look at zebra'}},
+                  {'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'id': 't', 'name': 'Read', 'input': {'file_path': '/\ud83d/a.md'}}, {'type': 'text', 'text': 'done'}]}}):
+            f.write(json.dumps(x) + '\n')
+    return run('cutcheck/cutwatch.py', '--session', 's2', cwd=d, CUTWATCH_DIR=os.path.join(d, 'store')), run('blindcheck/blindcheck.py', '--session', 's2', '--word', 'zebra', cwd=d, CLAUDE_CONFIG_DIR=d)
+
 def show(name, ok, got):
     print('right' if ok else 'WRONG', name); ok or print('     ', ascii(got)[:500]); return bool(ok)
 
@@ -53,5 +64,9 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, tem
     right += [show('blindcheck finds an accented word', code == 20 and 'REACHED  "café"' in out and NAME in out, (code, out))]
     code, out = line_separator(c)
     right += [show('blindcheck reads a line with U+2028 in it', code == 0, (code, out))]
+with tempfile.TemporaryDirectory() as e:
+    watch, blind = half(e)
+    right += [show('cutwatch prints half a character', watch[0] == 20 and '2 of 9 rows gone' in watch[1] and '\\ud83d 0' in watch[1], watch),
+              show('blindcheck prints half a character', blind[0] == 20 and '\\ud83d/a.md' in blind[1], blind)]
 print(f'{sum(right)} of {len(right)} right')
 sys.exit(not all(right))

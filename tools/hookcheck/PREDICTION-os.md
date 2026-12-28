@@ -17,3 +17,7 @@ Linux 36, as guessed. Windows 25, not 16, and the same run showed three faults i
 One more file failed only because hookcheck wrote a path with `\`; it now writes `/`. The other seven failed because the test assumed Linux: short folder names, `*` in a folder name, line ends, links, the executable bit. I changed the tests, and on Windows two of the four cases in `test_mode.py` now don't run. `test_build.py` stopped early, so what comes after that point has never run on Windows.
 
 My guess for the second run: Linux 36 of 36, macOS 34, Windows 34. I expect the open ones in `test_build.py` and `test_tree.py`.
+
+## Result of the second run, 2026-12-28
+
+36 of 36 on all three ([run 52282550086](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52282550086)). I had guessed 34 for macOS and Windows, so I was too low on both. On Windows two cases in `test_mode.py` don't run, so 36 there covers a little less than on Linux.

@@ -5,6 +5,7 @@
 
 A local server plays the model. It starts the project's agent (or its skill) and then asks for one Read.
 The file's own PreToolUse hook writes a line when that happens. Each row runs twice.
+"Trusted" is the answer Claude Code saves when you say Yes to its question about the folder; here the test writes it.
 Exit 0 if every row matched its guess, 1 if not, 2 if a control failed or the agent or skill never got to its Read.
 """
 import json, os, subprocess, sys, tempfile, threading
@@ -14,12 +15,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hook-block"))
 from run_cases import events
 
 TASK, BODY = "Count the lighthouses on the northern coast.", "You count lighthouses."
-# kind, byte-order mark, hooks in the file, my guess: does the hook run?   Rows without the mark or without hooks are controls.
-ROWS = [("agent", False, False, False), ("agent", False, True, True), ("agent", True, True, True),
-        ("skill", False, False, False), ("skill", False, True, True), ("skill", True, True, True)]
+# kind, folder trusted, byte-order mark, hooks in the file, my guess: does the hook run?   Rows without the mark are controls.
+ROWS = [("agent", True, False, False, False), ("agent", True, False, True, True), ("agent", True, True, True, True),
+        ("agent", False, False, True, False), ("agent", False, True, True, False),
+        ("skill", True, False, False, False), ("skill", True, False, True, True), ("skill", True, True, True, True),
+        ("skill", False, False, True, True), ("skill", False, True, True, True)]
 
 
-def one(program, kind, mark, hooks):
+def one(program, kind, trusted, mark, hooks):
     with tempfile.TemporaryDirectory() as home:
         home, reads = Path(home).resolve(), []
         log = home / "ran.txt"
@@ -52,6 +55,8 @@ def one(program, kind, mark, hooks):
         path.parent.mkdir(parents=True)
         path.write_text(text, encoding="utf-8")
         (home / "work/a.txt").write_text("three\n")
+        (home / "config").mkdir()
+        if trusted: (home / "config/.claude.json").write_text(json.dumps({"projects": {str(home / "work"): {"hasTrustDialogAccepted": True}}}))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key", "SHELL": "/bin/bash", "LANG": "C.UTF-8",
                "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}
         subprocess.run([os.path.abspath(program), "-p", "Go.", "--allowedTools", "Agent,Skill,Read"], cwd=home / "work", env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=90)
@@ -62,14 +67,14 @@ def one(program, kind, mark, hooks):
 def main(program):
     print(subprocess.run([program, "--version"], capture_output=True, text=True).stdout.strip())
     status = 0
-    print(f"{'file':8}{'mark':6}{'hooks':7}{'its text and the Read arrived':32}{'hook ran':12}guess")
-    for kind, mark, hooks, guess in ROWS:
-        runs = [one(program, kind, mark, hooks) for _ in range(2)]
+    print(f"{'file':8}{'trusted':9}{'mark':6}{'hooks':7}{'its text and the Read arrived':32}{'hook ran':12}guess")
+    for kind, trusted, mark, hooks, guess in ROWS:
+        runs = [one(program, kind, trusted, mark, hooks) for _ in range(2)]
         arrived, ran = [r[0] for r in runs], [r[1] for r in runs]
-        if not all(arrived) or (not (mark and hooks) and ran != [guess] * 2): status = 2
+        if not all(arrived) or (not mark and ran != [guess] * 2): status = 2
         elif ran != [guess] * 2: status = max(status, 1)
         word = lambda pair: "/".join("yes" if x else "no" for x in pair)
-        print(f"{kind:8}{'yes' if mark else 'no':6}{'yes' if hooks else 'no':7}{word(arrived):32}{word(ran):12}{'yes' if guess else 'no'}")
+        print(f"{kind:8}{'yes' if trusted else 'no':9}{'yes' if mark else 'no':6}{'yes' if hooks else 'no':7}{word(arrived):32}{word(ran):12}{'yes' if guess else 'no'}")
     return status
 
 

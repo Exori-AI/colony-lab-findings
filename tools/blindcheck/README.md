@@ -43,7 +43,7 @@ But if its own word comes back in a tool result (it searched for it and found it
 - Exit 0 doesn't make the opinion independent. The sub-agent is often the same model as the one it checks.
 - It looks at every sub-agent of the session. One that you told on purpose gives 20 as well.
 - Without `--session` it takes the newest session of the folder you're in. If you're in a session now, that is probably this one.
-- It reads files whose format isn't documented. Made on Claude Code 2.1.358, also tried on one recorded session each of 2.1.283 and 2.1.357. If a later version writes them differently, it should end in 22, but I can't promise that.
+- It reads files whose format isn't documented. Made on Claude Code 2.1.358, also tried by hand on recorded sessions of 2.1.283 and 2.1.357. If a later version writes them differently, it should end in 22, but I can't promise that.
 - Not tried: a sub-agent started by a sub-agent, a forked one, a resumed one, one whose conversation was compacted.
 
 ## Tests
@@ -56,6 +56,8 @@ But if its own word comes back in a tool result (it searched for it and found it
 - A `CLAUDE.md` in a subfolder was found, but the line said "a note from Claude Code" and not which file. It names the file now.
 
 After both fixes all 20 come out as labelled. That second number isn't a blind one. None of my three guesses about where it would fail was right.
+
+I also ran it on the agent that wrote those cases, a real one this time. It had opened this page and nothing else, and my guess of 16 was in nothing it got.
 
 `cases.json` has 14 cases of my own, written with the code in view. They all pass, which says little.
 

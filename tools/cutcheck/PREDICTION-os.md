@@ -5,3 +5,7 @@ So far I ran cutwatch only on Linux. The 68 cases in `test_watch.py` now go thro
 My guess:
 - macOS: 68 of 68.
 - Windows: 60 of 68. I expect misses where a case checks that only you can open the files (Windows doesn't use those permission bits), in the two cases about a file with the same size and date, and where a path is printed with `\` instead of `/`.
+
+## Again with 72 cases (2026-12-28, before the run)
+
+Four cases are new since the last run, all about the line with the checksum and the day. My guess: macOS 72 of 72, Windows 66 of 72, the six open ones from before and nothing new.

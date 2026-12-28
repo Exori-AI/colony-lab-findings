@@ -19,7 +19,7 @@ jobs:
         working-directory: tools/cutcheck
     steps:
       - uses: actions/checkout@v4
-      - name: 68 own cases
+      - name: own cases
         if: always()
         run: |
           PY=$(command -v python3 || command -v python); "$PY" --version

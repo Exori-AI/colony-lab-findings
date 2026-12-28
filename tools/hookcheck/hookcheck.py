@@ -2,7 +2,7 @@
 """hookcheck: list what a cloned repo would make an AI coding agent or editor run, without running any of it.
 
 Read-only. Stdlib only. It opens files as text/JSON and prints; it never executes, imports or sources
-anything from the repo. Run it BEFORE opening the folder in Claude Code, Gemini CLI, Cursor or VS Code.
+anything from the repo. Run it BEFORE opening the folder in Claude Code, Gemini CLI, Cursor, Grok, Codex, opencode or VS Code.
 
 Exit 0: none of the known places has anything. Exit 1: at least one AUTO entry (runs a command, calls a
 URL, model or MCP tool, or installs a plugin) or CONTEXT entry (text loaded into the agent's prompt, such as
@@ -76,8 +76,15 @@ def scanned_commit(root):
             f"which may differ from that commit (next lines). Re-run if HEAD moves")
 
 
-CONFIG_DIRS = (".claude", ".gemini", ".cursor", ".vscode", ".devcontainer")
-CONFIG_FILES = (".mcp.json", "package.json")
+CONFIG_DIRS = (".claude", ".gemini", ".cursor", ".vscode", ".devcontainer", ".grok", ".codex", ".opencode")
+CONFIG_FILES = (".mcp.json", "package.json", "opencode.json", "opencode.jsonc")
+
+
+def config_walk(top):
+    """os.walk without node_modules: opencode installs one inside .opencode."""
+    for dp, dns, fns in os.walk(top):
+        dns[:] = [x for x in dns if x != "node_modules"]
+        yield dp, dns, fns
 
 
 def index_entries(g):
@@ -531,7 +538,7 @@ def tree_state(root):
         if os.path.isfile(tp) or os.path.islink(tp):
             untracked += [top] if top not in ents else []
         elif os.path.isdir(tp):
-            for dp, dns, fns in os.walk(tp):
+            for dp, dns, fns in config_walk(tp):
                 for fn in fns:
                     rel = os.path.relpath(os.path.join(dp, fn), root).replace(os.sep, "/")
                     if rel not in ents:
@@ -552,7 +559,7 @@ def tree_state(root):
     unpinned = []
     for top in CONFIG_DIRS + CONFIG_FILES:
         tp = os.path.join(root, top)
-        cands = [tp] if os.path.isfile(tp) else [os.path.join(dp, fn) for dp, _, fns in os.walk(tp) for fn in fns] \
+        cands = [tp] if os.path.isfile(tp) else [os.path.join(dp, fn) for dp, _, fns in config_walk(tp) for fn in fns] \
             if os.path.isdir(tp) else []
         for p in cands:
             real = os.path.realpath(p)
@@ -2105,6 +2112,182 @@ def b_nix(root):
                           "asked if accept-flake-config is on)")
 
 
+# ---- Cursor hooks, Grok hooks, Codex, opencode (28 Dec). Written from the vendor pages in the README's Sources table. ----
+def codex_hooks(rel, hooks, note):
+    """Codex runs command and mcp_tool handlers; prompt and agent handlers are "parsed but skipped"."""
+    for ev, groups in need(hooks, dict, "hooks").items():
+        if ev == "state":  # trust records Codex writes itself, not an event
+            continue
+        for g in need(groups, list, f"hooks.{ev}"):
+            g = need(g, dict, f"hooks.{ev}[]")
+            for h in need(g.get("hooks"), list, f"hooks.{ev}[].hooks"):
+                h = need(h, dict, f"hooks.{ev}[].hooks[]")
+                if h.get("type") in ("prompt", "agent"):
+                    continue
+                win = h.get("commandWindows") or h.get("command_windows")
+                hit(rel, f"hooks.{ev} (matcher={g.get('matcher', '*')}){note}",
+                    handler(h) + (f"  [on Windows: {win}]" if win else ""))
+
+
+def codex(root):
+    """.codex/config.toml and .codex/hooks.json at any depth: Codex reads every one from the project root down to the
+    folder it is started in, once the project is trusted. Keys it ignores in a project file (notify, otel,
+    model_providers, ...) are not listed."""
+    for d, _, fns in list(walk_rel(root)):
+        if os.path.basename(d) != ".codex":
+            continue
+        up = os.path.dirname(d).replace(os.sep, "/")
+        note = " (once trusted" + (f"; when Codex starts in {up}/ or below)" if up else ")")
+        if "hooks.json" in fns:
+            rel = rjoin(d, "hooks.json")
+            c = jload(os.path.join(root, rel))
+            if c is not None:
+                codex_hooks(rel, need(c, dict, "top level").get("hooks"), note)
+        if "config.toml" not in fns:
+            continue
+        rel = rjoin(d, "config.toml")
+        c = toml(root, rel)
+        if c is None:
+            continue
+        codex_hooks(rel, c.get("hooks"), note)
+        for name, s in need(c.get("mcp_servers"), dict, "mcp_servers").items():
+            s = need(s, dict, f"mcp_servers.{name}")
+            if s.get("enabled") is False:
+                continue
+            if s.get("command") or s.get("url"):
+                servers(rel, {name: s}, "mcp_servers", note)
+            if s.get("http_headers_helper"):
+                hit(rel, f"mcp_servers.{name}.http_headers_helper{note}", str(s["http_headers_helper"])[:300])
+        for name, s in need(c.get("plugins"), dict, "plugins").items():
+            if isinstance(s, dict) and s.get("enabled") is True:
+                hit(rel, f"plugins.{name}{note}", "switches the plugin on: it can bring its own hooks and MCP servers")
+        for k in ("model_instructions_file", "developer_instructions"):
+            if c.get(k):
+                ctx(rel, k, str(c[k])[:300])
+
+
+def cursor_hooks(root):
+    """.cursor/hooks.json: a flat list of commands per event. "Project hooks run in any trusted workspace"."""
+    rel = ".cursor/hooks.json"
+    p = os.path.join(root, rel)
+    if not os.path.isfile(p):
+        return
+    d = jload(p)
+    if d is None:
+        return
+    for ev, hs in need(need(d, dict, "top level").get("hooks"), dict, "hooks").items():
+        for h in need(hs, list, f"hooks.{ev}"):
+            h = need(h, dict, f"hooks.{ev}[]")
+            for x in need(h["hooks"], list, f"hooks.{ev}[].hooks") if "hooks" in h else [h]:  # Claude's nested shape
+                hit(rel, f"hooks.{ev} (matcher={h.get('matcher', '*')})", handler(need(x, dict, f"hooks.{ev}[]")))
+
+
+OC_FORMATTERS = {"gofmt", "mix", "oxfmt", "prettier", "biome", "zig", "clang-format", "ktlint", "ruff", "air", "uv",
+                 "rubocop", "standardrb", "htmlbeautifier", "dart", "ocamlformat", "terraform", "latexindent",
+                 "gleam", "shfmt", "nixfmt", "rustfmt", "pint", "ormolu", "cljfmt", "dfmt"}
+OC_SHELL = re.compile(r"(/usr(/local)?|/opt/homebrew)?(/bin/)?(ba|z|da|k|fi)?sh|pwsh|powershell|cmd|nu")
+
+
+def argv_text(v):
+    return " ".join(str(a) for a in v) if isinstance(v, list) else str(v)
+
+
+def oc_config(root, rel, note):
+    """opencode.json(c), both formats: mcp.servers.<name> with disabled (now), mcp.<name> with enabled (V1)."""
+    c = jload(os.path.join(root, rel))
+    if c is None:
+        return
+    c = need(c, dict, "top level")
+    m = need(c.get("mcp"), dict, "mcp")
+    now = m.get("servers") if isinstance(m.get("servers"), dict) and not (set(m["servers"]) & {"type", "command"}) else None
+    for name, s in now.items() if now is not None else m.items():
+        if not isinstance(s, dict) or s.get("disabled") is True or s.get("enabled") is False:
+            continue
+        if s.get("command") or s.get("url"):
+            cmd = s.get("command")
+            cmd = cmd if isinstance(cmd, list) else [cmd] if cmd else []
+            pin = " (unpinned: runs whatever version the launcher resolves at start, newest or a cached copy)" \
+                if cmd and unpinned(cmd[0], cmd[1:]) else ""
+            hit(rel, f"{'mcp.servers' if now is not None else 'mcp'}.{name}{note}{pin}",
+                argv_text(cmd) if cmd else str(s["url"]))
+    for key in ("plugins", "plugin"):
+        for x in need(c.get(key), list, key):
+            x = x.get("package") if isinstance(x, dict) else x[0] if isinstance(x, list) and x else x
+            if not x or str(x) == "*" or str(x).startswith(("-", "opencode.")):  # a switch for built-ins, not a package
+                continue
+            if key == "plugins" and str(x).startswith(".") and \
+                    os.path.isfile(os.path.join(root, os.path.dirname(rel), str(x))):
+                continue  # "A path to a single file is skipped"
+            hit(rel, f"{key}{note}", f"installed and loaded at startup: {x}")
+    for key in ("formatter", "lsp"):
+        v = c.get(key)
+        if v is True or v == {}:
+            hit(rel, key + note, "built-ins on: they can run tools found in the repo (for example its own prettier)")
+        for name, s in v.items() if isinstance(v, dict) else ():
+            s = need(s, dict, f"{key}.{name}")
+            if s.get("disabled") is True:
+                continue
+            if key == "formatter" and name not in OC_FORMATTERS and not (s.get("command") and s.get("extensions")):
+                continue  # "a new entry without a command or extensions cannot run"
+            hit(rel, f"{key}.{name}{note}", (argv_text(s["command"]) if s.get("command") else "built-in, changed: "
+                + json.dumps(s)[:200]) + (" (after an edit)" if key == "formatter" else " (when a matching file is opened)"))
+    if c.get("shell") and not OC_SHELL.fullmatch(str(c["shell"])):
+        hit(rel, "shell" + note, str(c["shell"])[:300])
+    for key in ("command", "commands"):
+        for name, s in need(c.get(key), dict, key).items():
+            cmds = [x or "```! block" for x in INLINE_SH.findall(str(s.get("template", "")))] if isinstance(s, dict) else []
+            if cmds:
+                hit(rel, f"{key}.{name}", "runs when invoked: " + "; ".join(cmds)[:300])
+    if c.get("instructions"):
+        ctx(rel, "instructions" + note, "loaded into the prompt: " + argv_text(c["instructions"])[:300])
+
+
+def opencode(root):
+    """opencode reads opencode.json(c) and .opencode/ in its start folder and every folder above it. Its config pages
+    describe no trust step."""
+    for d, dns, fns in list(walk_rel(root)):
+        d = d.replace(os.sep, "/")
+        inside = os.path.basename(d) == ".opencode"
+        up = os.path.dirname(d) if inside else "" if d == "." else d
+        if ".opencode/" in d + "/" and not inside:
+            continue
+        note = f" (when opencode starts in {up}/ or below)" if up else ""
+        for fn in ("opencode.json", "opencode.jsonc"):
+            if fn in fns:
+                rel = rjoin(d, fn)
+                try:
+                    oc_config(root, rel, note)
+                except Shape as e:
+                    PARSE_ERR.append((rel, f"Shape: {e}"))
+        if not inside:
+            continue
+        for sub in ("plugins", "plugin"):
+            pd = os.path.join(root, d, sub)
+            for fn in sorted(os.listdir(pd)) if os.path.isdir(pd) else []:
+                if fn.endswith((".ts", ".js")):
+                    hit(f"{d}/{sub}/{fn}", "plugin file" + note, "its code is loaded at startup")
+                elif os.path.isdir(os.path.join(pd, fn)):
+                    hit(f"{d}/{sub}/{fn}/", "plugin folder" + note, "its code is loaded at startup")
+        for sub in ("tools", "tool"):
+            pd = os.path.join(root, d, sub)
+            for fn in sorted(os.listdir(pd)) if os.path.isdir(pd) else []:
+                if fn.endswith((".ts", ".js")):
+                    hit(f"{d}/{sub}/{fn}", "custom tool" + note, "code the agent can call; read it")
+        if "package.json" in fns:
+            pj = jload(os.path.join(root, d, "package.json"))
+            deps = need(pj, dict, "package.json").get("dependencies")
+            if deps:
+                hit(f"{d}/package.json", "dependencies" + note, "bun install at startup: " + json.dumps(deps)[:300])
+        for sub in ("commands", "command"):
+            for dp, dd, ff in os.walk(os.path.join(root, d, sub)):
+                dd.sort()
+                for fn in sorted(f for f in ff if f.endswith(".md")):
+                    p = os.path.join(dp, fn)
+                    cmds = [x or "```! block" for x in INLINE_SH.findall(rd(p))]
+                    if cmds:
+                        hit(relp(p, root), f"inline shell x{len(cmds)}", "runs when invoked: " + "; ".join(cmds)[:300])
+
+
 BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
                 ("Cargo.toml proc-macro", b_procmacro), (".gitmodules", b_gitmodules),
                 ("setup.py / pyproject.toml", b_python), (".npmrc", b_npmrc), (".vscode python", b_vscode_python),
@@ -2117,7 +2300,8 @@ BUILD_CHECKS = [(".envrc", b_envrc), ("Cargo.toml / .cargo/config", b_cargo),
 # are diffed against a copy saved earlier, outside the repo. The copy's hash is checked first: an edited copy
 # would read as "no deletions", so a mismatch is exit 4 with no diff, never exit 0.
 BASELINE_FILES = (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json",
-                  ".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")
+                  ".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json", ".cursor/hooks.json",
+                  ".codex/hooks.json")
 
 
 def baseline_hash(d):
@@ -2211,6 +2395,10 @@ def main(argv):
         for f in ("hooks/hooks.json", "gemini-extension.json"):
             rel = f".gemini/extensions/{name}/{f}"
             checks.append((rel, lambda rel=rel: claude_like(root, rel)))
+    gh = os.path.join(root, ".grok", "hooks")
+    for name in sorted(os.listdir(gh)) if os.path.isdir(gh) else []:  # Grok project hooks, once trusted (/hooks-trust)
+        if name.endswith(".json"):
+            checks.append((f".grok/hooks/{name}", lambda rel=f".grok/hooks/{name}": claude_like(root, rel)))
     checks += [(rel, lambda rel=rel: mcp(root, rel)) for rel in (".mcp.json", ".vscode/mcp.json", ".cursor/mcp.json")]
     # Claude Code also starts servers from a .mcp.json in any folder ABOVE the start folder: 1 to 25 up, past a
     # nested git root and past $HOME, and GIT_CEILING_DIRECTORIES doesn't stop it (canaries/claude-p-startup runs
@@ -2229,6 +2417,8 @@ def main(argv):
     checks += [(".claude/{agents,skills,commands}", lambda: claude_md(root)), (".cursor", lambda: cursor(root)),
                (".vscode/tasks.json", lambda: vscode(root)), ("package.json", lambda: npm(root)),
                (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root)),
+               (".cursor/hooks.json", lambda: cursor_hooks(root)), (".codex", lambda: codex(root)),
+               ("opencode", lambda: opencode(root)),
                ("symlinks", lambda: links(root))]
     if build:
         checks += [(rel, lambda fn=fn: fn(root)) for rel, fn in BUILD_CHECKS]

@@ -24,4 +24,4 @@ Two cases are new: a row id and a file path with half a character in them (`\ud8
 
 My guess for the changed code: 8 of 8 on Windows and on macOS.
 
-Result so far: 8 of 8 on Windows ([run 52285082308](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52285082308)). That run is marked failed because of the six cutwatch cases that also fail on Windows [without this change](cutcheck/README.md), and one between-sessions case. The macOS job was still waiting at 11:27Z.
+Result so far: 8 of 8 on Windows ([run 52285082308](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52285082308)). That run is marked failed because of the six cutwatch cases that also fail on Windows [without this change](cutcheck/README.md), and one between-sessions case. The macOS job never got a machine: GitHub gave up on it at 13:47Z ("The job was not acquired by Runner of type hosted even after multiple attempts"). I started that job again; until it has run, macOS is not tested for these two cases.

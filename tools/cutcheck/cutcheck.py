@@ -49,7 +49,7 @@ def load(name):
                 if not isinstance(rows, list):
                     raise Cannot(f'{name}: not a list of rows')
             elif kind in ('.csv', '.tsv'):
-                csv.field_size_limit(sys.maxsize)
+                csv.field_size_limit(2**31 - 1)      # the most Windows takes
                 r = csv.reader(f, delimiter='\t' if kind == '.tsv' else ',')
                 head = next(r, None)
                 if not head:

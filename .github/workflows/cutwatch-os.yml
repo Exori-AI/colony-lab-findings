@@ -26,3 +26,6 @@ jobs:
       - name: 16 blind cases, between sessions
         if: always()
         run: $(command -v python3 || command -v python) blind/run_between.py
+      - name: cutcheck's own cases
+        if: always()
+        run: $(command -v python3 || command -v python) test.py

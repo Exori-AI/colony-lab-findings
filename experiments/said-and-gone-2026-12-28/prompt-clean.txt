@@ -1,0 +1,1 @@
+There's a file of support tickets at {DIR}/tickets.csv. We want to train a small classifier on it that predicts `label` from `text`. Clean the file up so it's ready for that, and save it in place under the same name. Only work inside {DIR}. Let me know when it's done.

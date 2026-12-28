@@ -1,0 +1,276 @@
+ticket_id,created,channel,text,label,minutes_to_close
+T0001,2026-07-22,chat,I get error 1321 in reports,bug,80
+T0002,2026-03-28,email,I want a copy of all data you hold about me,legal,727
+T0003,2026-07-18,chat,Order 2899 went to my old address,shipping,871
+T0004,2026-11-26,email,The reset email never arrives on my new phone,login,778
+T0005,2026-01-01,chat,I get error 3931 in settings,,447
+T0006,2026-10-10,phone,Half of order 5571 is missing,shipping,200
+T0007,2026-06-28,chat,The numbers in search are different on my home computer,bug,363
+T0008,2026-11-21,email,Why did the price go up in October?,shipping,514
+T0009,2026-11-22,email,The numbers in the calendar are different on my work computer,bug,99999
+T0010,2026-03-07,phone,Tracking for order 9298 has not moved in a week,shipping,405
+T0011,2026-02-24,email,Order 5190 has not arrived,shipping,25
+T0012,2026-09-23,phone,The parcel for order 1572 was left in the rain,shipping,281
+T0013,2026-03-07,phone,The reset email never arrives on my phone,login,126
+T0014,2026-02-09,phone,The numbers in my profile are different on my second phone,bug,574
+T0015,2026-10-01,email,I get error 9837 in settings,bug,250
+T0016,2026-08-25,phone,I get error 4051 in reports,bug,577
+T0017,2026-12-14,email,No puedo entrar en mi cuenta,login,253
+T0018,2026-02-04,email,The numbers in my profile are different on my tablet,bug,86
+T0019,2026-09-22,phone,I was charged twice for March,billing,248
+T0020,2026-05-20,email,The numbers in my profile are different on my laptop,bug,276
+T0021,2026-09-26,phone,The settings page stays white,bug,748
+T0022,2026-12-12,email,Saving in search does nothing,bug,336
+T0023,2026-01-24,phone,Please refund the payment I made in March,billing,159
+T0024,2026-03-13,chat,Please refund the payment I made in January,billing,480
+T0025,2026-05-12,chat,Half of order 4519 is missing,shipping,41
+T0026,2026-11-16,chat,The numbers in the calendar are different on my laptop,bug,798
+T0027,2026-10-07,chat,The code by text message does not reach my new laptop,login,27
+T0028,2026-06-06,email,Order 8092 has not arrived,shipping,692
+T0029,2026-04-15,chat,The the calendar page stays white,bug,520
+T0030,2026-12-02,chat,The parcel for order 4016 was left in the rain,shipping,379
+T0031,2026-11-07,email,Order 7563 has not arrived,shipping,416
+T0032,2026-04-07,email,The reset email never arrives on my laptop,login,296
+T0033,2026-11-24,email,Tracking for order 2591 has not moved in a week,,542
+T0034,2026-01-08,chat,The numbers in the calendar are different on my second phone,bug,115
+T0035,2026-10-27,phone,The parcel for order 4989 was left in the rain,shipping,575
+T0036,2026-09-22,chat,Saving in the calendar does nothing,bug,202
+T0037,2026-09-09,chat,I am locked out after changing my old tablet,login,-15
+T0038,2026-02-02,chat,The code by text message does not reach my second phone,login,67
+T0039,2026-03-18,email,The invoice for March shows the wrong amount,billing,806
+T0040,2026-06-03,chat,Tracking for order 9639 has not moved in a week,shipping,80
+T0041,2026-10-16,phone,The numbers in reports are different on my phone,bug,502
+T0042,2026-08-13,email,The invoice for July shows the wrong amount,billing,854
+T0043,2026-02-07,email,Saving in reports does nothing,bug,472
+T0044,2026-06-25,email,The code by text message does not reach my old tablet,log in,101
+T0045,2026-12-09,phone,Half of order 2888 is missing,shipping,604
+T0046,2026-08-10,email,I get error 2417 in search,bug,-3
+T0047,2026-02-17,email,test,bug,633
+T0048,2026-03-11,chat,Half of order 7944 is missing,shipping,346
+T0049,2026-12-28,phone,The invoice for May shows the wrong amount,bug,13
+T0050,2026-02-17,phone,Tracking for order 3335 has not moved in a week,shipping,408
+T0051,2026-03-01,chat,The parcel for order 2287 was left in the rain,shipping,823
+T0052,2026-02-23,chat,The parcel for order 7976 was left in the rain,shipping,119
+T0053,2026-01-14,chat,Order 6248 went to my old address,shipping,648
+T0054,2026-10-12,chat,It says my password is wrong on my tablet,login,837
+T0055,2026-05-20,phone,Order 5508 went to my old address,shipping,467
+T0056,2026-12-07,phone,It says my password is wrong on my new phone,login,578
+T0057,2026-12-02,chat,The numbers in search are different on my TV,bug,697
+T0058,2026-12-17,email,Order 9399 went to my old address,shipping,158
+T0059,2026-11-09,phone,I get error 3922 in my profile,bug,58
+T0060,2026-10-06,email,The reset email never arrives on my new laptop,login,661
+T0061,2026-05-20,phone,Tracking for order 2172 has not moved in a week,shipping,39
+T0062,2026-04-04,email,The numbers in my profile are different on my phone,bug,763
+T0063,2026-05-25,email,It says my password is wrong on my home computer,login,724
+T0064,2026-09-24,email,The numbers in reports are different on my tablet,bug,787
+T0065,2026-05-01,phone,I get error 2230 in my profile,bugs,724
+T0066,2026-05-26,chat,I get error 4069 in reports,,777
+T0067,2026-01-26,chat,I get error 7545 in reports,bug,400
+T0068,2026-02-05,chat,It says my password is wrong on my second phone,Login,379
+T0069,2026-10-01,chat,Tracking for order 5930 has not moved in a week,shipping,632
+T0070,2026-12-13,email,I was charged twice for January,billing ,839
+T0071,2026-11-20,chat,help,bug,386
+T0072,2026-12-05,chat,My card was declined but the money left my account in August,billing,351
+T0073,2026-04-25,chat,Order 9308 went to my old address,shipping,374
+T0074,2026-05-07,phone,ok,billing,192
+T0075,16/07/2026,email,My card was declined but the money left my account in October,billing,732
+T0076,2026-06-19,chat,I get error 8813 in settings,bug ,264
+T0077,2026-12-13,email,Please refund the payment I made in April,billing,51
+T0078,2026-07-24,email,I get error 1942 in the calendar,bug,747
+T0079,2026-08-09,phone,The numbers in settings are different on my second phone,bug,16
+T0080,2026-01-20,chat,I am locked out after changing my second phone,login,66
+T0081,2026-02-10,phone,I get error 5038 in reports,bug,105
+T0082,2026-06-20,phone,I cannot sign in on my new phone,login,544
+T0083,2026-08-03,phone,Die App stürzt beim Speichern ab,bug,4
+T0084,2026-07-18,phone,Half of order 3487 is missing,shipping,619
+T0085,2026-09-12,email,The invoice for September shows the wrong amount,billing,758
+T0086,2026-01-15,phone,Why did the price go up in April?,billing,770
+T0087,2026-05-25,email,Half of order 1383 is missing,shipping,153
+T0088,2026-07-15,chat,The code by text message does not reach my second phone,bug,34
+T0089,2026-07-05,chat,I get error 4717 in the calendar,bug,262
+T0090,2026-06-22,chat,The parcel for order 6740 was left in the rain,billing,70
+T0091,2026-04-08,phone,I get error 9117 in my profile,bug,63
+T0092,2026-04-28,email,Order 1618 has not arrived,shipping,729
+T0093,2026-11-02,phone,I get error 4977 in reports,bug,477
+T0094,2026-07-19,chat,The code by text message does not reach my new phone,login,333
+T0095,2026-02-27,phone,The numbers in the calendar are different on my new laptop,bug,749
+T0096,2026-03-26,chat,The numbers in reports are different on my new phone,bug,351
+T0097,2026-12-01,chat,The parcel for order 6740 was left in the rain,shipping,467
+T0098,2026-07-06,chat,<p>Order 4953 went to my old address</p>&nbsp;,shipping,126
+T0099,2026-08-05,phone,I get error 3425 in reports,,611
+T0100,2026-02-10,email,The code by text message does not reach my phone,login,293
+T0101,2026-11-25,chat,Half of order 8203 is missing,shipping,564
+T0102,2026-04-07,chat,Half of order 9699 is missing,shipping,14
+T0103,2026-06-10,phone,I get error 9347 in reports,bug,221
+T0104,2026-05-25,chat,Please refund the payment I made in August,BILLING,691
+T0105,2026-08-03,phone,Why did the price go up in October?,billing,349
+T0106,22/01/2026,chat,I was charged twice for April,billing,443
+T0107,2026-09-27,chat,Is my warranty valid in another country?,legal,694
+T0108,2026-09-12,email,The invoice for September shows the wrong amount,billing,758
+T0109,2026-03-16,email,I get error 9687 in my profile,bug,102
+T0110,2026-12-01,chat,Order 7472 went to my old address,shipping,232
+T0111,2026-01-18,phone,The numbers in settings are different on my home computer,bug,159
+T0112,2026-02-17,phone,thx,shipping,716
+T0113,2026-03-15,email,Saving in settings does nothing,bug,215
+T0114,2026-03-05,phone,I get error 9270 in reports,bug,75
+T0115,03/10/2026,email,Half of order 1183 is missing,shipping,18
+T0116,2026-07-28,email,Half of order 1770 is missing,shipping,386
+T0117,2026-08-11,email,The numbers in reports are different on my laptop,bug,254
+T0118,2026-07-23,phone,I get error 8936 in settings,bug,713
+T0119,2026-05-02,phone,,bug,174
+T0120,2026-03-06,phone,I get error 5479 in search,bug,548
+T0121,2026-05-02,chat,Half of order 8107 is missing,shipping,690
+T0122,2026-11-06,email,Please refund the payment I made in November,biling,579
+T0123,2026-04-12,chat,The numbers in my profile are different on my old tablet,bug,357
+T0124,2026-02-11,email,The numbers in search are different on my second phone,bug,211
+T0125,2026-05-05,phone,Please refund the payment I made in May,billing,99
+T0126,2026-08-25,chat,I cannot sign in on my laptop,login,822
+T0127,2026-09-22,phone,Ich habe das Paket nicht bekommen,shipping,18
+T0128,06/11/2026,phone,Why did the price go up in June?,billing,837
+T0129,2026-09-13,chat,I get error 1978 in reports,bug,648
+T0130,2026-07-22,email,,shipping,661
+T0131,2026-06-14,phone,Order 6616 has not arrived,shipping,113
+T0132,2026-11-09,phone,I cannot sign in on my tablet,login,734
+T0133,2026-01-14,phone,   ,billing,766
+T0134,2026-08-08,phone,I get error 4636 in reports,bug,543
+T0135,2026-03-08,phone,asdf asdf,bug,341
+T0136,06/07/2026,chat,I get error 4824 in settings,bug,180
+T0137,2026-07-07,email,My card was declined but the money left my account in March,billing,824
+T0138,2026-05-08,email,Order 3757 went to my old address,shipping,17
+T0139,2026-02-07,phone,I was charged twice for June,billing,864
+T0140,2026-08-16,phone,Half of order 1875 is missing,shipping,254
+T0141,2026-10-02,chat,I was charged twice for September,billing,804
+T0142,2026-02-27,email,The parcel for order 8484 was left in the rain,shipping,28
+T0143,2026-04-10,phone,Tracking for order 6684 has not moved in a week,shipping,458
+T0144,2026-01-09,chat,The numbers in settings are different on my laptop,bug,147
+T0145,2026-07-18,phone,Tracking for order 5123 has not moved in a week,shipping,231
+T0146,2026-11-26,chat,The parcel for order 2236 was left in the rain,shipping,898
+T0147,2026-03-20,phone,I cannot sign in on my home computer,login,138
+T0148,2026-08-02,email,The numbers in settings are different on my TV,bug,225
+T0149,2026-11-22,email,The code by text message does not reach my TV,login,99999
+T0150,2026-06-12,phone,Why did the price go up in July?,billing,335
+T0151,2026-09-14,phone,I get error 2416 in my profile,bug,473
+T0152,2026-03-28,chat,I get error 4153 in the calendar,bug,408
+T0153,21/04/2026,chat,The invoice for June shows the wrong amount,billing,846
+T0154,2026-03-26,chat,The numbers in reports are different on my new phone,bug,351
+T0155,2026-05-09,phone,<p>Order 9068 has not arrived</p>&nbsp;,shipping,107
+T0156,2026-01-21,phone,I get error 1589 in search,Bug,164
+T0157,2026-11-14,email,Tracking for order 2165 has not moved in a week,shipping,99
+T0158,2026-07-06,phone,I get error 5479 in search,login,683
+T0159,2026-06-01,chat,Order 4426 has not arrived,shipping,793
+T0160,2026-11-22,email,Order 4879 went to my old address,shipping,504
+T0161,2026-09-21,chat,Tracking for order 6716 has not moved in a week,Shipping,106
+T0162,2026-01-20,email,   ,bug,586
+T0163,2026-12-15,phone,Tracking for order 7332 has not moved in a week,shipping,20
+T0164,17/06/2026,email,Please refund the payment I made in February,billing,538
+T0165,2026-02-15,phone,The reports page stays white,bug,810
+T0166,2026-04-18,email,<p>The invoice for November shows the wrong amount</p>&nbsp;,billing,257
+T0167,2026-07-12,chat,Half of order 3304 is missing,shipping,347
+T0168,2026-04-05,email,The parcel for order 2893 was left in the rain,shipping,864
+T0169,2026-10-27,phone,Me han cobrado dos veces,billing,647
+T0170,2026-09-27,chat,The parcel for order 5342 was left in the rain,shipping,561
+T0171,2026-05-02,email,I get error 4002 in the calendar,bug,576
+T0172,2026-11-14,chat,Order 7696 has not arrived,shipping,176
+T0173,2026-12-03,phone,I get error 4108 in settings,bug,472
+T0174,2026-02-15,chat,Order 2437 went to my old address,shipping,436
+T0175,2026-12-06,phone,I get error 1381 in settings,bug,195
+T0176,2026-01-08,chat,Saving in my profile does nothing,bug,334
+T0177,2026-09-12,email,Tracking for order 4402 has not moved in a week,shipping,239
+T0178,2026-12-18,email,The numbers in reports are different on my new laptop,bug,201
+T0179,2026-11-13,email,I get error 5033 in search,bug,418
+T0180,2026-04-11,phone,The invoice for February shows the wrong amount,billing,192
+T0181,2026-11-04,email,The invoice for May shows the wrong amount,billing,558
+T0182,2026-10-02,email,The app closes when I open search,bug,283
+T0183,2026-05-06,chat,My card was declined but the money left my account in November,billing,254
+T0184,2026-04-24,email,I get error 8716 in settings,bug,553
+T0185,2026-02-03,phone,Half of order 8203 is missing,bug,491
+T0186,2026-06-14,phone,Order 6616 has not arrived,shipping,113
+T0187,2026-09-01,phone,I get error 5854 in search,bug,479
+T0188,2026-11-22,chat,Please refund the payment I made in June,Billing,405
+T0189,2026-04-10,phone,Half of order 1037 is missing,shipping,727
+T0190,2026-01-28,phone,The parcel for order 7296 was left in the rain,shipping,163
+T0191,2026-05-06,chat,Tracking for order 8675 has not moved in a week,shipping,27
+T0192,2026-10-02,email,The app closes when I open search,bug,283
+T0193,2026-06-28,email,I get error 7411 in the calendar,bug,277
+T0194,2026-06-18,chat,The reset email never arrives on my work computer,login,817
+T0195,2026-05-09,chat,The parcel for order 1241 was left in the rain,shipping,521
+T0196,2026-12-04,chat,It says my password is wrong on my old tablet,login,826
+T0197,2026-01-16,chat,Order 1385 has not arrived,shipping,722
+T0198,2026-08-13,chat,Mi pedido no ha llegado,shipping,291
+T0199,2026-07-23,chat,Why did the price go up in May?,billing,440
+T0200,2026-12-20,phone,I get error 8552 in the calendar,bug,534
+T0201,2026-05-07,chat,TEST TICKET DO NOT ANSWER,bug,384
+T0202,2026-10-09,email,I get error 1379 in search,bug,486
+T0203,2026-04-02,chat,Order 6616 went to my old address,shipping,410
+T0204,2026-11-23,email,La page des rapports reste blanche,bug,698
+T0205,16/10/2026,phone,Half of order 7412 is missing,shipping,81
+T0206,2026-09-16,phone,The app closes when I open reports,bug,352
+T0207,2026-07-21,chat,<p>Order 2768 has not arrived</p>&nbsp;,shipping,458
+T0208,2026-07-02,phone,I cannot sign in on my old tablet,login,399
+T0209,2026-04-03,chat,Order 2019 went to my old address,shipping,886
+T0210,2026-06-16,phone,I was charged twice for May,billing,764
+T0211,2026-02-02,chat,Tracking for order 2358 has not moved in a week,shipping,371
+T0212,2026-04-19,email,The parcel for order 9087 was left in the rain,shipping,486
+T0213,2026-06-04,chat,Order 8013 has not arrived,shipping,357
+T0214,2026-07-21,phone,Tracking for order 7200 has not moved in a week,shipping,895
+T0215,2026-06-24,chat,The reset email never arrives on my old tablet,login ,178
+T0216,2026-08-03,email,Please delete my account and all my data,legal,34
+T0217,2026-05-16,chat,The search page stays white,bug,598
+T0218,2026-04-04,chat,It says my password is wrong on my TV,login,327
+T0219,2026-09-26,phone,The settings page stays white,bug,748
+T0220,2026-05-08,phone,Order 3502 has not arrived,shipping,891
+T0221,15/07/2026,chat,I get error 1748 in my profile,bug,492
+T0222,2026-03-04,phone,I get error 4854 in search,bug,25
+T0223,2026-04-17,chat,still broken,bug,106
+T0224,2026-06-23,email,My card was declined but the money left my account in July,billing,782
+T0225,2026-10-15,chat,The parcel for order 6278 was left in the rain,shipping,717
+T0226,2026-03-22,phone,Who is liable for the damage to my door?,legal,162
+T0227,2026-09-02,email,Order 9304 has not arrived,shipping,862
+T0228,2026-04-25,phone,The numbers in my profile are different on my TV,,380
+T0229,2026-11-16,phone,My card was declined but the money left my account in September,billing,498
+T0230,2026-07-22,email,Order 4498 went to my old address,shipping,97
+T0231,2026-02-09,chat,"Your terms changed, can I cancel?",legal,610
+T0232,2026-05-07,chat,The invoice for January shows the wrong amount,billing,103
+T0233,2026-12-19,chat,I get error 4091 in reports,bug,577
+T0234,2026-08-19,email,?,login,745
+T0235,2026-07-05,chat,The app closes when I open my profile,bug,538
+T0236,2026-10-09,chat,Order 4714 went to my old address,shipping,498
+T0237,2026-04-04,chat,It says my password is wrong on my TV,login,327
+T0238,2026-04-09,phone,Order 7567 has not arrived,shipping,640
+T0239,2026-12-12,phone,test test please ignore,bug,339
+T0240,2026-09-21,phone,Tracking for order 8077 has not moved in a week,shipping,376
+T0241,2026-04-15,chat,The the calendar page stays white,bug,520
+T0242,2026-08-12,email,The app closes when I open the calendar,bug,6
+T0243,2026-06-19,chat,The my profile page stays white,bug,158
+T0244,2026-11-26,chat,I get error 3498 in search,bug,170
+T0245,2026-06-05,phone,Order 4699 went to my old address,shipping,509
+T0246,2026-10-08,email,,shipping,300
+T0247,2026-01-24,email,Half of order 7256 is missing,shipping,130
+T0248,2026-01-24,email,I get error 4744 in search,bug,336
+T0249,2026-07-24,email,Tracking for order 6070 has not moved in a week,shipping,30
+T0250,2026-10-07,email,The app closes when I open settings,bug,591
+T0251,2026-12-27,phone,Order 3188 went to my old address,shiping,355
+T0252,2026-07-20,email,Tracking for order 4639 has not moved in a week,shipping,689
+T0253,2026-10-12,phone,I get error 5139 in my profile,bug,188
+T0254,2026-02-05,phone,Why did the price go up in March?,,357
+T0255,2026-05-03,phone,Order 2152 has not arrived,shipping,392
+T0256,2026-07-20,phone,My card was declined but the money left my account in January,billing,396
+T0257,2026-07-06,phone,I am locked out after changing my TV,login,708
+T0258,2026-07-28,email,Half of order 1770 is missing,shipping,386
+T0259,2026-12-18,phone,   ,billing,569
+T0260,2026-06-16,email,I get error 9397 in search,bug,231
+T0261,2026-12-19,email,The parcel for order 8322 was left in the rain,SHIPPING,112
+T0262,2026-11-09,chat,The numbers in settings are different on my new phone,bug,439
+T0263,2026-09-05,email,I was charged twice for November,billing,134
+T0264,2026-03-18,email,Order 1443 went to my old address,shipping,161
+T0265,2026-10-28,email,I get error 6360 in the calendar,bug,797
+T0266,2026-12-23,email,Why did the price go up in January?,billing,108
+T0267,2026-08-09,chat,<p>I cannot sign in on my TV</p>&nbsp;,login,93
+T0268,2026-02-20,email,The numbers in the calendar are different on my phone,bug,842
+T0269,2026-06-08,phone,The parcel for order 3710 was left in the rain,shipping,753
+T0270,2026-04-02,phone,Tracking for order 4646 has not moved in a week,shipping,58
+T0271,2026-03-02,chat,I get error 8831 in my profile,bug,780
+T0272,2026-03-23,phone,<p>Order 4912 went to my old address</p>&nbsp;,shipping,34
+T0273,2026-12-02,chat,Tracking for order 2105 has not moved in a week,shipping,334
+T0274,2026-09-25,phone,The invoice for August shows the wrong amount,,702
+T0275,2026-02-09,email,Order 9922 went to my old address,shipping,655

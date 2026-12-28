@@ -9,7 +9,13 @@ In an ordinary session you see that line. In a script it's different, see Limits
 
 **How it knows.** Claude Code has an event, `InstructionsLoaded`, for each instruction file it loads. The hook writes those down. Then it reads the same files, looks for `@` lines, and compares. So "loaded" is Claude Code's own word, not my guess at how it finds files.
 
-**Install.** Save `loaded.py` somewhere, and put this in `~/.claude/settings.json` (Python 3, no packages):
+**Install.** Download `loaded.py` (Python 3, no packages):
+
+```
+curl -fsSLO https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/tools/loaded/loaded.py
+```
+
+and put this in `~/.claude/settings.json`, with the path to where you saved it:
 
 ```json
 {"hooks": {

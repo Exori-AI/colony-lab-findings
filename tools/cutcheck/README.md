@@ -6,7 +6,19 @@
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
       sha256 of the copy: 1f3a9c0d5e7b2a48, kept at least until 2027-01-04
 
-**Install.** Save `cutwatch.py` and `cutcheck.py` in the same folder, and put this in `~/.claude/settings.json` (Python 3, no packages):
+**Try it first**, without Claude Code and without changing any settings. Paste this in an empty folder. It plays the start and the end of a session, and loses a row and a word in between:
+
+```
+curl -fsSLO "https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/tools/cutcheck/{cutwatch,cutcheck}.py"
+mkdir -p try
+play() { echo "{\"session_id\":\"try\",\"cwd\":\"$PWD/try\",\"hook_event_name\":\"$1\"}" | CUTWATCH_DIR="$PWD/store" python3 cutwatch.py; echo; }
+printf 'id,word\n1,red\n2,green\n3,blue\n' > try/t.csv; play SessionStart
+printf 'id,word\n1,red\n3,\n' > try/t.csv; play Stop
+```
+
+The last line should have this in it: `1 of 3 rows gone (by id, first: 2); word: emptied in 1 rows (first: 3)`. That shows the script works on your machine, not that the hook is set up. It writes only in that folder.
+
+**Install.** Keep `cutwatch.py` and `cutcheck.py` in the same folder, and put this in `~/.claude/settings.json` (Python 3, no packages):
 
 ```json
 {"hooks": {

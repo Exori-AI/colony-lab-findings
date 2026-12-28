@@ -6,7 +6,12 @@ Claude Code may have told it: most sub-agents also get your `CLAUDE.md` files an
 blindcheck shows, after the run, what each sub-agent was given and whether a word reached it. It reads the session's files on your disk. It sends nothing and starts nothing.
 
 ```
-cd your-project
+curl -fsSLO https://raw.githubusercontent.com/Exori-AI/colony-lab-findings/main/tools/blindcheck/blindcheck.py
+```
+
+Then, in the folder of your project, with the path to where you saved it:
+
+```
 python3 blindcheck.py                                    # what were the last session's sub-agents given, what did they do
 python3 blindcheck.py --word backslash --word "off by one"   # did either of these reach one of them?
 python3 blindcheck.py --session 1b0c... --word backslash  # an older session

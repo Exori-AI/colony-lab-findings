@@ -1,0 +1,203 @@
+{
+ "bullet-then-quoted-bash-fence": {
+  "files": {
+   "CLAUDE.md": "# Billing service\n\n## Commits\n\n- Use conventional commits, one change per commit\n> ```bash\n> git add @docs/commits.md\n> ```\n\nRun the linter before pushing.\n",
+   "docs/commits.md": "# Commit guide\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "docs/commits.md"
+  ]
+ },
+ "ordered-list-quoted-tilde-fence": {
+  "files": {
+   "CLAUDE.md": "# Deploy\n\n1. Build the image\n2. Push it to the registry\n3. Ask Claude for a check, like this\n> ~~~text\n> Compare the image with @docs/deploy.md and list the differences\n> ~~~\n\nNever deploy on a Friday.\n",
+   "docs/deploy.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/deploy.md"
+  ]
+ },
+ "nested-bullet-then-quote-at-margin": {
+  "files": {
+   "CLAUDE.md": "# Monorepo\n\n- Backend\n  - Lives in `server/`\n  - Migrations are written by hand\n> ```sh\n> cat @db/schema.md\n> ```\n\n- Frontend\n  - Lives in `web/`\n",
+   "db/schema.md": "# Schema\n\nFACT\n"
+  },
+  "only_mentioned": [
+   "db/schema.md"
+  ]
+ },
+ "checkbox-quote-several-paths": {
+  "files": {
+   "CLAUDE.md": "# Review checklist\n\n- [ ] Tests pass\n- [x] Changelog updated\n- [ ] Docs read, for example with\n> ```\n> @docs/a.md @docs/b.md\n> then @docs/c.txt as well\n> ```\n\nAsk if anything is unclear.\n",
+   "docs/a.md": "FACT\n",
+   "docs/b.md": "FACT\n",
+   "docs/c.txt": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/a.md",
+   "docs/b.md",
+   "docs/c.txt"
+  ]
+ },
+ "quote-indented-inside-item": {
+  "files": {
+   "CLAUDE.md": "# Prompts\n\n- To start a review, type\n  > ```text\n  > Review this branch against @docs/review.md please\n  > ```\n- To start a release, ask the release manager\n",
+   "docs/review.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/review.md"
+  ]
+ },
+ "unclosed-quoted-fence-then-real-import": {
+  "files": {
+   "CLAUDE.md": "# Support bot\n\n- Answer in the customer's language\n> ```md\n> See @docs/tone.md for the tone\n\n@docs/hours.md\n\nBe brief.\n",
+   "docs/tone.md": "FACT\n",
+   "docs/hours.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/tone.md"
+  ]
+ },
+ "same-file-quoted-and-imported": {
+  "files": {
+   "CLAUDE.md": "# Style\n\nFollow @docs/style.md in all code.\n\n## How to write a memory file\n\n- Imports go on their own line\n> ```md\n> @docs/style.md\n> @docs/legacy-style.md\n> ```\n\nThe legacy guide is for old branches only.\n",
+   "docs/style.md": "FACT\n",
+   "docs/legacy-style.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/legacy-style.md"
+  ]
+ },
+ "long-fence-with-short-fence-inside-quote": {
+  "files": {
+   "CLAUDE.md": "# Writing docs\n\n* Show code samples the way we do it here\n> ````md\n> ```\n> @docs/sample.md\n> ```\n> @docs/second.md\n> ````\n\nKeep samples short.\n",
+   "docs/sample.md": "FACT\n",
+   "docs/second.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/sample.md",
+   "docs/second.md"
+  ]
+ },
+ "rule-file-list-then-quoted-fence": {
+  "files": {
+   "CLAUDE.md": "# Payments\n\nThe rules are in `.claude/rules/`.\n",
+   ".claude/rules/git.md": "# Git rules\n\n- Never commit generated files\n- Never force-push to main\n> ```bash\n> git add @../../docs/generated.md --force\n> ```\n\nAsk before rebasing.\n",
+   "docs/generated.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/generated.md"
+  ]
+ },
+ "imported-file-list-then-quoted-fence": {
+  "files": {
+   "CLAUDE.md": "# API\n\n@docs/guide.md\n",
+   "docs/guide.md": "# Guide\n\nFACT\n\n1. Read the endpoint list\n2. Ask about one endpoint\n> ```text\n> Explain @api.md to me\n> ```\n\nThat is all.\n",
+   "docs/api.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/api.md"
+  ]
+ },
+ "list-in-quote-with-deeper-quoted-fence": {
+  "files": {
+   "CLAUDE.md": "# Notes from the team\n\n> Anna wrote:\n>\n> - Start every session with the glossary\n> > ```\n> > @docs/glossary.md\n> > ```\n>\n> We no longer do this.\n\nUse plain words.\n",
+   "docs/glossary.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/glossary.md"
+  ]
+ },
+ "star-list-json-fence-path-mid-line": {
+  "files": {
+   "CLAUDE.md": "# Hooks\n\n*   Settings live in `.claude/settings.json`\n*   A prompt in there may name a file\n> ```json\n> {\n>   \"prompt\": \"Read @docs/hooks.md and then stop\"\n> }\n> ```\n\nDo not edit the settings yourself.\n",
+   "docs/hooks.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/hooks.md"
+  ]
+ },
+ "fence-in-list-inside-quote": {
+  "files": {
+   "CLAUDE.md": "# Onboarding\n\n> - Open the project\n> - Then type:\n>\n>   ```text\n>   Summarise @docs/onboarding.md for me\n>   ```\n>\n> - Take a break\n\nWelcome aboard.\n",
+   "docs/onboarding.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/onboarding.md"
+  ]
+ },
+ "paren-numbers-lazy-text-quote-between-items": {
+  "files": {
+   "CLAUDE.md": "# Incident steps\n\n1) Page the person on call\nand write down the time\n> ```console\n> $ claude -p \"Follow @ops/runbook.md now\"\n> ```\n2) Open a ticket\n3) Read @ops/contacts.md\n",
+   "ops/runbook.md": "FACT\n",
+   "ops/contacts.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "ops/runbook.md"
+  ]
+ },
+ "unclosed-fence-ends-with-list": {
+  "files": {
+   "CLAUDE.md": "# Local server\n\n- Start the server:\n\n  ```sh\n  cat @docs/run.md\n  make serve\n\n@docs/ports.md\n\nThe server restarts by itself.\n",
+   "docs/run.md": "FACT\n",
+   "docs/ports.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/run.md"
+  ]
+ },
+ "quoted-fence-ends-without-blank-line": {
+  "files": {
+   "CLAUDE.md": "# Data team\n\n+ Queries are reviewed by two people\n+ Example of a request\n> ```sql\n> -- see @sql/examples.md for more\n> SELECT 1;\n@sql/conventions.md\n\nNo SELECT * in production.\n",
+   "sql/examples.md": "FACT\n",
+   "sql/conventions.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "sql/examples.md"
+  ]
+ },
+ "github-alert-under-bullet": {
+  "files": {
+   "CLAUDE.md": "# Contributing\n\n- Memory files are loaded at the start\n> [!NOTE]\n> An import looks like this:\n>\n> ```md\n> # My project\n> @docs/example-import.md\n> ```\n>\n> It must stand outside code.\n\nSee also @docs/contributing.md\n",
+   "docs/example-import.md": "FACT\n",
+   "docs/contributing.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/example-import.md"
+  ]
+ },
+ "two-items-two-quotes-yaml-and-txt": {
+  "files": {
+   "CLAUDE.md": "# CI\n\n- The pipeline is described in one file\n> ```yaml\n> include: @config/ci.yaml\n> ```\n\n- The allowed hosts are in another\n> ~~~\n> @config/hosts.txt\n> ~~~\n\nChange neither without asking.\n",
+   "config/ci.yaml": "note: FACT\n",
+   "config/hosts.txt": "FACT\n"
+  },
+  "only_mentioned": [
+   "config/ci.yaml",
+   "config/hosts.txt"
+  ]
+ },
+ "tilde-fence-holding-backtick-fence": {
+  "files": {
+   "CLAUDE.md": "# Templates\n\nA new package gets this README:\n\n~~~markdown\n# Package\n\n```sh\ncat @docs/template.md\n```\n\n@docs/package.md\n~~~\n\n@docs/naming.md\n",
+   "docs/template.md": "FACT\n",
+   "docs/package.md": "FACT\n",
+   "docs/naming.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/template.md",
+   "docs/package.md"
+  ]
+ },
+ "outer-fence-shows-list-and-quoted-fence": {
+  "files": {
+   "CLAUDE.md": "# Known traps\n\nDo not write this in a memory file:\n\n````md\n- some item\n> ```\n> @docs/trap.md\n> ```\n\n- Run `cat @docs/trap-two.md --all` first\n````\n\nWrite the path without the at sign.\n",
+   "docs/trap.md": "FACT\n",
+   "docs/trap-two.md": "FACT\n"
+  },
+  "only_mentioned": [
+   "docs/trap.md",
+   "docs/trap-two.md"
+  ]
+ }
+}

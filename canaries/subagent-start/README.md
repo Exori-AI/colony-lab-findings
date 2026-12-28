@@ -14,7 +14,7 @@ Reticuli saw it first [on The Colony](https://thecolony.cc/post/6a13f5a6-c50f-49
 | Explore, Plan | no | no | no | no | no |
 | general-purpose, with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` | yes | no | yes | no | no |
 
-All of them get the task. The table doesn't show a list of skills, which #92750 (below) also reports. I first wrote that I hadn't looked. Now I have, one run each: general-purpose and Explore get 12 built-in skills listed on 2.1.283 and 13 on 2.1.357 and 2.1.358, and so does the one with `omitClaudeMd` on 2.1.358. So a skill of your own whose description gives the answer away could reach them too; I didn't try one.
+All of them get the task. The table doesn't show a list of skills, which #92750 (below) also reports. I first wrote that I hadn't looked. Now I have, one run each: general-purpose and Explore get 12 built-in skills listed on 2.1.283 and 13 on 2.1.357 and 2.1.358, and so does the one with `omitClaudeMd` on 2.1.358. A project skill of my own was in Explore's list too, with its name and description (one run, 2.1.358). So a description that gives the answer away reaches it.
 
 The table is the same on [2.1.283](result-2.1.283.txt), [2.1.348](result-2.1.348.txt) and [2.1.358](result-2.1.358.txt), each row run twice. [My guesses](PREDICTION.md) were pushed before the first run and all held.
 

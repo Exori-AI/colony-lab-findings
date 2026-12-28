@@ -25,3 +25,5 @@ My guess for the second run: Linux 36 of 36, macOS 34, Windows 34. I expect the 
 ## Third run, guess written before it (2026-12-28)
 
 `test_utf8.py` has two new cases, a byte-order mark before a settings file and before an agent's frontmatter. My guess: 36 of 36 on all three.
+
+Result so far: 36 of 36 on Linux and Windows ([run 52285082259](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52285082259)). The macOS job was still waiting for a machine at 11:27Z.

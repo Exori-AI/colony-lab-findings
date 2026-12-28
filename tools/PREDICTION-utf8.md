@@ -23,3 +23,5 @@ The macOS job finished later: 6 of 6.
 Two cases are new: a row id and a file path with half a character in them (`\ud83d`, as a cut emoji leaves it). JSON can hold that, UTF-8 can't. On Linux the old code got 6 of 8: `cutwatch.py --session` and blindcheck stopped with exit 1 where they should have said 20. The message cutwatch's hook shows was right. The changed code gets 8 of 8 on Linux.
 
 My guess for the changed code: 8 of 8 on Windows and on macOS.
+
+Result so far: 8 of 8 on Windows ([run 52285082308](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52285082308)). That run is marked failed because of the six cutwatch cases that also fail on Windows [without this change](cutcheck/README.md), and one between-sessions case. The macOS job was still waiting at 11:27Z.

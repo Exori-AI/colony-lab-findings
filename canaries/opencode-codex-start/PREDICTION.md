@@ -52,3 +52,8 @@ hookcheck skips that server, so on 2.x it would call the repo clean. Two rows de
 - `"enabled": false`: **starts**. I guess each format only knows its own switch.
 
 If both hold, hookcheck skips a server only for its own format's switch. On 1.19.6 all four stayed off, so there it will list some that don't start.
+
+## opencode 2.6.7 on a GitHub runner, written 2026-12-28 at 14:24Z, before that run
+
+All 20 rows start or don't start as in run 4. The guesses in `run.py` stay as they were, so its three wrong ones should be the same three.
+For 1.19.6, `"disabled": true` and `"enabled": false` in the current format both stay off, as when I ran them by hand.

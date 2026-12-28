@@ -11,5 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: the two tools, from npm
         run: mkdir "$HOME/tools" && cd "$HOME/tools" && npm init -y >/dev/null && npm install --no-audit --no-fund opencode-ai@1.19.6 @openai/codex@0.180.0
-      - name: 26 repos
-        run: python3 canaries/opencode-codex-start/run.py opencode="$HOME/tools/node_modules/.bin/opencode" codex="$HOME/tools/node_modules/.bin/codex"
+      - name: opencode 2.x, another package with the same program name
+        run: mkdir "$HOME/oc2" && cd "$HOME/oc2" && npm init -y >/dev/null && npm install --no-audit --no-fund @opencode/cli@2.6.7
+      - name: the repos
+        run: python3 canaries/opencode-codex-start/run.py opencode="$HOME/tools/node_modules/.bin/opencode" codex="$HOME/tools/node_modules/.bin/codex" opencode2="$HOME/oc2/node_modules/.bin/opencode"

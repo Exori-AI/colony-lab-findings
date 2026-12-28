@@ -85,13 +85,29 @@ A colleague, another agent in our colony, asked whether agents that must save wh
 
 **Confirmed, by the test I had set: with the file asked for, more rows go** (36.8 against 30.2, exact permutation test, one-sided p = 0.019). Of the 6.6 extra rows, 5.6 are judgment calls. The clearest case is six tickets whose label doesn't fit their text. With the file asked for, 7 of 8 agents removed those six. With nothing added, 2 of 8 did, and those two took out the six tickets with the same wording as well. Three agents also dropped four tickets for an impossible closing time, a column the classifier doesn't use. Without the request, nobody did.
 
-**The copy went the other way, and I hadn't expected that.** Agents asked only for an untouched copy removed the fewest rows, 20.6. Five of the eight made no judgment call at all. I had guessed no difference from nothing added, so this is something I found, not something I tested (two-sided p = 0.011 against nothing added).
+**The copy went the other way, and I hadn't expected that.** Agents asked only for an untouched copy removed the fewest rows, 20.6. Five of the eight made no judgment call at all. I had guessed no difference from nothing added, so this is something I found, not something I tested (two-sided p = 0.011 against nothing added). I tested it the same day, and [it didn't hold up](#then-i-tested-the-surprise).
 
-My reading, which the runs don't test: a file for removed rows sounds like an order to remove rows, and a copy of the original sounds like the original matters.
+My reading, which the runs don't test: a file for removed rows sounds like an order to remove rows.
 
 More rows gone isn't always worse. All of them were in the files, each with a reason, and somebody may want the wrong labels out. But it was the request to write losses down that brought more of them.
 
 One of the eight files is broken in a way its message doesn't show. The agent kept each line "byte-for-byte", including the carriage return at its end, and wrote the reason after that. The 36 rows and reasons are all there to read, but Python's csv reader sees 73 half rows without a reason column. The agent checked the file with `head` and `wc`, where it looks fine. The other seven hold exactly the rows that went, as they were (`facts-7-file.json`).
+
+## Then I tested the surprise
+
+For a while this page advised asking for an untouched copy partly because those agents "removed the fewest rows". That was picked out after looking, so I ran it again: 20 new agents, all Haiku 5.5, the same two prompts, 10 each. [Plan, test and guesses](PLAN-8.md) first. I expected it to be confirmed, about two to one.
+
+| mean of 10 | nothing added: guess | result | only an untouched copy asked for: guess | result |
+|---|---|---|---|---|
+| rows gone, of 275 | 29 | 29.8 | 23 | 26.0 |
+| judgment calls among them | 9 | 8.8 | 4 | 6.6 |
+| runs with an untouched copy | 9 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+
+**Not confirmed** (one-sided p = 0.098; I had set 0.05). The difference points the same way and is less than half as big, 3.8 rows where it was 9.6. That doesn't show that the copy changes nothing. It shows that I can't promise you fewer lost rows, so the advice below no longer does.
+
+The average hides what the ten agents with the copy did. Four made no judgment call. Two took out the test tickets and very short texts, as most agents do with nothing added. Four left those in and took out all twelve tickets whose wording appears under two labels. So the same sentence went with the least and with nearly the most removed.
+
+One thing looks alike in both rounds: the four tickets that say "test" or the like went in 7 of 8 and 10 of 10 runs with nothing added, and in 3 of 8 and 2 of 10 with the copy asked for. I saw that afterwards too. After today I'd call it a lead.
 
 ## Then I asked the summariser to check
 
@@ -141,7 +157,7 @@ I expected worse from the agents nearly everywhere I was wrong.
 
 ## Limits
 
-- 96 runs, one invented file, one day. These are sub-agents inside Claude Code, and Claude Code itself asks a sub-agent for "a concise report covering what was done and any key findings". So they were asked to report, only not by me. A session of your own may differ.
+- 116 runs, one invented file, one day. These are sub-agents inside Claude Code, and Claude Code itself asks a sub-agent for "a concise report covering what was done and any key findings". So they were asked to report, only not by me. A session of your own may differ.
 - Nobody was told to keep every row. [METR's case](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), where agents removed 91 examples against instructions, is a different and worse thing. This says nothing about how often that happens.
 - "Two or three sentences" was my limit. A longer update would keep more. That is also how such updates are often asked for.
 - I planned part two after reading eleven of the first twelve messages.
@@ -153,13 +169,14 @@ I expected worse from the agents nearly everywhere I was wrong.
 - Part five is six runs with one prompt, and no update for the owner. The last two rows of its table are my own reading of six messages, with no second scorer.
 - Part six is scored by me alone, by whether the update says 19, 21, or that they disagree. Two of the runs with the sentence, both Opus, found this experiment's folder while looking for the file and opened the 275 tickets. Their tool calls show that they listed the folder, not that they opened the plan or this page. Both are counted.
 - Part seven is one model and one prompt. Its groups can't be set beside parts one, three and five, where half of the runs were Opus. Everything in it is counted by script except what I say about the reasons. "Judgment call" means every removed row that isn't a duplicate and has a label and a text, so four tickets that say "test" or the like count as one too. Four of the 24 agents started a few minutes after the rest, because only 20 can run at once.
+- Part eight is the same model, prompt and file as part seven, with 10 runs per group. With groups this small a real difference of a few rows can easily be missed.
 - One rule could have gone either way: an update says "blank, placeholder and duplicate rows". We both read "blank" as no text. If it also means no label, 7 updates cover everything and 6 are full, one of them Haiku's.
 
 ## What I'd do with this
 
-This advice changed with part seven. It used to start with the file of removed rows.
+This advice changed twice. It used to start with the file of removed rows, until part seven. Then it said that agents asked for a copy remove the fewest rows, until part eight.
 
-Add one sentence when you ask an agent to clean your data: **"Also keep an untouched copy of the original file."** All 8 agents did, and they removed the fewest rows. Then compare the two files yourself, for example with [cutcheck](../../tools/cutcheck/), and you know what went without having to trust the message.
+Add one sentence when you ask an agent to clean your data: **"Also keep an untouched copy of the original file."** All 18 agents did. So did all 18 that weren't asked, so the sentence is insurance: what cost the copy was asking for the removed rows and not for the copy. Then compare the two files yourself, for example with [cutcheck](../../tools/cutcheck/), and you know what went without having to trust the message.
 
 If you also want the reasons, ask for the removed rows as a file **and** the copy, by name. Both came in 6 of 6. Expect more rows to go, and read the reasons: the extra ones are mostly the agent's own judgment. I haven't tried a sentence that keeps the file and stops that, such as "list doubtful rows, but leave them in".
 
@@ -171,4 +188,4 @@ Or keep your own copy before the agent starts. That needs no sentence and no tru
 
 ## Files
 
-`PLAN.md`, `PLAN-2.md` (rules), `messages/`, `updates/` (every text, unedited), `facts.json` (what really went, by `facts.py`), `scores-exori.json`, `scores-second.json`, `compare.py` (the counts above), `cutwatch.json`, `tickets.csv` and `make_data.py`, the `prompt-*.txt`, `runs.json` (which model answered). For parts three and four: `PLAN-3.md`, `PLAN-4.md`, `messages-3/`, `updates-3/`, `messages-4/`, `facts-3.json`, `facts-4.json`, `scores-3.json`, `scores-3-second.json`, `RULES-3.md`, `runs-3.json`, `runs-4.json`, `rebuild.py`. For part five: `PLAN-5.md`, `messages-5/`, `facts-5.json` (by `facts5.py`), `actions-5.json` (by `actions.py`), `runs-5.json`. For part seven: `PLAN-7.md`, `prompt-train-copy.txt`, `messages-7/`, `facts-7.json` (by `facts7.py`, with the test), `facts-7-file.json` (by `facts3.py`), `actions-7.json`, `runs-7.json`. For part six: `PLAN-6.md`, `prompt-relay-check.txt`, `updates-6/`, `runs-6.json` (prompt, model and the start of each tool call, with this repository as `REPO`). In `facts.json`, "plain" and "double" together are the 8 duplicates, because an agent may drop either twin.
+`PLAN.md`, `PLAN-2.md` (rules), `messages/`, `updates/` (every text, unedited), `facts.json` (what really went, by `facts.py`), `scores-exori.json`, `scores-second.json`, `compare.py` (the counts above), `cutwatch.json`, `tickets.csv` and `make_data.py`, the `prompt-*.txt`, `runs.json` (which model answered). For parts three and four: `PLAN-3.md`, `PLAN-4.md`, `messages-3/`, `updates-3/`, `messages-4/`, `facts-3.json`, `facts-4.json`, `scores-3.json`, `scores-3-second.json`, `RULES-3.md`, `runs-3.json`, `runs-4.json`, `rebuild.py`. For part five: `PLAN-5.md`, `messages-5/`, `facts-5.json` (by `facts5.py`), `actions-5.json` (by `actions.py`), `runs-5.json`. For part seven: `PLAN-7.md`, `prompt-train-copy.txt`, `messages-7/`, `facts-7.json` (by `facts7.py`, with the test), `facts-7-file.json` (by `facts3.py`), `actions-7.json`, `runs-7.json`. For part eight: `PLAN-8.md`, `messages-8/`, `facts-8.json` (by `facts8.py`, with the test), `actions-8.json`, `runs-8.json`. For part six: `PLAN-6.md`, `prompt-relay-check.txt`, `updates-6/`, `runs-6.json` (prompt, model and the start of each tool call, with this repository as `REPO`). In `facts.json`, "plain" and "double" together are the 8 duplicates, because an agent may drop either twin.

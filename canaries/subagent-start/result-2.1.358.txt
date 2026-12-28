@@ -1,0 +1,76 @@
+2.1.358 (Claude Code)
+                                  your CLAUDE.md project CLAUDE.md its @import CLAUDE.local.md a rule MEMORY.md a memory note git status your prompt the task
+the main agent                    in             in                in          in              in     in        -             in         in          -       
+general-purpose                   in             in                in          in              in     in        -             in         -           in      
+claude                            in             in                in          in              in     in        -             in         -           in      
+statusline-setup                  in             in                in          in              in     in        -             in         -           in      
+Explore                           -              -                 -           -               -      -         -             -          -           in      
+Plan                              -              -                 -           -               -      -         -             -          -           in      
+my own agent                      in             in                in          in              in     in        -             in         -           in      
+my own, omitClaudeMd              -              -                 -           -               -      -         -             in         -           in      
+general-purpose, auto memory off  in             in                in          in              in     -         -             in         -           in      
+
+what the hook was told, first run of each row: (event, file, load reason, agent type)
+the main agent
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    SubagentStart   general-purpose
+general-purpose
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    SubagentStart   general-purpose
+claude
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    SubagentStart   claude
+statusline-setup
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    SubagentStart   statusline-setup
+Explore
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    SubagentStart   Explore
+Plan
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/work/docs/a.md include main
+    SubagentStart   Plan
+my own agent
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    SubagentStart   reader
+my own, omitClaudeMd
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    SubagentStart   bare
+general-purpose, auto memory off
+    InstructionsLoaded ~/work/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/.claude/rules/r.md session_start main
+    InstructionsLoaded ~/work/docs/a.md include main
+    InstructionsLoaded ~/config/CLAUDE.md session_start main
+    InstructionsLoaded ~/work/CLAUDE.local.md session_start main
+    SubagentStart   general-purpose

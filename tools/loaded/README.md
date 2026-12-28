@@ -40,6 +40,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 - With `claude -p` the reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick run it may speak only at the end, when the model no longer hears it.
 - `"@a.md"` in quotes is named if that file exists, even if you only meant to mention it. Put a mention in backticks, and in a list item leave no space between the path and the closing backtick ([why](#backticks-in-a-list)).
 - It checks that a file was loaded, not that the model followed it.
+- It says nothing about a sub-agent, or about Claude Code's own memory index (`MEMORY.md`). The event names neither, though a general-purpose sub-agent, or one of your own, is sent both the CLAUDE.md files and the index ([table](../../canaries/subagent-start/README.md), from Reticuli's question).
 - A mistyped name with no ending, or one not in the list above, looks like a person or a package, so it stays silent.
 - It starts Python at every tool call.
 - It keeps the names of loaded files in `~/.claude/loaded/`, nothing else, and sends nothing.

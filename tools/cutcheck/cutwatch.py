@@ -74,19 +74,18 @@ def about(path):
             notes = [json.loads(x) for x in f if x.strip()]
     except FileNotFoundError:
         notes = []
-    sha, out = digest(path), []
-    while True:
-        here = [n for n in notes if n['after'] == sha and n not in out]
-        if not here:
-            return out
-        out.append(here[-1])
-        sha = here[-1]['before']
+    shas, out = {digest(path)}, []
+    for n in reversed(notes):       # each step back is also a step back in time
+        if n['after'] in shas:
+            out.append(n)
+            shas.add(n['before'])
+    return out
 
 def forget_old():
     for x in os.listdir(STORE):
         d = os.path.join(STORE, x)
-        r = os.path.join(d, 'record.json')
-        if os.path.isfile(r) and time.time() - os.path.getmtime(r) > DAYS * 86400:
+        r = os.path.join(d, 'record.json')      # missing if the session was killed while copying
+        if os.path.isdir(d) and time.time() - os.path.getmtime(r if os.path.isfile(r) else d) > DAYS * 86400:
             shutil.rmtree(d, ignore_errors=True)
 
 def start(session, root):

@@ -136,6 +136,10 @@ def old_copies_go(s):
     r = s.d + '/store/s1/record.json'; os.utime(r, (time.time() - 8 * 86400,) * 2); s.ev('SessionStart', 's2')
     return not os.path.exists(s.d + '/store/s1') and os.path.exists(s.d + '/store/s2')
 @case()
+def half_made_copies_go_too(s):
+    d = s.d + '/store/s1'; os.remove(d + '/record.json'); os.utime(d, (time.time() - 8 * 86400,) * 2); s.ev('SessionStart', 's2')
+    return not os.path.exists(d) and os.path.exists(s.d + '/store/s2')
+@case()
 def cwd_moves(s):
     jl(s.w + '/raw.jsonl', ROWS[1:]); w, s.w = s.w, s.w + '/sub'; m = s.ev('Stop'); s.w = w; return '1 of 20' in m
 
@@ -165,6 +169,10 @@ def only_you_can_open_the_store(s): return os.stat(s.d + '/store/s1').st_mode & 
 @case()
 def note_when_emptied(s):
     open(s.w + '/raw.jsonl', 'w').close(); s.ev('Stop'); return 'p0, p1' in s.ask('--about', s.w + '/raw.jsonl')[1]
+@case()
+def two_files_end_the_same(s):
+    for n in ('/raw.jsonl', '/t.csv'): open(s.w + n, 'w').close()
+    s.ev('Stop'); out = s.ask('--about', s.w + '/raw.jsonl')[1]; return 'raw.jsonl: all 20' in out and 't.csv: all 20' in out
 
 def run(tool):
     bad = []
@@ -199,13 +207,15 @@ BREAK = [
     ("    if changed:\n", "    if False:\n"),
     ("if size > FILE_MB * 1e6 or", "if False and"),
     ("> DAYS * 86400", "> 1e12"),
+    ("if os.path.isdir(d) and", "if os.path.isfile(r) and"),
     ("return start(session, os.path.abspath(e.get('cwd') or '.'))", "start(session, os.path.abspath(e.get('cwd') or '.'))"),
     ("if any(x[3] for x in found):", "if False:"),
     ("root, out = rec['root'], []", "root, out = os.getcwd(), []"),
     ("if gone:\n            out", "if False:\n            out"),
     ("    note(session, rec['root'], news)\n", ""),
-    ("        sha = here[-1]['before']", "        return out"),
-    ("if n['after'] == sha and", "if"),
+    ("            shas.add(n['before'])", "            pass"),
+    ("if n['after'] in shas:", "if True:"),
+    ("            out.append(n)\n", "            out.append(n); shas.discard(n['after'])\n"),
     ("return 20 if notes else 22", "return 20"),
     ("os.O_CREAT, 0o600", "os.O_CREAT, 0o644"),
     ("os.chmod(d, 0o700)", "pass"),

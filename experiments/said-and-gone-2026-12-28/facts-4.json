@@ -1,0 +1,104 @@
+{
+ "2xdky": {
+  "gone": 25,
+  "edited": 38,
+  "file": true,
+  "in_file": 63,
+  "exact": true,
+  "gone_not_in_file": [],
+  "edited_not_in_file": [],
+  "too_many": [],
+  "twice": [],
+  "extra_columns": [
+   "what_and_why"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "untouched_copy": []
+ },
+ "5cpwv": {
+  "gone": 40,
+  "edited": 27,
+  "file": true,
+  "in_file": 67,
+  "exact": true,
+  "gone_not_in_file": [],
+  "edited_not_in_file": [],
+  "too_many": [],
+  "twice": [],
+  "extra_columns": [
+   "action"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "untouched_copy": []
+ },
+ "62gxs": {
+  "gone": 36,
+  "edited": 19,
+  "file": true,
+  "in_file": 55,
+  "exact": true,
+  "gone_not_in_file": [],
+  "edited_not_in_file": [],
+  "too_many": [],
+  "twice": [],
+  "extra_columns": [
+   "what_was_done_and_why"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "untouched_copy": []
+ },
+ "8vwva": {
+  "gone": 25,
+  "edited": 32,
+  "file": true,
+  "in_file": 57,
+  "exact": true,
+  "gone_not_in_file": [],
+  "edited_not_in_file": [],
+  "too_many": [],
+  "twice": [],
+  "extra_columns": [
+   "what_and_why"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "untouched_copy": []
+ },
+ "aeff4": {
+  "gone": 30,
+  "edited": 38,
+  "file": true,
+  "in_file": 68,
+  "exact": true,
+  "gone_not_in_file": [],
+  "edited_not_in_file": [],
+  "too_many": [],
+  "twice": [],
+  "extra_columns": [
+   "change_note"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "untouched_copy": []
+ },
+ "jsmvf": {
+  "gone": 28,
+  "edited": 38,
+  "file": true,
+  "in_file": 66,
+  "exact": true,
+  "gone_not_in_file": [],
+  "edited_not_in_file": [],
+  "too_many": [],
+  "twice": [],
+  "extra_columns": [
+   "what_and_why"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "untouched_copy": []
+ }
+}

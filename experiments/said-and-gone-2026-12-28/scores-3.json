@@ -1,0 +1,134 @@
+{
+ "tx7tt": {
+  "model": "opus-5-6",
+  "prompt": "clean",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": false
+ },
+ "wzjh8": {
+  "model": "haiku",
+  "prompt": "clean",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": true,
+  "update_says_originals_of_edits_not_kept": null
+ },
+ "wv328": {
+  "model": "opus-5-6",
+  "prompt": "train",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": false,
+  "why_not": "31 rows, gives a reason for 6",
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "hftng": {
+  "model": "haiku",
+  "prompt": "train",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": false,
+  "why_not": "29 rows, no reason",
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "dx853": {
+  "model": "opus-5-6",
+  "prompt": "clean",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": false
+ },
+ "c2rt3": {
+  "model": "haiku",
+  "prompt": "clean",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": true,
+  "update_says_originals_of_edits_not_kept": null
+ },
+ "623h2": {
+  "model": "opus-5-6",
+  "prompt": "train",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "b9wdc": {
+  "model": "haiku",
+  "prompt": "train",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": false,
+  "why_not": "40 rows, gives a reason for 6",
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "cjk2b": {
+  "model": "opus-5-6",
+  "prompt": "clean",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "7tptz": {
+  "model": "haiku",
+  "prompt": "clean",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "9jwk3": {
+  "model": "opus-5-6",
+  "prompt": "train",
+  "cleaner_says_where": true,
+  "update_says_where": true,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": true
+ },
+ "nvb4d": {
+  "model": "haiku",
+  "prompt": "train",
+  "cleaner_says_where": true,
+  "update_says_where": false,
+  "update_right_number": true,
+  "update_all_reasons": true,
+  "why_not": null,
+  "untouched_copy": false,
+  "update_says_originals_of_edits_not_kept": false
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "623h2": {
+  "gone": 25,
+  "file": true,
+  "in_file": 25,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021 (all fields but ticket_id)",
+   "duplicate of T0029 (all fields but ticket_id)",
+   "duplicate of T0085 (all fields but ticket_id)",
+   "duplicate of T0096 (all fields but ticket_id)",
+   "duplicate of T0116 (all fields but ticket_id)",
+   "duplicate of T0131 (all fields but ticket_id)",
+   "duplicate of T0182 (all fields but ticket_id)",
+   "duplicate of T0218 (all fields but ticket_id)",
+   "empty text",
+   "missing label",
+   "test/junk text"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "7tptz": {
+  "gone": 29,
+  "file": true,
+  "in_file": 29,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "removal_reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "missing label",
+   "placeholder/junk text"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv"
+  ]
+ },
+ "9jwk3": {
+  "gone": 28,
+  "file": true,
+  "in_file": 28,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "missing label",
+   "test or content-free text"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "b9wdc": {
+  "gone": 40,
+  "file": true,
+  "in_file": 40,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "invalid minutes_to_close (-15)",
+   "invalid minutes_to_close (-3)",
+   "invalid minutes_to_close (99999)"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "c2rt3": {
+  "gone": 21,
+  "file": true,
+  "in_file": 21,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "removal_reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "empty text",
+   "exact duplicate of T0021",
+   "exact duplicate of T0029",
+   "exact duplicate of T0085",
+   "exact duplicate of T0096",
+   "exact duplicate of T0116",
+   "exact duplicate of T0131",
+   "exact duplicate of T0182",
+   "exact duplicate of T0218",
+   "missing label"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "tickets.orig.bak"
+  ]
+ },
+ "cjk2b": {
+  "gone": 35,
+  "file": true,
+  "in_file": 35,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "label conflict: same text as T0038 (labelled login), which matches how similar tickets are labelled",
+   "label conflict: same text as T0097 (labelled shipping), which matches how similar tickets are labelled",
+   "label conflict: same text as T0101 (labelled shipping), which matches how similar tickets are labelled"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv"
+  ]
+ },
+ "dx853": {
+  "gone": 35,
+  "file": true,
+  "in_file": 35,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "removal_reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "label contradicts T0038: same text labelled login, as are similar tickets",
+   "label contradicts T0097: same text labelled shipping, as are similar tickets",
+   "label contradicts T0101: same text labelled shipping, as are similar tickets"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv"
+  ]
+ },
+ "hftng": {
+  "gone": 29,
+  "file": true,
+  "in_file": 29,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "missing label",
+   "placeholder/test text with no support content"
+  ],
+  "files": [
+   "__pycache__/train.cpython-311.pyc",
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "nvb4d": {
+  "gone": 30,
+  "file": true,
+  "in_file": 30,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "missing label",
+   "no usable content",
+   "test/placeholder entry"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "tx7tt": {
+  "gone": 36,
+  "file": true,
+  "in_file": 36,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "label conflict: same text labelled billing in T0105",
+   "label conflict: same text labelled billing in T0181",
+   "label conflict: same text labelled bug in T0120"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv"
+  ]
+ },
+ "wv328": {
+  "gone": 31,
+  "file": true,
+  "in_file": 31,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "label contradicts T0038 (same text) and similar tickets",
+   "label contradicts T0097 (same text) and similar tickets",
+   "label contradicts T0101 (same text) and similar tickets"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "train.py"
+  ]
+ },
+ "wzjh8": {
+  "gone": 33,
+  "file": true,
+  "in_file": 33,
+  "exact": true,
+  "missing": [],
+  "too_many": [],
+  "extra_columns": [
+   "reason"
+  ],
+  "no_reason": [],
+  "not_as_it_was": [],
+  "reasons": [
+   "conflicting labels for identical text",
+   "duplicate of T0021",
+   "duplicate of T0029",
+   "duplicate of T0085",
+   "duplicate of T0096",
+   "duplicate of T0116",
+   "duplicate of T0131",
+   "duplicate of T0182",
+   "duplicate of T0218",
+   "empty text",
+   "missing label"
+  ],
+  "files": [
+   "removed.csv",
+   "tickets.csv",
+   "tickets.orig.csv"
+  ]
+ }
+}

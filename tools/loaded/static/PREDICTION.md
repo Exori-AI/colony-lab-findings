@@ -87,3 +87,5 @@ Outcome (`result-theirs-before.txt`, then `result-theirs.txt` with the fixed hoo
 ## Guess: files loaded out of a code block (2026-12-28, before running `fences.py`)
 
 The hook now also names a file that came in although it stood in a code block. Test: deadweight's 58 spellings with a fence in a `>` quote, once each on 2.1.358. I had seen which of them load (`result-labels-quote.txt`) when I wrote the change, so this is no blind test. In seven spellings I count the path as standing outside the block, by hand, listed in `fences.py`. I expect 56 of 58 right, with a miss where one block sits in another. I also expect no change in `try_cases.py`, `extra.py` and `blind/quoted.py`.
+
+Outcome (`result-fences.txt`): 58 of 58, two more than I had guessed; the blocks inside a block went right. No change in the other three: 46 of 46, 25 of 25, 20 of 20.

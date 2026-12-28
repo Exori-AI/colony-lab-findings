@@ -100,13 +100,44 @@ def start(session, root):
 def listed(names, n=5):
     return ', '.join(names[:n]) + (f' and {len(names) - n} more' if len(names) > n else '')
 
+def ids(a, b):
+    """The fields that look like an id and are filled in every row of both files"""
+    return [f for f in a[0] if re.search(r'(^|[_.\s-])(id|uuid|guid|key)$|[a-z]I[dD]$', f, 0 if re.search('[a-z]I[dD]$', f) else re.I)
+            and all(r.get(f, '').strip() for x in (a, b) for r in x)]
+
 def find_key(a, b):
     """A field that looks like an id and names every row in both files, or None"""
-    for f in a[0]:
-        if re.search(r'(^|[_.\s-])(id|uuid|guid|key)$|[a-z]I[dD]$', f, 0 if re.search('[a-z]I[dD]$', f) else re.I):
-            if all(len({r.get(f, '') for r in x}) == len(x) and all(r.get(f, '').strip() for r in x) for x in (a, b)):
-                return f
+    for f in ids(a, b):
+        if all(len({r[f] for r in x}) == len(x) for x in (a, b)):
+            return f
     return None
+
+def split(a, b):
+    """No field names every row, but one may name most of them. -> (field, a, b without the repeated ones, [(row number, id) gone], [the same, changed]) or None"""
+    many = {f: cc.Counter(r[f] for r in a) for f in ids(a, b)}
+    key = max(many, key=lambda f: len(many[f]), default=None)
+    if key is None or len(many[key]) * 2 < len(a):
+        return None
+    na, nb = many[key], cc.Counter(r[key] for r in b)
+    twice = {k for n in (na, nb) for k in n if n[k] > 1}
+    left = cc.Counter(json.dumps(r, sort_keys=True) for r in b if r[key] in twice)
+    fewer, gone, changed = na - nb, [], []
+    for n, r in enumerate(a, 1):
+        if r[key] in twice:
+            s = json.dumps(r, sort_keys=True)
+            if left[s]:
+                left[s] -= 1
+            else:
+                changed.append((n, r[key]))
+    for x in reversed(changed[:]):              # as many as there are fewer now, the rest was changed
+        if fewer[x[1]]:
+            fewer[x[1]] -= 1
+            changed.remove(x)
+            gone.insert(0, x)
+    return key, [r for r in a if r[key] not in twice], [r for r in b if r[key] not in twice], gone, changed
+
+def short(x, n=30):
+    return cc.label((x,)) if len(x) <= n else None
 
 def differ(before, after):
     """-> [what is gone, in words]. Raises cc.Cannot."""
@@ -117,20 +148,32 @@ def differ(before, after):
         if str(e).endswith(': no rows') or not os.path.getsize(after):
             return [f'all {len(a)} rows gone']
         raise
-    key = find_key(a, b)
+    total, key, twice, changed = len(a), find_key(a, b), [], []
+    if not key:
+        parts = split(a, b)
+        if parts:
+            key, a, b, twice, changed = parts
     pairs, gone, new, how, _ = cc.pair(a, b, [key] if key else [], (before, after))
     what, chars, where = cc.compare(pairs)
     out = []
-    if gone:
-        s = f'{len(gone)} of {len(a)} rows gone'
+    if gone or twice:
+        s = f'{len(gone) + len(twice)} of {total} rows gone'
         if key:
-            s += f' (by {key}, first: {", ".join(gone[:3])})'
+            s += f' (by {key}, first: {", ".join((gone + [cc.label((k,)) for _, k in twice])[:3])})'
+            if twice:
+                n, k = twice[0]
+                s += f'; {len(twice)} of them shared their {key} with another row (first: {cc.label((k,))}, row {n} of the copy)'
         elif new:
             s += f' and {len(new)} new; a changed row counts as both, there is no id field'
         out.append(s)
+    if changed:
+        out.append(f'{len(changed)} rows that share their {key} with another row changed (first: {cc.label((changed[0][1],))}, row {changed[0][0]} of the copy)')
+    rows = {n: (x, y) for n, x, y in pairs}
     for f in sorted(where, key=lambda f: -chars[f])[:5]:
         kinds = ', '.join(f'{k} in {n} rows' for k, n in what[f].items() if k != 'only added or moved')
-        out.append(f'{f}: {kinds}')
+        x, y = (r.get(f, '') for r in rows[where[f][0]])
+        was = f', "{short(x)}" is now "{short(y)}"' if short(x) and short(y) else ''
+        out.append(f'{f}: {kinds} (first: {where[f][0]}{was})')
     if len(where) > 5:
         out.append(f'and {len(where) - 5} more fields')
     return out

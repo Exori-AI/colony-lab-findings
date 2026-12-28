@@ -58,6 +58,31 @@ def field_dropped(s):
 def rows_added_is_quiet(s):
     jl(s.w + '/raw.jsonl', ROWS + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); return s.ev('Stop') == '' and s.ask()[0] == 0
 @case()
+def example_of_a_change(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'note': 'guessed'} if r['id'] in ('p4', 'p9') else r for r in ROWS])
+    return 'note: text gone in 2 rows (first: p4, "as measured" is now "guessed")' in s.ev('Stop')
+@case()
+def long_text_is_not_shown(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'seq': 'x' * 40} for r in ROWS]); return 'seq: text gone in 20 rows (first: p0)' in s.ev('Stop')
+TWICE = ROWS + [{**ROWS[5], 'note': 'second value'}, ROWS[7]]
+@case()
+def shared_id_one_goes(s):
+    jl(s.w + '/raw.jsonl', TWICE); s.ev('SessionStart', 's3'); jl(s.w + '/raw.jsonl', ROWS); m = s.ev('Stop', 's3')
+    return '2 of 22 rows gone (by id, first: p5, p7); 2 of them shared their id with another row (first: p5, row 21 of the copy)' in m
+@case()
+def shared_id_beside_a_change(s):
+    jl(s.w + '/raw.jsonl', TWICE); s.ev('SessionStart', 's3'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'guessed'} if r['id'] == 'p4' else r for r in TWICE[1:-1]]); m = s.ev('Stop', 's3')
+    return '2 of 22 rows gone (by id, first: p0, p7); 1 of them' in m and 'note: text gone in 1 rows (first: p4' in m
+@case()
+def shared_id_changed(s):
+    jl(s.w + '/raw.jsonl', TWICE); s.ev('SessionStart', 's3'); jl(s.w + '/raw.jsonl', TWICE[:20] + [{**TWICE[20], 'note': 'third'}, TWICE[21]]); m = s.ev('Stop', 's3')
+    return 'rows gone' not in m and '1 rows that share their id with another row changed (first: p5, row 21 of the copy)' in m
+@case()
+def user_id_is_no_row_id(s):
+    r = [{'user_id': f'u{i % 3}', 'n': str(i)} for i in range(20)]
+    jl(s.w + '/raw.jsonl', r); s.ev('SessionStart', 's3'); jl(s.w + '/raw.jsonl', r[2:]); m = s.ev('Stop', 's3')
+    return '2 of 20 rows gone' in m and 'by user_id' not in m
+@case()
 def reordered_is_quiet(s):
     jl(s.w + '/raw.jsonl', ROWS[::-1]); table(s.w + '/t.csv', PLAIN[::-1]); return s.ev('Stop') == ''
 @case()
@@ -139,7 +164,12 @@ BREAK = [
     ("if both * 2 < len(b) or", "if"),
     ("or both == len(a)", ""),
     ("            if is_rows(copy):\n                out.append", "            if False:\n                out.append"),
-    ("key = find_key(a, b)\n    pairs", "key = None\n    pairs"),
+    ("find_key(a, b), [], []\n    if not key:", "None, [], []\n    if False:"),
+    ("        parts = split(a, b)", "        parts = None"),
+    ("if key is None or len(many[key]) * 2 < len(a):", "if key is None:"),
+    ("        if fewer[x[1]]:", "        if True:"),
+    ("if short(x) and short(y) else", "if True else"),
+    ("    if changed:\n", "    if False:\n"),
     ("if size > FILE_MB * 1e6 or", "if False and"),
     ("> DAYS * 86400", "> 1e12"),
     ("return start(session, os.path.abspath(e.get('cwd') or '.'))", "start(session, os.path.abspath(e.get('cwd') or '.'))"),

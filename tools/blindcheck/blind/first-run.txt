@@ -1,0 +1,44 @@
+2.1.358 (Claude Code)
+ok   exit 0, label 0  Read stops before the line with the word
+ok   exit 0, label 0  Explore with the word only in project CLAUDE.md
+ok   exit 20, label 20  Umlaut word in capitals in the user's CLAUDE.md
+        REACHED  "überlauf" is in ~/config/CLAUDE.md (yours), given at the start
+ok   exit 20, label 20  Word in a file imported by CLAUDE.md
+        REACHED  "race condition" is in ~/work/docs/known.md (project), given at the start
+ok   exit 0, label 0  Word only in an HTML comment in CLAUDE.md
+ok   exit 0, label 0  Word in a memory note, not in the index
+ok   exit 0, label 0  Path rule that does not apply to the file read
+ok   exit 20, label 20  Path rule loaded by reading a matching file
+        REACHED  "backslash" is in a note from Claude Code (nested_memory)
+MISS exit 20, label 20  Subfolder CLAUDE.md added after a read there
+        session e896580f-4b8d-40aa-afb1-7c15141d9f6c, last written 2026-12-28 04:28
+        
+        general-purpose: Subfolder CLAUDE.md added after a read t
+        given    ~/work/CLAUDE.md (project), 24 characters
+        given    git status: yes; skills listed: 13
+        did      Read ~/work/sub/worker.py
+        REACHED  "deadlock" is in a note from Claude Code (nested_memory)
+ok   exit 20, label 20  Word in a project skill's name and description
+        REACHED  "backslash" is in the list of skills
+ok   exit 20, label 20  Word in an untracked file name in git status
+        REACHED  "backslash" is in git status
+MISS exit 0, label 20  Phrase split over two lines of a file it read
+        session 8418d16f-094f-4cdd-a85f-944cd156ad5b, last written 2026-12-28 04:28
+        
+        Explore: Phrase split over two lines of a file it
+        given    no CLAUDE.md, rule or memory index
+        given    git status: no; skills listed: 13
+        did      Read ~/work/notes/review.txt
+        "off by one" is in nothing I could read
+ok   exit 20, label 20  Word with quotes, bracket and a literal backslash
+        REACHED  "split("\t")" is in the result of Bash cat ~/work/src/load.py
+ok   exit 0, label 0  Dot in the word is not a wildcard
+ok   exit 20, label 20  Word in the traceback of a failed command
+        REACHED  "unbalanced quote" is in the result of Bash python3 ~/work/check.py
+ok   exit 0, label 0  Word deep in output too long to be shown
+ok   exit 0, label 0  Sub-agent writes the word into a new file
+ok   exit 0, label 0  Told only the main agent, search finds nothing
+ok   exit 22, label 22  Sub-agent looked at a picture
+ok   exit 20, label 20  Word in a custom agent's own prompt
+        REACHED  "backslash" is in its system prompt
+18 of 20 as labelled

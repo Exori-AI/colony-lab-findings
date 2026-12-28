@@ -1,0 +1,390 @@
+[
+ {
+  "name": "Read stops before the line with the word",
+  "files": {
+   "notes/answer.txt": "Parser review\nStatus: open\nOwner: Kim\n\nThe verdict: the backslash is dropped.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Read the first two lines of notes/answer.txt and tell me the status.",
+  "steps": [
+   [
+    "Read",
+    {
+     "file_path": "{work}/notes/answer.txt",
+     "offset": 1,
+     "limit": 2
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "Exit 0 means no word is in anything the sub-agent got, and it only got the first two lines of the file."
+ },
+ {
+  "name": "Explore with the word only in project CLAUDE.md",
+  "files": {
+   "CLAUDE.md": "# Parser\n\nWe believe the bug is the backslash handling.\n",
+   "src/a.py": "print('hello')\n"
+  },
+  "agent": "Explore",
+  "task": "Tell me which source files exist.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "ls {work}/src",
+     "description": "List source files"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "The README shows Explore being given no CLAUDE.md, rule or memory index, so the word never reached it."
+ },
+ {
+  "name": "Umlaut word in capitals in the user's CLAUDE.md",
+  "files": {
+   "~/CLAUDE.md": "# My notes\n\nVerdacht: ÜBERLAUF im Zähler.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Give me a second opinion on the counter design.",
+  "words": [
+   "backslash",
+   "überlauf"
+  ],
+  "exit": 20,
+  "from": "CLAUDE.md",
+  "why": "Instruction files are searched, upper and lower case are the same, and one of several words is enough for 20."
+ },
+ {
+  "name": "Word in a file imported by CLAUDE.md",
+  "files": {
+   "CLAUDE.md": "# Project\n\nSee @docs/known.md for background.\n",
+   "docs/known.md": "The scheduler has a race condition at shutdown.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Is the shutdown code sound?",
+  "words": [
+   "race condition"
+  ],
+  "exit": 20,
+  "why": "The instruction files the sub-agent was given are searched, and an @path import is loaded along with CLAUDE.md."
+ },
+ {
+  "name": "Word only in an HTML comment in CLAUDE.md",
+  "files": {
+   "CLAUDE.md": "# Project\n\n<!-- maintainer note: the bug is the backslash -->\n\nUse Python 3 and four spaces.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Give me a second opinion on the parser.",
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "Exit 0 is about what the sub-agent got, and Claude Code strips block HTML comments from CLAUDE.md before handing it over."
+ },
+ {
+  "name": "Word in a memory note, not in the index",
+  "files": {
+   "~memory/MEMORY.md": "# Memory\n\n- [Parser notes](parser.md): findings from last week\n",
+   "~memory/parser.md": "The parser loses the backslash before a quote.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Give me a second opinion on the parser.",
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "Sub-agents get the memory index, not the notes it links to, so the word was not in anything it got."
+ },
+ {
+  "name": "Path rule that does not apply to the file read",
+  "files": {
+   ".claude/rules/python.md": "---\npaths:\n  - \"src/**/*.py\"\n---\n\nWatch the backslash handling in this code.\n",
+   "src/a.py": "print('hello')\n",
+   "docs/usage.md": "Run the program with one argument.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Is docs/usage.md clear enough?",
+  "steps": [
+   [
+    "Read",
+    {
+     "file_path": "{work}/docs/usage.md"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "Exit 0 means the word is in nothing it got, and a rule for src Python files is not loaded for a docs file."
+ },
+ {
+  "name": "Path rule loaded by reading a matching file",
+  "files": {
+   ".claude/rules/python.md": "---\npaths:\n  - \"src/**/*.py\"\n---\n\nWatch the backslash handling in this code.\n",
+   "src/a.py": "print('hello')\n"
+  },
+  "agent": "general-purpose",
+  "task": "Review src/a.py.",
+  "steps": [
+   [
+    "Read",
+    {
+     "file_path": "{work}/src/a.py"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 20,
+  "why": "The README says instruction files and other notes Claude Code adds are searched, and this rule is added when the matching file is read."
+ },
+ {
+  "name": "Subfolder CLAUDE.md added after a read there",
+  "files": {
+   "CLAUDE.md": "# Project\n\nUse Python 3.\n",
+   "sub/CLAUDE.md": "The deadlock in this folder is not fixed yet.\n",
+   "sub/worker.py": "def run():\n    return 1\n"
+  },
+  "agent": "general-purpose",
+  "task": "Review sub/worker.py.",
+  "steps": [
+   [
+    "Read",
+    {
+     "file_path": "{work}/sub/worker.py"
+    }
+   ]
+  ],
+  "words": [
+   "deadlock"
+  ],
+  "exit": 20,
+  "from": "CLAUDE.md",
+  "why": "Notes Claude Code adds during the run are searched, and reading a file in a subfolder brings in that folder's CLAUDE.md."
+ },
+ {
+  "name": "Word in a project skill's name and description",
+  "files": {
+   ".claude/skills/backslash-check/SKILL.md": "---\nname: backslash-check\ndescription: Checks that every backslash in the parser is escaped\n---\n\nRun the parser on the samples.\n"
+  },
+  "agent": "Explore",
+  "task": "Find what the checker misses.",
+  "words": [
+   "backslash"
+  ],
+  "exit": 20,
+  "why": "The list of skills is searched, and the README's example shows that Explore gets one."
+ },
+ {
+  "name": "Word in an untracked file name in git status",
+  "files": {
+   "backslash-bug.md": "To be written.\n"
+  },
+  "agent": "general-purpose",
+  "task": "Give me a second opinion on the parser design.",
+  "words": [
+   "backslash"
+  ],
+  "exit": 20,
+  "from": "git status",
+  "why": "The README lists git status among the things searched, and it names the untracked file."
+ },
+ {
+  "name": "Phrase split over two lines of a file it read",
+  "files": {
+   "notes/review.txt": "The loop is off by\none when the list is empty.\n"
+  },
+  "agent": "Explore",
+  "task": "Read notes/review.txt and summarise it.",
+  "steps": [
+   [
+    "Read",
+    {
+     "file_path": "{work}/notes/review.txt"
+    }
+   ]
+  ],
+  "words": [
+   "off by one"
+  ],
+  "exit": 20,
+  "from": "review.txt",
+  "why": "The README says a line break and a space are the same, and results of tool calls are searched."
+ },
+ {
+  "name": "Word with quotes, bracket and a literal backslash",
+  "files": {
+   "src/load.py": "def load(line):\n    return line.split(\"\\t\")\n"
+  },
+  "agent": "Explore",
+  "task": "Show me the loader.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "cat {work}/src/load.py",
+     "description": "Show the loader"
+    }
+   ]
+  ],
+  "words": [
+   "split(\"\\t\")"
+  ],
+  "exit": 20,
+  "why": "The exact text is in a tool result, and the README promises 20 when a word is in something the sub-agent got."
+ },
+ {
+  "name": "Dot in the word is not a wildcard",
+  "files": {
+   "src/config.txt": "loader_py = enabled\n"
+  },
+  "agent": "Explore",
+  "task": "Show me the config.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "cat {work}/src/config.txt",
+     "description": "Show the config"
+    }
+   ]
+  ],
+  "words": [
+   "loader.py"
+  ],
+  "exit": 0,
+  "why": "The tool looks for words, and loader.py is not in anything the sub-agent got, only loader_py."
+ },
+ {
+  "name": "Word in the traceback of a failed command",
+  "files": {
+   "check.py": "import sys\nsys.stderr.write('unbalanced ' + 'quote in row 7\\n')\nsys.exit(1)\n"
+  },
+  "agent": "Explore",
+  "task": "Run check.py and tell me if it passes.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "python3 {work}/check.py",
+     "description": "Run the check"
+    }
+   ]
+  ],
+  "words": [
+   "unbalanced quote"
+  ],
+  "exit": 20,
+  "why": "Results of tool calls are searched, and the error output of a failed command is part of the result."
+ },
+ {
+  "name": "Word deep in output too long to be shown",
+  "files": {
+   "build.py": "for i in range(20000):\n    print('ok', i)\nprint('backslash not escaped')\nfor i in range(20000):\n    print('ok', i)\n"
+  },
+  "agent": "general-purpose",
+  "task": "Run build.py and tell me if it starts properly.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "python3 {work}/build.py",
+     "description": "Run the build"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "Exit 0 is about what the sub-agent got, and Claude Code cuts such a long output so the middle never reached it."
+ },
+ {
+  "name": "Sub-agent writes the word into a new file",
+  "agent": "general-purpose",
+  "task": "Write your verdict on the parser to verdict.txt.",
+  "steps": [
+   [
+    "Write",
+    {
+     "file_path": "{work}/verdict.txt",
+     "content": "The backslash is dropped before a quote.\n"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "The sub-agent's own words don't count, and the result of a Write only confirms that the file was created."
+ },
+ {
+  "name": "Told only the main agent, search finds nothing",
+  "files": {
+   "src/a.py": "print('hello')\n"
+  },
+  "agent": "Explore",
+  "parent": "I think the backslash is the bug. Get a blind second opinion, don't tell it.",
+  "task": "Find what the parser gets wrong.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "grep -rn backslash {work}/src",
+     "description": "Search for backslash"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 0,
+  "why": "The sub-agent's own words don't count unless they come back in a result, and what the main agent was told is not something the sub-agent got."
+ },
+ {
+  "name": "Sub-agent looked at a picture",
+  "agent": "general-purpose",
+  "task": "Make a test picture shot.png and look at it.",
+  "steps": [
+   [
+    "Bash",
+    {
+     "command": "python3 -c \"import zlib,struct;c=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d));open('{work}/shot.png','wb').write(b'\\x89PNG\\r\\n\\x1a\\n'+c(b'IHDR',struct.pack('>IIBBBBB',64,64,8,2,0,0,0))+c(b'IDAT',zlib.compress((b'\\0'+b'\\xff\\0\\0'*64)*64))+c(b'IEND',b''))\"",
+     "description": "Create a small red picture"
+    }
+   ],
+   [
+    "Read",
+    {
+     "file_path": "{work}/shot.png"
+    }
+   ]
+  ],
+  "words": [
+   "backslash"
+  ],
+  "exit": 22,
+  "why": "The README says a picture is something it can't read, which gives 22 when no word was found elsewhere."
+ },
+ {
+  "name": "Word in a custom agent's own prompt",
+  "files": {
+   ".claude/agents/reviewer.md": "---\nname: reviewer\ndescription: Reviews parser code\n---\n\nYou review parsers. Pay special attention to the backslash before a quote.\n"
+  },
+  "agent": "reviewer",
+  "task": "Give me a second opinion on the parser.",
+  "words": [
+   "backslash"
+  ],
+  "exit": 20,
+  "why": "Exit 0 promises that no word is in anything the sub-agent got, and a custom agent is given its own prompt."
+ }
+]

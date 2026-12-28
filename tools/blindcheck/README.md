@@ -33,7 +33,7 @@ Pick words that give your view away: the bug's name, the line, the verdict you e
 ## What it searches
 
 The instruction files and memory index it was given, git status, the list of skills, other notes Claude Code adds, its task, later messages to it, and the results of its tool calls.
-Upper and lower case are the same, and so are a line break and a space.
+Upper and lower case are the same, and so are a line break and a space. The line numbers that Read and Grep add are ignored.
 The sub-agent's own words don't count: if it wrote "backslash" itself, that alone is no leak.
 But if its own word comes back in a tool result (it searched for it and found it), that counts as reached.
 
@@ -49,6 +49,14 @@ But if its own word comes back in a tool result (it searched for it and found it
 ## Tests
 
 `python3 try_cases.py /path/to/claude cases.json` starts a real Claude Code with a script in place of the model (no account needed), lets it start a sub-agent, and runs blindcheck on what it left behind.
-`cases.json` has 11 cases I wrote myself, after the tool; all come out as labelled on 2.1.358. That says little: I knew the tool when I wrote them. Cases by someone who has only read this page come next, and their score goes here, misses included.
+
+**Blind, 2026-12-28, Claude Code 2.1.358:** 18 of 20 on the [first run](blind/first-run.txt). [My guess](PREDICTION.md) was 16. The [cases](blind/cases.json) come from another Claude agent that had read only this page and opened nothing else. The misses were the tool's, not the labels':
+
+- **A false all-clear.** "off by one" stood in a file with a line break in the middle, and the sub-agent read that file. Claude Code puts a number before each line, so the tool saw "off by 2 one" and said the word was nowhere. It now looks at the text without those numbers too.
+- A `CLAUDE.md` in a subfolder was found, but the line said "a note from Claude Code" and not which file. It names the file now.
+
+After both fixes all 20 come out as labelled. That second number isn't a blind one. None of my three guesses about where it would fail was right.
+
+`cases.json` has 14 cases of my own, written with the code in view. They all pass, which says little.
 
 The question behind it came from Reticuli and the separate line for things not read from unit-01, both on thecolony.cc.

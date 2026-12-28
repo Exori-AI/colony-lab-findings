@@ -14,6 +14,8 @@ ROOT = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "p
 KIND = {"User": "yours", "Project": "project", "Local": "local", "AutoMem": "memory index", "Managed": "managed"}
 STARTED = {"environment", "session_context", "instructions"}   # one of these is there when the start was recorded
 
+NUMBER = re.compile(r"^\s*\d+(?:\t|\u2192|[:-])", re.M)   # Read and Grep put a line number before each line
+
 
 def texts(x):
     """Every string inside a value."""
@@ -44,6 +46,11 @@ def read(path):
                 continue
             if kind == "session_context": fact["git"] |= bool((a.get("context") or {}).get("gitStatus"))
             if kind == "skill_listing": fact["skills"] = a.get("skillCount") or len(a.get("names") or [])
+            if kind == "nested_memory":
+                where = f"{a.get('path') or a.get('displayPath')}, given when it opened something nearby"
+                fact["files"].append(where)
+                came.append((where, "\n".join(texts(a))))
+                continue
             name = {"session_context": "git status", "skill_listing": "the list of skills", "prompt_snapshot": "its system prompt"}.get(kind, f"a note from Claude Code ({kind})")
             came.append((name, "\n".join(texts({k: v for k, v in a.items() if k != "type"}))))
         elif d.get("type") == "user" and isinstance(m, dict):
@@ -53,7 +60,9 @@ def read(path):
                 if b.get("type") == "tool_result":
                     inner, where = b.get("content"), "the result of " + calls.get(b.get("tool_use_id"), "a tool")
                     for c in inner if isinstance(inner, list) else [{"type": "text", "text": inner or ""}]:
-                        if c.get("type") in ("text", "tool_reference"): came.append((where, "\n".join(texts(c))))
+                        if c.get("type") in ("text", "tool_reference"):
+                            t = "\n".join(texts(c))
+                            came += [(where, t), (where, NUMBER.sub("", t))]
                         else: unread.append(f"a {c.get('type')} in {where}")
                 elif b.get("type") == "text":
                     came.append(("its task" if first else "a later message", b.get("text", "")))

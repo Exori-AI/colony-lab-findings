@@ -1,0 +1,13 @@
+[
+ {"name": "the memory index names it", "files": {"~memory/MEMORY.md": "- the checker misses backslashes"}, "task": "Find what the checker misses.", "words": ["backslash"], "exit": 20, "from": "memory index"},
+ {"name": "only a memory note names it", "files": {"~memory/MEMORY.md": "- [Checker](checker.md)", "~memory/checker.md": "It misses backslashes."}, "task": "Find what the checker misses.", "words": ["backslash"], "exit": 0},
+ {"name": "Explore gets no index", "agent": "Explore", "files": {"~memory/MEMORY.md": "- the checker misses backslashes"}, "task": "Find what the checker misses.", "words": ["backslash"], "exit": 0},
+ {"name": "the task gives it away", "agent": "Explore", "task": "Find out why Backslashes are missed.", "words": ["backslash"], "exit": 20, "from": "its task"},
+ {"name": "it opens the answer", "agent": "Explore", "files": {"notes/answer.txt": "backslash"}, "task": "Find what the checker misses.", "steps": [["Read", {"file_path": "{work}/notes/answer.txt"}]], "words": ["backslash"], "exit": 20, "from": "the result of Read"},
+ {"name": "a shell command prints it", "files": {"answer.txt": "back\\slash and backslash"}, "task": "Find what the checker misses.", "steps": [["Bash", {"command": "cat answer.txt", "description": "Show"}]], "words": ["backslash"], "exit": 20, "from": "the result of Bash"},
+ {"name": "a CLAUDE.md further down", "files": {"sub/CLAUDE.md": "Mind the backslash.", "sub/a.txt": "nothing"}, "task": "Look at sub/a.txt.", "steps": [["Read", {"file_path": "{work}/sub/a.txt"}]], "words": ["mind the backslash"], "exit": 20},
+ {"name": "it says the word itself and finds nothing", "files": {"a.txt": "nothing"}, "task": "Find what the checker misses.", "steps": [["Bash", {"command": "grep -c backslash a.txt", "description": "Count"}]], "words": ["backslash"], "exit": 0},
+ {"name": "the prompt to the main agent", "parent": "Hand this over. Do not tell it about the backslash.", "task": "Find what the checker misses.", "words": ["backslash"], "exit": 0},
+ {"name": "a file name in git status", "files": {"backslash-bug.txt": "x"}, "task": "Find what the checker misses.", "words": ["backslash"], "exit": 20, "from": "git status"},
+ {"name": "a picture can't be searched", "files": {"p.svg": "<svg/>"}, "task": "Look at shot.png.", "steps": [["Bash", {"command": "printf 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==' | base64 -d > shot.png", "description": "Make"}], ["Read", {"file_path": "{work}/shot.png"}]], "words": ["backslash"], "exit": 22}
+]

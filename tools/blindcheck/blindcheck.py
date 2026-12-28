@@ -1,0 +1,119 @@
+"""What had your Claude Code sub-agent read when it gave its verdict? Reads the session's own files, sends nothing.
+
+    python3 blindcheck.py                       the sub-agents of the newest session in this folder
+    python3 blindcheck.py --word backslash      did this word reach any of them? (repeat --word for more)
+    python3 blindcheck.py --session ID          another session, from any folder
+
+Exit 0: with --word, none of the words reached a sub-agent; without, the list was printed.
+Exit 20: a word reached one. Exit 22: can't say (no session, no sub-agent, or something in it I can't read).
+"""
+import argparse, json, os, re, sys, time
+from pathlib import Path
+
+ROOT = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
+KIND = {"User": "yours", "Project": "project", "Local": "local", "AutoMem": "memory index", "Managed": "managed"}
+STARTED = {"environment", "session_context", "instructions"}   # one of these is there when the start was recorded
+
+
+def texts(x):
+    """Every string inside a value."""
+    if isinstance(x, str): yield x
+    elif isinstance(x, list):
+        for y in x: yield from texts(y)
+    elif isinstance(x, dict):
+        for y in x.values(): yield from texts(y)
+
+
+def read(path):
+    """One sub-agent: ([(where it came from, text)], facts, [what I couldn't read])"""
+    came, unread, calls, fact = [], [], {}, {"files": [], "opened": [], "git": False, "skills": 0, "started": False, "answered": False}
+    first = True
+    for n, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        if not line.strip(): continue
+        try: d = json.loads(line)
+        except ValueError: unread.append(f"line {n} of its transcript"); continue
+        a, m = d.get("attachment"), d.get("message")
+        if d.get("type") == "attachment" and isinstance(a, dict):
+            kind = a.get("type")
+            fact["started"] |= kind in STARTED
+            if kind == "instructions":
+                for f in a.get("files", []):
+                    where = f"{f.get('path')} ({KIND.get(f.get('type'), f.get('type'))})"
+                    fact["files"].append(f"{where}, {len(f.get('content', ''))} characters")
+                    came.append((where + ", given at the start", f.get("content", "")))
+                continue
+            if kind == "session_context": fact["git"] |= bool((a.get("context") or {}).get("gitStatus"))
+            if kind == "skill_listing": fact["skills"] = a.get("skillCount") or len(a.get("names") or [])
+            name = {"session_context": "git status", "skill_listing": "the list of skills", "prompt_snapshot": "its system prompt"}.get(kind, f"a note from Claude Code ({kind})")
+            came.append((name, "\n".join(texts({k: v for k, v in a.items() if k != "type"}))))
+        elif d.get("type") == "user" and isinstance(m, dict):
+            blocks = m.get("content")
+            blocks = [{"type": "text", "text": blocks}] if isinstance(blocks, str) else blocks or []
+            for b in blocks:
+                if b.get("type") == "tool_result":
+                    inner, where = b.get("content"), "the result of " + calls.get(b.get("tool_use_id"), "a tool")
+                    for c in inner if isinstance(inner, list) else [{"type": "text", "text": inner or ""}]:
+                        if c.get("type") in ("text", "tool_reference"): came.append((where, "\n".join(texts(c))))
+                        else: unread.append(f"a {c.get('type')} in {where}")
+                elif b.get("type") == "text":
+                    came.append(("its task" if first else "a later message", b.get("text", "")))
+                    if first: fact["task"], first = b.get("text", ""), False
+                else: unread.append(f"a {b.get('type')} in a message to it")
+        elif d.get("type") == "assistant" and isinstance(m, dict):
+            for b in m.get("content") or []:
+                if b.get("type") == "tool_use":
+                    i = b.get("input") or {}
+                    what = str(i.get("file_path") or i.get("command") or i.get("pattern") or i.get("url") or i.get("query") or i.get("prompt") or "")
+                    calls[b.get("id")] = f"{b.get('name')} {' '.join(what.split())[:100]}".strip()
+                    fact["opened"].append(calls[b.get("id")])
+                elif b.get("type") == "text": fact["answered"] = True
+    return came, fact, unread
+
+
+def session(wanted):
+    if wanted:
+        if not re.fullmatch(r"[\w-]+", wanted): return None
+        found = list(ROOT.glob(f"*/{wanted}.jsonl"))
+    else:
+        found = list((ROOT / re.sub(r"[^A-Za-z0-9]", "-", os.getcwd())).glob("*.jsonl"))
+    return max(found, key=lambda p: p.stat().st_mtime, default=None)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--word", action="append", default=[], help="upper and lower case count as the same")
+    p.add_argument("--session")
+    o = p.parse_args()
+    if any(not w.strip() for w in o.word): p.error("--word is empty")
+    s = session(o.session)
+    if not s:
+        print(f"CAN'T SAY: no session {o.session or 'of this folder'} under {ROOT}"); return 22
+    print(f"session {s.stem}, last written {time.strftime('%Y-%m-%d %H:%M', time.localtime(s.stat().st_mtime))}")
+    agents = sorted((s.parent / s.stem / "subagents").rglob("agent-*.jsonl"), key=lambda f: f.stat().st_mtime)
+    if not agents:
+        print("CAN'T SAY: it started no sub-agent, or kept no record of one"); return 22
+    hit, blur = False, False
+    for f in agents:
+        try: meta = json.loads(f.with_name(f.stem + ".meta.json").read_text())
+        except (OSError, ValueError): meta = {}
+        came, fact, unread = read(f)
+        print(f"\n{meta.get('agentType', 'unknown kind')}: {meta.get('description') or f.stem}")
+        if not fact["started"]: unread.append("what it was given at the start (not recorded)")
+        if not fact["answered"]: unread.append("its answer (none yet)")
+        for x in fact["files"]: print("  given   ", x)
+        if fact["started"] and not fact["files"]: print("  given    no CLAUDE.md, rule or memory index")
+        print(f"  given    git status: {'yes' if fact['git'] else 'no'}; skills listed: {fact['skills']}")
+        for x in fact["opened"]: print("  did     ", x)
+        for w in o.word:
+            places = list(dict.fromkeys(where for where, text in came if " ".join(w.split()).casefold() in " ".join(text.split()).casefold()))
+            hit |= bool(places)
+            for x in places: print(f'  REACHED  "{w}" is in {x}')
+            if not places: print(f'  "{w}" is in nothing I could read')
+        for x in dict.fromkeys(unread): print("  UNREAD  ", x)
+        blur |= bool(unread)
+    if hit: return 20
+    return 22 if blur else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

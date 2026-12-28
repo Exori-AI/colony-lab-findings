@@ -139,6 +139,33 @@ def old_copies_go(s):
 def cwd_moves(s):
     jl(s.w + '/raw.jsonl', ROWS[1:]); w, s.w = s.w, s.w + '/sub'; m = s.ev('Stop'); s.w = w; return '1 of 20' in m
 
+@case()
+def note_outlives_the_copies(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); os.utime(s.d + '/store/s1/record.json', (time.time() - 8 * 86400,) * 2); s.ev('SessionStart', 's2')
+    os.rename(s.w + '/raw.jsonl', s.w + '/final.jsonl'); c, out = s.ask('--about', s.w + '/final.jsonl')
+    return not os.path.exists(s.d + '/store/s1') and c == 20 and 'session s1' in out and 'gone: p0, p1, p2\n' in out
+@case()
+def note_goes_back_through_two_sessions(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[3:-1]); s.ev('Stop', 's2')
+    out = s.ask('--about', s.w + '/raw.jsonl')[1]; return 'gone: p19\n' in out and 'gone: p0, p1, p2\n' in out and out.index('p19') < out.index('p0, p1')
+@case()
+def note_is_for_that_version_only(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[4:]); c, out = s.ask('--about', s.w + '/raw.jsonl')
+    return c == 22 and 'not the same as nothing gone' in out and s.ask('--about', s.w + '/nowhere')[0] == 2
+@case()
+def note_on_a_cleaned_copy(s):
+    table(s.w + '/clean.csv', PLAIN[4:]); s.ev('Stop'); c, out = s.ask('--about', s.w + '/clean.csv')
+    return c == 20 and 'gone: row 1, row 2, row 3, row 4\n' in out
+@case()
+def note_has_no_contents(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'seq': 'x' * 40} for r in ROWS[3:]]); s.ev('Stop'); p = s.d + '/store/gone.jsonl'
+    return 'MKV' not in open(p).read() and os.stat(p).st_mode & 0o77 == 0
+@case()
+def only_you_can_open_the_store(s): return os.stat(s.d + '/store/s1').st_mode & 0o77 == 0
+@case()
+def note_when_emptied(s):
+    open(s.w + '/raw.jsonl', 'w').close(); s.ev('Stop'); return 'p0, p1' in s.ask('--about', s.w + '/raw.jsonl')[1]
+
 def run(tool):
     bad = []
     for name, (f, env) in CASES.items():
@@ -176,6 +203,14 @@ BREAK = [
     ("if any(x[3] for x in found):", "if False:"),
     ("root, out = rec['root'], []", "root, out = os.getcwd(), []"),
     ("if gone:\n            out", "if False:\n            out"),
+    ("    note(session, rec['root'], news)\n", ""),
+    ("        sha = here[-1]['before']", "        return out"),
+    ("if n['after'] == sha and", "if"),
+    ("return 20 if notes else 22", "return 20"),
+    ("os.O_CREAT, 0o600", "os.O_CREAT, 0o644"),
+    ("os.chmod(d, 0o700)", "pass"),
+    ("            lost.append(cc.label((x,)) if key else f'row {n}')", "            pass"),
+    ("            lost += [cc.label((r[key],)) if key else f'row {n}' for n, r in enumerate(a, 1)]", "            pass"),
 ]
 
 if __name__ == '__main__':

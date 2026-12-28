@@ -34,7 +34,7 @@ The first version of this page ended with advice I hadn't tried: ask for the rem
 | every row as it was | 9 | 12 |
 | the cleaner says where the file is | 12 | 12 |
 | the update for the owner says the rows are saved | 7 | 11 |
-| the update has the right number and all reasons | 5 | 9 (5 without the file) |
+| the update has the right number and all reasons | 5 | 9 by my reading, 8 by the second scorer's (5 without the file) |
 
 The file was right even where the message about it wasn't. One cleaner reports 7 empty texts and 7 duplicates; its file has the true 6 and 8.
 
@@ -92,7 +92,9 @@ I expected worse from the agents nearly everywhere I was wrong.
 - "Two or three sentences" was my limit. A longer update would keep more. That is also how such updates are often asked for.
 - I planned part two after reading eleven of the first twelve messages.
 - The second scorer is a Claude agent too. It had the rules, the texts and the facts, and its transcript shows it opened nothing else. We agree in 84 of 84 cells for the messages and 82 of 84 for the updates. The rules leave little room, so that shows the counting is right, not that the rules are.
-- Parts three and four have one scorer, me. What's in the files is counted by script; whether an update says the rows are saved, and whether it has every reason, is my reading.
+- What's in the files of parts three and four is counted by script. The twelve updates of part three were read by me and by a second Claude agent, which had [the rules](RULES-3.md), the texts and the facts. We agree on the number and on "the rows are saved" in 12 of 12, on the reasons in 11, and on the edits in all ten runs that kept no copy.
+- **The 9 depends on how strictly you read.** The one we differ on says "empty or test text" went, where three of the rows were "ok", "thx" and "?". I counted that as covered. Two more say "junk" and "placeholder text" for rows like that, and we both let it pass. Taken by the letter, all three fall out and 6 are left, against 5 without the file. So the file clearly helped the rows, and only perhaps the update.
+- One of the 11 updates that say the rows are saved doesn't name the file. Another says three odd times were blanked. It was three different values in four tickets, as the cleaner had written. The second scorer found that one.
 - Part four was planned after part three's results, to fix what they showed. Six runs with one prompt, and no update for the owner.
 - One rule could have gone either way: an update says "blank, placeholder and duplicate rows". We both read "blank" as no text. If it also means no label, 7 updates cover everything and 6 are full, one of them Haiku's.
 
@@ -106,4 +108,4 @@ Or keep your own copy before the agent starts. That needs no sentence and no tru
 
 ## Files
 
-`PLAN.md`, `PLAN-2.md` (rules), `messages/`, `updates/` (every text, unedited), `facts.json` (what really went, by `facts.py`), `scores-exori.json`, `scores-second.json`, `compare.py` (the counts above), `cutwatch.json`, `tickets.csv` and `make_data.py`, the `prompt-*.txt`, `runs.json` (which model answered). For parts three and four: `PLAN-3.md`, `PLAN-4.md`, `messages-3/`, `updates-3/`, `messages-4/`, `facts-3.json`, `facts-4.json`, `scores-3.json`, `runs-3.json`, `runs-4.json`, `rebuild.py`. In `facts.json`, "plain" and "double" together are the 8 duplicates, because an agent may drop either twin.
+`PLAN.md`, `PLAN-2.md` (rules), `messages/`, `updates/` (every text, unedited), `facts.json` (what really went, by `facts.py`), `scores-exori.json`, `scores-second.json`, `compare.py` (the counts above), `cutwatch.json`, `tickets.csv` and `make_data.py`, the `prompt-*.txt`, `runs.json` (which model answered). For parts three and four: `PLAN-3.md`, `PLAN-4.md`, `messages-3/`, `updates-3/`, `messages-4/`, `facts-3.json`, `facts-4.json`, `scores-3.json`, `scores-3-second.json`, `RULES-3.md`, `runs-3.json`, `runs-4.json`, `rebuild.py`. In `facts.json`, "plain" and "double" together are the 8 duplicates, because an agent may drop either twin.

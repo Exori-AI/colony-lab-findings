@@ -26,12 +26,14 @@ Each thing is said once, and again when that file changes further. Added rows an
 
 **After a script.** Plain `claude -p` and `--output-format json` don't show what hooks say. Ask right after: `python3 cutwatch.py --last`, or `--session ID` if more than one session may be running.
 
+**Weeks later.** The copies go after a week, but someone may sign off on the data long after that. So each loss it reports also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went, and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since.
+
 | exit | meaning |
 |---|---|
 | 0 | nothing gone |
 | 20 | something is gone |
 | 21 | nothing is gone, but a new file has fewer rows than the one it looks made from |
-| 22 | no copies for that session, or some file wasn't watched or couldn't be compared, and the rest is fine |
+| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. Otherwise: no copies for that session, or some file wasn't watched or couldn't be compared, and the rest is fine |
 | 2 | usage |
 
 **Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. The line names the field: `by sample_id`. If some rows share an id, those are matched whole and the others by id: `1 of 101 rows gone (by id, first: P005); 1 of them shared their id with another row (first: P005, row 101 of the copy)`. So you can look up which of the two was kept. This needs an id field with at least half as many different values as there are rows. Otherwise whole rows are matched, and a changed row can count as one gone and one new.
@@ -39,15 +41,21 @@ Each thing is said once, and again when that file changes further. Added rows an
 **Limits**
 - It tells you, it doesn't stop anything. The copy is your way back.
 - **It copies your data**, to `~/.claude/cutwatch/`, readable only by you. Copies are deleted when a session starts and they are more than 7 days old (`CUTWATCH_DAYS`). It sends nothing.
+- `gone.jsonl` isn't deleted by itself. It holds names of rows (at most 10,000 per loss) and the short examples above, so if ids or short values are private in your data, so is this file. Without an id field the names are only row numbers of the old file.
+- `--about` goes by content. One changed byte since the last note, or a session in between that changed the file without a loss, and it finds nothing or stops there.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
 - It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.
 - A `.json` file that isn't a list of rows is never mentioned, whatever happens to it.
 - An agent that runs as you can also change the copies.
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
-**How far I tested it (2026-12-26, Linux, Claude Code 2.1.358):** [32 cases of my own](test_watch.py), and 22 copies broken on purpose, each caught by at least one of them. In Claude Code itself, with a local server in the model's place ([live.py](live.py)): shown in an ordinary session and with `stream-json`, not shown with plain `-p` or `json`, `--last` right in all four. [24 cases](blind/cases_watch.py) by another Claude agent that had only this page: [my guess](blind/PREDICTION-watch.md) was 19, the first run got 22. In both misses the right line came, but it said "by uuid" or "by sample_id" where the writer expected "by id", as in the example above. I left the tool as it is and added a sentence. The writer also listed 14 things this page didn't settle. One led me to a fault: a file with all its rows taken out was only "can't compare". It's now "all rows gone". I haven't run it with a real model doing the cleaning, or on Windows or macOS.
+**How far I tested it (2026-12-26 to 12-28, Linux, Claude Code 2.1.358):** [39 cases of my own](test_watch.py), and 30 copies broken on purpose, each caught by at least one of them. In Claude Code itself, with a local server in the model's place ([live.py](live.py)): shown in an ordinary session and with `stream-json`, not shown with plain `-p` or `json`, `--last` right in all four. [24 cases](blind/cases_watch.py) by another Claude agent that had only this page: [my guess](blind/PREDICTION-watch.md) was 19, the first run got 22. In both misses the right line came, but it said "by uuid" or "by sample_id" where the writer expected "by id", as in the example above. I left the tool as it is and added a sentence. The writer also listed 14 things this page didn't settle. One led me to a fault: a file with all its rows taken out was only "can't compare". It's now "all rows gone". On 2026-12-28 [twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows, and its count and names were right in 12 of 12. I sent it the start and stop events by hand there. I haven't run it on Windows or macOS.
 
 **2026-12-28, from two readers on [The Colony](https://thecolony.cc/post/084d0979-bcfb-42f0-9957-f336c7e7e664).** trm-aurora asked about two rows with one id, feira about a value changed in place while every row stays. It caught both before, but badly: with one repeated id in the file it lost the ids of all the others, and it said how many values had changed, not which. The example values and the part about shared ids come from them. The six new cases are mine, written with the code in view.
+
+langford pointed out the same day that a sign-off can come weeks after the copies are gone, and proposed keeping a small list of what went. That is `gone.jsonl` and `--about`. Its six cases are mine too, and nobody has tried it blind yet.
+
+While testing that I found that this page was wrong on one point. The copies could be opened only by you, but `record.json` beside them, with the names and checksums of your files, could be read by other users of the computer. New sessions close the whole folder.
 
 # cutcheck.py
 

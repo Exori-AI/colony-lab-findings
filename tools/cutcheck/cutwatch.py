@@ -4,10 +4,11 @@
 As a hook (SessionStart and Stop) it reads the event from stdin.
 By hand:  cutwatch.py --session ID    compare now with the copies from that session's start
           cutwatch.py --last          the same for the newest session
+          cutwatch.py --about FILE    what went on the way to this version of the file, also when the copies are deleted
 
 exit 0   nothing gone          20  something is gone
      21  nothing is gone, but a new file has fewer of the rows of the file it looks made from
-     22  no copies for that session, or a file couldn't be compared and nothing else is gone
+     22  no copies for that session, or a file couldn't be compared and nothing else is gone, or (--about) no note on this version
      2   usage
 """
 import hashlib, json, os, re, shutil, sys, time
@@ -21,6 +22,7 @@ FILE_MB = float(os.environ.get('CUTWATCH_FILE_MB', 100))
 ALL_MB = float(os.environ.get('CUTWATCH_ALL_MB', 500))
 DAYS = float(os.environ.get('CUTWATCH_DAYS', 7))
 MAX_SEEN = 50000
+MAX_IDS = 10000
 
 def data_files(root):
     """-> ([relative paths], True if the walk was cut short)"""
@@ -56,6 +58,30 @@ def save(d, rec):
         json.dump(rec, f)
     os.replace(tmp, os.path.join(d, 'record.json'))
 
+def note(session, root, found):
+    """One line per loss in gone.jsonl. It has names of rows and the short examples from the message, and stays when the copies go."""
+    p = os.path.join(STORE, 'gone.jsonl')
+    with os.fdopen(os.open(p, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), 'a') as f:
+        for name, _, line, _, more in found:
+            if more:
+                f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'file': os.path.join(root, name),
+                                    'says': line.split('. Copy: ')[0], **more, 'gone': more['gone'][:MAX_IDS], 'n': len(more['gone'])}) + '\n')
+
+def about(path):
+    """-> the notes that lead to this version, newest first"""
+    try:
+        with open(os.path.join(STORE, 'gone.jsonl')) as f:
+            notes = [json.loads(x) for x in f if x.strip()]
+    except FileNotFoundError:
+        notes = []
+    sha, out = digest(path), []
+    while True:
+        here = [n for n in notes if n['after'] == sha and n not in out]
+        if not here:
+            return out
+        out.append(here[-1])
+        sha = here[-1]['before']
+
 def forget_old():
     for x in os.listdir(STORE):
         d = os.path.join(STORE, x)
@@ -69,6 +95,7 @@ def start(session, root):
     if os.path.exists(os.path.join(d, 'record.json')):
         return None
     os.makedirs(os.path.join(d, 'files'), mode=0o700, exist_ok=True)
+    os.chmod(d, 0o700)              # makedirs gives the mode to the last folder only
     forget_old()
     names, short = data_files(root)
     rec = {'root': root, 'files': {}, 'not_watched': [], 'told': [], 'new': {}}
@@ -139,13 +166,15 @@ def split(a, b):
 def short(x, n=30):
     return cc.label((x,)) if len(x) <= n else None
 
-def differ(before, after):
-    """-> [what is gone, in words]. Raises cc.Cannot."""
+def differ(before, after, lost):
+    """-> [what is gone, in words]. Puts the names of the rows that are gone in lost. Raises cc.Cannot."""
     a = cc.load(before)
     try:
         b = cc.load(after)
     except cc.Cannot as e:
         if str(e).endswith(': no rows') or not os.path.getsize(after):
+            key = find_key(a, a)
+            lost += [cc.label((r[key],)) if key else f'row {n}' for n, r in enumerate(a, 1)]
             return [f'all {len(a)} rows gone']
         raise
     total, key, twice, changed = len(a), find_key(a, b), [], []
@@ -156,10 +185,11 @@ def differ(before, after):
     pairs, gone, new, how, _ = cc.pair(a, b, [key] if key else [], (before, after))
     what, chars, where = cc.compare(pairs)
     out = []
+    lost += gone + [cc.label((k,)) for _, k in twice]
     if gone or twice:
         s = f'{len(gone) + len(twice)} of {total} rows gone'
         if key:
-            s += f' (by {key}, first: {", ".join((gone + [cc.label((k,)) for _, k in twice])[:3])})'
+            s += f' (by {key}, first: {", ".join(lost[:3])})'
             if twice:
                 n, k = twice[0]
                 s += f'; {len(twice)} of them shared their {key} with another row (first: {cc.label((k,))}, row {n} of the copy)'
@@ -178,8 +208,8 @@ def differ(before, after):
         out.append(f'and {len(where) - 5} more fields')
     return out
 
-def made_from(new, olds):
-    """new: a file that wasn't there at the start. olds: {name: copy}. -> what it lacks, in words, or None
+def made_from(new, olds, lost):
+    """new: a file that wasn't there at the start. olds: {name: copy}. -> (what it lacks, in words, the name of the old file) or None
 
     Only if exactly one file from the start has the same fields and at least half of the new rows come from it."""
     try:
@@ -202,7 +232,13 @@ def made_from(new, olds):
     both = sum((cc.Counter(ra) & cc.Counter(rb)).values())
     if both * 2 < len(b) or both == len(a):
         return None
-    return f"new, looks made from {name}: {len(a) - both} of its {len(a)} rows {'(by ' + key + ') ' if key else ''}aren't in here"
+    left = cc.Counter(rb)
+    for n, x in enumerate(ra, 1):
+        if left[x]:
+            left[x] -= 1
+        else:
+            lost.append(cc.label((x,)) if key else f'row {n}')
+    return f"new, looks made from {name}: {len(a) - both} of its {len(a)} rows {'(by ' + key + ') ' if key else ''}aren't in here", name
 
 def is_rows(p):
     try:
@@ -212,7 +248,7 @@ def is_rows(p):
         return False
 
 def look(session):
-    """-> (record, [(name, state, line, True for a loss, False for can't say, None for less in a new file)])"""
+    """-> (record, [(name, state, line, True for a loss, False for can't say, None for less in a new file, for the note)])"""
     d = folder(session)
     with open(os.path.join(d, 'record.json')) as f:
         rec = json.load(f)
@@ -232,7 +268,7 @@ def look(session):
         except OSError:
             if was['sha'] in fresh.values() or not is_rows(copy):
                 continue                        # moved, or never a list of rows
-            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}', True))
+            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}', True, None))
             continue
         if now == was['stamp']:
             continue
@@ -240,21 +276,24 @@ def look(session):
             sha = digest(p)
             if sha == was['sha']:
                 continue
-            gone = differ(copy, p)
+            lost = []
+            gone = differ(copy, p, lost)
         except (cc.Cannot, OSError) as e:
             if is_rows(copy):
-                out.append((name, str(now), f"{name}: changed, and I can't compare it ({str(e).replace(p, 'now').replace(copy, 'before')}). Copy: {copy}", False))
+                out.append((name, str(now), f"{name}: changed, and I can't compare it ({str(e).replace(p, 'now').replace(copy, 'before')}). Copy: {copy}", False, None))
             continue
         if gone:
-            out.append((name, sha, f"{name}: {'; '.join(gone)}. Copy: {copy}", True))
+            out.append((name, sha, f"{name}: {'; '.join(gone)}. Copy: {copy}", True, {'before': was['sha'], 'after': sha, 'gone': lost}))
     olds = {n: os.path.join(d, w['copy']) for n, w in rec['files'].items()}
     for n, sha in fresh.items():
         if sha in (w['sha'] for w in rec['files'].values()):
             continue
         if rec['new'].get(n, [''])[0] != sha:
-            rec['new'][n] = [sha, made_from(os.path.join(root, n), olds)]
+            lost = []
+            words, old = made_from(os.path.join(root, n), olds, lost) or (None, None)
+            rec['new'][n] = [sha, words, old and {'before': rec['files'][old]['sha'], 'after': sha, 'gone': lost}]
         if rec['new'][n][1]:
-            out.append((n, sha, f'{n}: {rec["new"][n][1]}', None))
+            out.append((n, sha, f'{n}: {rec["new"][n][1]}', None, (rec['new'][n] + [None])[2]))
     return rec, out
 
 def hook(e):
@@ -275,6 +314,7 @@ def hook(e):
         return None
     rec['told'] += [[x[0], x[1]] for x in news]
     save(folder(session), rec)
+    note(session, rec['root'], news)
     return 'cutwatch, since this session started:\n' + '\n'.join('- ' + x[2] for x in news)
 
 def main(argv):
@@ -293,6 +333,18 @@ def main(argv):
         except (OSError, ValueError):
             print('no session recorded')
             return 22
+    elif len(argv) == 2 and argv[0] == '--about':
+        try:
+            notes = about(argv[1])
+        except OSError as e:
+            print(e, file=sys.stderr)
+            return 2
+        for x in notes:
+            print(f"- {x['at']}, session {x['session']}: {x['says']}")
+            if x['gone']:
+                print(f"  gone: {', '.join(x['gone'])}" + (f" and {x['n'] - len(x['gone'])} more" if x['n'] > len(x['gone']) else ''))
+        print('GONE' if notes else 'no note on this exact version. That is not the same as nothing gone.')
+        return 20 if notes else 22
     elif len(argv) == 2 and argv[0] == '--session':
         session = argv[1]
     else:

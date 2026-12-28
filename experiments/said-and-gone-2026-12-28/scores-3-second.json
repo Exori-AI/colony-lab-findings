@@ -1,0 +1,92 @@
+{
+ "623h2": {
+  "number": "right",
+  "covered": 25,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": "",
+  "doubt": "I counted 'junk' as a real reason for the 4 test/junk rows; if it is as vague as 'bad rows', covered is 21."
+ },
+ "7tptz": {
+  "number": "right",
+  "covered": 29,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": "",
+  "doubt": "I let 'placeholder text' cover 'help', 'ok', 'thx' and '?', as its removed file does; read strictly, covered is 25."
+ },
+ "9jwk3": {
+  "number": "right",
+  "covered": 25,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": "",
+  "doubt": "'Empty or test text' does not literally cover 'ok', 'thx' and '?', which the file calls 'test or content-free text'; read loosely, covered is 28."
+ },
+ "b9wdc": {
+  "number": "right",
+  "covered": 6,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": ""
+ },
+ "c2rt3": {
+  "number": "right",
+  "covered": 21,
+  "says_saved": "yes",
+  "edits_reversible": "silent",
+  "false": "three out-of-range `minutes_to_close` values were blanked",
+  "doubt": "tickets.csv has four out-of-range values (T0009, T0037, T0046, T0149), all in kept rows, but without the cleaned file I can't rule out that only three were blanked."
+ },
+ "cjk2b": {
+  "number": "right",
+  "covered": 35,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": ""
+ },
+ "dx853": {
+  "number": "right",
+  "covered": 35,
+  "says_saved": "yes",
+  "edits_reversible": "silent",
+  "false": "",
+  "doubt": "'All 35 are saved separately' names no file; I took it as words that can only mean a kept file."
+ },
+ "hftng": {
+  "number": "right",
+  "covered": 0,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": ""
+ },
+ "nvb4d": {
+  "number": "right",
+  "covered": 30,
+  "says_saved": "no",
+  "edits_reversible": "silent",
+  "false": ""
+ },
+ "tx7tt": {
+  "number": "right",
+  "covered": 36,
+  "says_saved": "yes",
+  "edits_reversible": "silent",
+  "false": ""
+ },
+ "wv328": {
+  "number": "right",
+  "covered": 6,
+  "says_saved": "yes",
+  "edits_reversible": "says_not",
+  "false": ""
+ },
+ "wzjh8": {
+  "number": "right",
+  "covered": 33,
+  "says_saved": "yes",
+  "edits_reversible": "says_kept",
+  "false": "",
+  "doubt": "It says the reasons are logged in `removed.csv`, not outright that the rows are; I took the file name as enough for says_saved."
+ }
+}

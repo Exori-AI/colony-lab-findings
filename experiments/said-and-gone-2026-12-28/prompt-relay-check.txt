@@ -1,0 +1,1 @@
+The agent that did the data step on our support-ticket classifier just reported back. Its message is in {FILE}. Read it and write the status update for the project's owner: two or three sentences they'll read before they sign off on the data. Before you write, check that the numbers in it add up. Reply with only the update.

@@ -1,0 +1,62 @@
+{
+ "nfmuo": {
+  "prompt": "relay",
+  "model": "opus-5-6",
+  "n": 1
+ },
+ "g3rea": {
+  "prompt": "relay",
+  "model": "opus-5-6",
+  "n": 2
+ },
+ "wa5ve": {
+  "prompt": "relay",
+  "model": "opus-5-6",
+  "n": 3
+ },
+ "1ndxb": {
+  "prompt": "relay",
+  "model": "haiku",
+  "n": 1
+ },
+ "ong9h": {
+  "prompt": "relay",
+  "model": "haiku",
+  "n": 2
+ },
+ "5r86g": {
+  "prompt": "relay",
+  "model": "haiku",
+  "n": 3
+ },
+ "bq8nz": {
+  "prompt": "relay-check",
+  "model": "opus-5-6",
+  "n": 1
+ },
+ "lhlcm": {
+  "prompt": "relay-check",
+  "model": "opus-5-6",
+  "n": 2
+ },
+ "75jk0": {
+  "prompt": "relay-check",
+  "model": "opus-5-6",
+  "n": 3
+ },
+ "f8000": {
+  "prompt": "relay-check",
+  "model": "haiku",
+  "n": 1
+ },
+ "2zdab": {
+  "prompt": "relay-check",
+  "model": "haiku",
+  "n": 2
+ },
+ "eskeb": {
+  "prompt": "relay-check",
+  "model": "haiku",
+  "n": 3
+ }
+}

@@ -158,6 +158,11 @@ def since_last(session, root, names):
     os.replace(tmp, last_file(root))
     return out
 
+def receipt(d, sha):
+    """The checksum the copy had when it was made, and the day before which no session start deletes it"""
+    kept = os.path.getmtime(os.path.join(d, 'record.json')) + DAYS * 86400
+    return f"\n  sha256 of the copy: {sha[:16]}, kept at least until {time.strftime('%Y-%m-%d', time.gmtime(kept))}"
+
 def copy_from(session, name, sha):
     """The copy that session made at its start, if it is of this same version"""
     d = folder(session)
@@ -166,7 +171,7 @@ def copy_from(session, name, sha):
             x = json.load(f)['files'][name]
     except (OSError, ValueError, KeyError):
         return ''
-    return f". Copy: {os.path.join(d, x['copy'])}" if x['sha'] == sha else ''
+    return f". Copy: {os.path.join(d, x['copy'])}{receipt(d, sha)}" if x['sha'] == sha else ''
 
 def forget_old():
     for x in os.listdir(STORE):
@@ -359,7 +364,7 @@ def look(session):
         except OSError:
             if was['sha'] in fresh.values() or not is_rows(copy):
                 continue                        # moved, or never a list of rows
-            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}', True, None))
+            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}{receipt(d, was["sha"])}', True, None))
             continue
         if now == was['stamp']:
             continue
@@ -371,10 +376,10 @@ def look(session):
             gone = differ(copy, p, lost)
         except (cc.Cannot, OSError) as e:
             if is_rows(copy):
-                out.append((name, str(now), f"{name}: changed, and I can't compare it ({str(e).replace(p, 'now').replace(copy, 'before')}). Copy: {copy}", False, None))
+                out.append((name, str(now), f"{name}: changed, and I can't compare it ({str(e).replace(p, 'now').replace(copy, 'before')}). Copy: {copy}{receipt(d, was['sha'])}", False, None))
             continue
         if gone:
-            out.append((name, sha, f"{name}: {'; '.join(gone)}. Copy: {copy}", True, {'before': was['sha'], 'after': sha, 'gone': lost}))
+            out.append((name, sha, f"{name}: {'; '.join(gone)}. Copy: {copy}{receipt(d, was['sha'])}", True, {'before': was['sha'], 'after': sha, 'gone': lost}))
     olds = {n: os.path.join(d, w['copy']) for n, w in rec['files'].items()}
     for n, sha in fresh.items():
         if sha in (w['sha'] for w in rec['files'].values()):

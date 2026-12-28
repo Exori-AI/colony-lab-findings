@@ -1,5 +1,5 @@
 """python3 test_watch.py: cases for cutwatch.py, then the same cases against copies broken on purpose."""
-import csv, json, os, subprocess, sys, tempfile, shutil, time
+import csv, glob, hashlib, json, os, subprocess, sys, tempfile, shutil, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROWS = [{'id': f'p{i}', 'seq': 'MKV' * 5 + str(i), 'note': 'as measured'} for i in range(20)]
@@ -103,11 +103,29 @@ def copy_can_be_put_back(s):
     old = open(s.w + '/raw.jsonl').read(); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('Stop')
     return open(m.split('Copy: ')[1].split('\n')[0]).read() == old
 @case()
+def copy_has_a_receipt(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('Stop')
+    sha = hashlib.sha256(open(m.split('Copy: ')[1].split('\n')[0], 'rb').read()).hexdigest()
+    return f'sha256 of the copy: {sha[:16]}, kept' in m
+@case()
+def receipt_is_from_the_start(s):
+    old = hashlib.sha256(open(s.w + '/raw.jsonl', 'rb').read()).hexdigest(); os.remove(s.w + '/raw.jsonl')
+    p = s.ev('Stop').split('Copy: ')[1].split('\n')[0]; open(p, 'a').write('{"id": "late"}\n')
+    return f'sha256 of the copy: {old[:16]}, kept' in s.ask()[1]
+@case(env={'CUTWATCH_DAYS': '3'})
+def receipt_has_the_day(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); r = glob.glob(s.d + '/store/*/record.json')[0]; os.utime(r, (1e9, 1e9))
+    return 'kept at least until 2001-09-12' in s.ask()[1]
+@case()
+def receipt_between_sessions(s):
+    s.ev('Stop'); old = hashlib.sha256(open(s.w + '/raw.jsonl', 'rb').read()).hexdigest()
+    jl(s.w + '/raw.jsonl', ROWS[3:]); return f'sha256 of the copy: {old[:16]}, kept' in s.ev('SessionStart', 's2')
+@case()
 def second_start_keeps_the_first_copies(s):
     jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart'); return '3 of 20' in s.ev('Stop')
 @case()
 def broken_file(s):
-    open(s.w + '/raw.jsonl', 'w').write('{not json\n'); return "I can't compare it" in s.ev('Stop') and s.ask()[0] == 22
+    open(s.w + '/raw.jsonl', 'w').write('{not json\n'); m = s.ev('Stop'); return "I can't compare it" in m and 'kept at least until' in m and s.ask()[0] == 22
 @case()
 def emptied(s):
     open(s.w + '/raw.jsonl', 'w').write('\n'); open(s.w + '/t.csv', 'w').close(); m = s.ev('Stop')
@@ -289,6 +307,11 @@ def run(tool, all_=True):
     return bad
 
 BREAK = [
+    ("{receipt(d, sha)}", ""),
+    ('{receipt(d, was["sha"])}', ""),
+    ("{'; '.join(gone)}. Copy: {copy}{receipt(d, was['sha'])}", "{'; '.join(gone)}. Copy: {copy}"),
+    ("{receipt(d, was['sha'])}\", False", "\", False"),
+    ("+ DAYS * 86400\n", "\n"),
     ("endswith(': no rows') or not os.path.getsize(after)", "endswith('?') or not os.path.getsize(after)"),
     (" or not os.path.getsize(after)", ""),
     ("if now == was['stamp']:", "if now[0] >= 0:"),

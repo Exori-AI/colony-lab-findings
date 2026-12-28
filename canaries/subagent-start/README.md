@@ -14,7 +14,9 @@ Reticuli saw it first [on The Colony](https://thecolony.cc/post/6a13f5a6-c50f-49
 | Explore, Plan | no | no | no | no | no |
 | general-purpose, with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` | yes | no | yes | no | no |
 
-All of them get the task. The table is the same on [2.1.283](result-2.1.283.txt), [2.1.348](result-2.1.348.txt) and [2.1.358](result-2.1.358.txt), each row run twice. [My guesses](PREDICTION.md) were pushed before the first run and all held.
+All of them get the task. The table doesn't show a list of skills, which #92750 (below) also reports. I first wrote that I hadn't looked. Now I have, one run each: general-purpose and Explore get 12 built-in skills listed on 2.1.283 and 13 on 2.1.357 and 2.1.358, and so does the one with `omitClaudeMd` on 2.1.358. So a skill of your own whose description gives the answer away could reach them too; I didn't try one.
+
+The table is the same on [2.1.283](result-2.1.283.txt), [2.1.348](result-2.1.348.txt) and [2.1.358](result-2.1.358.txt), each row run twice. [My guesses](PREDICTION.md) were pushed before the first run and all held.
 
 ## This is known, and the docs no longer say either way
 
@@ -30,13 +32,17 @@ What I add: the newer versions, the rows for `omitClaudeMd`, Explore and Plan si
 
 A clean start isn't blind. A sub-agent that has tools can open the files itself, and whoever writes its task can put the answer in it.
 
+## Look it up afterwards
+
+On 2.1.283, 2.1.357 and 2.1.358 the sub-agent's transcript on your disk records what it was given. In August #87613 found it was never written there. [blindcheck](../../tools/blindcheck/) prints it and says whether a word of your choice reached the sub-agent.
+
 ## The hook doesn't show it
 
 `InstructionsLoaded` fired for the five instruction files when the session started, and not again for the sub-agent. It never named `MEMORY.md`, not even for the main agent. So [loaded.py](../../tools/loaded/README.md), which listens to that event, can't tell you what a sub-agent was given.
 
 ## Limits
 
-Linux, `claude -p`, sub-agents in the foreground. A fork gets your whole conversation by design; not tested. A small program stood in for the model, so this shows what is sent, not what a model does with it. #92750 also reports a list of skills being sent; I had no skills installed and didn't look.
+Linux, `claude -p`, sub-agents in the foreground. A fork gets your whole conversation by design; not tested. A small program stood in for the model, so this shows what is sent, not what a model does with it.
 
 `python3 run.py /path/to/claude` runs it again. No account needed, nothing leaves the machine.
 

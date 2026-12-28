@@ -29,7 +29,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 **What it names**
 - an import whose file isn't there, or is there and wasn't loaded: outside the project and not approved, more than four hops deep, with a quote, a bracket (`(@a.md)`), a pipe, an angle bracket or a Chinese comma touching it, with a full stop or a comma right after it when it isn't a `.md` file, with a leading slash (`@/README.md` means the top of your disk, not of your project), a space in the name without a backslash, or right under a tag like `<rules>` with no blank line between ([reported](https://github.com/anthropics/claude-code/issues/110857))
 - an instruction file saved as UTF-16, or in an older encoding like Latin-1, where the accented letters arrive broken
-- a file that came in although it only stands in backticks, which [happens in lists](#backticks-in-a-list)
+- a file that came in although it only stands in backticks or in a code block, which [happens in and under lists](#backticks-in-a-list)
 - a CLAUDE.md in the folder you started in, or in `~/.claude`, when Claude Code reported no file at all
 
 **What it leaves alone:** imports in code or HTML comments, `@someone`, npm packages, folders, and empty files. A name counts as a file if it starts with `./`, `../` or `~/`, if it ends in `.md`, `.mdc`, `.txt`, `.rst`, `.adoc`, `.yaml`, `.yml`, `.json`, `.toml` or `.csv`, or if a file of that name exists.

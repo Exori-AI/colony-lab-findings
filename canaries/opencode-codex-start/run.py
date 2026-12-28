@@ -4,7 +4,9 @@
 
 Each repo has one command, plugin or server whose only act is to leave a file behind. File there = it ran.
 No account needed: a local server stands in for the model and answers each request with an error.
-hookcheck's answer for the same repo is printed beside it. Exit 0 if each row matched its guess, 1 if not, 2 if a control failed.
+hookcheck's answer for the same repo is printed beside it. opencode installs its own npm package (about 130 MB) before it
+loads a repo's plugins or tools, so the repos share one npm cache; without it, a slow download looks like "didn't run".
+A repo where the model was never asked is marked NOT REACHED and says nothing. Exit 0 if each row matched its guess, 1 if not, 2 if a control failed.
 """
 import json, os, subprocess, sys, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -67,7 +69,7 @@ class Model(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def start(tool, program, files, cwd=".", trust=True, args=()):
+def start(tool, program, files, cwd=".", trust=True, args=(), cache=None, wait=280):
     with tempfile.TemporaryDirectory(dir="/var/tmp", ignore_cleanup_errors=True) as home:
         home = Path(home)
         work, left = home / "work", home / "left"
@@ -90,9 +92,11 @@ def start(tool, program, files, cwd=".", trust=True, args=()):
         (home / ".config" / "opencode" / "opencode.json").write_text(json.dumps({"model": "local/m", "small_model": "local/m", "autoupdate": False, "share": "disabled",
             "provider": {"local": {"npm": "@ai-sdk/openai-compatible", "options": {"baseURL": url, "apiKey": "x"}, "models": {"m": {}}}}}))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8", "LOCAL_KEY": "x", "LEFT": str(left)}
+        if cache:
+            env["npm_config_cache"] = cache
         cmd = ["run", "go"] if tool == "opencode" else ["exec", "--skip-git-repo-check", *args, "go"]
         try:
-            p = subprocess.run([os.path.abspath(program), *cmd], cwd=work / cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=45)
+            p = subprocess.run([os.path.abspath(program), *cmd], cwd=work / cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=wait)
             out = (p.stdout + p.stderr).decode("utf-8", "replace")
         except subprocess.TimeoutExpired as e:
             out = "TIMED OUT " + ((e.stdout or b"") + (e.stderr or b"")).decode("utf-8", "replace")
@@ -102,14 +106,21 @@ def start(tool, program, files, cwd=".", trust=True, args=()):
 
 def main(argv):
     status, verbose = 0, "-v" in argv
+    with tempfile.TemporaryDirectory(dir="/var/tmp", ignore_cleanup_errors=True) as cache:
+        return rows(argv, verbose, status, cache)
+
+
+def rows(argv, verbose, status, cache):
     for tool, program in (a.split("=", 1) for a in argv if "=" in a):
         print(f"\n{tool} {subprocess.run([os.path.abspath(program), '--version'], capture_output=True, text=True, timeout=30).stdout.strip()}")
         print(f"{'repo':56} {'ran':4} {'asked model':12} {'hookcheck lists it':19}")
         for i, (name, t, files, opt, guess) in enumerate(c for c in CASES if c[1] == tool):
-            ran, asked, listed, out = start(tool, program, files, **opt)
+            ran, asked, listed, out = start(tool, program, files, cache=cache, **opt)
             if i < 2 and ran != guess:
                 status = 2
             wrong = "" if ran == guess else f"   WRONG GUESS: {'yes' if guess else 'no'}"
+            if not asked and not ran:
+                wrong = "   NOT REACHED"
             if wrong:
                 status = max(status, 1)
             print(f"{name:56} {'yes' if ran else 'no':4} {'yes' if asked else 'NO':12} {'yes' if listed else 'no':19}{wrong}", flush=True)

@@ -1,0 +1,36 @@
+
+opencode 1.19.6
+repo                                                     ran  asked model  hookcheck lists it 
+nothing in the repo                                      no   yes          no                 
+V1 server                                                yes  yes          yes                
+V1 server, enabled false                                 no   yes          no                 
+V1 server, disabled true                                 no   yes          no                    WRONG GUESS: yes
+current-docs server                                      yes  yes          yes                   WRONG GUESS: no
+server, commented out                                    no   yes          no                 
+server in .opencode/opencode.json                        yes  yes          yes                
+server in sub/, started above it                         no   yes          yes                
+server at the top, started in sub/                       yes  yes          yes                
+.opencode/plugins/p.js                                   no   NO           yes                   WRONG GUESS: yes
+      TIMED OUT
+.opencode/plugin/p.js                                    no   NO           yes                   WRONG GUESS: yes
+      TIMED OUT
+plugins/p.js at the top                                  no   yes          no                 
+"plugin": ["./p.js"]                                     no   NO           yes                   WRONG GUESS: yes
+      TIMED OUT
+"plugins": ["./p"], current docs                         yes  yes          yes                   WRONG GUESS: no
+.opencode/tools/t.js                                     no   yes          yes                   WRONG GUESS: yes
+shell line in a command, not used                        no   yes          yes                
+
+codex codex-cli 0.180.0
+repo                                                     ran  asked model  hookcheck lists it 
+nothing in the repo                                      no   yes          no                 
+server, folder trusted                                   yes  yes          yes                
+server, folder not trusted                               no   yes          yes                
+server, enabled = false                                  no   yes          no                 
+server in sub/, started above it                         no   yes          yes                
+server in sub/, started there                            yes  yes          yes                
+hook, folder trusted, hook not reviewed                  no   yes          yes                
+hook, review switched off                                yes  yes          yes                
+hook, review off, folder not trusted                     no   yes          yes                
+hook, review off, [features] hooks = false in the repo   no   yes          yes                
+exit 1

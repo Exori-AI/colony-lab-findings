@@ -9,7 +9,7 @@ InstructionsLoaded tells it what Claude Code really loaded. At the prompt, a too
 those files again, looks for import lines, and says which ones Claude Code did not report, and which files came in though
 they were only named in backticks or a code block: nothing while all is well, each problem once (LOADED_OK=1 makes it say one line then
 too). The reports can come in after the prompt, so it holds its tongue until the last one is a second old.
---last and --session exit 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at.
+--last and --session exit 0 if nothing is wrong, 20 if something is, 22 if there is no session to look at or a part of it can't be read.
 """
 import json
 import os
@@ -21,6 +21,7 @@ from pathlib import Path
 HOME = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'loaded'
 MARKS = [(b'\xff\xfe', 'utf-16-le', 'UTF-16'), (b'\xfe\xff', 'utf-16-be', 'UTF-16'), (b'\xef\xbb\xbf', 'utf-8', 'UTF-8')]
 LOADED_ANYWAY = 'loaded all the same'
+UNREAD = "I can't read"
 SETTLED = float(os.environ.get('LOADED_SETTLED', 1))      # seconds since the last report
 PATHLIKE = re.compile(r'^(~|\.{1,2})/|\.(md|mdc|txt|rst|adoc|ya?ml|json|toml|csv)$', re.I)      # no .js: npm names end so; no @/components: a path alias
 
@@ -102,7 +103,21 @@ def imports(text, folder):
             yield name, os.path.realpath(path), before.strip() + tail
 
 
+def shut(path):
+    """why it can't be read, or '' if it can or isn't there"""
+    try:
+        if not os.path.isdir(path):
+            open(path, 'rb').close()
+    except (FileNotFoundError, NotADirectoryError):
+        return ''
+    except OSError as e:
+        return e.strerror or str(e)
+    return ''
+
+
 def reason(name, target, marks, folder):
+    if shut(target):
+        return f"{UNREAD} it either: {shut(target)}"
     if not os.path.isfile(target):
         here = name.startswith('/') and os.path.isfile(os.path.join(folder, name.lstrip('/')))
         return 'there is no such file' + (f'; without the first / it is the one in {folder}' if here else '')
@@ -112,15 +127,23 @@ def reason(name, target, marks, folder):
 
 
 def empty(path):      # Claude Code doesn't report those, and nothing is lost
-    return os.path.isfile(path) and not read(path)[0].strip()
+    return os.path.isfile(path) and not shut(path) and not read(path)[0].strip()
 
 
 def rows(log):
-    seen = {}
-    for line in log.read_text(encoding='utf-8').splitlines():
-        r = json.loads(line)
-        seen[os.path.realpath(r['file'])] = r['why']
-    return seen
+    """({file: why}, [what is wrong with the record itself])"""
+    seen, broken = {}, 0
+    try:
+        lines = log.read_text(encoding='utf-8', errors='replace').splitlines()
+    except OSError as e:
+        return {}, [f'{UNREAD} {log}: {e.strerror}']
+    for line in lines:
+        try:
+            r = json.loads(line)
+            seen[os.path.realpath(r['file'])] = r['why']
+        except (ValueError, KeyError, TypeError):
+            broken += 1
+    return seen, [f'{UNREAD} {broken} of the {len(lines)} lines in {log}, so a file may have loaded that is not in this list'] if broken else []
 
 
 def look(seen):
@@ -130,7 +153,7 @@ def look(seen):
         try:
             text, encoding, size = read(path)
         except OSError as e:
-            out.append((path, why, '?', 0, 0, [f"{path} was loaded, but I can't read it now: {e.strerror}"]))
+            out.append((path, why, '?', 0, 0, [f'{UNREAD} {path} now, though it was loaded, so I don\'t know what it imports: {e.strerror}']))
             continue
         wanted, bad = list(imports(text, os.path.dirname(path))), []
         meant.update(target for _, target, _ in wanted)
@@ -168,8 +191,9 @@ def hook(data):
         start.write_text(data.get('cwd', '.'), encoding='utf-8')
     if event != 'Stop' and time.time() - (log if log.exists() else start).stat().st_mtime < SETTLED:
         return
-    table = look(rows(log)) if log.exists() else []
-    bad = [b for row in table for b in row[5]] if log.exists() else unreported(data.get('cwd', '.'))
+    seen, broken = rows(log) if log.exists() else ({}, [])
+    table = look(seen)
+    bad = broken + [b for row in table for b in row[5]] if log.exists() else unreported(data.get('cwd', '.'))
     said = log.with_suffix('.said')
     old = said.read_text(encoding='utf-8').splitlines() if said.exists() else []
     new = [b for b in bad if b not in old]
@@ -179,7 +203,9 @@ def hook(data):
         print(json.dumps({'systemMessage': fine}))
     if new:
         said.write_text('\n'.join(old + new), encoding='utf-8')
-        text = 'Instruction files that did not arrive as written:\n- ' + '\n- '.join(new)
+        wrong, unread = [b for b in new if not b.startswith(UNREAD)], [b for b in new if b.startswith(UNREAD)]
+        text = '\n'.join(head + '\n- ' + '\n- '.join(some) for head, some in (
+            ('Instruction files that did not arrive as written:', wrong), ('Instruction files I could not check:', unread)) if some)
         out = {'systemMessage': text}
         if event != 'Stop':      # there it would make the model go on
             out['hookSpecificOutput'] = {'hookEventName': event, 'additionalContext': text + '\nTell the user about this before you rely on those files.'}
@@ -187,25 +213,29 @@ def hook(data):
 
 
 def show(session=None):
+    if shut(HOME) or HOME.is_dir() and not os.access(HOME, os.R_OK | os.X_OK):
+        print(f'UNREAD {UNREAD} the folder with my records, {HOME}')
+        return 22
     logs = sorted(HOME.glob(f'{session or "*"}.jsonl'), key=lambda p: p.stat().st_mtime) if HOME.is_dir() else []
     start = HOME / f'{session}.start'
     if not logs and not start.exists():
         print(f'no {"record of session " + session if session else "session recorded"} in {HOME}; is the hook installed?')
         return 22
-    table = look(rows(logs[-1])) if logs else []
+    seen, broken = rows(logs[-1]) if logs else ({}, [])
+    table = look(seen)
     when = time.strftime('%Y-%m-%d %H:%M', time.localtime((logs[-1] if logs else start).stat().st_mtime))
     print(f'session {logs[-1].stem if logs else session}, {when}: {len(table)} files loaded')
     for path, why, encoding, size, wanted, bad in table:
         print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
-    bad = [b for row in table for b in row[5]] if logs else unreported(start.read_text(encoding='utf-8'))
+    bad = broken + [b for row in table for b in row[5]] if logs else unreported(start.read_text(encoding='utf-8'))
     for path, *_ in table:      # nothing is lost, but without this line it looks the same as not checked
-        if os.path.isfile(path):
+        if os.path.isfile(path) and not shut(path):
             for name, target, _ in imports(read(path)[0], os.path.dirname(path)):
                 if empty(target):
                     print(f'EMPTY {path} imports @{name}, and that file is empty or blank')
     for b in bad:
-        print(('EXTRA ' if LOADED_ANYWAY in b else 'MISSING ') + b)
-    return 20 if bad else 0
+        print(('UNREAD ' if b.startswith(UNREAD) else 'EXTRA ' if LOADED_ANYWAY in b else 'MISSING ') + b)
+    return 20 if any(not b.startswith(UNREAD) for b in bad) else 22 if bad else 0
 
 
 if __name__ == '__main__':

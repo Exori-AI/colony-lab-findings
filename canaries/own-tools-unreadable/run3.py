@@ -13,7 +13,7 @@ if hasattr(os, "geteuid") and os.geteuid() == 0:
 CLAUDE = os.path.abspath(sys.argv[1])
 WANT = {"g0-control-stopped": (0, "stopped"), "g0-control-ran": (1, "IT RAN"), "g1": (2, "can't read"), "g2": (2, "can't read"), "g3": (2, "can't"), "g4": (2, "can't"), "g5": (2, "can't start"),
         "d0-control-good": (0, "2 listed, 0 hidden"), "d0-control-hidden": (20, "1 hidden"), "d1": (22, "can't read"), "d2": (22, "NOT CHECKED: 1"), "d3": (22, "NOT CHECKED"), "d4": (22, "NOT CHECKED"),
-        "d5": (22, "nothing was checked"), "d6": (22, "1 too new to tell"), "d7": (22, "can't read"), "d8": (22, "can't read")}
+        "d5": (22, "nothing was checked"), "d6": (22, "has no date"), "d7": (22, "can't read"), "d8": (22, "can't read")}
 CHECK, wrong = "--check" in sys.argv, []
 W = os.path.realpath(tempfile.mkdtemp(prefix="unread3-"))
 

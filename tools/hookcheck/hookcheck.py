@@ -2495,4 +2495,8 @@ def main(argv):
 if __name__ == "__main__":
     for out in (sys.stdout, sys.stderr):  # a name the console can't print must not end the listing (2026-12-28)
         out.reconfigure(encoding="utf-8", errors="backslashreplace")
-    sys.exit(main(sys.argv))
+    try:
+        sys.exit(main(sys.argv))
+    except Exception as e:  # Python would exit 1, and here that means "found something" (2026-12-29)
+        print(f"UNPARSED hookcheck itself stopped, so the listing isn't complete: {type(e).__name__}: {e}")
+        sys.exit(2)

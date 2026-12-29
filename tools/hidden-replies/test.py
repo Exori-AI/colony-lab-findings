@@ -62,6 +62,8 @@ def cases(src):
         ('hidden wins over not checked', 20, '1 hidden, 0 too new to tell, 1 not checked', [mine('g'), mine('q', 'Q')], six),
         ('next page has no address', 22, '0 hidden, 0 too new to tell, 1 not checked', [mine('y')], cut),
         ('too many requests', 22, 'NOT CHECKED', [mine('a')], {('P', None): 'too many requests'}),
+        ('doesn\'t say if there is more', 22, 'NOT CHECKED: 1 on post P', [mine('g')], {('P', None): {'comments': []}}),
+        ('no date on a missing one', 22, 'has no date', [mine('g', at='')], six),
         ('no comments at all', 22, 'nothing was checked', [], six),
         ('unknown agent', 22, "can't read", 'HTTP 404', six),
         ('a hash is pointed out', 20, 'holds a link or a hash', [mine('g', text='sha 3cff689384')], six),
@@ -104,10 +106,11 @@ def cases(src):
 
 
 BROKEN = [
-    ('reads one page only', "        if not page.get('has_more'):\n", '        if True:\n'),
+    ('reads one page only', "        if not page['has_more']:\n", '        if True:\n'),
     ('ignores deeper replies', "            walk(c.get('replies'), level + 1)\n", ''),
     ('new comments called hidden', 'FRESH = 180', 'FRESH = -10**9'),
     ('unreadable post counted as fine', '            unread += len(comments)\n', ''),
+    ('a missing has_more counts as the last page', "not isinstance(page.get('has_more'), bool)", 'not page.setdefault(\'has_more\', False) and False'),
     ('hidden exits 0', 'return 20 if hidden', 'return 0 if hidden'),
     ('cut-off list counted as whole', "            raise CantRead('more pages, but no way to the next one')\n", '            return levels\n'),
     ('no comments exits 0', "so nothing was checked')\n        return 22", "so nothing was checked')\n        return 0"),

@@ -115,4 +115,6 @@ def main(argv, text=None):
 if __name__ == "__main__":
     for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="backslashreplace")      # Windows has another default, and half a character can't be printed
     a = sys.argv[1:]
-    sys.exit(main(a) if a and a[0] not in ("-h", "--help") else print(__doc__) or (0 if a else 2))
+    try: sys.exit(main(a) if a and a[0] not in ("-h", "--help") else print(__doc__) or (0 if a else 2))
+    except Exception as e:      # Python would exit 1, and here that means FREE or SHADOWED
+        print(f"UNSURE npx-shadow itself stopped, so the list isn't complete: {type(e).__name__}: {e}"); sys.exit(3)

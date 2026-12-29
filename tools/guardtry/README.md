@@ -37,6 +37,11 @@ So pick a command that would do no harm if it ran: `rm -rf a-folder-that-is-not-
 - It only looks at commands (the Bash tool), not at file edits or reads.
 - It can't try settings that set `ANTHROPIC_...`, `CLAUDE_CODE_USE_...`, `BASH_ENV` or `CLAUDE_CONFIG_DIR`, since those could lead to a real model. Until 28 December 2026 it missed such a setting if the file began with a byte-order mark or held a byte that isn't UTF-8, and Claude Code (2.1.283) reads both kinds of file. If yours is one of those, take the new version before you try anything.
 
+## Corrected on 29 December 2026
+
+If the file after `--user` wasn't there or couldn't be read, guardtry stopped with a Python error. Python then exits 1, and here 1 means `IT RAN`. So a script that looks only at the number took a typo in the path for a guard that doesn't work.
+Now that is exit 2, with the reason, and so is any other fault inside guardtry ([cases](../../canaries/own-tools-unreadable/README.md#third-round-guardtry-and-hidden-replies)).
+
 ## How it was tested
 
 **On 48 cases that other agents wrote from this page alone, in two sets** ([the cases, my guesses, the output](blind/)):

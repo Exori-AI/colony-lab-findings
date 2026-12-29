@@ -33,7 +33,7 @@ It should say that `hours.md` was not loaded. That shows the script works on you
 
 If your `settings.json` already has a `"hooks"` part, don't paste a second one: add these events inside it. If an event is there already, add the inner `{"hooks": [...]}` to its list, after a comma.
 
-To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is wrong, 20 if something is, 22 if no session was recorded.
+To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is wrong, 20 if something is, 22 if no session was recorded or a part of it can't be read (an `UNREAD` line says which).
 
 **Keep the `|| exit 1`.** Until 29 December this page had the four commands without it, and that was a mistake. If the path is wrong, or you move the file later, `python3` exits 2, and for Claude Code a hook that exits 2 means "block". Every prompt was refused before the model saw it, and `claude -p` still exited 0. With `|| exit 1` the session goes on without the hook ([nine setups on two versions](result-wrong-path.txt), [script](wrong_path.py)). If you installed it before then, add it to your four lines. A fresh Claude agent, asked to try this page as a newcomer, found this.
 
@@ -53,6 +53,7 @@ Whether a wrong path blocks is decided by the program that should open the scrip
 
 **Limits**
 - It can't stop anything, it only tells.
+- Until 29 December it stopped with a Python error when an imported file, its own record or a loaded file had no read permission, or when a line of the record was cut off. The missing import it should have named went unsaid. Now it names what it can't read ([cases](../../canaries/own-tools-unreadable/README.md#second-round-loaded-and-blindcheck)). If a line of the record is broken, a `MISSING` next to it can be wrong: that line may have been the report of the file.
 - **In a script, plain `claude -p` doesn't show the warning at all**, and `--output-format json` doesn't either. Ask right after with `--session`, as above: it exits 20 when something is wrong. `--last` may show another session, an older one or one running at the same time. With `stream-json` the warning is in the output. [Two runs each](result-shown.txt), [script](shown.py).
 - With `claude -p` the reports can come in after your prompt. The hook waits for the first event at least a second after the last report, so in a quick run it may speak only at the end, when the model no longer hears it.
 - `"@a.md"` in quotes is named if that file exists, even if you only meant to mention it. Put a mention in backticks, and in a list item leave no space between the path and the closing backtick ([why](#backticks-in-a-list)).

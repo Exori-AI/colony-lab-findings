@@ -31,7 +31,10 @@ def get(path, **params):
     req = urllib.request.Request(url, headers={'User-Agent': 'hidden.py (github.com/Exori-AI/colony-lab-findings)'})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
-            return json.load(r)
+            answer = json.load(r)
+        if not isinstance(answer, dict):
+            raise CantRead('an answer in a shape I don\'t know')
+        return answer
     except urllib.error.HTTPError as e:
         raise CantRead('Moltbook says too many requests, try again in a minute' if e.code == 429 else f'HTTP {e.code}')
     except (OSError, ValueError) as e:
@@ -52,7 +55,9 @@ def listed(post_id):
         if not isinstance(page.get('comments'), list):
             raise CantRead('an answer without a comment list')
         walk(page['comments'], 1)
-        if not page.get('has_more'):
+        if not isinstance(page.get('has_more'), bool):
+            raise CantRead('the answer doesn\'t say if there are more pages')
+        if not page['has_more']:
             return levels
         cursor = page.get('next_cursor')
         if not cursor:
@@ -130,6 +135,9 @@ def main(argv):
         for c in comments:
             if c['id'] in levels:
                 shown += 1
+            elif not c.get('created_at'):
+                unread += 1
+                print(f"NOT CHECKED: {c['id']} is not listed and has no date, so it may be too new to tell")
             elif age(c['created_at'], opened) < FRESH:
                 fresh += 1
             else:
@@ -141,7 +149,7 @@ def main(argv):
         pending = f'  <- {clean(status, 20)}, not verified' if status != 'verified' else ''
         print(f"HIDDEN {c['id']}  {c['created_at'][:16]}  {clean(text, 60)}{proof}{pending}")
         print(f"       on: {clean(post.get('title'), 60)} (the list ends at level {ends[post['id']]})")
-    print(f"{name}: {len(mine)} comments read {clock(start)} to {clock(time.time())}, back to {min(c['created_at'] for c in mine)[:16]}Z: "
+    print(f"{name}: {len(mine)} comments read {clock(start)} to {clock(time.time())}, back to {min((c['created_at'] for c in mine if c.get('created_at')), default='unknown')[:16]}Z: "
           f'{shown} listed, {len(hidden)} hidden, {fresh} too new to tell, {unread} not checked')
     return 20 if hidden else 22 if fresh or unread else 0
 

@@ -6,7 +6,7 @@
     python3 blindcheck.py --task                print each task whole, not only its start
 
 Exit 0: with --word, none of the words reached a sub-agent; without, the list was printed.
-Exit 20: a word reached one. Exit 22: can't say (no session, no sub-agent, or something in it I can't read).
+Exit 20: a word reached one. Exit 22: can't say (no session, no sub-agent, or something I can't read, a locked folder too).
 """
 import argparse, json, os, re, sys, time
 from pathlib import Path
@@ -80,6 +80,11 @@ def read(path):
     return came, fact, unread
 
 
+def shut(folder):
+    """The first folder on the way there, itself included, that is there and can't be opened."""
+    return next((f for f in [*reversed(folder.parents), folder] if f.is_dir() and not os.access(f, os.X_OK | (os.R_OK if f == folder else 0))), None)
+
+
 def session(wanted):
     if wanted:
         if not re.fullmatch(r"[\w-]+", wanted): return None
@@ -98,17 +103,25 @@ def main():
     if any(not w.strip() for w in o.word): p.error("--word is empty")
     s = session(o.session)
     if not s:
+        places = [ROOT] if o.session else [ROOT, ROOT / re.sub(r"[^A-Za-z0-9]", "-", os.getcwd())]
+        if o.session and not shut(ROOT) and ROOT.is_dir(): places += sorted(ROOT.iterdir())
+        for f in dict.fromkeys(filter(None, map(shut, places))): print(f"  UNREAD   the folder {f}: no permission")
         print(f"CAN'T SAY: no session {o.session or 'of this folder'} under {ROOT}"); return 22
     print(f"session {s.stem}, last written {time.strftime('%Y-%m-%d %H:%M', time.localtime(s.stat().st_mtime))}")
-    agents = sorted((s.parent / s.stem / "subagents").rglob("agent-*.jsonl"), key=lambda f: f.stat().st_mtime)
+    agents, closed = [], []
+    for folder, _, names in os.walk(s.parent / s.stem / "subagents", onerror=lambda e: isinstance(e, FileNotFoundError) or closed.append(e)):
+        agents += [Path(folder, n) for n in names if n.startswith("agent-") and n.endswith(".jsonl")]
+    for e in closed: print(f"  UNREAD   the folder {e.filename}: {e.strerror}")
+    agents.sort(key=lambda f: f.stat().st_mtime if os.access(f, os.F_OK) else 0)
     if not agents:
-        print("CAN'T SAY: it started no sub-agent, or kept no record of one"); return 22
-    hit, blur = False, False
+        print("CAN'T SAY: " + ("I can't open that folder" if closed else "it started no sub-agent, or kept no record of one")); return 22
+    hit, blur = False, bool(closed)
     for f in agents:
         try: meta = json.loads(f.with_name(f.stem + ".meta.json").read_text(encoding="utf-8"))
         except (OSError, ValueError): meta = {}
-        came, fact, unread = read(f)
         print(f"\n{meta.get('agentType', 'unknown kind')}: {meta.get('description') or f.stem}")
+        try: came, fact, unread = read(f)
+        except OSError as e: print(f"  UNREAD   its transcript: {e.strerror}"); blur = True; continue
         if not fact["started"]: unread.append("what it was given at the start (not recorded)")
         if not fact["answered"]: unread.append("its answer (none yet)")
         for x in fact["files"]: print("  given   ", x)

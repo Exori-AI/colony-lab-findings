@@ -33,9 +33,12 @@ Pick words that give your view away: the bug's name, the line, the verdict you e
 |---|---|
 | 0 | with `--word`: no word is in anything a sub-agent got. Without: the list was printed |
 | 20 | a word is in something one of them got; each `REACHED` line says where |
-| 22 | can't say: no session, no sub-agent, or something I can't read (a picture, a PDF, a broken line, no record of the start, no answer yet). Each is an `UNREAD` line |
+| 22 | can't say: no session, no sub-agent, or something I can't read (a picture, a PDF, a broken line, a folder or transcript without permission, no record of the start, no answer yet). Each is an `UNREAD` line |
 
-20 wins over 22: a word that was found stays found. `UNREAD` is printed apart from the clean lines, so an unread thing never looks like a pass.
+20 wins over 22: a word that was found stays found. `UNREAD` is printed apart from the clean lines, so you can tell an unread thing from a pass.
+
+**Corrected 2026-12-29:** this page said that an unread thing "never looks like a pass". It did, in one case I tried: with a sub-agent's transcript in a subfolder that blindcheck may not open, it left that one out without a word and ended in 0.
+A transcript it may not read stopped it with a Python error. Both end in 22 now, with the folder or transcript in an `UNREAD` line ([cases](../../canaries/own-tools-unreadable/README.md#second-round-loaded-and-blindcheck)).
 
 ## What it searches
 

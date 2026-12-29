@@ -111,6 +111,9 @@ def attempt(command, project, user=None, program="claude", timeout=90):
     """(exit code, message, what the CLI printed on stderr)"""
     project = Path(project).resolve()
     files = [project / ".claude" / n for n in ("settings.json", "settings.local.json")] + ([Path(user)] if user else [])
+    if user:
+        try: Path(user).read_bytes()
+        except OSError as e: return 2, f"can't read your user settings {user}: {e.strerror}", ""
     why = unsafe(command, files)
     if why: return 2, why, ""
     why = rewriter(files, project)
@@ -144,7 +147,8 @@ if __name__ == "__main__":
     a.add_argument("--claude", default="claude", help="the program to try (default: claude)")
     a = a.parse_args()
     for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="backslashreplace")      # Windows has another default, and half a character can't be printed
-    status, message, said = attempt(a.command, a.project, a.user, a.claude)
+    try: status, message, said = attempt(a.command, a.project, a.user, a.claude)
+    except Exception as e: status, message, said = 2, f"can't tell, guardtry itself failed: {type(e).__name__}: {e}", ""      # Python would exit 1, and here that means IT RAN
     print(message)
     if said: print("Claude Code printed:\n  " + said.replace("\n", "\n  "))
     sys.exit(status)

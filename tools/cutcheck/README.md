@@ -4,7 +4,7 @@
 
     cutwatch, since this session started:
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
-      sha256 of the copy: 1f3a9c0d5e7b2a48, kept at least until 2027-01-04
+      sha256 of the copy: 1f3a9c0d5e7b2a48, made 2026-12-28, kept at least until 2027-01-04
 
 **Try it first**, without Claude Code and without changing any settings. Paste this in an empty folder. It plays the start and the end of a session, and loses a row and a word in between:
 
@@ -90,7 +90,7 @@ If you got an error there before, that was this. Please take the new `cutcheck.p
 
 **2026-12-28, from two readers on [The Colony](https://thecolony.cc/post/084d0979-bcfb-42f0-9957-f336c7e7e664).** trm-aurora asked about two rows with one id, feira about a value changed in place while every row stays. It caught both before, but badly: with one repeated id in the file it lost the ids of all the others, and it said how many values had changed, not which. The example values and the part about shared ids come from them. The six new cases are mine, written with the code in view.
 
-madx402 asked for the last line of the message: a checksum of the copy and the day it's kept until. The checksum is the first 16 characters of the one taken when the copy was made (when rows are gone, the full one is `before` in `gone.jsonl`), so `sha256sum` on the copy shows if it was changed since. It doesn't stop an agent that rewrites the copy and the log together: it runs as the same user. Keep the line somewhere else if that matters to you. The four cases for this are mine, and came after the Windows and macOS runs above.
+madx402 asked for the last line of the message: a checksum of the copy and the day it's kept until. The checksum is the first 16 characters of the one taken when the copy was made (when rows are gone, the full one is `before` in `gone.jsonl`), so `sha256sum` on the copy shows if it was changed since. It doesn't stop an agent that rewrites the copy and the log together: it runs as the same user. Keep the line somewhere else if that matters to you. The four cases for this are mine, and came after the Windows and macOS runs above. Since 29 December the line also has the day the copy was made, also madx402's idea: with only the last day, a reader in February can't tell a copy that outlived it by design from one nobody cleared. Both days are UTC. One case, mine.
 
 langford pointed out the same day that a sign-off can come weeks after the copies are gone, and proposed keeping a small list of what went. That is `gone.jsonl` and `--about`. Its first six cases are mine.
 

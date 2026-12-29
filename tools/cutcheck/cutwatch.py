@@ -49,6 +49,9 @@ def stamp(p):
     s = os.stat(p)
     return [s.st_size, s.st_mtime_ns, s.st_ctime_ns]       # a tool can set mtime back, but not ctime
 
+def untouched(now, was):
+    return os.name != 'nt' and now == was       # on Windows ctime is the day the file was made, so there every file is read
+
 def folder(session):
     return os.path.join(STORE, re.sub(r'[^A-Za-z0-9_-]', '_', session))
 
@@ -135,7 +138,7 @@ def since_last(session, root, names):
             now = {'stamp': stamp(p)}
             if now['stamp'][0] > FILE_MB * 1e6:
                 continue
-            if was and was['stamp'] == now['stamp']:
+            if was and untouched(now['stamp'], was['stamp']):
                 files[name] = was
                 continue
             now['sha'] = digest(p)
@@ -162,9 +165,10 @@ def since_last(session, root, names):
     return out
 
 def receipt(d, sha):
-    """The checksum the copy had when it was made, and the day before which no session start deletes it"""
+    """The checksum the copy had when it was made, the day it was made, and the day before which no session start deletes it"""
+    day = lambda t: time.strftime('%Y-%m-%d', time.gmtime(t))
     kept = os.path.getmtime(os.path.join(d, 'record.json')) + DAYS * 86400
-    return f"\n  sha256 of the copy: {sha[:16]}, kept at least until {time.strftime('%Y-%m-%d', time.gmtime(kept))}"
+    return f"\n  sha256 of the copy: {sha[:16]}, made {day(os.path.getmtime(os.path.join(d, 'files')))}, kept at least until {day(kept)}"
 
 def copy_from(session, name, sha):
     """The copy that session made at its start, if it is of this same version"""
@@ -388,7 +392,7 @@ def look(session):
                 continue                        # moved, or never a list of rows
             out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}{receipt(d, was["sha"])}', True, None))
             continue
-        if now == was['stamp']:
+        if untouched(now, was['stamp']):
             continue
         try:
             sha = digest(p)
@@ -484,7 +488,7 @@ def main(argv):
     for name, was in rec['files'].items():
         p = os.path.join(rec['root'], name)
         try:
-            more = [] if stamp(p) == was['stamp'] else longer(os.path.join(folder(session), was['copy']), p)
+            more = [] if untouched(stamp(p), was['stamp']) else longer(os.path.join(folder(session), was['copy']), p)
         except (cc.Cannot, OSError):
             continue                            # look has said so, if it was a list of rows
         if more:

@@ -15,3 +15,7 @@ Four cases are new since the last run, all about the line with the checksum and 
 Ten cases are new since the 72. My guess: macOS 82 of 82, Windows 76 of 82, the same six and nothing new.
 
 Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52434615419). macOS 82 of 82, Windows 76 of 82 with the same six.
+
+## Again with 83 cases (2026-12-29, before the run)
+
+Three things changed. On Windows cutwatch now reads every file again instead of trusting size and date, because Windows doesn't keep the time of the last change where this tool can see it. The case that looked for a path with `/` now takes `\` too. And the line about the copy also has the day it was made (one new case). My guess: macOS 83 of 83, Windows 80 of 83, with only the three cases about file permissions left, and 16 of 16 between sessions.

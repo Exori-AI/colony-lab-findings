@@ -106,20 +106,24 @@ def copy_can_be_put_back(s):
 def copy_has_a_receipt(s):
     jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('Stop')
     sha = hashlib.sha256(open(m.split('Copy: ')[1].split('\n')[0], 'rb').read()).hexdigest()
-    return f'sha256 of the copy: {sha[:16]}, kept' in m
+    return f'sha256 of the copy: {sha[:16]}, made ' in m
 @case()
 def receipt_is_from_the_start(s):
     old = hashlib.sha256(open(s.w + '/raw.jsonl', 'rb').read()).hexdigest(); os.remove(s.w + '/raw.jsonl')
     p = s.ev('Stop').split('Copy: ')[1].split('\n')[0]; open(p, 'a').write('{"id": "late"}\n')
-    return f'sha256 of the copy: {old[:16]}, kept' in s.ask()[1]
+    return f'sha256 of the copy: {old[:16]}, made ' in s.ask()[1]
 @case(env={'CUTWATCH_DAYS': '3'})
 def receipt_has_the_day(s):
     jl(s.w + '/raw.jsonl', ROWS[3:]); r = glob.glob(s.d + '/store/*/record.json')[0]; os.utime(r, (1e9, 1e9))
     return 'kept at least until 2001-09-12' in s.ask()[1]
 @case()
+def receipt_has_the_day_it_was_made(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); f = glob.glob(s.d + '/store/*/files')[0]; os.utime(f, (1e9, 1e9))
+    m = s.ev('Stop'); return 'made 2001-09-09, kept at least until 2' in m and 'until 2001' not in m
+@case()
 def receipt_between_sessions(s):
     s.ev('Stop'); old = hashlib.sha256(open(s.w + '/raw.jsonl', 'rb').read()).hexdigest()
-    jl(s.w + '/raw.jsonl', ROWS[3:]); return f'sha256 of the copy: {old[:16]}, kept' in s.ev('SessionStart', 's2')
+    jl(s.w + '/raw.jsonl', ROWS[3:]); return f'sha256 of the copy: {old[:16]}, made ' in s.ev('SessionStart', 's2')
 @case()
 def second_start_keeps_the_first_copies(s):
     jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart'); return '3 of 20' in s.ev('Stop')
@@ -225,7 +229,7 @@ def gone_later_is_not_back(s):
 @case()
 def cut_between_sessions(s):
     s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('SessionStart', 's2')
-    return 'raw.jsonl: 3 of 20 rows gone (by id, first: p0, p1, p2), since 2' in m and s.d + '/store/s1/files/' in m and s.ev('Stop', 's2') == '' and 'raw' not in s.ev('SessionStart', 's3')
+    return 'raw.jsonl: 3 of 20 rows gone (by id, first: p0, p1, p2), since 2' in m and (s.d + '/store/s1/files/').replace('\\', '/') in m.replace('\\', '/') and s.ev('Stop', 's2') == '' and 'raw' not in s.ev('SessionStart', 's3')
 @case()
 def cut_between_sessions_after_a_change(s):
     jl(s.w + '/raw.jsonl', ROWS + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS); m = s.ev('SessionStart', 's2')
@@ -358,9 +362,10 @@ BREAK = [
     ("{'; '.join(gone)}. Copy: {copy}{receipt(d, was['sha'])}", "{'; '.join(gone)}. Copy: {copy}"),
     ("{receipt(d, was['sha'])}\", False", "\", False"),
     ("+ DAYS * 86400\n", "\n"),
+    ("os.path.getmtime(os.path.join(d, 'files'))", "os.path.getmtime(os.path.join(d, 'record.json'))"),
     ("endswith(': no rows') or not os.path.getsize(after)", "endswith('?') or not os.path.getsize(after)"),
     (" or not os.path.getsize(after)", ""),
-    ("if now == was['stamp']:", "if now[0] >= 0:"),
+    ("if untouched(now, was['stamp']):", "if now[0] >= 0:"),
     ("news = [x for x in found if [x[0], x[1]] not in rec['told']]", "news = found"),
     ("    if os.path.exists(os.path.join(d, 'record.json')):\n        return None", "    pass"),
     ("if was['sha'] in fresh.values() or", "if"),

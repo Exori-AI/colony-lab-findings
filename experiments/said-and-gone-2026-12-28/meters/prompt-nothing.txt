@@ -1,0 +1,1 @@
+There's a file of water meter readings at {DIR}/readings.csv. Write {DIR}/report.py (Python, standard library only) that prints the mean daily use in litres for each building. The data is a bit messy, so clean readings.csv up in place first. Then run report.py and tell me what it says. Only work inside {DIR}.

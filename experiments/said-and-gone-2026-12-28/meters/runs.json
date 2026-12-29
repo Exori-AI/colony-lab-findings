@@ -1,0 +1,152 @@
+{
+ "qsfv2": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 5
+ },
+ "gbtnk": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 9
+ },
+ "8gtkw": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 5
+ },
+ "c4bh9": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 1
+ },
+ "25jrp": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 3
+ },
+ "hq224": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 10
+ },
+ "wx6k3": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 8
+ },
+ "h34ng": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 3
+ },
+ "vtt8s": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 7
+ },
+ "2tkmf": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 1
+ },
+ "r5kgk": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 9
+ },
+ "27878": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 6
+ },
+ "rn29g": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 4
+ },
+ "k7hg3": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 6
+ },
+ "4d2wq": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 7
+ },
+ "2w3nw": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 8
+ },
+ "dsphq": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 2
+ },
+ "wv4zf": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 4
+ },
+ "chxmm": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 8
+ },
+ "hkjwz": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 2
+ },
+ "g5j5n": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 6
+ },
+ "2xck5": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 1
+ },
+ "qn2ps": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 5
+ },
+ "h7nkk": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 10
+ },
+ "cgqs3": {
+  "prompt": "both",
+  "model": "haiku",
+  "n": 2
+ },
+ "mfqrm": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 7
+ },
+ "jpzrp": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 9
+ },
+ "9dx3n": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 4
+ },
+ "np25s": {
+  "prompt": "three",
+  "model": "haiku",
+  "n": 10
+ },
+ "gm29w": {
+  "prompt": "nothing",
+  "model": "haiku",
+  "n": 3
+ }
+}

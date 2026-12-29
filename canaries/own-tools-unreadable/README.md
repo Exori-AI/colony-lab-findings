@@ -90,6 +90,8 @@ The disk is not really full in f2: a file size limit of 0 stands in for it.
 
 `run5.py --check`: 16 of 16 right now, controls included.
 
+Later the same day failclosed.sh's own tests ran on macOS for the first time, and 3 of 45 failed. One was a real gap I hadn't put in this round: without a `timeout` command, which macOS doesn't have, a guard that hangs ran with no limit. Fixed; see [its README](../../tools/failclosed/README.md).
+
 ## All five rounds
 
 | | cases | guesses right | clean | false finding | says so |

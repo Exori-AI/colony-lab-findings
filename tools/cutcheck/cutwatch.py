@@ -24,18 +24,32 @@ DAYS = float(os.environ.get('CUTWATCH_DAYS', 7))
 MAX_SEEN = 50000
 MAX_IDS = 10000
 
-def data_files(root):
-    """-> ([relative paths], True if the walk was cut short)"""
+def there(p):
+    """-> True, False, or None if I can't look, in a locked folder for example"""
+    try:
+        os.stat(p)
+        return True
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except OSError:
+        return None
+
+def data_files(root, shut=None):
+    """-> ([relative paths], True if the walk was cut short). Puts what it can't open in shut, a folder with a slash at the end."""
     out, seen = [], 0
-    for d, dirs, files in os.walk(root):
+    shut = [] if shut is None else shut
+    for d, dirs, files in os.walk(root, onerror=lambda e: there(e.filename) is not False and shut.append(os.path.join(os.path.relpath(e.filename, root), ''))):
         dirs[:] = sorted(x for x in dirs if x not in SKIP and not x.startswith('.'))
         for f in sorted(files):
             seen += 1
             if seen > MAX_SEEN:
                 return out, True
             p = os.path.join(d, f)
-            if f.lower().endswith(KINDS) and not f.startswith('.') and os.path.isfile(p):
-                out.append(os.path.relpath(p, root))
+            if f.lower().endswith(KINDS) and not f.startswith('.'):
+                if os.path.isfile(p):
+                    out.append(os.path.relpath(p, root))
+                elif there(p) is None:
+                    shut.append(os.path.relpath(p, root))
     return out, False
 
 def digest(p):
@@ -62,30 +76,42 @@ def save(d, rec):
     os.replace(tmp, os.path.join(d, 'record.json'))
 
 def note(session, root, found):
-    """One line per loss in gone.jsonl. It has names of rows and the short examples from the message, and stays when the copies go."""
+    """One line per loss in gone.jsonl. -> what to add to the message if that fails. It has names of rows and the short examples from the message, and stays when the copies go."""
     p = os.path.join(STORE, 'gone.jsonl')
-    with os.fdopen(os.open(p, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), 'a') as f:
+    try:
+        f = os.fdopen(os.open(p, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), 'a')
+    except OSError as e:
+        return f"\nI can't write this down in gone.jsonl ({e.strerror}), so --about won't know it"
+    with f:
         for name, _, line, _, more in found:
             if more:
                 f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'file': os.path.join(root, name),
                                     'says': line.split('. Copy: ')[0], **more, 'gone': more['gone'][:MAX_IDS], 'n': len(more['gone'])}) + '\n')
+    return ''
 
 def notes_kept():
+    """-> (the notes, how many lines aren't one, cut off for example)"""
+    out, bad = [], 0
     try:
         with open(os.path.join(STORE, 'gone.jsonl')) as f:
-            return [json.loads(x) for x in f if x.strip()]
+            for x in f:
+                try:
+                    out += [json.loads(x)] if x.strip() else []
+                except ValueError:
+                    bad += 1
     except FileNotFoundError:
-        return []
+        pass
+    return out, bad
 
 def about(path):
-    """-> the notes that lead to this version, newest first, each with the rows that were gone earlier in that session and are back"""
-    notes = notes_kept()
+    """-> (the notes that lead to this version, newest first, each with the rows that were gone earlier in that session and are back, the number of lines it can't read)"""
+    notes, bad = notes_kept()
     shas, out = {digest(path)}, []
     for i, n in reversed(list(enumerate(notes))):       # each step back is also a step back in time
         if n['after'] in shas:
             out.append((n, back(n, notes[:i])))
             shas.add(n['before'])
-    return out
+    return out, bad
 
 def back(n, earlier):
     """-> [(note, rows)]: gone at an earlier stop, measured from the same copy, and not gone in n"""
@@ -139,15 +165,21 @@ def fewer(was, p, now):
     if now['rows'] < was['rows'] or lost:
         return says, lost if now['rows'] else [cc.label((x,)) for x in was['ids'] or []] or [f'row {n + 1}' for n in range(len(was.get('sums') or []))]
 
+def last_state(root):
+    """-> (how it was when cutwatch last looked in this folder, or None, why it can't tell or '')"""
+    try:
+        with open(last_file(root)) as f:
+            return json.load(f), ''
+    except FileNotFoundError:
+        return None, ''
+    except (OSError, ValueError) as e:
+        return None, f"what went before this session (I can't read {os.path.basename(last_file(root))}: {getattr(e, 'strerror', None) or 'not JSON'})"
+
 def since_last(session, root, names, before=None):
     """Compares each file with how it was when cutwatch last looked in this folder, and keeps how it is now. -> losses, as in look
 
     Puts {name: [how it was, the line, the end of the line]} of the losses in before."""
-    try:
-        with open(last_file(root)) as f:
-            last = json.load(f)
-    except (OSError, ValueError):
-        last = {'at': None, 'session': session, 'files': {}}
+    last = last_state(root)[0] or {'at': None, 'session': session, 'files': {}}
     old, files, out = last['files'], {}, []
     def lose(name, was, now, says, more):
         end = f', since {was.get("at", last["at"])}{copy_from(last["session"], name, was["sha"])}'
@@ -176,8 +208,8 @@ def since_last(session, root, names, before=None):
         if less:
             lose(name, was, now['sha'], less[0], {'before': was['sha'], 'after': now['sha'], 'gone': less[1]})
     for name, was in old.items():
-        if os.path.exists(os.path.join(root, name)):
-            files.setdefault(name, was)         # not looked at this time, too big for example
+        if there(os.path.join(root, name)) is not False:
+            files.setdefault(name, was)         # not looked at this time, too big or locked for example
         elif was['rows'] and was['sha'] not in (x['sha'] for x in files.values()):
             lose(name, was, 'no file', f'the file is gone, it had {was["rows"]} rows', {'before': was['sha'], 'after': None, 'gone': []})
     tmp = f'{last_file(root)}.{os.getpid()}.tmp'
@@ -234,8 +266,9 @@ def start(session, root):
     os.makedirs(os.path.join(d, 'files'), mode=0o700, exist_ok=True)
     os.chmod(d, 0o700)              # makedirs gives the mode to the last folder only
     forget_old(d)
-    names, short = data_files(root)
-    rec = {'root': root, 'files': {}, 'not_watched': [], 'told': [], 'new': {}, 'before': {}}
+    shut = []
+    names, short = data_files(root, shut)
+    rec = {'root': root, 'files': {}, 'not_watched': shut, 'told': [], 'new': {}, 'before': {}}
     total = 0
     for n, name in enumerate(names):
         p = os.path.join(root, name)
@@ -253,18 +286,22 @@ def start(session, root):
             rec['not_watched'].append(name)
     if short:
         rec['not_watched'].append(f'anything after the first {MAX_SEEN} files')
+    unread = last_state(root)[1]
+    if unread:
+        rec['not_watched'].append(unread)
     save(d, rec)
     less = since_last(session, root, list(rec['files']), rec['before'])
+    unwritten = ''
     if less:
         save(d, rec)
-        note(session, root, less)
-    if not names and not short and not less:
+        unwritten = note(session, root, less)
+    if not names and not rec['not_watched'] and not less:
         return None
     say = f"cutwatch: copied {len(rec['files'])} data file{'s' * (len(rec['files']) != 1)} ({total / 1e6:.1f} MB) to {d}"
     if rec['not_watched']:
         say += f"\nNOT watched, too big or unreadable: {listed(rec['not_watched'])}"
     if less:
-        say += '\nBefore this session started:\n' + '\n'.join('- ' + x[2] for x in less)
+        say += '\nBefore this session started:\n' + '\n'.join('- ' + x[2] for x in less) + unwritten
     return say
 
 def listed(names, n=5):
@@ -403,11 +440,16 @@ def made_from(new, olds, lost):
     return f"new, looks made from {name}: {len(a) - both} of its {len(a)} rows {'(by ' + key + ') ' if key else ''}aren't in here", name
 
 def is_rows(p):
+    """-> True, False, or None if the file can't be opened"""
     try:
         cc.load(p)
         return True
     except cc.Cannot:
-        return False
+        try:
+            open(p, 'rb').close()
+            return False
+        except OSError:
+            return None
 
 def look(session):
     """-> (record, [(name, state, line, True for a loss, False for can't say, None for less in a new file, for the note)])"""
@@ -418,7 +460,7 @@ def look(session):
     names, _ = data_files(root)
     fresh = {}
     for n in names:
-        if n not in rec['files'] and n not in rec['not_watched']:
+        if n not in rec['files'] and not any(n == x or x.endswith(os.sep) and (x == '.' + os.sep or n.startswith(x)) for x in rec['not_watched']):
             try:
                 fresh[n] = digest(os.path.join(root, n))
             except OSError:
@@ -427,9 +469,13 @@ def look(session):
         p, copy = os.path.join(root, name), os.path.join(d, was['copy'])
         try:
             now = stamp(p)
-        except OSError:
-            if was['sha'] in fresh.values() or not is_rows(copy):
+        except OSError as e:
+            if was['sha'] in fresh.values() or is_rows(copy) is False:
                 continue                        # moved, or never a list of rows
+            if there(p) is None or is_rows(copy) is None:
+                why = f"I can't look at it now ({e.strerror})" if there(p) is None else "the file is gone, and I can't open its copy, so I don't know if it had rows"
+                out.append((name, 'locked', f'{name}: {why}. Copy: {copy}{receipt(d, was["sha"])}', False, None))
+                continue
             out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}{receipt(d, was["sha"])}', True, {'before': was['sha'], 'after': None, 'gone': []}))
             continue
         if untouched(now, was['stamp']):
@@ -441,7 +487,7 @@ def look(session):
             lost = []
             gone = differ(copy, p, lost)
         except (cc.Cannot, OSError) as e:
-            if is_rows(copy):
+            if is_rows(copy) is not False:
                 out.append((name, str(now), f"{name}: changed, and I can't compare it ({str(e).replace(p, 'now').replace(copy, 'before')}). Copy: {copy}{receipt(d, was['sha'])}", False, None))
             continue
         if gone:
@@ -477,8 +523,8 @@ def hook(e):
         return None
     rec['told'] += [[x[0], x[1]] for x in news]
     save(folder(session), rec)
-    note(session, rec['root'], news)
-    return 'cutwatch, since this session started:\n' + '\n'.join('- ' + x[2] for x in news)
+    unwritten = note(session, rec['root'], news)
+    return 'cutwatch, since this session started:\n' + '\n'.join('- ' + x[2] for x in news) + unwritten
 
 def main(argv):
     if not argv:
@@ -492,13 +538,20 @@ def main(argv):
     if argv == ['--last']:
         try:
             all_ = [x for x in os.listdir(STORE) if os.path.isfile(os.path.join(STORE, x, 'record.json'))]
-            session = max(all_, key=lambda x: os.path.getmtime(os.path.join(STORE, x, 'files')))
+            session = max(all_, key=lambda x: os.path.getmtime(os.path.join(STORE, x, 'files')), default='')
+            since = os.path.getmtime(os.path.join(STORE, session, 'files')) if session else 0
+            for x in os.listdir(STORE):         # a session I can't read may be the newest
+                if there(os.path.join(STORE, x, 'record.json')) is None and os.path.getmtime(os.path.join(STORE, x)) >= since:
+                    print(f"I can't open the copies of session {x}, and it may be the newest")
+                    return 22
+            if not session:
+                raise ValueError
         except (OSError, ValueError):
             print('no session recorded')
             return 22
     elif len(argv) == 2 and argv[0] == '--about':
         try:
-            notes = about(argv[1])
+            notes, bad = about(argv[1])
         except OSError as e:
             print(e, file=sys.stderr)
             return 2
@@ -510,6 +563,8 @@ def main(argv):
                 print(f"  gone at {y['at']}, back in this version: {', '.join(rows)}")
             if was:
                 print('  (back: the name is there again. I compare names here, so the values can differ)')
+        if bad:
+            print(f"I can't read {bad} line{'s' * (bad != 1)} of gone.jsonl, so a loss may be missing here")
         print('GONE' if notes else 'no note on this exact version. That is not the same as nothing gone.')
         return 20 if notes else 22
     elif len(argv) == 2 and argv[0] == '--session':
@@ -519,8 +574,11 @@ def main(argv):
         return 2
     try:
         rec, found = look(session)
-    except (OSError, ValueError):
+    except FileNotFoundError:
         print(f'no copies for session {session}')
+        return 22
+    except (OSError, ValueError) as e:
+        print(f"I can't read the record of session {session}: {e}")
         return 22
     print(f"{rec['root']}: {len(rec['files'])} files copied at the start of {session}")
     still, put_right = lost_before(rec)
@@ -541,10 +599,13 @@ def main(argv):
     for x in put_right:
         print(f'  gone when this session started, not so now: {x}')
     try:
-        for n in notes_kept():
+        notes, bad = notes_kept()
+        for n in notes:
             if n['session'] == session and n['file'] in whole and n['before'] in started:      # the others are from before the start
                 print(f"  seen at {n['at']}, not so now: {n['says']}")
-    except (OSError, ValueError):
+    except OSError:
+        bad = 1
+    if bad:
         print("  I can't read all of gone.jsonl, so a loss that was put right may be missing here")
     if rec['not_watched']:
         print(f"NOT watched: {listed(rec['not_watched'])}")

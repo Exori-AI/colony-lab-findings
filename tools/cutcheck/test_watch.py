@@ -428,7 +428,7 @@ def run(tool, all_=True):
 
 BREAK = [
     ("{receipt(d, sha)}", ""),
-    ('{receipt(d, was["sha"])}', ""),
+    ('the file is gone. Copy: {copy}{receipt(d, was["sha"])}', "the file is gone. Copy: {copy}"),
     ("{'; '.join(gone)}. Copy: {copy}{receipt(d, was['sha'])}", "{'; '.join(gone)}. Copy: {copy}"),
     ("{receipt(d, was['sha'])}\", False", "\", False"),
     ("+ DAYS * 86400\n", "\n"),
@@ -442,7 +442,7 @@ BREAK = [
     ("if len(same) != 1:", "if not same:"),
     ("if both * 2 < len(b) or", "if"),
     ("or both == len(a)", ""),
-    ("            if is_rows(copy):\n                out.append", "            if False:\n                out.append"),
+    ("            if is_rows(copy) is not False:\n                out.append", "            if False:\n                out.append"),
     ("find_key(a, b), [], []\n    if not key:", "None, [], []\n    if False:"),
     ("parts = split(a, b)\n        if parts:\n            key, a, b, twice", "parts = None\n        if parts:\n            key, a, b, twice"),
     ("if key is None or len(many[key]) * 2 < len(a):", "if key is None:"),
@@ -456,7 +456,7 @@ BREAK = [
     ("if still or any(x[3] for x in found):", "if still:"),
     ("root, out = rec['root'], []", "root, out = os.getcwd(), []"),
     ("if gone:\n            out", "if False:\n            out"),
-    ("    note(session, rec['root'], news)\n", ""),
+    ("    unwritten = note(session, rec['root'], news)\n", "    unwritten = ''\n"),
     ("            shas.add(n['before'])", "            pass"),
     ("if n['after'] in shas:", "if True:"),
     ("            out.append((n, back(n, notes[:i])))\n", "            out.append((n, back(n, notes[:i]))); shas.discard(n['after'])\n"),
@@ -469,7 +469,7 @@ BREAK = [
     ("            lost.append(cc.label((x,)) if key else f'row {n}')", "            pass"),
     ("            lost += [cc.label((r[key],)) if key else f'row {n}' for n, r in enumerate(a, 1)]", "            pass"),
     ("    less = since_last(session, root, list(rec['files']), rec['before'])", "    less = []"),
-    ("        note(session, root, less)\n", ""),
+    ("        unwritten = note(session, root, less)\n", ""),
     ("    since_last(session, rec['root'], [n for", "    0 and since_last(session, rec['root'], [n for"),
     ("0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None", "None"),
     ("    if was['ids'] and now['rows']:", "    if False:"),
@@ -492,7 +492,7 @@ BREAK = [
     ("        if key and many[key] * 2 < len(a):", "        if False:"),
     ("(cc.Counter(was['ids']) - have).elements()", "was['ids'] if x not in have"),
     ("            files.setdefault(name, was) ", "            pass "),
-    ("    if not names and not short and not less:", "    if not names and not short:"),
+    ("    if not names and not rec['not_watched'] and not less:", "    if not names and not rec['not_watched']:"),
     (", s.st_ctime_ns]", "]"),
     ("if was and was['rows'] and now['rows'] is None:", "if False:"),
     ("                if now['sha'] == was.get('bad'):", "                if False:"),
@@ -514,7 +514,7 @@ BREAK = [
     ("""rows', {'before': was['sha'], 'after': None, 'gone': []}""", "rows', None"),
     ("n['session'] == session and n['file']", "n['file']"),
     ("            if n['session'] == session and", "            if False and"),
-    ("    except (OSError, ValueError):\n        print(\"  I can't", "    except OSError:\n        print(\"  I can't"),
+    ("                except ValueError:\n                    bad += 1", "                except ZeroDivisionError:\n                    bad += 1"),
 ]
 
 if __name__ == '__main__':

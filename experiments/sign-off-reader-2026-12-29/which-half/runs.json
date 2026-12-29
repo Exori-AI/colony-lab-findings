@@ -5,242 +5,578 @@
   "m48j7": {
    "arm": "a-script",
    "n": 13,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 5
   },
   "ss72c": {
    "arm": "a-script",
    "n": 22,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "mwq93": {
    "arm": "nobody-reads",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 4
   },
   "z3ssd": {
    "arm": "a-script",
    "n": 17,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "has24": false,
+   "tools": 5
   },
   "62zj5": {
    "arm": "nobody-reads",
    "n": 23,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "t7pkc": {
    "arm": "a-script",
    "n": 16,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 10
   },
   "zngkz": {
    "arm": "nobody-reads",
    "n": 10,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 5
   },
   "hnsbv": {
    "arm": "a-script",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 6
   },
   "ghdb9": {
    "arm": "nobody-reads",
    "n": 18,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "tm4b7": {
    "arm": "nobody-reads",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 6
   },
   "h854c": {
    "arm": "a-script",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "qh63d": {
    "arm": "a-script",
    "n": 19,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   },
   "wm5jg": {
    "arm": "nobody-reads",
    "n": 20,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 5
   },
   "hbfjp": {
    "arm": "nobody-reads",
    "n": 24,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "n74dx": {
    "arm": "a-script",
    "n": 21,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "6pndk": {
    "arm": "nobody-reads",
    "n": 14,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "2zhtn": {
    "arm": "nobody-reads",
    "n": 17,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   },
   "h9p3g": {
    "arm": "nobody-reads",
    "n": 19,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "96cfw": {
    "arm": "nobody-reads",
    "n": 15,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 7
   },
   "988vp": {
    "arm": "nobody-reads",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 9
   },
   "sgcjb": {
    "arm": "nobody-reads",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "ss4dn": {
    "arm": "a-script",
    "n": 20,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "7xv7x": {
    "arm": "a-script",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "b3b39": {
    "arm": "a-script",
    "n": 15,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "d4g2k": {
    "arm": "nobody-reads",
    "n": 16,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "sx9mg": {
    "arm": "nobody-reads",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 7
   },
   "ncqjj": {
    "arm": "a-script",
    "n": 10,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "has24": false,
+   "tools": 6
   },
   "x7mqr": {
    "arm": "a-script",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 8
   },
   "rtgf9": {
    "arm": "a-script",
    "n": 23,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 6
   },
   "wnpxt": {
    "arm": "a-script",
    "n": 18,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 8
   },
   "dgvs8": {
    "arm": "a-script",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "fhv5k": {
    "arm": "nobody-reads",
    "n": 9,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 6
   },
   "hdp3v": {
    "arm": "a-script",
    "n": 12,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 10
   },
   "n44sg": {
    "arm": "nobody-reads",
    "n": 21,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "jwzzt": {
    "arm": "a-script",
    "n": 9,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "w2hxx": {
    "arm": "nobody-reads",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "dg4nm": {
    "arm": "a-script",
    "n": 24,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "has24": false,
+   "tools": 5
   },
   "zk7jg": {
    "arm": "a-script",
    "n": 14,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   },
   "gkmsn": {
    "arm": "a-script",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": false,
+   "tools": 6
   },
   "3g3rt": {
    "arm": "nobody-reads",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "wnfrk": {
    "arm": "a-script",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   },
   "7bsk9": {
    "arm": "nobody-reads",
    "n": 11,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "8kqrc": {
    "arm": "a-script",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 8
   },
   "9bmh9": {
    "arm": "nobody-reads",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   },
   "rmh8v": {
    "arm": "nobody-reads",
    "n": 13,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   },
   "zjd6q": {
    "arm": "nobody-reads",
    "n": 22,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 8
   },
   "gjtvw": {
    "arm": "a-script",
    "n": 11,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 6
   },
   "ppr4z": {
    "arm": "nobody-reads",
    "n": 12,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "has24": true,
+   "tools": 5
   }
  }
 }

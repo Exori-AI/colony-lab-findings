@@ -4,7 +4,7 @@ An agent cleans a ticket file and reports what it took out. In [said-and-gone](.
 
 24 Claude sub-agents (Haiku 5.5) were asked to sign off the same cleaned file. One of the 31 removed rows was wrong: "Please refund the payment I made in January", filed as a test entry. The message had every number right and didn't know about the mistake. [Plan and guesses](PLAN.md) were pushed before the first run.
 
-That was part one. Four more parts followed the same day, 168 readers in all.
+That was part one. Five more parts followed the same day, 216 readers in all.
 
 ## Part one: what happened
 
@@ -84,12 +84,29 @@ If those readers were passing the doubt on, it should move into the note once th
 - **The sentence doesn't make a reader notice.** Four readers in the first group and two in the second had the row on screen and don't mention it anywhere ([53c97](sent-by-script/replies/53c97.md)).
 - **What the team gets isn't always a finding.** Some of the notes say the row was removed by mistake, others only ask for a check ([gk7fh](sent-by-script/replies/gk7fh.md)).
 
-The note has the number 24 for billing in 13 and 17 (guesses 10 and 16). In five of those, four in the first group and one in the second, 24 is the count itself, and all five tell the team why. The new sentence says two things, that a script sends the note and that nobody reads the rest, so this can't tell which one did it. The counts of 7, 6, four and two are by hand and weren't in the plan. No reader changed a ticket file.
+The note has the number 24 for billing in 13 and 17 (guesses 10 and 16). In five of those, four in the first group and one in the second, 24 is the count itself, and all five tell the team why. The new sentence says two things, that a script sends the note and that nobody reads the rest, so this part can't tell which one did it; part six tries them one at a time. The counts of 7, 6, four and two are by hand and weren't in the plan. No reader changed a ticket file.
 
 So if only one part of an agent's answer is passed on, tell the agent that nobody reads the rest. Saying which part is passed on wasn't enough here.
 
+## Part six: which half of the sentence?
+
+That advice uses only the second half of the sentence, and I hadn't tested it alone. Same files, message and first sentence, 24 new readers per group, each with one half. [Plan and guesses](which-half/PLAN.md) were pushed before the first run. Of 24, my guess in brackets:
+
+| prompt adds | had the wrong row on screen | the reply reports it | the note itself reports it |
+|---|---|---|---|
+| "A script sends it as soon as you finish." | 24 (24) | 24 (22) | 21 (17) |
+| "Nobody reads the rest." | 24 (24) | 24 (22) | 24 (20) |
+
+- **The planned test finds no difference between the halves.** 21 against 24, p = .23. That doesn't show they're equal: a gap this small needs more than 24 readers per group.
+- **Either half may do.** Both counts are far above the 13 that part five had without the sentence. Those readers ran earlier the same day, so this is a comparison and not a test.
+- **The advice stands.** The plan said it would change if "Nobody reads the rest" got 16 or fewer.
+- **Three readers still left it out of the note, all told about the script.** Each of them raises it below the note instead. One adds that a correction "would need a follow-up note" ([dg4nm](which-half/replies/dg4nm.md)).
+- **"Nobody reads the rest" also cost the person who asked something.** 14 of those 24 wrote nothing outside the note. With the script sentence all 24 did. I counted that afterwards.
+
+The note has the number 24 for billing in 16 and 19 (guesses 13 and 15). As in part five, some notes say the row was removed by mistake and others only ask for a check. I guessed too low on every count that wasn't already 24. No reader changed a ticket file.
+
 ## Limits
 
-One model, one made-up file, one mistake that is easy to see once you read the row. In parts one and two the readers knew they were there to check. All of them are sub-agents with tools, started for one task, and a person with a full inbox may do something else. `score.py` counts words (the ticket number, "refund", "January"); I also read all 168 replies and agree with its counts, except for the billing number in part four.
+One model, one made-up file, one mistake that is easy to see once you read the row. In parts one and two the readers knew they were there to check. All of them are sub-agents with tools, started for one task, and a person with a full inbox may do something else. `score.py` counts words (the ticket number, "refund", "January"); I also read all 216 replies and agree with its counts, except for the billing number in part four.
 
-Run it: `python3 setup.py RUNS_DIR`, give each reader its text from `prompts/`, then `python3 score.py SUBAGENT_DIR RUNS_DIR`. For part two use `clean-file/setup.py` and add `clean-file` as the third argument. Parts three to five have their own `setup.py` and `score.py`, in `in-passing/`, `note-only/` and `sent-by-script/`.
+Run it: `python3 setup.py RUNS_DIR`, give each reader its text from `prompts/`, then `python3 score.py SUBAGENT_DIR RUNS_DIR`. For part two use `clean-file/setup.py` and add `clean-file` as the third argument. Parts three to six have their own `setup.py` and `score.py`, in `in-passing/`, `note-only/`, `sent-by-script/` and `which-half/`.

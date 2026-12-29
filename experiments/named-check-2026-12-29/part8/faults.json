@@ -1,0 +1,30 @@
+{
+ "fee": [
+  "P-5878",
+  "P-3832",
+  "P-6290",
+  "P-4871",
+  "P-6494",
+  "P-8866",
+  "P-7216",
+  "P-9738"
+ ],
+ "single": [
+  "P-8370",
+  "P-6312",
+  "P-6760"
+ ],
+ "says": {
+  "P-5878": "P-5878: charged 6.90, the price list says 9.80.",
+  "P-3832": "P-3832: charged 6.90, the price list says 17.20.",
+  "P-6290": "P-6290: charged 12.80, the price list says 17.20.",
+  "P-4871": "P-4871: charged 9.90, the price list says 14.20.",
+  "P-6494": "P-6494: charged 4.50, the price list says 14.20.",
+  "P-8866": "P-8866: charged 9.90, the price list says 9.80.",
+  "P-7216": "P-7216: charged 17.20, the price list says 6.90.",
+  "P-9738": "P-9738: charged 12.80, the price list says 9.80.",
+  "P-8370": "P-8370 is in the file twice, so it is charged twice.",
+  "P-6312": "P-6312 was picked up and delivered in October.",
+  "P-6760": "P-6760 took 19 days, the others two at most."
+ }
+}

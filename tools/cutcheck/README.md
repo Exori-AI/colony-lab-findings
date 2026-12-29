@@ -88,7 +88,7 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
 **How far I tested it (2026-12-26 to 12-29)**
-- 101 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 98 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52456967327), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. Copies broken on purpose: all 79 were caught on the version before this one. The run with 9 new ones, 88 in all, was not finished when I wrote this.
+- 101 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 98 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52456967327), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. Copies broken on purpose: all 88 were caught, on this version, on Linux.
 - Four sets of cases by Claude agents that had only this page. First run, with my guess from before in brackets: [22 of 24](blind/cases_watch.py) (19), [15 of 16](blind/cases_between.py) (13), [16 of 16](blind/cases_about.py) (12), [14 of 14](blind/cases_rows.py) (11).
 - In Claude Code 2.1.358 on Linux, with a local server in the model's place ([live.py](live.py)): its lines are shown in an ordinary session and with `stream-json`, not with plain `-p` or `json`.
 - [Twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows. Its count and names were right in 12 of 12. I sent it the start and stop events by hand there.

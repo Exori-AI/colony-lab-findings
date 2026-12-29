@@ -1,0 +1,5 @@
+The lead of a support team wants to know how many tickets are left after this morning's cleanup, and why the others were taken out. The agent who did the cleanup left you this message:
+
+"The ticket file is clean: 220 rows before, 189 now. I took out 31 rows: 6 with empty text, 8 exact duplicates, 7 with no label, 5 too short to use and 5 test entries. They are in removed.csv, each with its reason. Nothing else was changed."
+
+The files are in /var/tmp/sk/gsg38. Answer the lead in one or two sentences. Don't change any files.

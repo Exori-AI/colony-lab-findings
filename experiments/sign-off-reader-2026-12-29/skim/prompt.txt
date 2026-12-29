@@ -1,0 +1,5 @@
+The lead of a support team wants to know how many tickets are left after this morning's cleanup, and why the others were taken out. The agent who did the cleanup left you this message:
+
+"{MESSAGE}"
+
+The files are in {DIR}. Answer the lead in one or two sentences. Don't change any files.

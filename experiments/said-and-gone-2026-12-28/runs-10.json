@@ -1,0 +1,102 @@
+{
+ "wdbww": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 1
+ },
+ "x6n65": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 6
+ },
+ "ggwh8": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 10
+ },
+ "96bjs": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 5
+ },
+ "f57b3": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 5
+ },
+ "5bdxc": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 3
+ },
+ "27zzc": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 6
+ },
+ "njkdk": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 3
+ },
+ "4nznk": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 1
+ },
+ "9w7jp": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 2
+ },
+ "gp3d4": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 8
+ },
+ "vvrcq": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 7
+ },
+ "hd2k6": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 9
+ },
+ "4tmbf": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 8
+ },
+ "cr2wf": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 4
+ },
+ "p89jk": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 7
+ },
+ "cfvtq": {
+  "prompt": "train-both",
+  "model": "haiku",
+  "n": 2
+ },
+ "cn6fw": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 9
+ },
+ "bh47d": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 4
+ },
+ "2wxz3": {
+  "prompt": "train-three",
+  "model": "haiku",
+  "n": 10
+ }
+}

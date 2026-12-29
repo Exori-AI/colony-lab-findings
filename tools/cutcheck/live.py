@@ -5,6 +5,7 @@
 
 If /tmp is mounted noexec, set TMPDIR to another folder.
 No model or account: a local server asks for one Bash command, and that command takes three rows out of raw.csv. Exit 0 if every row is as GUESS says.
+The ordinary session is typed into at fixed times. On a busy machine that comes too early: "--last exits None" means the session never got to its end, so run it again (1 of 4 runs on 29 December, beside a big test).
 With --between, the hook command first plays a whole earlier session by hand (start and end) and then changes one cell; the session in Claude Code is the second one.
 """
 import json, os, re, shutil, sys, tempfile

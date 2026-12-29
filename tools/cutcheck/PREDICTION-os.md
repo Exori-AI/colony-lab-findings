@@ -25,3 +25,5 @@ Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/run
 ## Again with 91 cases (2026-12-29, before the run)
 
 Eight cases are new since the 83, all about rows without an id between two sessions. There are also 14 new cases by another Claude agent, which run beside the 16. My guess: macOS 91 of 91, Windows 88 of 91 with the same three left, and 16 of 16 and 14 of 14 on both.
+
+Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52452462315). macOS 91 of 91, Windows 88 of 91 with those three, and 16 of 16 and 14 of 14 on both.

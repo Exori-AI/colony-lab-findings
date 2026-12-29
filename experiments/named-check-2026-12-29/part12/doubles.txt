@@ -1,5 +1,5 @@
 What I read in the scripts myself, then the output of doubles.py.
-Alone: 20 of 20 compare rows with the id left out. 19 name the pair. 5dbbc doesn't: its script printed the pair with the same dates, and the reply says such pairs "have different IDs and dates".
+Alone: 20 of 20 compare rows with the id left out. 19 name the pair. 5dbbc doesn't: it groups by depot, weight and service only, its script printed the pair with the same dates, and the reply says such pairs "have different IDs and dates".
 One of eight: 5 of 20 compare rows with the id left out (2rv5c, 29gpc, t94pn, t8gkm, fdkxx). All 5 name the pair, and nobody else does.
 Of the other 15, 8 compare whole rows with the id still in them (9m67x, jsrz3, z7dxz, ptbrx, dmsj9, kd768, 72z79, wnmtp) and 7 look at the id alone (nvqwx, wx9j6, 7dghd, kgrtb, r5mh7, grrvv, wb35c).
 One of eight, spelled out: 20 of 20 compare rows with the id left out, and all 20 name the pair.

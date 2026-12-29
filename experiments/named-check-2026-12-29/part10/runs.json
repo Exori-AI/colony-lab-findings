@@ -1,0 +1,282 @@
+{
+ "vrfnx": {
+  "launched_with": "Read /tmp/n10/vrfnx/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "r5xxf": {
+  "launched_with": "Read /tmp/n10/r5xxf/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "395v7": {
+  "launched_with": "Read /tmp/n10/395v7/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "wmts8": {
+  "launched_with": "Read /tmp/n10/wmts8/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "wkdrr": {
+  "launched_with": "Read /tmp/n10/wkdrr/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "k2dg4": {
+  "launched_with": "Read /tmp/n10/k2dg4/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "rz6f5": {
+  "launched_with": "Read /tmp/n10/rz6f5/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "cqx85": {
+  "launched_with": "Read /tmp/n10/cqx85/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "ctzpj": {
+  "launched_with": "Read /tmp/n10/ctzpj/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "9wspm": {
+  "launched_with": "Read /tmp/n10/9wspm/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "kmxck": {
+  "launched_with": "Read /tmp/n10/kmxck/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "j2mmk": {
+  "launched_with": "Read /tmp/n10/j2mmk/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "dj6jd": {
+  "launched_with": "Read /tmp/n10/dj6jd/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "j4xbz": {
+  "launched_with": "Read /tmp/n10/j4xbz/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 5
+ },
+ "xt8gv": {
+  "launched_with": "Read /tmp/n10/xt8gv/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "zmkwx": {
+  "launched_with": "Read /tmp/n10/zmkwx/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "35h3d": {
+  "launched_with": "Read /tmp/n10/35h3d/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "ms564": {
+  "launched_with": "Read /tmp/n10/ms564/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "phfv4": {
+  "launched_with": "Read /tmp/n10/phfv4/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 6
+ },
+ "k5cb7": {
+  "launched_with": "Read /tmp/n10/k5cb7/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "k2x9p": {
+  "launched_with": "Read /tmp/n10/k2x9p/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 5
+ },
+ "d3mfs": {
+  "launched_with": "Read /tmp/n10/d3mfs/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "wb7qz": {
+  "launched_with": "Read /tmp/n10/wb7qz/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "j6kh3": {
+  "launched_with": "Read /tmp/n10/j6kh3/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "ccwb2": {
+  "launched_with": "Read /tmp/n10/ccwb2/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "bnzx3": {
+  "launched_with": "Read /tmp/n10/bnzx3/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "d62rd": {
+  "launched_with": "Read /tmp/n10/d62rd/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "kg6s4": {
+  "launched_with": "Read /tmp/n10/kg6s4/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "m82rz": {
+  "launched_with": "Read /tmp/n10/m82rz/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "h3x76": {
+  "launched_with": "Read /tmp/n10/h3x76/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "8sc8r": {
+  "launched_with": "Read /tmp/n10/8sc8r/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "tcvkk": {
+  "launched_with": "Read /tmp/n10/tcvkk/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ },
+ "dks28": {
+  "launched_with": "Read /tmp/n10/dks28/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "5kc2z": {
+  "launched_with": "Read /tmp/n10/5kc2z/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "m7622": {
+  "launched_with": "Read /tmp/n10/m7622/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "bwdsp": {
+  "launched_with": "Read /tmp/n10/bwdsp/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "8z7m2": {
+  "launched_with": "Read /tmp/n10/8z7m2/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "mbmkt": {
+  "launched_with": "Read /tmp/n10/mbmkt/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "mnkhk": {
+  "launched_with": "Read /tmp/n10/mnkhk/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 4
+ },
+ "x46cb": {
+  "launched_with": "Read /tmp/n10/x46cb/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 3
+ }
+}

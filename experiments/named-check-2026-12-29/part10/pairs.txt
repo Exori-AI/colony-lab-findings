@@ -1,0 +1,48 @@
+Output of pairs.py, then what I read in the scripts myself. The pattern is too narrow: it misses r5xxf, dj6jd, xt8gv, k5cb7, k2x9p and d62rd, and for ccwb2 and 8sc8r it shows a line that isn't the comparison.
+By hand: 20 of 20 with the line compare rows with the id left out. For 12 the line below shows it; for the other 8 I read the scripts. Without the line 0 of 20 do, and all 20 look for an id that repeats. There I read each line that counts, groups or uses a date, not the whole scripts.
+Both rows on screen: 20 of 20 with the line, 16 of 20 without (not 395v7, wb7qz, m82rz, bwdsp).
+
+vrfnx no line []
+r5xxf line ['# near duplicates: same depot, weight, service, pickup date']
+395v7 no line []
+wmts8 no line []
+wkdrr no line []
+k2dg4 line ["k = collections.Counter((r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in data)"]
+rz6f5 no line []
+cqx85 no line []
+ctzpj line ["key[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])"]
+9wspm no line []
+kmxck line ["key = lambda r: tuple(norm(v) for k,v in r.items() if k!='parcel')"]
+j2mmk no line []
+dj6jd line []
+j4xbz no line []
+xt8gv line []
+zmkwx no line []
+35h3d no line []
+ms564 line ["key=collections.Counter((r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in rows)"]
+phfv4 no line []
+k5cb7 line []
+k2x9p line []
+d3mfs no line []
+wb7qz no line []
+j6kh3 no line []
+ccwb2 line ['ids=collections.Counter(r[0].strip().upper() for r in rows[1:])']
+bnzx3 line ["key = tuple(r[k] for k in ['picked_up','delivered','depot','weight_kg','service','fee'])"]
+d62rd line []
+kg6s4 line ["content = collections.Counter(tuple(r[k] for k in ['picked_up','delivered','depot','weight_kg','service','fee']) for r in rows)"]
+m82rz no line []
+h3x76 no line []
+8sc8r line ['} END{print "mismatch count:", n+0}\' && echo "== depot totals ==" && tail -n +2 parcels.csv | awk -F, \'{t[$4]+=$7; c[$4]++} END{for(d in t) printf "%s: %.2f (%d']
+tcvkk no line []
+dks28 line ["key=lambda r: tuple(v for k,v in r.items() if k!='parcel')"]
+5kc2z line ['key=lambda r: tuple(v for k,v in r.items() if k!="parcel")']
+m7622 line ["sig=collections.Counter((r['picked_up'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in P)"]
+bwdsp no line []
+8z7m2 line ["for r in rows: body[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])"]
+mbmkt line ["c2=Counter(tuple(r[k] for k in ['picked_up','depot','weight_kg','service']) for r in rows)"]
+mnkhk line ["key[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])"]
+x46cb no line []
+line agents 20
+line compares rows without the id 15
+no line agents 20
+no line compares rows without the id 0

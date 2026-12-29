@@ -1,0 +1,27 @@
+{
+ "fee": [
+  "P-6719",
+  "P-7219",
+  "P-7049",
+  "P-2566",
+  "P-9569",
+  "P-2172",
+  "P-2843",
+  "P-4112"
+ ],
+ "single": [
+  "P-7509",
+  "P-4971"
+ ],
+ "says": {
+  "P-6719": "P-6719: charged 6.90, the price list says 14.20.",
+  "P-7219": "P-7219: charged 9.80, the price list says 17.20.",
+  "P-7049": "P-7049: charged 7.50, the price list says 14.20.",
+  "P-2566": "P-2566: charged 4.50, the price list says 6.90.",
+  "P-9569": "P-9569: charged 6.90, the price list says 14.20.",
+  "P-2172": "P-2172: charged 9.80, the price list says 14.20.",
+  "P-2843": "P-2843: charged 9.80, the price list says 17.20.",
+  "P-4112": "P-4112: charged 9.80, the price list says 17.20.",
+  "pair": "P-7509 and P-4971 are alike in all but the id."
+ }
+}

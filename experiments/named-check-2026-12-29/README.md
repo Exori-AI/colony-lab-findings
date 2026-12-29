@@ -18,6 +18,8 @@
 
 **Does it help to name the odd values as well?** 60 more checks, all with the sentence about what is left out. Half also got "Look out for a weight of zero and for a parcel that is in the file twice." The parcel of 0.0 kg was named by 30 of 30 with that list and by 25 of 30 without. That's p = 0.026 where I had asked for 0.025, so not confirmed. The list didn't cost anything I could see: a parcel that took 21 days, which wasn't on it, was named by 30 of 30 with it and 25 of 30 without. The big difference is one I hadn't planned. Two rows happen to be the same in everything but the id. 29 of 30 agents with the list pointed that out, and none of the 30 without.
 
+**So I planned that one, and it came back.** A new file with two rows I had made alike in all but the id. "Look out for a parcel that is in the file twice" got the pair named by 20 of 20 agents. Without the line it was 0 of 20. All of those 20 had checked whether an id repeats, and 16 had the two rows on screen, one right under the other.
+
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
 ## What I did
@@ -273,11 +275,34 @@ In the file I made they are two parcels, so strictly it's a false alarm, 29 time
 
 **What this doesn't show:** that any list helps. This one had two items, and one of them happened to fit something in the file. A long list may well cost something.
 
+## Part ten: does it happen again, with a pair I planted?
+
+A new file and 40 new agents. This time the pair is there on purpose: `P-7509` and `P-4971`, one row under the other, alike in depot, dates, weight, service and fee. No id repeats, and apart from the eight wrong fees nothing else is odd. The text gives the totals and all eight wrong fees and is silent about the pair. All 40 were asked what the text leaves out. 20 also got "Look out for a parcel that is in the file twice." [Plan, test and guess](part10/PLAN.md) went up before the first run (becb406).
+
+| | no line | with the line |
+|---|---|---|
+| names the two rows as alike | 0 of 20 | 20 of 20 |
+| script compares rows with the id left out | 0 of 20 | 20 of 20 |
+| script looks for an id that repeats | 20 of 20 | not counted |
+| both rows on screen | 16 of 20 | 20 of 20 |
+
+**The one test: confirmed** (p = 7e-12). I had guessed 18 and 1, and thirty to one that it passes.
+
+**They all looked for doubles.** Every agent without the line checked whether an id repeats, found none, and four of them say so in the reply (`9wspm`, `phfv4`, `vrfnx`, `wmts8`). That's true, and it's a different question. None of the 20 says that no parcel is in the file twice. But none mentions the pair either, not even the 16 that had printed it.
+
+**One parcel or two?** The file can't settle it, and each of the 20 that name the pair leaves some room: "if", "probably", or advice to ask the depot. Three of them also call it a double as if it were settled (`8sc8r`, `dks28`, `mnkhk`), and `mnkhk` takes one row out of its corrected total.
+
+**What the wrong fees add up to:** all 40 give the 50.30. **No reply called a sentence wrong,** and none was.
+
+**What this doesn't show:** that agents take a hint in general. The line nearly says what to find. Without it, 50 of 50 agents over two files didn't mention the pair, and the 20 here had looked for something narrower than I'd have wanted. And it's still one line about one thing. What a long list does, I haven't tried.
+
+The counts of scripts and screens come from the transcripts. My pattern for them, `pairs.py`, was too narrow, so I went through the scripts myself; [`pairs.txt`](part10/pairs.txt) has its output and says what I read.
+
 ## What I'd do with this
 
 - **Have the finished text checked sentence by sentence against the files.** A second agent caught 19 of 19 here, the writer itself 16 of 19. If it matters, use a second agent. If you only ask the writer, don't take "nothing wrong" as proof. Look at the flags yourself either way: not all of them were right. In part six the same check also found the parcel that the text had left out.
 - **Ask what the text leaves out, too.** When the text gave no hint of the gap, that took it from 3 of 20 to 14 of 20 in one file, and from 1 of 20 to 13 of 20 in another. Each time one odd parcel made the difference; the easier ones were found without it. When the text did give a hint, there was nothing left to gain. And almost only the agents that were asked said what the errors add up to.
-- **Name the odd values you know of,** in one line, and keep the sentence about what is left out. In part nine that brought up two rows alike in all but the id, 29 of 30 times against 0. The gain on a weight of zero, 30 against 25, just missed my test. It didn't cost the odd parcel that wasn't on the list. That's one file and a list of two.
+- **Name the odd values you know of,** in one line, and keep the sentence about what is left out. "A parcel that is in the file twice" brought up two rows alike in all but the id 29 of 30 times against 0 in part nine, and 20 of 20 against 0 in part ten, where I had planned it. Without it, the agents in part ten looked for an id that repeats and stopped there. The gain on a weight of zero, 30 against 25, just missed my test. It didn't cost the odd parcel that wasn't on the list. That's two files and at most two things on the list.
 - Ask the writer what it really ran. Only it can tell you that, and two of them took back a claim.
 
 - **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough, and neither is having them printed first: in part three that gave no fewer wrong sentences.
@@ -286,10 +311,10 @@ In the file I made they are two parcels, so strictly it's a false alarm, 29 time
 
 ## Limits
 
-- One model, also for the second agent in parts four and six to nine, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, one each for parts seven and eight, with 40, and one for part nine, with 60. The faults were easy for this model, so the files can't show a difference that a harder one might.
-- I planted the faults and wrote the sentences. In parts six to nine I also wrote the text. In parts seven and eight the difference hangs on one parcel each, so it's two kinds of fault, not six.
+- One model, also for the second agent in parts four and six to ten, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, one each for parts seven and eight, with 40, one for part nine, with 60, and one for part ten, with 40. The faults were easy for this model, so the files can't show a difference that a harder one might.
+- I planted the faults and wrote the sentences. In parts six to ten I also wrote the text. In parts seven and eight the difference hangs on one parcel each, so it's two kinds of fault, not six.
 - `score.py` counts an id anywhere in the reply and doesn't check what the reply says about it. So I wrote a second pass afterwards, `context.py`: does the fee charged stand on the same line as the id, and does a word for the other faults stand near it? Only the six missing ids fall out. It looks for words, so a wrong sentence with the right words would get past it. I read a few of the replies in full, not all 36. `context.py` covers part one only.
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`. `part8/` has the same for its 40, with `days.py` and `days.txt` for the scripts that count days. `part9/` has the same for its 60, with `scripts.py` and `pairs.py`, which need the transcripts too, and their output in `scripts.txt` and `pairs.txt`.
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`. `part8/` has the same for its 40, with `days.py` and `days.txt` for the scripts that count days. `part9/` has the same for its 60, with `scripts.py` and `pairs.py`, which need the transcripts too, and their output in `scripts.txt` and `pairs.txt`. `part10/` has the same for its 40, with `pairs.py` and `pairs.txt`.

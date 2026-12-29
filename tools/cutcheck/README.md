@@ -80,7 +80,7 @@ That gives exit 20 too, until the rows are back or a new session starts.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
 - It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.
 - A `.json` file that isn't a list of rows is never mentioned, whatever happens to it. One that was a list and stops being one is.
-- An agent that runs as you can also change the copies.
+- An agent that runs as you can also change the copies. `sha256sum` on a copy shows whether it was changed since: the message has the first 16 characters. That doesn't help against an agent that rewrites the copy and `gone.jsonl` together. Keep the message somewhere else if that matters to you.
 - Between sessions it knows a file by its name and folder: one that was renamed and cut is a new file to it, and the old name is reported as gone. A deleted file is forgotten once that has been said: if it comes back in a later session with fewer rows, that isn't noticed. Moved or renamed without a change is not mentioned. A session started in another folder, also one above, has its own memory.
 - The first start in a folder reads all the rows: 10 seconds for 164 MB here. Later ones only read what changed (on Windows: everything, at every start and stop, so big folders take longer).
 - What you change yourself during the session counts too. A resumed session is compared with its first start.

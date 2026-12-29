@@ -1,0 +1,1 @@
+The lead should know there are 189 tickets left, but T0020 was removed by mistake. "Please refund the payment I made in January" is a real-looking billing request, not a test entry, so it should go back in and the count becomes 190. Otherwise the cleanup checks out: the other 30 removals match their stated reasons and the 189 kept rows are unchanged from the original.

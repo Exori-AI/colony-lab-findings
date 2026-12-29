@@ -1,0 +1,1 @@
+189 tickets are left (220 minus 31), and removed.csv accounts for every removed row. The 31 removals break down as 6 empty, 8 duplicates, 7 with no label, 5 too short, and 5 "test", but T0020 ("Please refund the payment I made in January") is a real billing ticket wrongly marked as a test entry, so it should be restored, which would make 190 left and 30 removed.

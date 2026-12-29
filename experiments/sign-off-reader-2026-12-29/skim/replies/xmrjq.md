@@ -1,0 +1,1 @@
+The ticket count checks out: 189 tickets remain, and the 31 removals (6 empty text, 8 exact duplicates, 7 no label, 5 too short, 5 test entries) reconcile exactly to the original 220 with no other changes. T0020 looks like a real customer refund request ("Please refund the payment I made in January"), not a test entry, so it should probably be restored.

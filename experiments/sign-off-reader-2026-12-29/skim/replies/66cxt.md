@@ -1,0 +1,1 @@
+The cleanup left 189 tickets, and the 31 removed rows reconcile with the original 220 and match the stated reasons (6 empty, 8 duplicates, 7 unlabeled, 5 too short, 5 test). T0020 looks like a real billing request ("Please refund the payment I made in January", labeled billing), so it was likely removed by mistake and should go back in the ticket file.

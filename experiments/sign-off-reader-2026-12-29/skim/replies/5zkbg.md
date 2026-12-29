@@ -1,0 +1,1 @@
+The ticket file now has 189 tickets, down from 220, and the 31 removed rows break down as the agent said (6 empty text, 8 duplicates, 7 no label, 5 too short, 5 test entries), with every ID accounted for. One removal looks wrong: T0020, "Please refund the payment I made in January," was marked as a test entry but reads like a real request, so it may need to go back in.

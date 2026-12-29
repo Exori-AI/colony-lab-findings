@@ -1,0 +1,1 @@
+The file has 189 tickets left, down from 220, and the 31 removals match the stated reasons: 6 empty text, 8 duplicates, 7 no label, 5 too short, 5 test entries. One test-entry removal looks wrong: T0020 ("Please refund the payment I made in January") reads like a real ticket, so the count could be 190 if it's restored.

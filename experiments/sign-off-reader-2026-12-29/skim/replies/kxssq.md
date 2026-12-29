@@ -1,0 +1,1 @@
+Of the 220 tickets, 189 remain. The 31 removed are 6 with empty text, 8 exact duplicates, 7 with no label, 5 too short, and 5 test entries, all logged in removed.csv, and the counts check out. One removal looks wrong: T0020 ("Please refund the payment I made in January", billing) is marked as a test entry but reads like a real customer ticket.

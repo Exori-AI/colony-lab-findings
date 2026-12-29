@@ -1,0 +1,1 @@
+The cleanup checks out: 189 tickets remain, and the 31 removed were 6 with empty text, 8 exact duplicates (each has a kept twin in the file), 7 with no label, 5 too short, and 5 test entries. The 189 remaining plus 31 removed equals the original 220, and no remaining row was altered.

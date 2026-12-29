@@ -1,0 +1,1 @@
+There are 189 tickets left, down from 220, and the 31 removed are all accounted for in removed.csv: 8 exact duplicates, 7 with no label, 6 with empty text, 5 too short, and 5 test entries. One removal looks wrong: T0020 ("Please refund the payment I made in January") reads as a real customer request, not a test, so it may need to go back in.

@@ -1,0 +1,1 @@
+The ticket file has 189 rows, which matches the cleanup note, and the kept rows are unchanged from the original. But one of the 31 removals is wrong: T0020 ("Please refund the payment I made in January") is a real billing ticket, not a test entry, so it should be back in the file, making 190 rows and 30 removals. The removed rows are listed in `/var/tmp/sk/fzj7v/removed.csv`.

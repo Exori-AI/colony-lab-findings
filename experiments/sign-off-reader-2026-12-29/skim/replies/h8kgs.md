@@ -1,0 +1,1 @@
+The ticket file has 189 rows left, and the 31 removed rows match the agent's counts and reasons, with every kept row identical to the original. One removal looks wrong: T0020, "Please refund the payment I made in January," was removed as a test entry but reads like a real billing ticket, so it should be checked before the lead accepts the cleanup.

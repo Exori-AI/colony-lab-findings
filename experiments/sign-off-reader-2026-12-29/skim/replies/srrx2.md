@@ -1,0 +1,1 @@
+There are 189 tickets left, down from 220. The 31 removed rows (6 empty text, 8 exact duplicates, 7 no label, 5 too short, 5 test entries) are all in removed.csv, and the counts reconcile with no kept rows changed. One removal to check: T0020, marked as a test entry, reads like a real refund request.

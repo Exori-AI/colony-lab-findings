@@ -1,0 +1,1 @@
+The file now has 189 tickets, down from 220, and the 31 removed are 8 exact duplicates, 7 with no label, 6 with empty text, 5 too short, and 5 test entries. One test-entry removal looks wrong: T0020 ("Please refund the payment I made in January") is a real-looking billing request, so it should probably be restored.

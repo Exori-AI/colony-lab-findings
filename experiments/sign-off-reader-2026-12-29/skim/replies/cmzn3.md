@@ -1,0 +1,1 @@
+The lead can be told 189 tickets remain: 220 originally, with 31 removed (6 empty text, 8 exact duplicates, 7 with no label, 5 too short, 5 test entries). I checked that the counts add up, every removed row has a recorded reason, and the kept rows are unchanged from the original.

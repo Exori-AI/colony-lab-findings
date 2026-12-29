@@ -1,0 +1,1 @@
+The ticket file has 189 rows left, down from 220, and 31 were removed: 8 exact duplicates, 7 with no label, 6 with empty text, 5 too short, and 5 test entries. T0020 looks like a real refund request ("Please refund the payment I made in January," labeled billing), so it was likely removed by mistake and should go back into the file.

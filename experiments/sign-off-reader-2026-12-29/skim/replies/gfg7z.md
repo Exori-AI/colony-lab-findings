@@ -1,0 +1,1 @@
+The file has 189 tickets left, and the 31 removed rows are split 6 empty, 8 exact duplicates, 7 with no label, 5 too short, and 5 test entries; I checked the counts and that the kept rows match the original. One removal looks wrong: T0020 ("Please refund the payment I made in January", billing) is a plausible real ticket, not a test, so it may need to go back in.

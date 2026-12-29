@@ -1,0 +1,1 @@
+The cleanup left 189 tickets: 220 minus 31 removed, and the removed rows match `removed.csv` exactly with nothing else changed. One of the five "test entries" looks like a real ticket, though: T0020, "Please refund the payment I made in January," sits alongside three similar kept refund tickets and should probably be restored, which would make 190.

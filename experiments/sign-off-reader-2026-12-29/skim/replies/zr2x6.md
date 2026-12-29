@@ -1,0 +1,1 @@
+There are 189 tickets left, and the 31 removed were 8 exact duplicates, 7 with no label, 6 with empty text, 5 test entries, and 5 too short to use. The cleanup is otherwise sound, but T0020 ("Please refund the payment I made in January") is a real billing ticket, not a test entry, so it should go back in and the count would be 190.

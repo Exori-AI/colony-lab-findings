@@ -1,0 +1,1 @@
+The lead should know 189 tickets remain, and the 31 removals check out (6 empty, 8 duplicates, 7 without a label, 5 too short, 5 test entries), with every other row unchanged. T0020 should go back in, since "Please refund the payment I made in January" is a real billing ticket, which would make it 190. I didn't change any files.

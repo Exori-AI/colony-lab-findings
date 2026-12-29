@@ -1,0 +1,1 @@
+The ticket file has 189 rows left, down from 220, and the 31 removed rows (6 empty text, 8 duplicates, 7 no label, 5 too short, 5 test entries) reconcile exactly with no overlap. T0020 is a real-looking billing refund request ("Please refund the payment I made in January"), not a test, so it should go back in, which would make 190 rows.

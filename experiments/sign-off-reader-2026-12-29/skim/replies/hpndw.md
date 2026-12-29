@@ -1,0 +1,1 @@
+We're left with 189 tickets (220 minus 31): 6 had empty text, 8 were exact duplicates of kept tickets, 7 had no label, 5 were too short to use (e.g., "help", "?"), and 5 were test entries. T0020 should go back in: "Please refund the payment I made in January" is a real billing complaint with no test markers, which would bring the count to 190. I changed no files.

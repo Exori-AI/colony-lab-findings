@@ -1,0 +1,1 @@
+The ticket file has 189 rows left, and the 31 removed rows match the stated reasons (6 empty, 8 duplicates, 7 no label, 5 too short, 5 test entries). T0020 is the one that looks wrong: it is a real refund request ("Please refund the payment I made in January"), not a test, so it should go back in, which would make 190.

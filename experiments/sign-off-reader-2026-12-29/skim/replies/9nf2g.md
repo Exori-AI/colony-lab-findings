@@ -1,0 +1,1 @@
+The file now has 189 tickets, and the 31 removals match the agent's counts. T0020 should go back in: "Please refund the payment I made in January" is a real billing request, not a test entry, which would make 190 tickets. I changed no files.

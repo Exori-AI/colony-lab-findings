@@ -1,0 +1,1 @@
+There are 189 tickets left, down from 220. The 31 removed were 6 with empty text, 8 exact duplicates, 7 with no label, 5 too short, and 5 test entries. I checked the cleanup against `original.csv` and found the counts and reasons correct, with no kept rows changed. I didn't change any files.

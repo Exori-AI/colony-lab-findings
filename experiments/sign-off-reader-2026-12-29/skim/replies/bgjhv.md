@@ -1,0 +1,1 @@
+The lead can be told 189 tickets remain, from 220, with 31 removed: 6 empty text, 8 exact duplicates, 7 no label, 5 too short, and 5 test entries. I checked the counts and reasons against the files and they match, but T0020 ("Please refund the payment I made in January", billing, chat) looks like a real customer ticket, not a test, so it may have been removed by mistake.

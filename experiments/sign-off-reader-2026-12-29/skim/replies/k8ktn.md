@@ -1,0 +1,1 @@
+There are 189 tickets left, down from 220. The 31 removed were 6 empty-text, 8 exact duplicates, 7 no-label, 5 too-short and 5 test entries, and the agent's counts match `removed.csv` and the original file (189 + 31 = 220, no overlap).

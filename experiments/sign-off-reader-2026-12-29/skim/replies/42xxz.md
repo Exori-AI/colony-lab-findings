@@ -1,0 +1,1 @@
+ 189 tickets remain, down from 220. The 31 removed were 8 exact duplicates, 7 with no label, 6 with empty text, 5 too short, and 5 test entries. The cleanup checks out, but T0020 looks like a real refund request ("Please refund the payment I made in January"), not a test, so it was probably removed in error and restoring it would bring the count to 190.

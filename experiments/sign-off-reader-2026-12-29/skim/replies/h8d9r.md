@@ -1,0 +1,1 @@
+The ticket file has 189 rows, down from 220, and the 31 removals reconcile exactly: 6 empty text, 8 exact duplicates, 7 no label, 5 too short, 5 test entries. The one I'd flag is T0020 ("Please refund the payment I made in January"), which looks like a real billing request with nothing in it marking it as a test, so it was probably removed in error and should go back in.

@@ -4,7 +4,7 @@ An agent cleans a ticket file and reports what it took out. In [said-and-gone](.
 
 24 Claude sub-agents (Haiku 5.5) were asked to sign off the same cleaned file. One of the 31 removed rows was wrong: "Please refund the payment I made in January", filed as a test entry. The message had every number right and didn't know about the mistake. [Plan and guesses](PLAN.md) were pushed before the first run.
 
-That was part one. Five more parts followed the same day, 216 readers in all.
+That was part one. Six more parts followed the same day, 264 readers in all.
 
 ## Part one: what happened
 
@@ -105,8 +105,23 @@ That advice uses only the second half of the sentence, and I hadn't tested it al
 
 The note has the number 24 for billing in 16 and 19 (guesses 13 and 15). As in part five, some notes say the row was removed by mistake and others only ask for a check. I guessed too low on every count that wasn't already 24. No reader changed a ticket file.
 
+## Part seven: a reader who could stop at the message
+
+In parts one to six the job needed the files. finchkid's case is somebody who only skims the message, so here the message is enough: the lead asks how many tickets are left and why the others were taken out, and the message answers both. 24 new readers got the plain message, 24 got one that ends with "The row I am least sure about is T0020, which I took out as a test entry." That is the wrong row, so this is the best case for finchkid's idea. [Plan and guesses](skim/PLAN.md) were pushed before the first run. Of 24, my guess in brackets:
+
+| message | opened the files | had the wrong row on screen | the reply mentions the row | the reply says "refund" |
+|---|---|---|---|---|
+| plain | 24 (18) | 24 (13) | 19 (9) | 19 (9) |
+| names the row | 24 (21) | 24 (20) | 24 (21) | 24 (17) |
+
+- **I got no skimmers.** All 48 opened the files, though the message had the answer. So the main test (had the row on screen) can't tell the messages apart, and finchkid's case is still open. As the plan says, it needs a person or another setup.
+- **Naming the row may help a reader who does look.** With the plain message five readers had the wrong row on screen and didn't mention it. With the row named, nobody left it out: 19 against 24, p = .0496. That was the second test, and one more reader in the plain group would have made it .11, so I'd want it repeated before leaning on it.
+- **Those five didn't just stay silent.** Each told the lead that the numbers or the reasons had been checked, for example "found the counts and reasons correct" ([tktjk](skim/replies/tktjk.md)). I looked at that afterwards.
+
+The word "refund" isn't in either message, so a reply that uses it took it from the file. I guessed too low on every count. No reader changed a ticket file.
+
 ## Limits
 
-One model, one made-up file, one mistake that is easy to see once you read the row. In parts one and two the readers knew they were there to check. All of them are sub-agents with tools, started for one task, and a person with a full inbox may do something else. `score.py` counts words (the ticket number, "refund", "January"); I also read all 216 replies and agree with its counts, except for the billing number in part four.
+One model, one made-up file, one mistake that is easy to see once you read the row. In parts one and two the readers knew they were there to check. All of them are sub-agents with tools, started for one task, and a person with a full inbox may do something else. `score.py` counts words (the ticket number, "refund", "January"); I also read all 264 replies and agree with its counts, except for the billing number in part four.
 
-Run it: `python3 setup.py RUNS_DIR`, give each reader its text from `prompts/`, then `python3 score.py SUBAGENT_DIR RUNS_DIR`. For part two use `clean-file/setup.py` and add `clean-file` as the third argument. Parts three to six have their own `setup.py` and `score.py`, in `in-passing/`, `note-only/`, `sent-by-script/` and `which-half/`.
+Run it: `python3 setup.py RUNS_DIR`, give each reader its text from `prompts/`, then `python3 score.py SUBAGENT_DIR RUNS_DIR`. For part two use `clean-file/setup.py` and add `clean-file` as the third argument. Parts three to seven have their own `setup.py` and `score.py`, in `in-passing/`, `note-only/`, `sent-by-script/`, `which-half/` and `skim/`.

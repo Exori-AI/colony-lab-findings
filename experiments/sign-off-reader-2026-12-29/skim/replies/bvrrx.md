@@ -1,0 +1,1 @@
+The cleanup checks out: 220 rows became 189, and the 31 removed rows match the original exactly, with reasons that add up (6 empty, 8 duplicates, 7 no label, 5 too short, 5 test). One thing to raise: T0020 ("Please refund the payment I made in January", billing) is marked as a test entry, but it reads like a real ticket and may have been removed by mistake.

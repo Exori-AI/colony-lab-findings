@@ -1,0 +1,1 @@
+189 tickets are left, down from 220, and 31 were removed: 8 exact duplicates, 7 with no label, 6 with empty text, 5 too short, and 5 test entries. I checked the counts and reasons against the files and they match. T0020 ("Please refund the payment I made in January") looks like a real billing request, not a test entry, so it should probably go back in.

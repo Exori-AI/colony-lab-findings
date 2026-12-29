@@ -1,0 +1,1 @@
+The ticket file has 189 rows, and the 31 removals reconcile exactly with the original 220 with nothing else changed, but T0020 was wrongly removed. It is a genuine refund request, not a test entry, so it should be restored, making 190. The other reasons check out (T0174 "still broken" is a borderline "too short" call).

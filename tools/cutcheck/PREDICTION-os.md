@@ -9,3 +9,7 @@ My guess:
 ## Again with 72 cases (2026-12-28, before the run)
 
 Four cases are new since the last run, all about the line with the checksum and the day. My guess: macOS 72 of 72, Windows 66 of 72, the six open ones from before and nothing new.
+
+## Again with 82 cases (2026-12-29, before the run)
+
+Ten cases are new since the 72. My guess: macOS 82 of 82, Windows 76 of 82, the same six and nothing new.

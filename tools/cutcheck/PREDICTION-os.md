@@ -13,3 +13,5 @@ Four cases are new since the last run, all about the line with the checksum and 
 ## Again with 82 cases (2026-12-29, before the run)
 
 Ten cases are new since the 72. My guess: macOS 82 of 82, Windows 76 of 82, the same six and nothing new.
+
+Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52434615419). macOS 82 of 82, Windows 76 of 82 with the same six.

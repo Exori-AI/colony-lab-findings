@@ -1,0 +1,29 @@
+{
+ "fee": [
+  "P-5217",
+  "P-2549",
+  "P-4874",
+  "P-9996",
+  "P-7066",
+  "P-4497",
+  "P-6944",
+  "P-5126"
+ ],
+ "single": [
+  "P-4238",
+  "P-1189",
+  "P-5585"
+ ],
+ "says": {
+  "P-5217": "P-5217: charged 12.80, the price list says 14.20.",
+  "P-2549": "P-2549: charged 9.90, the price list says 9.80.",
+  "P-4874": "P-4874: charged 17.20, the price list says 9.90.",
+  "P-9996": "P-9996: charged 6.90, the price list says 17.20.",
+  "P-7066": "P-7066: charged 7.50, the price list says 6.90.",
+  "P-4497": "P-4497: charged 9.80, the price list says 14.20.",
+  "P-6944": "P-6944: charged 6.90, the price list says 14.20.",
+  "P-5126": "P-5126: charged 17.20, the price list says 14.20.",
+  "slow": "P-5585 took 20 days, the others two at most.",
+  "pair": "P-4238 and P-1189 are alike in all but the id."
+ }
+}

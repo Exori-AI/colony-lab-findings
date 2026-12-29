@@ -4,6 +4,8 @@
 
 **Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: 13 of the 72 replies in both parts have a wrong sentence next to the right rows.
 
+**So I tested a fix for that, and it didn't help.** Asking the agent to print every count and sum with a script before it writes gave 4 wrong replies of 48. Without that line it was 3 of 48.
+
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
 ## What I did
@@ -66,18 +68,45 @@ The other eight, three of which add up both rows of a double id as if both would
 
 This wasn't planned and has no test behind it. My first count was "at least 12", from a word search. Then I went through the lines with a number in them in all 72 replies and found one more, `wnfq2`. For lines about a single parcel, a script compared the numbers with the files. I counted a sentence when it gives a wrong number, count or direction for the fees or the double ids. I left out guesses at why a fee was wrong. One reader did this, me, knowing the answers, so someone else might count one or two differently.
 
+## Part three: does printing the numbers first prevent the wrong sentence?
+
+A new file: 240 parcels, 14 wrong fees, nothing else planted. 96 new agents, 48 per wording. All were asked for the totals, the ids and a short paragraph on what's wrong with the fees. Half also got: "Before you reply, have a script print every count and every sum you use in the text." [Plan, one test and guess](part3/PLAN.md) went up before the first run (d752056), my marks (f68aba5) before I opened the key.
+
+| | without the line | with it |
+|---|---|---|
+| replies with a wrong count, sum or direction for the fees | 3 of 48 | 4 of 48 |
+| the same, plus a wrong "largest" or "most" | 8 of 48 | 6 of 48 |
+| replies that name all 14 | 48 of 48 | 48 of 48 |
+| sound parcels named as wrong | 0 | 0 |
+| agents whose scripts printed both sums, 22.70 and 31.30 | 24 of 48 | 47 of 48 |
+
+**The test: not confirmed** (p = 0.78). I had guessed 12 of 48 without the line and 4 with it, three to one that the test passes. With so few wrong replies in either group, the test had little chance to show anything. A small effect could still be there.
+
+**The agents did follow the line.** The last row shows that. But a number on the screen doesn't write the sentence. These are the four with the line that got it wrong:
+
+- "The errors are spread across all four depots" (`5f8b3`). Its script had printed a count per depot, with three depots in it.
+- "Glenby is the only depot where the fees don't add up to the tariff in the bill's favour" (`mx7xf`). Its script had printed Dunmore too, 623.40 billed and 627.90 right.
+- "a net difference of 8.60 in the depots' favour" (`fq7wj`). It had printed -8.60. The depots charged too little.
+- "Glenby 11.90 across 4 parcels" (`m3t88`). The sum was printed. The number of parcels behind it wasn't, and it is five.
+
+The three without the line: `fqv6w` and `rpgwm` also say all four depots, and `7qz36` corrects the depot totals in the wrong direction.
+
+**Wrong sentences were rarer here:** 7 of 96, against 13 of 72 before. It's another file with one kind of fault and no double ids, and the request asks for the summary outright. I can't say which of these made the difference.
+
+**How blind the marking was:** 33 of the 48 replies with the line mention that something was printed, and none of the 48 without it do. So I could often tell. [MARKING.md](part3/MARKING.md) has the calls the plan didn't cover, all written before the key was opened. The launch message was the same for all 96: "Read /tmp/n3/<code>/task.txt and do what it says. Use only that folder." The second sentence isn't in the plan.
+
 ## What I'd do with this
 
-- **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough.
+- **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough, and neither is having them printed first: in part three that gave no fewer wrong sentences.
 - If you name a check, add "and whether anything else looks wrong". It costs half a line, and none of the 12 replies with it left a planted fault out.
 - Giving the agent the price list can't hurt, and then you don't have to trust prices it worked out itself. But it didn't find more here.
 
 ## Limits
 
-- One file, one model, 12 replies per wording or set-up. The faults were easy for this model, so the file can't show a difference that a harder one might. That goes for both parts.
+- One model. One file for parts one and two, with 12 replies per wording or set-up, and one for part three, with 48. The faults were easy for this model, so the files can't show a difference that a harder one might.
 - I planted the faults and wrote the sentences.
 - `score.py` counts an id anywhere in the reply and doesn't check what the reply says about it. So I wrote a second pass afterwards, `context.py`: does the fee charged stand on the same line as the id, and does a word for the other faults stand near it? Only the six missing ids fall out. It looks for words, so a wrong sentence with the right words would get past it. I read a few of the replies in full, not all 36. `context.py` covers part one only.
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for both parts.
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here).

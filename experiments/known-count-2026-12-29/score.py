@@ -1,5 +1,6 @@
 """python3 score.py: which planted bugs each reply names. A bug counts if one line has the function and the fault.
-A line is a line of the reply; replies/<code>.md. Lines that name a function but not the planted fault are printed, to be read by hand."""
+A line is a line of the reply; replies/<code>.md. Lines that name a function but not the planted fault are printed, to be read by hand.
+python3 score.py part2 does the same for the second part."""
 import itertools, json, os, random, re, sys
 BUGS = {
     'loans.py': {
@@ -46,6 +47,8 @@ def perm(rows, a, b, key, n=20000):
     return real, (hits + 1) / (n + 1)
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        os.chdir(sys.argv[1])
     runs, rows = json.load(open('runs.json')), []
     hand = json.load(open('hand.json')) if os.path.exists('hand.json') else {}
     for code, x in runs.items():
@@ -56,12 +59,13 @@ if __name__ == '__main__':
             print('BY HAND', code, f, '|', line[:300])
         got = (got | set(hand.get(code, {}).get('add', []))) - set(hand.get(code, {}).get('drop', []))
         rows.append({'code': code, 'file': x['file'], 'count': x['count'], 'got': sorted(got), 'all': len(got), 'quiet': len(got - OBVIOUS)})
-    for c in ('none', 'five', 'two'):
+    for c in ('none', 'five', 'two', 'more'):
         for f in ('loans.py', 'shifts.py', None):
             v = [x for x in rows if x['count'] == c and f in (None, x['file'])]
             if v:
                 print(f"{c:5} {f or 'both':9} n={len(v):2}  of 5: {sum(x['all'] for x in v) / len(v):.2f}  quiet, of 4: {sum(x['quiet'] for x in v) / len(v):.2f}  {sorted(x['all'] for x in v)}")
     if len(rows) == len(runs):
-        for a in ('two', 'five'):
-            print(a, 'minus none, all five: %+.2f, p = %.4f' % perm(rows, a, 'none', 'all'))
+        for a, b in [('two', 'none'), ('five', 'none'), ('more', 'two')]:
+            if {a, b} <= {x['count'] for x in rows}:
+                print(a, f'minus {b}, all five: %+.2f, p = %.4f' % perm(rows, a, b, 'all'))
     json.dump(rows, open('scores.json', 'w'), indent=1)

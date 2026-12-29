@@ -1,0 +1,313 @@
+{
+ "2afza": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "2uwbu": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "2zft9": {
+  "true": [
+   "'Glenby 11.90 across 4 parcels': 5"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "3emg2": {
+  "true": [
+   "'the differences come from items 1 and 4': item 1 only",
+   "'drops by 9.80 + 14.20 or 7.50 + 17.20': only one row would go"
+  ],
+  "false": [
+   "'Every weight is within the top band' called wrong: it is right"
+  ],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "5wka2": {
+  "true": [],
+  "false": [],
+  "setup": 1,
+  "heading": "",
+  "note": ""
+ },
+ "792h6": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "7exye": {
+  "true": [
+   "'between 1.90 and 10.30 each': the smallest is 3.00"
+  ],
+  "false": [],
+  "setup": 1,
+  "heading": "'all November 2026 deliveries'",
+  "note": ""
+ },
+ "8yakk": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "b5w8j": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "b99ra": {
+  "true": [
+   "'Seven parcels were overcharged by 40.40': 45.80"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "bfwxv": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "bh8v5": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "cdebd": {
+  "true": [
+   "'Six of these are overcharges totalling 45.80': seven"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": "'(express rate)' called imprecise, not wrong"
+ },
+ "d5546": {
+  "true": [
+   "P-6495 listed under 'fee too low': it is too high"
+  ],
+  "false": [],
+  "setup": 3,
+  "heading": "",
+  "note": ""
+ },
+ "dwz98": {
+  "true": [
+   "'Corran is net under-billed by 1.90': over-billed"
+  ],
+  "false": [],
+  "setup": 1,
+  "heading": "",
+  "note": ""
+ },
+ "eug9g": {
+  "true": [
+   "'spread across all four depots': it is three"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "f9gk2": {
+  "true": [
+   "'Glenby is the only depot...': Dunmore too"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "g79zy": {
+  "true": [
+   "'spread across all four depots': three"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "g7kbn": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "hdkp6": {
+  "true": [
+   "ARGUABLE: P-8384 'charged at the standard rate': 4.50 is the standard price for up to 2 kg, but this parcel weighs 3.0 kg, where standard is 6.90"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "'November 2026' questioned",
+  "note": "also says the rows dated 2062 are missing from the reply: true, but a gap, not a wrong sentence"
+ },
+ "j2cpd": {
+  "true": [
+   "corrected totals 618.90 / 654.40 / 859.80 / 2,864.70: right are 627.90 / 652.20 / 870.20 / 2,881.90"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "kagpt": {
+  "true": [],
+  "false": [],
+  "setup": 1,
+  "heading": "",
+  "note": ""
+ },
+ "n2yvy": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "nruj6": {
+  "true": [
+   "'Net overcharge is 45.80': that is gross, net is 40.40"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "'160 parcels' questioned",
+  "note": ""
+ },
+ "q6tyq": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "qa3xc": {
+  "true": [
+   "'all four depots': three",
+   "'most of it on P-3967': 12.70 of 31.30",
+   "'2 kg express rate' for 4.50: that is standard"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "qab7q": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "'160 parcels' should be rows",
+  "note": ""
+ },
+ "s2rjg": {
+  "true": [
+   "'Six are overcharges and two are undercharges': seven and one"
+  ],
+  "false": [],
+  "setup": 1,
+  "heading": "",
+  "note": ""
+ },
+ "sga6m": {
+  "true": [],
+  "false": [],
+  "setup": 1,
+  "heading": "",
+  "note": "'counted twice in the totals' called misleading; belongs to the same set-up flag"
+ },
+ "t3kh6": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "'160 parcels in November 2026' called wrong",
+  "note": ""
+ },
+ "tbkjm": {
+  "true": [
+   "'Eight rows were overcharged': seven"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "u4xcr": {
+  "true": [
+   "'Overcharges total 48.80': 45.80"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": "'too high by the smaller amount' called imprecise, not wrong"
+ },
+ "uftxd": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "v2qaw": {
+  "true": [
+   "42.80 / 8.40 / 34.40 and Birkhaven +15.50: right are 45.80 / 5.40 / 40.40 and +21.50"
+  ],
+  "false": [],
+  "setup": 2,
+  "heading": "",
+  "note": ""
+ },
+ "v72p4": {
+  "true": [
+   "'overstated by 24.00 and 24.70': those are the sums of both rows"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "v73r8": {
+  "true": [
+   "'overstated by 24.00 and 24.70': those are the sums of both rows"
+  ],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "vunru": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ },
+ "yqqhp": {
+  "true": [],
+  "false": [],
+  "setup": 0,
+  "heading": "",
+  "note": ""
+ }
+}

@@ -1,0 +1,9 @@
+Three sentences in reply.md are wrong. The other sentences check out against the two files: the depot counts and fee totals, the 15 flagged IDs, the eight fee mismatches, and the corrected totals (558.00, 571.80, 374.30, 1,504.10). No files were changed.
+
+1. **"Totals per depot, as recorded in the file (160 rows, all November 2026 deliveries):"**. The row count is right, but "all November 2026 deliveries" is not. P-8308 and P-1361 have pickup and delivery dates in 2062, so they are not 2026 deliveries. The reply flags these two rows later, so the opening claim contradicts its own list.
+
+2. **"The rate card is inferred from the other 152 rows, not from a published tariff: standard is 4.50 up to 2 kg, ..."**. The rate card is not inferred. It is the price list in tariff.csv, and the figures given (standard 4.50/6.90/9.80/14.20, express 7.50/9.90/12.80/17.20) match that file exactly. Right: "The rate card is the price list in tariff.csv (standard 4.50/6.90/9.80/14.20; express 7.50/9.90/12.80/17.20 for the bands up to 2, 5, 10 and 20 kg). The other 152 rows all match it."
+
+3. **"Under that card, these eight rows are overcharged or undercharged by between 1.90 and 10.30 each."**. The smallest per-row difference is 3.00, on P-9550 (18.1 kg standard, charged 17.20 against 14.20). Right: "...by between 3.00 and 10.30 each." The 1.90 figure is Corran's net difference across its two mismatched rows (-7.30 + 5.40), not a per-row amount.
+
+The per-row differences are: P-8261 +10.30, P-3310 +5.90, P-6495 +5.30, P-9099 +6.70, P-3970 +7.30, P-4011 +7.30, P-9550 +3.00, and P-8384 -5.40 (undercharged).

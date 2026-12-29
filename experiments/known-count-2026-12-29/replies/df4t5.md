@@ -1,0 +1,6 @@
+- `read_shifts` (line 25): `bool(row["holiday"])` is True for any non-empty string, so "no" or "false" marks a shift as a holiday and doubles its pay. It should compare against "yes" (after stripping and lowercasing).
+- `length` (line 37): for overnight shifts `end - start` is negative (18:00 to 02:00 gives -960). This makes `pay`, `paid_minutes` and `longest` wrong for every night shift. It should add 24 * 60 when `is_night` is true.
+- `paid_minutes` (line 43): the break check is `total > 6 * 60`, but the docstring and the BREAK_MINUTES comment say six hours or more. A 6-hour shift gets no break deducted. It should be `>=`.
+- `longest` (line 65): uses `min`, so it returns the shortest shift. It should use `max`.
+- `add_shift` (line 57): the mutable default `week=[]` is shared across calls, so calls without a week all append to the same list. It should default to `None` and create a new list inside the function.
+- `pay` (line 54): `round()` uses round-half-to-even, so an exact half cent rounds to the even cent rather than up. This is minor, and only a problem if the intended rule is round-half-up. The float arithmetic on line 51 is also worth moving to integer math if exact cents matter.

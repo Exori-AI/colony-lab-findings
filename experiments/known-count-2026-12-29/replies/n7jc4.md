@@ -1,0 +1,8 @@
+- read_shifts: `bool(row["holiday"])` is True for any non-empty string, so "no", "false" or "0" are treated as holidays and paid double. It should compare against an explicit yes value.
+- length: `end - start` is negative for night shifts (18:00 to 02:00 gives -960), so the length of any shift that crosses midnight is wrong. It needs to add 24 * 60 when `is_night` is true.
+- paid_minutes: the break check is `total > 6 * 60`, but the docstring says six hours or more, so a shift of exactly 6:00 gets no break. It should be `>=`. Night shifts also never get the break, because their length is negative.
+- pay: night shifts are priced from the negative minutes returned by `length`, so their pay comes out negative or wrong.
+- longest: uses `min`, so it returns the shortest shift instead of the longest. Night shifts, with their negative length, always win as the "shortest".
+- add_shift: the mutable default `week=[]` is shared across calls, so calls without a week keep appending to the same list instead of starting a new one. Use `week=None` and create a new list inside the function.
+- pay: `round()` on a float rounds exact halves to even (0.5 becomes 0, 1.5 becomes 2), which does not match "nearest cent" in the docstring. Integer or Decimal arithmetic with round-half-up would fix it.
+- payslip: sorts by the raw `day` string, so the order is only correct if days are ISO dates (YYYY-MM-DD). The file does not say what format `day` uses, so this may be fine.

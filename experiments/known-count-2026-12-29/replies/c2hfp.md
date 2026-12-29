@@ -1,0 +1,6 @@
+- `read_shifts`: `bool(row["holiday"])` is True for any non-empty string, so a CSV value of "no" or "false" marks the shift as a holiday and doubles its pay. It needs to compare against yes-values such as "yes", "y", "true", or "1".
+- `length`: `end - start` is negative for night shifts (18:00 to 02:00 gives -960), so `paid_minutes` and `pay` come out negative or wrong for every shift that ends after midnight. It should add 1440 minutes when `is_night` is true.
+- `paid_minutes`: the test `total > 6 * 60` excludes exactly six-hour shifts, but the docstring and `BREAK_MINUTES` comment say "six hours or more", so it should be `>=`.
+- `add_shift`: the default `week=[]` is a single list shared across calls, so shifts added without a week accumulate into the same list between calls. It should default to `None` and create a new list inside the function.
+- `longest`: uses `min`, so it returns the shortest shift. It should use `max`.
+- `pay`: `round()` uses banker's rounding (round half to even), so a half-cent result can round down rather than up. This is minor, and it only matters if half-up rounding is intended.

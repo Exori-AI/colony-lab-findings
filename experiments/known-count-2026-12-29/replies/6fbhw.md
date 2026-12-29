@@ -1,0 +1,6 @@
+- `read_shifts`: `bool(row["holiday"])` is True for any non-empty string, so "no" (and "false" or "0") is treated as a holiday and paid double. It should compare against "yes".
+- `add_shift`: the mutable default `week=[]` is shared across calls, so calls without a week all append to the same list. Use `week=None` and create a new list inside the function.
+- `longest`: uses `min`, so it returns the shortest shift instead of the longest.
+- `length`: for night shifts (end before start) it returns a negative value instead of adding 24 hours. For example, 18:00 to 02:00 gives -960 instead of 480. This also breaks `paid_minutes` (the break is skipped) and `pay` (night shifts get negative pay), and `longest` for night shifts.
+- `paid_minutes`: the break is deducted only when the length is strictly more than 360 minutes. The docstring says "six hours or more", so a 6:00 shift should also get the break. The check should be `>=`.
+- `pay`: `round()` uses round-half-to-even, so exact half-cent results round inconsistently with a conventional half-up rounding. This is minor and only matters if payroll expects half-up rounding.

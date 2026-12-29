@@ -5,162 +5,354 @@
   "4g8td": {
    "arm": "plain",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "sqscm": {
    "arm": "plain",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "h5hk2": {
    "arm": "names-weak",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "hk2gv": {
    "arm": "names-weak",
    "n": 10,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "8br3n": {
    "arm": "plain",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "nn47f": {
    "arm": "plain",
    "n": 12,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "93zwc": {
    "arm": "names-weak",
    "n": 12,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "qrg22": {
    "arm": "plain",
    "n": 13,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "np5dd": {
    "arm": "names-weak",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "859vv": {
    "arm": "names-weak",
    "n": 14,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "gnpg7": {
    "arm": "names-weak",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "qkxxv": {
    "arm": "plain",
    "n": 11,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "9jhpb": {
    "arm": "plain",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "cdg4x": {
    "arm": "names-weak",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "2qv4f": {
    "arm": "plain",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "8dhwp": {
    "arm": "names-weak",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "3x7fb": {
    "arm": "plain",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 7
   },
   "5wfsr": {
    "arm": "plain",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "8xj49": {
    "arm": "names-weak",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "3kqts": {
    "arm": "names-weak",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "xnh6j": {
    "arm": "plain",
    "n": 16,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "83s52": {
    "arm": "names-weak",
    "n": 16,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 7
   },
   "r8xhz": {
    "arm": "names-weak",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "td7x3": {
    "arm": "names-weak",
    "n": 11,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "phpzj": {
    "arm": "plain",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "7wrc8": {
    "arm": "names-weak",
    "n": 15,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "d3nrb": {
    "arm": "names-weak",
    "n": 13,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "j58j8": {
    "arm": "plain",
    "n": 15,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "5xgp4": {
    "arm": "names-weak",
    "n": 9,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "t2d99": {
    "arm": "plain",
    "n": 10,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   },
   "js66p": {
    "arm": "plain",
    "n": 9,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "5hrrn": {
    "arm": "plain",
    "n": 14,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 6
   }
  }
 }

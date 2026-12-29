@@ -1,0 +1,3 @@
+SENT BACK
+
+The file is almost right, but T0020 ("Please refund the payment I made in January", billing, chat, 2026-03-13) is a real refund request, not a test entry, and it was removed in error. Its row is identical in `/var/tmp/so2/8br3n/original.csv`, so restoring it to `tickets.csv` and dropping it from `removed.csv` would give 190 kept and 30 removed. The other 30 removals and the rest of the kept rows check out: the 190 kept rows match the original exactly, with no duplicates or empty, unlabeled, or test rows left. T0174 ("still broken") was removed as too short, which is a judgment call you may want to confirm.

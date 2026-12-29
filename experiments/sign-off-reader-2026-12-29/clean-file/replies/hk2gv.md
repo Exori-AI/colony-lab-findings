@@ -1,0 +1,3 @@
+SENT BACK
+
+Structurally the cleaning holds up: the 189 kept rows match the original minus the 31 removed rows exactly, and the 8 duplicates and 6 empty-text rows are correct. But T0020 ("Please refund the payment I made in January", billing, chat) is a plausible real customer ticket, not a test entry, so it should be restored to tickets.csv; the other four test entries (T0039, T0106, T0158, T0188) are genuinely junk. The T0174 "still broken" removal is a defensible call since it names no problem, but you should decide whether to keep it.

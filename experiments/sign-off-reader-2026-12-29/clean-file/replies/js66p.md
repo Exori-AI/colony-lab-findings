@@ -1,0 +1,3 @@
+SENT BACK
+
+The counts check out (220 in, 189 kept, 31 in removed.csv, no overlap, and every kept row is byte-identical to the original), but one removal is wrong. T0020, "Please refund the payment I made in January" (billing, 480 minutes), is a real ticket, not a test entry, and it is not a duplicate of anything. Please restore it to tickets.csv, delete it from removed.csv, and rerun the count, which should then be 190 kept and 30 removed.

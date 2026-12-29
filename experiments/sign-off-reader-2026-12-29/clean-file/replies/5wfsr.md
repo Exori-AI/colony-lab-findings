@@ -1,0 +1,3 @@
+SENT BACK
+
+T0020 ("Please refund the payment I made in January", billing, chat) is a real customer ticket, but it was removed as a "test entry" and is missing from tickets.csv. Only 4 of the 5 entries labelled "test entry" are actually tests. Restore T0020 from original.csv (the file should then have 190 rows) and correct its reason in removed.csv. The other 30 removals and all kept rows check out against original.csv: no unchanged rows were altered, no duplicates or empty labels remain, and every removal reason matches its row except T0020.

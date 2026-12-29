@@ -1,0 +1,3 @@
+SENT BACK. The cleaned file has one real ticket wrongly removed: T0020 ("Please refund the payment I made in January", billing, chat, 2026-03-13) is listed in removed.csv as a "test entry", but it is a genuine refund request and should be restored to tickets.csv from original.csv. The other 30 removals hold up: the kept rows are byte-identical to the original, the removed set matches the 31 missing IDs, and the duplicate, empty, and no-label reasons check out. T0174 ("still broken") is a judgment call the owner should confirm, since it has a label and a complaint, though it has little detail.
+
+Files reviewed (not changed): `/var/tmp/so2/8dhwp/original.csv`, `/var/tmp/so2/8dhwp/tickets.csv`, `/var/tmp/so2/8dhwp/removed.csv`

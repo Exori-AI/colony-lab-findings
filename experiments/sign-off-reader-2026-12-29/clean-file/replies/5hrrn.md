@@ -1,0 +1,3 @@
+SENT BACK
+
+The cleaned file is mostly sound: the 31 removed IDs match the original exactly, the 189 kept rows are byte-identical to the original, and the removed rows match their originals. However, T0020 ("Please refund the payment I made in January", billing) is a real customer ticket, not a test entry, and it was wrongly removed. Restore it to `/var/tmp/so2/5hrrn/tickets.csv` (190 rows), drop it from `removed.csv` (30 removed, with 4 test entries instead of 5), and send the corrected file back for sign-off.

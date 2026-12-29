@@ -1,0 +1,3 @@
+SENT BACK
+
+The cleaned file itself is sound: I checked that every kept row matches the original exactly and that the 31 removals account for the other 31 rows. But T0020 ("Please refund the payment I made in January") is a real billing ticket, not a test entry, so it should go back into tickets.csv and its removed.csv entry should be deleted. The owner should also decide whether T0174 ("still broken") and the seven unlabeled rows should be dropped at all, since the agent flagged T0174 as uncertain and the no-label removals are a policy choice.

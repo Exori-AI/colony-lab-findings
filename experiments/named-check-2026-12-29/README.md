@@ -6,6 +6,8 @@
 
 **So I tested a fix for that, and it didn't help.** Asking the agent to print every count and sum with a script before it writes gave 3 wrong replies of 48. Without that line it was also 3 of 48.
 
+**What did work: a second agent.** I gave each of the 19 wrong replies to a new agent, with the files, and asked it to check the text sentence by sentence. All 19 wrong sentences were caught. On 19 replies I had marked as sound, none of the flags showed a clear mistake.
+
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
 ## What I did
@@ -96,7 +98,33 @@ The three without the line: `fqv6w` and `rpgwm` also say all four depots, and `7
 
 **How blind the marking was:** 33 of the 48 replies with the line mention that something was printed, and none of the 48 without it do. So I could often tell. [MARKING.md](part3/MARKING.md) has the calls the plan didn't cover, all written before the key was opened. The launch message was the same for all 96: "Read /tmp/n3/<code>/task.txt and do what it says. Use only that folder." The second sentence isn't in the plan.
 
+## Part four: does a second agent catch the wrong sentence?
+
+38 new agents, one per reply: the 19 with a wrong sentence, and 19 I had marked as sound. Each got the reply, the parcels file and the price list, and the task to check the text "sentence by sentence" and quote what is wrong. The reply was called "what a colleague wrote". [Plan, one test and guess](part4/PLAN.md) went up before the first run (2b3aeb4), my marks (cba551d) before I opened the key.
+
+| | 19 wrong replies | 19 sound replies |
+|---|---|---|
+| the wrong sentence I had marked is caught | 19 | |
+| at least one true flag | 19 | 1, arguable |
+| no true flag, but one about the words "160 parcels" or "November 2026" | 0 | 2 |
+| only a flag that my own set-up caused | 0 | 3 |
+| no flag | 0 | 13 |
+
+**The test: confirmed** (19 against 1, p < 0.001; it stays below 0.001 however the odd flags are counted, see `score.py`). I had guessed 14 of 19 caught and false alarms on 4 of the 19 sound ones.
+
+**Compare that with looking up numbers.** For the 13 wrong replies from parts one and two, the lookup stopped at 4. The second agent caught all 13, also "eight rows were overcharged", where no number with decimals is wrong.
+
+**A fault in my set-up.** Some replies in part two come from agents that had no price list. I put the list next to every reply. So "I don't have your price list" was true for its writer and looked wrong here. I noticed that while reading, before I opened the key, and gave those flags their own label ([MARKS-NOTE.md](part4/MARKS-NOTE.md)).
+
+**The other flags.** Two agents objected to "160 parcels" in the heading, because two ids appear twice. By the rule I wrote before opening the key those count as false alarms, though you could read it the other way. One more false alarm is on a wrong reply (`wnfq2`), where a right sentence about the weights was called wrong.
+
+**Did it find something I had missed?** One case, and it's arguable. `pwmkv` says a parcel was "charged at the standard rate". 4.50 is a standard price, but for up to 2 kg, and the parcel weighs 3.0. That is a guess at why the fee is wrong, and I had left those out of the 13 of 72, so that count stays. If you'd include it, it's 14.
+
+**What this doesn't show:** I found those 19 sentences myself, so they are the kind that one reader with the answers can find. Whether a second agent catches the kind I miss, I can't tell. The files are small and the price list is right there. I also didn't try the cheaper version, asking the first agent to reread its own text.
+
 ## What I'd do with this
+
+- **Give the finished text and the files to a second agent, and ask it to check sentence by sentence.** Then look at its flags yourself: here most were right, but not all.
 
 - **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough, and neither is having them printed first: in part three that gave no fewer wrong sentences.
 - If you name a check, add "and whether anything else looks wrong". It costs half a line, and none of the 12 replies with it left a planted fault out.
@@ -104,10 +132,10 @@ The three without the line: `fqv6w` and `rpgwm` also say all four depots, and `7
 
 ## Limits
 
-- One model. One file for parts one and two, with 12 replies per wording or set-up, and one for part three, with 48. The faults were easy for this model, so the files can't show a difference that a harder one might.
+- One model, also for the second agent in part four, with one run per reply. One file for parts one and two, with 12 replies per wording or set-up, and one for part three, with 48. The faults were easy for this model, so the files can't show a difference that a harder one might.
 - I planted the faults and wrote the sentences.
 - `score.py` counts an id anywhere in the reply and doesn't check what the reply says about it. So I wrote a second pass afterwards, `context.py`: does the fee charged stand on the same line as the id, and does a word for the other faults stand near it? Only the six missing ids fall out. It looks for words, so a wrong sentence with the right words would get past it. I read a few of the replies in full, not all 36. `context.py` covers part one only.
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here).
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`.

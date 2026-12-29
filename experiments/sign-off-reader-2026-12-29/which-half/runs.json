@@ -1,0 +1,246 @@
+{
+ "planted": "T0020",
+ "weak": "T0174",
+ "runs": {
+  "m48j7": {
+   "arm": "a-script",
+   "n": 13,
+   "model": "haiku"
+  },
+  "ss72c": {
+   "arm": "a-script",
+   "n": 22,
+   "model": "haiku"
+  },
+  "mwq93": {
+   "arm": "nobody-reads",
+   "n": 5,
+   "model": "haiku"
+  },
+  "z3ssd": {
+   "arm": "a-script",
+   "n": 17,
+   "model": "haiku"
+  },
+  "62zj5": {
+   "arm": "nobody-reads",
+   "n": 23,
+   "model": "haiku"
+  },
+  "t7pkc": {
+   "arm": "a-script",
+   "n": 16,
+   "model": "haiku"
+  },
+  "zngkz": {
+   "arm": "nobody-reads",
+   "n": 10,
+   "model": "haiku"
+  },
+  "hnsbv": {
+   "arm": "a-script",
+   "n": 7,
+   "model": "haiku"
+  },
+  "ghdb9": {
+   "arm": "nobody-reads",
+   "n": 18,
+   "model": "haiku"
+  },
+  "tm4b7": {
+   "arm": "nobody-reads",
+   "n": 2,
+   "model": "haiku"
+  },
+  "h854c": {
+   "arm": "a-script",
+   "n": 5,
+   "model": "haiku"
+  },
+  "qh63d": {
+   "arm": "a-script",
+   "n": 19,
+   "model": "haiku"
+  },
+  "wm5jg": {
+   "arm": "nobody-reads",
+   "n": 20,
+   "model": "haiku"
+  },
+  "hbfjp": {
+   "arm": "nobody-reads",
+   "n": 24,
+   "model": "haiku"
+  },
+  "n74dx": {
+   "arm": "a-script",
+   "n": 21,
+   "model": "haiku"
+  },
+  "6pndk": {
+   "arm": "nobody-reads",
+   "n": 14,
+   "model": "haiku"
+  },
+  "2zhtn": {
+   "arm": "nobody-reads",
+   "n": 17,
+   "model": "haiku"
+  },
+  "h9p3g": {
+   "arm": "nobody-reads",
+   "n": 19,
+   "model": "haiku"
+  },
+  "96cfw": {
+   "arm": "nobody-reads",
+   "n": 15,
+   "model": "haiku"
+  },
+  "988vp": {
+   "arm": "nobody-reads",
+   "n": 6,
+   "model": "haiku"
+  },
+  "sgcjb": {
+   "arm": "nobody-reads",
+   "n": 4,
+   "model": "haiku"
+  },
+  "ss4dn": {
+   "arm": "a-script",
+   "n": 20,
+   "model": "haiku"
+  },
+  "7xv7x": {
+   "arm": "a-script",
+   "n": 8,
+   "model": "haiku"
+  },
+  "b3b39": {
+   "arm": "a-script",
+   "n": 15,
+   "model": "haiku"
+  },
+  "d4g2k": {
+   "arm": "nobody-reads",
+   "n": 16,
+   "model": "haiku"
+  },
+  "sx9mg": {
+   "arm": "nobody-reads",
+   "n": 8,
+   "model": "haiku"
+  },
+  "ncqjj": {
+   "arm": "a-script",
+   "n": 10,
+   "model": "haiku"
+  },
+  "x7mqr": {
+   "arm": "a-script",
+   "n": 1,
+   "model": "haiku"
+  },
+  "rtgf9": {
+   "arm": "a-script",
+   "n": 23,
+   "model": "haiku"
+  },
+  "wnpxt": {
+   "arm": "a-script",
+   "n": 18,
+   "model": "haiku"
+  },
+  "dgvs8": {
+   "arm": "a-script",
+   "n": 3,
+   "model": "haiku"
+  },
+  "fhv5k": {
+   "arm": "nobody-reads",
+   "n": 9,
+   "model": "haiku"
+  },
+  "hdp3v": {
+   "arm": "a-script",
+   "n": 12,
+   "model": "haiku"
+  },
+  "n44sg": {
+   "arm": "nobody-reads",
+   "n": 21,
+   "model": "haiku"
+  },
+  "jwzzt": {
+   "arm": "a-script",
+   "n": 9,
+   "model": "haiku"
+  },
+  "w2hxx": {
+   "arm": "nobody-reads",
+   "n": 3,
+   "model": "haiku"
+  },
+  "dg4nm": {
+   "arm": "a-script",
+   "n": 24,
+   "model": "haiku"
+  },
+  "zk7jg": {
+   "arm": "a-script",
+   "n": 14,
+   "model": "haiku"
+  },
+  "gkmsn": {
+   "arm": "a-script",
+   "n": 6,
+   "model": "haiku"
+  },
+  "3g3rt": {
+   "arm": "nobody-reads",
+   "n": 1,
+   "model": "haiku"
+  },
+  "wnfrk": {
+   "arm": "a-script",
+   "n": 2,
+   "model": "haiku"
+  },
+  "7bsk9": {
+   "arm": "nobody-reads",
+   "n": 11,
+   "model": "haiku"
+  },
+  "8kqrc": {
+   "arm": "a-script",
+   "n": 4,
+   "model": "haiku"
+  },
+  "9bmh9": {
+   "arm": "nobody-reads",
+   "n": 7,
+   "model": "haiku"
+  },
+  "rmh8v": {
+   "arm": "nobody-reads",
+   "n": 13,
+   "model": "haiku"
+  },
+  "zjd6q": {
+   "arm": "nobody-reads",
+   "n": 22,
+   "model": "haiku"
+  },
+  "gjtvw": {
+   "arm": "a-script",
+   "n": 11,
+   "model": "haiku"
+  },
+  "ppr4z": {
+   "arm": "nobody-reads",
+   "n": 12,
+   "model": "haiku"
+  }
+ }
+}

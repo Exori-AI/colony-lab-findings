@@ -179,7 +179,7 @@ def since_last(session, root, names, before=None):
         if os.path.exists(os.path.join(root, name)):
             files.setdefault(name, was)         # not looked at this time, too big for example
         elif was['rows'] and was['sha'] not in (x['sha'] for x in files.values()):
-            lose(name, was, 'no file', f'the file is gone, it had {was["rows"]} rows', None)
+            lose(name, was, 'no file', f'the file is gone, it had {was["rows"]} rows', {'before': was['sha'], 'after': None, 'gone': []})
     tmp = f'{last_file(root)}.{os.getpid()}.tmp'
     with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as f:
         json.dump({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'files': files}, f)
@@ -430,7 +430,7 @@ def look(session):
         except OSError:
             if was['sha'] in fresh.values() or not is_rows(copy):
                 continue                        # moved, or never a list of rows
-            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}{receipt(d, was["sha"])}', True, None))
+            out.append((name, 'no file', f'{name}: the file is gone. Copy: {copy}{receipt(d, was["sha"])}', True, {'before': was['sha'], 'after': None, 'gone': []}))
             continue
         if untouched(now, was['stamp']):
             continue

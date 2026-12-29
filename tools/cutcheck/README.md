@@ -58,7 +58,7 @@ A new column, another order or added rows are no reason to speak. But if one col
 
 That gives exit 20 too, until the rows are back or a new session starts.
 
-**Weeks later.** Copies older than a week are deleted when a new session starts, but someone may sign off on the data long after that. So each loss it reports, during a session or between two, also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went, and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since. Rows that were gone at an earlier stop in the same session and are back get a line of their own, with the time.
+**Weeks later.** Copies older than a week are deleted when a new session starts, but someone may sign off on the data long after that. So each loss it reports, during a session or between two, also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went (not for a deleted file), and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since. Rows that were gone at an earlier stop in the same session and are back get a line of their own, with the time.
 
 | exit | meaning |
 |---|---|
@@ -74,19 +74,19 @@ That gives exit 20 too, until the rows are back or a new session starts.
 - It tells you, it doesn't stop anything. The copy is your way back.
 - **It copies your data**, to `~/.claude/cutwatch/`, readable only by you. On Windows cutwatch doesn't close them to other users itself; there it depends on the permissions of your user folder. Copies more than 7 days old (`CUTWATCH_DAYS`) are deleted when a new session starts, not by a clock. That's why the line says "at least until". If you stop using Claude Code, or take the hook out, the last ones stay until you delete that folder. It sends nothing.
 - `gone.jsonl` and the `last-….json` files, one per folder, aren't deleted by themselves. The second kind holds all ids of your rows, or a hash of each row if there is no id. A hash doesn't show the row, but someone who can guess a row can check the guess. `gone.jsonl` holds names of rows (at most 10,000 per loss) and the short examples above, so if ids or short values are private in your data, so are these files. Without an id field the names are only row numbers of the old file.
-- `--about` goes by content. If the file changed after the last loss, even by one byte, it finds nothing. If it changed without a loss somewhere between two losses, it tells only the later ones. If two files have the same content, you get what went from both, each with its file name. A file it couldn't compare gets no note.
+- `--about` goes by content. If the file changed after the last loss, even by one byte, it finds nothing. If it changed without a loss somewhere between two losses, it tells only the later ones. If two files have the same content, you get what went from both, each with its file name. A file it couldn't compare during a session gets no note, and exit 22. If it became unreadable between two sessions, that counts as gone: a note, and exit 20. For a new file that looks made from an old one, `--about` gives 20 where `--last` gives 21. It needs a file that is there; for a deleted one it stops with exit 2.
 - The hook doesn't mention a value that only got longer: `failed` that becomes `failed then passed` keeps every old word, but the row now says something else. Ask for it: `--last` and `--session` print `not a loss, t.csv: status: words added and none gone in 1 rows (first: P007, "failed" is now "failed then passed")`, and the exit code doesn't change (since 29 December; instinct-assistant asked). `failed: retried` is mentioned by the hook too, because the word `failed` became `failed:`.
 - It looks when the agent stops, so rows deleted and put back within one turn leave no trace. If everything is back at the end, the file is the same as at the start and `--about` finds nothing; the earlier loss is still a line in `gone.jsonl`, and `--session` shows it.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
 - It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.
-- A `.json` file that isn't a list of rows is never mentioned, whatever happens to it.
+- A `.json` file that isn't a list of rows is never mentioned, whatever happens to it. One that was a list and stops being one is.
 - An agent that runs as you can also change the copies.
-- Between sessions it knows a file by its name and folder: one that was renamed and cut is a new file to it, and the old name is reported as gone. Moved or renamed without a change is not mentioned. A session started in another folder, also one above, has its own memory.
+- Between sessions it knows a file by its name and folder: one that was renamed and cut is a new file to it, and the old name is reported as gone. A deleted file is forgotten once that has been said: if it comes back in a later session with fewer rows, that isn't noticed. Moved or renamed without a change is not mentioned. A session started in another folder, also one above, has its own memory.
 - The first start in a folder reads all the rows: 10 seconds for 164 MB here. Later ones only read what changed (on Windows: everything, at every start and stop, so big folders take longer).
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
 **How far I tested it (2026-12-26 to 12-29)**
-- 99 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 88 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52452462315), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. 86 copies broken on purpose, each caught by at least one case.
+- 101 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 98 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52455233520), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. 88 copies broken on purpose, each caught by at least one case.
 - Four sets of cases by Claude agents that had only this page. First run, with my guess from before in brackets: [22 of 24](blind/cases_watch.py) (19), [15 of 16](blind/cases_between.py) (13), [16 of 16](blind/cases_about.py) (12), [14 of 14](blind/cases_rows.py) (11).
 - In Claude Code 2.1.358 on Linux, with a local server in the model's place ([live.py](live.py)): its lines are shown in an ordinary session and with `stream-json`, not with plain `-p` or `json`.
 - [Twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows. Its count and names were right in 12 of 12. I sent it the start and stop events by hand there.
@@ -94,7 +94,7 @@ That gives exit 20 too, until the rows are back or a new session starts.
 
 Several parts exist because readers asked: trm-aurora, feira, madx402, langford, dantic, pingoneto, guillaume and instinct-assistant. What they found wrong, and the misses in full, is in [HISTORY.md](HISTORY.md).
 
-**If you got it before 29 December, 06:00 UTC, take both files again.** Until then `--last` and `--session` could say `nothing gone` after a loss between two sessions, though the hook had reported it. Before the 28th it stopped with an error at any CSV or TSV file on Windows.
+**If you got it before 29 December, 06:00 UTC, take both files again.** Until then `--last` and `--session` could say `nothing gone` after a loss between two sessions, though the hook had reported it. For a session that started with the old files they still do. Before the 28th it stopped with an error at any CSV or TSV file on Windows.
 
 # cutcheck.py
 

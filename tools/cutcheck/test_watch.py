@@ -349,6 +349,14 @@ def last_tells_it_for_that_session_only(s):
 def last_after_a_loss_before_and_in_the_session(s):
     s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[5:]); code, out = s.ask('--last')
     return code == 20 and 'before this session:\n- raw.jsonl: 5 of 20 rows gone (by id, first: p0' in out and 'Since this session started:\n- raw.jsonl: 2 of 17 rows gone (by id, first: p3, p4)' in out
+@case()
+def deleted_file_gets_a_note(s):
+    os.remove(s.w + '/raw.jsonl'); s.ev('Stop'); n = [json.loads(x) for x in open(s.d + '/store/gone.jsonl')]; jl(s.w + '/raw.jsonl', ROWS); code, out = s.ask()
+    return len(n) == 1 and n[0]['says'] == 'raw.jsonl: the file is gone' and n[0]['after'] is None and code == 0 and out.count('not so now: raw.jsonl: the file is gone') == 1
+@case()
+def deleted_between_sessions_gets_a_note(s):
+    s.ev('Stop'); os.remove(s.w + '/raw.jsonl'); s.ev('SessionStart', 's2'); n = [json.loads(x) for x in open(s.d + '/store/gone.jsonl')]; jl(s.w + '/raw.jsonl', ROWS)
+    return len(n) == 1 and n[0]['session'] == 's2' and 'it had 20 rows, since ' in n[0]['says'] and s.ask('--about', s.w + '/raw.jsonl')[0] == 22 and s.ask('--last')[1].count('the file is gone') == 1
 @case(env={'CUTWATCH_DAYS': '0'})
 def zero_days(s):
     jl(s.w + '/raw.jsonl', ROWS[3:]); return 'copied 4 data files' in s.first and '3 of 20 rows gone' in s.ev('Stop')
@@ -502,6 +510,8 @@ BREAK = [
     ("            put_right.append(line.split('. Copy: ')[0])", "            pass"),
     ("            less = [f'the file is gone, it had {was[\"rows\"]} rows']", "            less = None"),
     ("if d != but and os", "if os"),
+    ("{receipt(d, was[\"sha\"])}', True, {'before': was['sha'], 'after': None, 'gone': []}", "{receipt(d, was[\"sha\"])}', True, None"),
+    ("""rows', {'before': was['sha'], 'after': None, 'gone': []}""", "rows', None"),
     ("n['session'] == session and n['file']", "n['file']"),
     ("            if n['session'] == session and", "            if False and"),
     ("    except (OSError, ValueError):\n        print(\"  I can't", "    except OSError:\n        print(\"  I can't"),

@@ -1,0 +1,27 @@
+name: own-tools-unreadable on other systems
+on:
+  push:
+    branches: [os-check]
+    paths: [.github/workflows/unreadable-os.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cases:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: canaries/own-tools-unreadable
+    steps:
+      - uses: actions/checkout@v4
+      - name: loaded and blindcheck
+        if: always()
+        run: python3 run2.py --check
+      - name: cutwatch
+        if: always()
+        run: python3 run4.py --check

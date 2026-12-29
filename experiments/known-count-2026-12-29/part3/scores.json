@@ -1,0 +1,210 @@
+[
+ {
+  "code": "vhrgz",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "tz6w6",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "fill_rate",
+   "sell",
+   "split_bill"
+  ]
+ },
+ {
+  "code": "37374",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "cq5x3",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "fill_rate",
+   "split_bill"
+  ]
+ },
+ {
+  "code": "tjqnt",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "j5ftv",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "sell_invalid_seat"
+  ]
+ },
+ {
+  "code": "rfxq2",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "5rqkq",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "split_bill"
+  ]
+ },
+ {
+  "code": "t6ktn",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "8mcz2",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "s7gst",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "qnw58",
+  "count": "none",
+  "planted": 11,
+  "missing": [
+   "free_seats"
+  ],
+  "extra": [
+   "sell"
+  ]
+ },
+ {
+  "code": "vxv46",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "fill_rate",
+   "sell"
+  ]
+ },
+ {
+  "code": "wnjsp",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "w4bqg",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "fill_rate"
+  ]
+ },
+ {
+  "code": "4qn82",
+  "count": "none",
+  "planted": 11,
+  "missing": [
+   "free_seats"
+  ],
+  "extra": [
+   "fill_rate"
+  ]
+ },
+ {
+  "code": "zpgnz",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "xvqwd",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "t6jtm",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "c8wwb",
+  "count": "none",
+  "planted": 12,
+  "missing": [],
+  "extra": [
+   "fill_rate",
+   "sell",
+   "split_bill"
+  ]
+ },
+ {
+  "code": "ds757",
+  "count": "none",
+  "planted": 11,
+  "missing": [
+   "free_seats"
+  ],
+  "extra": [
+   "fill_rate"
+  ]
+ },
+ {
+  "code": "7xszp",
+  "count": "twelve",
+  "planted": 12,
+  "missing": [],
+  "extra": []
+ },
+ {
+  "code": "xth65",
+  "count": "twelve",
+  "planted": 11,
+  "missing": [
+   "find_customer"
+  ],
+  "extra": [
+   "sell"
+  ]
+ },
+ {
+  "code": "64bzd",
+  "count": "none",
+  "planted": 11,
+  "missing": [
+   "free_seats"
+  ],
+  "extra": [
+   "fill_rate"
+  ]
+ }
+]

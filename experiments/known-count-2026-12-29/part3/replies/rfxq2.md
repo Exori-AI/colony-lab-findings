@@ -1,0 +1,12 @@
+1. `is_live` (line 30): It subtracts only the `.minute` fields, so holds expire wrongly across an hour boundary. A hold made at 10:55 is still live at 11:05 (5 - 55 < 15 is true), and a hold made at 10:05 is never expired at 10:50 (50 - 5 = 45 is not under 15) when it should be. It should compare the full datetimes, e.g. `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+2. `free_seats` (line 25): `sorted` on strings puts A10 to A14 before A2, so the list is not in the "walk past them" order the docstring promises. It needs a sort key of (row, int(number)).
+3. `neighbours` (line 44): `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. As written, a run that ends at the last seat in a row is never found, so a row with exactly `count` free seats returns None.
+4. `ticket_price` (line 52): `age > SENIOR_FROM` should be `age >= SENIOR_FROM`. The docstring says "this age and older", so a 65-year-old pays full price.
+5. `group_price` (line 59): `people // 10` should be `people // 11`. The docstring says eleven people pay for ten, but this gives 10 people for 9 paid and 20 people for 18 paid, where it should be 19.
+6. `refund` (line 81): `left.seconds` ignores the `days` part of the timedelta, so a show 3 days and 1 hour away gets a half refund. It should compare `left >= timedelta(hours=REFUND_HOURS)` or use `left.total_seconds()`.
+7. `repeat_show` (line 88): `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. The sold list needs to be a new list, e.g. `again["sold"] = []`.
+8. `find_customer` (line 104): The query email is normalised with `.strip().lower()`, but the stored `c["email"]` is not, so a customer saved with capitals is never found. The stored value should be normalised too.
+9. `average_stars` (line 111): `if r["stars"]` drops ratings of 0, which the docstring's 0 to 5 range allows. It should test `r["stars"] is not None`.
+10. `read_takings` (line 123): `break` stops reading the whole file at the first bad row, but the docstring says unreadable rows are skipped. It should be `continue`.
+11. `takings_by_month` (line 131): The key is only `s["at"].month`, so the same month in different years is merged into one total. The key needs the year too, e.g. `(s["at"].year, s["at"].month)`.
+12. `top_shows` (line 148): `sorted` is ascending, so this returns the least-sold shows, not the best-sold. It needs `reverse=True`.

@@ -1,0 +1,12 @@
+- `is_live`: compares only the `.minute` fields, so holds made across an hour boundary are misjudged (a hold made at 10:55 looks live at 11:10 because 10 - 55 < 15). It should compare full datetimes, e.g. `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `free_seats`: `sorted()` on strings puts "A10" and "A11" before "A2", so the result is not in walking order. The seats should keep `all_seats()` order.
+- `neighbours`: the loop `range(len(numbers) - count)` stops one short, so a run that ends at the last seat in a row is never found (e.g. 3 seats in a row with count=3 returns None). It should be `range(len(numbers) - count + 1)`.
+- `ticket_price`: the test `age > SENIOR_FROM` makes a 65-year-old pay full price. It should be `age >= SENIOR_FROM`.
+- `group_price`: the free ticket is computed as `people // 10`, so 10 people get a discount. The docstring says one free for every ten paid, so 11 people pay for 10, which needs `people // 11`.
+- `refund`: `left.seconds` ignores the days part of the timedelta, so a show 3 days and 1 hour away is treated as under 48 hours. It should use `left.total_seconds()`.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. The new show needs its own list, e.g. `again["sold"] = []`.
+- `find_customer`: the stored email is compared as-is, so a customer whose stored address contains capitals is never found. The comparison should lowercase the stored value too, e.g. `c["email"].lower() == ...`.
+- `average_stars`: `if r["stars"]` drops 0-star ratings, which are valid, as well as None. It should be `if r["stars"] is not None`.
+- `read_takings`: `break` on a bad row stops the total at that point, but the docstring says unreadable rows are skipped. It should be `continue`.
+- `takings_by_month`: the key is only `s["at"].month`, so the same month in different years is merged, and sorting by month number is not "oldest first". The key should include the year, e.g. `(s["at"].year, s["at"].month)`.
+- `top_shows`: `sorted(...)` without `reverse=True` returns the least-sold shows first, but the docstring says most tickets first.

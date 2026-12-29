@@ -1,0 +1,12 @@
+- `is_live`: compares only the `.minute` fields, so holds never expire across an hour boundary (a hold made at 10:50 is still live at 11:05) and a hold from a later time counts as live. Use `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `neighbours`: `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. It misses the last window, so a single free seat (`count=1`) or a run that uses every free seat in a row returns None.
+- `ticket_price`: `age > SENIOR_FROM` should be `>=`, since seniors are 65 and older and a 65-year-old currently pays full price.
+- `group_price`: uses `people // 10`, but the docstring says eleven people pay for ten, so it should be `people // 11`. As written, ten people get a free ticket and pay for nine.
+- `refund`: `left.seconds` ignores the days component of the timedelta, so a show three or more days away gets only half refund. Compare `left` to `timedelta(hours=REFUND_HOURS)` or use `total_seconds()`.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` empties the original show's `sold` list too. Use `again["sold"] = []`.
+- `find_customer`: the input email is normalised, but stored emails are compared as-is, so a stored address with capitals or spaces never matches. Normalise `c["email"]` too if the stored data isn't already clean.
+- `average_stars`: `if r["stars"]` drops 0-star ratings, which the docstring says are valid (0 to 5). Use `if r["stars"] is not None`.
+- `read_takings`: `break` on a bad row stops the whole read and drops every later row, although the docstring says bad rows are skipped. Use `continue`. A missing `amount` column (KeyError) or a non-integer amount like "12.50" also isn't handled as the docstring describes.
+- `takings_by_month`: keys on `.month` alone, so December 2025 and December 2026 are merged, and the sort is by month number, so a season running September to February is not "oldest first". Key on `(year, month)`.
+- `top_shows`: `sorted(...)` defaults to ascending, so this returns the least-sold shows. Add `reverse=True`.
+- `fill_rate` (minor): `round()` uses banker's rounding, so exact halves round down; for example 14 sold of 112 gives 12 rather than 13. Use `decimal` with ROUND_HALF_UP if whole-percent rounding should be conventional.

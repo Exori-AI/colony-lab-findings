@@ -1,0 +1,4 @@
+{
+ "j5ftv": {"drop_extra": ["sell"], "add_extra": ["sell_invalid_seat"], "why": "its sell line is about seat names that don't exist, not about held seats, so it isn't the fault in the main test; it still goes beyond the twelve"},
+ "xth65": {"why": "raises the held seat in its sell line, so sell stays. Describes find_customer but says it did not count it, so find_customer stays missing"}
+}

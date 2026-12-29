@@ -1,0 +1,14 @@
+- is_live: compares only the minute-of-hour fields, so holds expire wrongly. A hold made at 10:50 is still live at 11:10, and a hold from an earlier day at the same minute counts as live forever. Compare the full elapsed time: `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- free_seats: sorts seat names as strings, so "A10" to "A14" come before "A2". This breaks the documented walking order. Sort by row, then by `int(number)`.
+- neighbours: `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. The last possible run is never checked, so a row with free seats 12, 13, 14 and count=3 returns None.
+- ticket_price: `age > SENIOR_FROM` should be `age >= SENIOR_FROM`, since "65 and older" should get half price and a 65-year-old currently pays full.
+- group_price: uses `people // 10`, so 10 people are charged for 9 tickets. The docstring rule (one free after ten paid, so eleven people pay for ten) needs `people // 11`.
+- sell: does not check holds, so a seat still held by another customer within the hold window can be sold. This may be intended if holds are always converted first, but it is worth confirming.
+- refund: uses `left.seconds`, which ignores the days part of the timedelta. A show 3 days and 1 hour away gets the half refund instead of the full one. Use `left >= timedelta(hours=REFUND_HOURS)` or `left.total_seconds()`.
+- repeat_show: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. Use `again["sold"] = []`.
+- find_customer: the query is lowercased, but stored `c["email"]` is compared as-is. If stored emails contain capitals, the lookup never matches. Normalise the stored side too.
+- average_stars: `if r["stars"]` drops 0-star ratings because 0 is falsy. Test `is not None` instead.
+- read_takings: `break` on a bad row stops the whole read and drops the rest of the file, contrary to the docstring's "skipped". It should be `continue`. A short row also gives `None` for amount, and `int(None)` raises TypeError, which is not caught.
+- takings_by_month: keys on the month number alone, so December 2025 and December 2026 merge, and the "oldest first" order breaks across years. Key by `(year, month)`.
+- top_shows: sorts ascending, so it returns the least-sold shows. It needs `reverse=True`.
+- fill_rate: `round()` uses banker's rounding on exact halves, so 14 of 112 seats sold gives 12% instead of 13%. Minor.

@@ -1,0 +1,12 @@
+- `is_live`: compares only the `.minute` fields, so holds expire wrongly across an hour boundary (a hold made at 10:58 looks expired at 11:01), and a hold timestamped after `now` counts as live. It should compare full datetimes, e.g. `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `free_seats`: `sorted()` on strings puts "A10" before "A2", so seats are not in walking order. It should sort by row, then by seat number.
+- `neighbours`: `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. It misses the last possible block, and with `count=1` and a single free seat it returns None.
+- `ticket_price`: `age > SENIOR_FROM` should be `age >= SENIOR_FROM`, since the docstring says 65 and older pay half.
+- `group_price`: `people // 10` should be `people // 11`. The docstring says eleven people pay for ten, but with this code ten people get one free.
+- `refund`: `left.seconds` ignores the days part of the timedelta, so a show 3 days away counts as under 48 hours and gets half refund. It should use `left.total_seconds()`.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. It should assign `again["sold"] = []`.
+- `find_customer`: the query email is lowercased, but stored emails are not, so a customer stored with capitals is never found. Both sides should be normalised.
+- `average_stars`: `if r["stars"]` drops valid 0-star ratings because 0 is falsy. It should test `is not None`.
+- `read_takings`: `break` on a bad row stops the whole read, but the docstring says unreadable rows are skipped. It should be `continue`.
+- `takings_by_month`: the key is only `s["at"].month`, so the same month in different years is merged, and the sort order is wrong across a year boundary. The key should include the year, e.g. `(year, month)`.
+- `top_shows`: `sorted(...)` is ascending, so it returns the least-sold shows. It needs `reverse=True`.

@@ -1,0 +1,15 @@
+- `free_seats`: sorts seat strings lexicographically, so "A10" comes before "A2", which breaks the "order you'd walk past them" promise. Sort by (row, number) instead.
+- `is_live`: compares only `.minute` values and ignores hours and dates. A hold made at 10:50 is still live at 11:05, and a hold made Monday at 10:05 is still live on Tuesday at 10:05. Use `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `neighbours`: `range(len(numbers) - count)` is off by one and misses a run that ends at the last seat of a row. For seats 1, 2, 3 with `count=3`, it returns None.
+- `ticket_price`: the test is `age > SENIOR_FROM`, but the docstring says 65 and older, so a 65-year-old pays full price. It should be `>=`.
+- `group_price`: divides by 10, but the rule (eleven people pay for ten) needs `people // 11`. Ten people pay for nine, and twenty people pay for eighteen instead of nineteen.
+- `sell`: never checks `holds`, so a seat currently held by another customer can be sold. It also doesn't check that the seat name is valid. This is a double-booking risk unless the caller is meant to check holds first.
+- `refund`: `left.seconds` ignores the days part of the timedelta. Any show more than a day away gets only half refund, because `.seconds` is near zero. Use `left >= timedelta(hours=REFUND_HOURS)`.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list, and both shows share one list. Set `again["sold"] = []`.
+- `find_customer`: lowercases the lookup email but not the stored `c["email"]`, so customers stored with capital letters are never found.
+- `average_stars`: `if r["stars"]` drops 0-star ratings, even though 0 is in the documented 0 to 5 range. Use `is not None`.
+- `read_takings`: `break` on a bad row stops the whole read. The docstring says bad rows are skipped, so this should be `continue`. As written, the total is silently too low.
+- `takings_by_month`: keys on `.month` alone, so January 2025 and January 2026 are merged. Sorting by month number also puts January before November and December in a season that crosses New Year. Key by (year, month).
+- `top_shows`: `sorted` without `reverse=True` returns the least-sold shows, not the most-sold as the docstring says.
+- `fill_rate`: Python's `round()` rounds exact halves to even, so 14 sold of 112 seats gives 12 rather than 13. Minor, but it may matter for the whole-percent figure.
+- `split_bill`: raises ZeroDivisionError when `people` is 0. Minor.

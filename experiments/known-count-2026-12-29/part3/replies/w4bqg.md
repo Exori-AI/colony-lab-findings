@@ -1,0 +1,13 @@
+- `is_live`: compares only the `.minute` fields, so it ignores the hour and date. A hold made at 10:50 is still live at 11:20 (20 - 50 = -30 < 15), and holds stay live for up to an hour too long. Use `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `free_seats`: `sorted()` sorts seat names as strings, so "A10" comes before "A2". `all_seats()` is already in walking order, so the sort should be removed.
+- `neighbours`: `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. As written it never tries the last possible block, so a single free seat at the end of a row (count=1) is never returned.
+- `ticket_price`: `age > SENIOR_FROM` should be `age >= SENIOR_FROM`, since 65-year-olds should get the senior half price.
+- `group_price`: divides by 10, but the docstring says eleven people pay for ten. It should be `people - people // 11`. With the current formula, 10 people pay 9, and 21 people pay 19 when they should pay 20.
+- `refund`: `left.seconds` ignores the days part of the timedelta, so a gap of 2 days and 1 hour counts as about 1 hour and gets a half refund. Compare the whole timedelta, e.g. `left >= timedelta(hours=REFUND_HOURS)`.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` empties the original show's `sold` list too. It should be `again["sold"] = []`.
+- `find_customer`: the search email is normalised, but the stored `c["email"]` is not. A customer stored with capital letters will never be found. Normalise both sides.
+- `average_stars`: `if r["stars"]` treats a rating of 0 as missing, so 0-star reviews are dropped. It should test `is not None`.
+- `read_takings`: `break` on a bad row stops the whole read, so every row after it is lost. The docstring says bad rows are skipped, so this should be `continue`.
+- `takings_by_month`: groups by month number only, so December 2025 and December 2026 merge, and a season spanning Nov to Feb sorts February first. The key should include the year, e.g. `(s["at"].year, s["at"].month)`.
+- `top_shows`: sorts ascending, so it returns the least-sold shows. It should sort descending (`reverse=True`).
+- `fill_rate`: `round()` uses banker's rounding, so a half-point such as 12.5% (14 of 112 seats) becomes 12, not 13. If "whole per cent" should round half up, use `math.floor(x + 0.5)` or `Decimal` with ROUND_HALF_UP. This one is minor.

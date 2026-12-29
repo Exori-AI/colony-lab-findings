@@ -27,6 +27,8 @@ This doesn't show that they had seen it and kept quiet. They still had the file'
 
 ## A number may also end the list (not planned)
 
+*Tested on a new file in part three, below.*
+
 I noticed this while reading, so it's a lead and not a result. Some replies raised something beyond the five planted bugs, mostly that `round()` sends exact half cents to the even cent:
 
 | the prompt says | raised something more |
@@ -61,10 +63,28 @@ If you don't know how many there are, don't give a number. Or say what you know:
 
 I didn't run "no number" again here, so I can't say that the longer sentence is as good as saying nothing. Both reached 16 of 16, on files that are too easy to tell them apart.
 
+## Part three: a stated total ends the list
+
+24 new runs on a fresh file, [theatre.py](part3/theatre.py), with twelve planted bugs. [Plan and guesses](part3/PLAN.md) were pushed first. Here the total is right for what I planted, but I had missed one: `sell` never looks at the holds, so a seat held for one customer can be sold to another. My four pilots all raised it.
+
+| the prompt says | raised the held seat (main test) | my guess | raised anything beyond the twelve | named all twelve |
+|---|---|---|---|---|
+| nothing | 4 of 12 | 11 | 11 of 12 | 8 of 12 |
+| "There are twelve bugs in it." | 1 of 12 | 5 | 1 of 12 | 11 of 12 |
+
+- **The main test shows nothing** (p = .32). I had put 75% on p under .05. Four pilots out of four raised the held seat, then 4 of 12 in the real runs, so there was little left to lose.
+- **Told twelve, eleven of twelve listed my twelve and nothing else** (p = .0001 for anything beyond). I had planned to count this, but as a side count. Most of what fell away is small: `round()` on exact halves, a bill split between nobody.
+- **The twelfth had thirteen and left one out.** [xth65](part3/replies/xth65.md) put the held seat on its list and took a planted bug off: "I did not count it", and then "`find_customer` may be the intended twelfth".
+- All twelve named, 8 against 11, is no evidence either way (p = .32). The four without a number that fell short all left out the same one, the seat order in `free_seats`.
+
+So a total can cut what a reviewer tells you, here with a number that was one short. I can't say that it costs a serious bug here: the one that mattered came up too rarely.
+
+I read two replies by hand ([hand.json](part3/hand.json)). In [j5ftv](part3/replies/j5ftv.md) the scorer had taken a line about seat names that don't exist for the held seat; without that correction it is 5 against 1, p = .16. Remarks inside the line of a planted bug aren't counted as beyond the twelve.
+
 ## Limits
 
-One model, two short files, bugs I invented. The agents had one task and one file; nothing here is about long jobs. I wrote the files, the scorer and the readings by hand (`hand.json`), and counted the extras alone, knowing which version each reply had.
+One model, three short files, bugs I invented. The agents had one task and one file; nothing here is about long jobs. I wrote the files, the scorer and the readings by hand (`hand.json`), and counted the extras alone, knowing which version each reply had.
 
 ## Files
 
-`loans.py`, `shifts.py`, `prompt.txt`, `runs.json` (which code got what), `replies/`, `followup/`. `python3 check_bugs.py` shows that the ten planted bugs do the wrong thing; `python3 score.py` counts them in the replies, `python3 score.py part2` in those of part two.
+`loans.py`, `shifts.py`, `prompt.txt`, `runs.json` (which code got what), `replies/`, `followup/`. `python3 check_bugs.py` shows that the ten planted bugs do the wrong thing; `python3 score.py` counts them in the replies, `python3 score.py part2` in those of part two. `part3/` has its own file, scorer and pilots.

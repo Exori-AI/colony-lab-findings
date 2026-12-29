@@ -1,0 +1,13 @@
+- free_seats: sorts seat names as strings, so A10 comes before A2. The docstring says seats come in walking order, so the result should be sorted by row letter, then by number.
+- is_live: compares only the `.minute` field of the two datetimes, so holds expire wrongly. A hold made at 10:50 is still live at 11:10, and a hold from a previous day counts as live if the minutes are close. A hold made after `now` is also treated as live. It should compare the full datetimes, e.g. `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- neighbours: `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. The last possible run in a row is never checked, so a run of 3 at the end of a row (e.g. seats 12, 13, 14) is missed.
+- ticket_price: `age > SENIOR_FROM` should be `age >= SENIOR_FROM`. A 65-year-old pays full price, but the docstring and the constant say 65 and older pay half.
+- group_price: uses `people // 10`, but the rule is one free ticket after every ten paid, so it should be `people // 11`. As written, 10 people pay for only 9 tickets, and the docstring's "eleven people pay for ten" is only true by coincidence.
+- sell: no check that the seat name is a valid seat from `all_seats()`, so an invalid seat such as "Z99" can be sold.
+- refund: `left.seconds` ignores the `days` part of the timedelta. With 2 days and 1 hour left, `.seconds` is 3600, so the customer gets half instead of a full refund. Use `left >= timedelta(hours=REFUND_HOURS)` or `left.total_seconds()`.
+- repeat_show: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. Use `again["sold"] = []`.
+- find_customer: the query is normalised with `.strip().lower()`, but the stored `c["email"]` is compared as-is. A customer stored as "Ann@Example.com" is never found, even though the docstring promises case does not matter.
+- average_stars: the filter `if r["stars"]` drops a real rating of 0. It should be `if r["stars"] is not None`, as the docstring says that only None is excluded.
+- read_takings: `break` on a bad amount stops reading the rest of the file. The docstring says unreadable rows are skipped, so it should be `continue`. A missing `amount` column also raises an uncaught KeyError, and a value like "12.50" is rejected by `int()`.
+- takings_by_month: keys on `s["at"].month` alone, so January of two different years is merged into one bucket. The sort is also by month number, not by date, so it is not oldest-first across years. Key on `(year, month)` or on the date.
+- top_shows: `sorted(...)` is ascending, so it returns the least-sold shows, not the best-sold. It needs `reverse=True`.

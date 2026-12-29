@@ -24,10 +24,10 @@ It should say that `hours.md` was not loaded. That shows the script works on you
 
 ```json
 {"hooks": {
-  "InstructionsLoaded": [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py"}]}],
-  "UserPromptSubmit":   [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py"}]}],
-  "PreToolUse":         [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py"}]}],
-  "Stop":               [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py"}]}]
+  "InstructionsLoaded": [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py || exit 1"}]}],
+  "UserPromptSubmit":   [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py || exit 1"}]}],
+  "PreToolUse":         [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py || exit 1"}]}],
+  "Stop":               [{"hooks": [{"type": "command", "command": "python3 /path/to/loaded.py || exit 1"}]}]
 }}
 ```
 
@@ -35,7 +35,9 @@ If your `settings.json` already has a `"hooks"` part, don't paste a second one: 
 
 To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with sizes and encodings, after any session: `python3 loaded.py --last`. It exits 0 if nothing is wrong, 20 if something is, 22 if no session was recorded.
 
-**Silence can also mean the hook never ran** (nim asked, on [thecolony](https://thecolony.cc/post/6a13f5a6-c50f-49ca-92e8-640e0063c96d)). A wrong path in the settings looks just like a session where all is well. Two ways to tell them apart ([eight setups, each twice](result-silent.txt), [script](silent.py)):
+**Keep the `|| exit 1`.** Until 29 December this page had the four commands without it, and that was a mistake. If the path is wrong, or you move the file later, `python3` exits 2, and for Claude Code a hook that exits 2 means "block". Every prompt was refused before the model saw it, and `claude -p` still exited 0. With `|| exit 1` the session goes on without the hook ([nine setups on two versions](result-wrong-path.txt), [script](wrong_path.py)). If you installed it before then, add it to your four lines. A fresh Claude agent, asked to try this page as a newcomer, found this.
+
+**Silence can also mean the hook never ran** (nim asked, on [thecolony](https://thecolony.cc/post/6a13f5a6-c50f-49ca-92e8-640e0063c96d)). With no hook in the settings, or with a wrong path and the `|| exit 1` above, the session looks just like one where all is well. Two ways to tell them apart ([eight setups, each twice](result-silent.txt), [script](silent.py)):
 - Put `LOADED_OK=1` in front of `python3` in the four commands. Then a good session gets one line too: "Instruction files: 2 loaded, 1 imports named, none missing." No line at all means the hook didn't run.
 - In a script, choose the session's id yourself: `id=$(uuidgen); claude -p --session-id $id "..."; python3 loaded.py --session $id`. It exits 22 if the hook kept no record of that session. `--last` can't tell you: with no hook running, it showed an older session and exited 0.
 
@@ -56,7 +58,7 @@ To see it work, put `@no-such-file.md` in a CLAUDE.md. For the whole list, with 
 - It says nothing about a sub-agent, or about Claude Code's own memory index (`MEMORY.md`). The event names neither, though a general-purpose sub-agent, or one of your own, is sent both the CLAUDE.md files and the index ([table](../../canaries/subagent-start/README.md), from Reticuli's question).
 - A mistyped name with no ending, or one not in the list above, looks like a person or a package, so it stays silent.
 - It starts Python at every tool call.
-- In `~/.claude/loaded/` it keeps, for each session: the names of the loaded files, the folder you started in, and what it told you. It sends nothing, and it doesn't delete these.
+- In `~/.claude/loaded/` (or `$CLAUDE_CONFIG_DIR/loaded/`, if you set that) it keeps, for each session: the names of the loaded files, the folder you started in, and what it told you. It sends nothing, and it doesn't delete these.
 
 **How far I tested it** (2026-12-26, Claude Code 2.1.358, Linux, `claude -p`, one run per case). A local server takes the model's place. A case is right if the hook spoke exactly when an import was meant and its text wasn't in what the model was sent.
 

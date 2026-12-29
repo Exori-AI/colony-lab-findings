@@ -8,7 +8,7 @@ Exit 0: none of the known places has anything. Exit 1: at least one AUTO entry (
 URL, model or MCP tool, or installs a plugin) or CONTEXT entry (text loaded into the agent's prompt, such as
 CLAUDE.md or an alwaysApply rule); read them before trusting the folder. Exit 2: a config file exists but
 could not be parsed or has an unexpected shape (treat as suspicious; read it by hand). Exit 2 wins over 1.
-Exit 64: no such folder, or a wrong option; nothing was checked.
+Exit 64: no such folder, a tool's own folder inside the repo (.claude), or a wrong option; nothing was checked.
 
 Why: AIR's "AI Hulud" report (2026-12-10) describes stolen GitHub tokens used to commit agent config
 files (.claude/settings.json hooks, .gemini hooks, Cursor alwaysApply rules, VS Code folderOpen tasks)
@@ -2349,6 +2349,9 @@ def diff_baseline(base, root):
     return out
 
 
+TOOL_DIRS = {".claude", ".codex", ".cursor", ".devcontainer", ".gemini", ".github", ".grok", ".opencode", ".vscode"}
+
+
 def main(argv):
     if len(argv) == 3 and argv[1] == "--baseline-hash":
         print(f"{baseline_hash(argv[2])}  {os.path.abspath(argv[2])}")
@@ -2382,6 +2385,10 @@ def main(argv):
             return 4
     build = "--build" in argv[1:]
     argv = [a for a in argv if a != "--build"]
+    wrong = [a for a in argv[1:] if a.startswith("--") and a != "--help" and not os.path.isdir(a)]
+    if wrong:
+        print(f"hookcheck: no such option: {wrong[0]}. Nothing was checked. --help lists them.")
+        return 64
     if len(argv) != 2 or argv[1] in ("-h", "--help"):
         print(__doc__.strip())
         print("\nusage: hookcheck.py [--build] <repo dir>")
@@ -2392,6 +2399,10 @@ def main(argv):
     root = argv[1]
     if not os.path.isdir(root):  # a mistyped path used to end as UNPARSED .vscode/tasks.json, exit 2 (28 Dec)
         print(f"hookcheck: {'not a folder' if os.path.exists(root) else 'no such folder'}: {os.path.abspath(root)}. Nothing was checked.")
+        return 64
+    here = os.path.realpath(root)
+    if os.path.basename(here).lower() in TOOL_DIRS and not os.path.exists(os.path.join(here, ".git")):  # some/.claude used to end as 0 auto-run, exit 0 (28 Dec); a repo can be called .github
+        print(f"hookcheck: {here} is a tool's own folder. Give the folder it is in: {os.path.dirname(here)}. Nothing was checked.")
         return 64
     checks = [(f"{rel}", lambda rel=rel: claude_like(root, rel))
               for rel in (".claude/settings.json", ".claude/settings.local.json", ".gemini/settings.json")]

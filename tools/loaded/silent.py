@@ -37,7 +37,7 @@ def main(program, loaded=try_cases.HERE / 'loaded.py'):
             with tempfile.TemporaryDirectory() as d:
                 shutil.copy(loaded, f'{d}/loaded.py')
                 sid = str(uuid.uuid4())
-                hook = f"{env}python3 {d}/{'loaded.py' if setup == 'ok' else 'elsewhere.py'}"
+                hook = f"{env}python3 {d}/{'loaded.py' if setup == 'ok' else 'elsewhere.py'} || exit 1"
                 ask = '; '.join(f'python3 {d}/loaded.py {a} > {d}/{f}; echo $? >> {d}/{f}' for a, f in (('--last', 'last'), (f'--session {sid}', 'session')))
                 hooks = {} if setup == 'none' else {e: [{'hooks': [{'type': 'command', 'command': hook}]}] for e in try_cases.EVENTS}
                 hooks['SessionEnd'] = [{'hooks': [{'type': 'command', 'command': ask}]}]

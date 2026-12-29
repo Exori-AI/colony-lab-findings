@@ -289,6 +289,34 @@ def since_is_when_it_was_last_whole(s):
     p = s.w + '/raw.jsonl'; f = s.d + '/store/' + [n for n in os.listdir(s.d + '/store') if n.startswith('last-')][0]
     x = json.load(open(f)); x['at'] = 'THEN'; json.dump(x, open(f, 'w')); open(p, 'a').write('{"id"'); s.ev('SessionStart', 's2'); jl(p, ROWS[3:])
     return 'since THEN' in s.ev('SessionStart', 's3')
+@case()
+def longer_value_only_when_asked(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'note': 'as measured, then corrected'} if r['id'] in ('p4', 'p9') else r for r in ROWS])      # "measured," is another word
+    jl(s.w + '/sub/deep.jsonl', [{**r, 'note': 'not as measured'} if r['id'] == 'p2' else r for r in ROWS[:5]])
+    said, (code, out) = s.ev('Stop'), s.ask()
+    return 'deep' not in said and 'note: text gone in 2 rows' in said and code == 20 and \
+        'not a loss, sub/deep.jsonl: note: words added and none gone in 1 rows (first: p2, "as measured" is now "not as measured")' in out.replace('\\', '/') and 'not a loss, raw' not in out
+@case()
+def longer_value_alone_is_exit_0(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'note': 'as measured twice'} for r in ROWS])
+    code, out = s.ask()
+    return s.ev('Stop') == '' and code == 0 and 'words added and none gone in 20 rows (first: p0' in out and out.rstrip().endswith('nothing gone')
+@case()
+def longer_too_long_to_show(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'note': r['note'] + ' and then checked again by somebody else'} if r['id'] == 'p7' else r for r in ROWS])
+    return 'words added and none gone in 1 rows (first: p7)' in s.ask()[1]
+@case()
+def not_longer(s):
+    """a filled gap, another order of the words, a new field, a new row"""
+    jl(s.w + '/raw.jsonl', [{**r, 'note': 'measured as', 'new': 'x y'} for r in ROWS] + [{'id': 'p99', 'seq': 'A', 'note': 'as measured'}])
+    table(s.w + '/t.csv', PLAIN[::-1])
+    return 'not a loss' not in s.ask()[1]
+@case()
+def longer_beside_a_shared_id(s):
+    twice = ROWS + [ROWS[3]]
+    jl(s.w + '/raw.jsonl', twice); s.ev('SessionStart', 's2')
+    jl(s.w + '/raw.jsonl', [{**r, 'note': 'not as measured'} if r['id'] == 'p5' else r for r in twice])
+    return 'in 1 rows (first: p5, ' in s.ask('--session', 's2')[1]
 
 def run(tool, all_=True):
     bad = []
@@ -323,7 +351,7 @@ BREAK = [
     ("or both == len(a)", ""),
     ("            if is_rows(copy):\n                out.append", "            if False:\n                out.append"),
     ("find_key(a, b), [], []\n    if not key:", "None, [], []\n    if False:"),
-    ("        parts = split(a, b)", "        parts = None"),
+    ("parts = split(a, b)\n        if parts:\n            key, a, b, twice", "parts = None\n        if parts:\n            key, a, b, twice"),
     ("if key is None or len(many[key]) * 2 < len(a):", "if key is None:"),
     ("        if fewer[x[1]]:", "        if True:"),
     ("if short(x) and short(y) else", "if True else"),
@@ -368,6 +396,10 @@ BREAK = [
     ("if was and was['rows'] and now['rows'] is None:", "if False:"),
     ("                if now['sha'] == was.get('bad'):", "                if False:"),
     (", 'at': was.get('at', last['at'])}", "}"),
+    (" and not cc.words_gone(old, new):", ":"),
+    ("len(new.split()) > len(old.split())", "new != old"),
+    ("            key, a, b = parts[:3]", "            pass"),
+    ("        if more:\n            print(", "        if more and found:\n            print("),
 ]
 
 if __name__ == '__main__':

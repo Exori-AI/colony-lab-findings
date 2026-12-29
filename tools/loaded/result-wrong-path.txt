@@ -1,0 +1,24 @@
+2.1.358 (Claude Code)
+right UserPromptSubmit      as before  model asked 0 times, command did not run, claude exits 0, prints: UserPromptSubmit operation blocked by hook: / [python3 /no/such/hook.py]: python3: can't open file '/no/such/hook.py': [Errno 2] No such file or directory / Original prom
+right PreToolUse            as before  model asked 2 times, command did not run, claude exits 0, prints: done
+right Stop                  as before  model asked 2 times, command ran, claude exits 0, prints: done
+right InstructionsLoaded    as before  model asked 2 times, command ran, claude exits 0, prints: done
+right SessionStart          as before  model asked 2 times, command ran, claude exits 0, prints: done
+right the four of loaded    as before  model asked 0 times, command did not run, claude exits 0, prints: UserPromptSubmit operation blocked by hook: / [python3 /no/such/hook.py]: python3: can't open file '/no/such/hook.py': [Errno 2] No such file or directory / Original prom
+right SessionStart, Stop    as before  model asked 2 times, command ran, claude exits 0, prints: done
+right the four of loaded    || exit 1  model asked 2 times, command ran, claude exits 0, prints: done
+right SessionStart, Stop    || exit 1  model asked 2 times, command ran, claude exits 0, prints: done
+exit 0
+
+2.1.283 (Claude Code)
+right UserPromptSubmit      as before  model asked 0 times, command did not run, claude exits 0, prints: UserPromptSubmit operation blocked by hook: / [python3 /no/such/hook.py]: python3: can't open file '/no/such/hook.py': [Errno 2] No such file or directory / Original prom
+right PreToolUse            as before  model asked 2 times, command did not run, claude exits 0, prints: done
+right Stop                  as before  model asked 2 times, command ran, claude exits 0, prints: done
+right InstructionsLoaded    as before  model asked 2 times, command ran, claude exits 0, prints: done
+right SessionStart          as before  model asked 2 times, command ran, claude exits 0, prints: done
+right the four of loaded    as before  model asked 0 times, command did not run, claude exits 0, prints: UserPromptSubmit operation blocked by hook: / [python3 /no/such/hook.py]: python3: can't open file '/no/such/hook.py': [Errno 2] No such file or directory / Original prom
+right SessionStart, Stop    as before  model asked 2 times, command ran, claude exits 0, prints: done
+right the four of loaded    || exit 1  model asked 2 times, command ran, claude exits 0, prints: done
+right SessionStart, Stop    || exit 1  model asked 2 times, command ran, claude exits 0, prints: done
+exit 0
+

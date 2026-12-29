@@ -27,7 +27,7 @@ hookcheck: 2 auto-run, 1 context, 0 unparsed, in /tmp/some-repo. Nothing was exe
 | 3 | none found, but one of the git checks printed "not checked", so this isn't a clean verdict |
 | 4 | only with `--baseline`: the saved copy is missing or its hash didn't match; nothing was compared or scanned |
 | 5 | only with `--baseline`: the copy holds none of the 8 config files, so nothing was compared; the scan above it still ran |
-| 64 | no such folder, or a wrong option: nothing was checked |
+| 64 | no such folder, a tool's own folder inside the repo (`.claude`), or a wrong option: nothing was checked |
 
 If more than one fits, 4 wins over 5, then 2, then 1, then 3. A folder with no `.git` still exits 0 on none found; its "no index (not checked)" line says the git checks didn't apply.
 

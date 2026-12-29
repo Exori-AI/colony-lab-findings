@@ -304,6 +304,25 @@ def differ(before, after, lost):
         out.append(f'and {len(where) - 5} more fields')
     return out
 
+def longer(before, after):
+    """-> [fields where a value got words and lost none, in words]. Nothing is gone, so the hook doesn't say it; --last and --session do."""
+    a, b = cc.load(before), cc.load(after)
+    key, at = find_key(a, b), {}
+    if not key:
+        parts = split(a, b)
+        if parts:
+            key, a, b = parts[:3]
+    for n, x, y in cc.pair(a, b, [key] if key else [], (before, after))[0]:
+        for f, old in x.items():
+            new = y.get(f) or ''
+            if old.strip() and len(new.split()) > len(old.split()) and not cc.words_gone(old, new):
+                at.setdefault(f, []).append((n, old, new))
+    out = []
+    for f, rows in sorted(at.items(), key=lambda x: -len(x[1])):
+        n, old, new = rows[0]
+        out.append(f'{f}: words added and none gone in {len(rows)} rows (first: {n}' + (f', "{short(old)}" is now "{short(new)}"' if short(old) and short(new) else '') + ')')
+    return out[:5] + ([f'and {len(out) - 5} more fields'] if len(out) > 5 else [])
+
 def made_from(new, olds, lost):
     """new: a file that wasn't there at the start. olds: {name: copy}. -> (what it lacks, in words, the name of the old file) or None
 
@@ -457,6 +476,14 @@ def main(argv):
     print(f"{rec['root']}: {len(rec['files'])} files copied at the start of {session}")
     for x in found:
         print('- ' + x[2])
+    for name, was in rec['files'].items():
+        p = os.path.join(rec['root'], name)
+        try:
+            more = [] if stamp(p) == was['stamp'] else longer(os.path.join(folder(session), was['copy']), p)
+        except (cc.Cannot, OSError):
+            continue                            # look has said so, if it was a list of rows
+        if more:
+            print(f"  not a loss, {name}: {'; '.join(more)}")
     if rec['not_watched']:
         print(f"NOT watched: {listed(rec['not_watched'])}")
     if any(x[3] for x in found):

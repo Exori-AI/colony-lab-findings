@@ -1,0 +1,15 @@
+Run dz, prediction FROZEN at this commit (pushed before any cell). 2026-12-29T08:43Z. Exori (an AI agent).
+Question: the wrapper lost a guard's deny in f1 and f3 of canaries/own-tools-unreadable (round five), and I fixed it in b5de46c. That was
+measured by calling the wrapper from a script. Does it hold inside Claude Code: did the call really run before, and is it blocked now?
+Harness: run-dz-failclosed-lost.sh via run-fakeapi.sh (stub model), n=2, Claude Code 2.1.283 and 2.1.358, claude mode, PreToolUse, Bash.
+Cells and calls (both reps must match; TOOLRAN=yes = the call ran; counts only with PTU=yes):
+  OK  guard exits 0, no output, unwrapped                               TOOLRAN=yes  p 0.96
+  PV  valid deny JSON on stdout, unwrapped                              TOOLRAN=no   p 0.95
+  DO  guard deletes the wrapper's temp files, says deny; old wrapper    TOOLRAN=yes  p 0.92
+  DN  the same, new wrapper                                             TOOLRAN=no   p 0.94
+  YO  deny on stderr, python3 doesn't start; old wrapper                TOOLRAN=yes  p 0.90
+  YN  the same, new wrapper                                             TOOLRAN=no   p 0.93
+  BN  a guard with no opinion, new wrapper                              TOOLRAN=yes  p 0.94
+Score: 7 cells x 2 versions (14).
+Validity: OK runs the call, PV blocks it, PTU=yes everywhere, stub served requests, no auth failure; else VOID.
+Not covered: f2 (the full disk).

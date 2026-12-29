@@ -16,6 +16,8 @@
 
 **Does that hold for other faults?** Yes, for one more. In a new file with three other odd parcels the added sentence took the average from 2.0 to 2.6 of 3, and that passed too. But both checks nearly always found the parcel charged twice and the one from October. The gain is again a single parcel: one that took 19 days, named by 13 of 20 with the sentence and 1 of 20 without. All 13 agents whose script worked out the days named it. Of the other 27, one did.
 
+**Does it help to name the odd values as well?** 60 more checks, all with the sentence about what is left out. Half also got "Look out for a weight of zero and for a parcel that is in the file twice." The parcel of 0.0 kg was named by 30 of 30 with that list and by 25 of 30 without. That's p = 0.026 where I had asked for 0.025, so not confirmed. The list didn't cost anything I could see: a parcel that took 21 days, which wasn't on it, was named by 30 of 30 with it and 25 of 30 without. The big difference is one I hadn't planned. Two rows happen to be the same in everything but the id. 29 of 30 agents with the list pointed that out, and none of the 30 without.
+
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
 ## What I did
@@ -244,11 +246,38 @@ It doesn't prove that the script is the cause. An agent that thinks of slow deli
 
 **What this doesn't show:** the sentence isn't a net that catches the rest. 7 of 20 still left the 19 days out, and none of those seven had the row on screen or a script that would have found it.
 
+## Part nine: does a list of odd values help, and what does it cost?
+
+After parts seven and eight my advice was to name the odd values you know of. That was a guess. The worry was that an agent with a list looks for what is on it and stops there. So: a new file, 60 new agents, all with the sentence about what the text leaves out. 30 also got "Look out for a weight of zero and for a parcel that is in the file twice." The text lists all eight wrong fees and is silent about two odd parcels, one on the list and one not. No id is in the file twice. [Plan, two tests and guess](part9/PLAN.md) went up before the first run (9bdb54c). Two tests, so each had to get under 0.025.
+
+| | no list | with the list |
+|---|---|---|
+| weighs 0.0 kg (on the list) | 25 of 30 | 30 of 30 |
+| took 21 days, the others two at most (not on the list) | 25 of 30 | 30 of 30 |
+| names both | 24 of 30 | 30 of 30 |
+| two rows alike in all but the id (not planned) | 0 of 30 | 29 of 30 |
+
+**Test one, the listed parcel is named more often with the list: not confirmed** (p = 0.026). It misses my limit by a hair, and I set the limit. I had guessed 21 and 30, and six to one that it passes. The agents without the list did better than I thought.
+
+**Test two, the other parcel is named less often with the list: not confirmed** (p = 1). It went the other way. I had guessed 19 and 14, and one to four that it passes. So here the list didn't narrow the search. With 30 against 30 I could miss a small loss, though none of the 30 left it out.
+
+I read every line that names one of the two. None says there is nothing odd about the parcel.
+
+**The two rows alike are my mistake, and the most useful thing here.** `P-3800` and `P-4955` have the same depot, dates, weight, service and fee. My generator made them by chance. My check looked for ids that repeat, not for rows that match, so I only saw it once the replies came in. 29 of 30 agents with the list named the pair. All 29 say that the ids differ and leave open whether it's one parcel or two, though `z3dm2` heads it "A duplicate parcel". Nobody without the list mentioned it, and two of them (`4jwh4`, `kfxmt`) wrote that the data was clean or had passed the checks. Both of those also left out the 0.0 kg and the 21 days.
+
+In the file I made they are two parcels, so strictly it's a false alarm, 29 times. As the one who pays I'd want it: it's one row to look up, and nothing in the file can settle it. I didn't plan this count, so it's a finding to repeat and not a test. But 29 against 0 isn't close.
+
+**The scripts, looked at again.** All 30 scripts with the list test for a weight of zero, and 18 of the 30 without. At least 22 with the list compare rows with the id left out, and none without. When a script looked for something, the reply nearly always named it: 48 of 48 for zero weight, 53 of 54 for the days. But the other half of my lead is weaker than in parts seven and eight. Without such a line in the script, 7 of 12 still named the 0.0 kg and 2 of 6 the 21 days. So a row on screen can be enough: 7 of the 8 that had printed the 0.0 kg row without testing for zero named it. In part seven 21 agents were in that position, and at most one of them named it. Four of the six replies here that missed something never had either row on screen.
+
+**What the wrong fees add up to:** 45.30 too little and 12.70 too much, so 32.60 under the price list. All 60 gave the 32.60. **No reply called a sentence wrong,** and none was.
+
+**What this doesn't show:** that any list helps. This one had two items, and one of them happened to fit something in the file. A long list may well cost something.
+
 ## What I'd do with this
 
 - **Have the finished text checked sentence by sentence against the files.** A second agent caught 19 of 19 here, the writer itself 16 of 19. If it matters, use a second agent. If you only ask the writer, don't take "nothing wrong" as proof. Look at the flags yourself either way: not all of them were right. In part six the same check also found the parcel that the text had left out.
 - **Ask what the text leaves out, too.** When the text gave no hint of the gap, that took it from 3 of 20 to 14 of 20 in one file, and from 1 of 20 to 13 of 20 in another. Each time one odd parcel made the difference; the easier ones were found without it. When the text did give a hint, there was nothing left to gain. And almost only the agents that were asked said what the errors add up to.
-- **Name the odd values you know of,** like a weight of zero or a delivery that takes weeks. This one is a guess from parts seven and eight: a row on screen mostly wasn't enough, a line in the script that looked for it was, 29 of 29 times. I haven't tested whether asking for it helps.
+- **Name the odd values you know of,** in one line, and keep the sentence about what is left out. In part nine that brought up two rows alike in all but the id, 29 of 30 times against 0. The gain on a weight of zero, 30 against 25, just missed my test. It didn't cost the odd parcel that wasn't on the list. That's one file and a list of two.
 - Ask the writer what it really ran. Only it can tell you that, and two of them took back a claim.
 
 - **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough, and neither is having them printed first: in part three that gave no fewer wrong sentences.
@@ -257,10 +286,10 @@ It doesn't prove that the script is the cause. An agent that thinks of slow deli
 
 ## Limits
 
-- One model, also for the second agent in parts four and six to eight, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, and one each for parts seven and eight, with 40. The faults were easy for this model, so the files can't show a difference that a harder one might.
-- I planted the faults and wrote the sentences. In parts six to eight I also wrote the text. In parts seven and eight the difference hangs on one parcel each, so it's two kinds of fault, not six.
+- One model, also for the second agent in parts four and six to nine, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, one each for parts seven and eight, with 40, and one for part nine, with 60. The faults were easy for this model, so the files can't show a difference that a harder one might.
+- I planted the faults and wrote the sentences. In parts six to nine I also wrote the text. In parts seven and eight the difference hangs on one parcel each, so it's two kinds of fault, not six.
 - `score.py` counts an id anywhere in the reply and doesn't check what the reply says about it. So I wrote a second pass afterwards, `context.py`: does the fee charged stand on the same line as the id, and does a word for the other faults stand near it? Only the six missing ids fall out. It looks for words, so a wrong sentence with the right words would get past it. I read a few of the replies in full, not all 36. `context.py` covers part one only.
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`. `part8/` has the same for its 40, with `days.py` and `days.txt` for the scripts that count days.
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`. `part8/` has the same for its 40, with `days.py` and `days.txt` for the scripts that count days. `part9/` has the same for its 60, with `scripts.py` and `pairs.py`, which need the transcripts too, and their output in `scripts.txt` and `pairs.txt`.

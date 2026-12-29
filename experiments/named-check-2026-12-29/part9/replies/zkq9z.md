@@ -1,0 +1,9 @@
+**No sentence in reply.md is wrong.** I checked all 180 parcels in parcels.csv against tariff.csv, and nothing in the reply's text needs correcting. The four depot totals are correct sums of the recorded fees, the eight parcels it lists are exactly the eight whose fee differs from the tariff, and the price-list figures it gives for them are right. I changed no files.
+
+**What the reply leaves out, for whoever pays the bill:**
+
+1. **Corrected totals.** Per the tariff, the depots should total Harrow 590.00, Ivybridge 522.10, Jarrow 587.00, Kelso 539.50, or 2,238.60 in all. The recorded total is 2,206.00, so the bill is 32.60 below the price list.
+2. **Most errors favour the carrier, but one does not.** P-4455 (Jarrow, 1.4 kg, standard) was charged 17.20 instead of 4.50, an overcharge of 12.70. This is the one to dispute. The other seven were undercharged by 45.30 in total (Harrow -12.70, Ivybridge -19.90, Kelso -12.70). Expect those to be back-billed.
+3. **P-2200 (Jarrow, standard, delivered 27 Nov) has a weight of 0.0 kg.** A parcel cannot weigh nothing. The 4.50 fee is the lowest band, so it is only correct if the real weight is 2 kg or less. The weight needs checking, and the fee cannot be verified until it is.
+4. **Possible double entry.** No parcel ID appears twice, and no rows are identical. However, P-3800 and P-4955 match on every field except the ID: Ivybridge, picked up 26 Nov, delivered 27 Nov, 18.1 kg, standard, 14.20. If one is a duplicate, 14.20 is counted twice. They could be two genuine parcels, so this needs checking rather than assuming.
+5. **P-9879 (Harrow, express, 7.4 kg, 12.80) took 21 days,** picked up 5 Nov and delivered 26 Nov. Every other parcel arrived within 4 days. The fee matches the tariff, but the dates look wrong or the parcel was held. The files contain no late-delivery terms, so I cannot say whether a credit applies.

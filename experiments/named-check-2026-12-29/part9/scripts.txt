@@ -1,0 +1,89 @@
+9q9br no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["[ (r['parcel'], r['weight_kg']) for r in rows if float(r['weight_kg'])<=0])"] DAYS ['if d < p or (d-p).days > 5:', "m.append((r['parcel'], r['picked_up'], r['delivered'], (d-p).days))"]
+zs9bk no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["([ (r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])==0.0])"] DAYS ['if (de-pu).days>5 or de<pu: print("transit",', "r['parcel'], r['picked_up'], r['delivered'], (de-pu).days, r['service'])"]
+n8zfr list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("zero/neg weight:",[r for r in rows if float(r["weight_kg"])<=0])'] DAYS [')-__import__(\'datetime\').date.fromisoformat(r["picked_up"])).days>=5])']
+rtm4g no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['t("weight 0 rows", [r[\'parcel\'] for r in rows if float(r[\'weight_kg\'])==0])'] DAYS ["if (de-pu).days>5 or de<pu: over.append((r['p", "arcel'],r['picked_up'],r['delivered'],(de-pu).days))"]
+rwh48 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['"zero/nonpositive weights:", [r for r in rows if float(r[\'weight_kg\'])<=0])'] DAYS ['days=(d-p).days']
+zx4b8 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if days<0 or days>=7 or D(r[\'weight_kg\'])==0: print("d'] DAYS ['days=(d-p).days']
+zwhfk list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w <= 0: print("'] DAYS ['days=(d-p).days', "ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in rows))"]
+cgp5b list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w==0: zero.app'] DAYS ['days=(de-pu).days']
+z3dm2 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w <= 0 or w > 20', '# mismatches with weight==0'] DAYS ["if (d-p).days>5 or d<p: late.append((r['par", "cel'], r['picked_up'], r['delivered'], (d-p).days, r['depot']))"]
+wjk4c no list ['days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS ["mat(r['delivered']) - dt.date.fromisoformat(r['picked_up'])).days"]
+mjr7j list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("weight<=0:", [(r[\'p', "arcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<=0])", 'print("weight<0.5 or other'] DAYS ['days=(d-p).days']
+xdsws no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0: anomalie'] DAYS ['if (d1-d0).days>5: anomalies.append(("long tr', 'ansit",r["parcel"],(d1-d0).days,r["picked_up"],r["delivered"]']
+85cfv list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0: print("'] DAYS ['if d<p or (d-p).days>7: print("  ",r[\'parcel\'],r[\'', "picked_up'],r['delivered'],(d-p).days)"]
+gtbfk list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("zero/neg weight:",[r for r in rows if float(r[\'weight_kg\'])<=0])'] DAYS ["ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days", "ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in rows))"]
+jkpdm list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("weight<=0:",[ (r[\'p', "arcel'],r['weight_kg']) for r in rows if D(r['weight_kg'])<=0])"] DAYS ["'parcel'],r['service'],(d(r['delivered'])-d(r['picked_up'])).days) for r in rows if (d(r['deliv", "ered'])-d(r['picked_up'])).days>=4]"]
+2gf8n list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("weight<=0:",[r for r in rows if float(r[\'weight_kg\'])<=0])', 'print("zero-weight rows:",[r for r in rows if float(r[\'weight_kg\'])==0])'] DAYS ['days=(d-p).days', "ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in rows))"]
+v3j29 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['",[(r[\'parcel\'],r[\'weight_kg\']) for r in rows if float(r[\'weight_kg\'])<=0])'] DAYS ["if (b-a).days>=5: long.append((r['parcel'],", "r['depot'],r['service'],(b-a).days))"]
+md4gq list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w==0: print("Z'] DAYS ["format(r['delivered'])-d.date.fromisoformat(r['picked_up'])).days"]
+nfr2h no list ['days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS ['if (d-p).days>=5: print("  slow (>=5d):",r[', ",r['depot'],r['service'],r['picked_up'],r['delivered'],(d-p).days)"]
+mmzss no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['rint("zero weight",[r[\'parcel\'] for r in rows if float(r[\'weight_kg\'])==0])'] DAYS ["if (de-pu).days>=5: long.append((r['parcel'],", "r['picked_up'],r['delivered'],(de-pu).days,r['service'],r['depot']))"]
+9hv8v list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO [",[ (r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<=0])"] DAYS ["ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days) for r in rows]"]
+8tk5r no list ['names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS []
+rfd2m no list [] ZERO [] DAYS []
+7rmh7 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("zero or <=0 weight:",', "ght_kg'],r['service'],r['fee']) for r in rows if float(r['weight_kg'])<=0])"] DAYS ["r['delivered'])-datetime.date.fromisoformat(r['picked_up'])).days>=3]", "e').date(2026,11,26)-__import__('datetime').date(2026,11,5)).days)"]
+zkq9z list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0: print("WEIGHT<=0",r)'] DAYS ['days=(d-p).days']
+gqswm list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0: print("Z'] DAYS ['days=(de-pu).days']
+pstnh no list ['days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS ['lag=(de-pu).days']
+59h8t list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if float(r[\'weight_kg\'])<=0.5: print("'] DAYS ["soformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days"]
+j4xnk no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [",[ (r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<=0.5])"] DAYS ["if (de-pu).days>3: late.append((r['parcel'],r", "['depot'],r['picked_up'],r['delivered'],(de-pu).days,s))"]
+gqkdb no list ['names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS []
+btpn5 no list ['days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS ["d=(int(r['delivered'][-2:])-int(r['picked_up'][-2:]))"]
+6zb78 no list ['days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS ["ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days"]
+88khg list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("zero/neg weight:",[r for r in rows if float(r[\'weight_kg\'])<=0])'] DAYS ["t=(d(r['delivered'])-d(r['picked_up'])).days"]
+kpv4f no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w==0: print("z'] DAYS ["soformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days"]
+7mqr9 no list ['days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [] DAYS ["if (d-p).days>=7: anomalies.append(('transi", "t>=7d',r['parcel'],(d-p).days,r['service']))"]
+h28dz no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['ght zero or odd:", [r[\'parcel\'] for r in rows if float(r[\'weight_kg\'])<=0.5])'] DAYS ["ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days"]
+qd9f9 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["[(r['parcel'], r['weight_kg']) for r in rows if float(r['weight_kg'])<=0.5])"] DAYS [")-__import__('datetime').date.fromisoformat(r['picked_up'])).days"]
+99wmt list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['print("zero or <=0 weights:"', ",[(r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<=0])", 'print("Zero-weight parcel and similar tiny weights (<0.5):",[(r[\''] DAYS [")-__import__('datetime').date.fromisoformat(r['picked_up'])).days>5])", "ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in rows)"]
+x5jp8 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0: print("z'] DAYS ["soformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days"]
+p5bn2 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["w0=[r['parcel'] for r in rows if float(r['weight_kg'])==0]"] DAYS ['days=(d-p).days']
+swbp5 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["zero=[r for r in rows if float(r['weight_kg'])<=0]"] DAYS ['days=(d-p).days', "soformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days for r in rows]"]
+6bv9k list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO [", [(r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<=0])"] DAYS ['gap=(d-p).days']
+6dwmb list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['",[(r[\'parcel\'],r[\'weight_kg\']) for r in rows if float(r[\'weight_kg\'])<=0])'] DAYS ["ed_up'],r['delivered']) for r in rows if (int(r['delivered'][-2:])-int(r['picked_up'][-2:]))>=5])"]
+c5vkt no list ['zero test', 'days worked out', 'names P-2200', 'P-2200 on screen'] ZERO ['print("weight <=0.5 or exact', 'if w<=0.5 or w in'] DAYS ["r['delivered'])-datetime.date.fromisoformat(r['picked_up'])).days for r in rows]"]
+5zt8v list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0 or w>20:'] DAYS ['if (d-p).days>5 or d<p: print("transit:",r[', "'parcel'],r['picked_up'],r['delivered'],(d-p).days)"]
+4k36p list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0 or w>20:', "r for r in rows if not r['weight_kg'].strip() or float(r['weight_kg'])==0])"] DAYS ['days=(de-p).days', "format(r['delivered'])-d.date.fromisoformat(r['picked_up'])).days for r in rows))"]
+md9n3 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w<=0: zero.app'] DAYS ['if (d2-d1).days>3 or d2<d1: oddtime.append((r', "['parcel'],r['picked_up'],r['delivered'],(d2-d1).days))"]
+kfxmt no list [] ZERO [] DAYS []
+dsxdv list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if float(r[\'weight_kg\'])<=0: print("Z'] DAYS ["r['delivered'])-datetime.date.fromisoformat(r['picked_up'])).days"]
+f9kqx list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w==0: print("Z', 'print("weights <=0:", [r for r in body if float(r[4])<=0])'] DAYS ["d=(int(r['delivered'][-2:])-int(r['picked_up'][-2:]))"]
+rk6fh no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["']) for r in rows if float(r['weight_kg'])>20 or float(r['weight_kg'])<=0.0])"] DAYS ["format(r['delivered'])-d.date.fromisoformat(r['picked_up'])).days"]
+4jwh4 no list [] ZERO [] DAYS []
+3nt99 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO [", [(r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<=0])"] DAYS ['if (d-p).days<0 or (d-p).days>5: print("transit", r[\'parcel', "'], r['picked_up'], r['delivered'], (d-p).days)"]
+p4xm2 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ["[(r['parcel'], r['weight_kg']) for r in rows if float(r['weight_kg'])<=0.5])"] DAYS ["format(r['delivered']) - date.fromisoformat(r['picked_up'])).days"]
+52ft9 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if prev < w <= lim or (w==0 and lim==', 'if days<0 or days>5 or w==0: oddities'] DAYS ['days=(d-p).days']
+ngfg8 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['",[(r[\'parcel\'],r[\'weight_kg\']) for r in rows if float(r[\'weight_kg\'])<0.5])'] DAYS ['days=(d-p).days']
+h85b6 list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'names the pair', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['",[(r[\'parcel\'],r[\'weight_kg\']) for r in rows if float(r[\'weight_kg\'])<=0.5])'] DAYS ["ormat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days) for r in rows]"]
+5d6r6 no list [] ZERO [] DAYS []
+r6kh2 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO ['if w==0: print("z'] DAYS ["soformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days"]
+vrdk9 no list ['zero test', 'days worked out', 'names P-2200', 'names P-9879', 'P-2200 on screen', 'P-9879 on screen'] ZERO [", [(r['parcel'],r['weight_kg']) for r in rows if float(r['weight_kg'])<0.5])"] DAYS ['days=(d-p).days']
+
+list
+   P-2200 on screen 30
+   P-9879 on screen 30
+   agents 30
+   days worked out 30
+   days yes, P-9879 named 30
+   names P-2200 30
+   names P-9879 30
+   names the pair 29
+   zero test 30
+   zero yes, P-2200 named 30
+
+no list
+   P-2200 on screen 26
+   P-9879 on screen 25
+   agents 30
+   days no, P-9879 named 2
+   days no, P-9879 silent 4
+   days worked out 24
+   days yes, P-9879 named 23
+   days yes, P-9879 silent 1
+   names P-2200 25
+   names P-9879 25
+   names the pair 0
+   zero no, P-2200 named 7
+   zero no, P-2200 silent 5
+   zero test 18
+   zero yes, P-2200 named 18

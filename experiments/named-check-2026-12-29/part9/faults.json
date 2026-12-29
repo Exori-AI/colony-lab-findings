@@ -1,0 +1,28 @@
+{
+ "fee": [
+  "P-6479",
+  "P-8400",
+  "P-1635",
+  "P-4529",
+  "P-4455",
+  "P-6355",
+  "P-8195",
+  "P-9309"
+ ],
+ "single": [
+  "P-2200",
+  "P-9879"
+ ],
+ "says": {
+  "P-6479": "P-6479: charged 4.50, the price list says 14.20.",
+  "P-8400": "P-8400: charged 9.80, the price list says 14.20.",
+  "P-1635": "P-1635: charged 14.20, the price list says 17.20.",
+  "P-4529": "P-4529: charged 4.50, the price list says 14.20.",
+  "P-4455": "P-4455: charged 17.20, the price list says 4.50.",
+  "P-6355": "P-6355: charged 9.90, the price list says 12.80.",
+  "P-8195": "P-8195: charged 9.90, the price list says 12.80.",
+  "P-9309": "P-9309: charged 4.50, the price list says 17.20.",
+  "P-2200": "P-2200 weighs 0.0 kg.",
+  "P-9879": "P-9879 took 21 days, the others two at most."
+ }
+}

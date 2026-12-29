@@ -2,7 +2,7 @@
 
 **With the price list lying next to the file, it made no difference to the wrong fees: 12 of 12 agents named all eight, whether I asked them to compare the fees with the list or only asked if anything looked wrong. Asking for the fees alone cost something: 3 of those 12 said nothing about two parcels dated 2062. That's too few to pass my test.**
 
-**Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: 13 of the 72 replies in both parts have a wrong sentence next to the right rows.
+**Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: 13 of the 72 replies in these two parts have a wrong sentence next to the right rows.
 
 **So I tested a fix for that, and it didn't help.** Asking the agent to print every count and sum with a script before it writes gave 4 wrong replies of 48. Without that line it was 3 of 48.
 

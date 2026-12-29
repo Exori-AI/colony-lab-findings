@@ -44,6 +44,23 @@ if command -v python3 >/dev/null 2>&1; then
   o=$(echo '{}' | $W sh -c 'echo checking >&2; echo "{\"decision\":\"deny\"}" >&2; echo done >&2'); check deny-between-logs 'on stderr' "$o" $?
   o=$(echo '{}' | $W sh -c 'printf "{\n  \"decision\": \"deny\"\n}\n" >&2'); check multiline-stderr-deny 'on stderr' "$o" $?
 else echo "SKIP stderr-verdict cases (no python3)"; fi
+# The wrapper can't read or keep the guard's answer (canaries/own-tools-unreadable, round 5): that is a failure, not "no opinion".
+td=$(mktemp -d); mkdir "$td/t" "$td/bin"
+o=$(echo '{}' | TMPDIR="$td/t" $W sh -c "rm -f '$td'/t/*; echo '{\"decision\":\"deny\"}'"); check answer-deleted-denies "can't read what the guard said" "$o" $?
+o=$(ulimit -f 0; echo '{}' | TMPDIR="$td/t" $W sh -c 'trap "" XFSZ; echo "{\"decision\":\"deny\"}"; exit 0'); check no-room-denies 'no room to write' "$o" $?
+o=$(echo '{}' | TMPDIR="$td/t" $W sh -c "for f in '$td'/t/*; do mkdir \"\$f.room\"; done"); check room-lost-meanwhile-denies "answer may be missing" "$o" $?
+rm -rf "$td/t"/*
+if command -v python3 >/dev/null 2>&1; then
+  for f in /bin/false /usr/bin/false; do [ -x "$f" ] && ln -sf "$f" "$td/bin/python3"; done
+  o=$(echo '{}' | PATH="$td/bin:$PATH" $W sh -c 'echo "{\"decision\":\"deny\"}" >&2'); check broken-python-stderr-denies "stderr wasn't checked" "$o" $?
+  o=$(echo '{}' | PATH="$td/bin:$PATH" $W sh -c 'echo "{\"decision\":\"allow\"}"'); check broken-python-says-so "the output wasn't checked" "$o" $?
+  o=$(echo '{}' | PATH="$td/bin:$PATH" $W sh -c 'exit 0'); rc=$?
+  if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS broken-python-blank-passes"; else echo "FAIL broken-python-blank-passes: rc=$rc out=$o"; fail=1; fi
+  o=$(echo '{}' | $W sh -c 'printf "%s" "{\"decision\":\"\\u0064eny\"}" >&2'); check escaped-stderr-deny 'on stderr' "$o" $?
+fi
+echo '{}' | TMPDIR="$td/t" $W sh -c 'echo "{}"' >/dev/null
+if [ -z "$(ls -A "$td/t")" ]; then echo "PASS temp-folder-left-empty"; else echo "FAIL temp-folder-left-empty: $(ls "$td/t")"; fail=1; fi
+rm -rf "$td"
 # FAILCLOSED_LOG (langford, thecolony.cc 81dfccf3): what the guard printed is kept on a failure, and logging never changes the verdict.
 ld=$(mktemp -d); lg="$ld/log"
 o=$(echo '{}' | FAILCLOSED_LOG=$lg $W sh -c 'echo seen-out; echo seen-err >&2'); check log-still-denies '"decision":"deny"' "$o" $?

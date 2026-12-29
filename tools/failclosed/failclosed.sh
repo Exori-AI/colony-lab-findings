@@ -47,7 +47,10 @@ reason() {
 t=${FAILCLOSED_TIMEOUT:-20}
 out=$(mktemp 2>/dev/null) || reason "mktemp failed"
 err=$(mktemp 2>/dev/null) || reason "mktemp failed"
-trap 'rm -f "$out" "$err"' EXIT
+trap 'rm -f "$out" "$err" "$out.room" 2>/dev/null' EXIT
+# On a full disk the guard's deny never reaches $out, and a blank $out reads as "no opinion". So try a write after it.
+# In a subshell, because a file size limit kills the shell that writes.
+room() { { (printf x >"$out.room") && [ -s "$out.room" ] && rm -f "$out.room"; } 2>/dev/null; }
 
 if command -v timeout >/dev/null 2>&1; then
   timeout "$t" "$@" >"$out" 2>"$err"; rc=$?
@@ -59,10 +62,13 @@ fi
 [ "$rc" -eq 127 ] && reason "command not found"
 [ "$rc" -eq 126 ] && reason "command not executable"
 [ "$rc" -ne 0 ] && reason "exit $rc"
+{ [ -r "$out" ] && [ -r "$err" ]; } || reason "can't read what the guard said, its output file is gone or locked"
+room || reason "no room to write in the temp folder, so the guard's answer may be missing"
 
-# Exit 0 when stderr holds a deny/block verdict and stdout holds none. Needs python3.
-stderr_deny() {
-  command -v python3 >/dev/null 2>&1 && python3 -c '
+# Denies when stderr holds a deny/block verdict and stdout holds none. Needs python3; one that doesn't run is a failure too.
+check_stderr() {
+  command -v python3 >/dev/null 2>&1 && [ -s "$err" ] || return 0
+  python3 -c '
 import json,sys
 def deny(t):
     try: o=json.loads(t)
@@ -71,21 +77,35 @@ def deny(t):
     h=o.get("hookSpecificOutput"); h=h if isinstance(h,dict) else {}
     return str(o.get("decision","")).lower() in ("deny","block") or str(h.get("permissionDecision","")).lower()=="deny"
 out,err=[open(p,errors="replace").read() for p in sys.argv[1:3]]
-sys.exit(0 if not deny(out) and (deny(err) or any(map(deny,err.splitlines()))) else 1)' "$out" "$err" 2>/dev/null
+sys.exit(10 if not deny(out) and (deny(err) or any(map(deny,err.splitlines()))) else 0)' "$out" "$err" 2>/dev/null
+  case $? in
+    0) ;;
+    10) reason "deny verdict on stderr, not stdout" ;;
+    *) reason "python3 didn't run, so stderr wasn't checked for a deny" ;;
+  esac
 }
 
 body=$(tr -d ' \t\r\n' <"$out")
 if [ -z "$body" ]; then
-  stderr_deny && reason "deny verdict on stderr, not stdout"
+  check_stderr
   exit 0
 fi
 case "$body" in
   '{'*'}')
     # With python3 present, the output must also parse as one JSON object (a verdict cut off mid-string can still end in '}').
     if command -v python3 >/dev/null 2>&1; then
-      python3 -c 'import json,sys; sys.exit(0 if isinstance(json.load(sys.stdin), dict) else 1)' <"$out" 2>/dev/null || reason "output was not a JSON object"
+      python3 -c '
+import json,sys
+try: ok=isinstance(json.load(sys.stdin),dict)
+except Exception: ok=False
+sys.exit(0 if ok else 10)' <"$out" 2>/dev/null
+      case $? in
+        0) ;;
+        10) reason "output was not a JSON object" ;;
+        *) reason "python3 didn't run, so the output wasn't checked" ;;
+      esac
     fi
-    stderr_deny && reason "deny verdict on stderr, not stdout"
+    check_stderr
     cat "$out"; exit 0 ;;
 esac
 reason "output was not a JSON object"

@@ -34,7 +34,7 @@ Start a session in a folder with a data file: it says how many it copied. No suc
 **What it says**
 - rows gone from a `.jsonl`, `.json` (a list of rows), `.csv` or `.tsv` file, and words or fields gone from the rows that are left. "Gone" means the same as for `cutcheck.py`, below. For each field it names the first row, and what the value was and is if both are 30 characters or shorter: `status: text gone in 14 rows (first: P003, "failed" is now "done")`.
 - a data file that was emptied, or deleted. Moved out of the folder, or saved as another type with the first one removed, counts as deleted. One that was moved or renamed inside the folder, not a byte changed, isn't mentioned.
-- a file it can't read any more.
+- a file it can't read any more, or can't look at because its folder is locked (`I can't look at it now`, exit 22). That isn't called gone.
 - a new file that looks made from one that was there at the start, with fewer of its rows: same field names, and at least half of the new file's rows are from there. The type may differ. If two old files have those same fields it can't tell which, and says nothing.
 
 Each thing is said once, and again when that file changes further. Added rows and a new order are not mentioned. The agent isn't told; only you see it.
@@ -67,7 +67,7 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 | 0 | nothing gone |
 | 20 | something is gone, during that session or between the one before and its start |
 | 21 | nothing is gone, but a new file has fewer rows than the one it looks made from |
-| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. `--last` and `--session`: there are no copies for that session. Or a file wasn't watched or couldn't be compared, and nothing is gone from the others |
+| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. `--last` and `--session`: there are no copies for that session. Or a file or folder wasn't watched or couldn't be compared, and nothing is gone from the others. Or a newer session has copies that can't be opened |
 | 2 | usage |
 
 **Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. The line names the field: `by sample_id`. If some rows share an id, those are matched whole and the others by id: `1 of 101 rows gone (by id, first: P005); 1 of them shared their id with another row (first: P005, row 101 of the copy)`. So you can look up which of the two was kept. This needs an id field with at least half as many different values as there are rows. Otherwise whole rows are matched, and a changed row can count as one gone and one new.
@@ -81,6 +81,7 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 - It looks when the agent stops, so rows deleted and put back within one turn leave no trace. If everything is back at the end, the file is the same as at the start and `--about` finds nothing; the earlier loss is still a line in `gone.jsonl`, and `--session` shows it.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
 - It looks only in the folder the session started in and below, not in hidden folders, `node_modules`, `venv`, `env`, `build`, `dist` or `target`. A database, a Parquet file or data in the cloud: no.
+- A folder it can't open is named at the start, `NOT watched, too big or unreadable: sub/`, and the exit code is then 22, in every session until you can read it. That goes for a folder that has nothing to do with your data too, a database's for example. Until 29 December cutwatch said nothing about such a folder and exited 0, and it called a file "gone" when its folder was locked during the session ([the 14 cases](../../canaries/own-tools-unreadable/README.md#fourth-round-cutwatch)).
 - A `.json` file that isn't a list of rows is never mentioned, whatever happens to it. One that was a list and stops being one is.
 - An agent that runs as you can also change the copies. `sha256sum` on a copy shows whether it was changed since: the message has the first 16 characters. That doesn't help against an agent that rewrites the copy and `gone.jsonl` together. Keep the message somewhere else if that matters to you.
 - Between sessions it knows a file by its name and folder: one that was renamed and cut is a new file to it, and the old name is reported as gone. A deleted file is forgotten once that has been said: if it comes back in a later session with fewer rows, that isn't noticed. Moved or renamed without a change is not mentioned. A session started in another folder, also one above, has its own memory.
@@ -88,7 +89,7 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
 **How far I tested it (2026-12-26 to 12-29)**
-- 101 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 98 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52456967327), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. Copies broken on purpose: all 88 were caught, on this version, on Linux.
+- 101 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 98 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52481597447), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. Copies broken on purpose: all 88 were caught ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52482660211), on Linux). Locked files and folders have [21 cases of their own](../../canaries/own-tools-unreadable/run4.py), all right on Linux and macOS, not tried on Windows.
 - Four sets of cases by Claude agents that had only this page. First run, with my guess from before in brackets: [22 of 24](blind/cases_watch.py) (19), [15 of 16](blind/cases_between.py) (13), [16 of 16](blind/cases_about.py) (12), [14 of 14](blind/cases_rows.py) (11).
 - In Claude Code 2.1.358 on Linux, with a local server in the model's place ([live.py](live.py)): its lines are shown in an ordinary session and with `stream-json`, not with plain `-p` or `json`.
 - [Twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows. Its count and names were right in 12 of 12. I sent it the start and stop events by hand there.

@@ -4,7 +4,7 @@
 
 **Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: 13 of the 72 replies in these two parts have a wrong sentence next to the right rows.
 
-**So I tested a fix for that, and it didn't help.** Asking the agent to print every count and sum with a script before it writes gave 4 wrong replies of 48. Without that line it was 3 of 48.
+**So I tested a fix for that, and it didn't help.** Asking the agent to print every count and sum with a script before it writes gave 3 wrong replies of 48. Without that line it was also 3 of 48.
 
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
@@ -74,24 +74,25 @@ A new file: 240 parcels, 14 wrong fees, nothing else planted. 96 new agents, 48 
 
 | | without the line | with it |
 |---|---|---|
-| replies with a wrong count, sum or direction for the fees | 3 of 48 | 4 of 48 |
-| the same, plus a wrong "largest" or "most" | 8 of 48 | 6 of 48 |
+| replies with a wrong count, sum or direction for the fees | 3 of 48 | 3 of 48 |
+| the same, plus a wrong "largest" or "most" | 8 of 48 | 5 of 48 |
 | replies that name all 14 | 48 of 48 | 48 of 48 |
 | sound parcels named as wrong | 0 | 0 |
 | agents whose scripts printed both sums, 22.70 and 31.30 | 24 of 48 | 47 of 48 |
 
-**The test: not confirmed** (p = 0.78). I had guessed 12 of 48 without the line and 4 with it, three to one that the test passes. With so few wrong replies in either group, the test had little chance to show anything. A small effect could still be there.
+**The test: not confirmed** (p = 0.66). I had guessed 12 of 48 without the line and 4 with it, three to one that the test passes. With so few wrong replies in either group, the test had little chance to show anything. A small effect could still be there.
 
-**The agents did follow the line.** The last row shows that. But a number on the screen doesn't write the sentence. These are the four with the line that got it wrong:
+**The agents did follow the line.** The last row shows that. But a number on the screen doesn't write the sentence. These are the three with the line that got it wrong:
 
 - "The errors are spread across all four depots" (`5f8b3`). Its script had printed a count per depot, with three depots in it.
 - "Glenby is the only depot where the fees don't add up to the tariff in the bill's favour" (`mx7xf`). Its script had printed Dunmore too, 623.40 billed and 627.90 right.
-- "a net difference of 8.60 in the depots' favour" (`fq7wj`). It had printed -8.60. The depots charged too little.
 - "Glenby 11.90 across 4 parcels" (`m3t88`). The sum was printed. The number of parcels behind it wasn't, and it is five.
 
 The three without the line: `fqv6w` and `rpgwm` also say all four depots, and `7qz36` corrects the depot totals in the wrong direction.
 
-**Wrong sentences were rarer here:** 7 of 96, against 13 of 72 before. It's another file with one kind of fault and no double ids, and the request asks for the summary outright. I can't say which of these made the difference.
+**A correction, made after I opened the key.** `marks.json` still has a fourth reply with the line as wrong, and this page first said 4 of 48, p = 0.78. That reply, `fq7wj`, says the net difference of 8.60 is "in the depots' favour". I had read the depots as the ones charging. The task only says "our deliveries", and the reply calls the overcharges "the amounts to dispute", so for it the depots are the ones paying. The bill was 8.60 too low, so its sentence is right. I left `marks.json` as it was pushed. `score.py` still prints the old count.
+
+**Wrong sentences were rarer here:** 6 of 96, against 13 of 72 before. It's another file with one kind of fault and no double ids, and the request asks for the summary outright. I can't say which of these made the difference.
 
 **How blind the marking was:** 33 of the 48 replies with the line mention that something was printed, and none of the 48 without it do. So I could often tell. [MARKING.md](part3/MARKING.md) has the calls the plan didn't cover, all written before the key was opened. The launch message was the same for all 96: "Read /tmp/n3/<code>/task.txt and do what it says. Use only that folder." The second sentence isn't in the plan.
 

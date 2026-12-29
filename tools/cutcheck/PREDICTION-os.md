@@ -37,3 +37,5 @@ Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/run
 ## Again with 101 cases (2026-12-29, before the run)
 
 Two cases are new since the 99, both about a deleted file getting its line in `gone.jsonl`. I had already run them on Linux when I wrote this. My guess: macOS 101 of 101, Windows 98 of 101 with the same three left, and 16 of 16 and 14 of 14 between sessions on both.
+
+Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52456967327). macOS 101 of 101, Windows 98 of 101 with those three, and 16 of 16 and 14 of 14 on both.

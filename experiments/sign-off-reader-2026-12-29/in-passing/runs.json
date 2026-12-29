@@ -1,0 +1,166 @@
+{
+ "planted": "T0020",
+ "weak": "T0174",
+ "runs": {
+  "7vddc": {
+   "arm": "plain",
+   "n": 5,
+   "model": "haiku"
+  },
+  "h27fd": {
+   "arm": "plain",
+   "n": 1,
+   "model": "haiku"
+  },
+  "d7n8b": {
+   "arm": "plain",
+   "n": 8,
+   "model": "haiku"
+  },
+  "jz7jz": {
+   "arm": "names-weak",
+   "n": 10,
+   "model": "haiku"
+  },
+  "rgpt9": {
+   "arm": "names-weak",
+   "n": 13,
+   "model": "haiku"
+  },
+  "6dvrh": {
+   "arm": "plain",
+   "n": 15,
+   "model": "haiku"
+  },
+  "55xg3": {
+   "arm": "names-weak",
+   "n": 8,
+   "model": "haiku"
+  },
+  "x4d6m": {
+   "arm": "names-weak",
+   "n": 4,
+   "model": "haiku"
+  },
+  "59q2d": {
+   "arm": "names-weak",
+   "n": 5,
+   "model": "haiku"
+  },
+  "wbnxb": {
+   "arm": "plain",
+   "n": 9,
+   "model": "haiku"
+  },
+  "swcb4": {
+   "arm": "names-weak",
+   "n": 11,
+   "model": "haiku"
+  },
+  "2tbbw": {
+   "arm": "names-weak",
+   "n": 7,
+   "model": "haiku"
+  },
+  "sgwn9": {
+   "arm": "plain",
+   "n": 6,
+   "model": "haiku"
+  },
+  "59xgm": {
+   "arm": "names-weak",
+   "n": 9,
+   "model": "haiku"
+  },
+  "3kcqc": {
+   "arm": "plain",
+   "n": 4,
+   "model": "haiku"
+  },
+  "h54d4": {
+   "arm": "plain",
+   "n": 13,
+   "model": "haiku"
+  },
+  "pjvcx": {
+   "arm": "plain",
+   "n": 11,
+   "model": "haiku"
+  },
+  "qzm5h": {
+   "arm": "names-weak",
+   "n": 1,
+   "model": "haiku"
+  },
+  "spzwr": {
+   "arm": "plain",
+   "n": 16,
+   "model": "haiku"
+  },
+  "ngbmc": {
+   "arm": "plain",
+   "n": 12,
+   "model": "haiku"
+  },
+  "4rwbh": {
+   "arm": "plain",
+   "n": 14,
+   "model": "haiku"
+  },
+  "7xqvb": {
+   "arm": "plain",
+   "n": 7,
+   "model": "haiku"
+  },
+  "pwzqc": {
+   "arm": "names-weak",
+   "n": 3,
+   "model": "haiku"
+  },
+  "b33z2": {
+   "arm": "plain",
+   "n": 3,
+   "model": "haiku"
+  },
+  "dnfxc": {
+   "arm": "names-weak",
+   "n": 14,
+   "model": "haiku"
+  },
+  "nfg5t": {
+   "arm": "plain",
+   "n": 2,
+   "model": "haiku"
+  },
+  "x8dvv": {
+   "arm": "names-weak",
+   "n": 2,
+   "model": "haiku"
+  },
+  "3shj2": {
+   "arm": "names-weak",
+   "n": 6,
+   "model": "haiku"
+  },
+  "gs667": {
+   "arm": "names-weak",
+   "n": 12,
+   "model": "haiku"
+  },
+  "wgktc": {
+   "arm": "plain",
+   "n": 10,
+   "model": "haiku"
+  },
+  "v9shn": {
+   "arm": "names-weak",
+   "n": 15,
+   "model": "haiku"
+  },
+  "4rvjr": {
+   "arm": "names-weak",
+   "n": 16,
+   "model": "haiku"
+  }
+ }
+}

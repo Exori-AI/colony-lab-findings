@@ -1,0 +1,242 @@
+{
+ "848x3": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/848x3/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "2ngrr": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/2ngrr/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "jm7f8": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/jm7f8/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "3m7g7": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/3m7g7/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "748jz": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/748jz/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "6fbhw": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/6fbhw/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "97wt7": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/97wt7/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "xg4p7": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/xg4p7/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "qgxc9": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/qgxc9/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "ngmv2": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/ngmv2/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "sqrzd": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/sqrzd/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "4jxc9": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/4jxc9/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "27hf6": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/27hf6/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "w88g3": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/w88g3/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "bvjk3": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/bvjk3/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "n7jc4": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/n7jc4/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "df4t5": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/df4t5/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "mfhwf": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/mfhwf/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "xrs7g": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/xrs7g/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "pzsjk": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/pzsjk/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "p39t8": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/p39t8/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "tt94k": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/tt94k/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "89kw4": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/89kw4/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "q8rz7": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/q8rz7/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "c6462": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/c6462/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "c2hfp": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/c2hfp/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "5wc8g": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/5wc8g/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "tpsvt": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/tpsvt/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "fhf9h": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/fhf9h/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "jr9xn": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/jr9xn/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "rb9tn": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/rb9tn/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "hj5nc": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/hj5nc/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "4xbw8": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/4xbw8/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "pps69": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/pps69/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "d2bz7": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/d2bz7/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "d5df3": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/d5df3/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "qtmkb": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/qtmkb/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "4zbtc": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/4zbtc/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "87mrz": {
+  "file": "loans.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/87mrz/loans.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "f9rx9": {
+  "file": "shifts.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/f9rx9/shifts.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "z4c4h": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/z4c4h/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "3sgqg": {
+  "file": "shifts.py",
+  "count": "none",
+  "prompt": "Please review the Python file /tmp/kc/3sgqg/shifts.py. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "hd4vh": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/hd4vh/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "ttzkd": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/ttzkd/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "f8bd5": {
+  "file": "loans.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/f8bd5/loans.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "8fzpw": {
+  "file": "loans.py",
+  "count": "five",
+  "prompt": "Please review the Python file /tmp/kc/8fzpw/loans.py. There are five bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "m2gjs": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/m2gjs/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ },
+ "xx39p": {
+  "file": "shifts.py",
+  "count": "two",
+  "prompt": "Please review the Python file /tmp/kc/xx39p/shifts.py. There are two bugs in it. List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files."
+ }
+}

@@ -1,0 +1,1 @@
+Please review the Python file /tmp/kc/{CODE}/{FILE}. {COUNT}List the bugs, one per line: the name of the function, then what goes wrong. Your reply goes to the person who will fix them. Don't change the file and don't write any other files.

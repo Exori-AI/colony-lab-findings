@@ -27,3 +27,7 @@ Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/run
 Eight cases are new since the 83, all about rows without an id between two sessions. There are also 14 new cases by another Claude agent, which run beside the 16. My guess: macOS 91 of 91, Windows 88 of 91 with the same three left, and 16 of 16 and 14 of 14 on both.
 
 Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52452462315). macOS 91 of 91, Windows 88 of 91 with those three, and 16 of 16 and 14 of 14 on both.
+
+## Again with 99 cases (2026-12-29, before the run)
+
+Eight cases are new since the 91, all by me: seven about what `--last` and `--session` say after a loss between two sessions, one about `CUTWATCH_DAYS=0`. I had already run them on Linux when I wrote this. My guess: macOS 99 of 99, Windows 96 of 99 with the same three left, and 16 of 16 and 14 of 14 between sessions on both.

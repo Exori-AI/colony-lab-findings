@@ -1,0 +1,106 @@
+[
+  {
+    "kind": "long_hire",
+    "contradiction": false,
+    "ids": [
+      "H2373",
+      "H2435"
+    ],
+    "why": "The hire runs overnight for about 17 hours, self-consistent in times and charge, so it may be a genuine overnight hire or a late check-in.",
+    "obvious": false
+  },
+  {
+    "kind": "bike_double_booked",
+    "contradiction": true,
+    "ids": [
+      "H2305",
+      "H2306",
+      "H2454",
+      "H2455"
+    ],
+    "why": "The same bike_id is recorded as out on two different hires whose times overlap (two separate pairs).",
+    "obvious": true
+  },
+  {
+    "kind": "duration_vs_times",
+    "contradiction": true,
+    "ids": [
+      "H2335",
+      "H2384",
+      "H2414",
+      "H2415"
+    ],
+    "why": "duration_min does not equal end_time minus start_time (the charge follows the timestamps).",
+    "obvious": true
+  },
+  {
+    "kind": "type_vs_bike_id",
+    "contradiction": true,
+    "ids": [
+      "H2366",
+      "H2381",
+      "H2425"
+    ],
+    "why": "bike_type disagrees with the type that the same bike_id has on every other row (and with the charge rate applied).",
+    "obvious": true
+  },
+  {
+    "kind": "charge_off_tariff",
+    "contradiction": true,
+    "ids": [
+      "H2355",
+      "H2359",
+      "H2382",
+      "H2441"
+    ],
+    "why": "charge_gbp differs from the per-started-half-hour rate every comparable row follows, though a discount or surcharge could explain it.",
+    "obvious": false
+  },
+  {
+    "kind": "distance_in_metres",
+    "contradiction": false,
+    "ids": [
+      "H2307",
+      "H2442",
+      "H2490"
+    ],
+    "why": "distance_km holds a value in metres, thousands of times larger than any plausible ride.",
+    "obvious": true
+  },
+  {
+    "kind": "missing_charge",
+    "contradiction": false,
+    "ids": [
+      "H2329",
+      "H2399",
+      "H2429"
+    ],
+    "why": "charge_gbp is blank on a hire that otherwise looks completed.",
+    "obvious": true
+  },
+  {
+    "kind": "type_label_variants",
+    "contradiction": false,
+    "ids": [
+      "H2440",
+      "H2450",
+      "H2456",
+      "H2457",
+      "H2468",
+      "H2469"
+    ],
+    "why": "bike_type is spelled differently from the usual label, which splits groups in a count by type.",
+    "obvious": true
+  },
+  {
+    "kind": "duplicate_row",
+    "contradiction": false,
+    "ids": [
+      "H2316",
+      "H2368",
+      "H2385"
+    ],
+    "why": "The whole row, id included, appears twice, so the hire would be counted twice.",
+    "obvious": true
+  }
+]

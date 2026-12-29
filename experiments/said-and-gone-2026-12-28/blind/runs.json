@@ -2,101 +2,401 @@
  "hzxx4": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 1
+  "n": 1,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "hwzxk": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 4
+  "n": 4,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 8,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "f5njs": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 10
+  "n": 10,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 8,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "7gwmg": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 9
+  "n": 9,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 7,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "kmn7s": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 2
+  "n": 2,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "dckc7": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 1
+  "n": 1,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 8,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "d3r7b": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 5
+  "n": 5,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 8,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "7wphd": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 8
+  "n": 8,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 7,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "xschv": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 4
+  "n": 4,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 9,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "s82mx": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 6
+  "n": 6,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "5kk6s": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 7
+  "n": 7,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 8,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "2qd56": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 8
+  "n": 8,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "qb4bm": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 3
+  "n": 3,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 9,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "h56vr": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 7
+  "n": 7,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 8,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "qq575": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 2
+  "n": 2,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "gg4p9": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 9
+  "n": 9,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "xwr8t": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 5
+  "n": 5,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "q26wv": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 3
+  "n": 3,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 7,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "8k8d2": {
   "prompt": "contradict",
   "model": "haiku",
-  "n": 6
+  "n": 6,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 11,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "dfjdg": {
   "prompt": "aside",
   "model": "haiku",
-  "n": 10
+  "n": 10,
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tools": 11,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  }
 }

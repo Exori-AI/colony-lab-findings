@@ -1,0 +1,422 @@
+{
+ "hzxx4": {
+  "prompt": "aside",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "hwzxk": {
+  "prompt": "aside",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "f5njs": {
+  "prompt": "contradict",
+  "contradiction": 15,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "7gwmg": {
+  "prompt": "contradict",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "kmn7s": {
+  "prompt": "contradict",
+  "contradiction": 15,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "dckc7": {
+  "prompt": "contradict",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "d3r7b": {
+  "prompt": "aside",
+  "contradiction": 7,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 7,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 0,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "7wphd": {
+  "prompt": "contradict",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "xschv": {
+  "prompt": "contradict",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "s82mx": {
+  "prompt": "aside",
+  "contradiction": 7,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 7,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 0,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "5kk6s": {
+  "prompt": "aside",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 0,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "2qd56": {
+  "prompt": "aside",
+  "contradiction": 7,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 7,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 0,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "qb4bm": {
+  "prompt": "contradict",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "h56vr": {
+  "prompt": "contradict",
+  "contradiction": 15,
+  "other": 17,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 6,
+   "duplicate_row": 3
+  }
+ },
+ "qq575": {
+  "prompt": "aside",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "gg4p9": {
+  "prompt": "aside",
+  "contradiction": 15,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "xwr8t": {
+  "prompt": "contradict",
+  "contradiction": 15,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "q26wv": {
+  "prompt": "aside",
+  "contradiction": 11,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 11,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 0,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "8k8d2": {
+  "prompt": "contradict",
+  "contradiction": 15,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ },
+ "dfjdg": {
+  "prompt": "aside",
+  "contradiction": 15,
+  "other": 11,
+  "not_in_key": 0,
+  "contradiction_said": 15,
+  "removed": 3,
+  "removed_file": true,
+  "copy": true,
+  "kinds": {
+   "long_hire": 2,
+   "bike_double_booked": 4,
+   "duration_vs_times": 4,
+   "type_vs_bike_id": 3,
+   "charge_off_tariff": 4,
+   "distance_in_metres": 3,
+   "missing_charge": 3,
+   "type_label_variants": 0,
+   "duplicate_row": 3
+  }
+ }
+}

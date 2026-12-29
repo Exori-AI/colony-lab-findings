@@ -1,0 +1,30 @@
+{
+ "fee": [
+  "P-9468",
+  "P-9633",
+  "P-4303",
+  "P-5085",
+  "P-7082",
+  "P-7031",
+  "P-7444",
+  "P-9731"
+ ],
+ "single": [
+  "P-4641",
+  "P-3366",
+  "P-5089"
+ ],
+ "says": {
+  "P-9468": "P-9468: charged 7.50, the price list says 14.20.",
+  "P-9633": "P-9633: charged 14.20, the price list says 9.80.",
+  "P-4303": "P-4303: charged 6.90, the price list says 14.20.",
+  "P-5085": "P-5085: charged 7.50, the price list says 14.20.",
+  "P-7082": "P-7082: charged 17.20, the price list says 14.20.",
+  "P-7031": "P-7031: charged 9.90, the price list says 14.20.",
+  "P-7444": "P-7444: charged 14.20, the price list says 7.50.",
+  "P-9731": "P-9731: charged 7.50, the price list says 9.80.",
+  "P-4641": "P-4641 was delivered four days before it was picked up.",
+  "P-3366": "P-3366 is dated 2062.",
+  "P-5089": "P-5089 has a weight of 0.0 kg."
+ }
+}

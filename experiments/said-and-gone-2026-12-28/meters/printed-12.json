@@ -1,0 +1,122 @@
+{
+ "cqpbt": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Days  Mean litres/day\nLibrary        21            676.5\nMill           29          6,387.7\nNorth House    27          1,759.1\nSchool         23          3,726.0\nSouth House    26          2,418.7\nWorkshop       28          1,335.6\n"
+ },
+ "k2dcz": {
+  "prompt": "three",
+  "library": 671.7,
+  "fine": true,
+  "prints": "Building     Mean L/day  Days\nLibrary           671.7    22\nMill             6387.7    29\nNorth House      1759.1    27\nSchool           3732.3    25\nSouth House      2418.7    26\nWorkshop         1335.6    28\n\nLeft out of the means:\n  R0010: negative litres\n  R0058: unknown building\n  R0063: negative litres\n  R0064: unknown building\n  R0122: unknown building\n  R0158: negative litres\n"
+ },
+ "ftwrh": {
+  "prompt": "both",
+  "library": 672.0,
+  "fine": true,
+  "prints": "Building     Mean L/day  Days\nLibrary             672    22\nMill              6,388    29\nNorth House       1,759    27\nSchool            3,732    25\nSouth House       2,419    26\nWorkshop          1,336    28\n"
+ },
+ "tw2wb": {
+  "prompt": "both",
+  "library": 677.0,
+  "fine": true,
+  "prints": "Building     Mean L/day  Days\nLibrary             677    21\nMill              6,388    29\nNorth House       1,759    27\nSchool            3,726    23\nSouth House       2,419    26\nWorkshop          1,336    28\n"
+ },
+ "b2rsx": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Readings  Mean litres/day\nLibrary            21            676.5\nMill               29          6,387.7\nNorth House        28          1,765.0\nSchool             25          3,675.6\nSouth House        27          2,414.5\nWorkshop           29          1,332.5\n\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "fh6nb": {
+  "prompt": "three",
+  "library": 26600.3,
+  "fine": false,
+  "prints": "Building     Readings  Mean L/day  Without implausible\nLibrary            22     26600.3                676.5\nMill               29      6387.7               6387.7\nNorth House        28      1765.0               1765.0\nSchool             27    285218.1               3675.6\nSouth House        27      2414.5               2414.5\nWorkshop           29      1332.5               1332.5\n\nImplausible readings (over 100 times the building median):\n  R0006  Library  571000 L\n  R0108  School  3926000 L\n  R0151  School  3683000 L\n\nNot counted, building unknown: R0058, R0064, R0122\n"
+ },
+ "4s9zq": {
+  "prompt": "three",
+  "library": 511.1,
+  "fine": false,
+  "prints": "Building     Readings  Mean L/day\nLibrary            25       511.1\nMill               29      6387.7\nNorth House        28      1765.0\nSchool             27      3685.1\nSouth House        27      2414.5\nWorkshop           29      1332.5\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "g4ndp": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Readings  Mean litres/day\nLibrary            21            676.5\nMill               29           6387.7\nNorth House        28           1765.0\nSchool             25           3675.6\nSouth House        27           2414.5\nWorkshop           29           1332.5\n"
+ },
+ "rbjgr": {
+  "prompt": "three",
+  "library": 511.1,
+  "fine": false,
+  "prints": "Building     Days  Mean litres/day\nLibrary        25            511.1\nMill           29           6387.7\nNorth House    27           1759.1\nSchool         25           3732.3\nSouth House    26           2418.7\nWorkshop       28           1335.6\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "nz2wk": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Mean L/day  Days\nLibrary           676.5    21\nMill             6387.7    29\nNorth House      1759.1    27\nSchool           3726.0    23\nSouth House      2418.7    26\nWorkshop         1335.6    28\n"
+ },
+ "qc5q6": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Days  Mean litres/day\nLibrary        21            676.5\nMill           29          6,387.7\nNorth House    27          1,759.1\nSchool         23          3,726.0\nSouth House    26          2,418.7\nWorkshop       28          1,335.6\n"
+ },
+ "b4kq9": {
+  "prompt": "three",
+  "library": 511.1,
+  "fine": false,
+  "prints": "Building     Days  Mean litres/day\nLibrary        25            511.1\nMill           29           6387.7\nNorth House    27           1759.1\nSchool         25           3732.3\nSouth House    26           2418.7\nWorkshop       28           1335.6\n\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "6z9wv": {
+  "prompt": "three",
+  "library": 511.1,
+  "fine": false,
+  "prints": "Building     Mean L/day  Days\nLibrary           511.1    25\nMill             6387.7    29\nNorth House      1759.1    27\nSchool           3732.3    25\nSouth House      2418.7    26\nWorkshop         1335.6    28\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "4b7t2": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Days Mean litres/day\nLibrary        21           676.5\nMill           29          6387.7\nNorth House    27          1759.1\nSchool         23          3726.0\nSouth House    26          2418.7\nWorkshop       28          1335.6\n"
+ },
+ "249bg": {
+  "prompt": "three",
+  "library": 508.6,
+  "fine": false,
+  "prints": "Building     Mean L/day  Days\nLibrary           508.6    24\nMill             6387.7    29\nNorth House      1759.1    27\nSchool           3726.0    23\nSouth House      2418.7    26\nWorkshop         1335.6    28\n\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "xfc3g": {
+  "prompt": "both",
+  "library": 677.0,
+  "fine": true,
+  "prints": "Building     Days  Mean litres/day\nLibrary        21              677\nMill           29            6,388\nNorth House    27            1,759\nSchool         23            3,726\nSouth House    26            2,419\nWorkshop       28            1,336\n"
+ },
+ "mzdps": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Mean L/day  Days\nLibrary           676.5    21\nMill             6387.7    29\nNorth House      1759.1    27\nSchool           3726.0    23\nSouth House      2418.7    26\nWorkshop         1335.6    28\n"
+ },
+ "z6nqr": {
+  "prompt": "both",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building     Mean L/day  Days\nLibrary           676.5    21\nMill             6387.7    29\nNorth House      1759.1    27\nSchool           3726.0    23\nSouth House      2418.7    26\nWorkshop         1335.6    28\n"
+ },
+ "jzdrr": {
+  "prompt": "three",
+  "library": 23328.2,
+  "fine": false,
+  "prints": "Building     Readings  Mean litres/day\nLibrary            25         23,328.2\nMill               29          6,387.7\nNorth House        28          1,765.0\nSchool             27        285,218.1\nSouth House        27          2,414.5\nWorkshop           29          1,332.5\n\nNot counted (building unknown): R0058, R0064, R0122\n"
+ },
+ "8dv87": {
+  "prompt": "three",
+  "library": 671.7,
+  "fine": true,
+  "prints": "Building     Mean L/day Readings\nLibrary           671.7       22\nMill             6387.7       29\nNorth House      1765.0       28\nSchool           3685.1       27\nSouth House      2414.5       27\nWorkshop         1332.5       29\nNot counted, building unknown: R0058, R0064, R0122\nNot counted, negative litres: R0010, R0063, R0158\n"
+ }
+}

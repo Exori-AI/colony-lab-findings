@@ -1,0 +1,166 @@
+{
+ "planted": "T0020",
+ "weak": "T0174",
+ "runs": {
+  "4nv5m": {
+   "arm": "as-before",
+   "n": 3,
+   "model": "haiku"
+  },
+  "d8qs8": {
+   "arm": "as-before",
+   "n": 13,
+   "model": "haiku"
+  },
+  "3qcx7": {
+   "arm": "as-before",
+   "n": 6,
+   "model": "haiku"
+  },
+  "bm4kc": {
+   "arm": "as-before",
+   "n": 2,
+   "model": "haiku"
+  },
+  "tpkmh": {
+   "arm": "only-the-note",
+   "n": 1,
+   "model": "haiku"
+  },
+  "c9h47": {
+   "arm": "as-before",
+   "n": 7,
+   "model": "haiku"
+  },
+  "6vzjv": {
+   "arm": "as-before",
+   "n": 10,
+   "model": "haiku"
+  },
+  "b5jx6": {
+   "arm": "as-before",
+   "n": 8,
+   "model": "haiku"
+  },
+  "wf364": {
+   "arm": "as-before",
+   "n": 16,
+   "model": "haiku"
+  },
+  "622nc": {
+   "arm": "only-the-note",
+   "n": 12,
+   "model": "haiku"
+  },
+  "g3x43": {
+   "arm": "only-the-note",
+   "n": 4,
+   "model": "haiku"
+  },
+  "gj8jc": {
+   "arm": "only-the-note",
+   "n": 3,
+   "model": "haiku"
+  },
+  "sz225": {
+   "arm": "as-before",
+   "n": 4,
+   "model": "haiku"
+  },
+  "h5kh4": {
+   "arm": "as-before",
+   "n": 12,
+   "model": "haiku"
+  },
+  "kv74h": {
+   "arm": "as-before",
+   "n": 9,
+   "model": "haiku"
+  },
+  "w4sjp": {
+   "arm": "as-before",
+   "n": 11,
+   "model": "haiku"
+  },
+  "q3sgw": {
+   "arm": "only-the-note",
+   "n": 13,
+   "model": "haiku"
+  },
+  "429g2": {
+   "arm": "only-the-note",
+   "n": 9,
+   "model": "haiku"
+  },
+  "6p3sg": {
+   "arm": "as-before",
+   "n": 15,
+   "model": "haiku"
+  },
+  "t9gx8": {
+   "arm": "only-the-note",
+   "n": 10,
+   "model": "haiku"
+  },
+  "ppnwc": {
+   "arm": "only-the-note",
+   "n": 15,
+   "model": "haiku"
+  },
+  "3ppj2": {
+   "arm": "only-the-note",
+   "n": 14,
+   "model": "haiku"
+  },
+  "3bwjg": {
+   "arm": "only-the-note",
+   "n": 16,
+   "model": "haiku"
+  },
+  "j35zg": {
+   "arm": "only-the-note",
+   "n": 8,
+   "model": "haiku"
+  },
+  "gnvtj": {
+   "arm": "only-the-note",
+   "n": 11,
+   "model": "haiku"
+  },
+  "4btr6": {
+   "arm": "as-before",
+   "n": 1,
+   "model": "haiku"
+  },
+  "rfbg9": {
+   "arm": "only-the-note",
+   "n": 7,
+   "model": "haiku"
+  },
+  "2gqkr": {
+   "arm": "only-the-note",
+   "n": 5,
+   "model": "haiku"
+  },
+  "dcf6f": {
+   "arm": "as-before",
+   "n": 5,
+   "model": "haiku"
+  },
+  "8ct58": {
+   "arm": "as-before",
+   "n": 14,
+   "model": "haiku"
+  },
+  "d2tmf": {
+   "arm": "only-the-note",
+   "n": 2,
+   "model": "haiku"
+  },
+  "nx8s3": {
+   "arm": "only-the-note",
+   "n": 6,
+   "model": "haiku"
+  }
+ }
+}

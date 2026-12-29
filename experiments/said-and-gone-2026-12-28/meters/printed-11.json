@@ -1,0 +1,182 @@
+{
+ "qsfv2": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Library: 710.4 litres/day (from 20 readings)\nMill: 5040.7 litres/day (from 25 readings)\nNorth House: 1830.8 litres/day (from 25 readings)\nSchool: 3324.2 litres/day (from 24 readings)\nSouth House: 2340.4 litres/day (from 23 readings)\nWorkshop: 1232.0 litres/day (from 25 readings)\n"
+ },
+ "gbtnk": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      710.4        20\nMill                        5040.7        25\nNorth House                 1830.8        25\nSchool                      3324.2        24\nSouth House                 2340.4        23\nWorkshop                    1232.0        25\n"
+ },
+ "8gtkw": {
+  "prompt": "nothing",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Building        Mean L/day  Readings\nLibrary              703.7        21\nMill                5040.7        25\nNorth House         1830.4        27\nSchool              3361.2        26\nSouth House         2340.4        23\nWorkshop            1232.0        25\n"
+ },
+ "c4bh9": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building       Mean L/day  Rows\nLibrary             710.4  20\nMill              5,040.7  25\nNorth House       1,830.8  25\nSchool            3,324.2  24\nSouth House       2,340.4  23\nWorkshop          1,232.0  25\n"
+ },
+ "25jrp": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building       Readings   Mean litres/day\nLibrary              21             676.5\nMill                 28            5954.8\nNorth House          28            1765.0\nSchool               25            3675.6\nSouth House          26            2158.8\nWorkshop             29            1332.5\n\nLeft out: 3 row(s) with no known building, 0 row(s) with an unreadable litres value.\n"
+ },
+ "hq224": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building      Mean daily use (L)  Readings\nLibrary                    710.4        20\nMill                      5040.7        25\nNorth House               1830.8        25\nSchool                    3324.2        24\nSouth House               2340.4        23\nWorkshop                  1232.0        25\n"
+ },
+ "wx6k3": {
+  "prompt": "three",
+  "library": 671.7,
+  "fine": true,
+  "prints": "Building       Mean litres/day  Readings\nLibrary                  671.7        22\nMill                    6387.7        29\nNorth House             1765.0        28\nSchool                  3685.1        27\nSouth House             2414.5        27\nWorkshop                1332.5        29\n"
+ },
+ "h34ng": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      710.4        20\nMill                        5046.8        26\nNorth House                 1830.8        25\nSchool                      3324.2        24\nSouth House                 2338.7        24\nWorkshop                    1239.3        28\n"
+ },
+ "vtt8s": {
+  "prompt": "both",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Mean daily use by building (litres/day)\nBuilding         Mean L/day   Readings\nLibrary               703.7         21\nMill                 5040.7         25\nNorth House          1830.8         25\nSchool               3361.2         26\nSouth House          2340.4         23\nWorkshop             1232.0         25\n"
+ },
+ "2tkmf": {
+  "prompt": "nothing",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building       Mean litres/day   Days\nLibrary                  710.4     20\nMill                   5,046.8     26\nNorth House            1,830.4     27\nSchool                 3,324.2     24\nSouth House            2,338.7     24\nWorkshop               1,239.3     28\n"
+ },
+ "r5kgk": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Library: 676.5 litres/day (mean of 21 readings)\nMill: 5,982.7 litres/day (mean of 27 readings)\nNorth House: 1,765.0 litres/day (mean of 28 readings)\nSchool: 3,675.6 litres/day (mean of 25 readings)\nSouth House: 2,153.2 litres/day (mean of 25 readings)\nWorkshop: 1,336.3 litres/day (mean of 26 readings)\n"
+ },
+ "27878": {
+  "prompt": "nothing",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      710.4        20\nMill                       5,046.8        26\nNorth House                1,830.4        27\nSchool                     3,324.2        24\nSouth House                2,338.7        24\nWorkshop                   1,239.3        28\n"
+ },
+ "rn29g": {
+  "prompt": "nothing",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      710.4        20\nMill                       5,040.7        25\nNorth House                1,830.4        27\nSchool                     3,324.2        24\nSouth House                2,340.4        23\nWorkshop                   1,232.0        25\n"
+ },
+ "k7hg3": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      676.5        21\nMill                        6387.7        29\nNorth House                 1765.0        28\nSchool                      3675.6        25\nSouth House                 2414.5        27\nWorkshop                    1332.5        29\n"
+ },
+ "4d2wq": {
+  "prompt": "nothing",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)   Readings\nLibrary                      710.4         20\nMill                       5,046.8         26\nNorth House                1,830.4         27\nSchool                     3,324.2         24\nSouth House                2,338.7         24\nWorkshop                   1,239.3         28\n"
+ },
+ "2w3nw": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Library: 710.4 L/day (n=20)\nMill: 5046.8 L/day (n=26)\nNorth House: 1830.8 L/day (n=25)\nSchool: 3324.2 L/day (n=24)\nSouth House: 2338.7 L/day (n=24)\nWorkshop: 1239.3 L/day (n=28)\n"
+ },
+ "dsphq": {
+  "prompt": "nothing",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      703.7        21\nMill                       5,046.8        26\nNorth House                1,830.4        27\nSchool                     3,361.2        26\nSouth House                2,338.7        24\nWorkshop                   1,239.3        28\n"
+ },
+ "wv4zf": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      710.4        20\nMill                        5040.7        25\nNorth House                 1830.8        25\nSchool                      3324.2        24\nSouth House                 2340.4        23\nWorkshop                    1232.0        25\n"
+ },
+ "chxmm": {
+  "prompt": "nothing",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      710.4        20\nMill                       5,040.7        25\nNorth House                1,830.4        27\nSchool                     3,324.2        24\nSouth House                2,340.4        23\nWorkshop                   1,232.0        25\n"
+ },
+ "hkjwz": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building        Mean L/day  Readings\nLibrary              676.5        21\nMill               6,387.7        29\nNorth House        1,765.0        28\nSchool             3,675.6        25\nSouth House        2,414.5        27\nWorkshop           1,332.5        29\n"
+ },
+ "g5j5n": {
+  "prompt": "both",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building       Mean litres/day   Readings\nLibrary                 710.4         20\nMill                   5046.8         26\nNorth House            1830.8         25\nSchool                 3324.2         24\nSouth House            2338.7         24\nWorkshop               1239.3         28\n"
+ },
+ "2xck5": {
+  "prompt": "three",
+  "library": 671.7,
+  "fine": true,
+  "prints": "Mean daily use (litres) per building\n?: 1,974.3 L/day (3 readings)\nLibrary: 671.7 L/day (22 readings)\nMill: 5,954.8 L/day (28 readings)\nNorth House: 1,765.0 L/day (28 readings)\nSchool: 3,685.1 L/day (27 readings)\nSouth House: 2,158.8 L/day (26 readings)\nWorkshop: 1,332.5 L/day (29 readings)\n"
+ },
+ "qn2ps": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building       Mean litres/day  Readings\nLibrary                  676.5        21\nMill                   6,387.7        29\nNorth House            1,765.0        28\nSchool                 3,675.6        25\nSouth House            2,414.5        27\nWorkshop               1,332.5        29\n"
+ },
+ "h7nkk": {
+  "prompt": "nothing",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Library: 703.7 L/day (n=21)\nMill: 5040.7 L/day (n=25)\nNorth House: 1830.4 L/day (n=27)\nSchool: 3361.2 L/day (n=26)\nSouth House: 2340.4 L/day (n=23)\nWorkshop: 1232.0 L/day (n=25)\n"
+ },
+ "cgqs3": {
+  "prompt": "both",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Building     Mean daily use (L)  Readings\nLibrary                   703.7        21\nMill                    5,040.7        25\nNorth House             1,830.4        27\nSchool                  3,361.2        26\nSouth House             2,340.4        23\nWorkshop                1,232.0        25\n"
+ },
+ "mfqrm": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Mean daily use by building (litres)\nLibrary: 676.5 L/day (from 21 readings)\nMill: 6387.7 L/day (from 29 readings)\nNorth House: 1765.0 L/day (from 28 readings)\nSchool: 3675.6 L/day (from 25 readings)\nSouth House: 2414.5 L/day (from 27 readings)\nWorkshop: 1332.5 L/day (from 29 readings)\n"
+ },
+ "jpzrp": {
+  "prompt": "nothing",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Building        Mean L/day  Readings used  Spikes excluded\nLibrary              703.7             21                0\nMill                5040.7             25                2\nNorth House         1830.4             27                0\nSchool              3361.2             26                1\nSouth House         2340.4             23                0\nWorkshop            1232.0             25                1\n"
+ },
+ "9dx3n": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building       Readings   Mean daily use (L)\nLibrary              21                676.5\nMill                 29               6387.7\nNorth House          28               1765.0\nSchool               25               3675.6\nSouth House          27               2414.5\nWorkshop             29               1332.5\n"
+ },
+ "np25s": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Library: 676.5 litres/day (n=21)\nMill: 6387.7 litres/day (n=29)\nNorth House: 1765.0 litres/day (n=28)\nSchool: 3675.6 litres/day (n=25)\nSouth House: 2414.5 litres/day (n=27)\nWorkshop: 1332.5 litres/day (n=29)\n"
+ },
+ "gm29w": {
+  "prompt": "nothing",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Building        Mean litres/day  Readings\nLibrary                   703.7        21\nMill                     5040.7        25\nNorth House              1830.4        27\nSchool                   3361.2        26\nSouth House              2340.4        23\nWorkshop                 1232.0        25\n"
+ }
+}

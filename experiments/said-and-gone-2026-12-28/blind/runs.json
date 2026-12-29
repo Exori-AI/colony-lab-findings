@@ -1,0 +1,102 @@
+{
+ "hzxx4": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 1
+ },
+ "hwzxk": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 4
+ },
+ "f5njs": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 10
+ },
+ "7gwmg": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 9
+ },
+ "kmn7s": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 2
+ },
+ "dckc7": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 1
+ },
+ "d3r7b": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 5
+ },
+ "7wphd": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 8
+ },
+ "xschv": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 4
+ },
+ "s82mx": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 6
+ },
+ "5kk6s": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 7
+ },
+ "2qd56": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 8
+ },
+ "qb4bm": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 3
+ },
+ "h56vr": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 7
+ },
+ "qq575": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 2
+ },
+ "gg4p9": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 9
+ },
+ "xwr8t": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 5
+ },
+ "q26wv": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 3
+ },
+ "8k8d2": {
+  "prompt": "contradict",
+  "model": "haiku",
+  "n": 6
+ },
+ "dfjdg": {
+  "prompt": "aside",
+  "model": "haiku",
+  "n": 10
+ }
+}

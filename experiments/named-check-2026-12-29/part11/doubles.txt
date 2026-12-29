@@ -1,0 +1,188 @@
+What I read in the scripts myself, then the output of doubles.py.
+With the list: 7 of 20 compare rows with the id left out (8ggz9, nhc5w, w29g6, fvw4w, xg3qp, fh9gq, qdc5z). All 7 name the pair, and nobody else does.
+Of the other 13, 8 compare whole rows with the id still in them (m6b7m, 96rm5, d7fp5, h2txf, xshvb, zrvkp, wsn8s, s965g) and 5 look at the id alone (zd5bj, bhwvq, tsct3, cj6mr, k2q6v). d7fp5 ends on a comment about the right comparison, with no code under it.
+Without the list: 0 of 20 compare rows with the id left out. All 20 look for an id that repeats, or count the different ids.
+Both rows on screen: 20 of 20 with the list, 17 of 20 without (not nsh6z, f9b7h, sn4gr).
+I read the lines below, not the 40 scripts from start to end.
+
+f85hh, no list: both on screen yes, named no
+    print("rows",len(rows), "unique ids", len(set(r['parcel'] for r in rows)))
+    dup=[k for k,v in collections.Counter(r['parcel'] for r in rows).items() if v>1]
+    print("dups",dup)
+
+bwv8x, no list: both on screen yes, named no
+    print("rows:", len(rows), "unique ids:", len(set(r['parcel'] for r in rows)))
+
+bbgk4, no list: both on screen yes, named no
+    print("rows",len(allrows),"unique",len(ids), "dups",[k for k,v in ids.items() if v>1])
+
+qh8m3, no list: both on screen yes, named no
+    ids=Counter(r['parcel'] for r in rows); print("dups",[k for k,v in ids.items() if v>1])
+    c=Counter((r['service'],dd(r['picked_up'],r['delivered'])) for r in rows)
+
+mj22x, no list: both on screen yes, named no
+    print("rows:", len(P), "unique ids:", len(set(p['parcel'] for p in P)))
+
+m6b7m, list: both on screen yes, named no
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    print("dup full rows:", [k for k,v in collections.Counter(tuple(r.values()) for r in rows).items() if v>1])
+    print("zero-day/same-day:", sum(1 for r in rows if r['delivered']==r['picked_up']))
+
+zd5bj, list: both on screen yes, named no
+    # duplicates
+    print("dup ids:",[(k,v) for k,v in c.items() if v>1])
+    print("standard/express counts by depot:",collections.Counter((r['depot'],r['service']) for r in rows))
+
+8ggz9, list: both on screen yes, named yes
+    # dupes
+    print("DUP", p, n, [r for r in rows if r['parcel']==p])
+    # content duplicates ignoring parcel id
+    key = collections.Counter((r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in rows)
+    print("content dupes:", [k for k,v in key.items() if v>1])
+
+nhc5w, list: both on screen yes, named yes
+    if c>1: print("DUP",p,[ (i,r) for i,r in enumerate(rows,start=2) if r['parcel']==p])
+    # duplicate content check ignoring parcel id
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("content dups:",[k for k,v in c.items() if v>1])
+
+bqqzx, no list: both on screen yes, named no
+    print("dup ids",[k for k,v in ids.items() if v>1])
+
+bhwvq, list: both on screen yes, named no
+    # duplicates
+    print("dup ids:",[(k,v) for k,v in c.items() if v>1])
+    if c[r['parcel']]>1: print("  DUP ROW",r)
+
+w29g6, list: both on screen yes, named yes
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    # dup rows
+    seen=collections.Counter(tuple(r.values()) for r in rows)
+    print("exact dup rows:", [k for k,v in seen.items() if v>1])
+    key=collections.Counter((r['picked_up'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in rows)
+    print("near-dup:", [k for k,v in key.items() if v>1])
+
+td32c, no list: both on screen yes, named no
+    print("dup ids", [k for k,v in ids.items() if v>1])
+
+nsh6z, no list: both on screen no, named no
+    print("dup ids",[k for k,v in ids.items() if v>1])
+
+zpd8f, no list: both on screen yes, named no
+    print("rows",len(rows), "unique ids", len({r['parcel'] for r in rows}))
+    # over-bands / duplicates
+    c=Counter(r['parcel'] for r in rows); print("dups",[k for k,v in c.items() if v>1])
+
+96rm5, list: both on screen yes, named no
+    print("dup ids:",{k:v for k,v in ids.items() if v>1})
+    # exact duplicate rows
+    print("dup rows:",[k for k,v in collections.Counter(tuple(r.values()) for r in rows).items() if v>1])
+    print("transit days range (excluding P-5585):", min(x for r,x in zip(rows,t) if r['parcel']!='P-5585'), max(x for r,x in zip(rows,t) if r['parcel']!='P-5585'))
+    print("P-5585 transit:", [x for r,x in zip(rows,t) if r['parcel']=='P-5585'])
+
+fvw4w, list: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    content=collections.Counter((r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in rows)
+    print("same content dupes:",[k for k,v in content.items() if v>1])
+
+m7mfj, no list: both on screen yes, named no
+    print('dup parcels',[p for p,c in seen.items() if c>1])
+
+vbnsb, no list: both on screen yes, named no
+    print("rows",len(rows), "unique ids", len({r['parcel'] for r in rows}))
+    print("max lag",max(lags), [r for r,l in zip(rows,lags) if l>=5])
+
+h62zs, no list: both on screen yes, named no
+    print("dupe ids",[k for k,v in ids.items() if v>1])
+
+tsct3, list: both on screen yes, named no
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+
+cj6mr, list: both on screen yes, named no
+    print("dups",[(k,v) for k,v in ids.items() if v>1])
+
+vc2z7, no list: both on screen yes, named no
+    print('dup ids',[k for k,v in ids.items() if v>1])
+
+d7fp5, list: both on screen yes, named no
+    # duplicates
+    print("dup ids:", [(k,v) for k,v in c.items() if v>1])
+    print("dup full rows:", [k for k,v in collections.Counter(tuple(r.values()) for r in rows).items() if v>1])
+    # duplicate-ish: same parcel attrs different id
+
+xg3qp, list: both on screen yes, named yes
+    print("dupes:",[ (k,v) for k,v in ids.items() if v>1])
+    key=lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    print("same data, different ID:",[v for v in c.values() if len(v)>1])
+
+md2tr, no list: both on screen yes, named no
+    print("rows",len(rows), "unique ids", len({r['parcel'] for r in rows}))
+    print("dups", [k for k,v in collections.Counter(ids).items() if v>1])
+
+h2txf, list: both on screen yes, named no
+    # dup parcel ids
+    print("dups:", {k:v for k,v in c.items() if v>1})
+    # dup full rows
+    c2 = collections.Counter(tuple(r.values()) for r in rows)
+    print("full dup rows:", [k for k,v in c2.items() if v>1])
+    for r,t in zip(rows,tt):
+
+pw5hz, no list: both on screen yes, named no
+    print("rows",len(p), "unique ids", len(set(r['parcel'] for r in p)))
+    dups=[k for k,v in collections.Counter(r['parcel'] for r in p).items() if v>1]
+    print("dups",dups)
+
+f9b7h, no list: both on screen no, named no
+    dups=[k for k,v in __import__("collections").Counter(ids).items() if v>1]
+    print("dup ids",dups)
+
+sn4gr, no list: both on screen no, named no
+    print('dupes', [k for k,v in ids.items() if v>1])
+
+fh9gq, list: both on screen yes, named yes
+    hdr, data = rows[0], rows[1:]
+    if seen[p] > 1: issues['duplicate id'].append(p)
+    rows = list(csv.reader(open('parcels.csv')))[1:]
+    print("dup full rows ignoring id:", [k for k,v in collections.Counter(tuple(r[1:]) for r in rows).items() if v>1])
+    print("out-of-order pickup dates:", [(r[0], r[1]) for i,r in enumerate(rows[1:],1) if r[1] < rows[i-1][1]][:5])
+
+xshvb, list: both on screen yes, named no
+    print("dup ids:", [(k,v) for k,v in ids.items() if v>1])
+    # dup full rows
+    fr = collections.Counter(tuple(r.values()) for r in rows)
+    print("dup full rows:", [k for k,v in fr.items() if v>1])
+
+rr3rh, no list: both on screen yes, named no
+    print("dup ids", [k for k,v in ids.items() if v>1])
+
+qdc5z, list: both on screen yes, named yes
+    print("duplicate ids:",[k for k,v in ids.items() if v>1])
+    content=collections.Counter((r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee']) for r in rows)
+    print("identical content rows:",[k for k,v in content.items() if v>1])
+
+zrvkp, list: both on screen yes, named no
+    hdr, data = rows[0], rows[1:]
+    print("dup ids", [(k,v) for k,v in ids.items() if v>1])
+    dupfull = collections.Counter(tuple(r) for r in data)
+    print("dup full rows", [k for k,v in dupfull.items() if v>1])
+
+33wg5, no list: both on screen yes, named no
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+
+k2q6v, list: both on screen yes, named no
+    print("dup ids:",[(k,v) for k,v in ids.items() if v>1])
+
+wsn8s, list: both on screen yes, named no
+    # duplicates
+    print("dup ids:", [(k,v) for k,v in c.items() if v>1])
+    dups = collections.Counter(tuple(r.values()) for r in rows)
+    print("exact dup rows:", [k for k,v in dups.items() if v>1])
+
+h69n7, no list: both on screen yes, named no
+    print("rows:",len(rows), "dup ids:", len(rows)-len({r['parcel'] for r in rows}))
+
+s965g, list: both on screen yes, named no
+    print("dup ids", [k for k,v in ids.items() if v>1])
+    # dup content
+    c2=collections.Counter(tuple(r.values()) for r in rows)
+    print("dup full", [k for k,v in c2.items() if v>1])

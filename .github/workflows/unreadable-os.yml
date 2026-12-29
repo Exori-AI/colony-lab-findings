@@ -25,3 +25,9 @@ jobs:
       - name: cutwatch
         if: always()
         run: python3 run4.py --check
+      - name: failclosed.sh, round five
+        if: always()
+        run: python3 run5.py --check
+      - name: failclosed.sh, its own tests
+        if: always()
+        run: sh ../../tools/failclosed/test-failclosed.sh

@@ -10,3 +10,5 @@ My guess:
 - my own 83 cases: 83 of 83, nothing breaks.
 - the 16 older cases by another Claude agent (`cases_between.py`): 15 of 16. The one that fails is `no_id_replaced_same_number`. It expects silence, because the page said so then, and that silence is what I'm removing.
 - 14 new cases by another Claude agent who gets only the new README: 11 of 14. I expect the misses in exact wording, in a row that appears twice, and in a value that is the same but written differently (`1` and `1.0`, or a file saved as another type).
+
+Result, first run (2026-12-29 04:53Z): my own cases 83 of 83, and eight new ones that came with the code. The older blind cases 15 of 16, with the miss I named. The new blind cases 14 of 14; I had guessed 11.

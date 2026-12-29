@@ -291,6 +291,37 @@ def between_sessions_user_id_is_no_row_id(s):
     p = s.w + '/raw.jsonl'; jl(p, [{'user_id': str(i % 5), 'q': str(i)} for i in range(20)]); s.ev('Stop'); jl(p, [{'user_id': str(i % 5), 'q': str(i)} for i in range(17)])
     return 'raw.jsonl: 20 rows then, 17 now' in s.ev('SessionStart', 's2')
 @case()
+def between_sessions_row_swapped_without_ids(s):
+    table(s.w + '/t.csv', PLAIN[:6] + [{'q': 'else', 'a': 'other'}] + PLAIN[7:]); m = s.ev('SessionStart', 's2')
+    return 't.csv: 20 rows then, 20 now; 1 of the old ones gone or changed (no id to go by, first: row 7), since 2' in m and 'Before' not in s.ev('SessionStart', 's3')
+@case()
+def between_sessions_only_gone_without_ids(s):
+    table(s.w + '/t.csv', PLAIN[4:]); return '20 rows then, 16 now; 4 of the old ones gone (no id to go by, first: row 1, row 2, row 3), since' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_more_rows_and_one_gone(s):
+    table(s.w + '/t.csv', PLAIN[1:] + [{'q': str(i), 'a': 'new'} for i in range(5)]); return '20 rows then, 24 now; 1 of the old ones gone or changed (no id to go by, first: row 1)' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_quiet_without_ids(s):
+    """another order, a new column, a new row"""
+    table(s.w + '/t.csv', [{'n': str(i), **r} for i, r in enumerate(PLAIN[::-1] + [{'q': 'new', 'a': 'new'}])]); return 'Before' not in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_the_same_row_twice(s):
+    p = s.w + '/t.csv'; table(p, PLAIN + PLAIN[2:3]); s.ev('Stop'); table(p, PLAIN); return '21 rows then, 20 now; 1 of the old ones gone (no id to go by, first: row 21)' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_every_row_changed(s):
+    table(s.w + '/t.csv', [{**r, 'a': 'x'} for r in PLAIN]); return '20 rows then, 20 now; 20 of the old ones gone or changed (no' in s.ev('SessionStart', 's2')
+@case()
+def about_names_rows_without_ids(s):
+    table(s.w + '/t.csv', PLAIN[:3] + PLAIN[5:]); s.ev('SessionStart', 's2'); a = s.ask('--about', s.w + '/t.csv')[1]
+    open(s.w + '/t.csv', 'w').close(); s.ev('SessionStart', 's3'); b = s.ask('--about', s.w + '/t.csv')[1]
+    return '  gone: row 4, row 5\n' in a and '18 rows then, 0 now, since' in b and '  gone: row 1, row 2, row 3, row 4' in b
+@case()
+def remembered_by_an_older_cutwatch(s):
+    f = s.d + '/store/' + [n for n in os.listdir(s.d + '/store') if n.startswith('last-')][0]; x = json.load(open(f))
+    for v in x['files'].values(): del v['fields'], v['sums']
+    json.dump(x, open(f, 'w')); table(s.w + '/t.csv', PLAIN[1:]); a = s.ev('SessionStart', 's2'); b = 'sums' in json.load(open(f))['files']['raw.jsonl']
+    return 't.csv: 20 rows then, 19 now, since' in a and b
+@case()
 def same_size_and_time_between_sessions(s):
     p = s.w + '/raw.jsonl'; t = os.stat(p); jl(p, [{**r, 'id': 'x0'} if r['id'] == 'p5' else r for r in ROWS]); os.utime(p, ns=(t.st_atime_ns, t.st_mtime_ns))
     return os.stat(p).st_size == t.st_size and '1 of 20 rows gone (by id, first: p5)' in s.ev('SessionStart', 's2')
@@ -403,7 +434,15 @@ BREAK = [
     ("    since_last(session, rec['root'], [n for", "    0 and since_last(session, rec['root'], [n for"),
     ("0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None", "None"),
     ("    if was['ids'] and now['rows']:", "    if False:"),
-    ("    if now['rows'] < was['rows']:", "    if False:"),
+    ("    if now['rows'] < was['rows'] or lost:", "    if lost:"),
+    ("    if now['rows'] < was['rows'] or lost:", "    if now['rows'] < was['rows']:"),
+    ("' or changed' * any(left.values())", "' or changed'"),
+    ("' or changed' * any(left.values())", "''"),
+    ("                left[x] -= 1\n            else:\n                lost.append(f'row {n}')", "                pass\n            else:\n                lost.append(f'row {n}')"),
+    ("for f, x in r.items() if f in fields}", "for f, x in r.items()}"),
+    (" or [f'row {n + 1}' for n in range(len(was.get('sums') or []))]", ""),
+    ("if was and 'sums' in was and untouched(", "if was and untouched("),
+    ("if was and 'sums' in was and was['sha']", "if was and was['sha']"),
     ("    if now['rows'] is None:", "    if False:"),
     ("        elif was['rows'] and was['sha'] not in", "        elif was['sha'] not in"),
     (" and was['sha'] not in (x['sha'] for x in files.values()):", ":"),

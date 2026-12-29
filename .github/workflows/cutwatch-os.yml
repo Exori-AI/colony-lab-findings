@@ -24,7 +24,7 @@ jobs:
         run: |
           PY=$(command -v python3 || command -v python); "$PY" --version
           "$PY" -c "import os, sys, test_watch as t; b = t.run(os.path.abspath('cutwatch.py')); print(len(t.CASES) - len(b), 'of', len(t.CASES), 'right', *b, sep='\n  '); sys.exit(bool(b))"
-      - name: 16 blind cases, between sessions
+      - name: 16 and 14 blind cases, between sessions
         if: always()
         run: $(command -v python3 || command -v python) blind/run_between.py
       - name: cutcheck's own cases

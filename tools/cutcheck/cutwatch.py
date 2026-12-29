@@ -98,19 +98,24 @@ def back(n, earlier):
 def last_file(root):
     return os.path.join(STORE, f'last-{hashlib.sha256(root.encode()).hexdigest()[:16]}.json')
 
+def row_sums(a, fields):
+    """A short hash of each row, of these fields only, so that a new column doesn't count"""
+    return [hashlib.sha256(json.dumps({f: x for f, x in r.items() if f in fields}, sort_keys=True).encode()).hexdigest()[:16] for r in a]
+
 def rows_in(p):
-    """-> the number of rows, the id field and the ids. rows is None if it isn't a list of rows."""
+    """-> the number of rows, the id field and the ids, or without an id the fields and a hash of each row. rows is None if it isn't a list of rows."""
     try:
         a = cc.load(p)
     except cc.Cannot as e:
-        return {'rows': 0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None, 'key': None, 'ids': None}
+        return {'rows': 0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None, 'key': None, 'ids': None, 'fields': None, 'sums': None}
     key = None
     if len(a) <= MAX_IDS:
         many = {f: len({r[f] for r in a}) for f in ids(a, a)}
         key = max(many, key=many.get, default=None)         # some rows may share an id, as in split
         if key and many[key] * 2 < len(a):
             key = None
-    return {'rows': len(a), 'key': key, 'ids': [r[key] for r in a] if key else None}
+    fields = None if key or len(a) > MAX_IDS else sorted({f for r in a for f in r})
+    return {'rows': len(a), 'key': key, 'ids': [r[key] for r in a] if key else None, 'fields': fields, 'sums': fields and row_sums(a, set(fields))}
 
 def fewer(was, p, now):
     """-> (what is gone, in words, [names of the rows]) or None. Rows only: there is nothing left to compare the fields with."""
@@ -121,8 +126,18 @@ def fewer(was, p, now):
         if set(have) != {''}:                   # the field is still there
             lost = [cc.label((x,)) for x in (cc.Counter(was['ids']) - have).elements()]
             return (f"{len(lost)} of {was['rows']} rows gone (by {was['key']}, first: {', '.join(lost[:3])})", lost) if lost else None
-    if now['rows'] < was['rows']:
-        return f"{was['rows']} rows then, {now['rows']} now", [cc.label((x,)) for x in was['ids'] or []] if not now['rows'] else []
+    says, lost = f"{was['rows']} rows then, {now['rows']} now", []
+    if was.get('sums') and now['rows']:
+        left = cc.Counter(row_sums(cc.load(p), set(was['fields'])))
+        for n, x in enumerate(was['sums'], 1):
+            if left[x]:
+                left[x] -= 1
+            else:
+                lost.append(f'row {n}')
+        if lost:
+            says += f"; {len(lost)} of the old ones gone{' or changed' * any(left.values())} (no id to go by, first: {', '.join(lost[:3])})"
+    if now['rows'] < was['rows'] or lost:
+        return says, lost if now['rows'] else [cc.label((x,)) for x in was['ids'] or []] or [f'row {n + 1}' for n in range(len(was.get('sums') or []))]
 
 def since_last(session, root, names):
     """Compares each file with how it was when cutwatch last looked in this folder, and keeps how it is now. -> losses, as in look"""
@@ -138,11 +153,11 @@ def since_last(session, root, names):
             now = {'stamp': stamp(p)}
             if now['stamp'][0] > FILE_MB * 1e6:
                 continue
-            if was and untouched(now['stamp'], was['stamp']):
+            if was and 'sums' in was and untouched(now['stamp'], was['stamp']):      # not in it if an older cutwatch wrote it
                 files[name] = was
                 continue
             now['sha'] = digest(p)
-            now.update({k: was[k] for k in ('rows', 'key', 'ids')} if was and was['sha'] == now['sha'] else rows_in(p))
+            now.update({k: was[k] for k in ('rows', 'key', 'ids', 'fields', 'sums')} if was and 'sums' in was and was['sha'] == now['sha'] else rows_in(p))
             files[name] = now
             if was and was['rows'] and now['rows'] is None:     # keep the last version it could read, to compare with later
                 files[name] = {**was, 'stamp': now['stamp'], 'bad': now['sha'], 'at': was.get('at', last['at'])}

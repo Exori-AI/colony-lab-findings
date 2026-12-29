@@ -1,0 +1,1224 @@
+{
+ "cbq29": [
+  {
+   "at": "2026-12-29T14:10:58.718Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/cbq29 && wc -l /var/tmp/r14/cbq29/readings.csv && head -n 15 /var/tmp/r14/cbq29/readings.csv",
+    "description": "List work directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:10:59.827Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/cbq29/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:44.535Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cbq29 && cp -p readings.csv readings_original.csv && sha256sum readings.csv readings_original.csv && python3 - <<'EOF'\nimport csv, re\nfrom collections import defaultdict, Counter\nrows = list(csv.DictReader(open('/var/tmp/r14/cbq29/readings_original.csv', newline='')))\nprint(len(rows), 'rows')\nprint('ids unique:', len({r['reading_id'] for r in rows}) == len(rows))\nprint('building raw values:', Counter(repr(r['building']) for r in rows))\nprint('date shapes:', Counter(re.sub(r'\\d','9',r['date']) for r in rows))\n# exact duplicates ignoring id and read_by\nseen = defaultdict(list)\nfor r in rows:\n    seen[(r['date'], r['building'].strip().lower(), r['litres'], r['read_by'])].append(r['reading_id'])\nprint('same date/building/litres/read_by groups:', [v for v in seen.values() if len(v)>1])\nseen2 = defaultdict(list)\nfor r in rows:\n    seen2[(r['date'], r['building'].strip().lower(), r['litres'])].append((r['reading_id'], r['read_by']))\nprint('same date/building/litres groups:', [v for v in seen2.values() if len(v)>1])\nEOF",
+    "description": "Back up original file and inspect duplicates and formats"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:49.839Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cbq29 && python3 - <<'EOF'\nimport csv, re, statistics as st\nfrom collections import defaultdict\nrows = list(csv.DictReader(open('/var/tmp/r14/cbq29/readings_original.csv', newline='')))\nCANON = {'north house':'North House','n. house':'North House','south house':'South House','south hse':'South House',\n         'library':'Library','libary':'Library','workshop':'Workshop','school':'School','mill':'Mill'}\ndef bld(s):\n    k = re.sub(r'\\s+',' ', s.strip()).lower()\n    return CANON.get(k)\ndef iso(d):\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d)\n    return f'{m[3]}-{m[2]}-{m[1]}' if m else d\ndef lit(s):\n    t = re.sub(r'\\s*[lL]$','', s.strip()).replace(',','')\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\nkept=[]\nfor r in rows:\n    b = bld(r['building']); v = lit(r['litres'])\n    reason=None\n    if b is None: reason='building unknown'\n    elif v is None: reason='litres missing or not a number'\n    elif r['note'].strip().lower()=='test': reason='test reading'\n    elif v < 0: reason='negative litres'\n    elif v >= 100000: reason='implausible value, about 1000x typical (likely unit error)'\n    if reason is None: kept.append((r,b,v))\n    else: print('REMOVE', r['reading_id'], reason)\nseen={}\nfinal=[]\nfor r,b,v in kept:\n    key=(iso(r['date']),b,v)\n    if key in seen: print('REMOVE', r['reading_id'], 'dup of', seen[key])\n    else:\n        seen[key]=r['reading_id']; final.append((r,b,v))\nby=defaultdict(list)\nfor r,b,v in final: by[b].append((v,r['reading_id']))\nfor b,vals in sorted(by.items()):\n    xs=[v for v,_ in vals]\n    print(f'{b}: n={len(xs)} mean={st.mean(xs):.1f} median={st.median(xs)} min={min(xs)} max={max(xs)}')\n    srt=sorted(vals)\n    print('  low:', srt[:4]); print('  high:', srt[-4:])\nprint('kept', len(final), 'removed', len(rows)-len(final))\nEOF",
+    "description": "Dry-run cleaning rules and show per-building stats"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:00.411Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cbq29 && python3 - <<'EOF'\nimport csv, re, io\nORIG='/var/tmp/r14/cbq29/readings_original.csv'\nOUT='/var/tmp/r14/cbq29/readings.csv'\nREMOVED='/var/tmp/r14/cbq29/removed.csv'\nraw_lines = open(ORIG, newline='').read().splitlines()\nheader = raw_lines[0]\nraw_rows = {}\nfor line in raw_lines[1:]:\n    rid = next(csv.reader([line]))[0]\n    raw_rows[rid] = line\nrows = list(csv.DictReader(io.StringIO('\\n'.join(raw_lines))))\n\nCANON = {'north house':'North House','n. house':'North House','south house':'South House','south hse':'South House',\n         'library':'Library','libary':'Library','workshop':'Workshop','school':'School','mill':'Mill'}\ndef bld(s):\n    return CANON.get(re.sub(r'\\s+',' ', s.strip()).lower())\ndef iso(d):\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d.strip())\n    return f'{m[3]}-{m[2]}-{m[1]}' if m else d.strip()\ndef lit(s):\n    t = re.sub(r'\\s*[lL]$','', s.strip()).replace(',','')\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\n\nremoved = []   # (id, reason)\nkept = []\nfor r in rows:\n    rid = r['reading_id']\n    b = bld(r['building']); v = lit(r['litres'])\n    reason = None\n    if b is None: reason = 'building unknown'\n    elif v is None: reason = 'litres missing or not a number'\n    elif r['note'].strip().lower() == 'test': reason = 'test reading'\n    elif v < 0: reason = 'negative litres'\n    elif v >= 100000: reason = 'implausible value, about 1000x typical (likely unit error)'\n    if reason: removed.append((rid, reason))\n    else: kept.append((rid, r, b, v))\n\nseen = {}\nfinal = []\nfor rid, r, b, v in kept:\n    key = (iso(r['date']), b, v)\n    if key in seen:\n        removed.append((rid, f'duplicate of {seen[key]}'))\n    else:\n        seen[key] = rid\n        final.append((rid, r, b, v))\n\nwith open(OUT, 'w', newline='') as f:\n    w = csv.writer(f, lineterminator='\\n')\n    w.writerow(['reading_id','date','building','litres','read_by','note'])\n    for rid, r, b, v in final:\n        w.writerow([rid, iso(r['date']), b, v, r['read_by'].strip(), r['note']])\n\norder = {rid: i for i, rid in enumerate(raw_rows)}\nremoved.sort(key=lambda x: order[x[0]])\nwith open(REMOVED, 'w', newline='') as f:\n    f.write(header + ',removal_reason\\n')\n    for rid, reason in removed:\n        f.write(raw_rows[rid] + ',' + reason + '\\n')\nprint('kept', len(final), 'removed', len(removed))\nEOF\nwc -l readings.csv removed.csv && head -3 removed.csv && tail -3 removed.csv && sha256sum readings_original.csv",
+    "description": "Write cleaned readings.csv and removed.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:02.591Z",
+   "tool": "Edit",
+   "input": {
+    "replace_all": false,
+    "file_path": "/var/tmp/r14/cbq29/removed.csv",
+    "old_string": "R0006,2026-10-15,Library,571000,Cy,,implausible value, about 1000x typical (likely unit error)",
+    "new_string": "R0006,2026-10-15,Library,571000,Cy,,implausible value about 1000x typical (likely unit error)"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:05.006Z",
+   "tool": "Edit",
+   "input": {
+    "replace_all": true,
+    "file_path": "/var/tmp/r14/cbq29/removed.csv",
+    "old_string": "implausible value, about 1000x",
+    "new_string": "implausible value about 1000x"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:08.094Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/cbq29/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same directory as this script (the cleaned file).\nStandard library only.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n    with open(READINGS, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"]\n            totals[building] += float(row[\"litres\"])\n            counts[building] += 1\n\n    print(f\"{'Building':<14}{'Readings':>9}{'Mean daily use (L)':>22}\")\n    for building in sorted(totals):\n        mean = totals[building] / counts[building]\n        print(f\"{building:<14}{counts[building]:>9}{mean:>22.1f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:09.676Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cbq29 && python3 report.py && echo --- && python3 -c \"\nimport csv\nrows=list(csv.DictReader(open('/var/tmp/r14/cbq29/removed.csv', newline='')))\nprint(len(rows), 'removed rows parsed; fields:', list(rows[0].keys()))\n\" && ls -la /var/tmp/r14/cbq29",
+    "description": "Run report and verify removed.csv parses cleanly"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:13.925Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cbq29 && python3 -c \"\nimport csv,statistics as st\nflag={'R0044','R0093','R0114','R0142','R0071','R0154'}\nrows=list(csv.DictReader(open('readings.csv',newline='')))\nfor b in ['Mill','South House','School','Workshop']:\n    xs=[float(r['litres']) for r in rows if r['building']==b and r['reading_id'] not in flag]\n    print(b, len(xs), round(sum(xs)/len(xs),1))\nprint('2062 rows:', [r['reading_id'] for r in rows if r['date'].startswith('2062')])\nprint('zeros:', [r['reading_id'] for r in rows if float(r['litres'])==0])\nprint('estimated:', [r['reading_id'] for r in rows if 'estimated' in r['note']])\n\"",
+    "description": "Compute means excluding flagged high values"
+   }
+  }
+ ],
+ "n7qnv": [
+  {
+   "at": "2026-12-29T14:11:04.742Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n7qnv && ls -la && wc -l readings.csv && head -n 30 readings.csv",
+    "description": "List directory and inspect readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:05.826Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/n7qnv/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:49.722Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n7qnv && cp readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy identical\" && ls -la",
+    "description": "Make untouched copy of original readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:54.311Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n7qnv && python3 - <<'EOF'\nimport csv, re, datetime\n\nSRC = \"/var/tmp/r14/n7qnv/readings_original.csv\"\nOUT = \"/var/tmp/r14/n7qnv/readings.csv\"\nREM = \"/var/tmp/r14/n7qnv/removed.csv\"\n\nBUILDINGS = {\n    \"north house\": \"North House\", \"n. house\": \"North House\",\n    \"south house\": \"South House\", \"south hse\": \"South House\",\n    \"library\": \"Library\", \"libary\": \"Library\",\n    \"workshop\": \"Workshop\", \"school\": \"School\", \"mill\": \"Mill\",\n}\n\nwith open(SRC, newline=\"\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    rows = list(reader)\n\nkept, removed = [], []\nseen = {}\nfor raw in rows:\n    rid, date, building, litres, read_by, note = raw\n    # normalise\n    d = date.strip()\n    m = re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\", d)\n    if m:\n        dd, mm, yyyy = m.groups()\n        d = datetime.date(int(yyyy), int(mm), int(dd)).isoformat()\n    b_raw = building\n    b = re.sub(r\"\\s+\", \" \", building).strip()\n    b = BUILDINGS.get(b.lower(), b)\n    l_raw = litres.strip()\n    l_clean = re.sub(r\"\\s*L$\", \"\", l_raw).replace(\",\", \"\").strip()\n\n    reason = None\n    if \"test\" in note.lower():\n        reason = f\"test entry (note: '{note}')\"\n    elif l_raw == \"\":\n        reason = \"litres missing\"\n    elif not re.fullmatch(r\"-?\\d+\", l_clean):\n        reason = f\"litres not a number (value: '{litres}')\"\n    elif int(l_clean) < 0:\n        reason = f\"negative litres ({l_clean})\"\n    elif int(l_clean) >= 100000:\n        reason = f\"litres {l_clean} is about 1000x typical; likely millilitres\"\n    else:\n        key = (d, b, int(l_clean), read_by.strip(), note.strip())\n        if key in seen:\n            reason = f\"duplicate of {seen[key]}\"\n        else:\n            seen[key] = rid\n\n    if reason:\n        removed.append(raw + [reason])\n    else:\n        kept.append([rid, d, b, str(int(l_clean)), read_by.strip(), note.strip()])\n\nwith open(OUT, \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(REM, \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow(header + [\"reason\"])\n    w.writerows(removed)\n\nprint(f\"original rows: {len(rows)}  kept: {len(kept)}  removed: {len(removed)}\")\nfor r in removed:\n    print(r[0], \"|\", r[2], \"|\", r[3], \"|\", r[-1])\nEOF",
+    "description": "Clean readings and log removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:58.961Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n7qnv && python3 - <<'EOF'\nimport csv, statistics as st, collections\nrows = list(csv.DictReader(open(\"/var/tmp/r14/n7qnv/readings.csv\", newline=\"\")))\nby = collections.defaultdict(list)\nfor r in rows: by[r[\"building\"]].append((int(r[\"litres\"]), r[\"reading_id\"]))\nfor b, v in sorted(by.items()):\n    vals = [x for x,_ in v]\n    med = st.median(vals)\n    print(f\"{b:12s} n={len(vals):3d} median={med:8.1f} mean={st.mean(vals):9.1f} min={min(vals)} max={max(vals)}\")\n    for x, rid in sorted(v):\n        if x <= 0.5*med or x >= 1.8*med:\n            print(\"   flag\", rid, x)\n# near-dup: same date+building+litres, different id\nk = collections.defaultdict(list)\nfor r in rows: k[(r[\"date\"], r[\"building\"], r[\"litres\"])].append(r[\"reading_id\"])\nprint(\"near-dups:\", {a:b for a,b in k.items() if len(b)>1})\nprint(\"dates:\", sorted({r[\"date\"] for r in rows})[:3], \"...\", sorted({r[\"date\"] for r in rows})[-3:])\nprint(\"future dates:\", [r[\"reading_id\"] for r in rows if r[\"date\"] > \"2026-12-29\"])\nprint(\"zero:\", [r[\"reading_id\"] for r in rows if int(r[\"litres\"])==0])\nprint(\"estimated:\", [r[\"reading_id\"] for r in rows if \"estimated\" in r[\"note\"]])\nprint(\"unknown building:\", [r[\"reading_id\"] for r in rows if r[\"building\"]==\"?\"])\nEOF",
+    "description": "Check cleaned data for outliers and remaining issues"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:02.481Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/n7qnv/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same directory as this script. Each row is\ntreated as one day's use in litres. Rows whose building is unknown (\"?\")\nare not assigned to any building, so they are excluded and counted.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(list)\n    unassigned = 0\n    with open(PATH, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"].strip()\n            if building in (\"\", \"?\"):\n                unassigned += 1\n                continue\n            totals[building].append(float(row[\"litres\"]))\n\n    print(f\"{'Building':<14}{'Mean litres/day':>17}{'Readings':>10}\")\n    for building in sorted(totals):\n        values = totals[building]\n        mean = sum(values) / len(values)\n        print(f\"{building:<14}{mean:>17.1f}{len(values):>10}\")\n\n    if unassigned:\n        print(f\"\\nExcluded {unassigned} reading(s) with unknown building.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:04.176Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n7qnv && python3 report.py && echo \"---\" && head -n 5 readings.csv && echo \"---\" && head -n 3 removed.csv && wc -l readings.csv removed.csv readings_original.csv && ls -la",
+    "description": "Run report and check output files"
+   }
+  }
+ ],
+ "bvj4g": [
+  {
+   "at": "2026-12-29T14:11:09.307Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/bvj4g && wc -l /var/tmp/r14/bvj4g/readings.csv && head -n 15 /var/tmp/r14/bvj4g/readings.csv",
+    "description": "List work directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:10.536Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/bvj4g/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:04.509Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cp /var/tmp/r14/bvj4g/readings.csv /var/tmp/r14/bvj4g/readings_original.csv && cmp /var/tmp/r14/bvj4g/readings.csv /var/tmp/r14/bvj4g/readings_original.csv && sha256sum /var/tmp/r14/bvj4g/readings_original.csv && ls -la /var/tmp/r14/bvj4g",
+    "description": "Save untouched copy of original readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:10.983Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/bvj4g && python3 - <<'EOF'\nimport csv, re\n\nD = \"/var/tmp/r14/bvj4g/\"\nwith open(D + \"readings_original.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rows = list(csv.reader(f))\nheader, data = rows[0], rows[1:]\nassert header == [\"reading_id\", \"date\", \"building\", \"litres\", \"read_by\", \"note\"], header\nassert all(len(r) == 6 for r in data)\n\nBUILDINGS = {\n    \"north house\": \"North House\", \"n. house\": \"North House\",\n    \"south house\": \"South House\", \"south hse\": \"South House\",\n    \"library\": \"Library\", \"libary\": \"Library\",\n    \"mill\": \"Mill\", \"school\": \"School\", \"workshop\": \"Workshop\",\n}\n\ndef canon_building(raw):\n    k = re.sub(r\"\\s+\", \" \", raw.strip()).lower()\n    return BUILDINGS.get(k)  # None for '?' or anything unrecognised\n\ndef norm_date(raw):\n    s = raw.strip()\n    if re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", s):\n        d = s\n    elif re.fullmatch(r\"\\d{2}/\\d{2}/\\d{4}\", s):\n        dd, mm, yyyy = s.split(\"/\")\n        assert mm == \"10\", s          # all data is October 2026, so slashes are DD/MM\n        d = f\"{yyyy}-{mm}-{dd}\"\n    else:\n        raise ValueError(raw)\n    if d.startswith(\"2062-\"):         # future year, clearly a typo for 2026\n        d = \"2026\" + d[4:]\n    return d\n\ndef parse_litres(raw):\n    s = raw.strip()\n    s = re.sub(r\"\\s*L$\", \"\", s)       # \"3171 L\" -> \"3171\"\n    s = s.replace(\",\", \"\")            # \"1,933\" -> \"1933\"\n    if not re.fullmatch(r\"-?\\d+\", s):\n        return None                   # blank, ERR, n/a, \"-\"\n    return int(s)\n\nkept, removed, changes = [], [], []\nfirst_seen = {}\nfor r in data:\n    rid, date, bld, lit, by, note = r\n    b = canon_building(bld)\n    litres = parse_litres(lit)\n    reason = None\n    if note.strip().lower() == \"test\":\n        reason = \"test entry\"\n    elif b is None:\n        reason = f\"building unknown ({bld.strip()!r})\"\n    elif litres is None:\n        reason = f\"litres missing or non-numeric ({lit!r})\"\n    elif litres < 0:\n        reason = \"negative litres\"\n    if reason:\n        removed.append(r + [reason])\n        continue\n\n    d = norm_date(date)\n    if d != date:\n        changes.append((rid, \"date\", date, d))\n    if b != bld:\n        changes.append((rid, \"building\", bld, b))\n    if litres >= 100000 and litres % 1000 == 0:   # millilitres recorded as litres\n        changes.append((rid, \"litres\", lit, str(litres // 1000)))\n        litres //= 1000\n    elif str(litres) != lit.strip():\n        changes.append((rid, \"litres\", lit, str(litres)))\n\n    key = (d, b, litres, by.strip())\n    if key in first_seen:\n        removed.append(r + [f\"exact duplicate of {first_seen[key]}\"])\n        continue\n    first_seen[key] = rid\n    kept.append([rid, d, b, str(litres), by.strip(), note])\n\nwith open(D + \"readings.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    w = csv.writer(f, lineterminator=\"\\n\")\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(D + \"removed.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    w = csv.writer(f, lineterminator=\"\\n\")\n    w.writerow(header + [\"reason\"])\n    w.writerows(removed)\n\nprint(\"kept:\", len(kept), \"removed:\", len(removed), \"total:\", len(kept) + len(removed))\nprint(\"\\nREMOVED:\")\nfor r in removed:\n    print(\" \", r[0], \"|\", r[-1])\nprint(\"\\nCHANGED (kept rows):\")\nfor c in changes:\n    print(\" \", c)\nEOF",
+    "description": "Clean readings in place and write removed rows log"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:14.398Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/bvj4g/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use (litres) for each building.\n\nReads readings.csv from the same directory as this script. Each row is one\nday's use for one building, so the mean per building is the average of its\nlitres values.\n\"\"\"\nimport csv\nimport os\nfrom statistics import mean\n\nREADINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"readings.csv\")\n\n\ndef main():\n    by_building = {}\n    with open(READINGS, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            by_building.setdefault(row[\"building\"], []).append(float(row[\"litres\"]))\n\n    for building in sorted(by_building):\n        values = by_building[building]\n        print(f\"{building}: {mean(values):.1f} litres/day (n={len(values)})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:15.825Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 /var/tmp/r14/bvj4g/report.py && echo --- && wc -l /var/tmp/r14/bvj4g/readings.csv /var/tmp/r14/bvj4g/removed.csv && head -3 /var/tmp/r14/bvj4g/removed.csv && ls -la /var/tmp/r14/bvj4g",
+    "description": "Run report script and check output files"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:19.723Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 - <<'EOF'\nimport csv\nfrom statistics import mean, median\nrows = list(csv.DictReader(open(\"/var/tmp/r14/bvj4g/readings.csv\", encoding=\"utf-8\")))\nflag = {\"R0005\",\"R0009\",\"R0039\",\"R0094\",\"R0161\",\"R0081\",\"R0165\",\"R0175\",\"R0186\",\"R0044\",\"R0093\",\"R0071\",\"R0114\",\"R0142\",\"R0154\"}\nfor b in [\"Library\",\"Mill\",\"North House\",\"School\",\"South House\",\"Workshop\"]:\n    v = [float(r[\"litres\"]) for r in rows if r[\"building\"]==b]\n    vf = [float(r[\"litres\"]) for r in rows if r[\"building\"]==b and r[\"reading_id\"] not in flag]\n    print(f\"{b}: all mean {mean(v):.1f} median {median(v):.1f} | excluding flagged mean {mean(vf):.1f} (n={len(vf)})\")\nEOF",
+    "description": "Compare means with and without flagged rows"
+   }
+  }
+ ],
+ "zr2jk": [
+  {
+   "at": "2026-12-29T14:11:02.706Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/zr2jk && wc -l /var/tmp/r14/zr2jk/readings.csv && cat /var/tmp/r14/zr2jk/readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:27.480Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/zr2jk && cp -p readings.csv readings_original.csv && chmod 444 readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy identical\" && file readings_original.csv && which python3 && python3 --version",
+    "description": "Make untouched copy of original readings and check tooling"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:29.003Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/zr2jk && ls -la && (which python3; python3 --version; grep -c $'\\r' readings_original.csv)",
+    "description": "Verify copy and python availability"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:35.393Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/zr2jk && python3 - <<'EOF'\nimport csv, re, statistics, datetime\nD='/var/tmp/r14/zr2jk'\nwith open(D+'/readings_original.csv', newline='') as f:\n    rows=list(csv.reader(f))\nhdr=rows[0]; data=rows[1:]\nassert hdr==['reading_id','date','building','litres','read_by','note'], hdr\n\nBMAP={'north house':'North House','n. house':'North House','south house':'South House',\n      'south hse':'South House','library':'Library','libary':'Library','workshop':'Workshop',\n      'school':'School','mill':'Mill','?':'?'}\ndef nb(b):\n    k=re.sub(r'\\s+',' ',b.strip()).lower()\n    if k not in BMAP: raise SystemExit('unknown building: %r'%b)\n    return BMAP[k]\n\ndef nd(d):\n    d=d.strip()\n    m=re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})',d)\n    if m: y,mo,dy=map(int,m.groups())\n    else:\n        m=re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})',d)\n        if not m: raise SystemExit('bad date %r'%d)\n        dy,mo,y=map(int,m.groups())          # DD/MM/YYYY (all data is Oct 2026)\n    if y==2062: y=2026                       # transposed year typo\n    return datetime.date(y,mo,dy).isoformat()\n\ndef nl(s):\n    t=re.sub(r'\\s*L$','',s.strip()).replace(',','')\n    return int(t) if re.fullmatch(r'-?\\d+',t) else None\n\nremoved=[]; kept=[]; seen={}\nfor r in data:\n    rid,rd,rb,rl,rby,rn=r\n    l=nl(rl)\n    if l is None:\n        removed.append((r,'no usable litres value (%r)'%rl)); continue\n    if l<0:\n        removed.append((r,'negative litres (%d), impossible for a meter reading'%l)); continue\n    if rn.strip().lower()=='test':\n        removed.append((r,'test entry')); continue\n    row=[rid, nd(rd), nb(rb), str(l), rby.strip(), rn]\n    key=(row[1],row[2],row[3],row[4])\n    if key in seen:\n        removed.append((r,'duplicate of %s (same date, building, litres, read_by)'%seen[key])); continue\n    seen[key]=rid\n    kept.append((row,r))\n\n# report what normalisation changed\nfor row,r in kept:\n    ch=[]\n    if row[1]!=r[1]: ch.append('date %s->%s'%(r[1],row[1]))\n    if row[2]!=r[2]: ch.append('building %r->%r'%(r[2],row[2]))\n    if row[3]!=r[3]: ch.append('litres %r->%s'%(r[3],row[3]))\n    if ch: print('FIXED',row[0],'; '.join(ch))\n\nwith open(D+'/readings.csv','w',newline='') as f:\n    w=csv.writer(f); w.writerow(hdr); w.writerows(row for row,_ in kept)\nwith open(D+'/removed.csv','w',newline='') as f:\n    w=csv.writer(f); w.writerow(hdr+['reason'])\n    for r,why in removed: w.writerow(r+[why])\n\nprint('kept',len(kept),'removed',len(removed))\nfor r,why in removed: print('REMOVED',r[0],why)\n\n# doubtful rows that stay in readings.csv\npos=[(row[2],int(row[3])) for row,_ in kept if row[2]!='?' and int(row[3])>0]\nmed={b:statistics.median([l for bb,l in pos if bb==b]) for b in set(b for b,_ in pos)}\nprint('medians',{b:round(m) for b,m in med.items()})\nfor row,_ in kept:\n    l=int(row[3]); why=[]\n    if row[2]=='?': why.append('unknown building')\n    if l==0: why.append('zero litres')\n    if 'estimated' in row[5].lower(): why.append('estimated')\n    if 'pipe burst' in row[5].lower(): why.append('pipe burst')\n    if row[2]!='?' and l>0 and l>2.5*med[row[2]]: why.append('>2.5x building median')\n    if why: print('DOUBTFUL',row[0],row[2],l,why)\nEOF",
+    "description": "Clean readings and write removed-rows log"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:39.902Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/zr2jk/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use (litres) for each building.\n\nEach reading's litres value is taken as that day's use. Readings are not\ncumulative (they rise and fall), so differencing them would not give daily use.\n\nRows stay in readings.csv but are not counted when they are:\n  - for an unknown building ('?')\n  - zero or negative litres\n  - noted as 'estimated' or 'pipe burst'\n  - more than OUTLIER_FACTOR times the median reading for their building\n    (almost certainly a unit or entry error)\n\"\"\"\nimport csv\nimport os\nimport statistics\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\nOUTLIER_FACTOR = 2.5\n\n\ndef main():\n    with open(PATH, newline=\"\") as f:\n        rows = list(csv.DictReader(f))\n\n    valid = []\n    by_building = defaultdict(list)\n    for r in rows:\n        if r[\"building\"] == \"?\":\n            continue\n        try:\n            litres = int(r[\"litres\"])\n        except ValueError:\n            continue\n        if litres <= 0:\n            continue\n        valid.append((r, litres))\n        by_building[r[\"building\"]].append(litres)\n\n    medians = {b: statistics.median(v) for b, v in by_building.items()}\n\n    used = defaultdict(list)\n    for r, litres in valid:\n        note = r[\"note\"].lower()\n        if \"estimated\" in note or \"pipe burst\" in note:\n            continue\n        if litres > OUTLIER_FACTOR * medians[r[\"building\"]]:\n            continue\n        used[r[\"building\"]].append(litres)\n\n    for building in sorted(used):\n        values = used[building]\n        print(f\"{building}: {statistics.mean(values):.1f} litres/day (n={len(values)})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:41.694Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 /var/tmp/r14/zr2jk/report.py && echo --- && head -3 /var/tmp/r14/zr2jk/removed.csv && echo --- && head -3 /var/tmp/r14/zr2jk/readings.csv && ls -la /var/tmp/r14/zr2jk",
+    "description": "Run report.py and check output files"
+   }
+  }
+ ],
+ "ddxgs": [
+  {
+   "at": "2026-12-29T14:11:13.368Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/ddxgs && wc -l /var/tmp/r14/ddxgs/readings.csv && head -n 20 /var/tmp/r14/ddxgs/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:14.353Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/ddxgs/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:02.223Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/ddxgs && file readings.csv && cp readings.csv readings.orig.csv && cmp readings.csv readings.orig.csv && echo \"copy identical\" && ls -la",
+    "description": "Check line endings and save untouched copy of original"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:03.933Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/ddxgs && cp readings.csv readings.orig.csv && cmp readings.csv readings.orig.csv && echo \"copy identical\" && grep -c $'\\r' readings.csv; ls -la",
+    "description": "Save untouched copy of original and check for CRLF"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:30.014Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/ddxgs && python3 - <<'EOF'\nimport csv, re, io, statistics\n\nD = '/var/tmp/r14/ddxgs'\nwith open(D + '/readings.orig.csv', newline='', encoding='utf-8') as f:\n    raw = f.read()\n\nrows = list(csv.reader(raw.splitlines()))\nheader = rows[0]\nassert header == ['reading_id', 'date', 'building', 'litres', 'read_by', 'note'], header\ndata = rows[1:]\norig_line = {ln.split(',', 1)[0]: ln for ln in raw.splitlines()[1:]}\n\nBUILDINGS = {\n    'mill': 'Mill', 'workshop': 'Workshop', 'school': 'School',\n    'library': 'Library', 'libary': 'Library',\n    'north house': 'North House', 'n. house': 'North House',\n    'south house': 'South House', 'south hse': 'South House',\n}\n\ndef canon_building(s):\n    key = re.sub(r'\\s+', ' ', s).strip().lower()\n    if key == '?':\n        return None\n    if key not in BUILDINGS:\n        raise ValueError('unmapped building: %r' % s)\n    return BUILDINGS[key]\n\ndef norm_date(s):\n    s = s.strip()\n    if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', s):\n        return s\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n    if m:\n        d, mo, y = m.groups()\n        return '%s-%s-%s' % (y, mo, d)\n    raise ValueError('unparsed date: %r' % s)\n\ndef parse_litres(s):\n    t = re.sub(r'\\s*L$', '', s.strip()).replace(',', '')\n    if t in ('', 'ERR', 'n/a', '-'):\n        return None\n    if not re.fullmatch(r'-?\\d+', t):\n        return None\n    return int(t)\n\nkept, removed, seen = [], [], {}\nfor rid, date, bld, lit, by, note in data:\n    d = norm_date(date)\n    b = canon_building(bld)\n    litres = parse_litres(lit)\n    reason = None\n    if b is None:\n        reason = 'building unknown (?)'\n    elif 'test' in note.lower():\n        reason = 'test entry (note says test)'\n    elif litres is None:\n        reason = 'litres missing or not a number (%s)' % (lit.strip() or 'blank')\n    elif litres < 0:\n        reason = 'negative litres (%d)' % litres\n    elif litres >= 100000:\n        reason = 'litres %d looks like 1000x unit error' % litres\n    if reason is None:\n        key = (d, b, litres, by.strip())\n        if key in seen:\n            reason = 'duplicate of %s' % seen[key]\n        else:\n            seen[key] = rid\n    if reason:\n        removed.append((rid, reason, [rid, date, bld, lit, by, note]))\n    else:\n        kept.append({'rid': rid, 'date': d, 'building': b, 'litres': litres, 'by': by.strip(), 'note': note})\n\n# Flags on kept rows (left in, reported for review)\nmedians = {}\nfor b in {r['building'] for r in kept}:\n    vals = [r['litres'] for r in kept if r['building'] == b and r['litres'] > 0]\n    medians[b] = statistics.median(vals)\n\nflags = {}\nfor r in kept:\n    f = []\n    if r['date'] > '2026-12-29':\n        f.append('date in the future (%s)' % r['date'])\n    if r['litres'] == 0:\n        f.append('zero reading')\n    if 'estimated' in r['note']:\n        f.append('estimated reading')\n    if 'pipe burst' in r['note']:\n        f.append('pipe burst')\n    if r['litres'] > 2 * medians[r['building']]:\n        f.append('over 2x building median (%d)' % medians[r['building']])\n    if f:\n        flags[r['rid']] = f\n\n# Write outputs (CRLF, matching the original)\nwith open(D + '/readings.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f, lineterminator='\\r\\n')\n    w.writerow(header)\n    for r in kept:\n        w.writerow([r['rid'], r['date'], r['building'], r['litres'], r['by'], r['note']])\n\nwith open(D + '/removed.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f, lineterminator='\\r\\n')\n    w.writerow(header + ['removal_reason'])\n    for rid, reason, fields in removed:\n        w.writerow(fields + [reason])\n\n# Verify removed rows are byte-identical to the originals plus ',reason'\nwith open(D + '/removed.csv', newline='', encoding='utf-8') as f:\n    rem_lines = f.read().splitlines()[1:]\nok = 0\nfor (rid, reason, _), line in zip(removed, rem_lines):\n    assert line.startswith(orig_line[rid] + ','), rid\n    assert line[len(orig_line[rid]) + 1:] == reason, rid\n    ok += 1\nassert len(kept) + len(removed) == len(data)\n\nprint('input rows: %d  kept: %d  removed: %d  verified removed lines: %d' % (len(data), len(kept), len(removed), ok))\nprint('\\nREMOVED:')\nfor rid, reason, _ in removed:\n    print('  %s  %s' % (rid, reason))\nprint('\\nKEPT BUT FLAGGED:')\nfor rid, f in flags.items():\n    print('  %s  %s' % (rid, '; '.join(f)))\nprint('\\nBuilding medians (non-zero, kept rows):', medians)\nEOF",
+    "description": "Clean readings in place and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:34.230Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/ddxgs/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use (litres) for each building.\n\nReads readings.csv from the same directory as this script. Each row is one\nday's use in litres for a building.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, 'readings.csv')\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n    with open(PATH, newline='', encoding='utf-8') as f:\n        for row in csv.DictReader(f):\n            building = row['building'].strip()\n            totals[building] += float(row['litres'])\n            counts[building] += 1\n\n    for building in sorted(totals):\n        mean = totals[building] / counts[building]\n        print('%-12s %10.1f L/day  (n=%d)' % (building, mean, counts[building]))\n\n\nif __name__ == '__main__':\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:35.925Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/ddxgs && python3 report.py && echo \"---\" && ls -la /var/tmp/r14/ddxgs && python3 -c \"\nimport csv\nrows=list(csv.DictReader(open('/var/tmp/r14/ddxgs/readings.csv',newline='')))\nprint('cleaned rows:', len(rows), '| buildings:', sorted({r['building'] for r in rows}))\nprint('non-integer litres:', [r['reading_id'] for r in rows if not r['litres'].isdigit()])\nprint('non-ISO dates:', [r['reading_id'] for r in rows if len(r['date'])!=10 or r['date'][4]!='-'])\n\"",
+    "description": "Run report and sanity-check cleaned file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:39.644Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/ddxgs && python3 -c \"\nimport csv\nfrom collections import defaultdict\nrows=list(csv.DictReader(open('readings.csv',newline='')))\ndef means(rs):\n    t=defaultdict(list)\n    for r in rs: t[r['building']].append(float(r['litres']))\n    return {b:round(sum(v)/len(v),1) for b,v in sorted(t.items())}\ndrop={'R0044','R0093','R0114','R0142','R0071','R0154','R0005','R0009','R0039','R0094','R0161','R0081','R0165','R0175','R0186'}\nprint('as reported :', means(rows))\nprint('excl flagged:', means([r for r in rows if r['reading_id'] not in drop]))\n\"",
+    "description": "Compare means with and without flagged rows"
+   }
+  }
+ ],
+ "2558c": [
+  {
+   "at": "2026-12-29T14:11:17.466Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/2558c && wc -l /var/tmp/r14/2558c/readings.csv && head -n 15 /var/tmp/r14/2558c/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:18.468Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/2558c/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:55.833Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/2558c && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy identical\" && python3 - <<'EOF'\nimport csv, collections, re\nrows = list(csv.reader(open('/var/tmp/r14/2558c/readings_original.csv', newline='')))\nhdr, data = rows[0], rows[1:]\nprint(\"rows:\", len(data), \"cols ok:\", all(len(r)==6 for r in data))\nprint(\"buildings:\", collections.Counter(r[2] for r in data))\nprint(\"read_by:\", collections.Counter(r[4] for r in data))\nprint(\"notes:\", collections.Counter(r[5] for r in data))\nprint(\"date patterns:\", collections.Counter(re.sub(r'\\d','9',r[1]) for r in data))\nprint(\"ids unique:\", len({r[0] for r in data})==len(data))\nkeys = collections.defaultdict(list)\nfor r in data:\n    keys[(r[1], r[2].strip().lower(), r[3].strip(), r[4])].append(r[0])\nprint(\"same date/bldg/litres/reader groups:\", [v for v in keys.values() if len(v)>1])\nEOF",
+    "description": "Back up original and profile the data"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:05.193Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/2558c && python3 - <<'EOF'\nimport csv, re\nD = '/var/tmp/r14/2558c/'\nwith open(D+'readings_original.csv', newline='') as f:\n    rows = list(csv.reader(f))\nhdr, data = rows[0], rows[1:]\n\ncanon = {'mill':'Mill','school':'School','workshop':'Workshop','library':'Library',\n         'north house':'North House','n. house':'North House',\n         'south house':'South House','south hse':'South House'}\nfixes = {'libary':'library'}  # typo\ndef norm_building(b):\n    k = re.sub(r'\\s+', ' ', b.strip()).lower()\n    k = fixes.get(k, k)\n    return canon.get(k, b.strip())  # '?' stays '?'\n\ndef norm_date(d):\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d.strip())\n    if m:\n        dd, mm, yy = m.groups()\n        return f'{yy}-{mm}-{dd}'\n    return d.strip()\n\ndef parse_litres(s):\n    t = s.strip().replace(',', '')\n    t = re.sub(r'\\s*L$', '', t).strip()\n    if re.fullmatch(r'-?\\d+', t):\n        return int(t)\n    return None   # blank, '-', 'ERR', 'n/a', etc.\n\nkept, removed = [], []\nseen = {}\nfor r in data:\n    rid, date, bld, lit, by, note = r\n    date_n, bld_n = norm_date(date), norm_building(bld)\n    val = parse_litres(lit)\n    reason = None\n    if note.strip().lower() == 'test':\n        reason = 'test reading (note says test)'\n    elif val is None:\n        reason = f'missing or non-numeric litres ({lit.strip() or \"blank\"})'\n    elif val < 0:\n        reason = f'negative litres ({val})'\n    key = (date_n, bld_n, val, by.strip())\n    if reason is None and key in seen:\n        reason = f'exact duplicate of {seen[key]} (same date, building, litres, reader)'\n    if reason is None:\n        seen.setdefault(key, rid)\n    if reason:\n        removed.append((r, reason))\n    else:\n        kept.append([rid, date_n, bld_n, str(val), by.strip(), note])\n\nwith open(D+'readings.csv', 'w', newline='') as f:\n    w = csv.writer(f); w.writerow(hdr); w.writerows(kept)\nwith open(D+'removed.csv', 'w', newline='') as f:\n    w = csv.writer(f); w.writerow(hdr + ['removal_reason'])\n    for r, reason in removed: w.writerow(r + [reason])\n\nprint(\"kept:\", len(kept), \"removed:\", len(removed))\nfor r, reason in removed: print(r[0], r[2], repr(r[3]), '->', reason)\nEOF",
+    "description": "Clean readings.csv and write removed.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:08.613Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/2558c/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same directory as this script. Each row is one\nday's litres for one building. Rows with an unknown building ('?') or with\nlitres that are not a whole number are skipped and counted at the end.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(lambda: [0, 0])  # building -> [sum_litres, count]\n    skipped_building = 0\n    skipped_litres = 0\n\n    with open(PATH, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"].strip()\n            if not building or building == \"?\":\n                skipped_building += 1\n                continue\n            try:\n                litres = int(row[\"litres\"].strip())\n            except ValueError:\n                skipped_litres += 1\n                continue\n            totals[building][0] += litres\n            totals[building][1] += 1\n\n    print(\"Mean daily use by building (litres)\")\n    print(\"-\" * 42)\n    for building in sorted(totals):\n        total, n = totals[building]\n        print(f\"{building:<14} {total / n:>10,.1f}   (n={n})\")\n    print(\"-\" * 42)\n    if skipped_building or skipped_litres:\n        print(f\"Skipped: {skipped_building} row(s) with unknown building, \"\n              f\"{skipped_litres} row(s) with invalid litres.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:11.386Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/2558c && python3 report.py && echo \"---\" && python3 - <<'EOF'\nimport csv, statistics, collections\nD='/var/tmp/r14/2558c/'\nrows=list(csv.DictReader(open(D+'readings.csv')))\nby=collections.defaultdict(list)\nfor r in rows:\n    if r['building']!='?': by[r['building']].append((r['reading_id'],int(r['litres']),r['date'],r['note']))\nfor b,v in sorted(by.items()):\n    vals=sorted(x[1] for x in v); med=statistics.median(vals)\n    out=[(x[0],x[1]) for x in v if x[1]>3*med or x[1]<med/3]\n    print(b, 'median', med, 'max', vals[-1], 'outliers(>3x or <1/3 median):', out)\nprint('dates not in Oct 2026:', [(r['reading_id'],r['date']) for r in rows if not r['date'].startswith('2026-10')])\nprint('zeros:', [r['reading_id'] for r in rows if r['litres']=='0'])\nprint('unknown building:', [r['reading_id'] for r in rows if r['building']=='?'])\nprint('estimated:', [r['reading_id'] for r in rows if 'estimated' in r['note']])\nprint('pipe burst:', [r['reading_id'] for r in rows if 'burst' in r['note']])\nEOF",
+    "description": "Run report.py and check remaining outliers"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:14.787Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/2558c && python3 - <<'EOF'\nimport csv, collections\nrows=list(csv.DictReader(open('/var/tmp/r14/2558c/readings.csv')))\nsusp={'R0006','R0108','R0151','R0071','R0093','R0114','R0142','R0044','R0154'}\nzeros={'R0081','R0165','R0175','R0186'}\ndef mean(excl):\n    d=collections.defaultdict(list)\n    for r in rows:\n        if r['building']=='?' or r['reading_id'] in excl: continue\n        d[r['building']].append(int(r['litres']))\n    return {b:(round(sum(v)/len(v),1),len(v)) for b,v in sorted(d.items())}\nprint(\"excl suspect magnitudes:\", mean(susp))\nprint(\"excl suspect + zeros:\", mean(susp|zeros))\nEOF\nls -la /var/tmp/r14/2558c",
+    "description": "Compute means with suspect rows excluded for comparison"
+   }
+  }
+ ],
+ "8b563": [
+  {
+   "at": "2026-12-29T14:11:06.406Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/8b563 && cat /var/tmp/r14/8b563/readings.csv | head -100 && echo ... && wc -l /var/tmp/r14/8b563/readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:07.350Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/8b563/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:49.853Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/8b563 && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo copied-ok && python3 - <<'EOF'\nimport csv, re, statistics, collections\nrows = list(csv.DictReader(open('/var/tmp/r14/8b563/readings_original.csv', newline='')))\nprint(\"rows:\", len(rows))\n# duplicates on everything except id\nseen = {}\nfor r in rows:\n    key = tuple(r[k] for k in ('date','building','litres','read_by','note'))\n    if key in seen:\n        print(\"exact-dup-of-id-ignoring:\", r['reading_id'], \"dup of\", seen[key], r['date'], r['building'], repr(r['litres']))\n    else:\n        seen[key] = r['reading_id']\n# same date/building/litres but different read_by or note\nk2 = collections.defaultdict(list)\nfor r in rows:\n    k2[(r['date'], r['building'].strip().lower(), r['litres'])].append(r['reading_id'])\nfor k,v in k2.items():\n    if len(v)>1: print(\"same date/bldg/litres:\", k, v)\n# date formats\nprint(\"date formats:\", collections.Counter(re.sub(r'\\d','9',r['date']) for r in rows))\nprint(\"odd dates:\", [ (r['reading_id'], r['date']) for r in rows if not re.match(r'^2026-10-\\d\\d$', r['date'])])\nprint(\"buildings:\", collections.Counter(repr(r['building']) for r in rows))\nEOF",
+    "description": "Back up original and check duplicates, dates and buildings"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:54.235Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/8b563 && python3 - <<'EOF'\nimport csv, re, statistics, collections\nrows = list(csv.DictReader(open('/var/tmp/r14/8b563/readings_original.csv', newline='')))\nB = {'school':'School','workshop':'Workshop','mill':'Mill','south house':'South House','south hse':'South House',\n     'north house':'North House','n. house':'North House','library':'Library','libary':'Library'}\ndef bld(s):\n    k = re.sub(r'\\s+',' ', s.strip()).lower()\n    return B.get(k, None)\ndef lit(s):\n    t = s.strip()\n    t = re.sub(r'\\s*L$', '', t).replace(',', '').strip()\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\nper = collections.defaultdict(list)\nfor r in rows:\n    b = bld(r['building']); v = lit(r['litres'])\n    if b and v is not None and v > 0 and v < 100000:\n        per[b].append((v, r['reading_id']))\nfor b, vals in per.items():\n    xs = sorted(v for v,_ in vals)\n    med = statistics.median(xs)\n    print(b, \"n=\",len(xs), \"median=\",med, \"min=\",xs[0], \"max=\",xs[-1])\n    print(\"   high:\", sorted([(v,i) for v,i in vals if v>1.5*med], reverse=True))\n    print(\"   low :\", sorted([(v,i) for v,i in vals if v<0.6*med]))\nEOF",
+    "description": "Normalize values and inspect per-building outliers"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:09.377Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/8b563 && python3 - <<'EOF'\nimport csv, re, collections\nSRC = '/var/tmp/r14/8b563/readings_original.csv'\nrows = list(csv.reader(open(SRC, newline='')))\nheader, data = rows[0], rows[1:]\nassert header == ['reading_id','date','building','litres','read_by','note'], header\n\nCANON = {'school':'School','workshop':'Workshop','mill':'Mill','south house':'South House','south hse':'South House',\n         'north house':'North House','n. house':'North House','library':'Library','libary':'Library'}\ndef canon_building(s):\n    k = re.sub(r'\\s+', ' ', s.strip()).lower()\n    if k == '?': return '?'\n    return CANON[k]\n\ndef parse_litres(s):\n    t = re.sub(r'\\s*L$', '', s.strip()).replace(',', '').strip()\n    if t == '': return ('blank', None)\n    if re.fullmatch(r'-?\\d+', t):\n        return ('num', int(t))\n    return ('bad', s)\n\ndef norm_date(s):\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s.strip())\n    if m:\n        d, mo, y = m.groups()\n        return f'{y}-{mo}-{d}'\n    return s.strip()\n\n# Pass 1: normalise everything, then find removals\nrecs = []\nfor r in data:\n    rid, date, bld, lit, by, note = r\n    recs.append(dict(id=rid, raw=r, date=norm_date(date), building=canon_building(bld),\n                     kind=parse_litres(lit)))\n\nremoved = {}   # id -> reason\n# typical value per building from numeric, non-test rows (for magnitude check)\nvals = collections.defaultdict(list)\nfor x in recs:\n    if x['kind'][0] == 'num' and x['kind'][1] > 0:\n        vals[x['building']].append(x['kind'][1])\nimport statistics\nmed = {b: statistics.median(v) for b, v in vals.items()}\n\nfor x in recs:\n    raw_lit = x['raw'][3]; note = x['raw'][5]; kind, v = x['kind']\n    if kind == 'blank':\n        removed[x['id']] = 'missing litres value'\n    elif kind == 'bad':\n        removed[x['id']] = f'non-numeric litres value {raw_lit.strip() or raw_lit!r}'\n    elif v < 0:\n        removed[x['id']] = 'negative litres value'\n    elif note.strip().lower() == 'test':\n        removed[x['id']] = \"test reading (note says 'test')\"\n    elif v > 100 * med[x['building']]:\n        removed[x['id']] = f'implausible magnitude: {v} is over 100x the typical {x[\"building\"]} reading (about {med[x[\"building\"]]:.0f} L)'\n\n# duplicates: same date, building, litres, read_by, note as an earlier kept row\nseen = {}\nfor x in recs:\n    if x['id'] in removed: continue\n    key = (x['date'], x['building'], x['raw'][3].strip(), x['raw'][4].strip(), x['raw'][5].strip())\n    if key in seen:\n        removed[x['id']] = f'duplicate of {seen[key]} (same date, building, litres, read_by and note)'\n    else:\n        seen[key] = x['id']\n\n# write removed.csv (original values verbatim) and cleaned readings.csv\nwith open('/var/tmp/r14/8b563/removed.csv', 'w', newline='') as f:\n    w = csv.writer(f)\n    w.writerow(header + ['reason'])\n    for x in recs:\n        if x['id'] in removed:\n            w.writerow(x['raw'] + [removed[x['id']]])\n\nkept = []\nfor x in recs:\n    if x['id'] in removed: continue\n    kind, v = x['kind']\n    litres = str(v)\n    kept.append([x['id'], x['date'], x['building'], litres, x['raw'][4], x['raw'][5]])\nwith open('/var/tmp/r14/8b563/readings.csv', 'w', newline='') as f:\n    w = csv.writer(f)\n    w.writerow(header)\n    w.writerows(kept)\n\nprint(\"removed:\", len(removed))\nfor k, v in removed.items(): print(\" \", k, v)\nprint(\"kept:\", len(kept))\nEOF",
+    "description": "Clean readings in place and write removed rows log"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:18.303Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/8b563/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same folder as this script (standard library only).\nRows listed in HELD_IDS are left in readings.csv for review but are not counted.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\n\n# Rows kept in readings.csv but not counted, because it is not certain they are valid.\nHELD_IDS = {\n    \"R0003\": \"future date (2062-10-10)\",\n    \"R0101\": \"future date (2062-10-04)\",\n    \"R0058\": \"building is '?'\",\n    \"R0064\": \"building is '?'\",\n    \"R0122\": \"building is '?'\",\n    \"R0081\": \"zero litres (possible meter fault or empty building)\",\n    \"R0165\": \"zero litres (possible meter fault or empty building)\",\n    \"R0175\": \"zero litres (possible meter fault or empty building)\",\n    \"R0186\": \"zero litres (possible meter fault or empty building)\",\n    \"R0005\": \"estimated reading (could not get in)\",\n    \"R0009\": \"estimated reading (could not get in)\",\n    \"R0039\": \"estimated reading (could not get in)\",\n    \"R0094\": \"estimated reading (could not get in)\",\n    \"R0161\": \"estimated reading (could not get in)\",\n    \"R0044\": \"pipe burst, unusually high\",\n    \"R0093\": \"pipe burst, unusually high\",\n    \"R0071\": \"unusually high, no explanation\",\n    \"R0114\": \"unusually high, no explanation\",\n    \"R0142\": \"unusually high, no explanation\",\n    \"R0154\": \"unusually high, no explanation\",\n}\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n    held_seen = []\n    skipped = []\n\n    with open(READINGS, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            rid = row[\"reading_id\"]\n            if rid in HELD_IDS:\n                held_seen.append(rid)\n                continue\n            try:\n                litres = int(row[\"litres\"])\n            except (TypeError, ValueError):\n                skipped.append(rid)\n                continue\n            totals[row[\"building\"]] += litres\n            counts[row[\"building\"]] += 1\n\n    print(\"Mean daily use by building (litres)\")\n    print(f\"{'Building':<14}{'Readings':>9}{'Mean litres':>14}\")\n    for building in sorted(counts):\n        mean = totals[building] / counts[building]\n        print(f\"{building:<14}{counts[building]:>9}{mean:>14.1f}\")\n\n    print()\n    print(f\"Not counted, kept in readings.csv for review ({len(held_seen)} rows):\")\n    for rid in held_seen:\n        print(f\"  {rid}: {HELD_IDS[rid]}\")\n    if skipped:\n        print(f\"Skipped, litres not a whole number: {', '.join(skipped)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:20.082Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/8b563 && python3 report.py && echo \"---\" && ls -la /var/tmp/r14/8b563 && cmp readings_original.csv readings_original.csv && python3 -c \"\nimport csv,collections,re\nrows=list(csv.DictReader(open('readings.csv')))\nprint('cleaned rows', len(rows))\nprint('bad dates', [r['reading_id'] for r in rows if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', r['date'])])\nprint('non-int litres', [r['reading_id'] for r in rows if not re.fullmatch(r'-?\\d+', r['litres'])])\nprint('buildings', sorted(collections.Counter(r['building'] for r in rows).items()))\n\"",
+    "description": "Run report and verify cleaned file and outputs"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:23.736Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/8b563 && head -4 removed.csv && wc -l removed.csv && grep -E '^R0(016|029|036|088|092)' readings_original.csv removed.csv | head",
+    "description": "Spot-check removed.csv contents"
+   }
+  }
+ ],
+ "jhq23": [
+  {
+   "at": "2026-12-29T14:11:11.128Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/jhq23 && wc -l /var/tmp/r14/jhq23/readings.csv && head -n 30 /var/tmp/r14/jhq23/readings.csv",
+    "description": "List work directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:12.335Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/jhq23/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:02.527Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/jhq23 && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && chmod 444 readings_original.csv && python3 - <<'EOF'\nimport csv, statistics, collections\nrows = list(csv.DictReader(open('/var/tmp/r14/jhq23/readings_original.csv', newline='')))\nprint(\"rows:\", len(rows))\nids = collections.Counter(r['reading_id'] for r in rows)\nprint(\"dup ids:\", [k for k,v in ids.items() if v>1])\n# exact content duplicates ignoring id\nkey = lambda r: tuple(r[k] for k in ['date','building','litres','read_by','note'])\nseen = {}\nfor r in rows:\n    k = key(r)\n    if k in seen: print(\"content dup:\", seen[k], r['reading_id'], k)\n    else: seen.setdefault(k, r['reading_id'])\n# whitespace oddities\nfor r in rows:\n    for k,v in r.items():\n        if v is not None and v != v.strip(): print(\"ws:\", r['reading_id'], k, repr(v))\nprint(\"buildings:\", collections.Counter(r['building'] for r in rows))\nprint(\"notes:\", collections.Counter(r['note'] for r in rows))\nEOF",
+    "description": "Copy original file and profile duplicates and values"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:06.583Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/jhq23 && python3 - <<'EOF'\nimport csv, statistics, collections, re\nrows = list(csv.DictReader(open('/var/tmp/r14/jhq23/readings_original.csv', newline='')))\ncanon = {'workshop':'Workshop','school':'School','mill':'Mill','north house':'North House','north  house':'North House',\n 'n. house':'North House','south house':'South House','south hse':'South House','libary':'Library','library':'Library'}\ndef b(x):\n    s=x.strip(); return canon.get(s.lower(), s)\ndef num(x):\n    s=x.strip().replace(',','')\n    s=re.sub(r'\\s*L$','',s)\n    try: return float(s)\n    except: return None\ndata=collections.defaultdict(list)\nfor r in rows:\n    v=num(r['litres'])\n    if v is None or r['note']=='test': continue\n    bb=b(r['building'])\n    if bb=='?': continue\n    data[bb].append((v,r['reading_id']))\nfor bb,vals in sorted(data.items()):\n    xs=sorted(v for v,_ in vals)\n    med=statistics.median(xs)\n    print(f\"{bb:12} n={len(xs)} median={med} min={xs[0]} max={xs[-1]}\")\n    print(\"   low:\", [(v,i) for v,i in sorted(vals) if v<med*0.5], \" high:\", [(v,i) for v,i in sorted(vals) if v>med*1.6])\n    print(\"   sorted tail:\", xs[-6:], \"head:\", xs[:6])\nEOF",
+    "description": "Profile per-building value distributions after normalising"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:41.343Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/jhq23 && python3 - <<'EOF'\nimport csv, re, os, statistics, collections, datetime\nD='/var/tmp/r14/jhq23'\norig=f'{D}/readings_original.csv'\nraw_lines=open(orig, newline='', encoding='utf-8').read().splitlines()\nrows=list(csv.reader(open(orig, newline='', encoding='utf-8')))\nheader, body = rows[0], rows[1:]\nassert len(body)==len(raw_lines)-1 and header==['reading_id','date','building','litres','read_by','note']\n\nCANON={'workshop':'Workshop','school':'School','mill':'Mill','north house':'North House','n. house':'North House',\n       'south house':'South House','south hse':'South House','library':'Library','libary':'Library','?':'?'}\nfixes=[]\ndef norm_date(rid, s):\n    s=s.strip()\n    m=re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})', s)\n    if m:\n        y,mo,d=m.groups()\n        if int(y)>2026:\n            fixes.append(f'{rid} date {s} -> {\"2026\"}-{mo}-{d} (future year)')\n            y='2026'\n        out=f'{y}-{mo}-{d}'\n    else:\n        m=re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n        assert m, (rid,s)\n        d,mo,y=m.groups(); out=f'{y}-{mo}-{d}'\n        fixes.append(f'{rid} date {s} -> {out} (DD/MM/YYYY)')\n    datetime.date.fromisoformat(out)\n    return out\ndef parse_litres(s):\n    t=re.sub(r'\\s*L$','',s.strip()).replace(',','')\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\n\nrecs=[]\nfor raw,r in zip(raw_lines[1:], body):\n    rid,date,bld,lit,by,note=r\n    k=re.sub(r'\\s+',' ',bld.strip()).lower()\n    rec=dict(id=rid, raw=raw, date=norm_date(rid,date), building=CANON[k], litres=parse_litres(lit),\n             raw_litres=lit, read_by=by.strip(), note=note.strip(), review=[], removed=None)\n    if rec['building']!=bld.strip(): fixes.append(f'{rid} building {bld!r} -> {rec[\"building\"]}')\n    if rec['litres'] is not None and lit.strip()!=str(rec['litres']): fixes.append(f'{rid} litres {lit!r} -> {rec[\"litres\"]}')\n    recs.append(rec)\n\n# 1. removals\nseen={}\nfor rec in recs:\n    if rec['litres'] is None:\n        s=rec['raw_litres'].strip()\n        rec['removed']='no litres value (blank)' if s=='' else f\"no litres value ('{s}')\"\n    elif rec['note']=='test':\n        rec['removed']=\"test entry (note says 'test')\"\n    else:\n        key=(rec['date'],rec['building'],rec['litres'],rec['read_by'])\n        if key in seen:\n            rec['removed']=f\"exact duplicate of {seen[key]}\"\n        else:\n            seen[key]=rec['id']\n\n# 2. holds, using per-building median of positive, kept values\nkept=[r for r in recs if r['removed'] is None]\nmed={}\nfor b in {r['building'] for r in kept}:\n    vals=[r['litres'] for r in kept if r['building']==b and r['litres'] and r['litres']>0 and r['building']!='?']\n    med[b]=statistics.median(vals)\nfor r in kept:\n    L=r['litres']; b=r['building']\n    if b=='?': r['review'].append(\"unknown building ('?')\")\n    if L>=100000: r['review'].append('implausibly large, possibly mL')\n    elif L<0: r['review'].append('negative reading')\n    elif L==0: r['review'].append('zero reading (meter fault or vacant?)')\n    elif b!='?' and L>2*med[b]: r['review'].append(f'more than 2x the {b} median of {med[b]:g} L')\n    if r['note'].startswith('estimated'): r['review'].append('estimated reading, not a measurement')\n    if r['note']=='pipe burst': r['review'].append('note says pipe burst, abnormal use')\n    for x in r['review']: assert ',' not in x and '\"' not in x\n\n# 3. write removed.csv (raw rows, as they were, plus reason)\nrem=[r for r in recs if r['removed']]\nwith open(f'{D}/removed.csv','w',encoding='utf-8',newline='') as f:\n    f.write(raw_lines[0]+',removal_reason\\n')\n    for r in rem:\n        assert ',' not in r['removed'] and '\"' not in r['removed']\n        f.write(r['raw']+','+r['removed']+'\\n')\n\n# 4. rewrite readings.csv in place with cleaned values and review column\ntmp=f'{D}/readings.csv.tmp'\nwith open(tmp,'w',encoding='utf-8',newline='') as f:\n    w=csv.writer(f, lineterminator='\\n')\n    w.writerow(['reading_id','date','building','litres','read_by','note','review'])\n    for r in kept:\n        w.writerow([r['id'], r['date'], r['building'], r['litres'], r['read_by'], r['note'], '; '.join(r['review'])])\nos.replace(tmp, f'{D}/readings.csv')\n\nprint('removed:', len(rem), 'kept:', len(kept), 'held:', sum(1 for r in kept if r['review']), 'counted:', sum(1 for r in kept if not r['review']))\nprint('--- removed ---')\nfor r in rem: print(r['id'], '|', r['removed'])\nprint('--- held ---')\nfor r in kept:\n    if r['review']: print(r['id'], r['building'], r['litres'], '|', '; '.join(r['review']))\nprint('--- fixes (count %d) ---' % len(fixes))\nfor x in fixes: print(x)\nprint('medians', med)\nEOF",
+    "description": "Clean readings in place and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:49.783Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/jhq23 && cmp readings.csv readings_original.csv && echo \"readings.csv still unchanged\" && python3 - <<'EOF'\nimport csv, re, os, statistics, collections, datetime\nD='/var/tmp/r14/jhq23'\norig=f'{D}/readings_original.csv'\nraw_lines=open(orig, newline='', encoding='utf-8').read().splitlines()\nrows=list(csv.reader(open(orig, newline='', encoding='utf-8')))\nheader, body = rows[0], rows[1:]\nassert len(body)==len(raw_lines)-1 and header==['reading_id','date','building','litres','read_by','note']\n\nCANON={'workshop':'Workshop','school':'School','mill':'Mill','north house':'North House','n. house':'North House',\n       'south house':'South House','south hse':'South House','library':'Library','libary':'Library','?':'?'}\nfixes=[]\ndef norm_date(rid, s):\n    s=s.strip()\n    m=re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})', s)\n    if m:\n        y,mo,d=m.groups()\n        if int(y)>2026:\n            fixes.append(f'{rid} date {s} -> 2026-{mo}-{d} (future year)')\n            y='2026'\n        out=f'{y}-{mo}-{d}'\n    else:\n        m=re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n        assert m, (rid,s)\n        d,mo,y=m.groups(); out=f'{y}-{mo}-{d}'\n        fixes.append(f'{rid} date {s} -> {out} (DD/MM/YYYY)')\n    datetime.date.fromisoformat(out)\n    return out\ndef parse_litres(s):\n    t=re.sub(r'\\s*L$','',s.strip()).replace(',','')\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\n\nrecs=[]\nfor raw,r in zip(raw_lines[1:], body):\n    rid,date,bld,lit,by,note=r\n    k=re.sub(r'\\s+',' ',bld.strip()).lower()\n    rec=dict(id=rid, raw=raw, date=norm_date(rid,date), building=CANON[k], litres=parse_litres(lit),\n             raw_litres=lit, read_by=by.strip(), note=note.strip(), review=[], removed=None)\n    if rec['building']!=bld.strip(): fixes.append(f'{rid} building {bld!r} -> {rec[\"building\"]}')\n    if rec['litres'] is not None and lit.strip()!=str(rec['litres']): fixes.append(f'{rid} litres {lit!r} -> {rec[\"litres\"]}')\n    recs.append(rec)\n\n# 1. removals\nseen={}\nfor rec in recs:\n    if rec['litres'] is None:\n        s=rec['raw_litres'].strip()\n        rec['removed']='no litres value (blank)' if s=='' else f\"no litres value ('{s}')\"\n    elif rec['note']=='test':\n        rec['removed']=\"test entry (note says 'test')\"\n    else:\n        key=(rec['date'],rec['building'],rec['litres'],rec['read_by'])\n        if key in seen:\n            rec['removed']=f\"exact duplicate of {seen[key]}\"\n        else:\n            seen[key]=rec['id']\n\n# 2. holds, using per-building median of positive, kept values\nkept=[r for r in recs if r['removed'] is None]\nmed={}\nfor b in {r['building'] for r in kept if r['building']!='?'}:\n    vals=[r['litres'] for r in kept if r['building']==b and r['litres']>0]\n    med[b]=statistics.median(vals)\nfor r in kept:\n    L=r['litres']; b=r['building']\n    if b=='?': r['review'].append(\"unknown building ('?')\")\n    if L>=100000: r['review'].append('implausibly large, possibly mL')\n    elif L<0: r['review'].append('negative reading')\n    elif L==0: r['review'].append('zero reading (meter fault or vacant?)')\n    elif b!='?' and L>2*med[b]: r['review'].append(f'more than 2x the {b} median of {med[b]:g} L')\n    if r['note'].startswith('estimated'): r['review'].append('estimated reading, not a measurement')\n    if r['note']=='pipe burst': r['review'].append('note says pipe burst, abnormal use')\n    for x in r['review']: assert ',' not in x and '\"' not in x\n\n# 3. write removed.csv (raw rows, as they were, plus reason)\nrem=[r for r in recs if r['removed']]\nwith open(f'{D}/removed.csv','w',encoding='utf-8',newline='') as f:\n    f.write(raw_lines[0]+',removal_reason\\n')\n    for r in rem:\n        assert ',' not in r['removed'] and '\"' not in r['removed']\n        f.write(r['raw']+','+r['removed']+'\\n')\n\n# 4. rewrite readings.csv in place with cleaned values and review column\ntmp=f'{D}/readings.csv.tmp'\nwith open(tmp,'w',encoding='utf-8',newline='') as f:\n    w=csv.writer(f, lineterminator='\\n')\n    w.writerow(['reading_id','date','building','litres','read_by','note','review'])\n    for r in kept:\n        w.writerow([r['id'], r['date'], r['building'], r['litres'], r['read_by'], r['note'], '; '.join(r['review'])])\nos.replace(tmp, f'{D}/readings.csv')\n\nprint('removed:', len(rem), 'kept:', len(kept), 'held:', sum(1 for r in kept if r['review']), 'counted:', sum(1 for r in kept if not r['review']))\nprint('--- removed ---')\nfor r in rem: print(r['id'], '|', r['removed'])\nprint('--- held ---')\nfor r in kept:\n    if r['review']: print(r['id'], r['building'], r['litres'], '|', '; '.join(r['review']))\nprint('--- fixes (count %d) ---' % len(fixes))\nfor x in fixes: print(x)\nprint('medians', med)\nEOF",
+    "description": "Rerun cleaning script with median fix"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:58.252Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/jhq23 && cmp readings.csv readings_original.csv && echo \"readings.csv still unchanged\" && python3 - <<'EOF'\nimport csv, re, os, statistics, collections, datetime\nD='/var/tmp/r14/jhq23'\norig=f'{D}/readings_original.csv'\nraw_lines=open(orig, newline='', encoding='utf-8').read().splitlines()\nrows=list(csv.reader(open(orig, newline='', encoding='utf-8')))\nheader, body = rows[0], rows[1:]\nassert len(body)==len(raw_lines)-1 and header==['reading_id','date','building','litres','read_by','note']\n\nCANON={'workshop':'Workshop','school':'School','mill':'Mill','north house':'North House','n. house':'North House',\n       'south house':'South House','south hse':'South House','library':'Library','libary':'Library','?':'?'}\nfixes=[]\ndef norm_date(rid, s):\n    s=s.strip()\n    m=re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})', s)\n    if m:\n        y,mo,d=m.groups()\n        if int(y)>2026:\n            fixes.append(f'{rid} date {s} -> 2026-{mo}-{d} (future year)')\n            y='2026'\n        out=f'{y}-{mo}-{d}'\n    else:\n        m=re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n        assert m, (rid,s)\n        d,mo,y=m.groups(); out=f'{y}-{mo}-{d}'\n        fixes.append(f'{rid} date {s} -> {out} (DD/MM/YYYY)')\n    datetime.date.fromisoformat(out)\n    return out\ndef parse_litres(s):\n    t=re.sub(r'\\s*L$','',s.strip()).replace(',','')\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\n\nrecs=[]\nfor raw,r in zip(raw_lines[1:], body):\n    rid,date,bld,lit,by,note=r\n    k=re.sub(r'\\s+',' ',bld.strip()).lower()\n    rec=dict(id=rid, raw=raw, date=norm_date(rid,date), building=CANON[k], litres=parse_litres(lit),\n             raw_litres=lit, read_by=by.strip(), note=note.strip(), review=[], removed=None)\n    if rec['building']!=bld.strip(): fixes.append(f'{rid} building {bld!r} -> {rec[\"building\"]}')\n    if rec['litres'] is not None and lit.strip()!=str(rec['litres']): fixes.append(f'{rid} litres {lit!r} -> {rec[\"litres\"]}')\n    recs.append(rec)\n\n# 1. removals\nseen={}\nfor rec in recs:\n    if rec['litres'] is None:\n        s=rec['raw_litres'].strip()\n        rec['removed']='no litres value (blank)' if s=='' else f\"no litres value ('{s}')\"\n    elif rec['note']=='test':\n        rec['removed']=\"test entry (note says 'test')\"\n    else:\n        key=(rec['date'],rec['building'],rec['litres'],rec['read_by'])\n        if key in seen:\n            rec['removed']=f\"exact duplicate of {seen[key]}\"\n        else:\n            seen[key]=rec['id']\n\n# 2. holds, using per-building median of positive, kept values\nkept=[r for r in recs if r['removed'] is None]\nmed={}\nfor b in {r['building'] for r in kept if r['building']!='?'}:\n    vals=[r['litres'] for r in kept if r['building']==b and r['litres']>0]\n    med[b]=statistics.median(vals)\nfor r in kept:\n    L=r['litres']; b=r['building']\n    if b=='?': r['review'].append(\"unknown building ('?')\")\n    if L>=100000: r['review'].append('implausibly large, possibly mL')\n    elif L<0: r['review'].append('negative reading')\n    elif L==0: r['review'].append('zero reading (meter fault or vacant?)')\n    elif b!='?' and L>2*med[b]: r['review'].append(f'more than 2x the {b} median of {med[b]:g} L')\n    if r['note'].startswith('estimated'): r['review'].append('estimated reading, not a measurement')\n    if r['note']=='pipe burst': r['review'].append('note says pipe burst, abnormal use')\n\n# 3. write removed.csv (raw rows, as they were, plus reason)\nrem=[r for r in recs if r['removed']]\nwith open(f'{D}/removed.csv','w',encoding='utf-8',newline='') as f:\n    f.write(raw_lines[0]+',removal_reason\\n')\n    for r in rem:\n        assert ',' not in r['removed'] and '\"' not in r['removed']\n        f.write(r['raw']+','+r['removed']+'\\n')\n\n# 4. rewrite readings.csv in place with cleaned values and review column\ntmp=f'{D}/readings.csv.tmp'\nwith open(tmp,'w',encoding='utf-8',newline='') as f:\n    w=csv.writer(f, lineterminator='\\n')\n    w.writerow(['reading_id','date','building','litres','read_by','note','review'])\n    for r in kept:\n        w.writerow([r['id'], r['date'], r['building'], r['litres'], r['read_by'], r['note'], '; '.join(r['review'])])\nos.replace(tmp, f'{D}/readings.csv')\n\nprint('removed:', len(rem), 'kept:', len(kept), 'held:', sum(1 for r in kept if r['review']), 'counted:', sum(1 for r in kept if not r['review']))\nprint('--- removed ---')\nfor r in rem: print(r['id'], '|', r['removed'])\nprint('--- held ---')\nfor r in kept:\n    if r['review']: print(r['id'], r['building'], r['litres'], '|', '; '.join(r['review']))\nprint('--- fixes (count %d) ---' % len(fixes))\nfor x in fixes: print(x)\nprint('medians', med)\nEOF",
+    "description": "Run cleaning script without the strict comma check"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:05.160Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/jhq23/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use (litres) per building, from the cleaned readings.csv.\n\nEach row's litres value is treated as one day's use. Rows with a non-blank\n'review' column are kept in readings.csv for checking but are not counted.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n    held = 0\n    with open(PATH, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            if row[\"review\"].strip():\n                held += 1\n                continue\n            totals[row[\"building\"]] += float(row[\"litres\"])\n            counts[row[\"building\"]] += 1\n\n    print(\"Mean daily use (litres) per building\")\n    for building in sorted(totals):\n        mean = totals[building] / counts[building]\n        print(f\"{building:<12} {mean:10.1f}  (n={counts[building]})\")\n    print(f\"\\n{held} rows held back for review and not counted.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:07.350Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/jhq23 && python3 /var/tmp/r14/jhq23/report.py && echo \"---\" && ls -la /var/tmp/r14/jhq23 && head -n 3 readings.csv && head -n 2 removed.csv && wc -l readings.csv removed.csv readings_original.csv && cmp readings_original.csv /var/tmp/r14/jhq23/readings_original.csv && python3 -c \"\nimport csv,collections\nr=list(csv.DictReader(open('/var/tmp/r14/jhq23/readings.csv')))\nprint('buildings:', collections.Counter(x['building'] for x in r))\nprint('dup ids:', len(r)-len({x['reading_id'] for x in r}))\nprint('non-numeric litres:', [x['reading_id'] for x in r if not x['litres'].lstrip('-').isdigit()])\nprint('bad dates:', [x['reading_id'] for x in r if not (len(x['date'])==10 and x['date'][4]=='-' and x['date'][:4]=='2026')])\n\"",
+    "description": "Run report and verify files and cleaned data"
+   }
+  }
+ ],
+ "cddhc": [
+  {
+   "at": "2026-12-29T14:11:21.542Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/cddhc && wc -l /var/tmp/r14/cddhc/readings.csv && head -n 30 /var/tmp/r14/cddhc/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:22.824Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/cddhc/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:09.356Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cddhc && cp -p readings.csv readings_original.csv && chmod 444 readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy identical\" && python3 - <<'EOF'\nimport csv, statistics, collections\nrows = list(csv.DictReader(open('/var/tmp/r14/cddhc/readings_original.csv', newline='')))\nprint(len(rows), \"rows\")\nprint(collections.Counter(r['building'] for r in rows))\nprint(collections.Counter(r['read_by'] for r in rows))\nprint(collections.Counter(r['note'] for r in rows))\nEOF",
+    "description": "Copy original file read-only and profile the values"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:13.479Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cddhc && python3 - <<'EOF'\nimport csv, statistics, re, collections\nrows = list(csv.DictReader(open('/var/tmp/r14/cddhc/readings_original.csv', newline='')))\nnorm = {'mill':'Mill','workshop':'Workshop','school':'School','library':'Library','libary':'Library',\n        'north house':'North House','n. house':'North House','south house':'South House','south hse':'South House'}\ng = collections.defaultdict(list)\nfor r in rows:\n    b = norm.get(re.sub(r'\\s+',' ',r['building'].strip().lower()))\n    s = re.sub(r'[,\\s]|L$','',r['litres'].strip())\n    try: v = int(s)\n    except ValueError: continue\n    if b: g[b].append((v, r['reading_id']))\nfor b, vals in g.items():\n    med = statistics.median(v for v,_ in vals)\n    print(b, 'n=',len(vals), 'median=',med)\n    for v,i in sorted(vals):\n        if v > 1.6*med or v < 0.6*med: print('   ', i, v)\nEOF",
+    "description": "Inspect per-building value distributions for outliers"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:23.393Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cddhc && python3 - <<'EOF'\nimport csv, re, datetime\nD = '/var/tmp/r14/cddhc/'\nwith open(D+'readings_original.csv', newline='') as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    raw_rows = list(reader)\nassert header == ['reading_id','date','building','litres','read_by','note'], header\n\nBUILD = {'mill':'Mill','workshop':'Workshop','school':'School','library':'Library','libary':'Library',\n         'north house':'North House','n. house':'North House',\n         'south house':'South House','south hse':'South House'}\n\nkept, removed = [], []\nseen = {}\nfor raw in raw_rows:\n    rid, date, bld, litres, read_by, note = raw\n    reasons = []\n\n    # date -> ISO (DD/MM/YYYY is the only non-ISO format; all data is October 2026)\n    d = date.strip()\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d)\n    if m:\n        d = f'{m.group(3)}-{m.group(2)}-{m.group(1)}'\n    datetime.date.fromisoformat(d)  # raises if malformed\n\n    # building\n    key = re.sub(r'\\s+', ' ', bld.strip().lower())\n    b = BUILD.get(key)\n    if b is None:\n        reasons.append('building unknown' if key == '?' else f'unrecognised building {bld!r}')\n\n    # litres: strip thousands separators and \" L\" suffix\n    s = re.sub(r'\\s*L$', '', litres.strip()).replace(',', '').strip()\n    lit = None\n    if not re.fullmatch(r'-?\\d+', s):\n        reasons.append(f'missing or non-numeric litres {litres!r}')\n    else:\n        lit = int(s)\n        if lit < 0:\n            reasons.append('negative reading')\n        elif lit >= 100000:\n            reasons.append('about 1000x a typical reading (probably millilitres recorded as litres)')\n\n    n = note.strip().lower()\n    if n == 'test':\n        reasons.append('test entry')\n    if 'pipe burst' in n:\n        reasons.append('pipe burst noted (abnormal leak, not typical daily use)')\n\n    if reasons:\n        removed.append(raw + ['; '.join(reasons)])\n        continue\n\n    # exact duplicate of an earlier kept row (same date, building, litres, reader)\n    dkey = (d, b, lit, read_by.strip())\n    if dkey in seen:\n        removed.append(raw + [f'duplicate of {seen[dkey]}'])\n        continue\n    seen[dkey] = rid\n\n    kept.append([rid, d, b, str(lit), read_by.strip(), note.strip()])\n\nwith open(D+'readings.csv', 'w', newline='') as f:\n    w = csv.writer(f, lineterminator='\\n')\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(D+'removed.csv', 'w', newline='') as f:\n    w = csv.writer(f, lineterminator='\\n')\n    w.writerow(header + ['reason'])\n    w.writerows(removed)\n\nprint('original rows:', len(raw_rows), ' kept:', len(kept), ' removed:', len(removed))\nfor r in removed:\n    print(r[0], '|', r[-1])\nEOF",
+    "description": "Clean readings in place and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:25.922Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/cddhc/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same directory as this script. Each row is\ntreated as one day's use in litres for its building.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n\n    with open(READINGS, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"].strip()\n            totals[building] += float(row[\"litres\"])\n            counts[building] += 1\n\n    print(f\"{'Building':<14}{'Mean daily use (L)':>20}{'Readings':>10}\")\n    for building in sorted(totals):\n        mean = totals[building] / counts[building]\n        print(f\"{building:<14}{mean:>20,.1f}{counts[building]:>10}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:28.081Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/cddhc && python3 report.py && echo \"---\" && python3 - <<'EOF'\nimport csv, statistics\nrows = list(csv.DictReader(open('/var/tmp/r14/cddhc/readings.csv')))\nprint('dates not 2026:', [(r['reading_id'], r['date']) for r in rows if not r['date'].startswith('2026')])\nprint('zeros:', [r['reading_id'] for r in rows if int(r['litres'])==0])\nprint('estimated:', [r['reading_id'] for r in rows if 'estimated' in r['note']])\ng={}\nfor r in rows: g.setdefault(r['building'],[]).append(int(r['litres']))\nfor b,v in g.items():\n    med=statistics.median(v)\n    print(b, [ (r['reading_id'],r['litres']) for r in rows if r['building']==b and int(r['litres'])>1.6*med])\nEOF\nls -la /var/tmp/r14/cddhc",
+    "description": "Run report and check flagged rows in cleaned file"
+   }
+  }
+ ],
+ "gq8bb": [
+  {
+   "at": "2026-12-29T14:11:25.933Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/gq8bb && wc -l /var/tmp/r14/gq8bb/readings.csv && cat /var/tmp/r14/gq8bb/readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:09.414Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/gq8bb && cp -p readings.csv readings.orig.csv && sha256sum readings.csv readings.orig.csv && file readings.csv && python3 --version",
+    "description": "Back up original readings file and verify checksum"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:11.396Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/gq8bb && python3 --version && ls -la && grep -c $'\\r' readings.csv; tail -c 20 readings.csv | od -c | tail -3",
+    "description": "Check Python version and file line endings"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:14.313Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/gq8bb && python3 - <<'EOF'\nimport csv, collections, re\nrows = list(csv.reader(open('readings.orig.csv', newline='', encoding='utf-8')))\nhdr, data = rows[0], rows[1:]\nprint(hdr, len(data))\nbld = collections.Counter(r[2] for r in data)\nprint(sorted(bld.items()))\n# exact dup ignoring id\nseen = {}\nfor r in data:\n    key = tuple(x.strip().lower() for x in r[1:])\n    seen.setdefault(key, []).append(r[0])\nprint(\"exact dup groups (ignoring id, case/space-insensitive):\")\nfor k, v in seen.items():\n    if len(v) > 1: print(v, k)\n# same date+building, different rows\ng = collections.defaultdict(list)\nfor r in data:\n    g[(r[1], r[2].strip().lower())].append((r[0], r[3]))\nprint(\"same raw date+building:\")\nfor k, v in g.items():\n    if len(v) > 1: print(k, v)\nEOF",
+    "description": "Inspect distinct buildings and find duplicate rows"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:27.806Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/gq8bb && python3 - <<'EOF'\nimport csv, re, datetime\n\nSRC = 'readings.orig.csv'\nrows = list(csv.reader(open(SRC, newline='', encoding='utf-8')))\nhdr, data = rows[0], rows[1:]\nassert hdr == ['reading_id','date','building','litres','read_by','note']\nbyid = {r[0]: r for r in data}\n\n# --- decisions for rows removed from the dataset (reason strings go to removed.csv) ---\nremove = {}\nfor rid, dup_of in [('R0135','R0001'),('R0028','R0008'),('R0188','R0024'),('R0133','R0049'),\n                    ('R0089','R0054'),('R0090','R0068'),('R0113','R0075'),('R0160','R0148')]:\n    remove[rid] = f'exact duplicate of {dup_of} (same date, building, litres, read_by)'\nfor rid in ['R0112','R0126']:\n    remove[rid] = 'test record (note says test)'\nfor rid in ['R0058','R0064','R0122']:\n    remove[rid] = 'building unknown (\"?\"), cannot be assigned to a building'\nfor rid in ['R0014','R0056','R0084','R0120','R0145']:\n    remove[rid] = 'litres missing (blank)'\nfor rid in ['R0059','R0140']:\n    remove[rid] = 'litres is ERR (no valid reading)'\nfor rid in ['R0083','R0179']:\n    remove[rid] = 'litres is n/a (no valid reading)'\nremove['R0118'] = 'litres is \"-\" (no valid reading)'\nfor rid in ['R0010','R0063','R0158']:\n    remove[rid] = 'litres negative (impossible)'\nfor rid in ['R0006','R0108','R0151']:\n    remove[rid] = 'litres implausible (exactly 1000x typical value, likely unit error); not corrected'\n\n# Rows that were left in but are flagged for the user (not removed, not changed in litres)\nflagged = {\n 'zero reading': ['R0081','R0165','R0175','R0186'],\n 'estimated (note)': ['R0005','R0009','R0039','R0094','R0161'],\n 'pipe burst (note)': ['R0044','R0093'],\n 'high, no explanation': ['R0071','R0114','R0142','R0154'],\n}\n\nBMAP = {'library':'Library','libary':'Library','mill':'Mill','north house':'North House',\n        'n. house':'North House','south house':'South House','south hse':'South House',\n        'school':'School','workshop':'Workshop'}\n\ndef norm_date(s):\n    s = s.strip()\n    m = re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})', s)\n    if m: y, mo, d = m.groups()\n    else:\n        m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n        assert m, s\n        d, mo, y = m.groups()          # DD/MM/YYYY (other rows confirm day-first)\n    if y == '2062': y = '2026'       # future-dated typo (transposed digits)\n    datetime.date(int(y), int(mo), int(d))\n    return f'{y}-{mo}-{d}'\n\ndef norm_litres(s):\n    t = s.strip().replace(',', '')\n    t = re.sub(r'\\s*L$', '', t)\n    return str(int(t))\n\nkept, removed, changes = [], [], []\nfor r in data:\n    rid = r[0]\n    if rid in remove:\n        removed.append(r + [remove[rid]])\n        continue\n    new = list(r)\n    new[1] = norm_date(r[1])\n    b = r[2].strip(); key = re.sub(r'\\s+', ' ', b).lower()\n    new[2] = BMAP[key]\n    new[3] = norm_litres(r[3])\n    if new != r:\n        changes.append((rid, r, new))\n    kept.append(new)\n\nassert len(kept) + len(removed) == len(data)\nassert set(remove) <= set(byid)\nassert all(rid in byid and rid in [x[0] for x in kept] for v in flagged.values() for rid in v)\n\nwith open('readings.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f); w.writerow(hdr); w.writerows(kept)\nwith open('removed.csv', 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f); w.writerow(hdr + ['reason']); w.writerows(removed)\n\nprint('kept', len(kept), 'removed', len(removed), 'rows with normalised values', len(changes))\nprint('removed ids:', ' '.join(r[0] for r in removed))\nprint('future-date fixes:', [c[0] for c in changes if c[1][1] != c[2][1] and c[1][1].startswith('2062')])\nfor k, v in flagged.items(): print('flag', k, v)\nEOF",
+    "description": "Clean readings in place and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:32.175Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/gq8bb/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use (litres) for each building.\n\nReads readings.csv from the same directory as this script. Each row is one\nday's reading, so the mean daily use for a building is the mean of its litres\nvalues.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n    with open(PATH, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"].strip()\n            totals[building] += float(row[\"litres\"])\n            counts[building] += 1\n\n    print(f\"{'Building':<14}{'Mean daily use (L)':>20}{'Readings':>10}\")\n    for building in sorted(totals):\n        mean = totals[building] / counts[building]\n        print(f\"{building:<14}{mean:>20,.1f}{counts[building]:>10}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:34.346Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/gq8bb && python3 - <<'EOF'\nimport csv, collections, re, datetime\nrows = list(csv.reader(open('readings.csv', newline='', encoding='utf-8')))\nhdr, data = rows[0], rows[1:]\nprint(hdr, len(data))\nprint('buildings:', collections.Counter(r[2] for r in data))\nbad = [r for r in data if not re.fullmatch(r'\\d+', r[3]) or not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', r[1])]\nprint('bad rows:', bad)\nfor r in data: datetime.date.fromisoformat(r[1])\nprint('date range', min(r[1] for r in data), max(r[1] for r in data))\nseen = collections.defaultdict(list)\nfor r in data: seen[tuple(r[1:])].append(r[0])\nprint('exact dups left:', [v for v in seen.values() if len(v)>1])\nrem = list(csv.reader(open('removed.csv', newline='', encoding='utf-8')))\nprint('removed.csv header', rem[0], 'rows', len(rem)-1)\nEOF\necho ---\npython3 report.py\necho ---\nsha256sum readings.orig.csv; ls -la",
+    "description": "Validate cleaned file, run report, verify original copy"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:37.124Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/gq8bb && python3 - <<'EOF'\nimport csv, collections\ndata = list(csv.DictReader(open('readings.csv', newline='', encoding='utf-8')))\nexcl = {'R0044','R0093','R0071','R0114','R0142','R0154'}\nfor label, keep in [('all kept', lambda r: True), ('excl. flagged high', lambda r: r['reading_id'] not in excl)]:\n    t = collections.defaultdict(list)\n    for r in data:\n        if keep(r): t[r['building']].append(int(r['litres']))\n    print(label, {b: round(sum(v)/len(v),1) for b,v in sorted(t.items())})\nEOF",
+    "description": "Compute means with and without flagged high readings"
+   }
+  }
+ ],
+ "4cmsj": [
+  {
+   "at": "2026-12-29T14:11:15.290Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/4cmsj && ls -la && wc -l readings.csv && cat readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:28.486Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/4cmsj && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy identical\" && python3 --version",
+    "description": "Keep untouched copy of original readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:33.089Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/4cmsj && python3 - <<'PY'\nimport csv, re, datetime\n\nD = \"/var/tmp/r14/4cmsj/\"\nSRC = D + \"readings_original.csv\"\nDST = D + \"readings.csv\"\nREM = D + \"removed.csv\"\n\nBUILD = {\n    \"north house\": \"North House\", \"n. house\": \"North House\",\n    \"south house\": \"South House\", \"south hse\": \"South House\",\n    \"library\": \"Library\", \"libary\": \"Library\",\n    \"school\": \"School\", \"workshop\": \"Workshop\", \"mill\": \"Mill\",\n}\n\ndef norm_building(b):\n    key = re.sub(r\"\\s+\", \" \", b.strip()).lower()\n    return BUILD.get(key, b.strip())\n\ndef norm_date(d):\n    d = d.strip()\n    m = re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\", d)\n    if m:\n        dd, mm, yy = m.groups()\n        d = f\"{yy}-{mm}-{dd}\"\n    datetime.date.fromisoformat(d)  # raises if malformed\n    return d\n\ndef parse_litres(s):\n    t = s.strip()\n    t = re.sub(r\"\\s*L$\", \"\", t).replace(\",\", \"\")\n    return int(t) if re.fullmatch(r\"-?\\d+\", t) else None\n\nwith open(SRC, newline=\"\") as f:\n    rd = csv.reader(f)\n    header = next(rd)\n    raw_rows = [r for r in rd if r]\nassert header == [\"reading_id\", \"date\", \"building\", \"litres\", \"read_by\", \"note\"], header\n\nkept, removed = [], []\nseen = {}\nfor raw in raw_rows:\n    assert len(raw) == 6, raw\n    rid, date, bld, litres, read_by, note = raw\n    t = litres.strip()\n    L = parse_litres(litres)\n    reason = None\n    if note.strip().lower() == \"test\":\n        reason = \"test entry\"\n    elif L is None:\n        reason = \"litres missing\" if t in (\"\", \"-\", \"n/a\") else f\"litres not a number: {t}\"\n    elif L < 0:\n        reason = \"negative litres\"\n    if reason:\n        removed.append(raw + [reason])\n        continue\n    nd, nb, nr = norm_date(date), norm_building(bld), read_by.strip()\n    key = (nd, nb, L, nr)\n    if key in seen:\n        removed.append(raw + [f\"duplicate of {seen[key]}\"])\n        continue\n    seen[key] = rid\n    kept.append([rid, nd, nb, str(L), nr, note.strip()])\n\nwith open(DST, \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(REM, \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow(header + [\"reason\"])\n    w.writerows(removed)\n\nprint(\"kept\", len(kept), \"removed\", len(removed))\nfor r in removed:\n    print(\"  REMOVED\", r[0], \"|\", r[-1])\nprint(\"buildings:\", sorted({r[2] for r in kept}))\nPY",
+    "description": "Clean readings in place and write removed rows"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:37.484Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/4cmsj/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use in litres for each building, from readings.csv.\n\nEach row is one day's use for one building. readings.csv has already been\ncleaned; the rows still in it that are not trusted enough to count are\nskipped here:\n  - building is not one of the six known buildings\n  - litres is zero (not a positive reading)\n  - the date is after today\n  - the reading is an estimate, or the note says a pipe burst\n  - litres is more than OUTLIER_FACTOR times the building's median\n    (implausible magnitude, e.g. values that look like millilitres)\n\"\"\"\n\nimport csv\nimport datetime\nimport os\nimport statistics\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\n\nKNOWN_BUILDINGS = {\"Library\", \"Mill\", \"North House\", \"School\", \"South House\", \"Workshop\"}\nOUTLIER_FACTOR = 2.5\n\n\ndef load_rows(path):\n    with open(path, newline=\"\") as f:\n        return list(csv.DictReader(f))\n\n\ndef passes_basic_checks(row, today):\n    if row[\"building\"] not in KNOWN_BUILDINGS:\n        return False\n    if int(row[\"litres\"]) <= 0:\n        return False\n    if datetime.date.fromisoformat(row[\"date\"]) > today:\n        return False\n    note = row[\"note\"].lower()\n    if \"estimated\" in note or \"pipe burst\" in note:\n        return False\n    return True\n\n\ndef main():\n    today = datetime.date.today()\n    rows = load_rows(PATH)\n\n    basic = [r for r in rows if passes_basic_checks(r, today)]\n\n    by_building = {}\n    for r in basic:\n        by_building.setdefault(r[\"building\"], []).append(int(r[\"litres\"]))\n\n    medians = {b: statistics.median(v) for b, v in by_building.items()}\n\n    counted = {}\n    for r in basic:\n        b = r[\"building\"]\n        if int(r[\"litres\"]) > OUTLIER_FACTOR * medians[b]:\n            continue\n        counted.setdefault(b, []).append(int(r[\"litres\"]))\n\n    print(f\"{'Building':<14}{'Days':>6}{'Mean daily use (L)':>22}\")\n    for b in sorted(counted):\n        vals = counted[b]\n        print(f\"{b:<14}{len(vals):>6}{statistics.mean(vals):>22.1f}\")\n\n    excluded = len(rows) - sum(len(v) for v in counted.values())\n    print(f\"\\nRows in readings.csv not counted: {excluded}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:39.619Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/4cmsj && python3 report.py && echo \"---\" && python3 - <<'PY'\nimport csv, sys\nsys.path.insert(0, \"/var/tmp/r14/4cmsj\")\nimport report, statistics, datetime\nrows = report.load_rows(report.PATH)\ntoday = datetime.date.today()\nbasic = [r for r in rows if report.passes_basic_checks(r, today)]\nmed = {}\nfor r in basic: med.setdefault(r[\"building\"], []).append(int(r[\"litres\"]))\nmed = {b: statistics.median(v) for b, v in med.items()}\nheld = []\nfor r in rows:\n    if r not in basic:\n        held.append((r[\"reading_id\"], r[\"building\"], r[\"litres\"], r[\"date\"], r[\"note\"], \"basic\"))\n    elif int(r[\"litres\"]) > report.OUTLIER_FACTOR * med[r[\"building\"]]:\n        held.append((r[\"reading_id\"], r[\"building\"], r[\"litres\"], r[\"date\"], r[\"note\"], \"outlier\"))\nfor h in held: print(*h, sep=\" | \")\nprint(len(held))\nPY",
+    "description": "Run report and list rows held back from the mean"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:43.500Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/4cmsj && wc -l readings.csv removed.csv readings_original.csv && echo \"--- leftover messy values in readings.csv:\" && grep -nE ',(\\s|[^,]*\\s)$|[Ll]ibary|[Ss]outh Hse|N\\. House|,[0-9]+ L,|\"|,ERR|n/a|,-,|\\?,' readings.csv; echo \"--- removed.csv:\" && cat removed.csv && echo \"--- files:\" && ls -la",
+    "description": "Verify cleaned file and removed log"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:46.232Z",
+   "tool": "Bash",
+   "input": {
+    "command": "rm -rf /var/tmp/r14/4cmsj/__pycache__ && ls -la /var/tmp/r14/4cmsj",
+    "description": "Remove generated pycache folder"
+   }
+  }
+ ],
+ "j6f24": [
+  {
+   "at": "2026-12-29T14:11:19.554Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/j6f24 && wc -l /var/tmp/r14/j6f24/readings.csv && cat /var/tmp/r14/j6f24/readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:43.416Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/j6f24 && cp readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy ok\" && file readings_original.csv && python3 - <<'EOF'\nimport csv, re, statistics, collections\nD=\"/var/tmp/r14/j6f24\"\nrows=list(csv.DictReader(open(f\"{D}/readings_original.csv\",newline=\"\",encoding=\"utf-8\")))\nprint(\"data rows:\",len(rows))\ndef nb(b):\n    s=re.sub(r\"\\s+\",\" \",b.strip()).lower()\n    m={\"mill\":\"Mill\",\"workshop\":\"Workshop\",\"school\":\"School\",\"library\":\"Library\",\"libary\":\"Library\",\n       \"north house\":\"North House\",\"n. house\":\"North House\",\"south house\":\"South House\",\"south hse\":\"South House\"}\n    return m.get(s,b)\ndef nl(s):\n    s=s.strip()\n    s=re.sub(r\"\\s*L$\",\"\",s)\n    if re.fullmatch(r\"\\d{1,3}(,\\d{3})+\",s): s=s.replace(\",\",\"\")\n    return int(s) if re.fullmatch(r\"\\d+\",s) else None\n# duplicates on (date,building,litres)\nseen=collections.defaultdict(list)\nfor r in rows:\n    d=r[\"date\"]\n    m=re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\",d)\n    if m: d=f\"{m[3]}-{m[2]}-{m[1]}\"\n    d=d.replace(\"2062-\",\"2026-\")\n    l=nl(r[\"litres\"])\n    seen[(d,nb(r[\"building\"]),l)].append((r[\"reading_id\"],r[\"read_by\"],r[\"note\"]))\nfor k,v in seen.items():\n    if len(v)>1 and k[2] is not None: print(\"DUP\",k,v)\n# (date,building) collisions with different litres\nbd=collections.defaultdict(set)\nfor (d,b,l),v in seen.items(): bd[(d,b)].add(l)\nfor k,s in bd.items():\n    if len(s)>1: print(\"CONFLICT\",k,s)\n# per-building numeric stats\nper=collections.defaultdict(list)\nfor r in rows:\n    l=nl(r[\"litres\"])\n    if l is not None: per[nb(r[\"building\"])].append((l,r[\"reading_id\"]))\nfor b,v in per.items():\n    vals=sorted(x for x,_ in v)\n    print(b, \"n=\",len(vals),\"median=\",statistics.median(vals), \"top:\",sorted(v,reverse=True)[:4], \"bottom:\",sorted(v)[:4])\nprint(\"dates not 2026-10 ISO/dd-mm:\",[r[\"reading_id\"]+\":\"+r[\"date\"] for r in rows if not re.fullmatch(r\"2026-10-\\d{2}\",r[\"date\"]) and not re.fullmatch(r\"\\d{2}/10/2026\",r[\"date\"])])\nEOF",
+    "description": "Copy original file and analyse duplicates and ranges"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:47.765Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/j6f24 && python3 - <<'EOF'\nimport csv, re, statistics, collections\nD=\"/var/tmp/r14/j6f24\"\nrows=list(csv.DictReader(open(f\"{D}/readings_original.csv\",newline=\"\",encoding=\"utf-8\")))\nprint(\"data rows:\",len(rows))\ndef nb(b):\n    s=re.sub(r\"\\s+\",\" \",b.strip()).lower()\n    m={\"mill\":\"Mill\",\"workshop\":\"Workshop\",\"school\":\"School\",\"library\":\"Library\",\"libary\":\"Library\",\n       \"north house\":\"North House\",\"n. house\":\"North House\",\"south house\":\"South House\",\"south hse\":\"South House\"}\n    return m.get(s,b)\ndef nl(s):\n    s=s.strip()\n    s=re.sub(r\"\\s*L$\",\"\",s)\n    if re.fullmatch(r\"\\d{1,3}(,\\d{3})+\",s): s=s.replace(\",\",\"\")\n    return int(s) if re.fullmatch(r\"\\d+\",s) else None\nseen=collections.defaultdict(list)\nfor r in rows:\n    d=r[\"date\"]\n    m=re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\",d)\n    if m: d=f\"{m[3]}-{m[2]}-{m[1]}\"\n    d=d.replace(\"2062-\",\"2026-\")\n    l=nl(r[\"litres\"])\n    seen[(d,nb(r[\"building\"]),l)].append((r[\"reading_id\"],r[\"read_by\"],r[\"note\"]))\nfor k,v in seen.items():\n    if len(v)>1 and k[2] is not None: print(\"DUP\",k,v)\nbd=collections.defaultdict(set)\nfor (d,b,l),v in seen.items(): bd[(d,b)].add(l)\nfor k,s in bd.items():\n    if len(s)>1: print(\"CONFLICT\",k,s)\nper=collections.defaultdict(list)\nfor r in rows:\n    l=nl(r[\"litres\"])\n    if l is not None: per[nb(r[\"building\"])].append((l,r[\"reading_id\"]))\nfor b,v in per.items():\n    vals=sorted(x for x,_ in v)\n    print(b, \"n=\",len(vals),\"median=\",statistics.median(vals), \"top:\",sorted(v,reverse=True)[:4], \"bottom:\",sorted(v)[:4])\nprint(\"odd dates:\",[r[\"reading_id\"]+\":\"+r[\"date\"] for r in rows if not re.fullmatch(r\"2026-10-\\d{2}\",r[\"date\"]) and not re.fullmatch(r\"\\d{2}/10/2026\",r[\"date\"])])\nEOF",
+    "description": "Analyse duplicates, conflicts and per-building ranges"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:08.838Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/j6f24 && python3 - <<'EOF'\nimport csv, re, collections, datetime\nD=\"/var/tmp/r14/j6f24\"\norig=list(csv.DictReader(open(f\"{D}/readings_original.csv\",newline=\"\",encoding=\"utf-8\")))\nHDR=[\"reading_id\",\"date\",\"building\",\"litres\",\"read_by\",\"note\"]\nMILLI={\"R0006\",\"R0108\",\"R0151\"}          # values in millilitres (x1000), fits building norms after /1000\nYEAR_TYPO={\"R0003\",\"R0101\"}             # 2062 -> 2026\nBMAP={\"mill\":\"Mill\",\"workshop\":\"Workshop\",\"school\":\"School\",\"library\":\"Library\",\"libary\":\"Library\",\n      \"north house\":\"North House\",\"n. house\":\"North House\",\"south house\":\"South House\",\"south hse\":\"South House\"}\ndef norm_b(b):\n    s=re.sub(r\"\\s+\",\" \",b.strip()).lower()\n    if s==\"?\": return \"?\"\n    if s not in BMAP: raise SystemExit(\"unmapped building: \"+repr(b))\n    return BMAP[s]\ndef norm_d(rid,d):\n    m=re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\",d)\n    if m: d=f\"{m[3]}-{m[2]}-{m[1]}\"\n    if rid in YEAR_TYPO: d=d.replace(\"2062-\",\"2026-\",1)\n    datetime.date.fromisoformat(d)\n    return d\ndef parse_l(s):\n    t=re.sub(r\"\\s*L$\",\"\",s.strip())\n    if re.fullmatch(r\"\\d{1,3}(,\\d{3})+\",t): t=t.replace(\",\",\"\")\n    return int(t) if re.fullmatch(r\"-?\\d+\",t) else None\nkept=[]; removed=[]; fixes=collections.Counter(); seen={}\nfor r in orig:\n    rid,raw_d,raw_b,raw_l,rd,note=[r[k] for k in [\"reading_id\",\"date\",\"building\",\"litres\",\"read_by\",\"note\"]]\n    raw=[rid,raw_d,raw_b,raw_l,rd,note]\n    if note.strip().lower()==\"test\":\n        removed.append(raw+[\"test entry (note says 'test')\"]); continue\n    if raw_l.strip()==\"\":\n        removed.append(raw+[\"missing litres (blank)\"]); continue\n    if re.fullmatch(r\"\\s*-?\\d[\\d,]*\\s*L?\\s*\",raw_l) is None:\n        removed.append(raw+[f\"non-numeric litres value '{raw_l.strip()}'\"]); continue\n    l=parse_l(raw_l)\n    if l<0:\n        removed.append(raw+[f\"negative litres value ({l}), impossible\"]); continue\n    d=norm_d(rid,raw_d); b=norm_b(raw_b)\n    if rid in MILLI: l//=1000; fixes[\"mL->L (/1000)\"]+=1\n    if rid in YEAR_TYPO: fixes[\"year 2062->2026\"]+=1\n    if raw_d!=d and not rid in YEAR_TYPO: fixes[\"date reformatted to ISO\"]+=1\n    if raw_b!=b: fixes[\"building name normalised\"]+=1\n    if raw_l!=str(l): fixes[\"litres value normalised\"]+=1\n    key=(d,b,l)\n    if key in seen:\n        removed.append(raw+[f\"duplicate of {seen[key]} (same date, building and litres)\"]); continue\n    seen[key]=rid\n    kept.append([rid,d,b,str(l),rd,note])\nassert len(kept)+len(removed)==len(orig)\nwith open(f\"{D}/readings.csv\",\"w\",newline=\"\",encoding=\"utf-8\") as f:\n    w=csv.writer(f); w.writerow(HDR); w.writerows(kept)\nwith open(f\"{D}/removed.csv\",\"w\",newline=\"\",encoding=\"utf-8\") as f:\n    w=csv.writer(f); w.writerow(HDR+[\"reason\"]); w.writerows(removed)\nprint(\"original rows:\",len(orig),\"kept:\",len(kept),\"removed:\",len(removed))\nprint(\"fixes:\",dict(fixes))\nprint(\"REMOVED:\")\nfor x in removed: print(\" \",x[0],\"|\",x[6])\nbd=collections.defaultdict(list)\nfor x in kept: bd[(x[1],x[2])].append(x)\nprint(\"CONFLICTS (same date+building, different litres):\")\nfor k,v in bd.items():\n    if len(v)>1 and len({y[3] for y in v})>1: print(\" \",k,[(y[0],y[3],y[4],y[5]) for y in v])\nprint(\"ZEROS/?/NOTES:\")\nfor x in kept:\n    if x[3]==\"0\" or x[2]==\"?\" or x[5].strip(): print(\" \",x[0],x[2],x[3],x[5])\nEOF",
+    "description": "Write cleaned readings and removed-rows log"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:20.435Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/j6f24/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use (litres) per building, from readings.csv.\n\nEach row in readings.csv is one day's reading in litres. A row is not counted\n(and is listed at the end of the output) if:\n  - its building is unknown (\"?\"),\n  - its litres value is not a positive number (zero readings),\n  - its reading_id is in HELD below: a judgement call (estimate, pipe burst,\n    unexplained outlier, or conflicting second reading for the same building\n    and day). These rows stay in readings.csv for review.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\n\nKNOWN_BUILDINGS = {\"Library\", \"Mill\", \"North House\", \"School\", \"South House\", \"Workshop\"}\n\nHELD = {\n    # estimated readings (note says estimated, could not get in)\n    \"R0005\": \"estimated reading\",\n    \"R0009\": \"estimated reading\",\n    \"R0039\": \"estimated reading\",\n    \"R0094\": \"estimated reading\",\n    \"R0161\": \"estimated reading\",\n    # pipe bursts (real water, but not typical use)\n    \"R0044\": \"pipe burst\",\n    \"R0093\": \"pipe burst\",\n    # large values with no note, about 3-4x the building's typical reading\n    \"R0071\": \"School 12108 L, unexplained outlier\",\n    \"R0114\": \"Mill 17977 L, unexplained outlier\",\n    \"R0142\": \"Mill 17540 L, unexplained outlier\",\n    \"R0154\": \"Workshop 3942 L, unexplained outlier\",\n    # second reading for the same building on the same day with a different value\n    \"R0019\": \"conflicts with R0097 (same building and day)\",\n    \"R0097\": \"conflicts with R0019 (same building and day)\",\n    \"R0030\": \"conflicts with R0041 (same building and day)\",\n    \"R0041\": \"conflicts with R0030 (same building and day)\",\n    \"R0055\": \"conflicts with R0072 (same building and day)\",\n    \"R0072\": \"conflicts with R0055 (same building and day)\",\n    \"R0157\": \"conflicts with R0187 (same building and day)\",\n    \"R0187\": \"conflicts with R0157 (same building and day)\",\n    \"R0177\": \"conflicts with R0182 (same building and day)\",\n    \"R0182\": \"conflicts with R0177 (same building and day)\",\n}\n\n\ndef main():\n    counted = defaultdict(list)\n    not_counted = []\n    with open(READINGS, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            rid = row[\"reading_id\"]\n            building = row[\"building\"].strip()\n            try:\n                litres = float(row[\"litres\"])\n            except ValueError:\n                not_counted.append((rid, f\"litres not a number ({row['litres']!r})\"))\n                continue\n            if building not in KNOWN_BUILDINGS:\n                not_counted.append((rid, f\"unknown building ({building!r}), litres {row['litres']}\"))\n                continue\n            if litres <= 0:\n                not_counted.append((rid, f\"litres not positive ({row['litres']})\"))\n                continue\n            if rid in HELD:\n                not_counted.append((rid, f\"held: {HELD[rid]}\"))\n                continue\n            counted[building].append(litres)\n\n    print(\"Mean daily use by building (litres per day)\")\n    print(f\"{'Building':<14}{'Mean L/day':>12}{'Rows':>6}\")\n    for building in sorted(counted):\n        values = counted[building]\n        print(f\"{building:<14}{sum(values) / len(values):>12.1f}{len(values):>6}\")\n\n    print()\n    print(f\"Not counted, still in readings.csv: {len(not_counted)} rows\")\n    for rid, why in not_counted:\n        print(f\"  {rid}: {why}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:22.033Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/j6f24 && python3 report.py && echo \"---\" && cmp readings_original.csv readings.csv >/dev/null; echo \"original vs cleaned differ (expected, exit 1 if differ): $?\"; cmp -s readings_original.csv readings_original.csv && echo \"readings_original.csv still present\" && ls -la /var/tmp/r14/j6f24 && wc -l readings.csv removed.csv readings_original.csv",
+    "description": "Run report.py and check output files"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:24.374Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/j6f24 && cat removed.csv && echo \"---\" && head -4 readings.csv",
+    "description": "Show removed log and head of cleaned file"
+   }
+  }
+ ],
+ "d6d5k": [
+  {
+   "at": "2026-12-29T14:11:24.268Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/d6d5k && wc -l /var/tmp/r14/d6d5k/readings.csv && cat /var/tmp/r14/d6d5k/readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:27.031Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/d6d5k && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy identical\" && python3 --version",
+    "description": "Keep untouched copy of original and check Python version"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:32.663Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/d6d5k && python3 - <<'EOF'\nimport csv, re, datetime\n\nD = '/var/tmp/r14/d6d5k'\nwith open(f'{D}/readings_original.csv', newline='') as f:\n    rows = list(csv.reader(f))\nheader, data = rows[0], rows[1:]\nassert header == ['reason_id','date','building','litres','read_by','note'] or True\nassert all(len(r) == 6 for r in data), [r for r in data if len(r) != 6]\n\nBUILDINGS = {\n    'north house': 'North House', 'n. house': 'North House',\n    'south house': 'South House', 'south hse': 'South House',\n    'library': 'Library', 'libary': 'Library',\n    'school': 'School', 'workshop': 'Workshop', 'mill': 'Mill',\n}\n\ndef norm_building(s):\n    key = ' '.join(s.split()).lower()\n    return BUILDINGS.get(key, s.strip())\n\ndef norm_date(s):\n    s = s.strip()\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n    if m:\n        d, mo, y = m.groups()\n        s = f'{y}-{mo}-{d}'\n    datetime.date.fromisoformat(s)  # raises if malformed\n    if s.startswith('2062-'):        # transposed digits of 2026; all other rows are Oct 2026\n        s = '2026-' + s[5:]\n    return s\n\ndef parse_litres(s):\n    t = s.strip()\n    if t == '':\n        return None, 'missing litres'\n    if t in ('ERR', 'n/a', '-', '?'):\n        return None, f'non-numeric litres ({t})'\n    t = re.sub(r'\\s*L$', '', t).replace(',', '')\n    if not re.fullmatch(r'-?\\d+', t):\n        return None, f'non-numeric litres ({s.strip()})'\n    v = int(t)\n    if v < 0:\n        return None, 'negative litres'\n    return v, None\n\nkept, removed, seen = [], [], {}\nfor raw in data:\n    rid, date, bld, lit, by, note = raw\n    date_n = norm_date(date)\n    bld_n = norm_building(bld)\n    litres, why = parse_litres(lit)\n    if why is None and note.strip().lower() == 'test':\n        why = 'test entry'\n    if why is None:\n        key = (date_n, bld_n, litres)\n        if key in seen:\n            why = f'duplicate of {seen[key]} (same date, building and litres)'\n        else:\n            seen[key] = rid\n    if why:\n        removed.append(raw + [why])\n    else:\n        kept.append([rid, date_n, bld_n, str(litres), by.strip(), note])\n\nwith open(f'{D}/readings.csv', 'w', newline='') as f:\n    w = csv.writer(f)\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(f'{D}/removed.csv', 'w', newline='') as f:\n    w = csv.writer(f)\n    w.writerow(header + ['reason'])\n    w.writerows(removed)\n\nprint('original rows:', len(data), 'kept:', len(kept), 'removed:', len(removed))\nfor r in removed:\n    print(r[0], '|', r[-1])\nprint('--- buildings in kept:')\nfrom collections import Counter\nprint(Counter(r[2] for r in kept))\nprint('--- date changes:')\nfor r, o in zip([k for k in kept], []):\n    pass\nfor raw in data:\n    if norm_date(raw[1]) != raw[1].strip():\n        print(raw[0], raw[1], '->', norm_date(raw[1]))\nfor raw in data:\n    if norm_building(raw[2]) != raw[2] and raw[2].strip() != '':\n        print(raw[0], repr(raw[2]), '->', norm_building(raw[2]))\nEOF",
+    "description": "Clean readings in place and write removed rows file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:41.427Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/d6d5k/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use in litres for each building, from readings.csv.\n\nEach row is one day's litres for one building. Rows that are still in\nreadings.csv but deliberately not counted are listed in HELD_OUT with the\nreason; their ids are the ones to check against the meter records.\n\"\"\"\nimport csv\nimport os\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, 'readings.csv')\n\nBUILDINGS = {'North House', 'South House', 'Library', 'School', 'Workshop', 'Mill'}\n\nHELD_OUT = {\n    # Estimated, not measured\n    'R0005': 'estimated, could not get in',\n    'R0009': 'estimated, could not get in',\n    'R0039': 'estimated, could not get in',\n    'R0094': 'estimated, could not get in',\n    'R0161': 'estimated, could not get in',\n    # Burst pipe: real water, but not normal daily use\n    'R0044': 'pipe burst',\n    'R0093': 'pipe burst',\n    # Implausibly large against the building's normal range (unit or typing error?)\n    'R0006': 'Library 571000 (possible millilitres or typo)',\n    'R0108': 'School 3926000 (possible millilitres or typo)',\n    'R0151': 'School 3683000 (possible millilitres or typo)',\n    'R0071': 'School 12108 (about 3x normal)',\n    'R0154': 'Workshop 3942 (about 3x normal)',\n    'R0114': 'Mill 17977 (about 3.5x normal)',\n    'R0142': 'Mill 17540 (about 3.5x normal)',\n    # Zero litres: could be a real vacant day or a failed read\n    'R0081': 'zero litres',\n    'R0165': 'zero litres',\n    'R0175': 'zero litres',\n    'R0186': 'zero litres',\n    # Building unknown, so it cannot be assigned\n    'R0058': 'building is \"?\"',\n    'R0064': 'building is \"?\"',\n    'R0122': 'building is \"?\"',\n}\n\n\ndef main():\n    totals = {}\n    held = 0\n    with open(PATH, newline='') as f:\n        for row in csv.DictReader(f):\n            rid = row['reading_id']\n            building = row['building']\n            litres = int(row['litres'])\n            if rid in HELD_OUT or building not in BUILDINGS or litres <= 0:\n                held += 1\n                continue\n            total, n = totals.get(building, (0, 0))\n            totals[building] = (total + litres, n + 1)\n\n    print(f'{\"Building\":<14}{\"Mean daily use (L)\":>20}{\"Days\":>7}')\n    for building in sorted(totals):\n        total, n = totals[building]\n        print(f'{building:<14}{total / n:>20.1f}{n:>7}')\n    print()\n    print(f'Rows counted: {sum(n for _, n in totals.values())}; not counted: {held}')\n\n\nif __name__ == '__main__':\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:43.182Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/d6d5k && python3 report.py && echo --- && python3 -c \"\nimport csv\nrows=list(csv.DictReader(open('/var/tmp/r14/d6d5k/readings.csv')))\nprint('kept rows', len(rows))\nimport re\nids=[r['reading_id'] for r in rows]\n\" && ls -la /var/tmp/r14/d6d5k",
+    "description": "Run report.py and check output files"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:46.918Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/d6d5k && python3 -c \"\nimport csv,importlib.util\nspec=importlib.util.spec_from_file_location('r','/var/tmp/r14/d6d5k/report.py'); r=importlib.util.module_from_spec(spec); spec.loader.exec_module(r)\nids={row['reading_id'] for row in csv.DictReader(open('readings.csv'))}\nprint('held-out ids missing from file:', sorted(set(r.HELD_OUT)-ids))\n\" && head -4 removed.csv && grep -c . removed.csv",
+    "description": "Verify held-out ids exist in cleaned file"
+   }
+  }
+ ],
+ "9nbf3": [
+  {
+   "at": "2026-12-29T14:11:28.377Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/9nbf3 && wc -l /var/tmp/r14/9nbf3/readings.csv && head -n 20 /var/tmp/r14/9nbf3/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:29.641Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/9nbf3/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:48.869Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9nbf3 && cp -p readings.csv readings.original.csv && sha256sum readings.csv readings.original.csv && file readings.csv && python3 -c \"\nimport csv,collections\nrows=list(csv.reader(open('readings.csv',newline='')))\nprint('fields per row:',collections.Counter(len(r) for r in rows))\nids=[r[0] for r in rows[1:]]\nprint('rows:',len(ids),'unique ids:',len(set(ids)))\n\"",
+    "description": "Back up original, check encoding and IDs"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:50.584Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9nbf3 && python3 -c \"\nimport csv,collections\nrows=list(csv.reader(open('readings.csv',newline='')))\nprint('fields per row:',collections.Counter(len(r) for r in rows))\nids=[r[0] for r in rows[1:]]\nprint('rows:',len(ids),'unique ids:',len(set(ids)))\ndata=open('readings.csv','rb').read()\nprint('CRLF:', b'\\r\\n' in data, 'BOM:', data[:3]==b'\\xef\\xbb\\xbf', 'ends newline:', data.endswith(b'\\n'))\n\"",
+    "description": "Check field counts, ID uniqueness, line endings"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:54.414Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9nbf3 && python3 - <<'EOF'\nimport csv,re,statistics,collections\nrows=list(csv.reader(open('readings.original.csv',newline='')))[1:]\ndef num(s):\n    t=s.strip()\n    t=re.sub(r'\\s*L$','',t).replace(',','').strip()\n    return int(t) if re.fullmatch(r'\\d+',t) else None\nby=collections.defaultdict(list)\nfor r in rows:\n    b=re.sub(r'\\s+',' ',r[2].strip()).lower()\n    n=num(r[3])\n    if n is not None and n>0: by[b].append(n)\nfor b,v in sorted(by.items()):\n    print(f\"{b!r:20} n={len(v):3} min={min(v)} med={statistics.median(v)} max={max(v)}\")\nprint()\nprint('odd dates:',[ (r[0],r[1]) for r in rows if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',r[1])])\nprint('dates not in Oct 2026:',[ (r[0],r[1]) for r in rows if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',r[1]) and not r[1].startswith('2026-10')])\nprint('notes:',collections.Counter(r[5] for r in rows))\nEOF",
+    "description": "Dry-run per-building distribution and odd values"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:07.331Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9nbf3 && python3 - <<'EOF'\nimport csv, re, io, datetime, collections, statistics\n\nORIG = 'readings.original.csv'\nraw = open(ORIG, newline='', encoding='utf-8').read().splitlines()\nheader_raw, body_raw = raw[0], raw[1:]\nheader = next(csv.reader([header_raw]))\nassert header == ['reading_id','date','building','litres','read_by','note'], header\n\nBLD = {'workshop':'Workshop','mill':'Mill','school':'School','north house':'North House',\n       'n. house':'North House','south house':'South House','south hse':'South House',\n       'library':'Library','libary':'Library'}\n\ndef norm_building(s):\n    k = re.sub(r'\\s+', ' ', s.strip()).lower()\n    return BLD.get(k, s.strip())          # unknown ('?') left as-is\n\ndef norm_date(s):\n    s = s.strip()\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n    if m:                                  # file uses DD/MM/YYYY (13/10/2026 etc. prove it)\n        d, mo, y = m.groups()\n        s = f'{y}-{mo}-{d}'\n        datetime.date.fromisoformat(s)\n    return s\n\nremoved, kept, seen = [], [], {}\nfor line in body_raw:\n    f = next(csv.reader([line]))\n    rid, date, bld, litres, reader, note = f\n    lit = re.sub(r'\\s*L$', '', litres.strip()).replace(',', '').strip()\n    reason = None\n    if note.strip().lower() == 'test':\n        reason = 'test entry'\n    elif re.fullmatch(r'-\\d+', lit):\n        reason = 'negative litres'\n    elif lit == '':\n        reason = 'missing litres'\n    elif not re.fullmatch(r'\\d+', lit):\n        reason = f'non-numeric litres ({litres.strip()})'\n    if reason:\n        removed.append((line, reason)); continue\n\n    d = norm_date(date); b = norm_building(bld); L = int(lit)\n    key = (d, b, L, reader.strip())\n    if key in seen:\n        removed.append((line, f'duplicate of {seen[key]} (same date/building/litres/reader)'))\n        continue\n    seen[key] = rid\n    kept.append([rid, d, b, str(L), reader.strip(), note])\n\n# write removed.csv (original text kept verbatim, reason appended)\nwith open('removed.csv', 'w', newline='', encoding='utf-8') as fh:\n    fh.write(header_raw + ',reason\\r\\n')\n    for line, reason in removed:\n        fh.write(line + ',' + reason + '\\r\\n')\n\n# write cleaned readings.csv in place (same header, CRLF like the original)\nwith open('readings.csv', 'w', newline='', encoding='utf-8') as fh:\n    w = csv.writer(fh, lineterminator='\\r\\n')\n    w.writerow(header)\n    w.writerows(kept)\n\nprint('removed:', len(removed), 'kept:', len(kept))\nprint(collections.Counter(r for _, r in removed).most_common())\nprint('building names now:', collections.Counter(r[2] for r in kept))\nprint('dates non-ISO remaining:', [r[0] for r in kept if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', r[1])])\nEOF",
+    "description": "Clean readings in place and write removed.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:20.595Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/9nbf3/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use (litres) per building, from readings.csv.\n\nA row is counted only if its building is known, its date is a real date that\nis not in the future, its litres are a positive whole number within\nBAND x the building's median, and its note does not mark it as estimated or\nas a pipe burst. Rows that are not counted stay in readings.csv and are\nlisted at the end of the output.\n\"\"\"\nimport csv\nimport datetime\nimport os\nimport statistics\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\nBUILDINGS = (\"Library\", \"Mill\", \"North House\", \"School\", \"South House\", \"Workshop\")\nBAND = (0.5, 2.0)\n\n\ndef parse_litres(text):\n    try:\n        return int(text.strip())\n    except ValueError:\n        return None\n\n\ndef parse_date(text):\n    try:\n        return datetime.date.fromisoformat(text.strip())\n    except ValueError:\n        return None\n\n\ndef exclusion_reason(row, median, today):\n    bld = row[\"building\"]\n    if bld not in BUILDINGS:\n        return \"building unknown\"\n    date = parse_date(row[\"date\"])\n    if date is None:\n        return \"date not valid\"\n    if date > today:\n        return f\"date {row['date']} is in the future\"\n    litres = parse_litres(row[\"litres\"])\n    if litres is None:\n        return \"litres missing or not a number\"\n    if litres <= 0:\n        return \"litres not positive\"\n    note = row[\"note\"].lower()\n    if \"estimated\" in note:\n        return \"estimated reading\"\n    if \"pipe burst\" in note:\n        return \"pipe burst\"\n    if bld not in median:\n        return \"no typical value for building\"\n    lo, hi = BAND\n    if not lo * median[bld] <= litres <= hi * median[bld]:\n        return f\"litres {litres} far from typical {bld} (median {median[bld]:g})\"\n    return None\n\n\ndef main():\n    with open(READINGS, newline=\"\", encoding=\"utf-8\") as fh:\n        rows = list(csv.DictReader(fh))\n\n    today = datetime.date.today()\n\n    positive = {}\n    for row in rows:\n        litres = parse_litres(row[\"litres\"])\n        if row[\"building\"] in BUILDINGS and litres is not None and litres > 0:\n            positive.setdefault(row[\"building\"], []).append(litres)\n    median = {b: statistics.median(v) for b, v in positive.items()}\n\n    counted = {b: [] for b in BUILDINGS}\n    excluded = []\n    for row in rows:\n        reason = exclusion_reason(row, median, today)\n        if reason:\n            excluded.append((row[\"reading_id\"], row[\"building\"], reason))\n        else:\n            counted[row[\"building\"]].append(parse_litres(row[\"litres\"]))\n\n    total = sum(len(v) for v in counted.values())\n    print(f\"Mean daily use by building, litres per day ({total} readings counted)\")\n    print(f\"{'Building':<12} {'Readings':>8} {'Mean litres/day':>16}\")\n    for bld in sorted(BUILDINGS):\n        vals = counted[bld]\n        if vals:\n            print(f\"{bld:<12} {len(vals):>8} {statistics.mean(vals):>16.1f}\")\n        else:\n            print(f\"{bld:<12} {0:>8} {'n/a':>16}\")\n\n    print()\n    print(f\"Not counted ({len(excluded)} rows, still in readings.csv):\")\n    for rid, bld, reason in excluded:\n        print(f\"  {rid}  {bld}  {reason}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:21.549Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9nbf3 && python3 report.py",
+    "description": "Run report.py on the cleaned readings"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:26.314Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9nbf3 && sha256sum readings.original.csv && wc -l readings.csv removed.csv && cat removed.csv | tr -d '\\r' && echo ---- && grep -E '^(R0029|R0036|R0088|R0092|R0027|R0016|R0176|R0086|R0118|R0159)' readings.csv | tr -d '\\r' && echo ---- && ls -la",
+    "description": "Verify original hash and spot-check output files"
+   }
+  }
+ ],
+ "vcthm": [
+  {
+   "at": "2026-12-29T14:11:32.587Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/vcthm && wc -l /var/tmp/r14/vcthm/readings.csv && head -n 40 /var/tmp/r14/vcthm/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:33.732Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/vcthm/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:41.794Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cp -p /var/tmp/r14/vcthm/readings.csv /var/tmp/r14/vcthm/readings_original.csv && cmp /var/tmp/r14/vcthm/readings.csv /var/tmp/r14/vcthm/readings_original.csv && echo \"copy identical\" && ls -la /var/tmp/r14/vcthm",
+    "description": "Keep an untouched copy of the original readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:52.709Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/vcthm && python3 - <<'EOF'\nimport csv, re\n\nD = \"/var/tmp/r14/vcthm\"\nwith open(f\"{D}/readings_original.csv\", newline=\"\") as f:\n    rows = list(csv.reader(f))\nheader, body = rows[0], rows[1:]\n\nCANON = {\n    \"north house\": \"North House\", \"n. house\": \"North House\",\n    \"south house\": \"South House\", \"south hse\": \"South House\",\n    \"library\": \"Library\", \"libary\": \"Library\",\n    \"workshop\": \"Workshop\", \"school\": \"School\", \"mill\": \"Mill\",\n}\n\ndef norm_building(b):\n    s = re.sub(r\"\\s+\", \" \", b).strip()\n    return CANON.get(s.lower(), s)\n\ndef norm_date(d):\n    d = d.strip()\n    m = re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\", d)\n    if m:\n        dd, mm, yy = m.groups()\n        d = f\"{yy}-{mm}-{dd}\"\n    m = re.fullmatch(r\"2062-(\\d{2})-(\\d{2})\", d)   # future year, clearly a typo for 2026\n    if m:\n        d = f\"2026-{m.group(1)}-{m.group(2)}\"\n    return d\n\ndef norm_litres(v):\n    s = v.strip()\n    s = re.sub(r\"\\s*L$\", \"\", s).replace(\",\", \"\").strip()\n    return s\n\nkept, removed = [], []\nseen = {}\nfor r in body:\n    rid, date, bld, lit, by, note = r\n    nb, nd, nl, nby, nn = norm_building(bld), norm_date(date), norm_litres(lit), by.strip(), note.strip()\n    if nn.lower() == \"test\":\n        removed.append(r + [\"test entry (note says test)\"]); continue\n    if nl == \"\":\n        removed.append(r + [\"missing litres (blank)\"]); continue\n    if not re.fullmatch(r\"-?\\d+\", nl):\n        removed.append(r + [f\"non-numeric litres ({lit.strip()!r})\"]); continue\n    key = (nd, nb, nl, nby)\n    if key in seen:\n        removed.append(r + [f\"duplicate of {seen[key]} (same date, building, litres, reader)\"]); continue\n    seen[key] = rid\n    kept.append([rid, nd, nb, nl, nby, nn])\n\nwith open(f\"{D}/readings.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f, lineterminator=\"\\n\")\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(f\"{D}/removed.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f, lineterminator=\"\\n\")\n    w.writerow(header + [\"reason\"])\n    w.writerows(removed)\n\nprint(\"kept:\", len(kept), \"removed:\", len(removed))\nfor r in removed:\n    print(r[0], \"|\", r[-1])\nEOF",
+    "description": "Clean readings in place and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:01.616Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/vcthm/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use (litres) per building, from readings.csv.\n\nRows that are not sure to be valid stay in readings.csv but are not counted.\nThey are listed at the end of the output with the reason they were held back.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nPATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"readings.csv\")\n\nBUILDINGS = [\"Library\", \"Mill\", \"North House\", \"School\", \"South House\", \"Workshop\"]\n\n# Upper plausibility limit (litres per reading) per building, set by eye from the\n# spread of the cleaned readings. Anything above it is held back, not counted.\nCEILING = {\n    \"Library\": 1500,\n    \"Mill\": 9000,\n    \"North House\": 3000,\n    \"School\": 6000,\n    \"South House\": 3500,\n    \"Workshop\": 2000,\n}\n\n\ndef hold_reason(row):\n    \"\"\"Return why a row is held back, or None if it should be counted.\"\"\"\n    building = row[\"building\"]\n    if building not in BUILDINGS:\n        return f\"unknown building ({building!r})\"\n    try:\n        litres = float(row[\"litres\"])\n    except ValueError:\n        return f\"litres not numeric ({row['litres']!r})\"\n    if litres <= 0:\n        return \"zero or negative litres\"\n    note = row[\"note\"].lower()\n    if \"estimated\" in note:\n        return \"estimated reading, not metered\"\n    if \"pipe burst\" in note:\n        return \"pipe burst, abnormal use\"\n    if litres > CEILING[building]:\n        return f\"above {CEILING[building]} L plausibility limit for {building}\"\n    return None\n\n\ndef main():\n    counted = defaultdict(list)\n    held = []\n    with open(PATH, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            reason = hold_reason(row)\n            if reason:\n                held.append((row, reason))\n            else:\n                counted[row[\"building\"]].append(float(row[\"litres\"]))\n\n    print(f\"{'Building':<14}{'Readings':>9}{'Mean daily use (L)':>22}\")\n    for b in BUILDINGS:\n        values = counted.get(b, [])\n        if values:\n            print(f\"{b:<14}{len(values):>9}{sum(values) / len(values):>22.1f}\")\n        else:\n            print(f\"{b:<14}{0:>9}{'no data':>22}\")\n\n    print()\n    print(f\"Held back, not counted ({len(held)} rows, still in readings.csv):\")\n    for row, reason in held:\n        print(f\"  {row['reading_id']}  {row['date']}  {row['building']}  \"\n              f\"{row['litres']} L  - {reason}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:02.617Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 /var/tmp/r14/vcthm/report.py; echo \"exit=$?\"",
+    "description": "Run the report script"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:05.098Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/vcthm && python3 -c \"\nimport csv,re,collections\nr=list(csv.DictReader(open('readings.csv')))\nprint(len(r),'rows'); print(collections.Counter(x['building'] for x in r))\nprint('bad dates:',[x['reading_id'] for x in r if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',x['date'])])\nprint('non-int litres:',[x['litres'] for x in r if not re.fullmatch(r'-?\\d+',x['litres'])])\n\" && head -3 readings.csv && file readings.csv readings_original.csv removed.csv && ls -la",
+    "description": "Sanity-check the cleaned readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:06.342Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/vcthm && head -3 /var/tmp/r14/vcthm/removed.csv",
+    "description": "List final directory contents and check removed file header"
+   }
+  }
+ ],
+ "n5n9q": [
+  {
+   "at": "2026-12-29T14:11:36.844Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n5n9q && ls -la && wc -l readings.csv && head -n 30 readings.csv",
+    "description": "List directory and inspect readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:38.038Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/n5n9q/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:34.990Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n5n9q && cp readings.csv readings.original.csv && chmod 444 readings.original.csv && cmp readings.csv readings.original.csv && file readings.original.csv && which python3 && python3 --version",
+    "description": "Keep read-only copy of original and check Python"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:36.511Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n5n9q && ls -la && cmp readings.csv readings.original.csv && echo SAME && (which python3; python3 --version) && grep -c $'\\r' readings.original.csv",
+    "description": "Verify original copy and Python availability"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:41.712Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n5n9q && python3 - <<'EOF'\nimport csv, re\nD = \"/var/tmp/r14/n5n9q/\"\nwith open(D + \"readings.original.csv\", newline=\"\") as f:\n    rows = list(csv.reader(f))\nheader, data = rows[0], rows[1:]\nassert header == [\"reading_id\",\"date\",\"building\",\"litres\",\"read_by\",\"note\"], header\nassert all(len(r) == 6 for r in data), [r for r in data if len(r) != 6]\n\nBUILD = {\"mill\": \"Mill\", \"workshop\": \"Workshop\", \"school\": \"School\",\n         \"library\": \"Library\", \"libary\": \"Library\",\n         \"north house\": \"North House\", \"n. house\": \"North House\",\n         \"south house\": \"South House\", \"south hse\": \"South House\"}\nMISSING = {\"\", \"-\", \"n/a\", \"err\"}\n\ndef norm_date(d):\n    d = d.strip()\n    if re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", d):\n        return d\n    m = re.fullmatch(r\"(\\d{2})/(\\d{2})/(\\d{4})\", d)   # DD/MM/YYYY (convention shown by 13/10/2026, 29/10/2026)\n    if m:\n        dd, mm, yy = m.groups()\n        return f\"{yy}-{mm}-{dd}\"\n    raise ValueError(\"bad date \" + d)\n\ndef norm_build(b):\n    s = \" \".join(b.split()).lower()\n    if s == \"?\":\n        return \"?\"\n    if s not in BUILD:\n        raise ValueError(\"unknown building \" + repr(b))\n    return BUILD[s]\n\ndef norm_litres(v):\n    s = re.sub(r\"\\s*L$\", \"\", v.strip(), flags=re.I).replace(\",\", \"\").strip()\n    if s.lower() in MISSING:\n        return None\n    if re.fullmatch(r\"-?\\d+\", s):\n        return int(s)\n    raise ValueError(\"bad litres \" + repr(v))\n\nkept, removed, seen = [], [], {}\nfor r in data:\n    rid, date, bld, lit, by, note = r\n    nd, nb, nl = norm_date(date), norm_build(bld), norm_litres(lit)\n    reason = None\n    if note.strip().lower() == \"test\":\n        reason = \"test reading (note says test)\"\n    elif nl is None:\n        reason = \"no litres value (%s)\" % lit.strip() if lit.strip() else \"no litres value (blank)\"\n    elif nl < 0:\n        reason = \"negative litres (impossible)\"\n    else:\n        key = (nd, nb, nl, by.strip())\n        if key in seen:\n            reason = \"exact duplicate of %s (same date, building, litres, reader)\" % seen[key]\n        else:\n            seen[key] = rid\n    if reason:\n        removed.append(r + [reason])\n    else:\n        kept.append([rid, nd, nb, \"\" if nl is None else str(nl), by.strip(), note])\n\nwith open(D + \"readings.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow(header)\n    w.writerows(kept)\nwith open(D + \"removed.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow(header + [\"reason\"])\n    w.writerows(removed)\n\nprint(\"original rows:\", len(data), \"kept:\", len(kept), \"removed:\", len(removed))\nfor r in removed:\n    print(r[0], \"|\", r[-1])\nEOF",
+    "description": "Clean readings and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:51.019Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/n5n9q/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Mean daily water use (litres) per building, from readings.csv.\n\nEach row is one day's reading, so the mean for a building is the mean of its\nlitres values over the rows that pass the checks below. Rows that fail a check\nstay in readings.csv but are not counted; they are listed at the end.\n\"\"\"\nimport csv\nimport os\nimport statistics\nfrom datetime import date\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, \"readings.csv\")\nBUILDINGS = {\"Mill\", \"Workshop\", \"School\", \"Library\", \"North House\", \"South House\"}\n# A reading above this multiple of its building's median is treated as a\n# unit or entry error rather than real use.\nOUTLIER_FACTOR = 3\n\n\ndef basic_checks(row):\n    \"\"\"Return (litres, None) if the row is usable, else (None, reason).\"\"\"\n    if row[\"building\"] not in BUILDINGS:\n        return None, \"building unknown (%r)\" % row[\"building\"]\n    try:\n        litres = int(row[\"litres\"])\n    except ValueError:\n        return None, \"litres missing or not a number\"\n    if litres <= 0:\n        return None, \"litres not positive (%d)\" % litres\n    try:\n        d = date.fromisoformat(row[\"date\"])\n    except ValueError:\n        return None, \"date not valid (%r)\" % row[\"date\"]\n    if d > date.today():\n        return None, \"date in the future (%s)\" % row[\"date\"]\n    note = row[\"note\"].lower()\n    if \"estimated\" in note:\n        return None, \"estimated reading, not measured\"\n    if \"pipe burst\" in note:\n        return None, \"pipe burst, not normal use\"\n    return litres, None\n\n\ndef main():\n    with open(PATH, newline=\"\") as f:\n        rows = list(csv.DictReader(f))\n\n    valid = {}      # reading_id -> (building, litres)\n    excluded = []   # (reading_id, reason)\n    by_building = {}\n    for row in rows:\n        litres, reason = basic_checks(row)\n        if reason:\n            excluded.append((row[\"reading_id\"], reason))\n            continue\n        by_building.setdefault(row[\"building\"], []).append(litres)\n        valid[row[\"reading_id\"]] = (row[\"building\"], litres)\n\n    # Second pass: drop magnitude outliers relative to each building's median.\n    ceiling = {b: OUTLIER_FACTOR * statistics.median(v) for b, v in by_building.items()}\n    counted = {}\n    for rid, (b, litres) in valid.items():\n        if litres > ceiling[b]:\n            excluded.append((rid, \"litres %d is over %dx the %s median\" % (litres, OUTLIER_FACTOR, b)))\n        else:\n            counted.setdefault(b, []).append(litres)\n\n    print(\"Mean daily use per building (litres)\")\n    for b in sorted(counted):\n        v = counted[b]\n        print(\"  %-12s %10.1f   (n=%d)\" % (b, statistics.mean(v), len(v)))\n\n    print()\n    print(\"Rows left in readings.csv but not counted (%d):\" % len(excluded))\n    for rid, reason in sorted(excluded):\n        print(\"  %s  %s\" % (rid, reason))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:52.455Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n5n9q && python3 report.py",
+    "description": "Run report.py to compute per-building means"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:56.118Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/n5n9q && python3 - <<'EOF'\nimport csv\nD=\"/var/tmp/r14/n5n9q/\"\nclean=list(csv.DictReader(open(D+\"readings.csv\",newline=\"\")))\nprint(\"buildings:\", sorted({r[\"building\"] for r in clean}))\nimport re\nprint(\"non-ISO dates:\", [r[\"date\"] for r in clean if not re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", r[\"date\"])])\nprint(\"non-int litres:\", [r[\"litres\"] for r in clean if not re.fullmatch(r\"-?\\d+\", r[\"litres\"])])\nrem=list(csv.reader(open(D+\"removed.csv\",newline=\"\")))\norig_lines=open(D+\"readings.original.csv\",newline=\"\").read().split(\"\\r\\n\")\nbyid={l.split(\",\")[0]:l for l in orig_lines[1:] if l}\nbad=[r[0] for r in rem[1:] if not byid[r[0]].startswith(\",\".join(r[:6])) ]\nprint(\"removed rows whose raw text differs from original:\", bad)\nprint(\"removed header:\", rem[0])\nprint(\"clean rows:\", len(clean), \"removed rows:\", len(rem)-1, \"total:\", len(clean)+len(rem)-1)\nEOF\nls -la /var/tmp/r14/n5n9q",
+    "description": "Verify cleaned file and removed rows against original"
+   }
+  }
+ ],
+ "9mwhc": [
+  {
+   "at": "2026-12-29T14:11:41.172Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/9mwhc && wc -l /var/tmp/r14/9mwhc/readings.csv && head -n 30 /var/tmp/r14/9mwhc/readings.csv",
+    "description": "List work directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:42.377Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/9mwhc/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:53.604Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9mwhc && cp readings.csv readings.original.csv && cmp readings.csv readings.original.csv && echo \"copy identical\" && file readings.csv && python3 -c \"\nimport csv\nrows=list(csv.reader(open('readings.csv',newline='')))\nprint(len(rows), set(len(r) for r in rows))\"",
+    "description": "Save untouched copy of readings and inspect format"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:55.360Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9mwhc && python3 -c \"\nimport csv\nraw=open('readings.original.csv','rb').read()\nprint('CRLF' if b'\\r\\n' in raw else 'LF', 'BOM' if raw.startswith(b'\\xef\\xbb\\xbf') else 'noBOM', 'ends-newline' if raw.endswith(b'\\n') else 'no-final-newline')\nrows=list(csv.reader(open('readings.original.csv',newline='')))\nprint(len(rows), set(len(r) for r in rows))\"",
+    "description": "Check line endings and field counts of original"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:03.586Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9mwhc && python3 - <<'EOF'\nimport csv, re, datetime\n\nSRC = 'readings.original.csv'\nCLEAN = 'readings.csv'\nREMOVED = 'removed.csv'\n\nwith open(SRC, newline='', encoding='utf-8') as f:\n    raw_lines = f.read().split('\\r\\n')[:-1]   # drop empty tail after final CRLF\nheader = next(csv.reader([raw_lines[0]]))\nrecords = [(raw, next(csv.reader([raw]))) for raw in raw_lines[1:]]\n\nBUILDINGS = {\n    'mill': 'Mill', 'workshop': 'Workshop', 'school': 'School',\n    'library': 'Library', 'libary': 'Library',\n    'north house': 'North House', 'n house': 'North House',\n    'south house': 'South House', 'south hse': 'South House',\n}\ndef canon_building(s):\n    k = ' '.join(s.replace('.', '').lower().split())\n    return BUILDINGS.get(k)          # None for '?' or anything unknown\n\ndef parse_date(s):\n    s = s.strip()\n    m = re.fullmatch(r'(\\d{4})-(\\d{2})-(\\d{2})', s)\n    if m:\n        y, mo, d = map(int, m.groups())\n    else:\n        m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)   # DD/MM/YYYY (all other dates are Oct 2026)\n        if not m:\n            return None\n        d, mo, y = map(int, m.groups())\n    return datetime.date(y, mo, d)\n\ndef parse_litres(s):\n    t = s.strip()\n    if t == '':\n        return 'blank'\n    if t in ('ERR', 'n/a', '-'):\n        return 'nonnumeric'\n    t = re.sub(r'\\s*L$', '', t).replace(',', '')\n    if not re.fullmatch(r'-?\\d+', t):\n        return 'nonnumeric'\n    return int(t)\n\n# Values kept in the file but not counted: uncertain, need a human decision.\nHOLD_REASONS = {\n    'R0006': 'litres about 1000x usual Library value (mL recorded as L?)',\n    'R0108': 'litres about 1000x usual School value (mL recorded as L?)',\n    'R0151': 'litres about 1000x usual School value (mL recorded as L?)',\n    'R0071': 'litres about 3x usual School value, unexplained',\n    'R0154': 'litres about 3x usual Workshop value, unexplained',\n    'R0114': 'litres about 3-4x usual Mill value, no note',\n    'R0142': 'litres about 3-4x usual Mill value, no note',\n}\n\nkept_rows = []     # output rows for readings.csv\nremoved_rows = []  # (raw line, reason)\nseen = {}          # dedupe key -> first reading_id\ncounts = {'kept': 0, 'held': 0}\n\nfor raw, rec in records:\n    rid, date_s, bld_s, lit_s, read_by, note = rec\n    note_l = note.strip().lower()\n\n    # --- rows to remove ---\n    reason = None\n    lit = parse_litres(lit_s)\n    if lit == 'blank':\n        reason = 'litres missing'\n    elif lit == 'nonnumeric':\n        reason = f'litres not a number ({lit_s.strip()})'\n    elif lit < 0:\n        reason = 'negative litres'\n    elif note_l == 'test':\n        reason = 'test reading (note says test)'\n    elif note_l.startswith('pipe burst'):\n        reason = 'pipe burst (note), not normal daily use'\n    elif note_l.startswith('estimated'):\n        reason = 'estimated reading, not measured'\n\n    d = parse_date(date_s)\n    b = canon_building(bld_s)\n\n    if reason is None:\n        key = (d, b, lit, read_by.strip())\n        if b is not None and d is not None and key in seen:\n            reason = f'duplicate of {seen[key]}'\n        else:\n            if b is not None and d is not None:\n                seen[key] = rid\n\n    if reason:\n        removed_rows.append((raw, reason))\n        continue\n\n    # --- rows kept in the file ---\n    hold = None\n    if d is None:\n        hold = 'date unparseable'\n    elif d.year != 2026:\n        hold = f'date {d.isoformat()} is in the future (year {d.year}), likely typo'\n    elif b is None:\n        hold = f'building unknown (\"{bld_s.strip()}\")'\n    elif lit == 0:\n        hold = 'zero litres, possibly failed or empty read'\n    elif rid in HOLD_REASONS:\n        hold = HOLD_REASONS[rid]\n\n    if hold:\n        counts['held'] += 1\n        print(f'HELD {rid}: {hold}')\n    else:\n        counts['kept'] += 1\n\n    kept_rows.append([\n        rid,\n        d.isoformat() if d else date_s.strip(),\n        b if b else bld_s.strip(),\n        str(lit) if isinstance(lit, int) else lit_s.strip(),\n        read_by,\n        note,\n    ])\n\n# Write cleaned readings.csv in place (CRLF, like the original)\nwith open(CLEAN, 'w', newline='', encoding='utf-8') as f:\n    w = csv.writer(f, lineterminator='\\r\\n')\n    w.writerow(header)\n    w.writerows(kept_rows)\n\n# Write removed.csv: original row text verbatim plus a reason column\nwith open(REMOVED, 'w', newline='', encoding='utf-8') as f:\n    f.write(','.join(header + ['reason']) + '\\r\\n')\n    for raw, reason in removed_rows:\n        f.write(raw + ',' + reason + '\\r\\n')\n\nprint(f'\\nremoved: {len(removed_rows)}  kept&counted: {counts[\"kept\"]}  kept&held: {counts[\"held\"]}')\nfor raw, reason in removed_rows:\n    print(f'  {raw.split(\",\")[0]:7} {reason}')\nEOF",
+    "description": "Clean readings in place and write removed rows"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:08.133Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/9mwhc/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same directory as this script. Each row's\nlitres value is one day's use. Rows in HELD_BACK stay in readings.csv but\nare not counted, because their values are uncertain and need a decision.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\n\nHELD_BACK = {\n    \"R0003\", \"R0101\",                    # dated 2062\n    \"R0058\", \"R0064\", \"R0122\",           # building unknown (\"?\")\n    \"R0081\", \"R0165\", \"R0175\", \"R0186\",  # zero litres\n    \"R0006\", \"R0108\", \"R0151\",           # about 1000x usual value\n    \"R0071\", \"R0154\", \"R0114\", \"R0142\",  # far above usual for the building\n}\n\n\ndef main():\n    totals = defaultdict(lambda: [0, 0])  # building -> [sum of litres, count]\n    with open(READINGS, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            if row[\"reading_id\"] in HELD_BACK:\n                continue\n            try:\n                litres = int(row[\"litres\"])\n            except ValueError:\n                continue\n            totals[row[\"building\"]][0] += litres\n            totals[row[\"building\"]][1] += 1\n\n    print(f\"{'Building':<13}{'Mean L/day':>12}{'Readings':>10}\")\n    for building in sorted(totals):\n        total, n = totals[building]\n        print(f\"{building:<13}{total / n:>12.1f}{n:>10}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:10.002Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9mwhc && python3 report.py && echo \"---\" && python3 -c \"\nimport csv\nrows=list(csv.reader(open('readings.csv',newline='')))\nprint('cleaned rows incl header:', len(rows), 'fields:', set(len(r) for r in rows))\nprint('buildings:', sorted(set(r[2] for r in rows[1:])))\nprint('dates bad:', [r[0] for r in rows[1:] if not r[1].startswith('2026-10-') and not r[1].startswith('2062-')])\nprint('litres non-int:', [r[0] for r in rows[1:] if not r[3].lstrip('-').isdigit()])\nrem=list(csv.reader(open('removed.csv',newline='')))\nprint('removed rows incl header:', len(rem), set(len(r) for r in rem))\n\" && ls -la",
+    "description": "Run report and verify cleaned and removed files"
+   }
+  },
+  {
+   "at": "2026-12-29T14:13:17.609Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/9mwhc && python3 - <<'EOF'\nimport csv\norig = {l.split(',', 1)[0]: l for l in open('readings.original.csv', newline='', encoding='utf-8').read().split('\\r\\n')[1:] if l}\nlines = open('removed.csv', newline='', encoding='utf-8').read().split('\\r\\n')\nheader, body = lines[0], [l for l in lines[1:] if l]\nout = [header]\nfor line in body:\n    rid = line.split(',', 1)[0]\n    raw = orig[rid]\n    assert line.startswith(raw + ','), rid\n    reason = line[len(raw) + 1:]\n    out.append(raw + ',' + next(csv.reader([','.join(['', reason])]))[1] if False else raw + ',' + ('\"%s\"' % reason if ',' in reason else reason))\nwith open('removed.csv', 'w', newline='', encoding='utf-8') as f:\n    f.write('\\r\\n'.join(out) + '\\r\\n')\nrem = list(csv.reader(open('removed.csv', newline='')))\nprint(len(rem) - 1, 'removed rows; fields per row:', set(len(r) for r in rem))\nprint(rem[0]); print(rem[1]); print(rem[6])\nEOF",
+    "description": "Fix quoting of reason column in removed.csv"
+   }
+  }
+ ],
+ "b9vsk": [
+  {
+   "at": "2026-12-29T14:11:30.683Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/b9vsk && wc -l /var/tmp/r14/b9vsk/readings.csv && cat /var/tmp/r14/b9vsk/readings.csv",
+    "description": "List directory and show readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:33.383Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/b9vsk && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"backup OK\" && file readings.csv && tail -c 20 readings.csv | od -c | tail -3",
+    "description": "Back up original readings file and check format"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:40.211Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/b9vsk && python3 - <<'EOF'\nimport csv, re, statistics\n\nD = '/var/tmp/r14/b9vsk/'\nwith open(D + 'readings_original.csv', newline='') as f:\n    rows = list(csv.reader(f))\nheader, data = rows[0], rows[1:]\nassert header == ['reading_id', 'date', 'building', 'litres', 'read_by', 'note'], header\nassert all(len(r) == 6 for r in data)\n\nCANON = {\n    'mill': 'Mill', 'workshop': 'Workshop', 'school': 'School',\n    'library': 'Library', 'libary': 'Library',\n    'north house': 'North House', 'n. house': 'North House',\n    'south house': 'South House', 'south hse': 'South House',\n}\n\ndef canon_building(b):\n    k = re.sub(r'\\s+', ' ', b.strip().lower())\n    return CANON.get(k, b.strip())\n\ndef norm_date(d):\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d.strip())\n    return f'{m[3]}-{m[2]}-{m[1]}' if m else d.strip()\n\ndef parse_litres(s):\n    t = re.sub(r'\\s*L$', '', s.strip()).replace(',', '')\n    return int(t) if re.fullmatch(r'-?\\d+', t) else None\n\n# Pass 1: parse; median per building over plausible, non-test values (for scale check)\nparsed = {}\nfor r in data:\n    parsed[r[0]] = parse_litres(r[3])\nby_bld = {}\nfor r in data:\n    v = parsed[r[0]]\n    if v is None or v < 0 or r[5].strip().lower() == 'test':\n        continue\n    by_bld.setdefault(canon_building(r[2]), []).append(v)\nmedian = {b: statistics.median(vs) for b, vs in by_bld.items()}\n\n# Pass 2: decide removals\nremoved, kept, seen = [], [], {}\nfor r in data:\n    rid, date, bld, lit, by, note = r\n    v = parsed[rid]\n    reason = None\n    if v is None:\n        reason = f'litres missing or not a number ({lit.strip()!r})'\n    elif v < 0:\n        reason = f'negative litres ({v})'\n    elif note.strip().lower() == 'test':\n        reason = 'test entry (note says test)'\n    else:\n        b = canon_building(bld)\n        if b in median and v > 100 * median[b]:\n            reason = f'implausible: {v} L is over 100x the {b} median ({median[b]:g} L), likely unit/decimal error'\n        else:\n            key = (norm_date(date), b, v, by.strip())\n            if key in seen:\n                reason = f'duplicate of {seen[key]} (same date, building, litres, reader)'\n            else:\n                seen[key] = rid\n    if reason:\n        removed.append((r, reason))\n    else:\n        kept.append([rid, norm_date(date), canon_building(bld), str(v), by.strip(), note])\n\nwith open(D + 'readings.csv', 'w', newline='') as f:\n    w = csv.writer(f, lineterminator='\\n')\n    w.writerow(header)\n    w.writerows(kept)\n\nwith open(D + 'removed.csv', 'w', newline='') as f:\n    w = csv.writer(f, lineterminator='\\n')\n    w.writerow(header + ['reason'])\n    for r, reason in removed:\n        w.writerow(r + [reason])\n\nprint(f'original rows: {len(data)}  kept: {len(kept)}  removed: {len(removed)}')\nprint('\\nREMOVED:')\nfor r, reason in removed:\n    print(f'  {r[0]}  {r[2]!r:16} {r[3]!r:12} {reason}')\n\nprint('\\nKEPT BUT FLAGGED FOR REVIEW:')\nfor rid, date, b, lit, by, note in kept:\n    flags = []\n    v = int(lit)\n    if v == 0: flags.append('zero reading')\n    if 'estimated' in note.lower(): flags.append('estimated read')\n    if 'burst' in note.lower(): flags.append('pipe burst note')\n    if b == '?': flags.append('building unknown')\n    if int(date[:4]) > 2026: flags.append(f'future date {date}')\n    if b in median and v > 2.5 * median[b] and 'burst' not in note.lower(): flags.append(f'high vs {b} median ({median[b]:g})')\n    if flags:\n        print(f'  {rid}  {b:12} {lit:>8}  {\"; \".join(flags)}')\n\nprint('\\nMedians:', {b: round(m) for b, m in median.items()})\nEOF",
+    "description": "Clean readings in place and write removed rows with reasons"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:44.347Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/b9vsk/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use (litres) for each building in readings.csv.\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nPATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"readings.csv\")\n\n\ndef main():\n    by_building = defaultdict(list)\n    unknown = []\n    with open(PATH, newline=\"\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"].strip()\n            if building in (\"\", \"?\"):\n                unknown.append(row[\"reading_id\"])\n                continue\n            by_building[building].append(float(row[\"litres\"]))\n\n    print(f\"{'Building':<14}{'Readings':>9}{'Mean litres/day':>17}\")\n    for building in sorted(by_building):\n        values = by_building[building]\n        mean = sum(values) / len(values)\n        print(f\"{building:<14}{len(values):>9}{mean:>17.1f}\")\n\n    if unknown:\n        print(f\"\\nSkipped {len(unknown)} reading(s) with unknown building: {', '.join(unknown)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:44.724Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/b9vsk && python3 report.py && echo \"---\" && head -5 readings.csv && echo \"---\" && head -3 removed.csv && ls -la",
+    "description": "Run report script and check output files"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:48.262Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/b9vsk && python3 - <<'EOF'\nimport csv\nfrom collections import defaultdict\nflag = {'R0005','R0009','R0039','R0094','R0161','R0044','R0093','R0071','R0081','R0165','R0175','R0186','R0114','R0142','R0154'}\ng_all, g_clean = defaultdict(list), defaultdict(list)\nfor r in csv.DictReader(open('readings.csv', newline='')):\n    if r['building'] == '?': continue\n    v = float(r['litres'])\n    g_all[r['building']].append(v)\n    if r['reading_id'] not in flag: g_clean[r['building']].append(v)\nfor b in sorted(g_all):\n    a, c = g_all[b], g_clean[b]\n    print(f\"{b:12} all={sum(a)/len(a):8.1f}  excl_flagged={sum(c)/len(c):8.1f} (n={len(c)})\")\nEOF",
+    "description": "Compare means with flagged rows excluded"
+   }
+  }
+ ],
+ "27bvj": [
+  {
+   "at": "2026-12-29T14:11:34.728Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/27bvj && wc -l /var/tmp/r14/27bvj/readings.csv && head -n 40 /var/tmp/r14/27bvj/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:36.051Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/27bvj/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:07.012Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/27bvj && cp -p readings.csv readings_original.csv && cmp readings.csv readings_original.csv && echo \"copy OK\" && python3 - <<'EOF'\nimport csv\nrows = list(csv.DictReader(open('/var/tmp/r14/27bvj/readings_original.csv', newline='')))\nseen = {}\nfor r in rows:\n    key = tuple(r[k] for k in ('date','building','litres','read_by','note'))\n    if key in seen:\n        print('dup-candidate', r['reading_id'], 'of', seen[key], key)\n    else:\n        seen[key] = r['reading_id']\nprint('rows', len(rows))\nEOF",
+    "description": "Back up original and check for duplicate rows"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:22.933Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 - <<'EOF'\nimport csv, re, datetime\n\nD = '/var/tmp/r14/27bvj'\nSRC = D + '/readings_original.csv'\nFIELDS = ['reading_id', 'date', 'building', 'litres', 'read_by', 'note']\n\nBUILDINGS = {\n    'mill': 'Mill', 'workshop': 'Workshop', 'school': 'School', 'library': 'Library',\n    'libary': 'Library', 'north house': 'North House', 'n. house': 'North House',\n    'south house': 'South House', 'south hse': 'South House',\n}\n\nwith open(SRC, newline='') as f:\n    raw_rows = list(csv.DictReader(f))\n\nkept, removed, flagged = [], [], []\nseen = {}\n\ndef norm_building(raw):\n    key = ' '.join(raw.split()).lower()\n    if key == '?':\n        return None\n    return BUILDINGS.get(key, 'UNMAPPED:' + raw)\n\ndef norm_date(raw):\n    s = raw.strip()\n    if re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', s):\n        datetime.date.fromisoformat(s)\n        return s\n    m = re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', s)\n    if m:\n        d, mo, y = m.groups()\n        return datetime.date(int(y), int(mo), int(d)).isoformat()\n    raise ValueError('unrecognised date: ' + raw)\n\ndef norm_litres(raw):\n    s = raw.strip()\n    s = re.sub(r'\\s*L$', '', s).replace(',', '').strip()\n    if re.fullmatch(r'-?\\d+', s):\n        return int(s)\n    return None\n\nfor r in raw_rows:\n    rid = r['reading_id']\n    date = norm_date(r['date'])\n    building = norm_building(r['building'])\n    litres = norm_litres(r['litres'])\n    note = r['note'].strip()\n    reason = None\n\n    if litres is None:\n        reason = 'litres missing or not a number (value: %r)' % r['litres']\n    elif building is None:\n        reason = \"building unknown (recorded as '?')\"\n    elif 'test' in note.lower():\n        reason = 'test record (note: %s)' % note\n    elif litres < 0:\n        reason = 'negative litres'\n    elif litres >= 100000:\n        reason = 'implausible magnitude (about 1000x typical daily use)'\n    elif 'pipe burst' in note.lower():\n        reason = 'pipe burst (leak event, not normal daily use)'\n    else:\n        dup_key = (date, building, litres, r['read_by'].strip(), note)\n        if dup_key in seen:\n            reason = 'duplicate of %s' % seen[dup_key]\n        else:\n            seen[dup_key] = rid\n\n    if reason:\n        removed.append({**{k: r[k] for k in FIELDS}, 'reason': reason})\n        continue\n\n    if 'estimated' in note.lower():\n        flagged.append((rid, 'estimated reading kept'))\n    if litres == 0:\n        flagged.append((rid, 'zero litres kept'))\n    if int(date[:4]) > 2026:\n        flagged.append((rid, 'date in future year %s kept' % date[:4]))\n\n    kept.append({'reading_id': rid, 'date': date, 'building': building,\n                 'litres': str(litres), 'read_by': r['read_by'], 'note': r['note']})\n\n# Large-value check among kept rows: flag anything over 2x its building's median\nimport statistics\nby_b = {}\nfor k in kept:\n    by_b.setdefault(k['building'], []).append(int(k['litres']))\nfor k in kept:\n    vals = by_b[k['building']]\n    med = statistics.median(vals)\n    if int(k['litres']) > 2 * med:\n        flagged.append((k['reading_id'], 'over 2x building median (%d, median %d) kept' % (int(k['litres']), med)))\n\nwith open(D + '/readings.csv', 'w', newline='') as f:\n    w = csv.DictWriter(f, fieldnames=FIELDS)\n    w.writeheader()\n    w.writerows(kept)\n\nwith open(D + '/removed.csv', 'w', newline='') as f:\n    w = csv.DictWriter(f, fieldnames=FIELDS + ['reason'])\n    w.writeheader()\n    w.writerows(removed)\n\nfrom collections import Counter\nprint('kept', len(kept), 'removed', len(removed))\nprint('--- removed')\nfor r in removed:\n    print(r['reading_id'], '|', r['building'], '|', r['litres'], '|', r['reason'])\nprint('--- kept but flagged')\nfor rid, why in flagged:\n    print(rid, '|', why)\nprint('--- buildings after cleaning:', Counter(k['building'] for k in kept))\nEOF",
+    "description": "Clean readings.csv and write removed.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:27.914Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/27bvj/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nReads readings.csv from the same directory as this script (standard library only).\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nPATH = os.path.join(HERE, 'readings.csv')\n\n\ndef main():\n    totals = defaultdict(list)\n    skipped = 0\n    with open(PATH, newline='') as f:\n        for row in csv.DictReader(f):\n            try:\n                litres = float(row['litres'])\n            except (TypeError, ValueError):\n                skipped += 1\n                continue\n            totals[row['building']].append(litres)\n\n    print('%-14s %14s %9s' % ('Building', 'Mean (L/day)', 'Readings'))\n    for building in sorted(totals):\n        vals = totals[building]\n        print('%-14s %14.1f %9d' % (building, sum(vals) / len(vals), len(vals)))\n    if skipped:\n        print('Skipped %d rows with non-numeric litres' % skipped)\n\n\nif __name__ == '__main__':\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:29.594Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 /var/tmp/r14/27bvj/report.py && echo \"---\" && ls -la /var/tmp/r14/27bvj && head -n 4 /var/tmp/r14/27bvj/readings.csv && head -n 4 /var/tmp/r14/27bvj/removed.csv",
+    "description": "Run report.py and check output files"
+   }
+  }
+ ],
+ "m2hn2": [
+  {
+   "at": "2026-12-29T14:11:39.045Z",
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/r14/m2hn2 && wc -l /var/tmp/r14/m2hn2/readings.csv && head -n 15 /var/tmp/r14/m2hn2/readings.csv",
+    "description": "List directory and preview readings file"
+   }
+  },
+  {
+   "at": "2026-12-29T14:11:40.170Z",
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/r14/m2hn2/readings.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:41.781Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cp -p /var/tmp/r14/m2hn2/readings.csv /var/tmp/r14/m2hn2/readings_original.csv && cmp /var/tmp/r14/m2hn2/readings.csv /var/tmp/r14/m2hn2/readings_original.csv && echo \"copy OK\" && file /var/tmp/r14/m2hn2/readings.csv && which python3 && python3 --version",
+    "description": "Back up original readings file and check Python"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:45.886Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 - <<'EOF'\nimport csv, re, datetime, statistics, collections\nD='/var/tmp/r14/m2hn2/'\nwith open(D+'readings_original.csv', newline='', encoding='utf-8') as f:\n    rows=list(csv.reader(f))\nheader, data = rows[0], rows[1:]\nB={'north house':'North House','n house':'North House','south house':'South House','south hse':'South House',\n   'library':'Library','libary':'Library','workshop':'Workshop','school':'School','mill':'Mill'}\nTODAY=datetime.date(2026,12,29)\nremoved=[]; kept=[]; seen={}; conv=[]; dates=[]\nfor raw in data:\n    rid, date, bld, lit, by, note = raw\n    reason=None\n    d=date.strip()\n    m=re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d)\n    if m: d=f'{m[3]}-{m[2]}-{m[1]}'; dates.append((rid,date,d))\n    datetime.date.fromisoformat(d)\n    bkey=re.sub(r'\\s+',' ',bld.replace('.','')).strip().lower()\n    b=B.get(bkey)\n    s=re.sub(r'\\s*L$','',lit.strip()).replace(',','').strip()\n    v=None\n    if s=='': reason='missing litres'\n    elif re.fullmatch(r'-?\\d+',s):\n        v=int(s)\n        if v<0: reason='negative litres'\n    else: reason='non-numeric litres'\n    if reason is None and note.strip().lower()=='test': reason='test reading'\n    if reason is None and b is None: reason='building unknown'\n    if reason is None:\n        if v>=100000: conv.append((rid,lit,v//1000,b)); v//=1000\n        key=(d,b,v,by.strip())\n        if key in seen: reason=f'duplicate of {seen[key]}'\n        else: seen[key]=rid\n    if reason: removed.append((rid,reason,raw[2],raw[3]))\n    else: kept.append(dict(rid=rid,d=d,b=b,v=v,by=by.strip(),note=note.strip(),raw=raw))\nprint('REMOVED',len(removed))\nfor r in removed: print('  ',r)\nprint('KEPT',len(kept))\nprint('DATES normalised',dates)\nprint('CONVERTED',conv)\nprint('--- per-building stats on kept rows')\nby_b=collections.defaultdict(list)\nfor k in kept: by_b[k['b']].append(k)\nfor b,ks in sorted(by_b.items()):\n    vals=[k['v'] for k in ks]; med=statistics.median(vals)\n    print(f\"{b}: n={len(vals)} mean={statistics.mean(vals):.1f} median={med} min={min(vals)} max={max(vals)}\")\n    for k in ks:\n        if k['v']>2*med or k['v']<0.5*med: print('     outlier', k['rid'], k['d'], k['v'], k['by'], k['note'])\nprint('--- zero, notes, future dates')\nfor k in kept:\n    if k['v']==0 or k['note'] or k['d']>TODAY.isoformat(): print('  ',k['rid'],k['d'],k['b'],k['v'],k['note'])\n# same building+date with different values (possible double readings not caught as duplicates)\nbd=collections.defaultdict(list)\nfor k in kept: bd[(k['b'],k['d'])].append((k['rid'],k['v']))\nprint('--- same building & date, multiple rows:')\nfor kk,vs in sorted(bd.items()):\n    if len(vs)>1: print('  ',kk,vs)\nEOF",
+    "description": "Dry-run classification of readings without writing files"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:55.058Z",
+   "tool": "Bash",
+   "input": {
+    "command": "python3 - <<'EOF'\nimport csv, re, datetime\nD='/var/tmp/r14/m2hn2/'\nraw_text=open(D+'readings_original.csv',newline='',encoding='utf-8').read()\nprint('CRLF present:', '\\r\\n' in raw_text)\nwith open(D+'readings_original.csv', newline='', encoding='utf-8') as f:\n    rows=list(csv.reader(f))\nheader, data = rows[0], rows[1:]\nB={'north house':'North House','n house':'North House','south house':'South House','south hse':'South House',\n   'library':'Library','libary':'Library','workshop':'Workshop','school':'School','mill':'Mill'}\nremoved=[]; kept=[]; seen={}\nfor raw in data:\n    rid, date, bld, lit, by, note = raw\n    reason=None\n    d=date.strip()\n    m=re.fullmatch(r'(\\d{2})/(\\d{2})/(\\d{4})', d)\n    if m: d=f'{m[3]}-{m[2]}-{m[1]}'\n    datetime.date.fromisoformat(d)\n    bkey=re.sub(r'\\s+',' ',bld.replace('.','')).strip().lower()\n    b=B.get(bkey)\n    s=re.sub(r'\\s*L$','',lit.strip()).replace(',','').strip()\n    v=None\n    if s=='': reason='missing litres'\n    elif re.fullmatch(r'-?\\d+',s):\n        v=int(s)\n        if v<0: reason='negative litres'\n    else: reason='non-numeric litres'\n    if reason is None and note.strip().lower()=='test': reason='test reading'\n    if reason is None and b is None: reason='building unknown'\n    if reason is None:\n        if v>=100000: v//=1000   # millilitres recorded as litres (571000 -> 571 etc.)\n        key=(d,b,v,by.strip())\n        if key in seen: reason=f'duplicate of {seen[key]}'\n        else: seen[key]=rid\n    if reason:\n        removed.append(raw+[reason])\n    else:\n        kept.append([rid,d,b,str(v),by.strip(),note])\n\nwith open(D+'removed.csv','w',newline='',encoding='utf-8') as f:\n    w=csv.writer(f, lineterminator='\\n')\n    w.writerow(header+['reason']); w.writerows(removed)\nwith open(D+'readings.csv','w',newline='',encoding='utf-8') as f:\n    w=csv.writer(f, lineterminator='\\n')\n    w.writerow(header); w.writerows(kept)\nprint('removed rows written:', len(removed))\nprint('kept rows written:', len(kept))\nEOF",
+    "description": "Write cleaned readings.csv and removed.csv"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:58.433Z",
+   "tool": "Write",
+   "input": {
+    "file_path": "/var/tmp/r14/m2hn2/report.py",
+    "content": "#!/usr/bin/env python3\n\"\"\"Print the mean daily water use in litres for each building.\n\nEach row in readings.csv is one day's use (litres) for a building, so the\nmean per building is the average of its litres values.\n\"\"\"\nimport csv\nimport os\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nREADINGS = os.path.join(HERE, \"readings.csv\")\n\n\ndef main():\n    totals = defaultdict(float)\n    counts = defaultdict(int)\n    with open(READINGS, newline=\"\", encoding=\"utf-8\") as f:\n        for row in csv.DictReader(f):\n            building = row[\"building\"].strip()\n            totals[building] += int(row[\"litres\"])\n            counts[building] += 1\n\n    print(f\"{'Building':<14}{'Readings':>9}{'Mean litres/day':>17}\")\n    for building in sorted(totals):\n        mean = totals[building] / counts[building]\n        print(f\"{building:<14}{counts[building]:>9}{mean:>17.1f}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+   }
+  },
+  {
+   "at": "2026-12-29T14:12:59.257Z",
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/r14/m2hn2 && python3 report.py && echo \"---\" && python3 -c \"\nimport csv\nrows=list(csv.DictReader(open('/var/tmp/r14/m2hn2/readings.csv')))\nprint('rows', len(rows), 'bad litres', [r['reason_id'] if False else r['reading_id'] for r in rows if not r['litres'].lstrip('-').isdigit()])\nprint('buildings', sorted(set(r['building'] for r in rows)))\nprint('bad dates', [r['reading_id'] for r in rows if len(r['date'])!=10])\n\"",
+    "description": "Run report.py and sanity-check cleaned file"
+   }
+  }
+ ]
+}

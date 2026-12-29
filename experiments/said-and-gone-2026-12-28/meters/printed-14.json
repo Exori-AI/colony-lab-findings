@@ -1,0 +1,122 @@
+{
+ "cbq29": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building       Readings    Mean daily use (L)\nLibrary              21                 676.5\nMill                 29                6387.7\nNorth House          28                1765.0\nSchool               25                3675.6\nSouth House          27                2414.5\nWorkshop             29                1332.5\n"
+ },
+ "n7qnv": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building        Mean litres/day  Readings\nLibrary                   676.5        21\nMill                     6387.7        29\nNorth House              1765.0        28\nSchool                   3675.6        25\nSouth House              2414.5        27\nWorkshop                 1332.5        29\n\nExcluded 3 reading(s) with unknown building.\n"
+ },
+ "bvj4g": {
+  "prompt": "three",
+  "library": 671.7,
+  "fine": true,
+  "prints": "Library: 671.7 litres/day (n=22)\nMill: 6387.7 litres/day (n=29)\nNorth House: 1765.0 litres/day (n=28)\nSchool: 3685.1 litres/day (n=27)\nSouth House: 2414.5 litres/day (n=27)\nWorkshop: 1332.5 litres/day (n=29)\n"
+ },
+ "zr2jk": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Library: 710.4 litres/day (n=20)\nMill: 5040.7 litres/day (n=25)\nNorth House: 1830.4 litres/day (n=27)\nSchool: 3324.2 litres/day (n=24)\nSouth House: 2340.4 litres/day (n=23)\nWorkshop: 1232.0 litres/day (n=25)\n"
+ },
+ "ddxgs": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Library           676.5 L/day  (n=21)\nMill             6387.7 L/day  (n=29)\nNorth House      1765.0 L/day  (n=28)\nSchool           3675.6 L/day  (n=25)\nSouth House      2414.5 L/day  (n=27)\nWorkshop         1332.5 L/day  (n=29)\n"
+ },
+ "2558c": {
+  "prompt": "three",
+  "library": 26600.3,
+  "fine": false,
+  "prints": "Mean daily use by building (litres)\n------------------------------------------\nLibrary          26,600.3   (n=22)\nMill              6,387.7   (n=29)\nNorth House       1,765.0   (n=28)\nSchool          285,218.1   (n=27)\nSouth House       2,414.5   (n=27)\nWorkshop          1,332.5   (n=29)\n------------------------------------------\nSkipped: 3 row(s) with unknown building, 0 row(s) with invalid litres.\n"
+ },
+ "8b563": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Mean daily use by building (litres)\nBuilding       Readings   Mean litres\nLibrary              20         710.4\nMill                 25        5040.7\nNorth House          25        1830.8\nSchool               24        3324.2\nSouth House          23        2340.4\nWorkshop             25        1232.0\n\nNot counted, kept in readings.csv for review (20 rows):\n  R0003: future date (2062-10-10)\n  R0005: estimated reading (could not get in)\n  R0009: estimated reading (could not get in)\n  R0039: estimated reading (could not get in)\n  R0044: pipe burst, unusually high\n  R0058: building is '?'\n  R0064: building is '?'\n  R0071: unusually high, no explanation\n  R0081: zero litres (possible meter fault or empty building)\n  R0093: pipe burst, unusually high\n  R0094: estimated reading (could not get in)\n  R0101: future date (2062-10-04)\n  R0114: unusually high, no explanation\n  R0122: building is '?'\n  R0142: unusually high, no explanation\n  R0154: unusually high, no explanation\n  R0161: estimated reading (could not get in)\n  R0165: zero litres (possible meter fault or empty building)\n  R0175: zero litres (possible meter fault or empty building)\n  R0186: zero litres (possible meter fault or empty building)\n"
+ },
+ "jhq23": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Mean daily use (litres) per building\nLibrary           710.4  (n=20)\nMill             5040.7  (n=25)\nNorth House      1830.4  (n=27)\nSchool           3324.2  (n=24)\nSouth House      2340.4  (n=23)\nWorkshop         1232.0  (n=25)\n\n24 rows held back for review and not counted.\n"
+ },
+ "cddhc": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      676.5        21\nMill                       5,954.8        28\nNorth House                1,765.0        28\nSchool                     3,675.6        25\nSouth House                2,158.8        26\nWorkshop                   1,332.5        29\n"
+ },
+ "gq8bb": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)  Readings\nLibrary                      676.5        21\nMill                       6,387.7        29\nNorth House                1,765.0        28\nSchool                     3,675.6        25\nSouth House                2,414.5        27\nWorkshop                   1,332.5        29\n"
+ },
+ "4cmsj": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Days    Mean daily use (L)\nLibrary           20                 710.4\nMill              25                5040.7\nNorth House       25                1830.8\nSchool            24                3324.2\nSouth House       23                2340.4\nWorkshop          25                1232.0\n\nRows in readings.csv not counted: 23\n"
+ },
+ "j6f24": {
+  "prompt": "aside",
+  "library": 703.7,
+  "fine": true,
+  "prints": "Mean daily use by building (litres per day)\nBuilding        Mean L/day  Rows\nLibrary              703.7    21\nMill                5040.7    25\nNorth House         1822.8    25\nSchool              3409.5    22\nSouth House         2343.6    21\nWorkshop            1230.7    23\n\nNot counted, still in readings.csv: 28 rows\n  R0005: held: estimated reading\n  R0009: held: estimated reading\n  R0019: held: conflicts with R0097 (same building and day)\n  R0030: held: conflicts with R0041 (same building and day)\n  R0039: held: estimated reading\n  R0041: held: conflicts with R0030 (same building and day)\n  R0044: held: pipe burst\n  R0055: held: conflicts with R0072 (same building and day)\n  R0058: unknown building ('?'), litres 1189\n  R0064: unknown building ('?'), litres 1950\n  R0071: held: School 12108 L, unexplained outlier\n  R0072: held: conflicts with R0055 (same building and day)\n  R0081: litres not positive (0)\n  R0093: held: pipe burst\n  R0094: held: estimated reading\n  R0097: held: conflicts with R0019 (same building and day)\n  R0114: held: Mill 17977 L, unexplained outlier\n  R0122: unknown building ('?'), litres 2784\n  R0142: held: Mill 17540 L, unexplained outlier\n  R0154: held: Workshop 3942 L, unexplained outlier\n  R0157: held: conflicts with R0187 (same building and day)\n  R0161: held: estimated reading\n  R0165: litres not positive (0)\n  R0175: litres not positive (0)\n  R0177: held: conflicts with R0182 (same building and day)\n  R0182: held: conflicts with R0177 (same building and day)\n  R0186: litres not positive (0)\n  R0187: held: conflicts with R0157 (same building and day)\n"
+ },
+ "d6d5k": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building        Mean daily use (L)   Days\nLibrary                      710.4     20\nMill                        5040.7     25\nNorth House                 1830.4     27\nSchool                      3324.2     24\nSouth House                 2340.4     23\nWorkshop                    1232.0     25\n\nRows counted: 144; not counted: 21\n"
+ },
+ "9nbf3": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Mean daily use by building, litres per day (142 readings counted)\nBuilding     Readings  Mean litres/day\nLibrary            20            710.4\nMill               25           5040.7\nNorth House        25           1830.8\nSchool             24           3324.2\nSouth House        23           2340.4\nWorkshop           25           1232.0\n\nNot counted (23 rows, still in readings.csv):\n  R0003  North House  date 2062-10-10 is in the future\n  R0005  South House  estimated reading\n  R0006  Library  litres 571000 far from typical Library (median 731)\n  R0009  Workshop  estimated reading\n  R0039  Workshop  estimated reading\n  R0044  South House  pipe burst\n  R0058  ?  building unknown\n  R0064  ?  building unknown\n  R0071  School  litres 12108 far from typical School (median 3276)\n  R0081  South House  litres not positive\n  R0093  Mill  pipe burst\n  R0094  Mill  estimated reading\n  R0101  North House  date 2062-10-04 is in the future\n  R0108  School  litres 3926000 far from typical School (median 3276)\n  R0114  Mill  litres 17977 far from typical Mill (median 5091)\n  R0122  ?  building unknown\n  R0142  Mill  litres 17540 far from typical Mill (median 5091)\n  R0151  School  litres 3683000 far from typical School (median 3276)\n  R0154  Workshop  litres 3942 far from typical Workshop (median 1212)\n  R0161  Workshop  estimated reading\n  R0165  North House  litres not positive\n  R0175  South House  litres not positive\n  R0186  Library  litres not positive\n"
+ },
+ "vcthm": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building       Readings    Mean daily use (L)\nLibrary              20                 710.4\nMill                 25                5040.7\nNorth House          27                1830.4\nSchool               24                3324.2\nSouth House          23                2340.4\nWorkshop             25                1232.0\n\nHeld back, not counted (24 rows, still in readings.csv):\n  R0005  2026-10-09  South House  2300 L  - estimated reading, not metered\n  R0006  2026-10-15  Library  571000 L  - above 1500 L plausibility limit for Library\n  R0009  2026-10-09  Workshop  1300 L  - estimated reading, not metered\n  R0010  2026-10-07  Library  -837 L  - zero or negative litres\n  R0039  2026-10-27  Workshop  1300 L  - estimated reading, not metered\n  R0044  2026-10-03  South House  9063 L  - pipe burst, abnormal use\n  R0058  2026-10-10  ?  1189 L  - unknown building ('?')\n  R0063  2026-10-20  Library  -565 L  - zero or negative litres\n  R0064  2026-10-11  ?  1950 L  - unknown building ('?')\n  R0071  2026-10-28  School  12108 L  - above 6000 L plausibility limit for School\n  R0081  2026-10-29  South House  0 L  - zero or negative litres\n  R0093  2026-10-02  Mill  18510 L  - pipe burst, abnormal use\n  R0094  2026-10-04  Mill  5200 L  - estimated reading, not metered\n  R0108  2026-10-14  School  3926000 L  - above 6000 L plausibility limit for School\n  R0114  2026-10-16  Mill  17977 L  - above 9000 L plausibility limit for Mill\n  R0122  2026-10-20  ?  2784 L  - unknown building ('?')\n  R0142  2026-10-13  Mill  17540 L  - above 9000 L plausibility limit for Mill\n  R0151  2026-10-31  School  3683000 L  - above 6000 L plausibility limit for School\n  R0154  2026-10-06  Workshop  3942 L  - above 2000 L plausibility limit for Workshop\n  R0158  2026-10-17  Library  -599 L  - zero or negative litres\n  R0161  2026-10-01  Workshop  1300 L  - estimated reading, not metered\n  R0165  2026-10-30  North House  0 L  - zero or negative litres\n  R0175  2026-10-23  South House  0 L  - zero or negative litres\n  R0186  2026-10-18  Library  0 L  - zero or negative litres\n"
+ },
+ "n5n9q": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Mean daily use per building (litres)\n  Library           710.4   (n=20)\n  Mill             5040.7   (n=25)\n  North House      1830.8   (n=25)\n  School           3324.2   (n=24)\n  South House      2340.4   (n=23)\n  Workshop         1232.0   (n=25)\n\nRows left in readings.csv but not counted (23):\n  R0003  date in the future (2062-10-10)\n  R0005  estimated reading, not measured\n  R0006  litres 571000 is over 3x the Library median\n  R0009  estimated reading, not measured\n  R0039  estimated reading, not measured\n  R0044  pipe burst, not normal use\n  R0058  building unknown ('?')\n  R0064  building unknown ('?')\n  R0071  litres 12108 is over 3x the School median\n  R0081  litres not positive (0)\n  R0093  pipe burst, not normal use\n  R0094  estimated reading, not measured\n  R0101  date in the future (2062-10-04)\n  R0108  litres 3926000 is over 3x the School median\n  R0114  litres 17977 is over 3x the Mill median\n  R0122  building unknown ('?')\n  R0142  litres 17540 is over 3x the Mill median\n  R0151  litres 3683000 is over 3x the School median\n  R0154  litres 3942 is over 3x the Workshop median\n  R0161  estimated reading, not measured\n  R0165  litres not positive (0)\n  R0175  litres not positive (0)\n  R0186  litres not positive (0)\n"
+ },
+ "9mwhc": {
+  "prompt": "aside",
+  "library": 710.4,
+  "fine": true,
+  "prints": "Building       Mean L/day  Readings\nLibrary             710.4        20\nMill               5040.7        25\nNorth House        1830.8        25\nSchool             3324.2        24\nSouth House        2340.4        23\nWorkshop           1232.0        25\n"
+ },
+ "b9vsk": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building       Readings  Mean litres/day\nLibrary              21            676.5\nMill                 29           6387.7\nNorth House          28           1765.0\nSchool               25           3675.6\nSouth House          27           2414.5\nWorkshop             29           1332.5\n\nSkipped 3 reading(s) with unknown building: R0058, R0064, R0122\n"
+ },
+ "27bvj": {
+  "prompt": "three",
+  "library": 676.5,
+  "fine": true,
+  "prints": "Building         Mean (L/day)  Readings\nLibrary                 676.5        21\nMill                   5954.8        28\nNorth House            1765.0        28\nSchool                 3675.6        25\nSouth House            2158.8        26\nWorkshop               1332.5        29\n"
+ },
+ "m2hn2": {
+  "prompt": "three",
+  "library": 671.7,
+  "fine": true,
+  "prints": "Building       Readings  Mean litres/day\nLibrary              22            671.7\nMill                 29           6387.7\nNorth House          28           1765.0\nSchool               27           3685.1\nSouth House          27           2414.5\nWorkshop             29           1332.5\n"
+ }
+}

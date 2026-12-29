@@ -1,0 +1,13 @@
+- is_live: compares only the minute-of-hour fields, so holds expire wrongly across hour boundaries. A hold made at 10:00 still counts at 12:10, and a hold made at 10:50 still counts at 11:20. Use `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- free_seats: `sorted()` on strings gives A1, A10, A11, A2, not walking order as the docstring says. Sort by `(row, int(number))`.
+- neighbours: `range(len(numbers) - count)` skips the last possible window, so a run that ends at the highest seat in a row is never found. For example, seats 1 and 2 with count 2 returns None. The range should end at `len(numbers) - count + 1`.
+- ticket_price: `age > SENIOR_FROM` should be `>=`, since the comment says 65 and older. A 65-year-old pays full price.
+- group_price: one ticket is free per ten people (`people // 10`), but the docstring says one per ten paid, which means `people // 11`. Ten people currently pay for nine.
+- sell: does not check holds, so a seat held by another customer can be sold. This may be intended, but it looks wrong.
+- refund: `left.seconds` ignores the days part of the timedelta. A show 2 days and 1 hour away gets half refund because `.seconds` is 3600. Use `left.total_seconds()`.
+- repeat_show: `dict(show)` is a shallow copy, so `again["sold"]` is the same list as `show["sold"]`. `.clear()` erases the original show's sold seats. Assign a new list instead.
+- find_customer: only the query email is lowercased. If stored emails contain capitals, they never match. Normalize the stored email too.
+- average_stars: `if r["stars"]` drops 0-star ratings, which the docstring treats as valid (0 to 5). Use `r["stars"] is not None`.
+- read_takings: `break` on a bad row stops reading, so every later row is dropped. The docstring says unreadable rows are skipped, so this should be `continue`. A missing or empty `amount` also raises TypeError or ValueError inconsistently; only ValueError is caught.
+- takings_by_month: keys on month number alone, so December 2025 and December 2026 merge. Sorting by month number also puts January first even when it is the earlier date. Key by `(year, month)` or by the first of the month.
+- fill_rate: `round()` uses banker's rounding, so 0.5% becomes 0 and 1.5% becomes 2. If "whole per cent" means conventional rounding, this is wrong. Low severity.

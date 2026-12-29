@@ -1,0 +1,12 @@
+- `is_live`: compares only `.minute` values, so it ignores the hour. A hold made at 10:55 still counts at 11:05 (5 - 55 < 15), and a hold made at 10:50 stays live at 11:10. It should compare full datetimes: `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `neighbours`: the loop bound `range(len(numbers) - count)` is one short. A row with free seats [1, 2] and `count=2` returns None, and a single free seat with `count=1` is never found. It should be `range(len(numbers) - count + 1)`.
+- `ticket_price`: `age > SENIOR_FROM` should be `>=`, because the docstring says 65 and older get half price. A 65-year-old currently pays full price.
+- `group_price`: the free-ticket formula is wrong. It uses `people // 10`, so 10 people pay for 9 and 20 people pay for 18. The docstring says eleven people pay for ten, so it should be `people // 11`.
+- `refund`: `left.seconds` ignores the days part of the timedelta. A show 3 days away gives `.seconds == 0`, so the customer gets half back instead of the full refund. Use `left >= timedelta(hours=REFUND_HOURS)` or `left.total_seconds()`.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. It should set `again["sold"] = []`.
+- `find_customer`: the lookup lowercases the query but not the stored `c["email"]`. A customer saved as "Ann@Example.com" can never be found, although the docstring says case makes no difference.
+- `average_stars`: `if r["stars"]` drops every 0-star rating, and the docstring says the range is 0 to 5. It should test `r["stars"] is not None`.
+- `read_takings`: the `except ValueError: break` stops at the first bad row, but the docstring says unreadable rows are skipped. It should be `continue`.
+- `takings_by_month`: the key is only `s["at"].month`, so January 2026 and January 2027 are merged into one total. Sorting by month number also puts December before January within a season that spans the year end. The key should be `(year, month)` or the date's year-month.
+- `top_shows`: `sorted(...)` is ascending, so it returns the least-sold shows instead of the best-sold. It needs `reverse=True`.
+- `sell`: this may be intended, but the function never checks `holds`, so it can sell a seat that another customer currently holds. It is worth confirming whether the caller is supposed to check holds first.

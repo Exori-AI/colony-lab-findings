@@ -1,0 +1,13 @@
+- `is_live`: compares only the `.minute` fields, so it ignores hours and dates. A hold made at 10:50 is still live at 11:05, and a hold can stay live indefinitely if the clock crosses an hour. It should compare the full datetimes, e.g. `now - hold["made"] < timedelta(minutes=HOLD_MINUTES)`.
+- `refund`: `left.seconds` is only the seconds component of the timedelta and drops whole days. A show 3 days away gives `left.seconds == 0`, so the customer gets half price instead of full. Use `left.total_seconds()`.
+- `ticket_price`: `age > SENIOR_FROM` should be `>=`. The docstring says 65 and older pay half, so a 65-year-old currently pays full price.
+- `group_price`: `people // 10` is wrong. The docstring says eleven people pay for ten, which means `people // 11` free tickets. With the current code, 10 people get one free ticket.
+- `repeat_show`: `dict(show)` is a shallow copy, so `again["sold"].clear()` also empties the original show's `sold` list. The source show loses its sales.
+- `neighbours`: `range(len(numbers) - count)` should be `range(len(numbers) - count + 1)`. The last possible run is skipped, so a row with exactly `count` free consecutive seats (e.g. seats 1 to 3 with count 3) returns None.
+- `average_stars`: `if r["stars"]` drops a rating of 0 as well as None. The docstring says only None should be excluded.
+- `read_takings`: `break` on a bad row stops reading the whole file. The docstring says unreadable rows are skipped, so this should be `continue`. Also, a row with a missing `amount` value gives `int(None)`, a TypeError that is not caught.
+- `takings_by_month`: the key is only `s["at"].month`, so the same month in different years is merged. Sorting by month number is also not "oldest first" across years. The key should be `(year, month)` or the date.
+- `top_shows`: `sorted(...)` is ascending, so it returns the least-sold shows. It should use `reverse=True`.
+- `sell`: it checks only `show["sold"]`, not the holds, so a seat that another customer is currently holding can be sold. This may be intended if the caller checks first, but it is not enforced here.
+- `find_customer`: the input email is lowercased, but stored emails are compared as-is. If any stored email has capitals, that customer is never found. Either normalize the stored emails too or lowercase them when they are saved.
+- `split_bill`: `people=0` raises ZeroDivisionError. Probably fine, but it is not guarded.

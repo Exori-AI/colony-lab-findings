@@ -1,0 +1,1 @@
+Four pilots without a number, before the plan. Planted bugs named: pa1x 11 (not `top_shows`), pb7k 12, pc4m 11 and pd9t 11 (not `free_seats`). All four raised `sell`; pa1x and pb7k also `fill_rate`, pd9t `split_bill`.

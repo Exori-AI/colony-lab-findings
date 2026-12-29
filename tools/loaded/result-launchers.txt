@@ -1,0 +1,14 @@
+2.1.358 (Claude Code)
+right python3 /no/such/hook.py   exits 2    command did not run
+right sh /no/such/hook.sh        exits 2    command did not run
+right perl /no/such/hook.pl      exits 2    command did not run
+right bash /no/such/hook.sh      exits 127  command ran
+right node /no/such/hook.js      exits 1    command ran
+right /no/such/hook.sh           exits 127  command ran
+2.1.283 (Claude Code)
+right python3 /no/such/hook.py   exits 2    command did not run
+right sh /no/such/hook.sh        exits 2    command did not run
+right perl /no/such/hook.pl      exits 2    command did not run
+right bash /no/such/hook.sh      exits 127  command ran
+right node /no/such/hook.js      exits 1    command ran
+right /no/such/hook.sh           exits 127  command ran

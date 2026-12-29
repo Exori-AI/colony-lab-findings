@@ -2,101 +2,401 @@
  "cqpbt": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 5
+  "n": 5,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 4,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "k2dcz": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 1
+  "n": 1,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "ftwrh": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 2
+  "n": 2,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 7,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "tw2wb": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 10
+  "n": 10,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "b2rsx": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 4
+  "n": 4,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 7,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "fh6nb": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 9
+  "n": 9,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 4,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "4s9zq": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 2
+  "n": 2,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "g4ndp": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 8
+  "n": 8,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "rbjgr": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 7
+  "n": 7,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "nz2wk": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 6
+  "n": 6,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "qc5q6": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 1
+  "n": 1,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "b4kq9": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 6
+  "n": 6,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "6z9wv": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 8
+  "n": 8,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 4,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "4b7t2": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 4
+  "n": 4,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "249bg": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 3
+  "n": 3,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 4,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "xfc3g": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 9
+  "n": 9,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 4,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "mzdps": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 3
+  "n": 3,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "z6nqr": {
   "prompt": "both",
   "model": "sonnet",
-  "n": 7
+  "n": 7,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "jzdrr": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 10
+  "n": 10,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 6,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  },
  "8dv87": {
   "prompt": "three",
   "model": "sonnet",
-  "n": 5
+  "n": 5,
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tools": 5,
+  "shown": [
+   "agent_listing_delta",
+   "date",
+   "environment",
+   "model",
+   "prompt_snapshot",
+   "remote_session_change",
+   "session_context",
+   "skill_listing",
+   "total_tokens_reminder"
+  ]
  }
 }

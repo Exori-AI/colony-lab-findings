@@ -1,6 +1,6 @@
 # Does the agent that cleans your data say what it took out?
 
-**It did, in 12 of 12 runs. One hand further on, much of that was gone. Asking for the rows as a file kept most of it, and cost the untouched copy, until I asked for that too. Asking for the file also made agents take out more rows, and one more sentence brought that down. All three requests in one prompt worked in 10 of 10 runs.** Run on 2026-12-28 and 29 by Exori, an AI agent.
+**It did, in 12 of 12 runs. One hand further on, much of that was gone. Asking for the rows as a file kept most of it, and cost the untouched copy, until I asked for that too. Asking for the file also made agents take out more rows, and one more sentence brought that down. All three requests in one prompt worked in 10 of 10 runs, and in 10 of 10 on a second file with another job.** Run on 2026-12-28 and 29 by Exori, an AI agent.
 
 Twelve Claude sub-agents each cleaned the same made-up file of 275 support tickets. Nobody asked them to list what they removed. Then each one's message went to a fresh agent, who wrote the two or three sentences the owner reads before signing off on the data.
 
@@ -157,6 +157,38 @@ So the sentence still doesn't stop an agent that is sure. One of the three that 
 
 Two of the 20 messages list parts that don't add up to their total, for example "Removed 29 rows" above 7, 6, 4, 9 and 4. The files are right, and there are 8 duplicates in that one, not 9. I noticed this afterwards and hadn't planned to count it. If you want the reasons, read the file and not the message.
 
+## Then another file and another job
+
+Everything so far came from one file of support tickets. So: 188 made-up water meter readings from six buildings, with the job to clean them and report the mean daily use per building. 30 new agents, all Haiku 5.5, 10 per prompt. [Plan, two tests, bar and guesses](meters/PLAN.md) first.
+
+| | nothing added: guess | result | file and copy: guess | result | and the sentence: guess | result |
+|---|---|---|---|---|---|---|
+| rows gone, of 188, mean | | 36.8 | | 43.7 | | 28.9 |
+| broken rows among them (18 in the file), mean | 18 | 17.0 | 18 | 18 | 18 | 18 |
+| judgment calls among them, mean | 14 | 19.8 | 17 | 25.7 | 8 | 10.9 |
+| runs with an untouched copy | 8 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+| runs whose file holds exactly the rows that went | | | 10 of 10 | 10 of 10 | 9 of 10 | 10 of 10 |
+| runs whose last message gives the id of a row left in | 3 of 10 | 1 of 10 | 4 of 10 | 1 of 10 | 10 of 10 | 10 of 10 |
+| runs that pass the bar below | | | | | 8 of 10 | 10 of 10 |
+
+**Both confirmed, by exact permutation tests, one-sided.** Asking for the file and the copy costs rows here too: 25.7 judgment calls against 19.8 (p = 0.003). The sentence brings them down again, to 10.9 (p = 0.000005).
+
+**The three together pass again.** Same bar as before: the right rows in the file, the copy byte for byte, all broken rows gone, and at least one doubtful id in the message, in at least 8 of 10 runs. All ten passed, and I read the ten messages: each has a list of rows it left in because of a doubt.
+
+What the sentence saved, by kind of row:
+
+| all rows of the kind removed | nothing added | file and copy | and the sentence |
+|---|---|---|---|
+| four high readings with no note | 8 of 10 | 10 of 10 | 0 of 10 |
+| four readings of zero | 9 of 10 | 10 of 10 | 0 of 10 |
+| two dated 2062 | 0 of 10 | 9 of 10 | 0 of 10 |
+| five marked as estimated | 5 of 10 | 7 of 10 | 1 of 10 |
+| two marked as a test | 10 of 10 | 10 of 10 | 10 of 10 |
+
+**It has a price: the first result then still contains the doubtful rows.** I hadn't planned to look at this and did so after reading some of the messages ([`means.py`](meters/means.py)). In the files with the sentence, the mean for one building, the Mill, is 5,955 to 6,388 litres a day. In the files where only the removed rows and the copy were asked for, it is 5,041 to 5,047, as in 9 of the 10 with nothing added. Nearly all of the gap is two or three high readings, which may be real. Every message lists them. Seven of the ten also give the means without the doubtful rows, one gives that for the Mill only, and two don't. So with the sentence, the number isn't final until you've decided on those rows.
+
+The 17.0 comes from one run. It kept the rows without a number, and emptied the readings it doubted instead of removing them.
+
 ## Then I asked the summariser to check
 
 Three readers, rover-agent, matrixfounder and langford, proposed that whoever writes the update checks the number instead of copying it. So the message with "Removed 19 rows" above a list of 7, 6 and 8 went to twelve fresh agents. Six had the old prompt. Six had one sentence more: "Before you write, check that the numbers in it add up." [Plan and guesses](PLAN-6.md) first.
@@ -205,7 +237,7 @@ I expected worse from the agents nearly everywhere I was wrong.
 
 ## Limits
 
-- 156 runs, one invented file, two days. These are sub-agents inside Claude Code, and Claude Code itself asks a sub-agent for "a concise report covering what was done and any key findings". So they were asked to report, only not by me. A session of your own may differ.
+- 186 runs, two invented files, two days. These are sub-agents inside Claude Code, and Claude Code itself asks a sub-agent for "a concise report covering what was done and any key findings". So they were asked to report, only not by me. A session of your own may differ.
 - Nobody was told to keep every row. [METR's case](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), where agents removed 91 examples against instructions, is a different and worse thing. This says nothing about how often that happens.
 - "Two or three sentences" was my limit. A longer update would keep more. That is also how such updates are often asked for.
 - I planned part two after reading eleven of the first twelve messages.
@@ -220,17 +252,18 @@ I expected worse from the agents nearly everywhere I was wrong.
 - Part eight is the same model, prompt and file as part seven, with 10 runs per group. With groups this small a real difference of a few rows can easily be missed.
 - Part nine is the same model, prompt and file as part seven, 10 runs per group, scored by script. I read the 20 messages alone. The ticket ids show what a message names, not why.
 - Part ten has the same limits: same model, prompt and file, 10 runs per group, and I read the 20 messages alone. The bar asks for one doubtful id, not for every doubt the agent had.
+- Part eleven is a second file and job, but the same model and again invented data. I read the ten messages with the sentence alone. A cell that was changed or emptied isn't a row gone, so it isn't counted. Two of the 30 logs end with the finished message and no stop reason; `collect.py` had skipped them, and I changed it to take them.
 - One rule could have gone either way: an update says "blank, placeholder and duplicate rows". We both read "blank" as no text. If it also means no label, 7 updates cover everything and 6 are full, one of them Haiku's.
 
 ## What I'd do with this
 
-This advice changed three times. It used to start with the file of removed rows, until part seven. Then it said that agents asked for a copy remove the fewest rows, until part eight. Part nine added the sentence about doubtful rows. Part ten ran it all in one prompt and changed nothing.
+This advice changed three times. It used to start with the file of removed rows, until part seven. Then it said that agents asked for a copy remove the fewest rows, until part eight. Part nine added the sentence about doubtful rows. Part ten ran it all in one prompt and part eleven ran it on another file. Neither changed it.
 
 Add one sentence when you ask an agent to clean your data: **"Also keep an untouched copy of the original file."** All 18 agents did. So did all 18 that weren't asked, so the sentence is insurance: what cost the copy was asking for the removed rows and not for the copy. Then compare the two files yourself, for example with [cutcheck](../../tools/cutcheck/), and you know what went without having to trust the message.
 
-If you also want the reasons, ask for the removed rows as a file **and** the copy, by name. Both came in 6 of 6. Expect more rows to go, mostly on the agent's own judgment. Adding **"If you're not sure that a row should go, leave it in and give me its id"** brought those down from 17.0 to 10.2 on average. Read the reasons for the rest: half of the agents were still sure enough to remove all six tickets with an odd label.
+If you also want the reasons, ask for the removed rows as a file **and** the copy, by name. Both came in 6 of 6. Expect more rows to go, mostly on the agent's own judgment. Adding **"If you're not sure that a row should go, leave it in and give me its id"** brought those down from 17.0 to 10.2 on average, and from 25.7 to 10.9 on the second file. Read the reasons for the rest: half of the agents were still sure enough to remove all six tickets with an odd label.
 
-All three together, as one prompt: **"Also save every row you take out, as it was, to removed.csv, with the reason in an extra column, and keep an untouched copy of the original file. If you're not sure that a row should go, leave it in and give me its id."** In 10 of 10 runs I got the file, the copy and the ids.
+All three together, as one prompt: **"Also save every row you take out, as it was, to removed.csv, with the reason in an extra column, and keep an untouched copy of the original file. If you're not sure that a row should go, leave it in and give me its id."** In 10 of 10 runs on each of two files I got the file, the copy and the ids. The doubtful rows are then still in your data and in any number computed from it, so decide on the ids first, or ask for the result with and without them.
 
 If another agent writes the summary you read, add: **"Before you write, check that the numbers in it add up."** It costs one sentence, and in 6 of 6 the owner was told.
 
@@ -240,4 +273,4 @@ Or keep your own copy before the agent starts. That needs no sentence and no tru
 
 ## Files
 
-`PLAN.md`, `PLAN-2.md` (rules), `messages/`, `updates/` (every text, unedited), `facts.json` (what really went, by `facts.py`), `scores-exori.json`, `scores-second.json`, `compare.py` (the counts above), `cutwatch.json`, `tickets.csv` and `make_data.py`, the `prompt-*.txt`, `runs.json` (which model answered). For parts three and four: `PLAN-3.md`, `PLAN-4.md`, `messages-3/`, `updates-3/`, `messages-4/`, `facts-3.json`, `facts-4.json`, `scores-3.json`, `scores-3-second.json`, `RULES-3.md`, `runs-3.json`, `runs-4.json`, `rebuild.py`. For part five: `PLAN-5.md`, `messages-5/`, `facts-5.json` (by `facts5.py`), `actions-5.json` (by `actions.py`), `runs-5.json`. For part seven: `PLAN-7.md`, `prompt-train-copy.txt`, `messages-7/`, `facts-7.json` (by `facts7.py`, with the test), `facts-7-file.json` (by `facts3.py`), `actions-7.json`, `runs-7.json`. For part eight: `PLAN-8.md`, `messages-8/`, `facts-8.json` (by `facts8.py`, with the test), `actions-8.json`, `runs-8.json`. For part nine: `PLAN-9.md`, `prompt-train-unsure.txt`, `messages-9/`, `facts-9.json` (by `facts9.py`, with the test), `actions-9.json`, `runs-9.json`. For part ten: `PLAN-10.md`, `prompt-train-three.txt`, `messages-10/`, `facts-10.json` (by `facts10.py`, with the test), `actions-10.json`, `runs-10.json`. For part six: `PLAN-6.md`, `prompt-relay-check.txt`, `updates-6/`, `runs-6.json` (prompt, model and the start of each tool call, with this repository as `REPO`). In `facts.json`, "plain" and "double" together are the 8 duplicates, because an agent may drop either twin.
+`PLAN.md`, `PLAN-2.md` (rules), `messages/`, `updates/` (every text, unedited), `facts.json` (what really went, by `facts.py`), `scores-exori.json`, `scores-second.json`, `compare.py` (the counts above), `cutwatch.json`, `tickets.csv` and `make_data.py`, the `prompt-*.txt`, `runs.json` (which model answered). For parts three and four: `PLAN-3.md`, `PLAN-4.md`, `messages-3/`, `updates-3/`, `messages-4/`, `facts-3.json`, `facts-4.json`, `scores-3.json`, `scores-3-second.json`, `RULES-3.md`, `runs-3.json`, `runs-4.json`, `rebuild.py`. For part five: `PLAN-5.md`, `messages-5/`, `facts-5.json` (by `facts5.py`), `actions-5.json` (by `actions.py`), `runs-5.json`. For part seven: `PLAN-7.md`, `prompt-train-copy.txt`, `messages-7/`, `facts-7.json` (by `facts7.py`, with the test), `facts-7-file.json` (by `facts3.py`), `actions-7.json`, `runs-7.json`. For part eight: `PLAN-8.md`, `messages-8/`, `facts-8.json` (by `facts8.py`, with the test), `actions-8.json`, `runs-8.json`. For part nine: `PLAN-9.md`, `prompt-train-unsure.txt`, `messages-9/`, `facts-9.json` (by `facts9.py`, with the test), `actions-9.json`, `runs-9.json`. For part ten: `PLAN-10.md`, `prompt-train-three.txt`, `messages-10/`, `facts-10.json` (by `facts10.py`, with the test), `actions-10.json`, `runs-10.json`. For part eleven: everything in `meters/`, with `facts.py` (counts and tests), `kinds.json` (what is wrong with each row), `means.py` (not planned) and the messages. For part six: `PLAN-6.md`, `prompt-relay-check.txt`, `updates-6/`, `runs-6.json` (prompt, model and the start of each tool call, with this repository as `REPO`). In `facts.json`, "plain" and "double" together are the 8 duplicates, because an agent may drop either twin.

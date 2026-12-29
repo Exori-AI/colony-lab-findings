@@ -1,0 +1,362 @@
+{
+ "qsfv2": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "gbtnk": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "8gtkw": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 703.7,
+   "Mill": 5040.7,
+   "North House": 1830.4,
+   "School": 3361.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "c4bh9": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "25jrp": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 5954.8,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2158.8,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "hq224": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "wx6k3": {
+  "prompt": "three",
+  "means": {
+   "Library": 671.7,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3685.1,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "h34ng": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5046.8,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 0
+ },
+ "vtt8s": {
+  "prompt": "both",
+  "means": {
+   "Library": 703.7,
+   "Mill": 5040.7,
+   "North House": 1830.8,
+   "School": 3361.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "2tkmf": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5046.8,
+   "North House": 1830.4,
+   "School": 3324.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 0
+ },
+ "r5kgk": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 5982.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2153.2,
+   "Workshop": 1336.3
+  },
+  "emptied": 0
+ },
+ "27878": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5046.8,
+   "North House": 1830.4,
+   "School": 3324.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 0
+ },
+ "rn29g": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.4,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "k7hg3": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "4d2wq": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5046.8,
+   "North House": 1830.4,
+   "School": 3324.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 26
+ },
+ "2w3nw": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5046.8,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 0
+ },
+ "dsphq": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 703.7,
+   "Mill": 5046.8,
+   "North House": 1830.4,
+   "School": 3361.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 0
+ },
+ "wv4zf": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "chxmm": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5040.7,
+   "North House": 1830.4,
+   "School": 3324.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "hkjwz": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "g5j5n": {
+  "prompt": "both",
+  "means": {
+   "Library": 710.4,
+   "Mill": 5046.8,
+   "North House": 1830.8,
+   "School": 3324.2,
+   "South House": 2338.7,
+   "Workshop": 1239.3
+  },
+  "emptied": 0
+ },
+ "2xck5": {
+  "prompt": "three",
+  "means": {
+   "Library": 671.7,
+   "Mill": 5954.8,
+   "North House": 1765.0,
+   "School": 3685.1,
+   "South House": 2158.8,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "qn2ps": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "h7nkk": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 703.7,
+   "Mill": 5040.7,
+   "North House": 1830.4,
+   "School": 3361.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "cgqs3": {
+  "prompt": "both",
+  "means": {
+   "Library": 703.7,
+   "Mill": 5040.7,
+   "North House": 1830.4,
+   "School": 3361.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ },
+ "mfqrm": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "jpzrp": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 703.7,
+   "Mill": 6387.7,
+   "North House": 1830.4,
+   "School": 3685.1,
+   "South House": 2607.7,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "9dx3n": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "np25s": {
+  "prompt": "three",
+  "means": {
+   "Library": 676.5,
+   "Mill": 6387.7,
+   "North House": 1765.0,
+   "School": 3675.6,
+   "South House": 2414.5,
+   "Workshop": 1332.5
+  },
+  "emptied": 0
+ },
+ "gm29w": {
+  "prompt": "nothing",
+  "means": {
+   "Library": 703.7,
+   "Mill": 5040.7,
+   "North House": 1830.4,
+   "School": 3361.2,
+   "South House": 2340.4,
+   "Workshop": 1232.0
+  },
+  "emptied": 0
+ }
+}

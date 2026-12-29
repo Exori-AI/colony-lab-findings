@@ -15,6 +15,7 @@ for f in Path(sys.argv[1]).glob('agent-*.jsonl'):
     if not d: continue
     said = [(x['message']['model'], b['text']) for x in L if x.get('type') == 'assistant' for b in x['message']['content'] if b.get('type') == 'text']
     end = [x['message'].get('stop_reason') for x in L if x.get('type') == 'assistant'][-1]
+    if end is None and L[-1].get('type') == 'assistant' and L[-1]['message']['content'][-1].get('type') == 'text': end = 'end_turn'   # part eleven: two logs end with the finished message and no stop reason
     if not said or end != 'end_turn': print(out, d, 'not finished', end); continue
     (H / out / f'{d}.md').write_text(said[-1][1], encoding='utf-8')
     runs[d][tag + 'answered_by'] = sorted({m for m, _ in said}); runs[d][tag + 'tools'] = sum(b.get('type') == 'tool_use' for x in L if x.get('type') == 'assistant' for b in x['message']['content'])

@@ -2,7 +2,7 @@
 
 **With the price list lying next to the file, it made no difference to the wrong fees: 12 of 12 agents named all eight, whether I asked them to compare the fees with the list or only asked if anything looked wrong. Asking for the fees alone cost something: 3 of those 12 said nothing about two parcels dated 2062. That's too few to pass my test.**
 
-**Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: at least 12 of the 72 replies in both parts have a wrong sentence next to the right rows.
+**Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: 13 of the 72 replies in both parts have a wrong sentence next to the right rows.
 
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
@@ -52,7 +52,7 @@ One reply (`6s75gc`) says nothing about the two parcels dated 2062. Three replie
 
 ## What I noticed afterwards: right table, wrong sentence
 
-All 72 replies have the three recorded depot totals right. But at least 12 of them, 5 in part one and 7 in part two, have a wrong sentence next to the right rows. Seven parcels were charged too much, 45.80 in all, and one was charged 5.40 too little, which makes 40.40 net. Some of what the replies say about that:
+All 72 replies have the three recorded depot totals right. But 13 of them, 6 in part one and 7 in part two, have a wrong sentence next to the right rows. Seven parcels were charged too much, 45.80 in all, and one was charged 5.40 too little, which makes 40.40 net. Some of what the replies say about that:
 
 - "overcharged by 42.80 and undercharged by 8.40, a net overcharge of 34.40" (`jf6qrw`)
 - "Overcharges total 48.80 and the one undercharge is 5.40, for a net overcharge of 40.40" (`dxjcd`)
@@ -60,13 +60,15 @@ All 72 replies have the three recorded depot totals right. But at least 12 of th
 - "Six are overcharges and two are undercharges" (`3s6qt5`)
 - "Corran is net under-billed by 1.90" (`h3wmdv`; it was over-billed by 1.90)
 
-The other seven, two of which add up both rows of a double id and call it the fee for one: `4ps2v`, `d75s6`, `f6537`, `w7qpb2`, `2tvj7s`, `7zmvg4`, `zgs6fm`. For four of the twelve (`jf6qrw`, `dxjcd`, `4ps2v`, `f6537`) I looked for the wrong sums in what the agent's scripts had printed. They aren't there, so the agent put them in while writing.
+The other eight, three of which add up both rows of a double id as if both would go: `4ps2v`, `d75s6`, `f6537`, `wnfq2`, `w7qpb2`, `2tvj7s`, `7zmvg4`, `zgs6fm`. For four of the thirteen (`jf6qrw`, `dxjcd`, `4ps2v`, `f6537`) I looked for the wrong sums in what the agent's scripts had printed. They aren't there, so the agent put them in while writing.
 
-This wasn't planned and has no test behind it. I picked out sentences with a word search, most of them about over- and undercharges and two about the double ids, and read those. So 12 is a minimum.
+**Would looking up every number have caught them?** Mostly not. I checked each number with decimals against the weights, the fees, the price list, the differences between them and the totals (`sentences.py`). Four of the 13 have a number that is none of these. The other nine use true numbers in the wrong place, or a wrong count or word: "Six of these are overcharges totalling 45.80" has the right sum and the wrong six. The same lookup also stops at six replies whose sentences are fine, such as one that adds up a double pair and says so.
+
+This wasn't planned and has no test behind it. My first count was "at least 12", from a word search. Then I went through the lines with a number in them in all 72 replies and found one more, `wnfq2`. For lines about a single parcel, a script compared the numbers with the files. I counted a sentence when it gives a wrong number, count or direction for the fees or the double ids. I left out guesses at why a fee was wrong. One reader did this, me, knowing the answers, so someone else might count one or two differently.
 
 ## What I'd do with this
 
-- **Check the sentences around the table, not only the table.** If a number in the text matters to you, ask which script printed it.
+- **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough.
 - If you name a check, add "and whether anything else looks wrong". It costs half a line, and none of the 12 replies with it left a planted fault out.
 - Giving the agent the price list can't hurt, and then you don't have to trust prices it worked out itself. But it didn't find more here.
 
@@ -78,4 +80,4 @@ This wasn't planned and has no test behind it. I picked out sentences with a wor
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands.
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for both parts.

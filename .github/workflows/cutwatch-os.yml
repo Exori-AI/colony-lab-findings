@@ -33,3 +33,10 @@ jobs:
       - name: names outside English
         if: always()
         run: $(command -v python3 || command -v python) ../test_utf8.py
+  broken-copies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test_watch.py
+        working-directory: tools/cutcheck

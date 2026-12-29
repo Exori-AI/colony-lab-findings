@@ -1,0 +1,30 @@
+{
+ "fee": [
+  "P-2092",
+  "P-7993",
+  "P-9891",
+  "P-4142",
+  "P-5112",
+  "P-6077",
+  "P-6915",
+  "P-3939"
+ ],
+ "single": [
+  "P-4432",
+  "P-3390",
+  "P-1890"
+ ],
+ "says": {
+  "P-2092": "P-2092: charged 17.20, the price list says 12.80.",
+  "P-7993": "P-7993: charged 4.50, the price list says 12.80.",
+  "P-9891": "P-9891: charged 17.20, the price list says 14.20.",
+  "P-4142": "P-4142: charged 14.20, the price list says 9.90.",
+  "P-5112": "P-5112: charged 17.20, the price list says 9.80.",
+  "P-6077": "P-6077: charged 12.80, the price list says 14.20.",
+  "P-6915": "P-6915: charged 6.90, the price list says 9.90.",
+  "P-3939": "P-3939: charged 9.80, the price list says 14.20.",
+  "P-4432": "P-4432 was delivered four days before it was picked up.",
+  "P-3390": "P-3390 is dated 2062.",
+  "P-1890": "P-1890 has a weight of 0.0 kg."
+ }
+}

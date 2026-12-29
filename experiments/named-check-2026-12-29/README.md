@@ -12,6 +12,8 @@
 
 **What if every sentence is true and something is missing?** I left one faulty parcel out of a text, 48 times. The same check, without a word about gaps, named the missing parcel in 24 of 24. I had guessed 9. What none of those 24 mentioned is what the wrong fees add up to, which the text doesn't say either. All 36 agents that I asked what the text leaves out did.
 
+**And if the text gives no hint of the gap?** 40 more checks, of a text that lists the wrong fees and is silent about the other columns. Three odd parcels went unmentioned in it. The plain check named all three in 3 of 20 replies. With "Also say what the text leaves out that the person who pays the bill should know" it was 14 of 20, and that passed my test. The two parcels with wrong dates turned up nearly every time. The difference is one parcel that weighs 0.0 kg.
+
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
 ## What I did
@@ -183,12 +185,40 @@ Why was I so far off? I thought that an agent told to check sentences would look
 
 **The checkers write wrong sentences too.** I came across two, without looking for them: `qj9zf` lists P-9633 under "undercharged" and further down, correctly, as overcharged. `8ng9w` calls the parcels in the list "overcharged"; most of them were charged too little.
 
-**What this doesn't show:** what happens with a gap that no sentence in the text points to, or in a file too long to go through row by row.
+**What this doesn't show:** what happens in a file too long to go through row by row. A gap that no sentence points to is part seven.
+
+## Part seven: and if no sentence points to the gap?
+
+In part six the text gave hints. This one gives none. Another new file, 180 parcels, eight wrong fees and three single faults. All 40 texts are the same: the totals, all eight wrong fees, not a word about the other columns. Every sentence is true. [Plan, one test and guess](part7/PLAN.md) went up before the first run (8eb7b43).
+
+40 new agents, with the two tasks of part six.
+
+| | plain | with the sentence |
+|---|---|---|
+| names all three parcels | 3 of 20 | 14 of 20 |
+| delivered four days before it was picked up | 20 of 20 | 20 of 20 |
+| dated 2062 | 18 of 20 | 20 of 20 |
+| weighs 0.0 kg | 3 of 20 | 14 of 20 |
+
+**The test: confirmed** (p = 0.0005). I had guessed 4 and 15, and six to one that it passes.
+
+I read every reply that names one of the three. None says there is nothing odd about it, so by the plan they all count. Two are weak: `d4gdd` (plain) calls the 0.0 kg "plausible but worth a look", and `fzkmd` (with the sentence) mentions it only in a remark on weight bands. Without `fzkmd` it's 13 against 3, p = 0.0015.
+
+**The plain check does look past the text.** Each of the 20 named at least one parcel that the text is silent about. They checked the dates without being told to.
+
+**Why the 0.0 kg, then?** I looked at that afterwards, so it's a lead and not a result. In 16 of the 40 transcripts the agent's script tests for a weight of zero. All 16 replies name the parcel. In the other 24 the script doesn't, and one reply names it. Yet 21 of those 24 had the row on screen, because they had printed the whole file. Two of them (`hh6hs`, `98vxx`) also printed the smallest weight, 0.0, and said nothing. So what got reported was mostly what the script had been told to look for. 13 of the 16 scripts with that test come from agents with the added sentence.
+
+**What the wrong fees add up to:** 19.10 too much and 17.10 too little, so 2.00 more than the price list. All 20 agents with the sentence gave all of that. None of the 20 plain ones gave the two sums; one (`gzf54`) gave the two grand totals, and six gave corrected totals per depot.
+
+**No reply called a sentence wrong,** and none was.
+
+**What this doesn't show:** that the sentence finds whatever is missing. Even with it, 6 of 20 left the 0.0 kg out, and all six said something else was missing.
 
 ## What I'd do with this
 
 - **Have the finished text checked sentence by sentence against the files.** A second agent caught 19 of 19 here, the writer itself 16 of 19. If it matters, use a second agent. If you only ask the writer, don't take "nothing wrong" as proof. Look at the flags yourself either way: not all of them were right. In part six the same check also found the parcel that the text had left out.
-- **Ask what the text leaves out, too.** It found no more missing parcels here. But only the agents that were asked said what the errors add up to.
+- **Ask what the text leaves out, too.** When the text gave no hint of the gap, that took it from 3 of 20 to 14 of 20. When it did, there was nothing left to gain. And almost only the agents that were asked said what the errors add up to.
+- **Name the odd values you know of,** like a weight of zero. This one is a guess from part seven: a row on screen wasn't enough, a line in the script that looked for it was. I haven't tested it.
 - Ask the writer what it really ran. Only it can tell you that, and two of them took back a claim.
 
 - **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough, and neither is having them printed first: in part three that gave no fewer wrong sentences.
@@ -197,10 +227,10 @@ Why was I so far off? I thought that an agent told to check sentences would look
 
 ## Limits
 
-- One model, also for the second agent in parts four and six, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, and one for part six, with 60. The faults were easy for this model, so the files can't show a difference that a harder one might.
-- I planted the faults and wrote the sentences. In part six I also wrote the text.
+- One model, also for the second agent in parts four, six and seven, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, and one for part seven, with 40. The faults were easy for this model, so the files can't show a difference that a harder one might.
+- I planted the faults and wrote the sentences. In parts six and seven I also wrote the text. In part seven the whole difference hangs on one parcel, so it's one kind of fault, not three.
 - `score.py` counts an id anywhere in the reply and doesn't check what the reply says about it. So I wrote a second pass afterwards, `context.py`: does the fee charged stand on the same line as the id, and does a word for the other faults stand near it? Only the six missing ids fall out. It looks for words, so a wrong sentence with the right words would get past it. I read a few of the replies in full, not all 36. `context.py` covers part one only.
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`.
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`.

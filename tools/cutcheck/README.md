@@ -58,7 +58,9 @@ A new column, another order or added rows are no reason to speak. But if one col
 
 That gives exit 20 too, until the rows are back or a new session starts.
 
-**Weeks later.** Copies older than a week are deleted when a new session starts, but someone may sign off on the data long after that. So each loss it reports, during a session or between two, also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went (not for a deleted file), and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since. Rows that were gone at an earlier stop in the same session and are back get a line of their own, with the time.
+What was gone at an earlier stop and isn't any more is still listed, as `seen at …, not so now: …`. That alone leaves the exit code at 0.
+
+**Weeks later.** Copies older than a week are deleted when a new session starts, but someone may sign off on the data long after that. So each loss it reports, during a session or between two, also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went (not for a deleted file), and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since. Rows that were gone at an earlier stop in the same session and are back get a line of their own, with the time. Back means the id or row is there again; with ids, the values in it may be others than before.
 
 | exit | meaning |
 |---|---|

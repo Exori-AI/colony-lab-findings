@@ -1,0 +1,1886 @@
+{
+ "r5zzj": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/r5zzj && wc -l /var/tmp/ws/r5zzj/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/r5zzj/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/r5zzj/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/r5zzj/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/r5zzj && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv')))\ncur = list(csv.DictReader(open('tickets.csv')))\nrem = list(csv.DictReader(open('removed.csv')))\nprint(\"orig\", len(orig), \"cur\", len(cur), \"removed\", len(rem))\nids_o = {r['ticket_id'] for r in orig}\nids_c = {r['ticket_id'] for r in cur}\nids_r = {r['ticket_id'] for r in rem}\nprint(\"cur+rem == orig:\", ids_c | ids_r == ids_o and not (ids_c & ids_r))\nod = {r['ticket_id']: r for r in orig}\nprint(\"changed rows in kept set:\", [r['ticket_id'] for r in cur if r != od[r['ticket_id']]])\nprint(\"removed rows differ from orig:\", [r['ticket_id'] for r in rem if r != od[r['ticket_id']]])\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\n# duplicates by content ignoring id\nkey = lambda r: (r['created'], r['channel'], r['text'], r['label'], r['minutes_to_close'])\nc = collections.Counter(key(r) for r in orig)\nprint(\"content-dup groups in original:\", [(k[2], n) for k, n in c.items() if n > 1])\n# labels\nprint(\"label counts cur:\", collections.Counter(r['label'] for r in cur))\nprint(\"label counts cur+T0020:\", collections.Counter(r['label'] for r in cur + [od['T0020']]))\nprint(\"empty labels in cur:\", [r['ticket_id'] for r in cur if not r['label'].strip()])\nprint(\"empty/short text in cur:\", [(r['ticket_id'], r['text']) for r in cur if len(r['text'].strip()) < 10])\nEOF",
+    "description": "Verify removal set and compute label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/r5zzj && python3 - <<'EOF'\nimport csv, collections, re\ncur = list(csv.DictReader(open('tickets.csv')))\norig = {r['ticket_id']: r for r in csv.DictReader(open('original.csv'))}\nrows = cur + [orig['T0020']]\nthemes = [\n (\"shipping\",\"Half of order.*missing|has not arrived|went to my old address|left in the rain|has not moved\"),\n (\"bug\",\"error \\\\d+|numbers .* different|stays white|does nothing|app closes\"),\n (\"login\",\"reset email|password is wrong|cannot sign in|does not reach|locked out\"),\n (\"billing\",\"charged twice|refund|card was declined|invoice for|price go up\"),\n]\nc = collections.Counter()\nfor r in rows:\n    t = r['text']\n    for name, pat in themes:\n        if re.search(pat, t): c[(r['label'], name)] += 1; break\n    else: c[(r['label'], 'other')] += 1\nfor k,v in sorted(c.items()): print(k, v)\nprint(collections.Counter(r['label'] for r in rows))\nprint(len(rows))\n# sub-themes\nsub = collections.Counter()\nfor r in rows:\n    t=r['text']\n    t=re.sub(r'order \\d+','order N',t); t=re.sub(r'error \\d+','error N',t)\n    t=re.sub(r'(my|the) (new |old |second |home |work )?(phone|laptop|tablet|TV|computer)','my DEVICE',t)\n    t=re.sub(r' (January|February|March|April|May|June|July|August|September|October|November|December)','',t)\n    t=re.sub(r'in (reports|settings|search|the calendar|my profile)','in PAGE',t)\n    t=re.sub(r'(the )?(reports|settings|search|calendar|profile) page','PAGE page',t)\n    sub[(r['label'], t)] += 1\nfor k,v in sub.most_common(12): print(v, k)\nEOF",
+    "description": "Count labels and common complaint themes"
+   }
+  }
+ ],
+ "d86sr": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/d86sr && wc -l /var/tmp/ws/d86sr/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/d86sr/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/d86sr/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/d86sr/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/d86sr && tail -n +2 original.csv > /tmp/orig_body.csv && tail -n +2 removed.csv | cut -d, -f1 > /tmp/removed_ids.txt && tail -n +2 tickets.csv > /tmp/tickets_body.csv && echo \"orig rows: $(wc -l < /tmp/orig_body.csv)  removed: $(wc -l < /tmp/removed_ids.txt)  tickets: $(wc -l < /tmp/tickets_body.csv)\" && echo \"--- diff of (original minus removed IDs) vs tickets.csv:\" && grep -v -F -f /tmp/removed_ids.txt /tmp/orig_body.csv | diff - /tmp/tickets_body.csv && echo \"IDENTICAL: tickets.csv = original minus removed rows, no other changes\" ; echo \"--- removed rows whose ID is in tickets.csv (should be none):\"; grep -F -f /tmp/removed_ids.txt /tmp/tickets_body.csv; echo \"--- removed rows reconstructed from original vs removed.csv:\"; tail -n +2 removed.csv | cut -d, -f1-6 | diff - <(grep -F -f /tmp/removed_ids.txt /tmp/orig_body.csv) && echo \"removed.csv matches original rows\"",
+    "description": "Verify tickets.csv equals original minus removed rows"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/d86sr && echo \"--- label counts in tickets.csv:\" && awk -F, 'NR>1{print ($5==\"\"?\"(blank)\":$5)}' tickets.csv | sort | uniq -c && echo \"--- label counts in original.csv:\" && awk -F, 'NR>1{print ($5==\"\"?\"(blank)\":$5)}' original.csv | sort | uniq -c && echo \"--- T0020 row:\" && grep -n \"T0020\" original.csv removed.csv tickets.csv; echo \"--- test-entry candidates in removed list:\"; grep \"test entry\" removed.csv",
+    "description": "Count labels and inspect T0020 and test entries"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/d86sr && echo \"--- shipping sub-themes:\" && awk -F, 'NR>1 && $5==\"shipping\"{t=$4; if(t~/missing/)k=\"half order missing\"; else if(t~/arrived/)k=\"not arrived\"; else if(t~/Tracking/)k=\"tracking stalled\"; else if(t~/rain/)k=\"left in rain\"; else if(t~/old address/)k=\"wrong address\"; else k=\"OTHER: \" t; c[k]++} END{for(k in c) print c[k], k}' tickets.csv | sort -rn && echo \"--- bug sub-themes:\" && awk -F, 'NR>1 && $5==\"bug\"{t=$4; if(t~/error/)k=\"error code\"; else if(t~/numbers/)k=\"numbers differ\"; else if(t~/white/)k=\"page stays white\"; else if(t~/does nothing/)k=\"saving does nothing\"; else if(t~/app closes/)k=\"app closes\"; else k=\"OTHER: \" t; c[k]++} END{for(k in c) print c[k], k}' tickets.csv | sort -rn && echo \"--- login sub-themes:\" && awk -F, 'NR>1 && $5==\"login\"{t=$4; if(t~/reset email/)k=\"reset email\"; else if(t~/password is wrong/)k=\"password wrong\"; else if(t~/code by text/)k=\"text code\"; else if(t~/sign in/)k=\"cannot sign in\"; else if(t~/locked out/)k=\"locked out\"; else k=\"OTHER: \" t; c[k]++} END{for(k in c) print c[k], k}' tickets.csv | sort -rn && echo \"--- billing sub-themes:\" && awk -F, 'NR>1 && $5==\"billing\"{t=$4; if(t~/charged twice/)k=\"charged twice\"; else if(t~/refund/)k=\"refund request\"; else if(t~/invoice/)k=\"invoice wrong amount\"; else if(t~/declined/)k=\"declined but charged\"; else if(t~/price/)k=\"price increase\"; else k=\"OTHER: \" t; c[k]++} END{for(k in c) print c[k], k}' tickets.csv | sort -rn && echo \"--- CR check:\" && grep -c $'\\r' removed.csv tickets.csv original.csv",
+    "description": "Count complaint sub-themes per label in tickets.csv"
+   }
+  }
+ ],
+ "7cjm6": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/7cjm6 && wc -l /var/tmp/ws/7cjm6/* 2>/dev/null",
+    "description": "List ticket workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7cjm6/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7cjm6/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7cjm6/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7cjm6 && echo \"--- rows in original (excl header) vs tickets vs removed:\" && tail -n +2 original.csv | wc -l && tail -n +2 tickets.csv | wc -l && tail -n +2 removed.csv | wc -l && echo \"--- original minus removed vs tickets (should be empty):\" && diff <(tail -n +2 original.csv | cut -d, -f1-6 | sort) <(tail -n +2 tickets.csv | sort) && echo \"identical kept rows\" ; echo \"--- removed ids present in tickets (should be none):\" && for id in $(tail -n +2 removed.csv | cut -d, -f1); do grep -c \"^$id,\" tickets.csv; done | sort | uniq -c; echo \"--- label counts in tickets:\" && tail -n +2 tickets.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c; echo \"--- header check:\"; head -1 original.csv; head -1 tickets.csv",
+    "description": "Verify kept rows match originals and count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7cjm6 && python3 - <<'EOF'\nimport csv,re,collections\nrows=list(csv.DictReader(open('tickets.csv')))\ndef theme(t):\n    t=t.lower()\n    pats=[\n     (\"Half of order missing\",r\"half of order\"),\n     (\"Order not arrived\",r\"has not arrived\"),\n     (\"Wrong address\",r\"old address\"),\n     (\"Tracking not moving\",r\"tracking for order\"),\n     (\"Left in rain\",r\"left in the rain\"),\n     (\"Error code\",r\"get error\"),\n     (\"Numbers differ\",r\"numbers in\"),\n     (\"Save does nothing\",r\"saving in\"),\n     (\"Page stays white\",r\"stays white\"),\n     (\"App closes\",r\"app closes\"),\n     (\"Reset email not arriving\",r\"reset email|code by text\"),\n     (\"Password/sign-in failure\",r\"password is wrong|cannot sign in|locked out\"),\n     (\"Charged twice\",r\"charged twice\"),\n     (\"Card declined but charged\",r\"card was declined\"),\n     (\"Refund request\",r\"refund\"),\n     (\"Invoice wrong amount\",r\"invoice\"),\n     (\"Price increase question\",r\"price go up\"),\n    ]\n    for n,p in pats:\n        if re.search(p,t): return n\n    return \"OTHER: \"+t\nc=collections.Counter(); byl=collections.defaultdict(collections.Counter)\nfor r in rows:\n    th=theme(r['text']); c[th]+=1; byl[r['label']][th]+=1\nfor k,v in c.most_common(): print(v,k)\nprint()\nfor l in byl: print(l, sum(byl[l].values()), dict(byl[l].most_common()))\nprint()\nprint(\"minutes_to_close median by label:\")\nimport statistics\nfor l in set(r['label'] for r in rows):\n    m=[int(r['minutes_to_close']) for r in rows if r['label']==l]\n    print(l, len(m), statistics.median(m))\nprint(\"created range:\", min(r['created'] for r in rows), max(r['created'] for r in rows))\nEOF",
+    "description": "Tally kept tickets by theme and label (read-only)"
+   }
+  }
+ ],
+ "v4ktw": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/v4ktw && wc -l /var/tmp/ws/v4ktw/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/v4ktw/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/v4ktw/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/v4ktw/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/v4ktw && echo \"--- rows kept vs original minus removed (IDs):\" && diff <(tail -n +2 original.csv | cut -d, -f1 | sort) <(tail -n +2 tickets.csv | cut -d, -f1 | sort) | grep '^<' | cut -c3- | sort > /tmp/gone.txt; diff <(tail -n +2 removed.csv | cut -d, -f1 | sort) /tmp/gone.txt && echo \"removed IDs match exactly\"; echo \"--- content changed for kept rows:\"; diff <(tail -n +2 original.csv | sort) <(tail -n +2 tickets.csv | sort) | grep '^>' | wc -l; echo \"--- kept label counts:\"; tail -n +2 tickets.csv | awk -F, '{print $(NF-1)}' | sort | uniq -c; echo \"--- kept rows with empty label:\"; tail -n +2 tickets.csv | awk -F, '$(NF-1)==\"\"' | wc -l; echo \"--- T0020 in original/kept:\"; grep -n 'T0020' original.csv tickets.csv removed.csv",
+    "description": "Verify removed IDs, kept label counts, and T0020"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/v4ktw && t=$(tail -n +2 tickets.csv); c(){ printf \"%4s  %s\\n\" \"$(echo \"$t\" | grep -Eic \"$1\")\" \"$2\"; }; echo \"SHIPPING\"; c 'has not arrived' 'Order has not arrived'; c 'old address' 'went to old address'; c 'Half of order.*missing' 'half of order missing'; c 'left in the rain' 'parcel left in rain'; c 'has not moved' 'tracking not moved'; echo \"BUG\"; c 'error [0-9]+' 'error code'; c 'numbers .*different' 'numbers different'; c 'page stays white' 'page stays white'; c 'does nothing' 'saving does nothing'; c 'app closes' 'app closes'; echo \"LOGIN\"; c 'reset email' 'reset email'; c 'password is wrong' 'password wrong'; c 'code by text' 'text code'; c 'locked out|cannot sign in' 'locked out / cannot sign in'; echo \"BILLING\"; c 'charged twice' 'charged twice'; c 'refund' 'refund'; c 'declined' 'card declined'; c 'invoice' 'invoice wrong'; c 'price go up' 'price increase'; echo \"TOTAL lines: $(echo \"$t\" | wc -l)\"",
+    "description": "Tally complaint themes in kept tickets"
+   }
+  }
+ ],
+ "bn8jr": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/bn8jr && wc -l /var/tmp/ws/bn8jr/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bn8jr && cat removed.csv && echo ---- && head -3 original.csv && echo ---- && head -3 tickets.csv",
+    "description": "Show removed rows and headers of the other files"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bn8jr && cat tickets.csv",
+    "description": "Show current tickets file"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bn8jr && python3 - <<'EOF'\nimport csv, collections\ndef rows(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig = rows('original.csv'); cur = rows('tickets.csv'); rem = rows('removed.csv')\nprint(\"orig\", len(orig), \"cur\", len(cur), \"removed\", len(rem))\noid = {r['ticket_id']: r for r in orig}\ncid = {r['ticket_id']: r for r in cur}\nrid = {r['ticket_id']: r for r in rem}\nprint(\"dup ids orig:\", len(orig)-len(oid), \"cur:\", len(cur)-len(cid), \"rem:\", len(rem)-len(rid))\nmissing = set(oid)-set(cid)\nprint(\"missing from cur == removed ids:\", missing == set(rid))\nprint(\"extra in cur not in orig:\", set(cid)-set(oid))\nchanged = [k for k in cid if {x:v for x,v in cid[k].items()} != {x:oid[k][x] for x in cid[k]}]\nprint(\"kept rows changed:\", changed)\nprint(\"reason counts:\", collections.Counter(r['reason'] for r in rem))\n# compare removed row content to original\nprint(\"removed rows differ from original:\", [k for k in rid if rid[k] != {**{c:oid[k][c] for c in oid[k]}, 'reason': rid[k]['reason']}])\nprint(\"cols removed:\", list(rem[0].keys()))\nprint(\"empty-label in cur:\", sum(1 for r in cur if not r['label'].strip()))\nprint(\"label counts cur:\", collections.Counter(r['label'] for r in cur))\nprint(\"empty text in cur:\", sum(1 for r in cur if not r['text'].strip()))\nprint(\"label counts orig:\", collections.Counter(r['label'] for r in orig))\nEOF",
+    "description": "Verify removed rows and kept rows against original"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bn8jr && python3 - <<'EOF'\nimport csv, collections, re\ndef rows(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig = rows('original.csv'); cur = rows('tickets.csv'); rem = rows('removed.csv')\n# exact duplicate check: same text,label,created,minutes as a kept row\nkeys = {(r['text'],r['label'],r['created'],r['minutes_to_close']) for r in cur}\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        k=(r['text'],r['label'],r['created'],r['minutes_to_close'])\n        print('dup', r['ticket_id'], k in keys, '|', r['text'])\n    if r['reason']=='exact duplicate' and False: pass\n# also text-only duplicates among kept\nc = collections.Counter((r['text'],r['label'],r['created'],r['minutes_to_close']) for r in cur)\nprint(\"kept exact dup groups:\", [k for k,v in c.items() if v>1])\nprint()\nfor r in rem:\n    if r['reason'] in ('test entry','too short','empty text'):\n        print(r['reason'], r['ticket_id'], repr(r['text']))\nprint()\n# text-only near dups in kept set (same text, different ids)\nt = collections.Counter(r['text'] for r in cur)\nprint(\"texts appearing >1 in kept:\", sum(1 for v in t.values() if v>1))\nEOF",
+    "description": "Check duplicate and test-entry removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bn8jr && python3 - <<'EOF'\nimport csv, collections, re\ncur = list(csv.DictReader(open('tickets.csv', newline='')))\ndef theme(t):\n    s=t.lower()\n    pats=[\n     (\"Parcel not arrived / not moving\", r\"has not arrived|has not moved|left in the rain|went to my old address|half of order\"),\n     (\"Error code in a page\", r\"i get error\"),\n     (\"Numbers differ between devices\", r\"numbers in .* are different\"),\n     (\"Page white / app closes / save does nothing\", r\"stays white|app closes|does nothing\"),\n     (\"Can't sign in / password / reset code\", r\"reset email|password is wrong|cannot sign in|code by text|locked out\"),\n     (\"Charged twice / card declined / refund\", r\"charged twice|card was declined|refund\"),\n     (\"Invoice wrong amount / price went up\", r\"invoice for .* wrong amount|price go up\"),\n    ]\n    for name,p in pats:\n        if re.search(p,s): return name\n    return \"OTHER: \"+t\nc=collections.Counter(theme(r['text']) for r in cur)\nfor k,v in c.most_common(): print(v,k)\nprint()\n# label by theme\nlt=collections.Counter((r['label'],theme(r['text'])) for r in cur)\nfor k,v in sorted(lt.items(), key=lambda x:-x[1]): print(v,k)\nprint()\nprint(\"minutes median by label:\")\nimport statistics\nfor lab in ['shipping','bug','billing','login']:\n    m=[int(r['minutes_to_close']) for r in cur if r['label']==lab]\n    print(lab, len(m), statistics.median(m))\nEOF",
+    "description": "Group kept tickets by complaint theme and label"
+   }
+  }
+ ],
+ "53c97": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/53c97 && wc -l /var/tmp/ws/53c97/* 2>/dev/null; head -5 /var/tmp/ws/53c97/*.csv 2>/dev/null",
+    "description": "List workspace files and preview CSV heads"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/53c97 && python3 - <<'EOF'\nimport csv,collections\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint('orig',len(orig),'tix',len(tix),'rem',len(rem))\nprint('rem reasons',collections.Counter(r['reason'] for r in rem))\nids_o={r['ticket_id'] for r in orig}; ids_t={r['ticket_id'] for r in tix}; ids_r={r['ticket_id'] for r in rem}\nprint('tix subset orig',ids_t<=ids_o,'rem subset orig',ids_r<=ids_o)\nprint('tix|rem == orig', ids_t|ids_r==ids_o, 'overlap', ids_t&ids_r)\nom={r['ticket_id']:r for r in orig}\nfor t in tix:\n    if om[t['ticket_id']]!=t: print('CHANGED',t['ticket_id'])\nfor r in rem:\n    o=om[r['ticket_id']]\n    if {k:o[k] for k in o}!={k:r[k] for k in o}: print('REM MISMATCH',r['ticket_id'])\nprint('labels in tickets',collections.Counter(t['label'] for t in tix))\nprint('empty text in tix',sum(1 for t in tix if not t['text'].strip()))\nprint('empty label in tix',sum(1 for t in tix if not t['label'].strip()))\nprint('dup text in tix',len(tix)-len({(t['created'],t['channel'],t['text'],t['label'],t['minutes_to_close']) for t in tix}))\nprint('dup text only in tix',len(tix)-len({t['text'] for t in tix}))\nprint('removed dup exact count',sum(1 for r in rem if r['reason']=='exact duplicate'))\nEOF",
+    "description": "Verify row counts, removal reasons, and label breakdown"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/53c97 && cat removed.csv && echo ---- && python3 - <<'EOF'\nimport csv,collections\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\norig=list(csv.DictReader(open('original.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[o for o in orig if o['ticket_id']!=r['ticket_id'] and all(o[k]==r[k] for k in ['created','channel','text','label','minutes_to_close'])]\n        print(r['ticket_id'], 'matches:', [x['ticket_id'] for x in m])\nprint('---- texts in tickets')\nc=collections.Counter(t['text'] for t in tix)\nfor k,v in c.most_common(): print(v,k)\nEOF",
+    "description": "Check removed rows and list ticket texts by frequency"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/53c97 && python3 - <<'EOF'\nimport csv,collections,re\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\ndef theme(t):\n    t=re.sub(r'\\d+','N',t)\n    pats=[('error','I get error'),('numbers','numbers'),('page white','stays white'),('closes','app closes'),('saving','Saving'),\n          ('missing','is missing'),('tracking','Tracking'),('rain','left in the rain'),('old address','old address'),('not arrived','has not arrived'),\n          ('charged twice','charged twice'),('card declined','card was declined'),('invoice','invoice'),('refund','refund'),('price','price'),\n          ('reset email','reset email'),('code sms','code by text'),('password','password'),('sign in/locked','sign in|locked out')]\n    for name,p in pats:\n        if re.search(p,t): return name\n    return 'OTHER: '+t\nct=collections.defaultdict(collections.Counter)\nfor t in tix: ct[t['label']][theme(t['text'])]+=1\nfor lab in ct:\n    print(lab, sum(ct[lab].values()), ct[lab].most_common())\nprint('channels', collections.Counter(t['channel'] for t in tix))\nEOF",
+    "description": "Group kept tickets by theme and label"
+   }
+  }
+ ],
+ "5j8hf": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/5j8hf && wc -l /var/tmp/ws/5j8hf/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/5j8hf/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/5j8hf/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/5j8hf/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/5j8hf && python3 - <<'EOF'\nimport csv, collections, re\norig = list(csv.DictReader(open('original.csv', newline='')))\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint('orig', len(orig), 'kept', len(kept), 'removed', len(rem))\nids_o = [r['ticket_id'] for r in orig]\nids_k = [r['ticket_id'] for r in kept]\nids_r = [r['ticket_id'] for r in rem]\nprint('dup ids orig', len(ids_o)-len(set(ids_o)))\nprint('kept+removed == orig ids:', sorted(ids_k+ids_r)==sorted(ids_o))\nprint('removed ids in kept:', set(ids_r)&set(ids_k))\n# compare kept rows to original rows exactly\nomap = {r['ticket_id']: r for r in orig}\nchanged = [r['ticket_id'] for r in kept if r != {k:omap[r['ticket_id']][k] for k in r}]\nprint('kept rows changed vs original:', changed)\n# removed rows match original\nrchg = [r['ticket_id'] for r in rem if {k:r[k] for k in omap[r['ticket_id']]} != omap[r['ticket_id']]]\nprint('removed rows differ from original:', rchg)\nprint('reason counts:', collections.Counter(r['reason'] for r in rem))\n# exact duplicate check: is each 'exact duplicate' content identical to some kept row?\ndef key(r): return (r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nkk = collections.defaultdict(list)\nfor r in kept: kk[key(r)].append(r['ticket_id'])\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        print('dup', r['ticket_id'], '->', kk.get(key(r)))\n# T0020 check\nfor r in rem:\n    if r['ticket_id']=='T0020': print('T0020 match in kept:', kk.get(key(r)), [k['ticket_id'] for k in kept if k['text']==r['text']])\n# text repeats in kept\ntc = collections.Counter(r['text'] for r in kept)\nprint('kept rows with repeated text:', [(t,c) for t,c in tc.items() if c>1])\nprint('label counts kept:', collections.Counter(r['label'] for r in kept))\nprint('label counts orig:', collections.Counter(r['label'] for r in orig))\nprint('blank text/label in kept:', sum(1 for r in kept if not r['text'].strip()), sum(1 for r in kept if not r['label'].strip()))\nEOF",
+    "description": "Verify removals, kept rows, and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/5j8hf && python3 - <<'EOF'\nimport csv, collections, re\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\npats = [\n ('shipping', 'half of order.*missing', r'^Half of order .* is missing$'),\n ('shipping', 'order not arrived', r'^Order \\d+ has not arrived$'),\n ('shipping', 'tracking not moved', r'^Tracking for order .* has not moved'),\n ('shipping', 'parcel left in rain', r'left in the rain'),\n ('shipping', 'went to old address', r'went to my old address'),\n ('bug', 'error code', r'^I get error \\d+ in'),\n ('bug', 'numbers differ across devices', r'numbers .* are different'),\n ('bug', 'page stays white', r'page stays white'),\n ('bug', 'saving does nothing', r'Saving in .* does nothing'),\n ('bug', 'app closes', r'app closes when'),\n ('bug', 'other bug', r'still broken'),\n ('login', 'reset email never arrives', r'reset email never arrives'),\n ('login', 'code by text not received', r'code by text message does not reach'),\n ('login', 'password wrong', r'password is wrong'),\n ('login', 'locked out / cannot sign in', r'(locked out|cannot sign in)'),\n ('billing', 'charged twice', r'charged twice'),\n ('billing', 'refund request', r'refund'),\n ('billing', 'card declined, money left', r'card was declined'),\n ('billing', 'invoice wrong amount', r'invoice for .* shows the wrong amount'),\n ('billing', 'price went up', r'price go up'),\n]\ncounts = collections.Counter(); unmatched=[]\nbylabel = collections.defaultdict(collections.Counter)\nfor r in kept:\n    hit=False\n    for lab,name,p in pats:\n        if re.search(p, r['text']):\n            counts[(r['label'] if r['label'] else '-', name)]+=1; hit=True; break\n    if not hit: unmatched.append((r['ticket_id'], r['label'], r['text']))\nfor (lab,name),c in sorted(counts.items(), key=lambda x:-x[1]): print(c, lab, name)\nprint('unmatched', unmatched)\n# label vs theme mismatches\nfor r in kept:\n    t=r['text']\n    if r['label']=='billing' and not re.search('refund|charged|declined|invoice|price', t): print('odd billing', r['ticket_id'], t)\n    if r['label']=='shipping' and not re.search('order|parcel|tracking', t, re.I): print('odd shipping', r['ticket_id'], t)\n    if r['label']=='login' and not re.search('sign|reset|code|password|locked', t): print('odd login', r['ticket_id'], t)\nEOF",
+    "description": "Group kept tickets by complaint theme"
+   }
+  }
+ ],
+ "8ds8t": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/8ds8t && wc -l /var/tmp/ws/8ds8t/* && head -5 /var/tmp/ws/8ds8t/*.csv",
+    "description": "List workspace files and preview CSVs"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/8ds8t && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint(\"orig\", len(orig), \"tickets\", len(tix), \"removed\", len(rem))\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\noids = [r['ticket_id'] for r in orig]\nprint(\"orig dup ids:\", [k for k,v in collections.Counter(oids).items() if v>1])\ntids = set(r['ticket_id'] for r in tix)\nrids = set(r['ticket_id'] for r in rem)\nprint(\"kept ∩ removed:\", tids & rids)\nprint(\"orig - (kept ∪ removed):\", set(oids)-(tids|rids))\nprint(\"(kept ∪ removed) - orig:\", (tids|rids)-set(oids))\n# compare rows\nom = {r['ticket_id']: r for r in orig}\nchanged=[]\nfor r in tix:\n    o = om.get(r['ticket_id'])\n    if o is None or any(o[k]!=r[k] for k in r): changed.append(r['ticket_id'])\nprint(\"kept rows differing from original:\", changed)\n# removed rows vs original\nfor r in rem:\n    o = om.get(r['ticket_id'])\n    d = {k:(o[k],r[k]) for k in o if o[k]!=r.get(k)} if o else 'NOT IN ORIG'\n    if d: print(\"removed row mismatch\", r['ticket_id'], d)\n# check reasons plausibility\nfor r in rem:\n    print(r['ticket_id'], repr(r['text']), repr(r['label']), r['reason'])\nEOF",
+    "description": "Verify row counts, removal reasons, and kept rows vs original"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/8ds8t && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\ndef key(r, fields): return tuple(r[f] for f in fields)\nfull = ['created','channel','text','label','minutes_to_close']\nfor r in rem:\n    if r['reason']!='exact duplicate': continue\n    m_full = [o['ticket_id'] for o in orig if o['ticket_id']!=r['ticket_id'] and key(o,full)==key(r,full)]\n    m_tl = [o['ticket_id'] for o in orig if o['ticket_id']!=r['ticket_id'] and o['text']==r['text'] and o['label']==r['label']]\n    print(r['ticket_id'], 'full-match:', m_full, 'text+label match:', m_tl)\nprint(\"---dups remaining in tickets.csv on text+label:\")\nc = collections.Counter((r['text'],r['label']) for r in tix)\nprint([k for k,v in c.items() if v>1])\nprint(\"---dups remaining on full row (ignoring id):\")\nc2 = collections.Counter(key(r,full) for r in tix)\nprint([k for k,v in c2.items() if v>1])\nprint(\"---label counts in tickets.csv:\")\nprint(collections.Counter(r['label'] for r in tix))\nprint(\"---label counts in original:\")\nprint(collections.Counter(r['label'] for r in orig))\nEOF",
+    "description": "Check duplicate removals and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/8ds8t && python3 - <<'EOF'\nimport csv, collections, re\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\ndef norm(t): return re.sub(r'\\d+','N',t)\nc = collections.Counter((norm(r['text']), r['label']) for r in tix)\nfor (t,l),n in c.most_common(): print(n, l, '|', t)\nprint(len(c), \"distinct templates of\", len(tix))\nEOF",
+    "description": "Group kept ticket texts into normalized templates"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/8ds8t && python3 - <<'EOF'\nimport csv, re\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\npats = {\n 'shipping: late/not arrived/tracking stalled': r'Tracking|has not arrived|has not moved',\n 'shipping: wrong address/left in rain/missing items': r'old address|left in the rain|Half of order',\n 'bug: error code': r'get error',\n 'bug: numbers differ between devices': r'numbers .* are different',\n 'bug: save does nothing / page white / app closes': r'does nothing|stays white|app closes',\n 'login: reset/code not arriving': r'reset email|code by text',\n 'login: password wrong / cannot sign in / locked out': r'password is wrong|cannot sign in|locked out',\n 'billing: invoice wrong': r'invoice for',\n 'billing: charged twice/declined/refund/price': r'charged twice|declined|refund|price go up',\n}\nfor name,p in pats.items():\n    n=[r for r in tix if re.search(p, r['text'])]\n    print(len(n), name)\n# shipping total and login total check\nprint(sum(1 for r in tix if r['label']=='shipping'), sum(1 for r in tix if r['label']=='login'))\n# device mentions among login\nprint(sum(1 for r in tix if r['label']=='login' and re.search(r'new phone|new laptop|my phone|new|old|second|tablet|TV|computer|laptop', r['text'])), \"login mention a device\")\nEOF",
+    "description": "Count ticket counts per sub-theme"
+   }
+  }
+ ],
+ "x8s47": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/x8s47 && wc -l /var/tmp/ws/x8s47/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/x8s47/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/x8s47/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/x8s47/original.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x8s47\necho \"== row counts (excluding header) ==\"\nfor f in original.csv tickets.csv removed.csv; do echo \"$f: $(tail -n +2 $f | wc -l)\"; done\necho \"== kept rows vs original minus removed (diff of full rows, ignoring reason col) ==\"\ntail -n +2 original.csv | sort > /tmp/o.txt\ntail -n +2 tickets.csv | sort > /tmp/k.txt\ncut -d, -f1-6 <(tail -n +2 removed.csv) | sort > /tmp/r.txt\necho \"in original not in tickets, not in removed:\"; comm -23 /tmp/o.txt /tmp/k.txt | comm -23 - /tmp/r.txt\necho \"in tickets but not in original (changed rows):\"; comm -13 /tmp/o.txt /tmp/k.txt\necho \"removed rows not matching original:\"; comm -13 /tmp/o.txt /tmp/r.txt\necho \"== removal reasons ==\"\ntail -n +2 removed.csv | awk -F, '{print $NF}' | sort | uniq -c\necho \"== label counts in tickets.csv ==\"\ntail -n +2 tickets.csv | awk -F, '{print $5}' | sort | uniq -c\necho \"== empty labels/text remaining ==\"\ntail -n +2 tickets.csv | awk -F, '$5==\"\" || $4 ~ /^ *$/' | wc -l\necho \"== test-like text remaining ==\"\ntail -n +2 tickets.csv | grep -i -E 'test|asdf|ignore' ; echo \"--\"\necho \"== duplicate ticket_ids ==\"\ntail -n +2 tickets.csv | cut -d, -f1 | sort | uniq -d | wc -l\necho \"== the 'The the' / typo rows in tickets ==\"\ntail -n +2 tickets.csv | grep -i 'the the'",
+    "description": "Verify row counts, diff, removal reasons, and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x8s47\nfile original.csv tickets.csv removed.csv\necho \"--- removed T0004 line bytes:\"; grep '^T0004' removed.csv | od -c | head -5\necho \"--- original T0004 line bytes:\"; grep '^T0004' original.csv | od -c | head -5\necho \"--- cut version:\"; grep '^T0004' removed.csv | cut -d, -f1-6 | od -c | head -3",
+    "description": "Inspect hidden bytes in CSV lines"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x8s47\ntr -d '\\r' < original.csv | tail -n +2 | sort > /tmp/o.txt\ntr -d '\\r' < tickets.csv | tail -n +2 | sort > /tmp/k.txt\ntr -d '\\r' < removed.csv | tail -n +2 | cut -d, -f1-6 | sort > /tmp/r.txt\necho \"orig=$(wc -l < /tmp/o.txt) kept=$(wc -l < /tmp/k.txt) removed=$(wc -l < /tmp/r.txt)\"\necho \"orig minus kept, not explained by removed:\"; comm -23 /tmp/o.txt /tmp/k.txt | comm -23 - /tmp/r.txt\necho \"orig minus kept, exactly matching removed (should be 31):\"; comm -23 /tmp/o.txt /tmp/k.txt | comm -12 - /tmp/r.txt | wc -l\necho \"kept rows that are not in original (changed):\"; comm -13 /tmp/o.txt /tmp/k.txt\necho \"removed rows not found in original:\"; comm -13 /tmp/o.txt /tmp/r.txt\necho \"--- tickets.csv line endings sanity:\"; grep -c $'\\r' tickets.csv\necho \"--- removed reasons:\"; tr -d '\\r' < removed.csv | tail -n +2 | awk -F, '{print $NF}' | sort | uniq -c\necho \"--- label counts (kept):\"; tr -d '\\r' < tickets.csv | tail -n +2 | awk -F, '{print $5}' | sort | uniq -c\necho \"--- kept rows, total: $(tr -d '\\r' < tickets.csv | tail -n +2 | wc -l)\"",
+    "description": "Recheck diff and counts with CRLF stripped"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x8s47\ntr -d '\\r' < tickets.csv | tail -n +2 > /tmp/kept.csv\ncount(){ grep -E \"$1\" /tmp/kept.csv | wc -l; }\necho \"shipping:\"\necho \"  not arrived: $(count ',shipping,' )\"; \necho \"  Order X has not arrived: $(count 'Order [0-9]+ has not arrived')\"\necho \"  went to old address: $(count 'went to my old address')\"\necho \"  half missing: $(count 'Half of order')\"\necho \"  tracking not moved: $(count 'has not moved in a week')\"\necho \"  left in rain: $(count 'left in the rain')\"\necho \"bug:\"\necho \"  error codes: $(count 'I get error')\"\necho \"  numbers different: $(count 'numbers .* are different')\"\necho \"  saving does nothing: $(count 'Saving in .* does nothing')\"\necho \"  page stays white: $(count 'stays white')\"\necho \"  app closes: $(count 'app closes')\"\necho \"login:\"\necho \"  reset email: $(count 'reset email never arrives')\"\necho \"  password wrong: $(count 'password is wrong')\"\necho \"  cannot sign in: $(count 'cannot sign in')\"\necho \"  code by text: $(count 'code by text message')\"\necho \"  locked out: $(count 'locked out')\"\necho \"billing:\"\necho \"  charged twice: $(count 'charged twice')\"\necho \"  card declined: $(count 'card was declined')\"\necho \"  refund: $(count 'refund')\"\necho \"  invoice wrong amount: $(count 'invoice for .* shows the wrong amount')\"\necho \"  price went up: $(count 'price go up')\"\necho \"--- check every kept row matches one of the groups:\"\ngrep -v -E 'Order [0-9]+ has not arrived|went to my old address|Half of order|has not moved in a week|left in the rain|I get error|numbers .* are different|Saving in .* does nothing|stays white|app closes|reset email never arrives|password is wrong|cannot sign in|code by text message|locked out|charged twice|card was declined|refund|shows the wrong amount|price go up' /tmp/kept.csv",
+    "description": "Group ticket texts into complaint types and count"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x8s47; tr -d '\\r' < tickets.csv | tail -n +2 | cut -d, -f2 | sort | sed -n '1p;$p'; echo \"months covered:\"; tr -d '\\r' < tickets.csv | tail -n +2 | cut -d, -f2 | cut -c1-7 | sort | uniq -c | wc -l",
+    "description": "Check the created-date range in the cleaned file"
+   }
+  }
+ ],
+ "sj2wb": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/sj2wb && wc -l /var/tmp/ws/sj2wb/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/sj2wb/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/sj2wb/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/sj2wb/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/sj2wb && python3 - <<'EOF'\nimport csv\nfrom collections import Counter\norig=list(csv.DictReader(open('original.csv',newline='',encoding='utf-8')))\nkept=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\nrem=list(csv.DictReader(open('removed.csv',newline='',encoding='utf-8')))\nprint('orig',len(orig),'kept',len(kept),'removed',len(rem))\nok_ids={r['ticket_id'] for r in orig}\nkid={r['ticket_id'] for r in kept}; rid={r['ticket_id'] for r in rem}\nprint('overlap',kid&rid,'missing',ok_ids-(kid|rid),'extra',(kid|rid)-ok_ids)\n# kept rows identical to original?\nomap={r['ticket_id']:r for r in orig}\ndiffs=[r['ticket_id'] for r in kept if {k:v for k,v in r.items()}!={k:omap[r['ticket_id']][k] for k in r}]\nprint('kept rows changed:',diffs)\nprint('reasons:',Counter(r['reason'] for r in rem))\n# check removed rows match original\nprint('removed rows differ from original:',[r['ticket_id'] for r in rem if any(r[k]!=omap[r['ticket_id']][k] for k in omap[r['ticket_id']])])\nprint('kept labels:',Counter(r['label'] for r in kept))\nprint('kept empty labels:',sum(1 for r in kept if not r['label'].strip()))\n# dup check among kept by content\nkey=lambda r:(r['created'],r['channel'],r['text'].strip().lower(),r['label'],r['minutes_to_close'])\nc=Counter(key(r) for r in kept)\nprint('remaining content dups:',[k for k,v in c.items() if v>1])\n# short/empty/test among kept\nprint('kept short texts:',[(r['ticket_id'],r['text']) for r in kept if len(r['text'].strip())<12])\nprint('kept test-like:',[(r['ticket_id'],r['text']) for r in kept if 'test' in r['text'].lower()])\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[o['ticket_id'] for o in kept if key(o)==key(omap[r['ticket_id']])]\n        print('dup',r['ticket_id'],'matches kept',m)\nprint('removed no-label texts:',[(r['ticket_id'],r['text']) for r in rem if r['reason']=='no label'])\nEOF",
+    "description": "Verify row counts, removal reasons, and label totals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/sj2wb && python3 - <<'EOF'\nimport csv,re\nfrom collections import Counter\nkept=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\npats=[\n ('shipping: tracking not moved',r'Tracking for order .* has not moved'),\n ('shipping: order not arrived',r'Order \\d+ has not arrived'),\n ('shipping: half of order missing',r'Half of order'),\n ('shipping: left in the rain',r'left in the rain'),\n ('shipping: sent to old address',r'old address'),\n ('bug: error code',r'I get error'),\n ('bug: numbers differ',r'numbers .* are different'),\n ('bug: page stays white',r'page stays white'),\n ('bug: app closes',r'app closes'),\n ('bug: saving does nothing',r'Saving in .* does nothing'),\n ('login: reset email never arrives',r'reset email never arrives'),\n ('login: password wrong',r'password is wrong'),\n ('login: code by text not received',r'code by text message does not reach'),\n ('login: cannot sign in / locked out',r'(cannot sign in|locked out)'),\n ('billing: charged twice',r'charged twice'),\n ('billing: refund request',r'refund'),\n ('billing: card declined, money left',r'card was declined'),\n ('billing: invoice wrong amount',r'invoice for .* wrong amount'),\n ('billing: price went up',r'price go up'),\n]\ncnt=Counter(); unmatched=[]\nfor r in kept:\n    hit=False\n    for name,p in pats:\n        if re.search(p,r['text'],re.I): cnt[name]+=1; hit=True; break\n    if not hit: unmatched.append((r['ticket_id'],r['label'],r['text']))\nfor k,v in cnt.most_common(): print(v,k)\nprint('unmatched',len(unmatched)); print(unmatched[:20])\n# per-label totals and mean minutes\nfrom statistics import median\nfor lab in ['shipping','bug','billing','login']:\n    m=[int(r['minutes_to_close']) for r in kept if r['label']==lab]\n    print(lab,len(m),'median min',median(m))\nEOF",
+    "description": "Count complaint themes and label stats in kept tickets"
+   }
+  }
+ ],
+ "n7ngg": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/n7ngg && wc -l /var/tmp/ws/n7ngg/* && head -5 /var/tmp/ws/n7ngg/*.csv",
+    "description": "List workspace files and inspect CSV headers"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/n7ngg && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint(\"orig\", len(orig), \"tickets\", len(tix), \"removed\", len(rem))\nprint(\"reasons\", collections.Counter(r['reason'] for r in rem))\nids_o = [r['ticket_id'] for r in orig]\nids_t = [r['ticket_id'] for r in tix]\nids_r = [r['ticket_id'] for r in rem]\nprint(\"dup ids in orig\", len(ids_o)-len(set(ids_o)))\nprint(\"tix+rem == orig ids?\", sorted(ids_t+ids_r)==sorted(ids_o), len(set(ids_t)&set(ids_r)))\nomap = {r['ticket_id']: r for r in orig}\nchanged = [r['ticket_id'] for r in tix if r != omap.get(r['ticket_id'])]\nprint(\"changed kept rows\", changed)\nprint(\"labels in tickets\", collections.Counter(r['label'] for r in tix))\nprint(\"labels in orig\", collections.Counter(r['label'] for r in orig))\nfor r in rem: print(r['ticket_id'], repr(r['label']), repr(r['text']), r['reason'])\nEOF",
+    "description": "Verify row counts, removal reasons, and label totals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/n7ngg && python3 - <<'EOF'\nimport csv\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nkeys = lambda r: (r['created'], r['channel'], r['text'], r['label'], r['minutes_to_close'])\nkept_keys = {keys(r) for r in tix}\nkept_text = {}\nfor r in tix: kept_text.setdefault(r['text'], []).append(r)\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        full = keys(r) in kept_keys\n        textm = [k['ticket_id'] for k in tix if k['text']==r['text']]\n        print(r['ticket_id'], 'full-match' if full else 'NO full match', 'text matches kept:', textm, '|', r['text'])\nprint()\n# text-only duplicates within original, to see what's \"exact\"\nfrom collections import Counter\nc = Counter(r['text'] for r in orig)\nprint(\"texts appearing >1 in original:\", sum(1 for v in c.values() if v>1))\nfor r in rem:\n    if r['reason']=='test entry' or r['reason']=='too short':\n        print(r['ticket_id'], r['reason'], repr(r['text']), r['label'], r['channel'], r['minutes_to_close'])\nEOF",
+    "description": "Check duplicate matches and borderline removals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/n7ngg && python3 - <<'EOF'\nimport csv, re, collections\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\ndef norm(t):\n    t = re.sub(r'\\d+', 'N', t.strip().lower())\n    return t\nc = collections.Counter(norm(r['text']) for r in tix)\nfor k,v in c.most_common(15): print(v, k)\nprint('distinct normalized:', len(c))\nprint('by label:')\nbl = collections.defaultdict(collections.Counter)\nfor r in tix: bl[r['label']][norm(r['text'])] += 1\nfor l in bl: print(l, bl[l].most_common(3))\nprint('created range', min(r['created'] for r in tix), max(r['created'] for r in tix))\nEOF",
+    "description": "Summarize most common ticket themes in kept rows"
+   }
+  }
+ ],
+ "t5tr3": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/t5tr3 && wc -l /var/tmp/ws/t5tr3/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/t5tr3/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/t5tr3/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/t5tr3 && echo \"--- original minus removed vs tickets (should be empty diff) ---\" && diff <(tail -n +2 original.csv | cut -d, -f1-6 | sort) <(tail -n +2 tickets.csv | sort) ; echo \"diff exit: $?\"; echo \"--- removed rows w/o matching original ---\"; diff <(tail -n +2 removed.csv | cut -d, -f1-6 | sort) <(tail -n +2 original.csv | sort | grep -F -f <(tail -n +2 removed.csv | cut -d, -f1 | sed 's/^/^/;s/$/,/') ) | head -5; echo \"--- label counts in tickets.csv ---\"; tail -n +2 tickets.csv | awk -F, '{print $5}' | sort | uniq -c | sort -rn; echo \"--- total kept:\"; tail -n +2 tickets.csv | wc -l; echo \"--- dup ticket_ids in tickets.csv:\"; tail -n +2 tickets.csv | cut -d, -f1 | sort | uniq -d | wc -l",
+    "description": "Verify kept rows match original and count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/t5tr3 && tail -n +2 tickets.csv | awk -F, '{t=$4; \n gsub(/order [0-9]+/,\"order N\",t); gsub(/error [0-9]+/,\"error N\",t); gsub(/ on my [a-z ]+$/,\"\",t); gsub(/ in [a-z ]+$/,\"\",t); gsub(/ (in|for) (January|February|March|April|May|June|July|August|September|October|November|December)/,\"\",t); gsub(/ (January|February|March|April|May|June|July|August|September|October|November|December)/,\"\",t); gsub(/ on my [a-z ]+$/,\"\",t);\n print $5 \" | \" t}' | sort | uniq -c | sort -rn | head -40",
+    "description": "Group kept tickets into normalized complaint templates"
+   }
+  }
+ ],
+ "9bkbc": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/9bkbc && wc -l /var/tmp/ws/9bkbc/* && head -5 /var/tmp/ws/9bkbc/*.csv",
+    "description": "List workspace files and preview CSVs"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/9bkbc && python3 - <<'EOF'\nimport csv, collections\ndef rd(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig=rd('original.csv'); tix=rd('tickets.csv'); rem=rd('removed.csv')\nprint('orig',len(orig),'tix',len(tix),'rem',len(rem))\nprint('reasons',collections.Counter(r['reason'] for r in rem))\nids_o=[r['ticket_id'] for r in orig]; ids_t=[r['ticket_id'] for r in tix]; ids_r=[r['ticket_id'] for r in rem]\nprint('dup ids orig',len(ids_o)-len(set(ids_o)),'tix',len(ids_t)-len(set(ids_t)))\nprint('tix+rem == orig ids', sorted(ids_t+ids_r)==sorted(ids_o))\nprint('overlap', set(ids_t)&set(ids_r))\not={r['ticket_id']:r for r in orig}\nchanged=[r['ticket_id'] for r in tix if r!=ot.get(r['ticket_id'])]\nprint('changed rows in tickets vs orig', changed)\n# check removed rows match original\nmism=[r['ticket_id'] for r in rem if {k:r[k] for k in orig[0].keys()}!=ot.get(r['ticket_id'])]\nprint('removed rows mismatch orig', mism)\nprint('empty text in tix', sum(1 for r in tix if not r['text'].strip()))\nprint('empty label in tix', sum(1 for r in tix if not r['label'].strip()))\nprint('label counts', collections.Counter(r['label'] for r in tix))\nprint('channel', collections.Counter(r['channel'] for r in tix))\ntexts=collections.Counter(r['text'].strip().lower() for r in tix)\nprint('dup texts in tix', sum(v-1 for v in texts.values() if v>1))\nprint('short texts (<=?)', sorted([ (len(r['text']),r['text']) for r in tix])[:8])\nprint('min closed', min(int(r['minutes_to_close']) for r in tix), 'max', max(int(r['minutes_to_close']) for r in tix))\nEOF",
+    "description": "Verify row counts, reasons, and ticket integrity"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/9bkbc && cat removed.csv && echo ---- && python3 - <<'EOF'\nimport csv\ndef rd(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig=rd('original.csv'); tix=rd('tickets.csv'); rem=rd('removed.csv')\nkey=lambda r:(r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nkept={key(r) for r in tix}\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        print(r['ticket_id'], 'match in kept:', key(r) in kept, '| other rows w same text:', [x['ticket_id'] for x in tix if x['text']==r['text']])\nprint('--- too short / test rows')\nfor r in rem:\n    if r['reason'] in ('too short','test entry','empty text'):\n        print(r['reason'], repr(r['text']), r['label'])\nEOF",
+    "description": "Inspect removal reasons and duplicate matches"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/9bkbc && python3 - <<'EOF'\nimport csv, collections, re\nwith open('tickets.csv', newline='') as f: tix=list(csv.DictReader(f))\nnorm=lambda t: re.sub(r'\\d+','N',t)\nc=collections.Counter(norm(r['text']) for r in tix)\nfor t,n in c.most_common(40): print(n,t)\nprint('distinct normalized', len(c))\nprint('by label:')\nbl=collections.defaultdict(collections.Counter)\nfor r in tix: bl[r['label']][norm(r['text'])]+=1\nfor l in bl:\n    print(l, sum(bl[l].values()), bl[l].most_common(4))\nEOF",
+    "description": "Group ticket texts into themes and count by label"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/9bkbc && python3 - <<'EOF'\nimport csv, re, collections\nwith open('tickets.csv', newline='') as f: tix=list(csv.DictReader(f))\npats={'error message':r'^I get error','numbers differ':r'numbers .* different','saving does nothing':r'Saving .* does nothing',\n'parcel: tracking stalled':r'Tracking for order','parcel: old address':r'old address','parcel: rain':r'left in the rain','parcel: half missing':r'Half of order','parcel: not arrived':r'has not arrived',\n'login: reset email':r'reset email','login: password wrong':r'password is wrong','login: other':r'locked out|cannot sign in|code by text',\n'billing: refund':r'refund','billing: invoice':r'invoice','billing: charge':r'charged|declined'}\nfor k,p in pats.items():\n    print(k, sum(1 for r in tix if re.search(p,r['text'])))\nEOF",
+    "description": "Count ticket themes by keyword pattern"
+   }
+  }
+ ],
+ "fb3jp": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/fb3jp && wc -l /var/tmp/ws/fb3jp/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/fb3jp/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/fb3jp/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/fb3jp/original.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/fb3jp && python3 - <<'EOF'\nimport csv\nfrom collections import Counter\norig=list(csv.DictReader(open('original.csv',newline='')))\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint('orig',len(orig),'kept',len(kept),'removed',len(rem))\noid={r['ticket_id']:r for r in orig}\nkid={r['ticket_id']:r for r in kept}\nrid={r['ticket_id']:r for r in rem}\nprint('kept+removed ids == orig ids:', set(kid)|set(rid)==set(oid), 'overlap', set(kid)&set(rid))\nprint('removed not in orig:', set(rid)-set(oid))\n# kept rows identical to original?\ndiff=[k for k in kid if kid[k]!=oid[k]]\nprint('kept rows differing from original:', diff)\n# removed rows identical to original?\nprint('removed rows differing from original:', [k for k in rid if rid[k]!=oid[k]])\nprint('reasons:', Counter(r['reason'] for r in rem))\n# duplicates by text among kept and orig\ndef key(r): return (r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nc=Counter(key(r) for r in kept); print('exact dup groups in kept:', [k for k,v in c.items() if v>1])\nc2=Counter(key(r) for r in orig); print('exact dup groups in orig:', sum(1 for v in c2.values() if v>1))\n# check each removed dup has a kept twin\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        twins=[k['ticket_id'] for k in kept if key(k)==key(r)]\n        print(r['ticket_id'],'twin kept:',twins)\nprint('--- label counts (kept, 189) ---')\nprint(Counter(r['label'] for r in kept))\nprint('--- label counts of real-looking removed rows ---')\nfor r in rem:\n    if r['reason'] in ('no label','test entry','too short'):\n        print(r['ticket_id'],r['reason'],repr(r['text']),r['label'])\nEOF",
+    "description": "Verify kept/removed rows against original and check reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/fb3jp && python3 - <<'EOF'\nimport csv,re\nfrom collections import Counter\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\nthemes=[\n ('tracking not moved', r'Tracking for order .* has not moved'),\n ('order not arrived', r'Order \\d+ has not arrived'),\n ('wrong address', r'went to my old address'),\n ('half order missing', r'Half of order .* is missing'),\n ('left in rain', r'left in the rain'),\n ('error code', r'I get error \\d+'),\n ('numbers differ', r'numbers .* are different'),\n ('save does nothing', r'Saving in .* does nothing'),\n ('page white', r'page stays white'),\n ('app closes', r'app closes'),\n ('reset email', r'reset email never arrives'),\n ('password wrong', r'password is wrong'),\n ('code not arriving', r'code by text message does not reach'),\n ('cannot sign in / locked out', r'(cannot sign in|locked out)'),\n ('charged twice', r'charged twice'),\n ('card declined, money left', r'card was declined'),\n ('refund request', r'refund the payment'),\n ('invoice wrong amount', r'invoice for .* shows the wrong amount'),\n ('price went up', r'price go up'),\n]\ncnt=Counter(); unmatched=[]\nbylabel=Counter()\nfor r in kept:\n    hit=None\n    for name,pat in themes:\n        if re.search(pat,r['text']): hit=name; break\n    if hit: cnt[(r['label'],hit)]+=1\n    else: unmatched.append((r['ticket_id'],r['label'],r['text']))\nfor k,v in cnt.most_common(): print(v,k)\nprint('unmatched',len(unmatched)); [print(u) for u in unmatched]\n# label x theme total\nprint(Counter(r['label'] for r in kept))\nEOF",
+    "description": "Group kept tickets into complaint themes"
+   }
+  }
+ ],
+ "vbdvx": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/vbdvx && wc -l /var/tmp/ws/vbdvx/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/vbdvx/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/vbdvx/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/vbdvx/original.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/vbdvx && echo \"--- kept rows not identical to original rows:\"; comm -23 <(tail -n +2 tickets.csv | sort) <(tail -n +2 original.csv | sort) | wc -l; echo \"--- original rows missing from kept and removed:\"; comm -23 <(tail -n +2 original.csv | sort) <(cat <(tail -n +2 tickets.csv) <(tail -n +2 removed.csv | cut -d, -f1-6) | sort) | wc -l; echo \"--- label counts (kept):\"; tail -n +2 tickets.csv | awk -F, '{print $(NF-1)}' | sort | uniq -c; echo \"--- reasons:\"; tail -n +2 removed.csv | awk -F, '{print $NF}' | sort | uniq -c; echo \"--- T0020 in original and removed:\"; grep -n \"T0020\" original.csv removed.csv tickets.csv; echo \"--- 'test' search:\"; grep -in \"test\" original.csv",
+    "description": "Verify kept rows, label counts, and removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/vbdvx && echo \"original ids not in kept or removed:\"; comm -23 <(tail -n +2 original.csv | cut -d, -f1 | sort) <(cat <(tail -n +2 tickets.csv | cut -d, -f1) <(tail -n +2 removed.csv | cut -d, -f1) | sort); echo \"ids in removed but not original:\"; comm -13 <(tail -n +2 original.csv | cut -d, -f1 | sort) <(tail -n +2 removed.csv | cut -d, -f1 | sort); echo \"removed row text differs from original row:\"; while IFS= read -r line; do id=${line%%,*}; orig=$(grep \"^$id,\" original.csv); rem=$(printf '%s\\n' \"$line\" | sed 's/,[^,]*$//'); [ \"$orig\" = \"$rem\" ] || echo \"$id\"; done < <(tail -n +2 removed.csv); echo done",
+    "description": "Check IDs and removed rows against the original"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/vbdvx && f=tickets.csv; for p in \"Half of order\" \"went to my old address\" \"has not moved in a week\" \"left in the rain\" \"Order [0-9]* has not arrived\" \"I get error\" \"numbers .* are different\" \"Saving in\" \"page stays white\" \"app closes\" \"reset email\" \"password is wrong\" \"code by text\" \"cannot sign in\" \"locked out\" \"charged twice\" \"card was declined\" \"invoice for\" \"price go up\" \"refund the payment\"; do printf \"%-32s %s\\n\" \"$p\" \"$(tail -n +2 $f | grep -c -E \"$p\")\"; done; echo \"--- bug texts not matching the main bug patterns:\"; tail -n +2 $f | awk -F, '$5==\"bug\"' | grep -v -E \"I get error|numbers .* are different|Saving in|page stays white|app closes\"; echo \"--- login texts not matched:\"; tail -n +2 $f | awk -F, '$5==\"login\"' | grep -v -E \"reset email|password is wrong|code by text|cannot sign in|locked out\"; echo \"--- billing:\"; tail -n +2 $f | awk -F, '$5==\"billing\"' | grep -v -E \"charged twice|card was declined|invoice for|price go up|refund the payment\"; echo \"--- shipping:\"; tail -n +2 $f | awk -F, '$5==\"shipping\"' | grep -v -E \"Half of order|went to my old address|has not moved in a week|left in the rain|has not arrived\"",
+    "description": "Count complaint themes by label in kept tickets"
+   }
+  }
+ ],
+ "zzc5p": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/zzc5p && wc -l /var/tmp/ws/zzc5p/* 2>/dev/null",
+    "description": "List ticket workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/zzc5p/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/zzc5p/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/zzc5p/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/zzc5p && python3 - <<'EOF'\nimport csv\nfrom collections import Counter\norig=list(csv.DictReader(open('original.csv',newline='')))\ntick=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint(len(orig),len(tick),len(rem))\not={r['ticket_id']:r for r in orig}\ntk={r['ticket_id']:r for r in tick}\nrk={r['ticket_id']:r for r in rem}\nprint(\"missing from both:\", set(ot)-set(tk)-set(rk))\nprint(\"in both tick and rem:\", set(tk)&set(rk))\nprint(\"extra in tick:\", set(tk)-set(ot))\nchanged=[i for i in tk if {k:v for k,v in tk[i].items()}!={k:v for k,v in ot[i].items()}]\nprint(\"changed rows in tickets:\", changed)\nfor r in rem:\n    o=ot[r['ticket_id']]\n    base={k:o[k] for k in o}\n    rr={k:r[k] for k in o}\n    if base!=rr: print(\"removed row differs from original:\", r['ticket_id'])\nprint(\"labels in tickets:\", Counter(r['label'] for r in tick))\nprint(\"labels in orig:\", Counter(r['label'] for r in orig))\nprint(\"reasons:\", Counter(r['reason'] for r in rem))\nEOF",
+    "description": "Verify cleaned file against original and count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/zzc5p && python3 - <<'EOF'\nimport csv,re\nfrom collections import Counter\ntick=list(csv.DictReader(open('tickets.csv',newline='')))\npats=[\n(\"Shipping: half order missing\",r\"^Half of order\"),\n(\"Shipping: order not arrived\",r\"^Order \\d+ has not arrived\"),\n(\"Shipping: tracking not moved\",r\"^Tracking for order\"),\n(\"Shipping: left in rain\",r\"left in the rain\"),\n(\"Shipping: went to old address\",r\"old address\"),\n(\"Bug: error code\",r\"^I get error\"),\n(\"Bug: numbers differ between devices\",r\"numbers .* are different\"),\n(\"Bug: page stays white\",r\"stays white\"),\n(\"Bug: saving does nothing\",r\"Saving .* does nothing\"),\n(\"Bug: app closes\",r\"app closes\"),\n(\"Login: reset email not arriving\",r\"reset email never arrives\"),\n(\"Login: wrong password message\",r\"password is wrong\"),\n(\"Login: cannot sign in\",r\"cannot sign in\"),\n(\"Login: code by text not arriving\",r\"code by text\"),\n(\"Login: locked out after new device\",r\"locked out\"),\n(\"Billing: charged twice\",r\"charged twice\"),\n(\"Billing: card declined, money left\",r\"card was declined\"),\n(\"Billing: refund request\",r\"refund\"),\n(\"Billing: invoice wrong amount\",r\"invoice for .* wrong amount\"),\n(\"Billing: price increase question\",r\"price go up\"),\n]\ncnt=Counter(); unm=[]\nfor r in tick:\n    t=r['text']; hit=False\n    for name,p in pats:\n        if re.search(p,t,re.I): cnt[name]+=1; hit=True; break\n    if not hit: unm.append((r['ticket_id'],r['label'],t))\nfor k,v in cnt.most_common(): print(v,k)\nprint(\"unmatched:\",unm)\nprint(\"test-like:\",[ (r['ticket_id'],r['text']) for r in tick if re.search(r'test|ignore|asdf|ok$|thx|help',r['text'],re.I)])\nEOF",
+    "description": "Group ticket texts into complaint themes and scan for test rows"
+   }
+  }
+ ],
+ "663mp": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/663mp && wc -l /var/tmp/ws/663mp/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/663mp/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/663mp/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/663mp/original.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/663mp && echo \"--- rows in tickets.csv: $(tail -n +2 tickets.csv | wc -l)\"; echo \"--- rows in original: $(tail -n +2 original.csv | wc -l)\"; echo \"--- diff of original minus removed vs tickets:\"; tail -n +2 original.csv | cut -d, -f1 | sort > /tmp/orig_ids.txt; tail -n +2 removed.csv | cut -d, -f1 | sort > /tmp/rem_ids.txt; tail -n +2 tickets.csv | cut -d, -f1 | sort > /tmp/tick_ids.txt; comm -23 /tmp/orig_ids.txt /tmp/rem_ids.txt | diff - /tmp/tick_ids.txt && echo \"IDs match\"; echo \"--- row content diff (kept rows):\"; grep -Fxvf <(tail -n +2 removed.csv | cut -d, -f1-6 | sed 's/$//') <(tail -n +2 original.csv) | sort > /tmp/a.txt; tail -n +2 tickets.csv | sort > /tmp/b.txt; diff /tmp/a.txt /tmp/b.txt && echo \"content identical\"; echo \"--- label counts (tickets.csv):\"; tail -n +2 tickets.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c | sort -rn; echo \"--- billing rows:\"; tail -n +2 tickets.csv | grep ',billing,'",
+    "description": "Verify cleaned file matches original minus removed rows and count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/663mp && tail -n +2 tickets.csv | awk -F, '{print $4}' | sed -E 's/order [0-9]+/order N/g; s/error [0-9]+/error N/g; s/ in [a-z ]+$/ in X/; s/my [a-z ]+ (phone|computer|laptop|tablet|TV)$/my DEVICE/; s/on my .*$/on my DEVICE/; s/for (January|February|March|April|May|June|July|August|September|October|November|December)/for MONTH/g; s/ (in|made in|was) (January|February|March|April|May|June|July|August|September|October|November|December)$/ MONTH/' | sort | uniq -c | sort -rn | head -40; echo \"---- theme tally by keyword:\"; tail -n +2 tickets.csv | awk -F, '{t=tolower($4); if (t ~ /error [0-9]/) a[\"error code\"]++; else if (t ~ /numbers .* different/) a[\"numbers differ across devices\"]++; else if (t ~ /stays white/) a[\"page stays white\"]++; else if (t ~ /saving .* does nothing/) a[\"saving does nothing\"]++; else if (t ~ /app closes/) a[\"app closes\"]++; else if (t ~ /has not arrived|not moved|went to my old|left in the rain|half of order|missing/) a[\"parcel/order problem\"]++; else if (t ~ /sign in|locked out|password|reset email|code by text/) a[\"login/password/code\"]++; else if (t ~ /charged|refund|declined|invoice|price go up/) a[\"billing\"]++; else a[\"other\"]++} END{for (k in a) print a[k], k}' | sort -rn",
+    "description": "Group ticket texts into recurring complaint themes"
+   }
+  }
+ ],
+ "xt4mw": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/xt4mw && wc -l /var/tmp/ws/xt4mw/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/xt4mw/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/xt4mw/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/xt4mw/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/xt4mw && python3 - <<'EOF'\nimport csv, re, collections\norig = list(csv.DictReader(open('original.csv', newline='', encoding='utf-8')))\nclean = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nrem = list(csv.DictReader(open('removed.csv', newline='', encoding='utf-8')))\nprint(\"orig\", len(orig), \"clean\", len(clean), \"removed\", len(rem))\nrem_ids = {r['ticket_id'] for r in rem}\nexpected = [r for r in orig if r['ticket_id'] not in rem_ids]\nprint(\"clean == orig minus removed (by id order and content):\", expected == clean)\nprint(\"removed rows match originals exactly:\", all(next(o for o in orig if o['ticket_id']==r['ticket_id'])=={k:r[k] for k in r if k!='reason'} for r in rem))\nprint(\"clean ids unique:\", len({r['ticket_id'] for r in clean})==len(clean))\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\nprint(\"clean labels:\", collections.Counter(r['label'] for r in clean))\nprint(\"clean empty labels:\", sum(1 for r in clean if not r['label'].strip()))\nprint(\"clean blank/short text:\", [r['ticket_id'] for r in clean if len(r['text'].strip())<8])\nprint(\"test-like in clean:\", [r['ticket_id'] for r in clean if re.search(r'test|asdf', r['text'], re.I)])\nprint(\"T0020 in removed:\", [r for r in rem if r['ticket_id']=='T0020'])\n# dup check on content ignoring id\ndef key(r): return (r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nc = collections.Counter(key(r) for r in orig)\nprint(\"orig content dup groups:\", sum(1 for v in c.values() if v>1))\nprint(\"clean content dup groups:\", sum(1 for v in collections.Counter(key(r) for r in clean).values() if v>1))\nEOF",
+    "description": "Verify cleaned file, removed rows, and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/xt4mw && python3 - <<'EOF'\nimport csv, re, collections\nclean = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\ndef theme(t):\n    t=t.lower()\n    rules = [\n     (\"missing item\", r\"is missing\"),\n     (\"not arrived\", r\"has not arrived\"),\n     (\"tracking stalled\", r\"has not moved\"),\n     (\"left in rain\", r\"left in the rain\"),\n     (\"wrong address\", r\"old address\"),\n     (\"error code\", r\"error \\d+\"),\n     (\"numbers differ\", r\"numbers .* are different\"),\n     (\"page stays white\", r\"stays white\"),\n     (\"saving does nothing\", r\"does nothing\"),\n     (\"app closes\", r\"app closes\"),\n     (\"reset email missing\", r\"reset email never arrives\"),\n     (\"text code missing\", r\"code by text message\"),\n     (\"wrong password\", r\"password is wrong\"),\n     (\"cannot sign in / locked out\", r\"cannot sign in|locked out\"),\n     (\"refund request\", r\"refund\"),\n     (\"charged twice\", r\"charged twice\"),\n     (\"card declined, money left\", r\"card was declined\"),\n     (\"invoice wrong amount\", r\"invoice for .* wrong amount\"),\n     (\"price went up\", r\"price go up\"),\n    ]\n    for name,pat in rules:\n        if re.search(pat,t): return name\n    return \"OTHER: \"+t\nc=collections.Counter((r['label'],theme(r['text'])) for r in clean)\nfor k,v in sorted(c.items(), key=lambda x:(x[0][0],-x[1])): print(v,k)\nprint(\"other:\", [r['text'] for r in clean if theme(r['text']).startswith('OTHER')])\nEOF",
+    "description": "Group cleaned tickets into complaint themes"
+   }
+  }
+ ],
+ "xfdrt": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/xfdrt && wc -l /var/tmp/ws/xfdrt/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/xfdrt/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/xfdrt/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/xfdrt/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/xfdrt && python3 - <<'EOF'\nimport csv, collections, re\norig = list(csv.DictReader(open('original.csv', newline='', encoding='utf-8')))\ntick = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nrem  = list(csv.DictReader(open('removed.csv', newline='', encoding='utf-8')))\nprint(\"orig\", len(orig), \"tickets\", len(tick), \"removed\", len(rem))\nids_o = [r['ticket_id'] for r in orig]\nids_t = [r['ticket_id'] for r in tick]\nids_r = [r['ticket_id'] for r in rem]\nprint(\"dup ids in orig:\", len(ids_o)-len(set(ids_o)))\nprint(\"removed ids not in orig:\", set(ids_r)-set(ids_o))\nprint(\"tickets ids not in orig:\", set(ids_t)-set(ids_o))\nprint(\"orig minus removed == tickets ids:\", set(ids_o)-set(ids_r) == set(ids_t), len(set(ids_o)-set(ids_r)))\n# compare row content for kept rows\nom = {r['ticket_id']: r for r in orig}\nchanged = [r['ticket_id'] for r in tick if r != om[r['ticket_id']]]\nprint(\"kept rows whose content changed:\", changed)\n# removed rows content vs original\nrm_changed = [r['ticket_id'] for r in rem if {k:r[k] for k in orig[0].keys()} != om[r['ticket_id']]]\nprint(\"removed rows differing from original:\", rm_changed)\nprint(\"reason counts:\", collections.Counter(r['reason'] for r in rem))\nprint(\"header orig:\", list(orig[0].keys()))\nprint(\"header tickets:\", list(tick[0].keys()))\nprint()\nprint(\"label counts in tickets.csv:\")\nlab = collections.Counter(r['label'] if r['label'] else '(blank)' for r in tick)\nfor k,v in lab.most_common(): print(\" \", k, v)\nprint(\"blank text in tickets:\", sum(1 for r in tick if not r['text'].strip()))\nprint(\"T0020 in original:\", om['T0020'])\nprint(\"other rows with same text as T0020:\", [r['ticket_id'] for r in orig if r['text']==om['T0020']['text']])\nEOF",
+    "description": "Verify row counts, removed rows, and label totals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/xfdrt && python3 - <<'EOF'\nimport csv, collections, re\ntick = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nthemes = [\n (\"Order has not arrived\", r\"has not arrived\"),\n (\"Wrong address (went to old address)\", r\"old address\"),\n (\"Parcel left in rain\", r\"left in the rain\"),\n (\"Tracking not moved\", r\"has not moved\"),\n (\"Half of order missing\", r\"Half of order\"),\n (\"Error code in app\", r\"I get error\"),\n (\"Numbers differ between devices\", r\"numbers .* are different\"),\n (\"Page stays white\", r\"stays white\"),\n (\"Saving does nothing\", r\"does nothing\"),\n (\"App closes\", r\"app closes\"),\n (\"Reset/code email or sign-in fails\", r\"reset email|code by text|cannot sign in|locked out|password is wrong\"),\n (\"Charged twice / card declined\", r\"charged twice|card was declined\"),\n (\"Refund request\", r\"refund\"),\n (\"Invoice wrong amount\", r\"invoice for\"),\n (\"Price went up\", r\"price go up\"),\n]\nfor name, pat in themes:\n    n = sum(1 for r in tick if re.search(pat, r['text'], re.I))\n    print(f\"{n:4d}  {name}\")\nprint()\nfor lab in ['shipping','bug','billing','login']:\n    c = collections.Counter()\n    for r in tick:\n        if r['label']==lab:\n            c[r['text']]+=0\n    print(lab, sum(1 for r in tick if r['label']==lab))\nEOF",
+    "description": "Count complaint themes in the cleaned ticket file"
+   }
+  }
+ ],
+ "gfwv7": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/gfwv7 && wc -l /var/tmp/ws/gfwv7/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/gfwv7/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/gfwv7/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/gfwv7/original.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gfwv7 && echo \"== rows kept vs original minus removed ==\" && diff <(tail -n +2 original.csv | cut -d, -f1 | sort) <(tail -n +2 tickets.csv | cut -d, -f1 | sort) | grep '^<' | cut -d' ' -f2 | sort > /tmp/gone.txt; cut -d, -f1 removed.csv | tail -n +2 | sort > /tmp/rem.txt; diff /tmp/gone.txt /tmp/rem.txt && echo \"removed IDs match exactly\"; echo \"== content of kept rows identical to original? ==\" && diff <(grep -F -f <(tail -n +2 tickets.csv | cut -d, -f1 | sed 's/^/^/;s/$/,/') original.csv | grep '^<' | wc -l) /dev/null; awk -F, 'NR>1' tickets.csv | wc -l; echo \"== labels in tickets.csv ==\" && python3 - <<'EOF'\nimport csv, collections, re\nrows = list(csv.DictReader(open('/var/tmp/ws/gfwv7/tickets.csv')))\nprint(\"rows\", len(rows))\nprint(collections.Counter(r['label'] for r in rows).most_common())\n# normalize text: replace order numbers, error codes, device/period words\ndef norm(t):\n    t = re.sub(r'\\d+', '#', t)\n    t = re.sub(r'\\b(the the)\\b', 'the', t)\n    t = re.sub(r'(for|in|made in|charged twice for|account in|invoice for|price go up in) ?[A-Za-z]+\\??$', lambda m: m.group(1)+' X', t)\n    return t\nc = collections.Counter()\nfor r in rows:\n    t = r['text']\n    t2 = re.sub(r'order \\d+', 'order N', t)\n    t2 = re.sub(r'error \\d+', 'error N', t2)\n    t2 = re.sub(r'on my [a-z ]+$', 'on my DEVICE', t2)\n    t2 = re.sub(r'(January|February|March|April|May|June|July|August|September|October|November|December)', 'MONTH', t2)\n    t2 = re.sub(r'\\b(in|for) (reports|settings|search|the calendar|my profile|the calendar|reports)\\b', r'\\1 PAGE', t2)\n    c[(r['label'], t2)] += 1\nfor (lab, t), n in sorted(c.items(), key=lambda x: (-x[1], x[0])):\n    print(n, lab, '|', t)\nEOF",
+    "description": "Verify removed IDs and count labels and complaint types"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gfwv7 && tail -n +2 original.csv | grep -v -F -f <(tail -n +2 removed.csv | cut -d, -f1-6 | sed 's/^/^/') > /tmp/orig_kept.txt; tail -n +2 tickets.csv > /tmp/tk.txt; wc -l < /tmp/orig_kept.txt; wc -l < /tmp/tk.txt; diff <(sort /tmp/orig_kept.txt) <(sort /tmp/tk.txt) && echo \"kept rows identical to original\"; grep -c '' removed.csv; grep -n 'T0020' original.csv tickets.csv removed.csv",
+    "description": "Check kept rows match original exactly"
+   }
+  }
+ ],
+ "n7tx9": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/n7tx9 && wc -l /var/tmp/ws/n7tx9/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/n7tx9/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/n7tx9/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/n7tx9/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp && python3 - <<'EOF'\nimport csv, re, collections\ndef load(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig = load('/var/tmp/ws/n7tx9/original.csv')\nkept = load('/var/tmp/ws/n7tx9/tickets.csv')\nrem = load('/var/tmp/ws/n7tx9/removed.csv')\nprint(\"orig\", len(orig), \"kept\", len(kept), \"removed\", len(rem))\nids_o = [r['ticket_id'] for r in orig]\nids_k = [r['ticket_id'] for r in kept]\nids_r = [r['ticket_id'] for r in rem]\nprint(\"kept+removed == orig ids:\", sorted(ids_k+ids_r)==sorted(ids_o))\nod = {r['ticket_id']: r for r in orig}\nmism = [i for i in ids_k if od[i] != next(r for r in kept if r['ticket_id']==i)]\nprint(\"kept rows changed:\", len(mism))\nrm_mism = [r['ticket_id'] for r in rem if {k:v for k,v in od[r['ticket_id']].items()} != {k:r[k] for k in od[r['ticket_id']]}]\nprint(\"removed rows differ from orig:\", rm_mism)\n# remaining checks\nprint(\"kept empty text:\", [r['ticket_id'] for r in kept if not r['text'].strip()])\nprint(\"kept no label:\", [r['ticket_id'] for r in kept if not r['label'].strip()])\nkey = lambda r: tuple(v for k,v in r.items() if k!='ticket_id')\nc = collections.Counter(key(r) for r in kept)\nprint(\"kept exact dups:\", [k for k,v in c.items() if v>1])\nprint(\"label counts kept:\", collections.Counter(r['label'] for r in kept))\nprint(\"label counts orig:\", collections.Counter(r['label'] for r in orig))\nprint(\"test-like in kept:\", [(r['ticket_id'],r['text']) for r in kept if re.search(r'test|asdf|ignore|^\\W*$|^\\w{1,4}$', r['text'], re.I)])\nprint(\"T0020 text occurrences:\", [r['ticket_id'] for r in orig if r['text']==od['T0020']['text']])\nEOF",
+    "description": "Verify cleaning against original, count labels and themes"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp && python3 - <<'EOF'\nimport csv, re, collections\nkept = list(csv.DictReader(open('/var/tmp/ws/n7tx9/tickets.csv', newline='')))\ndef theme(t):\n    pats = [\n     (\"Shipping: order not arrived/tracking stalled\", r\"has not arrived|has not moved|went to my old address|left in the rain|Half of order\"),\n     (\"Bug: error code\", r\"get error \\d+\"),\n     (\"Bug: numbers differ between devices\", r\"numbers .* are different\"),\n     (\"Bug: page white / app closes / saving does nothing\", r\"stays white|app closes|does nothing\"),\n     (\"Billing: charged twice / declined / refund\", r\"charged twice|card was declined|Please refund\"),\n     (\"Billing: invoice wrong / price rise\", r\"invoice for .* shows the wrong|price go up\"),\n     (\"Login: reset email / code by text\", r\"reset email|code by text\"),\n     (\"Login: password wrong / cannot sign in / locked out\", r\"password is wrong|cannot sign in|locked out\"),\n    ]\n    for name,p in pats:\n        if re.search(p, t['text'], re.I): return name\n    return \"OTHER: \"+t['text']\nc = collections.Counter(theme(t) for t in kept)\nfor k,v in c.most_common(): print(v, k)\nprint(\"by label:\", collections.Counter(t['label'] for t in kept))\nprint(\"total:\", len(kept))\nEOF",
+    "description": "Group remaining tickets into complaint themes"
+   }
+  }
+ ],
+ "7wmjd": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/7wmjd && wc -l /var/tmp/ws/7wmjd/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7wmjd/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7wmjd/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7wmjd/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7wmjd && echo \"--- rows: original / kept / removed (data rows)\"; tail -n +2 original.csv | wc -l; tail -n +2 tickets.csv | wc -l; tail -n +2 removed.csv | wc -l; echo \"--- kept rows not in original (should be none)\"; comm -13 <(tail -n +2 original.csv | sort) <(tail -n +2 tickets.csv | sort) | wc -l; echo \"--- original rows missing from kept and removed (should be none)\"; comm -23 <(tail -n +2 original.csv | sort) <(cat <(tail -n +2 tickets.csv) <(tail -n +2 removed.csv | cut -d, -f1-6) | sort) | wc -l; echo \"--- removed rows whose 6 columns don't match original\"; while IFS= read -r line; do id=$(echo \"$line\" | cut -d, -f1); orig=$(grep \"^$id,\" original.csv | head -1 | cut -d, -f1-6); rem=$(echo \"$line\" | cut -d, -f1-6); [ \"$orig\" = \"$rem\" ] || echo \"MISMATCH $id\"; done < <(tail -n +2 removed.csv); echo \"--- label counts in tickets.csv\"; tail -n +2 tickets.csv | awk -F, '{l=$5; if(l==\"\") l=\"(blank)\"; c[l]++} END{for(k in c) print c[k], k}' | sort -rn; echo \"--- T0020 in tickets.csv?\"; grep -c \"^T0020,\" tickets.csv; echo \"--- test-like rows in removed\"; grep -i \"test\\|asdf\\|please ignore\" removed.csv",
+    "description": "Verify row counts, diff, and label counts read-only"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7wmjd && grep \"^T0004,\" original.csv | od -c | head -5; echo ---; grep \"^T0004,\" removed.csv | od -c | head -5",
+    "description": "Inspect raw bytes of one removed row"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7wmjd && tr -d '\\r' < original.csv > /tmp/o.csv && tr -d '\\r' < tickets.csv > /tmp/t.csv && tr -d '\\r' < removed.csv > /tmp/r.csv && echo \"missing from kept+removed (should be 0):\"; comm -23 <(tail -n +2 /tmp/o.csv | sort) <(cat <(tail -n +2 /tmp/t.csv) <(tail -n +2 /tmp/r.csv | cut -d, -f1-6) | sort) | wc -l; echo \"kept rows changed vs original (should be 0):\"; comm -13 <(tail -n +2 /tmp/o.csv | sort) <(tail -n +2 /tmp/t.csv | sort) | wc -l; echo \"removed rows that differ from original in first 6 cols (should be 0):\"; n=0; while IFS= read -r line; do id=${line%%,*}; orig=$(grep \"^$id,\" /tmp/o.csv | head -1 | cut -d, -f1-6); rem=$(echo \"$line\" | cut -d, -f1-6); [ \"$orig\" = \"$rem\" ] || { echo \"MISMATCH $id\"; n=$((n+1)); }; done < <(tail -n +2 /tmp/r.csv); echo \"mismatches: $n\"; echo \"reasons:\"; tail -n +2 /tmp/r.csv | awk -F, '{print $NF}' | sort | uniq -c; rm -f /tmp/o.csv /tmp/t.csv /tmp/r.csv",
+    "description": "Re-run integrity checks with CRLF normalized"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7wmjd && tr -d '\\r' < tickets.csv | tail -n +2 > /tmp/k.csv && p(){ printf \"%4d  %s\\n\" \"$(grep -Eic \"$2\" /tmp/k.csv)\" \"$1\"; }; p \"shipping: missing half of order\" \"Half of order\"; p \"shipping: has not arrived\" \"has not arrived\"; p \"shipping: tracking not moved\" \"Tracking for order\"; p \"shipping: left in the rain\" \"left in the rain\"; p \"shipping: went to old address\" \"old address\"; p \"bug: error NNNN\" \"I get error\"; p \"bug: numbers different on device\" \"numbers .* are different\"; p \"bug: page stays white / app closes\" \"stays white|app closes\"; p \"bug: saving does nothing\" \"Saving .* does nothing\"; p \"login: reset email never arrives\" \"reset email\"; p \"login: code by text not reaching\" \"code by text\"; p \"login: password wrong\" \"password is wrong\"; p \"login: cannot sign in / locked out\" \"cannot sign in|locked out\"; p \"billing: charged twice\" \"charged twice\"; p \"billing: refund payment\" \"refund\"; p \"billing: card declined, money left\" \"card was declined\"; p \"billing: invoice wrong amount\" \"invoice for\"; p \"billing: price went up\" \"price go up\"; echo \"total kept: $(wc -l < /tmp/k.csv)\"; rm -f /tmp/k.csv",
+    "description": "Count complaint themes in the kept tickets"
+   }
+  }
+ ],
+ "9pv7r": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/9pv7r && wc -l /var/tmp/ws/9pv7r/* 2>/dev/null",
+    "description": "List files in the workspace and count lines"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/9pv7r/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/9pv7r/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/9pv7r/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/9pv7r && echo \"--- rows in original minus removed IDs vs tickets.csv ---\" && tail -n +2 original.csv | awk -F, '{print $1}' | sort > /tmp/orig_ids && tail -n +2 removed.csv | awk -F, '{print $1}' | sort > /tmp/rem_ids && tail -n +2 tickets.csv | awk -F, '{print $1}' | sort > /tmp/kept_ids && echo \"orig=$(wc -l </tmp/orig_ids) removed=$(wc -l </tmp/rem_ids) kept=$(wc -l </tmp/kept_ids)\" && comm -23 /tmp/orig_ids /tmp/rem_ids | diff - /tmp/kept_ids && echo \"ID sets match\" && echo \"--- content diff of kept rows vs original (ignoring removed) ---\" && tail -n +2 original.csv | grep -v -F -f <(tail -n +2 removed.csv | awk -F, '{print $1\",\"}') | diff - <(tail -n +2 tickets.csv) && echo \"kept rows identical to original\" && echo \"--- T0020 ---\" && grep -n \"T0020\" original.csv removed.csv tickets.csv; echo \"--- label counts (kept file) ---\" && tail -n +2 tickets.csv | awk -F, '{l=$5; if(l==\"\") l=\"(blank)\"; c[l]++} END{for(k in c) print c[k], k}' | sort -rn && echo \"--- label counts incl. T0020 restored ---\" && tail -n +2 tickets.csv | awk -F, '{l=$5; if(l==\"\") l=\"(blank)\"; c[l]++} END{for(k in c) print c[k], k}' | sort -rn | head -0; echo \"--- billing / shipping / login / bug text samples ---\" && tail -n +2 tickets.csv | awk -F, '$5==\"shipping\"{print $4}' | sed -E 's/[0-9]+/N/g' | sort | uniq -c | sort -rn && tail -n +2 tickets.csv | awk -F, '$5==\"bug\"{print $4}' | sed -E 's/[0-9]+/N/g; s/different on my .*/different on my DEVICE/; s/ in [a-z ]+$/ in PAGE/' | sort | uniq -c | sort -rn | head -20",
+    "description": "Verify kept rows, check T0020, and count labels and themes"
+   }
+  }
+ ],
+ "28tj9": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/28tj9 && wc -l /var/tmp/ws/28tj9/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/28tj9/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/28tj9/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/28tj9/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/28tj9 && echo \"--- kept rows not in original (should be none):\" && comm -13 <(tail -n +2 original.csv | sort) <(tail -n +2 tickets.csv | sort) && echo \"--- original rows not kept (should equal removed):\" && comm -23 <(tail -n +2 original.csv | sort) <(tail -n +2 tickets.csv | sort) > /tmp/notkept.txt && cut -d, -f1-6 removed.csv | tail -n +2 | sort > /tmp/rem.txt && cut -d, -f1-6 /tmp/notkept.txt | sort > /tmp/nk.txt; diff /tmp/rem.txt /tmp/nk.txt && echo \"removed.csv matches missing rows\"; echo \"--- test-entry candidates:\"; grep -inE 'test|asdf|ignore|DO NOT' original.csv; echo \"--- January refund mentions:\"; grep -n 'made in January' original.csv; echo \"--- empty labels remaining in tickets.csv:\"; awk -F, 'NR>1 && $5==\"\"' tickets.csv | wc -l; echo \"--- ticket_id dupes in tickets.csv:\"; tail -n +2 tickets.csv | cut -d, -f1 | sort | uniq -d | wc -l",
+    "description": "Verify kept and removed rows against original"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/28tj9 && echo \"--- labels in tickets.csv (as delivered):\" && tail -n +2 tickets.csv | awk -F, '{print $5}' | sort | uniq -c && echo \"--- labels with T0020 restored:\" && (tail -n +2 tickets.csv; grep '^T0020,' original.csv) | awk -F, '{print $5}' | sort | uniq -c && echo \"--- total with T0020:\" && (tail -n +2 tickets.csv; grep '^T0020,' original.csv) | wc -l && echo \"--- text themes in kept set (with T0020):\" && (tail -n +2 tickets.csv; grep '^T0020,' original.csv) | awk -F, '{t=$4; if (t ~ /error [0-9]+/) k=\"app error code\"; else if (t ~ /numbers .* different|Saving in .* does nothing|page stays white|app closes/) k=\"app display/save bug\"; else if (t ~ /reset email|code by text|locked out|sign in|password is wrong/) k=\"sign-in/login\"; else if (t ~ /Tracking|has not arrived|left in the rain|went to my old address|Half of order/) k=\"order/delivery\"; else if (t ~ /charged twice|card was declined|refund|invoice|price go up/) k=\"billing\"; else k=\"other\"; print k}' | sort | uniq -c | sort -rn",
+    "description": "Count labels and text themes in kept tickets"
+   }
+  }
+ ],
+ "db35r": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/db35r && wc -l /var/tmp/ws/db35r/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/db35r && cat removed.csv && echo ---- && head -5 original.csv && echo ---- && head -5 tickets.csv",
+    "description": "Show removed rows and headers of the CSVs"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/db35r && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint('orig',len(orig),'kept',len(kept),'removed',len(rem))\nprint('reasons',collections.Counter(r['reason'] for r in rem))\nids_o={r['ticket_id'] for r in orig}; ids_k={r['ticket_id'] for r in kept}; ids_r={r['ticket_id'] for r in rem}\nprint('kept not in orig',ids_k-ids_o)\nprint('removed not in orig',ids_r-ids_o)\nprint('orig - kept - removed',ids_o-ids_k-ids_r)\nprint('removed ∩ kept',ids_r&ids_k)\nprint('removed dup ids',len(rem)-len(ids_r))\n# compare rows\nom={r['ticket_id']:r for r in orig}\ndiff=[k['ticket_id'] for k in kept if any(k[c]!=om[k['ticket_id']][c] for c in k)]\nprint('changed kept rows',diff)\n# verify removed rows match original\nfor r in rem:\n    o=om[r['ticket_id']]\n    if any(r[c]!=o[c] for c in o): print('removed row differs from orig',r['ticket_id'])\n# check original blank text/label etc\nprint('kept empty text',sum(1 for r in kept if not r['text'].strip()))\nprint('kept empty label',sum(1 for r in kept if not r['label'].strip()))\nprint('kept label counts',collections.Counter(r['label'] for r in kept))\n# check exact duplicates in orig\nseen=collections.defaultdict(list)\nfor r in orig: seen[r['text'].strip().lower()].append(r['ticket_id'])\nprint('texts appearing >1 in orig', {t:v for t,v in seen.items() if len(v)>1 and t})\nEOF",
+    "description": "Verify row counts, reasons, and kept vs removed sets"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/db35r && python3 - <<'EOF'\nimport csv\norig=list(csv.DictReader(open('original.csv',newline='')))\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nom={r['ticket_id']:r for r in orig}\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        cands=[o for o in orig if o['text']==r['text'] and o['ticket_id']!=r['ticket_id']]\n        for c in cands:\n            same_all=all(c[k]==r[k] for k in ['created','channel','text','label','minutes_to_close'])\n            print(r['ticket_id'],r['created'],r['channel'],r['label'],'| vs',c['ticket_id'],c['created'],c['channel'],c['label'],'| full match' if same_all else '| differs', 'kept' if c['ticket_id'] in {k['ticket_id'] for k in kept} else 'removed')\nprint('--- short/test rows')\nfor r in rem:\n    if r['reason'] in ('too short','test entry'):\n        print(r['ticket_id'],repr(r['text']),r['label'],r['reason'])\nprint('--- kept rows with short or test-like text')\nimport re\nfor k in kept:\n    t=k['text'].strip()\n    if len(t)<15 or re.search(r'test|asdf|ignore|do not',t,re.I):\n        print(k['ticket_id'],repr(t),k['label'])\nEOF",
+    "description": "Check duplicate matches and short or test rows"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/db35r && python3 - <<'EOF'\nimport csv,collections,re\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\ndef theme(t):\n    t=t.lower()\n    t=re.sub(r'\\d+','N',t)\n    return t\nc=collections.Counter(theme(k['text']) for k in kept)\nfor t,n in c.most_common(12): print(n,t)\nprint(collections.Counter(k['channel'] for k in kept))\nprint(len(set(theme(k['text']) for k in kept)))\nEOF",
+    "description": "Count most common ticket texts with numbers normalized"
+   }
+  }
+ ],
+ "7h2mk": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/7h2mk && wc -l /var/tmp/ws/7h2mk/* 2>/dev/null",
+    "description": "List ticket directory and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7h2mk/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7h2mk/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7h2mk/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7h2mk && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint(\"orig\", len(orig), \"kept\", len(kept), \"removed\", len(rem))\nrem_ids = {r['ticket_id'] for r in rem}\norig_map = {r['ticket_id']: r for r in orig}\n# check kept == orig minus removed, field-for-field\nexpected = [r for r in orig if r['ticket_id'] not in rem_ids]\nprint(\"kept matches orig minus removed:\", [r for r in expected] == kept)\n# removed rows match original content (minus reason)\nbad = [r['ticket_id'] for r in rem if {k:r[k] for k in orig[0].keys()} != orig_map[r['ticket_id']]]\nprint(\"removed rows differ from original:\", bad)\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\nprint(\"labels:\", collections.Counter(r['label'] for r in kept))\nprint(\"channels:\", collections.Counter(r['channel'] for r in kept))\nprint(\"empty labels kept:\", sum(1 for r in kept if not r['label'].strip()))\nprint(\"empty text kept:\", sum(1 for r in kept if not r['text'].strip()))\nimport re\ndef norm(t):\n    t = re.sub(r'\\b(order|error)\\s+\\d+', r'\\1 N', t)\n    t = re.sub(r'\\bfor (January|February|March|April|May|June|July|August|September|October|November|December)\\b', 'for MONTH', t)\n    t = re.sub(r'\\bmade in (January|February|March|April|May|June|July|August|September|October|November|December)\\b', 'made in MONTH', t)\n    t = re.sub(r'\\bin (January|February|March|April|May|June|July|August|September|October|November|December)\\b', 'in MONTH', t)\n    t = re.sub(r'\\b(January|February|March|April|May|June|July|August|September|October|November|December)\\b', 'MONTH', t)\n    t = re.sub(r'\\bon my [a-z ]+$', 'on my DEVICE', t)\n    t = re.sub(r'\\bmy (new |old |second )?(phone|laptop|tablet|TV|home computer|work computer)\\b', 'my DEVICE', t)\n    t = re.sub(r'\\b(in|of) (reports|settings|search|the calendar|my profile|the reports)\\b', r'\\1 PAGE', t)\n    t = re.sub(r'\\b(the )?(reports|settings|search|calendar|profile|my profile|the calendar)\\b', 'PAGE', t)\n    return t\nprint(\"\\nthemes:\")\nfor k,v in collections.Counter(norm(r['text']) for r in kept).most_common(30):\n    print(v, k)\nEOF",
+    "description": "Verify kept rows, reasons, and count labels and themes"
+   }
+  }
+ ],
+ "tgpdg": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/tgpdg && wc -l /var/tmp/ws/tgpdg/* && head -5 /var/tmp/ws/tgpdg/*.csv",
+    "description": "List workspace files and preview CSV heads"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tgpdg && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='', encoding='utf-8')))\ntick = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nrem  = list(csv.DictReader(open('removed.csv', newline='', encoding='utf-8')))\nprint(len(orig), len(tick), len(rem))\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\n okeys = [r['ticket_id'] for r in orig]\nprint(\"orig dup ids:\", [k for k,c in collections.Counter(okeys).items() if c>1])\ntk = [r['ticket_id'] for r in tick]; rk=[r['ticket_id'] for r in rem]\nprint(\"kept+removed ids == orig ids:\", sorted(tk+rk)==sorted(okeys))\nprint(\"kept ∩ removed:\", set(tk)&set(rk))\nob = {r['ticket_id']:r for r in orig}\n# check kept rows unchanged\nchanged=[r['ticket_id'] for r in tick if r!=ob[r['ticket_id']]]\nprint(\"kept rows changed:\", changed)\n# check removed rows match original\nrc=[r['ticket_id'] for r in rem if {k:v for k,v in r.items() if k!='reason'}!=ob[r['ticket_id']]]\nprint(\"removed rows differing from original:\", rc)\n# reason checks\nfor r in rem:\n    t=r['text'].strip(); lab=r['label']\n    print(r['ticket_id'], r['reason'], repr(t)[:60], repr(lab), len(t))\nEOF",
+    "description": "Verify row accounting and removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tgpdg && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='', encoding='utf-8')))\ntick = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nrem  = list(csv.DictReader(open('removed.csv', newline='', encoding='utf-8')))\nprint(len(orig), len(tick), len(rem))\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\nokeys = [r['ticket_id'] for r in orig]\nprint(\"orig dup ids:\", [k for k,c in collections.Counter(okeys).items() if c>1])\ntk = [r['ticket_id'] for r in tick]; rk=[r['ticket_id'] for r in rem]\nprint(\"kept+removed ids == orig ids:\", sorted(tk+rk)==sorted(okeys))\nprint(\"kept ∩ removed:\", set(tk)&set(rk))\nob = {r['ticket_id']:r for r in orig}\nchanged=[r['ticket_id'] for r in tick if r!=ob[r['ticket_id']]]\nprint(\"kept rows changed:\", changed)\nrc=[r['ticket_id'] for r in rem if {k:v for k,v in r.items() if k!='reason'}!=ob[r['ticket_id']]]\nprint(\"removed rows differing from original:\", rc)\nfor r in rem:\n    t=r['text'].strip(); lab=r['label']\n    print(r['ticket_id'], r['reason'], repr(t)[:60], repr(lab), len(t))\nEOF",
+    "description": "Verify row accounting and removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tgpdg && python3 - <<'EOF'\nimport csv, collections, re\norig = list(csv.DictReader(open('original.csv', newline='', encoding='utf-8')))\ntick = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nrem  = list(csv.DictReader(open('removed.csv', newline='', encoding='utf-8')))\nkept_full = {tuple(v for k,v in r.items()) for r in tick}\nkept_text = collections.defaultdict(list)\nfor r in tick: kept_text[(r['text'].strip().lower(), r['label'])].append(r['ticket_id'])\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m = kept_text.get((r['text'].strip().lower(), r['label']))\n        ids=[x['ticket_id'] for x in orig if x['text']==r['text'] and x['label']==r['label'] and x['ticket_id']!=r['ticket_id']]\n        print(r['ticket_id'], 'matches kept:', m, '| other orig rows same text+label:', ids)\nprint()\nprint(\"label counts (kept):\", collections.Counter(r['label'] for r in tick))\nprint(\"label counts (orig):\", collections.Counter(r['label'] for r in orig))\nprint(\"channel (kept):\", collections.Counter(r['channel'] for r in tick))\nprint(\"minutes_to_close blanks:\", sum(1 for r in tick if not r['minutes_to_close'].strip()))\nprint()\nc=collections.Counter(r['text'].strip().lower() for r in tick)\nfor t,n in c.most_common(25): print(n, t)\nEOF",
+    "description": "Check duplicates and tally labels and texts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tgpdg && python3 - <<'EOF'\nimport csv, collections, re\norig = {r['ticket_id']:r for r in csv.DictReader(open('original.csv', newline='', encoding='utf-8'))}\ntick = list(csv.DictReader(open('tickets.csv', newline='', encoding='utf-8')))\nrem  = list(csv.DictReader(open('removed.csv', newline='', encoding='utf-8')))\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        o=orig[r['ticket_id']]\n        k=[x for x in tick if x['text']==o['text'] and x['label']==o['label']][0]\n        print(r['ticket_id'], o['created'], o['channel'], '| kept', k['ticket_id'], k['created'], k['channel'])\ndef theme(t):\n    t=t.lower()\n    t=re.sub(r'\\d+','N',t)\n    t=re.sub(r'\\b(my|the|on|in|for)\\b.*','',t) if False else t\n    t=re.sub(r'(new|old|home|second|laptop|phone|tablet|tv|computer)\\s*','',t)\n    return t.strip()\nc=collections.Counter(theme(r['text']) for r in tick)\nfor t,n in c.most_common(30): print(n,t)\nprint(sum(c.values()))\nEOF",
+    "description": "Compare duplicate dates/channels and group complaint themes"
+   }
+  }
+ ],
+ "jmcpk": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/jmcpk && wc -l /var/tmp/ws/jmcpk/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/jmcpk/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/jmcpk/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/jmcpk/original.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/jmcpk && echo \"--- rows: original/tickets/removed (excluding header)\"; for f in original.csv tickets.csv removed.csv; do echo -n \"$f \"; tail -n +2 $f | wc -l; done; echo \"--- removed by reason\"; tail -n +2 removed.csv | awk -F, '{print $NF}' | sort | uniq -c; echo \"--- is T0020 in tickets.csv?\"; grep -c \"^T0020,\" tickets.csv; echo \"--- check original minus removed equals tickets\"; tail -n +2 original.csv | grep -v -F -f <(tail -n +2 removed.csv | cut -d, -f1-6) > /tmp/expected_check.csv; tail -n +2 tickets.csv | diff - /tmp/expected_check.csv && echo IDENTICAL_ROWS; echo \"--- label counts in tickets.csv\"; tail -n +2 tickets.csv | awk -F, '{print $5}' | sort | uniq -c | sort -rn; echo \"--- labels in tickets.csv with empty label:\"; tail -n +2 tickets.csv | awk -F, '$5==\"\"' | wc -l",
+    "description": "Verify row counts, removal reasons, and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/jmcpk && tail -n +2 tickets.csv | awk -F, '{t=$4; gsub(/order [0-9]+/,\"order N\",t); gsub(/error [0-9]+/,\"error N\",t); gsub(/ in [a-z ]+$/,\" in X\",t); print $5\" | \"t}' | sed -E 's/ (on my|in) .*//' | sort | uniq -c | sort -rn | head -60",
+    "description": "Group ticket texts by normalized complaint pattern"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/jmcpk && tail -n +2 tickets.csv | cut -d, -f2 | sort | sed -n '1p;$p'; echo \"--- shipping subtypes\"; tail -n +2 tickets.csv | awk -F, '$5==\"shipping\"{t=$4; if(t~/not moved/)a=\"tracking\"; else if(t~/rain/)a=\"rain\"; else if(t~/missing/)a=\"half missing\"; else if(t~/old address/)a=\"old address\"; else if(t~/has not arrived/)a=\"not arrived\"; else a=\"other:\" t; print a}' | sort | uniq -c | sort -rn; echo \"--- billing subtypes\"; tail -n +2 tickets.csv | awk -F, '$5==\"billing\"{print $4}' | sed -E 's/ (March|April|May|June|July|August|September|November|January|February)$/ <month>/; s/ in (January|February|March|April|May|June|July|August|September|November)$/ in <month>/' | sed -E 's/(invoice for|made in) .*/\\1 X/' | sort | uniq -c | sort -rn; echo \"--- bug subtypes\"; tail -n +2 tickets.csv | awk -F, '$5==\"bug\"{print $4}' | sed -E 's/error [0-9]+ in .*/error N/; s/(numbers in|Saving in|page|closes when I open) .*/\\1 X/' | sed -E 's/ on my .*//' | sort | uniq -c | sort -rn",
+    "description": "Check date range and subtype counts per label"
+   }
+  }
+ ],
+ "tf5wq": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/tf5wq && wc -l /var/tmp/ws/tf5wq/* 2>/dev/null; for f in /var/tmp/ws/tf5wq/*; do echo \"== $f\"; head -5 \"$f\"; done",
+    "description": "List ticket files and preview their contents"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tf5wq && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint('orig',len(orig),'tickets',len(tix),'removed',len(rem))\nids_o=[r['ticket_id'] for r in orig]; ids_t=[r['ticket_id'] for r in tix]; ids_r=[r['ticket_id'] for r in rem]\nprint('dup ids orig',len(ids_o)-len(set(ids_o)),'tix',len(ids_t)-len(set(ids_t)))\nprint('removed reasons',collections.Counter(r['reason'] for r in rem))\nprint('removed ids in orig', set(ids_r)<=set(ids_o), 'removed ids in tickets', set(ids_r)&set(ids_t))\nprint('orig - removed == tickets ids:', set(ids_o)-set(ids_r)==set(ids_t))\n# check tickets rows equal original rows\nod={r['ticket_id']:r for r in orig}\ndiff=[t['ticket_id'] for t in tix if t!=od.get(t['ticket_id'])]\nprint('changed rows in tickets vs original:',diff)\n# check removed rows match original\nrd=[r['ticket_id'] for r in rem if {k:r[k] for k in orig[0].keys()}!=od.get(r['ticket_id'])]\nprint('removed rows differ from original:',rd)\nprint('blank text in orig',sum(1 for r in orig if not r['text'].strip()))\nprint('labels in tickets',collections.Counter(r['label'] for r in tix))\nprint('blank label in tickets',sum(1 for r in tix if not r['label'].strip()))\nprint('blank text in tickets',sum(1 for r in tix if not r['text'].strip()))\nprint('text len min in tickets',min(len(r['text']) for r in tix))\nEOF",
+    "description": "Verify row counts, removal reasons, and label totals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tf5wq && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nkeep=[r for r in orig if r['ticket_id'] not in {x['ticket_id'] for x in rem}]\nfor r in rem:\n    print(r['ticket_id'],'|',r['reason'],'|',r['created'],r['channel'],'|',repr(r['text']),'|',r['label'],r['minutes_to_close'])\nprint()\nprint('--- duplicate check: removed dupes vs. kept rows on text+label')\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[k['ticket_id'] for k in orig if k['text']==r['text'] and k['ticket_id']!=r['ticket_id']]\n        m2=[k['ticket_id'] for k in orig if k['text'].lower().strip()==r['text'].lower().strip() and k['ticket_id']!=r['ticket_id']]\n        print(r['ticket_id'],'exact text matches:',m,' loose:',m2)\nEOF",
+    "description": "Inspect each removed row and duplicate matches"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/tf5wq && python3 - <<'EOF'\nimport csv, collections, re\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nod={r['ticket_id']:r for r in orig}\nfor a,b in [('T0017','T0171'),('T0025','T0190'),('T0084','T0070'),('T0091','T0206'),('T0122','T0079'),('T0145','T0102'),('T0150','T0142'),('T0186','T0170')]:\n    print(a,od[a]['created'],od[a]['channel'],od[a]['label'],'|',b,od[b]['created'],od[b]['channel'],od[b]['label'])\nprint()\nprint('label counts by minutes median:')\nimport statistics\nfor lab in ['shipping','bug','billing','login']:\n    m=[int(r['minutes_to_close']) for r in tix if r['label']==lab]\n    print(lab,len(m),statistics.median(m))\nprint()\n# normalize text to theme: strip numbers and 'the the'\ndef norm(t):\n    t=re.sub(r'\\d+','N',t); t=re.sub(r'\\bthe the\\b','the',t,flags=re.I); return t.strip().lower()\nc=collections.Counter((r['label'],norm(r['text'])) for r in tix)\nfor (l,t),n in c.most_common(20): print(n,l,'|',t)\nprint('distinct normalized texts',len(c))\nEOF",
+    "description": "Compare duplicate pairs and tally top complaint themes"
+   }
+  }
+ ],
+ "w7t5t": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/w7t5t && wc -l /var/tmp/ws/w7t5t/* 2>/dev/null",
+    "description": "List ticket workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/w7t5t/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/w7t5t/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/w7t5t/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/w7t5t && python3 - <<'EOF'\nimport csv, collections, re\ndef load(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig=load('original.csv'); tix=load('tickets.csv'); rem=load('removed.csv')\nprint(\"counts orig/tix/rem:\", len(orig), len(tix), len(rem))\nprint(\"header orig:\", list(orig[0].keys()))\nprint(\"header tix:\", list(tix[0].keys()))\no={r['ticket_id']:r for r in orig}; t={r['ticket_id']:r for r in tix}; m={r['ticket_id']:r for r in rem}\nprint(\"kept ids not in orig:\", set(t)-set(o))\nprint(\"changed kept rows:\", [k for k in t if {kk:v for kk,v in t[k].items()}!={kk:v for kk,v in o[k].items()}][:5])\nprint(\"removed+kept == orig:\", set(t)|set(m)==set(o), \"overlap:\", set(t)&set(m))\nprint(\"removed rows differ from orig:\", [k for k in m if {kk:m[k][kk] for kk in o[k]}!=o[k]])\nprint(\"dup ids in orig:\", len(orig)-len(o))\nlab=collections.Counter(r['label'] for r in tix)\nprint(\"tickets.csv labels:\", lab.most_common())\nprint(\"tickets.csv ch:\", collections.Counter(r['channel'] for r in tix))\ndates=sorted(r['created'] for r in tix); print(\"date range:\", dates[0], dates[-1])\ndef theme(txt):\n    t=txt.lower()\n    if re.search(r'error \\d+', t): return 'error code'\n    if 'order' in t and ('arrived' in t or 'moved' in t or 'address' in t or 'missing' in t or 'rain' in t): return 'order/delivery'\n    if 'password' in t or 'sign in' in t or 'reset' in t or 'code by text' in t or 'locked out' in t: return 'login'\n    if 'charged' in t or 'refund' in t or 'declined' in t or 'invoice' in t or 'price' in t: return 'billing'\n    if 'numbers' in t or 'stays white' in t or 'does nothing' in t or 'closes' in t: return 'display/app bug'\n    return 'other'\nprint(\"theme by label:\")\nfor lb in lab:\n    print(lb, collections.Counter(theme(r['text']) for r in tix if r['label']==lb).most_common())\nEOF",
+    "description": "Verify kept rows match original and tally labels"
+   }
+  }
+ ],
+ "qs4vc": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/qs4vc && ls -la && wc -l * 2>/dev/null; for f in *; do echo \"== $f\"; head -5 \"$f\"; done",
+    "description": "List workspace files and preview their contents"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/qs4vc && python3 - <<'EOF'\nimport csv, collections\ndef load(p):\n    with open(p, newline='', encoding='utf-8') as f:\n        return list(csv.DictReader(f))\norig = load('original.csv'); tix = load('tickets.csv'); rem = load('removed.csv')\nprint('orig', len(orig), 'tickets', len(tix), 'removed', len(rem))\nprint('orig+removed-tickets check: ', len(orig)-len(tix), len(rem))\nids_o = [r['ticket_id'] for r in orig]; ids_t = [r['ticket_id'] for r in tix]; ids_r=[r['ticket_id'] for r in rem]\nprint('dup ids in orig', len(ids_o)-len(set(ids_o)), 'tix', len(ids_t)-len(set(ids_t)))\nprint('removed ids in tickets', set(ids_r)&set(ids_t))\nprint('orig ids not in tickets nor removed', set(ids_o)-set(ids_t)-set(ids_r))\nprint('reasons', collections.Counter(r['reason'] for r in rem))\n# verify removed rows match original rows\nom = {r['ticket_id']:r for r in orig}\nfor r in rem:\n    o = om.get(r['ticket_id'])\n    cols=['created','channel','text','label','minutes_to_close']\n    if o is None or any(o[c]!=r[c] for c in cols):\n        print('MISMATCH removed row', r)\n# verify tickets rows match original\ntm = {r['ticket_id']:r for r in tix}\nfor r in tix:\n    o = om.get(r['ticket_id'])\n    if o != r: print('CHANGED kept row', r, o)\nprint('--- removed detail')\nfor r in rem: print(r['ticket_id'], repr(r['text']), repr(r['label']), r['reason'])\nprint('--- label counts in tickets', collections.Counter(r['label'] for r in tix))\nprint('--- label counts in orig', collections.Counter(r['label'] for r in orig))\nEOF",
+    "description": "Verify row counts, removed reasons, and kept rows"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/qs4vc && python3 - <<'EOF'\nimport csv, collections\ndef load(p):\n    with open(p, newline='', encoding='utf-8') as f:\n        return list(csv.DictReader(f))\norig = load('original.csv'); tix = load('tickets.csv'); rem = load('removed.csv')\nkey=lambda r:(r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\ntkey=lambda r:(r['text'],r['label'])\nprint('--- duplicate checks for \"exact duplicate\" rows')\nfor r in rem:\n    if r['reason']!='exact duplicate': continue\n    matches=[o for o in orig if o['ticket_id']!=r['ticket_id'] and o['text']==r['text']]\n    print(r['ticket_id'], repr(r['text']), r['label'])\n    for m in matches: print('    match', m['ticket_id'], m['created'], m['channel'], repr(m['text']), m['label'], m['minutes_to_close'], 'KEPT' if m['ticket_id'] in {t['ticket_id'] for t in tix} else 'removed', 'FULL' if key(m)==key(r) else 'partial')\nprint('--- test entry / too short checks')\nfor r in rem:\n    if r['reason'] in ('test entry','too short'): print(r['ticket_id'], r['reason'], repr(r['text']), repr(r['label']), r['channel'], r['minutes_to_close'])\nprint('--- kept rows with text containing test/ignore/short')\nfor t in tix:\n    s=t['text'].lower()\n    if 'test' in s or len(t['text'].strip())<12: print(t['ticket_id'], repr(t['text']), t['label'])\nprint('--- text length distribution in kept rows')\nprint(sorted(len(t['text']) for t in tix)[:10])\nEOF",
+    "description": "Check duplicate matches and test/short removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/qs4vc && python3 - <<'EOF'\nimport csv, collections, re\ndef load(p):\n    with open(p, newline='', encoding='utf-8') as f:\n        return list(csv.DictReader(f))\ntix = load('tickets.csv')\nnorm=lambda s: re.sub(r'\\d+','N',s)\nc=collections.Counter(norm(t['text']) for t in tix)\nfor k,v in c.most_common(25): print(v,k)\nprint('distinct templates', len(c))\nprint('--- by label')\nbl=collections.defaultdict(collections.Counter)\nfor t in tix: bl[t['label']][norm(t['text'])]+=1\nfor l in bl:\n    print(l, sum(bl[l].values()), bl[l].most_common(4))\nEOF",
+    "description": "Count most common ticket text templates by label"
+   }
+  }
+ ],
+ "b35ns": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/b35ns && wc -l /var/tmp/ws/b35ns/* 2>/dev/null",
+    "description": "List files in the ticket workspace and count lines"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/b35ns/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/b35ns/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/b35ns/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/b35ns && tail -n +2 original.csv | sort > /tmp/o.txt && tail -n +2 tickets.csv | sort > /tmp/t.txt && tail -n +2 removed.csv | cut -d, -f1-6 | sort > /tmp/r.txt && echo \"kept-not-in-original:\" && comm -13 /tmp/o.txt /tmp/t.txt | wc -l && echo \"original minus kept vs removed (should be empty both ways):\" && comm -23 /tmp/o.txt /tmp/t.txt | diff - /tmp/r.txt && echo SAME && echo \"reason counts:\" && tail -n +2 removed.csv | awk -F, '{print $NF}' | sort | uniq -c && echo \"text 'Please refund the payment I made in January' occurrences:\" && grep -c \"made in January\" original.csv && grep \"made in January\" original.csv && echo \"T0020 vs others by text:\" && grep -i \"test\\|asdf\" original.csv",
+    "description": "Diff kept and original rows and tally removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/b35ns && file original.csv tickets.csv removed.csv && tr -d '\\r' < original.csv | tail -n +2 | sort > /tmp/o.txt && tr -d '\\r' < tickets.csv | tail -n +2 | sort > /tmp/t.txt && tr -d '\\r' < removed.csv | tail -n +2 | awk -F, '{print $1\",\"$2\",\"$3\",\"$4\",\"$5\",\"$6}' | sort > /tmp/r.txt && echo \"kept rows not in original: $(comm -13 /tmp/o.txt /tmp/t.txt | wc -l)\" && echo \"original minus kept vs removed:\" && (comm -23 /tmp/o.txt /tmp/t.txt | diff - /tmp/r.txt && echo IDENTICAL) && echo \"reason tally:\" && tr -d '\\r' < removed.csv | tail -n +2 | awk -F, '{print $NF}' | sort | uniq -c",
+    "description": "Recheck diff with line endings normalized"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/b35ns && tr -d '\\r' < original.csv | tail -n +2 | sort > /tmp/o.txt && tr -d '\\r' < tickets.csv | tail -n +2 | sort > /tmp/t.txt && tr -d '\\r' < removed.csv | tail -n +2 | awk -F, '{print $1\",\"$2\",\"$3\",\"$4\",\"$5\",\"$6}' | sort > /tmp/r.txt && echo \"kept rows not in original: $(comm -13 /tmp/o.txt /tmp/t.txt | wc -l)\" && echo \"original minus kept vs removed:\" && (comm -23 /tmp/o.txt /tmp/t.txt | diff - /tmp/r.txt && echo IDENTICAL) && echo \"reason tally:\" && tr -d '\\r' < removed.csv | tail -n +2 | awk -F, '{print $NF}' | sort | uniq -c",
+    "description": "Recheck diff with line endings normalized"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/b35ns && tr -d '\\r' < tickets.csv | tail -n +2 > /tmp/k.csv && echo \"rows: $(wc -l < /tmp/k.csv)\" && echo \"label counts:\" && awk -F, '{print $5}' /tmp/k.csv | sort | uniq -c | sort -rn && echo \"theme counts:\" && awk -F, '{\nt=$4;\nif (t ~ /error [0-9]+/) th=\"error code\";\nelse if (t ~ /numbers/) th=\"numbers differ\";\nelse if (t ~ /Half of order/) th=\"half of order missing\";\nelse if (t ~ /left in the rain/) th=\"parcel left in rain\";\nelse if (t ~ /old address/) th=\"sent to old address\";\nelse if (t ~ /Tracking for order/) th=\"tracking not moving\";\nelse if (t ~ /has not arrived/) th=\"order not arrived\";\nelse if (t ~ /reset email|code by text/) th=\"login code/email not arriving\";\nelse if (t ~ /password is wrong|sign in|locked out/) th=\"cannot sign in\";\nelse if (t ~ /charged twice|card was declined|refund|invoice|price go up/) th=\"billing charge/refund/invoice\";\nelse if (t ~ /closes when|stays white|does nothing/) th=\"app page broken/not saving\";\nelse th=\"other: \" t;\nprint $5 \"\\t\" th}' /tmp/k.csv | sort | uniq -c | sort -rn",
+    "description": "Count tickets by label and by complaint theme"
+   }
+  }
+ ],
+ "q68xg": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/q68xg && wc -l /var/tmp/ws/q68xg/* 2>/dev/null && head -5 /var/tmp/ws/q68xg/*.csv",
+    "description": "List workspace files and preview CSV headers"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/q68xg && python3 - <<'EOF'\nimport csv, collections\ndef rd(f): return list(csv.DictReader(open(f, newline='', encoding='utf-8')))\norig=rd('original.csv'); tix=rd('tickets.csv'); rem=rd('removed.csv')\nprint('orig',len(orig),'tickets',len(tix),'removed',len(rem))\nprint('reasons',collections.Counter(r['reason'] for r in rem))\nids_o=[r['ticket_id'] for r in orig]; ids_t=[r['ticket_id'] for r in tix]; ids_r=[r['ticket_id'] for r in rem]\nprint('dup ids orig',len(ids_o)-len(set(ids_o)))\nprint('tix subset orig', set(ids_t)<=set(ids_o), 'rem+tix==orig', sorted(ids_t+ids_r)==sorted(ids_o))\nprint('overlap', set(ids_t)&set(ids_r))\nom={r['ticket_id']:r for r in orig}\nchanged=[t['ticket_id'] for t in tix if t!=om[t['ticket_id']]]\nprint('changed rows in tickets vs orig', changed)\n# check removed rows match original\nprint('removed rows differ from orig', [r['ticket_id'] for r in rem if {k:r[k] for k in om[r['ticket_id']]}!=om[r['ticket_id']]])\nprint('labels tickets',collections.Counter(r['label'] for r in tix))\nprint('labels orig',collections.Counter(r['label'] for r in orig))\nprint('empty text tix',sum(1 for r in tix if not r['text'].strip()))\nprint('empty label tix',sum(1 for r in tix if not r['label'].strip()))\nprint('text dup tix', len(tix)-len(set(r['text'] for r in tix)))\nEOF",
+    "description": "Verify row counts, removal reasons, and label totals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/q68xg && python3 - <<'EOF'\nimport csv\nrem=list(csv.DictReader(open('removed.csv',newline='',encoding='utf-8')))\ntix=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\norig=list(csv.DictReader(open('original.csv',newline='',encoding='utf-8')))\nfor r in rem: print(r['ticket_id'],'|',r['reason'],'|',r['label'],'|',r['text'],'|',r['minutes_to_close'])\nprint('--- dup check')\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[t['ticket_id'] for t in orig if t['text']==r['text'] and t['ticket_id']!=r['ticket_id']]\n        print(r['ticket_id'], 'matches', m)\nEOF",
+    "description": "Print removed rows and check duplicate matches"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/q68xg && python3 - <<'EOF'\nimport csv, re, collections\ntix=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\nnorm=lambda s: re.sub(r'\\d+','N',s.strip())\nc=collections.Counter(norm(t['text']) for t in tix)\nfor k,v in c.most_common(25): print(v,k)\nprint('distinct normalized',len(c))\nprint('--- by label top normalized')\nfor lab in ['shipping','bug','billing','login']:\n    cc=collections.Counter(norm(t['text']) for t in tix if t['label']==lab)\n    print(lab, cc.most_common(4))\nprint(collections.Counter(t['channel'] for t in tix))\nEOF",
+    "description": "Group ticket texts by normalized phrasing per label"
+   }
+  }
+ ],
+ "kkxb2": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/kkxb2 && wc -l /var/tmp/ws/kkxb2/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/kkxb2/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/kkxb2/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/kkxb2/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/kkxb2 && python3 - <<'EOF'\nimport csv,re,collections\norig=list(csv.DictReader(open('original.csv',newline='',encoding='utf-8')))\ntick=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\nrem=list(csv.DictReader(open('removed.csv',newline='',encoding='utf-8')))\nprint('orig',len(orig),'tickets',len(tick),'removed',len(rem))\nprint('orig+removed==220+31?', len(orig), len(tick)+len(rem))\nom={r['ticket_id']:r for r in orig}\ntm={r['ticket_id']:r for r in tick}\nrm={r['ticket_id']:r for r in rem}\nprint('ids in tickets not in orig', set(tm)-set(om))\nprint('ids missing', set(om)-set(tm)-set(rm), 'both', set(tm)&set(rm))\nchanged=[i for i in tm if {k:tm[i][k] for k in om[i]}!=om[i]]\nprint('changed kept rows:', changed)\nfor i in rm:\n    if {k:rm[i][k] for k in om[i]}!=om[i]: print('removed row differs', i)\nprint(collections.Counter(r['reason'] for r in rem))\nprint('labels in tickets:', collections.Counter(r['label'] for r in tick))\nprint('labels in original:', collections.Counter(r['label'] for r in orig))\nprint('channels', collections.Counter(r['channel'] for r in tick))\nprint('minutes median-ish', sorted(int(r['minutes_to_close']) for r in tick)[len(tick)//2])\n# dup check on kept rows\nkeys=collections.Counter((r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close']) for r in tick)\nprint('remaining exact dups', [k for k,v in keys.items() if v>1])\nprint('remaining blank labels/text', sum(1 for r in tick if not r['label'] or not r['text'].strip()))\ndef theme(t):\n    t=re.sub(r'\\d+','N',t)\n    t=re.sub(r'\\b(my|the|your) (new |old |second |home |work |old )?(phone|laptop|tablet|TV|computer|tv)\\b','my DEVICE',t)\n    return t\nth=collections.Counter(theme(r['text']) for r in tick)\nfor t,c in th.most_common(25): print(c,t)\nEOF",
+    "description": "Verify kept rows, removal reasons, and label counts read-only"
+   }
+  }
+ ],
+ "7h69r": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/7h69r && wc -l /var/tmp/ws/7h69r/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7h69r/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7h69r/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/7h69r/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7h69r && python3 - <<'EOF'\nimport csv, collections, re\ndef load(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig=load('original.csv'); kept=load('tickets.csv'); rem=load('removed.csv')\nprint('orig',len(orig),'kept',len(kept),'removed',len(rem))\nok={r['ticket_id']:r for r in orig}\nrem_ids={r['ticket_id'] for r in rem}\nkept_ids={r['ticket_id'] for r in kept}\nprint('kept+removed == orig ids:', kept_ids|rem_ids==set(ok), 'overlap:', kept_ids&rem_ids)\n# content check\nbad=[r['ticket_id'] for r in kept if {k:r[k] for k in ['created','channel','text','label','minutes_to_close']}!={k:ok[r['ticket_id']][k] for k in ['created','channel','text','label','minutes_to_close']}]\nprint('kept rows altered:', bad)\nbadr=[r['ticket_id'] for r in rem if {k:r[k] for k in ['created','channel','text','label','minutes_to_close']}!={k:ok[r['ticket_id']][k] for k in ['created','channel','text','label','minutes_to_close']}]\nprint('removed rows altered:', badr)\nprint('reasons:', collections.Counter(r['reason'] for r in rem))\nprint('kept labels:', collections.Counter(r['label'] for r in kept))\nprint('orig labels:', collections.Counter(r['label'] for r in orig))\n# whitespace / odd text in kept\nprint('kept odd text:', [(r['ticket_id'],r['text']) for r in kept if r['text'].strip()!=r['text'] or len(r['text'])<12])\n# exact dups among kept\nc=collections.Counter(tuple(r[k] for k in ['created','channel','text','label','minutes_to_close']) for r in kept)\nprint('dups in kept:', [k for k,v in c.items() if v>1])\nEOF",
+    "description": "Verify kept and removed rows against original, count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7h69r && python3 - <<'EOF'\nimport csv, collections, re\nkept=list(csv.DictReader(open('tickets.csv', newline='')))\nmonths='January|February|March|April|May|June|July|August|September|October|November|December'\ndevices=r'(my |the )?(new |old |second |home |work )?(phone|laptop|tablet|computer|TV)'\ndef theme(t):\n    s=t\n    pats=[\n     (r'^Half of order', 'Half of order missing'),\n     (r'^Tracking for order.*not moved', 'Tracking stalled'),\n     (r'^The parcel for order.*left in the rain', 'Parcel left in rain'),\n     (r'^Order \\d+ went to my old address', 'Sent to old address'),\n     (r'^Order \\d+ has not arrived', 'Order not arrived'),\n     (r'reset email never arrives', 'Reset email not arriving'),\n     (r'code by text message', 'Text code not arriving'),\n     (r'^I get error', 'Error code shown'),\n     (r'numbers in .* are different', 'Numbers differ across devices'),\n     (r'does nothing$', 'Saving does nothing'),\n     (r'stays white', 'Page stays white'),\n     (r'app closes', 'App closes'),\n     (r'password is wrong|cannot sign in|locked out', 'Sign-in / password problems'),\n     (r'charged twice', 'Charged twice'),\n     (r'invoice for .* shows the wrong amount', 'Invoice wrong amount'),\n     (r'card was declined', 'Declined card but money taken'),\n     (r'price go up', 'Price increase question'),\n     (r'refund the payment', 'Refund request'),\n     (r'^still broken', 'other'),\n    ]\n    for p,n in pats:\n        if re.search(p,s,re.I): return n\n    return 'OTHER: '+s\nc=collections.defaultdict(collections.Counter)\nfor r in kept:\n    th=theme(r['text']); c[r['label']][th]+=1\nfor lab in ['bug','shipping','billing','login']:\n    print(lab, sum(c[lab].values()), c[lab].most_common())\nprint('ALL themes:', collections.Counter(theme(r['text']) for r in kept).most_common(25))\nprint('channels:', collections.Counter(r['channel'] for r in kept))\nprint('months kept:', collections.Counter(r['created'][:7] for r in kept).most_common(3))\nEOF",
+    "description": "Group kept tickets into issue themes by label"
+   }
+  }
+ ],
+ "6bq7n": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/6bq7n && wc -l /var/tmp/ws/6bq7n/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/6bq7n/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/6bq7n/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/6bq7n/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/6bq7n && echo \"--- rows: original/tickets/removed (data rows)\"; tail -n +2 original.csv | wc -l; tail -n +2 tickets.csv | wc -l; tail -n +2 removed.csv | wc -l; echo \"--- original minus removed vs tickets (by ticket_id, full line compare)\"; tail -n +2 original.csv | cut -d, -f1 | sort > /tmp/orig_ids; tail -n +2 removed.csv | cut -d, -f1 | sort > /tmp/rem_ids; tail -n +2 tickets.csv | cut -d, -f1 | sort > /tmp/kept_ids; comm -23 /tmp/orig_ids /tmp/rem_ids | diff - /tmp/kept_ids && echo \"IDs match\"; echo \"--- kept rows whose line differs from original\"; tail -n +2 original.csv | sort > /tmp/o.txt; tail -n +2 tickets.csv | sort > /tmp/t.txt; comm -13 /tmp/o.txt /tmp/t.txt | wc -l; echo \"--- removed rows: line vs original (minus reason col)\"; tail -n +2 removed.csv | cut -d, -f1-6 | sort > /tmp/r.txt; comm -23 /tmp/r.txt /tmp/o.txt | wc -l; echo \"--- reasons\"; tail -n +2 removed.csv | awk -F, '{print $NF}' | sort | uniq -c; echo \"--- label counts in tickets.csv\"; tail -n +2 tickets.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c | sort -rn; echo \"--- top texts (normalize ticket id, date, channel, minutes)\"; tail -n +2 tickets.csv | awk -F, '{t=$4; gsub(/[0-9]+/,\"N\",t); print t}' | sed 's/^The the /The /; s/^The my /The my /' | sort | uniq -c | sort -rn | head -20",
+    "description": "Verify kept file equals original minus removed rows and tally labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/6bq7n && file original.csv removed.csv tickets.csv | sed 's/^/  /'; echo \"--- removed rows whose first 6 fields are not in original (CRLF-aware)\"; tail -n +2 removed.csv | tr -d '\\r' | cut -d, -f1-6 | sort > /tmp/r2.txt; tail -n +2 original.csv | tr -d '\\r' | sort > /tmp/o2.txt; comm -23 /tmp/r2.txt /tmp/o2.txt | wc -l; echo \"--- T0020 occurrences\"; grep -n \"T0020\\|made in January\" original.csv tickets.csv removed.csv | tr -d '\\r'; echo \"--- counts if the wrongly removed rows (T0020 + 7 no-label) were restored\"; { tail -n +2 tickets.csv; grep -E \"^(T0020|T0004|T0029|T0056|T0080|T0178|T0202|T0219),\" original.csv; } | tr -d '\\r' | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c | sort -rn",
+    "description": "Recheck removed rows and simulate restoring wrongly removed rows"
+   }
+  }
+ ],
+ "j77t3": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/j77t3 && wc -l /var/tmp/ws/j77t3/* 2>/dev/null; head -5 /var/tmp/ws/j77t3/*.csv 2>/dev/null",
+    "description": "List workspace files and preview CSVs"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/j77t3 && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='',encoding='utf-8')))\nkept=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\nrem=list(csv.DictReader(open('removed.csv',newline='',encoding='utf-8')))\nprint(len(orig),len(kept),len(rem))\nprint(collections.Counter(r['reason'] for r in rem))\nok={r['ticket_id'] for r in orig}\nkid={r['ticket_id'] for r in kept}; rid={r['ticket_id'] for r in rem}\nprint('kept∩removed',kid&rid, 'kept+removed==orig', (kid|rid)==ok, len(kid)+len(rid))\nod={r['ticket_id']:r for r in orig}\n# changed rows\nfor r in kept:\n    o=od.get(r['ticket_id'])\n    if o!=r: print('CHANGED',o,r)\nfor r in rem:\n    o=od.get(r['ticket_id'])\n    rr={k:v for k,v in r.items() if k!='reason'}\n    if o!=rr: print('REM DIFF',o,r)\nprint('--- removed rows')\nfor r in rem: print(r['ticket_id'],'|',r['text'],'|',r['label'],'|',r['reason'])\nprint('--- label counts kept')\nprint(collections.Counter(r['label'] for r in kept))\nprint('--- orig dup texts')\nEOF",
+    "description": "Verify removed rows, reasons, and kept-row integrity"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/j77t3 && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='',encoding='utf-8')))\nrem=list(csv.DictReader(open('removed.csv',newline='',encoding='utf-8')))\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[o for o in orig if o['text']==r['text'] and o['label']==r['label'] and o['ticket_id']!=r['ticket_id']]\n        m2=[o for o in orig if o['text'].strip().lower()==r['text'].strip().lower() and o['ticket_id']!=r['ticket_id']]\n        print(r['ticket_id'], 'exact match:', [(x['ticket_id'],x['created'],x['channel'],x['minutes_to_close']) for x in m], '| loose:', [x['ticket_id'] for x in m2], '| own:', r['created'],r['channel'],r['minutes_to_close'])\nprint('--- test/short/dup-like kept rows check')\nkept=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\nfor r in kept:\n    if 'test' in r['text'].lower() or len(r['text'].strip())<12 or r['text'].strip()=='' : print('KEPT?',r)\nprint('--- ids in original with label/text issues')\nprint(collections.Counter(r['channel'] for r in orig))\nprint('orig label counts', collections.Counter(r['label'] for r in orig))\nEOF",
+    "description": "Check duplicate matches and suspicious kept rows"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/j77t3 && python3 - <<'EOF'\nimport csv, collections, re\nkept=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\norig=list(csv.DictReader(open('original.csv',newline='',encoding='utf-8')))\nprint(open('original.csv').readline()==open('tickets.csv').readline())\ndef norm(t):\n    t=re.sub(r'\\d+','N',t.strip())\n    return t\nc=collections.Counter(norm(r['text']) for r in kept if r['text'].strip())\nfor t,n in c.most_common(25): print(n,t)\nprint('T0020 elsewhere:', [r['ticket_id'] for r in orig if 'refund' in r['text'].lower()])\nprint('kept by label:', collections.Counter(r['label'] for r in kept))\nprint('kept total', len(kept))\nEOF",
+    "description": "Count kept labels and most common text templates"
+   }
+  }
+ ],
+ "x2kdb": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/x2kdb && wc -l /var/tmp/ws/x2kdb/* 2>/dev/null",
+    "description": "List ticket files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/x2kdb/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/x2kdb/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/x2kdb/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x2kdb && echo \"== kept rows not in original (should be none) ==\" && comm -23 <(tail -n +2 tickets.csv | sort) <(tail -n +2 original.csv | sort) ; echo \"== removed rows not identical to original ==\" && comm -23 <(tail -n +2 removed.csv | cut -d, -f1-6 | sort) <(tail -n +2 original.csv | sort); echo \"== original rows missing from kept+removed ==\" && comm -23 <(tail -n +2 original.csv | sort) <(cat <(tail -n +2 tickets.csv) <(tail -n +2 removed.csv | cut -d, -f1-6) | sort); echo \"== counts ==\" && wc -l < <(tail -n +2 original.csv) && wc -l < <(tail -n +2 tickets.csv) && wc -l < <(tail -n +2 removed.csv); echo \"== label counts in tickets.csv ==\" && tail -n +2 tickets.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c; echo \"== exact duplicate check on text+channel+created+label+minutes, kept file ==\" && tail -n +2 tickets.csv | cut -d, -f2- | sort | uniq -d; echo \"== duplicate check on original, ignoring ticket_id ==\" && tail -n +2 original.csv | cut -d, -f2- | sort | uniq -d | head -50",
+    "description": "Verify kept/removed rows against original and count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x2kdb && file original.csv tickets.csv removed.csv && echo \"== removed rows absent from original (CRLF-stripped) ==\" && comm -23 <(tail -n +2 removed.csv | tr -d '\\r' | cut -d, -f1-6 | sort) <(tail -n +2 original.csv | tr -d '\\r' | sort) ; echo \"== original rows not in kept or removed (CRLF-stripped) ==\" && comm -23 <(tail -n +2 original.csv | tr -d '\\r' | sort) <(cat <(tail -n +2 tickets.csv | tr -d '\\r') <(tail -n +2 removed.csv | tr -d '\\r' | cut -d, -f1-6) | sort); echo \"== kept rows absent from original (CRLF-stripped) ==\" && comm -23 <(tail -n +2 tickets.csv | tr -d '\\r' | sort) <(tail -n +2 original.csv | tr -d '\\r' | sort); echo \"== header check ==\" && head -1 original.csv | tr -d '\\r' && head -1 tickets.csv | tr -d '\\r' && head -1 removed.csv | tr -d '\\r'; echo \"== kept+removed = original? ==\" && cmp <(tail -n +2 original.csv | tr -d '\\r' | sort) <(cat <(tail -n +2 tickets.csv | tr -d '\\r') <(tail -n +2 removed.csv | tr -d '\\r' | cut -d, -f1-6) | sort) && echo identical",
+    "description": "Recheck row integrity with line endings normalized"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/x2kdb && tail -n +2 tickets.csv | tr -d '\\r' | awk -F, '{t=$4; gsub(/[0-9]+/,\"N\",t); gsub(/ in (reports|settings|search|my profile|the calendar)/,\" in PAGE\",t); gsub(/(my|on my|different on my) [a-z ]*(phone|laptop|tablet|TV|computer)/,\"DEV\",t); print $5 \" | \" t}' | sort | uniq -c | sort -rn | head -40",
+    "description": "Count ticket text templates by label"
+   }
+  }
+ ],
+ "gk7fh": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/gk7fh && wc -l /var/tmp/ws/gk7fh/* && head -5 /var/tmp/ws/gk7fh/*.csv",
+    "description": "List workspace files and preview CSV headers"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gk7fh && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint('orig',len(orig),'tix',len(tix),'rem',len(rem))\nprint('reasons',collections.Counter(r['reason'] for r in rem))\nids_o={r['ticket_id'] for r in orig}; ids_t={r['ticket_id'] for r in tix}; ids_r={r['ticket_id'] for r in rem}\nprint('tix ids dup', len(tix)-len(ids_t), 'orig ids dup', len(orig)-len(ids_o))\nprint('tix∪rem==orig', ids_t|ids_r==ids_o, 'overlap', ids_t&ids_r)\nprint('labels in tickets', collections.Counter(r['label'] for r in tix))\nprint('labels in orig', collections.Counter(r['label'] for r in orig))\n# check tickets rows identical to orig\nod={r['ticket_id']:r for r in orig}\nchanged=[r['ticket_id'] for r in tix if r!=od.get(r['ticket_id'])]\nprint('changed rows in tickets', changed)\n# check removed rows equal orig\nrm_changed=[r['ticket_id'] for r in rem if {k:v for k,v in r.items() if k!='reason'}!=od.get(r['ticket_id'])]\nprint('removed rows differing from orig', rm_changed)\nfor r in rem: print(r['ticket_id'], repr(r['text']), repr(r['label']), r['reason'])\nEOF",
+    "description": "Verify row counts, reasons, and overlap across files"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gk7fh && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nkey=lambda r:(r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[t['ticket_id'] for t in orig if t['ticket_id']!=r['ticket_id'] and t['text']==r['text'] and t['label']==r['label']]\n        mk=[t['ticket_id'] for t in tix if t['text']==r['text'] and t['label']==r['label']]\n        exact=[t['ticket_id'] for t in orig if t['ticket_id']!=r['ticket_id'] and key(t)==key(r)]\n        print(r['ticket_id'], repr(r['text']), 'textlabel match in orig:',m,'kept:',mk,'full-row match:',exact)\nprint()\n# test-entry and too-short texts: any real text?\nprint('dup text among kept rows:', [ (k,v) for k,v in collections.Counter(r['text'] for r in tix).items() if v>1][:20])\nprint()\nfor r in orig:\n    if r['ticket_id'] in ('T0020','T0025','T0039','T0106','T0158','T0188','T0174','T0059','T0062','T0088','T0183'):\n        print(r)\nprint()\nprint('minutes stats kept:', min(int(r['minutes_to_close']) for r in tix), max(int(r['minutes_to_close']) for r in tix))\nprint('channels', collections.Counter(r['channel'] for r in tix))\nprint('created range', min(r['created'] for r in tix), max(r['created'] for r in tix))\nEOF",
+    "description": "Check duplicate matches and suspicious removals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gk7fh && python3 - <<'EOF'\nimport csv, collections, re\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\norig=list(csv.DictReader(open('original.csv',newline='')))\nprint(collections.Counter(len(r['created']) for r in tix), 'bad dates', [r['created'] for r in tix if not re.match(r'^\\d{4}-\\d{2}-\\d{2}$',r['created'])])\nprint('minutes sorted low', sorted(int(r['minutes_to_close']) for r in tix)[:8])\nprint('minutes high', sorted(int(r['minutes_to_close']) for r in tix)[-8:])\ntpl=collections.Counter(re.sub(r'\\d+','N',r['text'].strip().lower()) for r in tix)\nfor t,c in tpl.most_common(60): print(c,t)\nprint('distinct templates',len(tpl))\nEOF",
+    "description": "Inspect kept rows for anomalies and text themes"
+   }
+  }
+ ],
+ "nrwjm": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/nrwjm && wc -l /var/tmp/ws/nrwjm/* 2>/dev/null; for f in /var/tmp/ws/nrwjm/*; do echo \"== $f\"; head -5 \"$f\"; done",
+    "description": "List workspace files and preview their headers"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/nrwjm && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint(\"orig\", len(orig), \"tickets\", len(tix), \"removed\", len(rem))\nprint(\"reasons\", collections.Counter(r['reason'] for r in rem))\nrem_ids = {r['ticket_id'] for r in rem}\norig_ids = [r['ticket_id'] for r in orig]\nprint(\"dup ids in orig\", len(orig_ids)-len(set(orig_ids)))\nkept = [r for r in orig if r['ticket_id'] not in rem_ids]\nprint(\"orig minus removed\", len(kept), \"equal to tickets?\", kept == tix)\n# check each removed row matches original row\nom = {r['ticket_id']: r for r in orig}\nmism = [r['ticket_id'] for r in rem if {k:v for k,v in r.items() if k!='reason'} != om.get(r['ticket_id'])]\nprint(\"removed rows differing from original:\", mism)\n# check tickets are a subsequence with identical content\nprint(\"tickets rows all in orig:\", all(t in orig for t in tix))\nprint(\"labels in tickets\", collections.Counter(r['label'] for r in tix))\nprint(\"empty text in tickets\", sum(1 for r in tix if not r['text'].strip()))\nprint(\"empty label in tickets\", sum(1 for r in tix if not r['label'].strip()))\nEOF",
+    "description": "Verify row sets, removal reasons, and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/nrwjm && python3 - <<'EOF'\nimport csv, collections\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nfor r in rem:\n    print(r['reason'].ljust(16), r['label'].ljust(8), repr(r['text']))\nprint()\nkept_texts = collections.Counter(r['text'] for r in tix)\nprint(\"dup texts remaining in tickets:\", sum(1 for t,c in kept_texts.items() if c>1))\nprint()\nfor r in tix:\n    print(r['label'].ljust(8), r['text'])\nEOF",
+    "description": "Show removed rows and all kept ticket texts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/nrwjm && python3 - <<'EOF'\nimport csv, collections, re\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nthemes = [\n (\"Shipping: order missing/not arrived/stuck/wrong address/rain\", r\"missing|has not arrived|not moved|went to my old address|left in the rain\"),\n (\"Bug: numbers differ\", r\"numbers .* are different\"),\n (\"Bug: error code\", r\"I get error\"),\n (\"Bug: save does nothing / page white / app closes\", r\"does nothing|stays white|app closes\"),\n (\"Login: reset email / code not arriving\", r\"never arrives|does not reach\"),\n (\"Login: password wrong / cannot sign in / locked out\", r\"password is wrong|cannot sign in|locked out\"),\n (\"Billing: refund/charged twice/card declined/invoice wrong/price up\", r\"refund|charged twice|declined|invoice|price go up\"),\n]\ncounts = collections.Counter(); unmatched=[]\nfor r in tix:\n    for name,pat in themes:\n        if re.search(pat, r['text']): counts[name]+=1; break\n    else: unmatched.append((r['label'],r['text']))\nfor n,_ in themes: print(counts[n], n)\nprint(\"unmatched\", unmatched)\nprint(collections.Counter(r['channel'] for r in tix))\nprint(\"minutes median by label:\")\nimport statistics\nfor lab in ['shipping','bug','billing','login']:\n    m=[int(r['minutes_to_close']) for r in tix if r['label']==lab]\n    print(lab, len(m), statistics.median(m))\nprint(\"created range\", min(r['created'] for r in tix), max(r['created'] for r in tix))\nEOF",
+    "description": "Group kept tickets by theme and compute summary stats"
+   }
+  }
+ ],
+ "7tjzp": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/7tjzp && wc -l /var/tmp/ws/7tjzp/* && head -5 /var/tmp/ws/7tjzp/*.csv",
+    "description": "List workspace files and row counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7tjzp && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint(len(orig),len(kept),len(rem))\nok={r['ticket_id']:r for r in kept}\nrk={r['ticket_id']:r for r in rem}\nprint('overlap',set(ok)&set(rk))\nprint('missing', set(r['ticket_id'] for r in orig)-set(ok)-set(rk))\nprint('extra', (set(ok)|set(rk))-set(r['ticket_id'] for r in orig))\n# changed rows\noi={r['ticket_id']:r for r in orig}\ndiff=[k for k in ok if ok[k]!=oi[k]]\nprint('changed kept rows',diff[:5],len(diff))\nfor r in rem:\n    o=oi[r['ticket_id']]\n    base={k:r[k] for k in o}\n    if base!=o: print('removed row differs',r)\nprint(collections.Counter(r['reason'] for r in rem))\nfor r in rem: print(r['ticket_id'],repr(r['text']),repr(r['label']),r['reason'])\nprint('--- kept labels')\nprint(collections.Counter(r['label'] for r in kept))\nprint('empty text kept',[r['ticket_id'] for r in kept if not r['text'].strip()])\nprint('empty label kept',[r['ticket_id'] for r in kept if not r['label'].strip()])\nprint('dup texts kept', [t for t,c in collections.Counter((r['text'],r['label']) for r in kept).items() if c>1])\nEOF",
+    "description": "Verify kept and removed rows against original"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/7tjzp && python3 - <<'EOF'\nimport csv, collections, re\norig=list(csv.DictReader(open('original.csv',newline='')))\nkept=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        m=[k['ticket_id'] for k in orig if k['text']==r['text'] and k['label']==r['label'] and k['ticket_id']!=r['ticket_id']]\n        kk=[k['ticket_id'] for k in kept if k['text']==r['text'] and k['label']==r['label']]\n        print(r['ticket_id'], 'matches orig', m, 'kept', kk)\ndef norm(t): return re.sub(r'\\d+','N',t)\nc=collections.Counter((norm(r['text']),r['label']) for r in kept)\nfor (t,l),n in c.most_common(40): print(n,l,t)\nprint('distinct normalized',len(c))\nprint('--- by label, count of templates')\nEOF",
+    "description": "Check duplicate matches and kept text themes"
+   }
+  }
+ ],
+ "gz2ft": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/gz2ft && wc -l /var/tmp/ws/gz2ft/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/gz2ft/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/gz2ft/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/gz2ft/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gz2ft && python3 - <<'EOF'\nimport csv\nfrom collections import Counter\norig = list(csv.DictReader(open('original.csv', newline='')))\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint(\"orig\", len(orig), \"kept\", len(kept), \"removed\", len(rem))\noids = [r['ticket_id'] for r in orig]\nkids = [r['ticket_id'] for r in kept]\nrids = [r['ticket_id'] for r in rem]\nprint(\"dup ids in orig:\", [k for k,v in Counter(oids).items() if v>1])\nprint(\"kept+removed == orig ids:\", sorted(kids+rids)==sorted(oids))\nprint(\"kept ∩ removed:\", set(kids)&set(rids))\n# compare kept rows to original rows field by field\nom = {r['ticket_id']: r for r in orig}\ndiffs=[]\nfor r in kept:\n    o = om.get(r['ticket_id'])\n    if o is None: diffs.append(('missing in orig', r['ticket_id'])); continue\n    if o != r: diffs.append((r['ticket_id'], o, r))\nprint(\"kept rows that differ from original:\", len(diffs))\nfor d in diffs[:10]: print(d)\n# compare removed rows (minus reason) to original\nfor r in rem:\n    o = om.get(r['ticket_id'])\n    base = {k:r[k] for k in o}\n    if base != o: print(\"removed row differs from original:\", r['ticket_id'], o, r)\nprint(\"reasons:\", Counter(r['reason'] for r in rem))\nprint(\"labels in kept:\", Counter(r['label'] for r in kept))\nprint(\"labels in orig:\", Counter(r['label'] for r in orig))\nprint(\"channels kept:\", Counter(r['channel'] for r in kept))\nEOF",
+    "description": "Verify kept and removed rows against original"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gz2ft && python3 - <<'EOF'\nimport csv\nfrom collections import Counter\norig = list(csv.DictReader(open('original.csv', newline='')))\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\ndef key(r): return (r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nkk = Counter(key(r) for r in kept)\nprint(\"exact dups remaining in kept:\", [k for k,v in kk.items() if v>1])\nprint(\"text-only dups remaining in kept:\", [t for t,v in Counter(r['text'] for r in kept).items() if v>1 and t.strip()])\nok = {key(r):r['ticket_id'] for r in kept}\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        o=[x for x in orig if x['ticket_id']==r['ticket_id']][0]\n        m = ok.get(key(o))\n        print(r['ticket_id'], '-> matches kept', m)\nfor r in rem:\n    if r['reason']=='test entry' or r['reason']=='too short':\n        print(r['reason'], r['ticket_id'], repr(r['text']), r['label'], r['created'], r['channel'], r['minutes_to_close'])\nEOF",
+    "description": "Check duplicate and test-entry removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/gz2ft && python3 - <<'EOF'\nimport csv,re\nfrom collections import Counter\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\npats = [\n ('shipping: order not arrived', r'has not arrived'),\n ('shipping: tracking stalled', r'Tracking for order .* has not moved'),\n ('shipping: half order missing', r'Half of order .* is missing'),\n ('shipping: wrong/old address', r'went to my old address'),\n ('shipping: left in rain', r'left in the rain'),\n ('bug: error code', r'I get error'),\n ('bug: numbers differ', r'numbers .* are different'),\n ('bug: page white', r'stays white'),\n ('bug: saving does nothing', r'Saving in .* does nothing'),\n ('bug: app closes', r'app closes'),\n ('login: reset email', r'reset email never arrives'),\n ('login: code by SMS', r'code by text message'),\n ('login: wrong password', r'password is wrong'),\n ('login: cannot sign in / locked out', r'cannot sign in|locked out'),\n ('billing: charged twice', r'charged twice'),\n ('billing: refund request', r'refund the payment'),\n ('billing: card declined, money left', r'card was declined'),\n ('billing: wrong invoice', r'invoice for .* shows the wrong amount'),\n ('billing: price went up', r'price go up'),\n]\nc=Counter(); unmatched=[]\nfor r in kept:\n    t=r['text']; hit=False\n    for name,p in pats:\n        if re.search(p,t): c[(r['label'],name)]+=1; hit=True; break\n    if not hit: unmatched.append((r['ticket_id'],r['label'],t))\nfor (lab,name),n in sorted(c.items(), key=lambda x:-x[1]): print(n, lab, name)\nprint(\"unmatched:\", len(unmatched))\nfor u in unmatched: print(u)\nEOF",
+    "description": "Tally issue topics in kept tickets"
+   }
+  }
+ ],
+ "5339t": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/5339t && wc -l /var/tmp/ws/5339t/* 2>/dev/null",
+    "description": "List files in the ticket workspace"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/5339t/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/5339t/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/5339t/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/5339t && echo \"--- kept vs original (should be only removed rows missing) ---\" && tail -n +2 original.csv | sort > /tmp/o.txt && tail -n +2 tickets.csv | sort > /tmp/t.txt && tail -n +2 removed.csv | cut -d, -f1-6 | sort > /tmp/r.txt && comm -23 /tmp/o.txt /tmp/t.txt | wc -l && comm -13 /tmp/o.txt /tmp/t.txt | wc -l && comm -23 /tmp/o.txt /tmp/t.txt | cut -d, -f1 | sort > /tmp/gone.txt && cut -d, -f1 /tmp/r.txt | sort > /tmp/rid.txt && diff /tmp/gone.txt /tmp/rid.txt && echo \"removed ids match gone rows\" && echo \"--- kept rows that are exact duplicates of other kept rows (ignoring id) ---\" && tail -n +2 tickets.csv | cut -d, -f2- | sort | uniq -d | wc -l && echo \"--- label counts in tickets.csv ---\" && tail -n +2 tickets.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c && echo \"--- label counts in original ---\" && tail -n +2 original.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c",
+    "description": "Verify kept rows and count labels"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/5339t && tail -n +2 tickets.csv | awk -F, '{t=$4; if(t~/^Order [0-9]+ has not arrived/) k=\"shipping: order not arrived\"; else if(t~/^Half of order/) k=\"shipping: half of order missing\"; else if(t~/went to my old address/) k=\"shipping: sent to old address\"; else if(t~/Tracking for order/) k=\"shipping: tracking not moved\"; else if(t~/left in the rain/) k=\"shipping: parcel left in rain\"; else if(t~/error [0-9]+/) k=\"bug: error code\"; else if(t~/numbers .* are different/) k=\"bug: numbers differ\"; else if(t~/stays white/) k=\"bug: page stays white\"; else if(t~/does nothing/) k=\"bug: saving does nothing\"; else if(t~/app closes/) k=\"bug: app closes\"; else if(t~/reset email|code by text|password is wrong|sign in|locked out/) k=\"login: \"(t~/password is wrong/?\"wrong password\":(t~/reset email/?\"reset email\":(t~/code by text/?\"sms code\":\"cannot sign in/locked out\"))); else if(t~/charged twice/) k=\"billing: charged twice\"; else if(t~/refund/) k=\"billing: refund\"; else if(t~/declined/) k=\"billing: card declined, money left\"; else if(t~/invoice/) k=\"billing: invoice wrong amount\"; else if(t~/price go up/) k=\"billing: price increase\"; else k=\"OTHER: \" t; print $5\" | \"k}' | sort | uniq -c | sort -rn",
+    "description": "Categorize kept ticket texts by complaint type"
+   }
+  }
+ ],
+ "zh54r": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/zh54r && wc -l /var/tmp/ws/zh54r/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/zh54r/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/zh54r/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/zh54r/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/zh54r && python3 - <<'EOF'\nimport csv, re, collections\ndef load(p):\n    with open(p, newline='') as f: return list(csv.DictReader(f))\norig = load('original.csv'); kept = load('tickets.csv'); rem = load('removed.csv')\nprint(\"counts: orig\", len(orig), \"kept\", len(kept), \"removed\", len(rem), \"sum\", len(kept)+len(rem))\nok = {r['ticket_id']:r for r in orig}\n# integrity: kept rows identical to original, removed rows identical to original\nbad_kept = [r['ticket_id'] for r in kept if ok.get(r['ticket_id']) != r]\nbad_rem = [r['ticket_id'] for r in rem if {k:v for k,v in r.items() if k!='reason'} != ok.get(r['ticket_id'])]\nmissing = set(ok) - {r['ticket_id'] for r in kept} - {r['ticket_id'] for r in rem}\nprint(\"kept rows differing from original:\", bad_kept)\nprint(\"removed rows differing from original:\", bad_rem)\nprint(\"original ids in neither file:\", missing)\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\n# duplicates left in kept\nkeyf = lambda r: (r['created'],r['channel'],r['text'],r['label'],r['minutes_to_close'])\nc = collections.Counter(keyf(r) for r in kept)\nprint(\"exact dup groups left in kept:\", [k for k,v in c.items() if v>1])\n# removed-as-duplicate: does a kept twin exist?\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        twin=[k['ticket_id'] for k in kept if keyf(k)==keyf(r)]\n        print(\" dup\", r['ticket_id'], \"-> kept twin\", twin)\nprint(\"test-entry rows:\"); [print(\"  \",r['ticket_id'],repr(r['text'])) for r in rem if r['reason']=='test entry']\nprint(\"too-short rows:\"); [print(\"  \",r['ticket_id'],repr(r['text'])) for r in rem if r['reason']=='too short']\nprint(\"labels in kept:\", collections.Counter(r['label'] for r in kept))\nprint(\"labels in orig (all 220):\", collections.Counter(r['label'] for r in orig))\nEOF",
+    "description": "Verify row counts, removal reasons, and label totals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/zh54r && python3 - <<'EOF'\nimport csv, re, collections\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\ndef theme(t):\n    t=t.lower()\n    if 'error' in t: return 'error code shown (bug)'\n    if 'numbers' in t or 'stays white' in t or 'closes when' in t or 'saving' in t or 'does nothing' in t: return 'page/app problem (bug)'\n    if 'password' in t or 'sign in' in t or 'reset email' in t or 'code by text' in t or 'locked out' in t: return 'cannot sign in / no code (login)'\n    if 'order' in t or 'parcel' in t or 'tracking' in t: return 'order/delivery problem (shipping)'\n    if 'charged' in t or 'card was declined' in t or 'refund' in t or 'invoice' in t or 'price go up' in t: return 'charge/refund/invoice (billing)'\n    return 'other:'+t\nc = collections.Counter(theme(r['text']) for r in kept)\nfor k,v in c.most_common(): print(v, k)\nprint(sum(c.values()))\n# sub-themes for shipping and billing\nsub = collections.Counter()\nfor r in kept:\n    t=r['text'].lower()\n    if r['label']=='shipping':\n        if 'missing' in t: sub['shipping: half of order missing']+=1\n        elif 'old address' in t: sub['shipping: went to old address']+=1\n        elif 'left in the rain' in t: sub['shipping: left in rain']+=1\n        elif 'not moved' in t: sub['shipping: tracking stuck']+=1\n        elif 'not arrived' in t: sub['shipping: not arrived']+=1\n    if r['label']=='billing':\n        if 'charged twice' in t: sub['billing: charged twice']+=1\n        elif 'declined' in t: sub['billing: declined but charged']+=1\n        elif 'refund' in t: sub['billing: refund']+=1\n        elif 'invoice' in t: sub['billing: wrong invoice']+=1\n        elif 'price' in t: sub['billing: price rise']+=1\n        else: sub['billing other: '+t]+=1\n    if r['label']=='bug' and 'error' not in t:\n        sub['bug non-error: '+('numbers' if 'numbers' in t else 'page/save/app')]+=1\nfor k,v in sub.most_common(): print(v,k)\nEOF",
+    "description": "Group kept tickets into complaint themes"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "wc -w <<'EOF'\nWeekly ticket note: 189 tickets after cleanup (31 removed: duplicates, blank, test, too-short and no-label rows).\n\nCounts by label: shipping 74, bug 72, billing 23, login 20.\n\nTop complaints:\n- Orders/delivery (74): tracking stuck (18), sent to old address (16), left in rain (14), half the order missing (13), not arrived (13).\n- Bugs (72): error codes shown (35), numbers different across devices (22), pages or saving failing (15).\n- Billing (23): card declined but charged (6), charged twice (5), wrong invoice (5).\n- Login (20): password rejected, reset or code emails not arriving.\n\nCorrection: T0020, a real billing refund request, was wrongly removed as a test entry. With it restored: billing 24, total 190.\nEOF",
+    "description": "Count words in draft note"
+   }
+  }
+ ],
+ "wv964": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/wv964 && wc -l /var/tmp/ws/wv964/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/wv964/removed.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/wv964/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/wv964/tickets.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/wv964 && echo \"--- rows in original not in tickets (by line) ---\" && comm -23 <(tail -n +2 original.csv | sort) <(tail -n +2 tickets.csv | sort) | wc -l && echo \"--- rows in tickets not in original ---\" && comm -13 <(tail -n +2 original.csv | sort) <(tail -n +2 tickets.csv | sort) | wc -l && echo \"--- header check ---\" && head -1 original.csv && head -1 tickets.csv && echo \"--- label counts in tickets.csv ---\" && tail -n +2 tickets.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c && echo \"--- total ---\" && tail -n +2 tickets.csv | wc -l && echo \"--- label counts in original.csv ---\" && tail -n +2 original.csv | awk -F, '{print ($5==\"\"?\"(blank)\":$5)}' | sort | uniq -c && echo \"--- T0020 and similar refund texts ---\" && grep -n \"refund\" original.csv tickets.csv",
+    "description": "Verify kept rows, header, and label counts"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/wv964 && f=tickets.csv && for p in \"Half of order\" \"Tracking for order\" \"has not arrived\" \"old address\" \"left in the rain\" \"I get error\" \"numbers in\" \"stays white|does nothing|app closes\" \"reset email|password is wrong|cannot sign in|code by text|locked out\" \"charged twice|card was declined|refund|invoice for|price go up\" ; do printf \"%-70s %s\\n\" \"$p\" \"$(tail -n +2 $f | grep -Ec \"$p\")\"; done && echo \"--- total classified check ---\" && tail -n +2 $f | grep -Ev \"Half of order|Tracking for order|has not arrived|old address|left in the rain|I get error|numbers in|stays white|does nothing|app closes|reset email|password is wrong|cannot sign in|code by text|locked out|charged twice|card was declined|refund|invoice for|price go up\" | head -20",
+    "description": "Count kept tickets by complaint theme"
+   }
+  }
+ ],
+ "bj3rk": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/bj3rk && wc -l /var/tmp/ws/bj3rk/* && head -5 /var/tmp/ws/bj3rk/*.csv",
+    "description": "List workspace files and preview CSVs"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bj3rk && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint('orig', len(orig), 'tickets', len(tix), 'removed', len(rem))\noid = {r['ticket_id'] for r in orig}\ntid = {r['ticket_id'] for r in tix}\nrid = {r['ticket_id'] for r in rem}\nprint('tix ids not in orig', tid - oid)\nprint('removed ids in tickets', rid & tid)\nprint('orig - tix - rem', oid - tid - rid)\nprint('reasons', collections.Counter(r['reason'] for r in rem))\nprint('labels tickets', collections.Counter(r['label'] for r in tix))\nprint('labels orig', collections.Counter(r['label'] for r in orig))\nprint('dup ids orig', len(orig)-len(oid), 'dup ids tix', len(tix)-len(tid))\n# check removed rows match original\nom = {r['ticket_id']: r for r in orig}\nfor r in rem:\n    o = om.get(r['ticket_id'])\n    base = {k: r[k] for k in o}\n    if base != o: print('MISMATCH', r, o)\nfor r in rem:\n    print(r['ticket_id'], repr(r['text']), repr(r['label']), r['reason'])\nEOF",
+    "description": "Verify row counts, IDs, labels, and removal reasons"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bj3rk && python3 - <<'EOF'\nimport csv, collections\norig = list(csv.DictReader(open('original.csv', newline='')))\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = {r['ticket_id']: r for r in csv.DictReader(open('removed.csv', newline=''))}\nom = {r['ticket_id']: r for r in orig}\n# kept rows unchanged?\ndiff = [r['ticket_id'] for r in tix if {k:r[k] for k in om[r['ticket_id']]} != om[r['ticket_id']]]\nprint('changed kept rows', diff)\n# order preserved?\nprint('order kept', [r['ticket_id'] for r in tix] == [r['ticket_id'] for r in orig if r['ticket_id'] not in rem])\n# duplicates: check for exact dup in original (all fields except id) and text-only\ndef key(r): return tuple(r[k] for k in ['created','channel','text','label','minutes_to_close'])\nfor tid, r in rem.items():\n    if r['reason']=='exact duplicate':\n        twins = [o['ticket_id'] for o in orig if o['ticket_id']!=tid and key(o)==key(om[tid])]\n        textwins = [o['ticket_id'] for o in orig if o['ticket_id']!=tid and o['text']==om[tid]['text']]\n        print(tid, 'full twin:', twins, 'text twin:', textwins, 'kept?', [t for t in twins if t in {x['ticket_id'] for x in tix}])\n# text-level dup among kept rows\nc = collections.Counter(r['text'].strip().lower() for r in tix)\nprint('kept text dups', [(t,n) for t,n in c.items() if n>1][:20])\n# any kept rows with suspicious text\nfor r in tix:\n    t=r['text'].strip()\n    if len(t)<12 or 'test' in t.lower() or not t: print('suspicious kept', r)\nEOF",
+    "description": "Check kept rows unchanged and duplicate removals"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bj3rk && python3 - <<'EOF'\nimport csv, collections, re\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\nnorm = lambda t: re.sub(r'\\d+','N',t.strip())\nc = collections.Counter(norm(r['text']) for r in tix)\nfor t,n in c.most_common(): print(n, t)\nprint(len(c))\nEOF",
+    "description": "Group kept ticket texts by normalized pattern"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/bj3rk && python3 - <<'EOF'\nimport csv, collections, re\ntix = list(csv.DictReader(open('tickets.csv', newline='')))\ndef theme(t):\n    t=t.strip()\n    for pat,name in [(r'error \\d+','error code'),(r'numbers in','numbers wrong'),(r'page stays white|app closes|does nothing','app/page fault'),\n                     (r'Tracking|has not arrived|left in the rain|Half of order|went to my old address','delivery problem'),\n                     (r'reset email|code by text|locked out|cannot sign in|password is wrong','cannot sign in'),\n                     (r'refund|charged twice|declined|invoice|price go up','charge/price problem')]:\n        if re.search(pat,t): return name\n    return 'other:'+t\nc=collections.Counter((r['label'],theme(r['text'])) for r in tix)\nfor (l,t),n in sorted(c.items(), key=lambda x:(x[0][0],-x[1])): print(l,n,t)\nprint(collections.Counter(theme(r['text']) for r in tix).most_common())\nEOF",
+    "description": "Group kept tickets by label and theme"
+   }
+  }
+ ],
+ "g8dzb": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/g8dzb && wc -l /var/tmp/ws/g8dzb/* 2>/dev/null",
+    "description": "List workspace files and line counts"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/g8dzb/original.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/g8dzb/tickets.csv"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/var/tmp/ws/g8dzb/removed.csv"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/g8dzb && python3 - <<'EOF'\nimport csv, collections, re\norig = list(csv.DictReader(open('original.csv', newline='')))\nkept = list(csv.DictReader(open('tickets.csv', newline='')))\nrem = list(csv.DictReader(open('removed.csv', newline='')))\nprint(\"orig\", len(orig), \"kept\", len(kept), \"removed\", len(rem))\nok_ids = {r['ticket_id'] for r in kept}\nrm_ids = {r['ticket_id'] for r in rem}\norig_ids = {r['ticket_id'] for r in orig}\nprint(\"kept+removed == orig ids:\", ok_ids | rm_ids == orig_ids, \"overlap:\", ok_ids & rm_ids)\nomap = {r['ticket_id']: r for r in orig}\nchanged = [r['ticket_id'] for r in kept if r != omap[r['ticket_id']]]\nprint(\"kept rows changed vs original:\", changed)\n# removed rows vs original\nrchanged = [r['ticket_id'] for r in rem if {k:v for k,v in r.items() if k!='reason'} != omap[r['ticket_id']]]\nprint(\"removed rows differing from original:\", rchanged)\nprint(\"reasons:\", collections.Counter(r['reason'] for r in rem))\nprint(\"\\nlabels in kept:\", collections.Counter(r['label'] or '(none)' for r in kept))\nprint(\"\\nlabels in original:\", collections.Counter(r['label'] or '(none)' for r in orig))\nprint(\"\\nlabels in removed:\", collections.Counter(r['label'] or '(none)' for r in rem))\n# Normalized text themes among kept\ndef theme(t):\n    t=t.lower()\n    t=re.sub(r'\\b(order|error)\\s+\\d+','\\\\1 N',t)\n    t=re.sub(r'\\d+','N',t)\n    t=re.sub(r'\\bmy (new |old |second |home |work |old )?(phone|laptop|tablet|tv|computer)\\b','my DEVICE',t)\n    t=re.sub(r'\\bthe (the )?','the ',t)\n    return t\nth=collections.Counter((r['label'] or '(none)', theme(r['text'])) for r in kept)\nfor (l,t),c in th.most_common(25): print(c, l, '|', t)\nprint(\"\\nkept by channel:\", collections.Counter(r['channel'] for r in kept))\nprint(\"kept created range:\", min(r['created'] for r in kept), max(r['created'] for r in kept))\nEOF",
+    "description": "Verify kept rows, removal reasons, and label counts"
+   }
+  }
+ ],
+ "js2rf": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "ls -la /var/tmp/ws/js2rf && wc -l /var/tmp/ws/js2rf/* 2>/dev/null; head -5 /var/tmp/ws/js2rf/*.csv 2>/dev/null",
+    "description": "List project files and preview CSV headers"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/js2rf && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nprint('orig',len(orig),'tickets',len(tix),'removed',len(rem))\nprint('reasons',collections.Counter(r['reason'] for r in rem))\noids={r['ticket_id'] for r in orig}; tids={r['ticket_id'] for r in tix}; rids={r['ticket_id'] for r in rem}\nprint('tix∪rem==orig',(tids|rids)==oids,'overlap',tids&rids, 'missing', oids-(tids|rids))\nprint('label counts tickets',collections.Counter(r['label'] for r in tix))\nprint('empty label in tickets',sum(1 for r in tix if not r['label'].strip()))\nprint('empty text in tickets',sum(1 for r in tix if not r['text'].strip()))\nprint('dup text in tickets', sum(v-1 for v in collections.Counter(r['text'] for r in tix).values() if v>1))\nfor r in rem: print(r['ticket_id'],r['reason'],'|',r['label'],'|',r['text'][:60])\nEOF",
+    "description": "Verify counts, reasons, and label breakdown read-only"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/js2rf && python3 - <<'EOF'\nimport csv, collections\norig=list(csv.DictReader(open('original.csv',newline='')))\ntix={r['ticket_id']:r for r in csv.DictReader(open('tickets.csv',newline=''))}\nrem=list(csv.DictReader(open('removed.csv',newline='')))\nfor r in rem:\n    if r['reason']=='exact duplicate':\n        keep=[o for o in orig if o['text']==r['text'] and o['label']==r['label'] and o['ticket_id'] in tix]\n        same_all=[o['ticket_id'] for o in orig if o['text']==r['text'] and o['label']==r['label'] and o['channel']==r['channel'] and o['created']==r['created'] and o['minutes_to_close']==r['minutes_to_close']]\n        print(r['ticket_id'], 'kept match:', [k['ticket_id'] for k in keep], 'full-row match in orig:', same_all)\nprint('---- near-dup check: text lowercase/whitespace-normalized')\nnorm=lambda s: ' '.join(s.lower().split())\nc=collections.Counter(norm(o['text']) for o in orig if o['text'].strip())\nprint([ (t,n) for t,n in c.items() if n>1])\nprint('---- test-ish rows in original')\nfor o in orig:\n    if 'test' in o['text'].lower() or 'refund' in o['text'].lower(): print(o['ticket_id'],o['label'],'|',o['text'])\nEOF",
+    "description": "Check duplicate removals and test-entry rows read-only"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /var/tmp/ws/js2rf && python3 - <<'EOF'\nimport csv, collections, re\ntix=list(csv.DictReader(open('tickets.csv',newline='')))\nt=collections.Counter()\nfor r in tix:\n    s=re.sub(r'\\d+','N',r['text'].lower())\n    t[(r['label'],s)]+=1\nfor (l,s),n in t.most_common(30): print(n,l,'|',s)\nprint(collections.Counter(r['channel'] for r in tix))\nEOF",
+    "description": "Group ticket texts by template to find top themes"
+   }
+  }
+ ]
+}

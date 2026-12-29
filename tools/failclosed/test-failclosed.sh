@@ -58,6 +58,25 @@ if command -v python3 >/dev/null 2>&1; then
   if [ "$rc" -eq 0 ] && [ -z "$o" ]; then echo "PASS broken-python-blank-passes"; else echo "FAIL broken-python-blank-passes: rc=$rc out=$o"; fail=1; fi
   o=$(echo '{}' | $W sh -c 'printf "%s" "{\"decision\":\"\\u0064eny\"}" >&2'); check escaped-stderr-deny 'on stderr' "$o" $?
 fi
+# No timeout command (macOS): the wrapper keeps the time itself. Until 29 Dec 2026 it ran the guard with no limit there.
+mkdir "$td/nt"; for c in sh bash dash mktemp cat tr rm date head sleep python3 env; do p=$(command -v $c) && ln -s "$p" "$td/nt/$c"; done
+N="env PATH=$td/nt TMPDIR=$td/t sh ./failclosed.sh"
+if (PATH="$td/nt"; command -v timeout) >/dev/null; then echo "FAIL own-clock cases: timeout is still there"; fail=1; fi
+o=$(echo '{}' | FAILCLOSED_TIMEOUT=1 $N sh -c 'sleep 30; echo "{}"'); check own-clock-denies 'timeout after 1s' "$o" $?
+o=$(echo '{}' | FAILCLOSED_TIMEOUT=1 $N sh -c 'trap "" TERM; while :; do sleep 1; done'); check own-clock-stubborn-guard 'timeout after 1s' "$o" $?
+e=$(echo '{}' | FAILCLOSED_TIMEOUT=1 FAILCLOSED_FORMAT=claude $N sleep 30 2>&1); rc=$?
+if [ "$rc" -eq 2 ] && [ "$e" = 'guard hook failed (timeout after 1s); blocked by failclosed.sh' ]; then echo "PASS own-clock-claude"; else echo "FAIL own-clock-claude: rc=$rc out=$e"; fail=1; fi
+o=$(printf 'X' | $N sh -c 'read -r l; [ "$l" = X ] && echo "{\"ok\":1}"'); check own-clock-stdin '"ok":1' "$o" $?
+o=$(echo '{}' | $N sh -c 'exit 7'); check own-clock-exit-code 'exit 7' "$o" $?
+o=$(echo '{}' | $N sh -c 'kill -TERM $$'); check own-clock-killed-guard 'exit 143' "$o" $?
+o=$(echo '{}' | $N no-such-interpreter-xyz guard.py); check own-clock-missing-interp 'not found' "$o" $?
+s=$(date +%s); o=$(echo '{}' | FAILCLOSED_TIMEOUT=47 $N sh -c 'exit 0'); rc=$?; s=$(($(date +%s) - s))
+if [ "$rc" -eq 0 ] && [ -z "$o" ] && [ "$s" -lt 10 ]; then echo "PASS own-clock-blank-passes-at-once"; else echo "FAIL own-clock-blank-passes-at-once: rc=$rc out=$o ${s}s"; fail=1; fi
+running() { if command -v ps >/dev/null 2>&1; then ps ax -o args; else for f in /proc/[0-9]*/cmdline; do tr '\0' ' ' <"$f"; echo; done 2>/dev/null; fi; }
+sleep 48 & c=$!
+if ! running | grep -q '^sleep 48 *$'; then echo "SKIP own-clock-leaves-nothing (can't list processes)"
+elif running | grep -q '^sleep 47 *$'; then echo "FAIL own-clock-leaves-nothing: sleep 47 still runs"; fail=1; else echo "PASS own-clock-leaves-nothing"; fi
+kill $c
 echo '{}' | TMPDIR="$td/t" $W sh -c 'echo "{}"' >/dev/null
 if [ -z "$(ls -A "$td/t")" ]; then echo "PASS temp-folder-left-empty"; else echo "FAIL temp-folder-left-empty: $(ls "$td/t")"; fail=1; fi
 rm -rf "$td"

@@ -31,3 +31,6 @@ jobs:
       - name: failclosed.sh, its own tests
         if: always()
         run: sh ../../tools/failclosed/test-failclosed.sh
+      - name: failclosed.sh, its own tests with dash as sh
+        if: always()
+        run: mkdir "$RUNNER_TEMP/d"; ln -s "$(command -v dash)" "$RUNNER_TEMP/d/sh"; PATH="$RUNNER_TEMP/d:$PATH" sh ../../tools/failclosed/test-failclosed.sh

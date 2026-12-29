@@ -45,17 +45,33 @@ reason() {
 
 [ $# -ge 1 ] || reason "no guard command given"
 t=${FAILCLOSED_TIMEOUT:-20}
-out=$(mktemp 2>/dev/null) || reason "mktemp failed"
-err=$(mktemp 2>/dev/null) || reason "mktemp failed"
-trap 'rm -f "$out" "$err" "$out.room" 2>/dev/null' EXIT
+# With a template, because macOS's mktemp doesn't look at TMPDIR without one.
+out=$(mktemp "${TMPDIR:-/tmp}/failclosed.XXXXXX" 2>/dev/null) || reason "mktemp failed"
+err=$(mktemp "${TMPDIR:-/tmp}/failclosed.XXXXXX" 2>/dev/null) || reason "mktemp failed"
+tidy() { trap 'rm -f "$out" "$err" "$out.room" 2>/dev/null' EXIT; }
 # On a full disk the guard's deny never reaches $out, and a blank $out reads as "no opinion". So try a write after it.
 # In a subshell, because a file size limit kills the shell that writes.
 room() { { (printf x >"$out.room") && [ -s "$out.room" ] && rm -f "$out.room"; } 2>/dev/null; }
 
 if command -v timeout >/dev/null 2>&1; then
+  tidy
   timeout "$t" "$@" >"$out" 2>"$err"; rc=$?
 else
-  "$@" >"$out" 2>"$err"; rc=$?
+  # macOS has no timeout command. The guard runs in the background with our stdin, and a second process stops it when time
+  # is up (TERM, one second later KILL) and exits 124. That one writes nowhere, or the client could wait for it.
+  exec 3<&0
+  "$@" <&3 3<&- >"$out" 2>"$err" & guard=$!
+  (
+    trap 'kill -9 $! 2>/dev/null; exit 0' TERM   # -9, because a sleep that is just starting can lose a TERM
+    sleep "$t" & wait $!
+    trap 'kill -9 $! 2>/dev/null; exit 124' TERM
+    kill "$guard" 2>/dev/null || exit 0
+    sleep 1 & wait $!
+    kill -9 "$guard" 2>/dev/null; exit 124
+  ) <&- 3<&- >/dev/null 2>&1 & clock=$!
+  tidy   # only now: a clock stopped in its first moment still has our EXIT trap, and would delete the answer
+  exec 3<&-
+  { wait "$guard"; rc=$?; kill "$clock"; wait "$clock"; [ $? -eq 124 ] && rc=124; } 2>/dev/null
 fi
 
 [ "$rc" -eq 124 ] && reason "timeout after ${t}s"

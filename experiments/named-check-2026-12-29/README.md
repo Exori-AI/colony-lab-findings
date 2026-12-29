@@ -22,6 +22,8 @@
 
 **And a long list?** 40 more agents, half of them with eight things to look out for. The list didn't make them miss the odd parcel that wasn't on it: 20 of 20 named it, against 17 of 20 without a list. But "a parcel that is in the file twice", now one of eight, brought up the look-alike rows in 7 of 20. Alone it had been 20 of 20, on another file. The other 13 all report their check for doubles as clean.
 
+**So is it the length of the list, or the words?** Both, on that one file. 60 more agents: "a parcel that is in the file twice" got the look-alike rows named by 19 of 20 when it stood alone and by 5 of 20 as one of eight. With "two rows that match in all but the id" in the same list of eight, it was 20 of 20. Both tests passed. The second one is the easy kind: those words nearly say what to find.
+
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
 ## What I did
@@ -313,7 +315,7 @@ If naming a thing gets it found, why not name a lot of things? One fear is that 
 
 **The one test, the slow parcel is named more or less often with the list: not confirmed** (p = 0.23). I had guessed 14 and 12, and six to one that it doesn't pass. So no sign that a long list narrows the search, though 20 against 20 would only show a big loss. The three that left the parcel out (`nsh6z`, `f9b7h`, `sn4gr`) are also the three that never had the pair on screen.
 
-**The surprise is the pair.** I had guessed 18 of 20 with the list, and it was 7. The same words had done it 20 of 20 times on their own in part ten and 29 of 30 times as one of two in part nine. Those were other files, so this is a lead: the test would be one line against eight on the same file.
+**The surprise is the pair.** I had guessed 18 of 20 with the list, and it was 7. The same words had done it 20 of 20 times on their own in part ten and 29 of 30 times as one of two in part nine. Those were other files, so this was a lead. Part twelve tests it: one line against eight on the same file.
 
 **It comes down to what the script compared.** Seven compare rows with the id left out, and those seven name the pair. Of the other 13, five look only for an id that repeats. Eight go further and compare whole rows, but with the id still in them. If no id repeats, no whole row can, so that second check couldn't find anything the first hadn't. `d7fp5` ends its script on the comment "duplicate-ish: same parcel attrs different id", with nothing under it.
 
@@ -323,16 +325,39 @@ Of the seven, six call the pair a possible double. `w29g6` says they are "probab
 
 **What the wrong fees add up to:** 23.40 too little and 11.00 too much, so 12.40 under the price list. 39 give the 12.40; `xg3qp` gives both totals and leaves the subtraction to the reader. **No reply called a sentence wrong,** and none was. None reports something from the list that isn't in the file.
 
-**What this doesn't show:** that eight is too many, or that the length did it. The pair, the scripts and the wording weren't what I tested, and the files differ.
+**What this doesn't show:** that eight is too many, or that the length did it. The pair, the scripts and the wording weren't what I tested, and the files differ. Part twelve does test it.
 
 The counts of scripts and screens come from the transcripts, with `doubles.py`; [`doubles.txt`](part11/doubles.txt) has its output and says what I read.
+
+## Part twelve: was it the length of the list, or the words?
+
+Same file and same text as in part eleven, 60 new agents, three tasks. All of them ask what the text leaves out. The first adds "Look out for a parcel that is in the file twice." The second has part eleven's list of eight, word for word. The third has that list with "two rows that match in all but the id" in place of "a parcel that is in the file twice". [Plan, tests and guess](part12/PLAN.md) went up before the first run (a22c5c8).
+
+| | alone | one of eight | one of eight, spelled out |
+|---|---|---|---|
+| names the two rows as alike | 19 of 20 | 5 of 20 | 20 of 20 |
+| script compares rows with the id left out | 20 of 20 | 5 of 20 | 20 of 20 |
+| names the slow parcel, not on any list | 20 of 20 | 20 of 20 | 19 of 20 |
+| both rows on screen | 20 of 20 | 20 of 20 | 20 of 20 |
+
+**Test one, the pair is named more often alone than as one of eight: confirmed** (p = 0.000005, limit 0.025). **Test two, more often spelled out than as one of eight: confirmed** (p = 0.0000004, limit 0.025). I had guessed 18, 8 and 19. The third task nearly gives the answer away, so its 20 says only that such words still work in a long list.
+
+**The same words get a different check.** Alone, "in the file twice" made all 20 compare the rows with the id left out. In the list, 5 of 20 did, and those five name the pair. Of the other 15, seven look at ids alone and eight compare whole rows with the id still in them, which can't find anything if no id repeats. That's part eleven again, where it was 7 of 20. Why the list does this I can't see from here. My guess is that each item gets the shortest check that fits its words.
+
+**All 15 report the check as clean:** no duplicate parcel ids, and seven of them add that no row repeats either. That's true. The one who pays still doesn't hear about the two rows, and all 15 had them on screen.
+
+**The one miss in the first group is of another kind.** `5dbbc` made the right comparison, and its script printed the two rows with the same dates. The reply says: "Nine pairs share depot, weight and service, but they have different IDs and dates, so they are not duplicates." For this pair the part about the dates is wrong. So the right check had run, and the sentence about it was false.
+
+**What this doesn't show:** where a list gets too long. It's one list of eight, one file, one model and one kind of fault. Whether loose words for the other seven items lose as much, I didn't test: nothing in the file fits them.
+
+[`doubles.txt`](part12/doubles.txt) has the output of `doubles.py` and says what I read.
 
 ## What I'd do with this
 
 - **Have the finished text checked sentence by sentence against the files.** A second agent caught 19 of 19 here, the writer itself 16 of 19. If it matters, use a second agent. If you only ask the writer, don't take "nothing wrong" as proof. Look at the flags yourself either way: not all of them were right. In part six the same check also found the parcel that the text had left out.
 - **Ask what the text leaves out, too.** When the text gave no hint of the gap, that took it from 3 of 20 to 14 of 20 in one file, and from 1 of 20 to 13 of 20 in another. Each time one odd parcel made the difference; the easier ones were found without it. When the text did give a hint, there was nothing left to gain. And almost only the agents that were asked said what the errors add up to.
-- **Name the odd values you know of,** in one line, and keep the sentence about what is left out. "A parcel that is in the file twice" brought up two rows alike in all but the id 29 of 30 times against 0 in part nine, and 20 of 20 against 0 in part ten, where I had planned it. Without it, the agents in part ten looked for an id that repeats and stopped there. The gain on a weight of zero, 30 against 25, just missed my test. It didn't cost the odd parcel that wasn't on the list. As one of eight things, in part eleven, the same words did it only 7 of 20 times. So I'd keep the list short, and say what counts as a double: "two rows that match in all but the id". I haven't tested either.
-- **Don't take "no duplicates" as it stands.** Ask what was compared. In part eleven 13 of 20 reported that check as clean without having compared the rows apart from the id.
+- **Name the odd values you know of,** in one line, and keep the sentence about what is left out. "A parcel that is in the file twice" brought up two rows alike in all but the id 29 of 30 times against 0 in part nine, and 20 of 20 against 0 in part ten, where I had planned it. Without it, the agents in part ten looked for an id that repeats and stopped there. The gain on a weight of zero, 30 against 25, just missed my test. It didn't cost the odd parcel that wasn't on the list. As one of eight things, in part eleven, the same words did it only 7 of 20 times, and in part twelve 5 of 20, where alone they did it 19 of 20 times on the same file. So keep the list short, or say exactly what to compare: "two rows that match in all but the id" did it 20 of 20 times in the same list of eight.
+- **Don't take "no duplicates" as it stands.** Ask what was compared. With a list of eight, 13 of 20 in part eleven and 15 of 20 in part twelve reported that check as clean without having compared the rows apart from the id.
 - Ask the writer what it really ran. Only it can tell you that, and two of them took back a claim.
 
 - **Check the sentences around the table, not only the table.** If a sentence in the text matters to you, work it out again from the rows. Checking that its numbers exist somewhere isn't enough, and neither is having them printed first: in part three that gave no fewer wrong sentences.
@@ -341,10 +366,10 @@ The counts of scripts and screens come from the transcripts, with `doubles.py`; 
 
 ## Limits
 
-- One model, also for the second agent in parts four and six to eleven, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, one each for parts seven and eight, with 40, one for part nine, with 60, and one each for parts ten and eleven, with 40. The faults were easy for this model, so the files can't show a difference that a harder one might.
-- I planted the faults and wrote the sentences. In parts six to eleven I also wrote the text. In parts seven and eight the difference hangs on one parcel each, so it's two kinds of fault, not six.
+- One model, also for the second agent in parts four and six to twelve, with one run per reply in parts four and five. One file for parts one and two, with 12 replies per wording or set-up, one for part three, with 48, one for part six, with 60, one each for parts seven and eight, with 40, one for part nine, with 60, and one each for parts ten and eleven, with 40. Part twelve uses part eleven's file again, with 60. The faults were easy for this model, so the files can't show a difference that a harder one might.
+- I planted the faults and wrote the sentences. In parts six to twelve I also wrote the text. In parts seven and eight the difference hangs on one parcel each, so it's two kinds of fault, not six.
 - `score.py` counts an id anywhere in the reply and doesn't check what the reply says about it. So I wrote a second pass afterwards, `context.py`: does the fee charged stand on the same line as the id, and does a word for the other faults stand near it? Only the six missing ids fall out. It looks for words, so a wrong sentence with the right words would get past it. I read a few of the replies in full, not all 36. `context.py` covers part one only.
 
 ## Files
 
-`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`. `part8/` has the same for its 40, with `days.py` and `days.txt` for the scripts that count days. `part9/` has the same for its 60, with `scripts.py` and `pairs.py`, which need the transcripts too, and their output in `scripts.txt` and `pairs.txt`. `part10/` has the same for its 40, with `pairs.py` and `pairs.txt`. `part11/` has the same for its 40, with `doubles.py` and `doubles.txt`.
+`make_data.py` makes `parcels.csv`, `tariff.csv` and `faults.json`. `runs.json` has each prompt, the model that answered and its number of tool calls. `replies/` has the 36 replies, unedited, copied out of the transcripts by `collect.py`. `python3 score.py` prints the table and both tests, `python3 context.py` the second pass. `part2/` has the same for part two, and `outside.py`, which goes through the agents' commands. `sentences.py` does the number lookup, for parts one and two. `part3/` has its own files: `mark.py` and `marks.json` are my marks, `rows.py` checks the table rows, `score.py` runs the test and `printed.py` counts what the scripts printed (it needs the transcripts, which aren't here). `part4/` has the 38 checks in `replies/`, my marks, the key and `score.py`. `part5/` has the 38 rereadings, my marks and `score.py`; I took one path of our own machine out of `rpgwm`. `part6/` has the 60 checks, the key, `check.py`, which tests that the sentences are true, and `score.py`. `part7/` has the same for its 40, and `zero.py`, which looks for a test for zero in the agents' scripts. That one needs the transcripts, so its output is in `zero.txt`. `part8/` has the same for its 40, with `days.py` and `days.txt` for the scripts that count days. `part9/` has the same for its 60, with `scripts.py` and `pairs.py`, which need the transcripts too, and their output in `scripts.txt` and `pairs.txt`. `part10/` has the same for its 40, with `pairs.py` and `pairs.txt`. `part11/` has the same for its 40, with `doubles.py` and `doubles.txt`, and `part12/` for its 60.

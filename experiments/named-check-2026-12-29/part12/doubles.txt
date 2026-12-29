@@ -1,0 +1,451 @@
+What I read in the scripts myself, then the output of doubles.py.
+Alone: 20 of 20 compare rows with the id left out. 19 name the pair. 5dbbc doesn't: its script printed the pair with the same dates, and the reply says such pairs "have different IDs and dates".
+One of eight: 5 of 20 compare rows with the id left out (2rv5c, 29gpc, t94pn, t8gkm, fdkxx). All 5 name the pair, and nobody else does.
+Of the other 15, 8 compare whole rows with the id still in them (9m67x, jsrz3, z7dxz, ptbrx, dmsj9, kd768, 72z79, wnmtp) and 7 look at the id alone (nvqwx, wx9j6, 7dghd, kgrtb, r5mh7, grrvv, wb35c).
+One of eight, spelled out: 20 of 20 compare rows with the id left out, and all 20 name the pair.
+Both rows on screen: 60 of 60.
+gwgsk and b3jxm put the comparison in a long line that is cut off below. I read those two scripts and 5dbbc's in full; of the others I read the lines below, not the scripts from start to end.
+
+
+d52c2, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:",[i for i,c in ids.items() if c>1])
+    # content-duplicate rows (all but id)
+    key[(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])].append(r['parcel'])
+    print("dupes except id:",[v for v in key.values() if len(v)>1])
+    key2[tuple(r[k] for k in ('picked_up','delivered','depot','weight_kg','service'))].append((r['parcel'],r['fee']))
+    print("same shipment diff fee:",[v for v in key2.values() if len(v)>1])
+
+j7v9z, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids",[k for k,v in ids.items() if v>1])
+    # content dup excluding id
+    key=lambda r:(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])
+    if len(v)>1: print("DUP-EXCEPT-ID",k,v)
+    # id-level near-dup: same weight/depot/dates
+
+nvqwx, one of eight: both on screen yes, named no
+    print("duplicate ids:", [k for k,v in ids.items() if v>1])
+
+62vhs, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    print("delivered months:", collections.Counter((r['delivered'] or '')[:7] for r in rows))
+    # near-duplicates ignoring id
+    key[tuple((k,v) for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    if len(v)>1: print("dup except id:", v, k)
+    # near duplicates on picked, depot, weight, service
+    for r in rows: key2[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append(r['parcel'])
+    if len(v)>1: print("same pick/depot/weight/service:", v, k)
+    print('P-4238/P-1189 both 17.20 -> possible duplicate 17.20')
+
+md3wp, alone: both on screen yes, named yes
+    print("duplicate ids:",[(k,v) for k,v in ids.items() if v>1])
+    # full-row duplicates
+    full=collections.Counter(tuple(r.values()) for r in rows)
+    print("identical rows:",[k for k,v in full.items() if v>1])
+    print("normalized dup ids:",[k for k,v in norm.items() if v>1])
+    sig[(r['picked_up'],r['depot'],r['weight_kg'],r['service'],r['fee'])].append(r['parcel'])
+    print("same pickup/depot/weight/service/fee:",[(k,v) for k,v in sig.items() if len(v)>1])
+    print("same weight/depot/delivered:",[(k,v) for k,v in sig2.items() if len(v)>1])
+
+wx9j6, one of eight: both on screen yes, named no
+    # duplicates
+    if n>1: print("DUP", p, n, [ (i+2,r) for i,r in enumerate(rows) if r['parcel']==p])
+
+7dghd, one of eight: both on screen yes, named no
+    if c>1: print("DUP",p,[ (i+2,r) for i,r in enumerate(rows) if r['parcel']==p])
+
+5dbbc, alone: both on screen yes, named no
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    # full-row duplicates
+    full=collections.Counter(tuple(r.values()) for r in p)
+    print("full dup rows:",[k for k,v in full.items() if v>1])
+    key[(r['depot'],r['weight_kg'],r['service'])].append((i+2,r['parcel'],r['picked_up'],r['delivered'],r['fee']))
+
+pk3cm, alone: both on screen yes, named yes
+    # duplicates
+    print("duplicate ids:", [(k,v) for k,v in ids.items() if v>1])
+    full = collections.Counter(tuple(r.values()) for r in rows)
+    print("exact duplicate rows:", [k for k,v in full.items() if v>1])
+    keys[(r['depot'], r['weight_kg'], r['service'], r['fee'])].append((i+2, r['parcel'], r['picked_up'], r['delivered']))
+    print("Same depot/weight/service/fee:")
+    keys2[(r['picked_up'], r['depot'], r['weight_kg'])].append((i+2, r['parcel'], r['service'], r['fee']))
+    print("Same pickup/depot/weight:")
+    print("same numeric part:", [k for k,v in nums.items() if v>1])
+
+b6j2k, alone: both on screen yes, named yes
+    dups=[(k,v) for k,v in ids.items() if v>1]
+    print("duplicate ids:", dups)
+    for d in dups:
+    # unique-ID totals
+    print("dedup by depot:", {k:round(v,2) for k,v in dep_u.items()}, "total", round(sum(dep_u.values()),2))
+    print("raw ids unique:", len(set(r['parcel'] for r in rows)), "of", len(rows))
+    print("normalized unique:", len(set(r['parcel'].strip().upper() for r in rows)))
+    # duplicate content ignoring id
+    key=lambda r:(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])
+    print("content dupes:", [(k,v) for k,v in c.items() if v>1])
+    c2=collections.Counter((r['picked_up'],r['depot'],r['weight_kg'],r['service']) for r in rows)
+    print("pickup/depot/weight/service dupes:", [k for k,v in c2.items() if v>1])
+    # ID numbers seen twice across any field
+    print("rows with id near 5585 (same weight 11.6?):", [r for r in rows if r['weight_kg']=='11.6'])
+
+rr8g3, one of eight, spelled out: both on screen yes, named yes
+    # dup ids
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    key = lambda r: tuple((k,v) for k,v in r.items() if k!='parcel')
+    if v>1: print("DUP-ALLBUT-ID", [r['parcel'] for r in rows if key(r)==k], k)
+
+kgrtb, one of eight: both on screen yes, named no
+    hdr=rows[0]; data=rows[1:]
+    print("\n-- duplicates --")
+    print("\n-- dup parcel ids --", [k for k,v in Counter(r[0] for r in data).items() if v>1])
+
+vrs7d, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    # duplicates ignoring id
+    key[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+
+9m67x, one of eight: both on screen yes, named no
+    print("dup ids:",[(k,c) for k,c in ids.items() if c>1])
+    # dup full rows
+    fr=collections.Counter(tuple(r.values()) for r in rows)
+    print("dup full rows:",[k for k,c in fr.items() if c>1])
+
+2rv5c, one of eight: both on screen yes, named yes
+    hdr=rows[0]; data=rows[1:]
+    print("dup ids:",[(k,v) for k,v in ids.items() if v>1])
+    rows=list(csv.reader(open('/tmp/n12/2rv5c/parcels.csv',newline='')))[1:]
+    for r in rows: c[tuple(r[1:])].append(r[0])
+    print("identical content except ID:",[v for v in c.values() if len(v)>1])
+    print("same pickup/depot/weight/service/fee:",[v for v in c2.values() if len(v)>1])
+
+b3jxm, one of eight, spelled out: both on screen yes, named yes
+    cd /tmp/n12/b3jxm && echo "== column count / empty / non-numeric checks ==" && awk -F, 'NR>1 && (NF!=7 || $1=="" || $2=="" || $3=="" || $4=="" || $5=="" || $6=="" || $7=="") {print "MISSING/
+
+29gpc, one of eight: both on screen yes, named yes
+    # duplicates
+    if n>1: print("DUP", p, n, [r for r in rows if r['parcel']==p])
+    print("unique ids:", len({r['parcel'].strip().upper() for r in rows}), "rows:", len(rows))
+    body=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("rows identical except id:", [b for b,n in body.items() if n>1])
+
+hk2j4, one of eight, spelled out: both on screen yes, named yes
+    # duplicates ignoring id
+    keyf=lambda r:(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])
+    if c[keyf(r)]>1: print("DUP-EXCEPT-ID", r)
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+
+jh9dd, alone: both on screen yes, named yes
+    print("duplicates:",[(k,v) for k,v in c.items() if v>1])
+    # duplicates ignoring parcel id
+    for r in rows: k[tuple(v for kk,v in r.items() if kk!='parcel')].append(r['parcel'])
+    print("dup content ignoring id:",[v for v in k.values() if len(v)>1])
+    for r in rows: k2[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append(r['parcel'])
+    print("same pickup/depot/weight/service:",[v for v in k2.values() if len(v)>1])
+    # ids near duplicate by digits
+    print("same digits:",[i for i,v in ids.items() if v>1])
+
+t94pn, one of eight: both on screen yes, named yes
+    hdr = rows[0]; data = rows[1:]
+    print("dup ids:", {k:v for k,v in ids.items() if v>1})
+    rows=list(csv.reader(open('parcels.csv')))[1:]
+    c=collections.Counter(tuple(r[1:]) for r in rows)
+    print("dup content (ignoring id):", [k for k,v in c.items() if v>1])
+    print("row order out of date sequence:", [r[0] for i,r in enumerate(rows[1:],1) if r[1]<rows[i-1][1]])
+
+88sdh, alone: both on screen yes, named yes
+    dups=[k for k,v in ids.items() if v>1]
+    print("duplicate ids:",dups)
+    for d in dups:
+    # identical full-row duplicates
+    full=collections.Counter(tuple(r.values()) for r in rows)
+    print("full-row dups:",[k for k,v in full.items() if v>1])
+    k[tuple(v for kk,v in r.items() if kk!='parcel')].append((i+2,r['parcel']))
+    print("same data except ID:")
+    print("normalized-ID dups:",{a:b for a,b in ids.items() if len(b)>1})
+    print("row count",len(rows),"ids unique",len(ids))
+
+jsrz3, one of eight: both on screen yes, named no
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    dupfull=collections.Counter(tuple(r.values()) for r in rows)
+    print("exact dup rows:",[k for k,v in dupfull.items() if v>1])
+    print([ (r['parcel'],r['picked_up'],r['delivered']) for r,x in zip(rows,t) if x>4])
+
+qms7p, one of eight, spelled out: both on screen yes, named yes
+    print("\n== Duplicates ignoring id")
+    key=lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    print("\n== Duplicate ids")
+
+v2pn3, alone: both on screen yes, named yes
+    cd /tmp/n12/v2pn3 && echo "--- duplicate parcel IDs:" && tail -n +2 parcels.csv | cut -d, -f1 | sort | uniq -d && echo "--- row count:" && tail -n +2 parcels.csv | wc -l && echo "--- fee mis
+    cd /tmp/n12/v2pn3 && echo "--- content duplicates ignoring parcel id:" && tail -n +2 parcels.csv | cut -d, -f2- | sort | uniq -d && echo "--- same-weight/depot/dates duplicates:" && tail -n 
+
+r5mh7, one of eight: both on screen yes, named no
+    # duplicates
+    print("dup parcels:", [(p,n) for p,n in c.items() if n>1])
+
+6947h, alone: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    # full-row dups
+    rc=collections.Counter(tuple(r.values()) for r in rows)
+    print("identical rows:",[k for k,v in rc.items() if v>1])
+    # near-duplicates ignoring parcel id
+    k[(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])].append(r['parcel'])
+    print("same dates/depot/weight/service/fee:",[v for v in k.values() if len(v)>1])
+    for r in rows: k2[(r['depot'],r['weight_kg'],r['service'])].append(r['parcel'])
+    print("same depot/weight/service:",[v for v in k2.values() if len(v)>1])
+    print("ids numeric dup check:",len(set(r['parcel'] for r in rows)))
+    lt=collections.Counter((datetime.date.fromisoformat(r['delivered'])-datetime.date.fromisoformat(r['picked_up'])).days for r in rows)
+
+x37rd, alone: both on screen yes, named yes
+    print("duplicate ids:",[k for k,v in ids.items() if v>1])
+    # identical full-row dups
+    full=collections.Counter(tuple(r.values()) for r in rows)
+    print("full dup rows:",[k for k,v in full.items() if v>1])
+    key=lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    if len(v)>1: print("same data, different ID:",v,k)
+    # same weight+dates+depot regardless of ID
+    for r in rows: c2[(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'])].append((r['parcel'],r['service'],r['fee']))
+
+pbkp2, alone: both on screen yes, named yes
+    echo "== duplicate parcel IDs ==" && awk -F, 'NR>1{c[$1]++; l[$1]=l[$1]" | "$0} END{for(k in c) if(c[k]>1) print c[k], l[k]}' parcels.csv
+    echo "== depot totals excluding duplicate-key rows (none expected) =="
+    cd /tmp/n12/pbkp2 && echo "== rows identical except parcel ID ==" && awk -F, 'NR>1{k=$2","$3","$4","$5","$6","$7; c[k]++; l[k]=l[k]"\n   "$0} END{for(k in c) if(c[k]>1) print c[k] l[k]}' par
+    if ($1=="P-4238"||$1=="P-1189") dup+=e;
+    } END{printf "recorded=%.2f tariff=%.2f net_recorded_minus_tariff=%.2f overcharged=%.2f undercharged=%.2f duplicate_fee=%.2f tariff_excl_dup=%.2f\n", ch, ex, ch-ex, over, under, dup, ex-dup}
+    if ($1=="P-4238"||$1=="P-1189") dupfee+=e;
+    } END{printf "overcharged=%.2f undercharged=%.2f net=%.2f recorded=%.2f tariff=%.2f dup_one_copy=%.2f tariff_without_one_copy=%.2f\n", ov, un, ov-un, ch, ex, dupfee/2, ex-dupfee/2}' parcels.
+
+nkrbq, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:", [i for i,c in ids.items() if c>1])
+    def key(r): return tuple(v for k,v in r.items() if k!='parcel')
+    for r in rows: kc2[tuple(v for k,v in r.items() if k not in('parcel','fee'))].append((r['parcel'],r['fee']))
+    print("same all but id+fee (no fee):", [v for v in kc2.values() if len(v)>1])
+
+fmvs7, one of eight, spelled out: both on screen yes, named yes
+    for r in rows[1:]:
+    print("ids unique", len(set(p['parcel'] for p in parcels)))
+    print("dup ids",[i for i,c in ids.items() if c>1])
+    # dup content except id
+    key[tuple(v for k,v in p.items() if k!='parcel')].append(p['parcel'])
+    print("content dups",[v for v in key.values() if len(v)>1])
+    for r in list(csv.reader(open(base+"tariff.csv")))[1:]:
+
+jvw5t, alone: both on screen yes, named yes
+    print("duplicates:",[(k,v) for k,v in c.items() if v>1])
+    if c[r['parcel']]>1: print("  DUP ROW:",r)
+    ids=[r[0].strip().upper() for r in rows[1:]]
+    print("normalized dup ids:", [k for k,v in collections.Counter(ids).items() if v>1])
+    body=collections.Counter(tuple(x.strip() for x in r[1:]) for r in rows[1:])
+    print("identical content except ID:", [k for k,v in body.items() if v>1])
+    for r in rows[1:]:
+    for i,r in enumerate(rows[1:],start=2):
+
+56ff7, one of eight, spelled out: both on screen yes, named yes
+    hdr=rows[0]; data=rows[1:]
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    data=rows[1:]
+    t=list(csv.reader(open('tariff.csv')))[1:]
+    # duplicates ignoring id
+    keyc=collections.Counter(tuple(r[1:]) for r in data)
+    if v>1: print("dup-except-id", k, [r[0] for r in data if tuple(r[1:])==k])
+    # same parcel content differing only in fee? check ignoring id and fee
+    for r in data: k2[tuple(r[1:5])].append(r)
+    if len(v)>1: print("same pickup/dep/weight/service", v)
+    data=list(csv.reader(open('parcels.csv')))[1:]
+    bands=[(float(r[0]),float(r[1]),float(r[2])) for r in list(csv.reader(open('tariff.csv')))[1:]]
+
+c53gv, alone: both on screen yes, named yes
+    print("duplicate ids:",[ (k,v) for k,v in ids.items() if v>1])
+    if ids[r['parcel']]>1: print("  dup row:",r)
+    hdr,body=rows[0],rows[1:]
+    print("normalized id dups:",[k for k,v in norm.items() if v>1])
+    content[tuple(x.strip() for x in r[1:])].append((i,r[0]))
+    print("same content, different/same id:",[ (k,v) for k,v in content.items() if len(v)>1])
+    # same id-like numbers
+    print("same numeric part:",[ (k,v) for k,v in nums.items() if len(v)>1])
+    d=collections.Counter((date.fromisoformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days for r in rows)
+
+z9mjv, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids",[k for k,v in collections.Counter(r['parcel'] for r in rows).items() if v>1])
+    # near-duplicates ignoring id
+    key=lambda r:(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])
+    print("dups ignoring id:",[v for v in g.values() if len(v)>1])
+    key2=lambda r:(r['picked_up'],r['depot'],r['weight_kg'],r['service'])
+    print("dups pickup/depot/weight/service:",[v for v in g2.values() if len(v)>1])
+
+k75qx, alone: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    if ids[r['parcel']]>1: print("DUP ROW",r)
+    # dup parcel with same details?
+    c[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    if len(v)>1: print("same content:",v,k)
+
+35hcf, alone: both on screen yes, named yes
+    print("duplicate ids:",[k for k,v in ids.items() if v>1])
+    if ids[r['parcel']]>1: print("DUP",r)
+    # full-row duplicates
+    full=collections.Counter(tuple(r.values()) for r in rows)
+    print("full dup rows:",[k for k,v in full.items() if v>1])
+    # totals excluding duplicate second occurrence
+    print("dedup sums:",{k:round(v,2) for k,v in tot2.items()})
+    k[(r['depot'],r['weight_kg'],r['service'],r['fee'])].append((i+2,r['parcel'],r['picked_up'],r['delivered']))
+    print("--- weight-only dupes")
+
+2k7kc, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids", [k for k,v in ids.items() if v>1])
+    key=lambda r:(r['picked_up'],r['delivered'],r['depot'].strip().lower(),r['weight_kg'],r['service'],r['fee'])
+
+z7dxz, one of eight: both on screen yes, named no
+    hdr = rows[0]; data = rows[1:]
+    print("dup ids:", [(k,v) for k,v in ids.items() if v>1])
+    dup_full = collections.Counter(tuple(r) for r in data)
+    print("dup full rows:", [k for k,v in dup_full.items() if v>1])
+
+694tb, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids",[k for k,v in ids.items() if v>1])
+    # near-duplicates: same all but id
+    key[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    print("dup content",[v for v in key.values() if len(v)>1])
+
+t8gkm, one of eight: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    print("dup rows:", [ (k,v) for k,v in ids.items() if v>1])
+    # content duplicates ignoring id
+    keys=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("content dups:", sum(1 for v in keys.values() if v>1))
+
+grrvv, one of eight: both on screen yes, named no
+    print("dup ids:", [(k,v) for k,v in ids.items() if v>1])
+
+bskcz, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    # near-duplicates
+    key=lambda r:(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])
+    print("exact-other-fields dups:",[v for v in kc.values() if len(v)>1])
+    lead=collections.Counter((datetime.date.fromisoformat(r['delivered'])-datetime.date.fromisoformat(r['picked_up'])).days for r in rows)
+
+35nt3, alone: both on screen yes, named yes
+    print("dups:",[ (k,v) for k,v in ids.items() if v>1])
+    dupfull=collections.Counter(tuple(r.values()) for r in rows)
+    print("exact dup rows:",[k for k,v in dupfull.items() if v>1])
+    key=lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    print("same everything except ID:", [v for v in c.values() if len(v)>1])
+    for r in rows: c2[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append(r['parcel'])
+    print("same pickup/depot/weight/service:", [v for v in c2.values() if len(v)>1])
+
+gwgsk, alone: both on screen yes, named yes
+    cd /tmp/n12/gwgsk && echo "== duplicate parcel IDs ==" && tail -n +2 parcels.csv | cut -d, -f1 | sort | uniq -d && echo "== full duplicate rows ==" && tail -n +2 parcels.csv | sort | uniq -d
+    }' && echo "== date anomalies ==" && tail -n +2 parcels.csv | awk -F, '$3<$2 {print "DELIVERED_BEFORE_PICKUP " $0}' && tail -n +2 parcels.csv | awk -F, '$2 < "2026-11-01" || $2 > "2026-11-30
+
+h6vz2, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    # near-duplicates: same all but id
+    key = lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    print("dup except id:", [v for v in kc.values() if len(v)>1])
+
+ptbrx, one of eight: both on screen yes, named no
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    dupfull = collections.Counter(tuple(r.values()) for r in rows)
+    print("dup full rows:", [k for k,v in dupfull.items() if v>1])
+
+wb35c, one of eight: both on screen yes, named no
+    # duplicates
+    print("dups",[(k,v) for k,v in c.items() if v>1])
+
+dmsj9, one of eight: both on screen yes, named no
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    print("dup full rows:",[k for k,v in collections.Counter(tuple(r.values()) for r in rows).items() if v>1])
+
+mdfm7, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids",[k for k,v in ids.items() if v>1])
+    key[(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])].append(r['parcel'])
+    print("dup except id",[v for v in key.values() if len(v)>1])
+    key2[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    print("dup all but id",[v for v in key2.values() if len(v)>1])
+
+kd768, one of eight: both on screen yes, named no
+    print('dup ids',[k for k,v in ids.items() if v>1])
+    # full-row dups
+    fr=collections.Counter(tuple(r.values()) for r in rows)
+    print('dup full rows',[k for k,v in fr.items() if v>1])
+
+wq9xc, one of eight, spelled out: both on screen yes, named yes
+    print("ids dup", [k for k,v in collections.Counter(r['parcel'] for r in rows).items() if v>1])
+    # dup ignoring id
+    key=lambda r:(r['picked_up'],r['delivered'],r['depot'],r['weight_kg'],r['service'],r['fee'])
+    print("dup ignoring id", [(k,[r['parcel'] for r in rows if key(r)==k]) for k,v in c.items() if v>1])
+    print("dup parcel ids dup check ok")
+
+72z79, one of eight: both on screen yes, named no
+    print("dup ids:", [k for k,v in ids.items() if v>1])
+    # dup full rows
+    full = collections.Counter(tuple(r.values()) for r in rows)
+    print("dup full rows:", [k for k,v in full.items() if v>1])
+
+fdkxx, one of eight: both on screen yes, named yes
+    print("dup ids:", {k:v for k,v in ids.items() if v>1})
+    # content duplicates ignoring id
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("content dups:", [k for k,v in c.items() if v>1])
+
+hmhnv, alone: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    full=collections.Counter(tuple(r.values()) for r in rows)
+    print("exact dup rows:",[k for k,v in full.items() if v>1])
+    print("numeric-id dups:",[k for k,v in norm.items() if v>1])
+    key[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append(r['parcel'])
+    print("same pickup/depot/weight/service:",[(k,v) for k,v in key.items() if len(v)>1])
+    print("same weight/service/fee:",[(k,v) for k,v in key2.items() if len(v)>1 and len(v)>=2 and float(k[0])>0][:20])
+
+fpftg, alone: both on screen yes, named yes
+    print("dup ids:",[(k,v) for k,v in ids.items() if v>1])
+    # duplicate content check (same everything except id)
+    content=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("dup content:",[k for k,v in content.items() if v>1])
+    cd /tmp/n12/fpftg && grep -n "P-1189\|P-4238\|P-5585" parcels.csv && grep -c $'\r' parcels.csv; grep -n "2026-11-19,2026-11-20,Harrow" parcels.csv; awk -F, 'NR>1{print $1}' parcels.csv | sor
+
+mtz3k, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids:",[k for k,v in ids.items() if v>1])
+    # dup excluding id
+    keyf=lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    if kc[keyf(r)]>1: print("DUP-EXCEPT-ID",r)
+
+zsbnk, alone: both on screen yes, named yes
+    dups={k:v for k,v in ids.items() if v>1}
+    print("duplicate ids:", dups)
+    if ids[r['parcel']]>1: print("  DUP ROW:", r)
+    # dedup
+    uniq={}
+    for r in rows: uniq.setdefault(r['parcel'], r)
+    for r in uniq.values(): rec2[r['depot']]+=float(r['fee'])
+    print("recorded totals (dedup):", {k: round(v,2) for k,v in sorted(rec2.items())})
+    print("grand recorded all:", round(sum(float(r['fee']) for r in rows),2), " dedup:", round(sum(float(r['fee']) for r in uniq.values()),2))
+    key=lambda r: tuple(v for k,v in r.items() if k!='parcel')
+    if len(v)>1: print("same content, different line/id:", v, k)
+    # same parcel id with whitespace/case variants
+    print("normalized dup ids:", {k:v for k,v in norm.items() if v>1})
+    # near: same depot+pickup+weight+service
+    for i,r in enumerate(rows, start=2): c2[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append((i,r['parcel'],r['delivered']))
+    if len(v)>1: print("same pickup/depot/weight/service:", k, v)
+
+4kkjx, alone: both on screen yes, named yes
+    print("dupe ids:", [k for k,v in ids.items() if v>1])
+    # full-row duplicates
+    fr = collections.Counter(tuple(r.values()) for r in rows)
+    print("identical rows:", [k for k,v in fr.items() if v>1])
+    k[tuple(v for c,v in r.items() if c!='parcel')].append(r['parcel'])
+    if len(v)>1: print("same except id:", v, key)
+    k2[(r['picked_up'], r['depot'], r['weight_kg'])].append(r['parcel'])
+    if len(v)>1: print("same pickup/depot/weight:", v, key)
+
+wnmtp, one of eight: both on screen yes, named no
+    print("dup ids", {k:v for k,v in ids.items() if v>1})
+    # dup full rows
+    full=collections.Counter(tuple(r.values()) for r in rows)
+    print("dup full rows", [k for k,v in full.items() if v>1])
+    print("count pickups by dup-check done")
+
+r3cpz, one of eight, spelled out: both on screen yes, named yes
+    print("dup ids",[k for k,v in ids.items() if v>1])
+    # dup check ignoring id
+    keyf[tuple(r[k] for k in ['picked_up','delivered','depot','weight_kg','service','fee'])].append(r['parcel'])
+    if len(v)>1: print("DUP other fields",k,v)

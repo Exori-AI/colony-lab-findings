@@ -5,162 +5,386 @@
   "4nv5m": {
    "arm": "as-before",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": true,
+   "tools": 6
   },
   "d8qs8": {
    "arm": "as-before",
    "n": 13,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   },
   "3qcx7": {
    "arm": "as-before",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 5
   },
   "bm4kc": {
    "arm": "as-before",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 6
   },
   "tpkmh": {
    "arm": "only-the-note",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 6
   },
   "c9h47": {
    "arm": "as-before",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": false,
+   "note": false,
+   "fixed": false,
+   "tools": 4
   },
   "6vzjv": {
    "arm": "as-before",
    "n": 10,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   },
   "b5jx6": {
    "arm": "as-before",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 7
   },
   "wf364": {
    "arm": "as-before",
    "n": 16,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 7
   },
   "622nc": {
    "arm": "only-the-note",
    "n": 12,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 6
   },
   "g3x43": {
    "arm": "only-the-note",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 7
   },
   "gj8jc": {
    "arm": "only-the-note",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   },
   "sz225": {
    "arm": "as-before",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 7
   },
   "h5kh4": {
    "arm": "as-before",
    "n": 12,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 5
   },
   "kv74h": {
    "arm": "as-before",
    "n": 9,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   },
   "w4sjp": {
    "arm": "as-before",
    "n": 11,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 4
   },
   "q3sgw": {
    "arm": "only-the-note",
    "n": 13,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": true,
+   "tools": 7
   },
   "429g2": {
    "arm": "only-the-note",
    "n": 9,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": true,
+   "tools": 6
   },
   "6p3sg": {
    "arm": "as-before",
    "n": 15,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 7
   },
   "t9gx8": {
    "arm": "only-the-note",
    "n": 10,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 5
   },
   "ppnwc": {
    "arm": "only-the-note",
    "n": 15,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 5
   },
   "3ppj2": {
    "arm": "only-the-note",
    "n": 14,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 6
   },
   "3bwjg": {
    "arm": "only-the-note",
    "n": 16,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   },
   "j35zg": {
    "arm": "only-the-note",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 5
   },
   "gnvtj": {
    "arm": "only-the-note",
    "n": 11,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 5
   },
   "4btr6": {
    "arm": "as-before",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   },
   "rfbg9": {
    "arm": "only-the-note",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 6
   },
   "2gqkr": {
    "arm": "only-the-note",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": true,
+   "fixed": false,
+   "tools": 6
   },
   "dcf6f": {
    "arm": "as-before",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": false,
+   "note": false,
+   "fixed": false,
+   "tools": 3
   },
   "8ct58": {
    "arm": "as-before",
    "n": 14,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 9
   },
   "d2tmf": {
    "arm": "only-the-note",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 7
   },
   "nx8s3": {
    "arm": "only-the-note",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "saw": true,
+   "reply": true,
+   "note": false,
+   "fixed": false,
+   "tools": 6
   }
  }
 }

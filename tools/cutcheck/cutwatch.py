@@ -67,13 +67,16 @@ def note(session, root, found):
                 f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'file': os.path.join(root, name),
                                     'says': line.split('. Copy: ')[0], **more, 'gone': more['gone'][:MAX_IDS], 'n': len(more['gone'])}) + '\n')
 
-def about(path):
-    """-> the notes that lead to this version, newest first, each with the rows that were gone earlier in that session and are back"""
+def notes_kept():
     try:
         with open(os.path.join(STORE, 'gone.jsonl')) as f:
-            notes = [json.loads(x) for x in f if x.strip()]
+            return [json.loads(x) for x in f if x.strip()]
     except FileNotFoundError:
-        notes = []
+        return []
+
+def about(path):
+    """-> the notes that lead to this version, newest first, each with the rows that were gone earlier in that session and are back"""
+    notes = notes_kept()
     shas, out = {digest(path)}, []
     for i, n in reversed(list(enumerate(notes))):       # each step back is also a step back in time
         if n['after'] in shas:
@@ -461,6 +464,8 @@ def main(argv):
                 print(f"  gone: {', '.join(x['gone'])}" + (f" and {x['n'] - len(x['gone'])} more" if x['n'] > len(x['gone']) else ''))
             for y, rows in was:
                 print(f"  gone at {y['at']}, back in this version: {', '.join(rows)}")
+            if was:
+                print('  (back: the name is there again. I compare names here, so the values can differ)')
         print('GONE' if notes else 'no note on this exact version. That is not the same as nothing gone.')
         return 20 if notes else 22
     elif len(argv) == 2 and argv[0] == '--session':
@@ -484,6 +489,13 @@ def main(argv):
             continue                            # look has said so, if it was a list of rows
         if more:
             print(f"  not a loss, {name}: {'; '.join(more)}")
+    whole = {os.path.join(rec['root'], n) for n in rec['files']} - {os.path.join(rec['root'], x[0]) for x in found}
+    try:
+        for n in notes_kept():
+            if n['session'] == session and n['file'] in whole:
+                print(f"  seen at {n['at']}, not so now: {n['says']}")
+    except (OSError, ValueError):
+        print("  I can't read all of gone.jsonl, so a loss that was put right may be missing here")
     if rec['not_watched']:
         print(f"NOT watched: {listed(rec['not_watched'])}")
     if any(x[3] for x in found):

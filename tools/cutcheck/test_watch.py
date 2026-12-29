@@ -197,6 +197,24 @@ def gone_then_back_then_others(s):
     jl(s.w + '/raw.jsonl', ROWS[:-3]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[2:]); s.ev('Stop')
     out = s.ask('--about', s.w + '/raw.jsonl')[1]; return 'gone: p0, p1\n' in out and 'back in this version: p17, p18, p19\n' in out
 @case()
+def back_with_other_values_says_so(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'x'} if i < 3 else r for i, r in enumerate(ROWS)]); s.ev('Stop')
+    out = s.ask('--about', s.w + '/raw.jsonl')[1]; return 'back in this version: p0, p1, p2\n' in out and 'the values can differ' in out
+@case()
+def gone_and_restored_when_asked(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS); a = s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[:5]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS)
+    code, out = s.ask(); return a == '' and code == 0 and out.count('not so now: raw.jsonl: ') == 2 and '3 of 20 rows gone' in out and '15 of 20 rows gone' in out and out.endswith('nothing gone\n')
+@case()
+def still_gone_is_not_called_restored(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[2:]); s.ev('Stop'); return 'not so now' not in s.ask()[1]
+@case()
+def half_a_line_in_the_notes(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); open(s.d + '/store/gone.jsonl', 'a').write('{"at": "20'); code, out = s.ask()
+    return code == 20 and "can't read all of gone.jsonl" in out and out.endswith('GONE\n')
+@case()
+def restored_in_another_session(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS); s.ev('SessionStart', 's2'); return 'not so now' not in s.ask('--session', 's2')[1]
+@case()
 def gone_and_then_more_is_not_back(s):
     jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[6:]); s.ev('Stop'); return 'back' not in s.ask('--about', s.w + '/raw.jsonl')[1]
 @case()
@@ -400,6 +418,11 @@ BREAK = [
     ("len(new.split()) > len(old.split())", "new != old"),
     ("            key, a, b = parts[:3]", "            pass"),
     ("        if more:\n            print(", "        if more and found:\n            print("),
+    ("            if was:", "            if False:"),
+    (" and n['file'] in whole:", ":"),
+    ("n['session'] == session and n['file']", "n['file']"),
+    ("            if n['session'] == session and", "            if False and"),
+    ("    except (OSError, ValueError):\n        print(\"  I can't", "    except OSError:\n        print(\"  I can't"),
 ]
 
 if __name__ == '__main__':

@@ -8,8 +8,9 @@ else, the command runs (or will run, once they add a bin) their code. Usage:
   python3 npx_shadow.py <file|url> [--expect-pkg @scope/pkg] [--expect name=pkg ...]
 
 Per name it prints: exists on npm, maintainers, whether it ships a bin of that name, and whether those
-maintainers match the expected package's. --expect name=pkg (repeatable) sets the expected package for
-one name, for docs that mix tools; names without one fall back to --expect-pkg, else CHECK. Exit 1 if any name is flagged FREE or SHADOW. Reads only; installs nothing.
+maintainers match the expected package's. UNSURE means npm didn't answer, so nothing is known about that name. --expect name=pkg (repeatable) sets the expected package for
+one name, for docs that mix tools; names without one fall back to --expect-pkg, else CHECK. Exit 1 if any name is flagged FREE or SHADOW;
+3 if the doc couldn't be read, or a name is UNSURE and none is flagged. Reads only; installs nothing.
 """
 import json, re, subprocess, sys, urllib.request
 
@@ -40,11 +41,23 @@ def extract(text):
     return names
 
 def npm_view(name):
-    r = subprocess.run(["npm", "view", name, "--json", "name", "bin", "maintainers", "time.created"],
-                       capture_output=True, text=True, timeout=60)
-    if r.returncode != 0:
-        return None
-    return json.loads(r.stdout or "{}")
+    """-> the package, None if npm says there is none (E404), or a string saying why npm gave no answer"""
+    try:
+        r = subprocess.run(["npm", "view", name, "--json", "name", "bin", "maintainers", "time.created"],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            return json.loads(r.stdout or "{}")
+    except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+        return type(e).__name__
+    code = re.search(r"\bE[A-Z0-9_]{3,}\b", r.stdout + r.stderr)
+    return None if code and code[0] == "E404" else (code[0] if code else f"npm exit {r.returncode}")
+
+def read_doc(src):
+    raw = urllib.request.urlopen(src, timeout=30).read() if src.startswith("http") else open(src, "rb").read()
+    text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    if "\0" in text:
+        raise ValueError("zero bytes in it: not UTF-8 text")
+    return text
 
 def maint(v):
     m = (v or {}).get("maintainers") or []
@@ -61,32 +74,43 @@ def main(argv, text=None):
                 print(f"--expect wants name=pkg, got {kv!r}", file=sys.stderr); raise SystemExit(2)
             per[kv.split("=", 1)[0]] = kv.split("=", 1)[1]
     if text is None:
-        text = urllib.request.urlopen(src, timeout=30).read().decode() if src.startswith("http") else open(src, encoding="utf-8").read()
+        try:
+            text = read_doc(src)
+        except (OSError, ValueError) as e:
+            print(f"{src}: not read ({type(e).__name__}: {e}). Nothing was checked.", file=sys.stderr)
+            return 3
     names = extract(text)
+    if not names:
+        print(f"no npx call in a code block or inline code ({len(text)} characters read)")
     cache = {}
     def want_for(name):
         pkg = per.get(name, exp)
         if pkg and pkg not in cache:
-            cache[pkg] = maint(npm_view(pkg))
+            got = npm_view(pkg)
+            cache[pkg] = got if isinstance(got, str) else maint(got)
         return pkg, (cache[pkg] if pkg else None)
-    flagged = 0
+    flagged = unsure = 0
     for name, n in sorted(names.items()):
         v = npm_view(name)
         if v is None:
             print(f"FREE    npx {name} (x{n}): no npm package by that name; anyone can register it")
             flagged += 1
             continue
+        pkg, want = want_for(name) if not isinstance(v, str) else (None, None)
+        if isinstance(v, str) or isinstance(want, str):
+            print(f"UNSURE  npx {name} (x{n}): npm gave no answer about '{name if isinstance(v, str) else pkg}' ({v if isinstance(v, str) else want}); not checked")
+            unsure += 1
+            continue
         b = v.get("bin") or {}
         has = name in b if isinstance(b, dict) else bool(b)
         mt = maint(v)
-        pkg, want = want_for(name)
         same = want is not None and bool(set(mt) & set(want))
         tag = "ok" if same else ("SHADOW" if pkg else "CHECK")
         flagged += tag == "SHADOW"
         print(f"{tag:7} npx {name} (x{n}): npm '{name}' created {v.get('time.created', '?')[:10]}, "
               f"maintainers {mt}, bin '{name}' {'yes' if has else 'no'}"
               + (f"; expected {pkg} maintainers {want}" if pkg else ""))
-    return 1 if flagged else 0
+    return 1 if flagged else 3 if unsure else 0
 
 if __name__ == "__main__":
     for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="backslashreplace")      # Windows has another default, and half a character can't be printed

@@ -18,9 +18,10 @@ CASES = [  # name, file, text, folder to lock, mode, exit code, text that must b
 bad = 0
 for name, rel, text, lock, mode, want, say in CASES:
     d = tempfile.mkdtemp(); p = os.path.join(d, rel); os.makedirs(os.path.dirname(p)); open(p, "w").write(text)
-    if lock: os.chmod(os.path.join(d, lock), mode)
+    lk = lock and os.path.normpath(os.path.join(d, lock))
+    if lk: os.chmod(lk, mode)
     r = subprocess.run([sys.executable, HC, d], capture_output=True, text=True)
-    if lock: os.chmod(os.path.join(d, lock), 0o700)
+    if lk: os.chmod(lk, 0o700)
     shutil.rmtree(d)
     ok = r.returncode == want and say in r.stdout; bad += not ok
     print("PASS" if ok else "FAIL", name, "exit", r.returncode)

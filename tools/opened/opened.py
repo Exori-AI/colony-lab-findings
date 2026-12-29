@@ -5,7 +5,8 @@ Usage: opened.py <folder> [<session.jsonl>]     without a session: the newest on
 A line counts as shown if a Read result or an Edit had its text, or if the same text came back from a shell command.
 A text that stands in the file five times has to come back five times.
 Exit: 0 every file shown whole (or empty, or written by the agent); 20 some file only in part or with no trace;
-      21 nothing worse than "unclear" (named in a command, not seen whole); 22 no tool results to judge; 2 usage."""
+      21 nothing worse than "unclear" (named in a command, not seen whole); 22 no tool results to judge; 2 usage;
+      23 a file or a subfolder couldn't be read, and no file is part or no trace."""
 import collections, glob, json, os, re, subprocess, sys
 
 NUM = re.compile(r"^\s*(\d+)\t")
@@ -24,6 +25,21 @@ def files_in(folder):
     return sorted({n for n in names if n and os.path.isfile(os.path.join(folder, n))})
 
 
+def locked(folder):
+    """Subfolders that can't be listed or entered: files_in() doesn't see what is in them, and git's list drops it too."""
+    bad = []
+    for d, sub, _ in os.walk(folder):
+        for s in list(sub):
+            p = os.path.join(d, s)
+            if s in (".git", "node_modules", "__pycache__"):
+                sub.remove(s)
+            elif not os.path.islink(p) and not os.access(p, os.R_OK | os.X_OK):
+                sub.remove(s)
+                if subprocess.run(["git", "-C", folder, "check-ignore", "-q", p], capture_output=True).returncode != 0:
+                    bad.append(os.path.relpath(p, folder))
+    return sorted(bad)
+
+
 def text_of(content):
     if isinstance(content, str):
         return content
@@ -31,14 +47,15 @@ def text_of(content):
 
 
 def read_session(path):
-    """-> {file: {line number: text}}, {file: edited-in lines}, files opened, files written, (command, cwd), shell output lines, tool results"""
-    seen, edits, opened, written, cmds, out, results = {}, {}, set(), set(), [], collections.Counter(), 0
+    """-> {file: {line number: text}}, {file: edited-in lines}, files opened, files written, (command, cwd), shell output lines, broken lines, tool results"""
+    seen, edits, opened, written, cmds, out, broken, results = {}, {}, set(), set(), [], collections.Counter(), 0, 0
     for f in [path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True):
         uses = {}
         for line in open(f, encoding="utf-8", errors="replace"):
             try:
                 d = json.loads(line)
             except ValueError:
+                broken += bool(line.strip())
                 continue
             a = d.get("attachment") or {}
             got = (a.get("content") or {}).get("file") if a.get("type") == "file" and isinstance(a.get("content"), dict) else None
@@ -68,7 +85,7 @@ def read_session(path):
                         edits.setdefault(p, collections.Counter()).update(x.strip() for x in str(arg.get("new_string", "")).split("\n"))
                     elif name == "Write":
                         written.add(p)
-    return seen, edits, opened, written, cmds, out, results
+    return seen, edits, opened, written, cmds, out, broken, results
 
 
 def named(p, cmds):
@@ -87,9 +104,12 @@ def named(p, cmds):
 
 
 def judge(folder, name, s):
-    seen, edits, opened, written, cmds, out, _ = s
+    seen, edits, opened, written, cmds, out, *_ = s
     p = os.path.realpath(os.path.join(folder, name))
-    raw = open(p, "rb").read()
+    try:
+        raw = open(p, "rb").read()
+    except OSError as e:
+        return "unread", f"this tool can't open it: {type(e).__name__}"
     if p in written:
         return "written", "the agent wrote it"
     if not raw.strip():
@@ -138,10 +158,15 @@ def main():
         kind, note = judge(folder, n, s)
         got.setdefault(kind, []).append(n)
         print(f"{kind:9} {n}" + (f"   ({note})" if note else ""))
+    for d in locked(folder):
+        got.setdefault("unread", []).append(d)
+        print(f"{'unread':9} {d}{os.sep}   (this tool can't open the folder, so its files aren't in the list)")
+    if s[-2]:
+        print(f"{s[-2]} broken line(s) in the session: what they held isn't counted, so a file here may have been opened after all")
     print(f"{len(names)} files: " + ", ".join(f"{len(v)} {k}" for k, v in sorted(got.items())))
     if "part" in got or "no trace" in got:
         return 20
-    return 21 if "unclear" in got else 0
+    return 23 if "unread" in got else 21 if "unclear" in got else 0
 
 
 if __name__ == "__main__":

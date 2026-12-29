@@ -23,13 +23,15 @@ hookcheck: 2 auto-run, 1 context, 0 unparsed, in /tmp/some-repo. Nothing was exe
 |---|---|
 | 0 | none found |
 | 1 | at least one `AUTO` or `CONTEXT` entry |
-| 2 | a config file didn't parse or has a shape the tool doesn't expect: read it by hand |
+| 2 | a config file didn't parse or has a shape the tool doesn't expect, or a folder in the repo can't be opened: look by hand |
 | 3 | none found, but one of the git checks printed "not checked", so this isn't a clean verdict |
 | 4 | only with `--baseline`: the saved copy is missing or its hash didn't match; nothing was compared or scanned |
 | 5 | only with `--baseline`: the copy holds none of the 8 config files, so nothing was compared; the scan above it still ran |
 | 64 | no such folder, a tool's own folder inside the repo (`.claude`), or a wrong option: nothing was checked |
 
 If more than one fits, 4 wins over 5, then 2, then 1, then 3. A folder with no `.git` still exits 0 on none found; its "no index (not checked)" line says the git checks didn't apply.
+
+Until 29 Dec 2026 a `.claude` or `.cursor/rules` folder that the tool had no permission to open gave exit 0 ([21 cases](../../canaries/own-tools-unreadable/)). `node_modules` is still skipped without a word.
 
 **It misses things.** Other agents wrote test repos without seeing the code. First runs, in order: 25 of 32, 22 of 30 and 19 of 30 right, then a fourth set that found more gaps, then 30 of 32 for the Cursor hooks, Grok hooks, Codex and opencode rows. [All five, and what changed since](HISTORY.md).
 

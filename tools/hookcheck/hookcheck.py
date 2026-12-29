@@ -1042,6 +1042,19 @@ def first_line(txt):
     return next(x.strip() for x in txt.splitlines() if x.strip())[:300]
 
 
+def locked(root):
+    """Folders in the repo that can't be listed or entered: what is in them was not read, so the answer can't be clean (29 Dec)."""
+    if not os.access(root, os.R_OK | os.X_OK):
+        PARSE_ERR.append((".", "folder can't be opened, nothing in it was read"))
+    for dp, dns, _ in os.walk(root):
+        dns[:] = sorted(d for d in dns if d not in (".git", "node_modules"))
+        for d in list(dns):
+            p = os.path.join(dp, d)
+            if not os.path.islink(p) and not os.access(p, os.R_OK | os.X_OK):
+                PARSE_ERR.append((os.path.relpath(p, root).replace(os.sep, "/"), "folder can't be opened, nothing in it was read"))
+                dns.remove(d)
+
+
 def walk_rel(root):
     for dp, dns, fns in os.walk(root):
         dns[:] = sorted(x for x in dns if x not in SKIP_DIRS)
@@ -2435,7 +2448,7 @@ def main(argv):
                (".devcontainer", lambda: devcontainer(root)), (".cursor/environment.json", lambda: cursor_env(root)),
                (".cursor/hooks.json", lambda: cursor_hooks(root)), (".codex", lambda: codex(root)),
                ("opencode", lambda: opencode(root)),
-               ("symlinks", lambda: links(root))]
+               ("symlinks", lambda: links(root)), ("locked folders", lambda: locked(root))]
     if build:
         checks += [(rel, lambda fn=fn: fn(root)) for rel, fn in BUILD_CHECKS]
     for rel, fn in checks:

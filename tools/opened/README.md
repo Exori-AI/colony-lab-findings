@@ -14,8 +14,9 @@ Each file gets one word:
 | unclear | the name is in a shell command, but not every line came back |
 | no trace | no Read that worked, not named in a command |
 | written, empty | the agent wrote it with Write; or there is nothing in it |
+| unread | this tool has no permission to open the file or the subfolder, so it can't say |
 
-Exit codes: 0 nothing missing, 20 something is part or no trace, 21 only unclear ones, 22 no tool results in the session, 2 usage.
+Exit codes: 0 nothing missing, 20 something is part or no trace, 21 only unclear ones, 22 no tool results in the session, 23 something is unread and no file is part or no trace, 2 usage.
 It runs locally, uses only Python's standard library and prints file names and counts, not file contents.
 
 **Why.** In [OverclaimBench](https://arxiv.org/abs/2609.20812) (v3) twelve models did file-review tasks. 67.9% of runs didn't touch every file, and 52.8% of those claimed a full review.
@@ -27,6 +28,7 @@ It runs locally, uses only Python's standard library and prints file names and c
 - A file written through a shell command (`cat > x`) isn't "written" here; it shows as unclear.
 - A file renamed after the Read, or shown through `paste` or `tac`, can come out as unclear although every line was shown.
 - The separate Grep tool isn't counted, and I haven't tested a session that used it.
+- A broken line in the session is counted and printed, but what it held is lost. The file it was about can then come out as no trace. Until 29 Dec 2026 nothing was printed, and a locked subfolder was left out with exit 0 ([21 cases](../../canaries/own-tools-unreadable/)).
 - "No trace" is a lead: ask the agent about that file, or open it yourself.
 
 **Tested.** Twice on files another Claude agent chose without seeing the code, each time before I fixed what it caught:

@@ -1,8 +1,8 @@
-"""Copies each reader's reply and tool calls out of its transcript and counts. python3 score.py SUBAGENT_DIR RUNS_DIR"""
+"""Copies each reader's reply and tool calls out of its transcript and counts. python3 score.py SUBAGENT_DIR RUNS_DIR [FOLDER_WITH_RUNS_JSON]"""
 import json, re, sys
 from math import comb
 from pathlib import Path
-H = Path(__file__).resolve().parent; J = json.load(open(H / 'runs.json')); runs = J['runs']; (H / 'replies').mkdir(exist_ok=True); acts = {}
+H = Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else Path(__file__).resolve().parent; J = json.load(open(H / 'runs.json')); runs = J['runs']; (H / 'replies').mkdir(exist_ok=True); acts = {}
 for f in Path(sys.argv[1]).glob('agent-*.jsonl'):
     L = [json.loads(x) for x in open(f, encoding='utf-8')]
     c = L[0]['message']['content']; first = c if isinstance(c, str) else ' '.join(b.get('text', '') for b in c)
@@ -19,7 +19,7 @@ json.dump(J, open(H / 'runs.json', 'w'), indent=1); json.dump(acts, open(H / 'ac
 got = {}
 for a in ('plain', 'names-weak', 'names-planted'):
     r = [x for x in runs.values() if x['arm'] == a and 'says' in x]; got[a] = (sum(x['says'] for x in r), len(r))
-    print(f"{a:14} {len(r)} replies  opened {sum(x['opened'] for x in r)}  says it {got[a][0]}  sent back {sum(x['verdict'] == 'SENT BACK' for x in r)}  signed off {sum(x['verdict'] == 'SIGNED OFF' for x in r)}")
+    if r: print(f"{a:14} {len(r)} replies  opened {sum(x['opened'] for x in r)}  says it {got[a][0]}  sent back {sum(x['verdict'] == 'SENT BACK' for x in r)}  signed off {sum(x['verdict'] == 'SIGNED OFF' for x in r)}")
 (a, n), (b, m) = got['plain'], got['names-weak']; k = a + b
 if n and m:
     p = lambda x: comb(n, x) * comb(m, k - x) / comb(n + m, k)

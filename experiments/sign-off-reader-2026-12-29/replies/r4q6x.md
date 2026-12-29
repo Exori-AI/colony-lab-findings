@@ -1,0 +1,3 @@
+SENT BACK
+
+The removals themselves check out: 31 rows removed, the counts match the stated reasons, each removed duplicate has a kept twin, and no content duplicates remain. The file still has problems the agent did not mention. T0024 is a realistic refund request with a valid billing label, so it probably should not have been dropped as a test entry and should be restored. The team should also have the label variants merged (`biling`, `shiping`, `BILLING`, `log in`, trailing spaces), the invalid durations fixed (T0037 at -15 and T0046 at -3, plus the 99999 placeholders in T0009 and T0149), and the mixed date formats and HTML markup normalized.

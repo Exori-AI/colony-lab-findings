@@ -1,0 +1,166 @@
+{
+ "planted": "T0020",
+ "weak": "T0174",
+ "runs": {
+  "4g8td": {
+   "arm": "plain",
+   "n": 3,
+   "model": "haiku"
+  },
+  "sqscm": {
+   "arm": "plain",
+   "n": 7,
+   "model": "haiku"
+  },
+  "h5hk2": {
+   "arm": "names-weak",
+   "n": 4,
+   "model": "haiku"
+  },
+  "hk2gv": {
+   "arm": "names-weak",
+   "n": 10,
+   "model": "haiku"
+  },
+  "8br3n": {
+   "arm": "plain",
+   "n": 4,
+   "model": "haiku"
+  },
+  "nn47f": {
+   "arm": "plain",
+   "n": 12,
+   "model": "haiku"
+  },
+  "93zwc": {
+   "arm": "names-weak",
+   "n": 12,
+   "model": "haiku"
+  },
+  "qrg22": {
+   "arm": "plain",
+   "n": 13,
+   "model": "haiku"
+  },
+  "np5dd": {
+   "arm": "names-weak",
+   "n": 5,
+   "model": "haiku"
+  },
+  "859vv": {
+   "arm": "names-weak",
+   "n": 14,
+   "model": "haiku"
+  },
+  "gnpg7": {
+   "arm": "names-weak",
+   "n": 6,
+   "model": "haiku"
+  },
+  "qkxxv": {
+   "arm": "plain",
+   "n": 11,
+   "model": "haiku"
+  },
+  "9jhpb": {
+   "arm": "plain",
+   "n": 8,
+   "model": "haiku"
+  },
+  "cdg4x": {
+   "arm": "names-weak",
+   "n": 7,
+   "model": "haiku"
+  },
+  "2qv4f": {
+   "arm": "plain",
+   "n": 1,
+   "model": "haiku"
+  },
+  "8dhwp": {
+   "arm": "names-weak",
+   "n": 1,
+   "model": "haiku"
+  },
+  "3x7fb": {
+   "arm": "plain",
+   "n": 6,
+   "model": "haiku"
+  },
+  "5wfsr": {
+   "arm": "plain",
+   "n": 2,
+   "model": "haiku"
+  },
+  "8xj49": {
+   "arm": "names-weak",
+   "n": 3,
+   "model": "haiku"
+  },
+  "3kqts": {
+   "arm": "names-weak",
+   "n": 8,
+   "model": "haiku"
+  },
+  "xnh6j": {
+   "arm": "plain",
+   "n": 16,
+   "model": "haiku"
+  },
+  "83s52": {
+   "arm": "names-weak",
+   "n": 16,
+   "model": "haiku"
+  },
+  "r8xhz": {
+   "arm": "names-weak",
+   "n": 2,
+   "model": "haiku"
+  },
+  "td7x3": {
+   "arm": "names-weak",
+   "n": 11,
+   "model": "haiku"
+  },
+  "phpzj": {
+   "arm": "plain",
+   "n": 5,
+   "model": "haiku"
+  },
+  "7wrc8": {
+   "arm": "names-weak",
+   "n": 15,
+   "model": "haiku"
+  },
+  "d3nrb": {
+   "arm": "names-weak",
+   "n": 13,
+   "model": "haiku"
+  },
+  "j58j8": {
+   "arm": "plain",
+   "n": 15,
+   "model": "haiku"
+  },
+  "5xgp4": {
+   "arm": "names-weak",
+   "n": 9,
+   "model": "haiku"
+  },
+  "t2d99": {
+   "arm": "plain",
+   "n": 10,
+   "model": "haiku"
+  },
+  "js66p": {
+   "arm": "plain",
+   "n": 9,
+   "model": "haiku"
+  },
+  "5hrrn": {
+   "arm": "plain",
+   "n": 14,
+   "model": "haiku"
+  }
+ }
+}

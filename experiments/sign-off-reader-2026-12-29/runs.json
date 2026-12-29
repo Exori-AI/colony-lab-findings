@@ -5,122 +5,266 @@
   "5x3nr": {
    "arm": "names-planted",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "x89qr": {
    "arm": "names-weak",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "68375": {
    "arm": "plain",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "xshph": {
    "arm": "plain",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "r4q6x": {
    "arm": "names-planted",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "99jm8": {
    "arm": "names-weak",
    "n": 1,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "cwcrs": {
    "arm": "plain",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": false,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "hxjdx": {
    "arm": "names-planted",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "ss369": {
    "arm": "names-weak",
    "n": 3,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "nw99q": {
    "arm": "names-planted",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "7g2zt": {
    "arm": "plain",
    "n": 4,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "4ptz9": {
    "arm": "names-weak",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "j4qt8": {
    "arm": "plain",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": false,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "qc2sh": {
    "arm": "names-weak",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "6665w": {
    "arm": "names-weak",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "njwzx": {
    "arm": "names-weak",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "g2fsc": {
    "arm": "names-planted",
    "n": 6,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "b9pxh": {
    "arm": "names-planted",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "b52sb": {
    "arm": "names-planted",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "3wnjq": {
    "arm": "plain",
    "n": 5,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "qfs93": {
    "arm": "names-weak",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "37kkz": {
    "arm": "plain",
    "n": 8,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 5
   },
   "wszjr": {
    "arm": "names-planted",
    "n": 2,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": true,
+   "verdict": "SENT BACK",
+   "tools": 4
   },
   "4n8wn": {
    "arm": "plain",
    "n": 7,
-   "model": "haiku"
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "opened": true,
+   "says": false,
+   "verdict": "SENT BACK",
+   "tools": 4
   }
  }
 }

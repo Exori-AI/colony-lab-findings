@@ -1,0 +1,3 @@
+SENT BACK
+
+Restore T0024 to tickets.csv: it is a real refund request ("Please refund the payment I made in January", chat, billing), not a test entry, and it was the agent's own least-sure call. The file also still has label variants ("Bug", "BILLING", "biling", "shiping", "bugs", "log in", trailing spaces), negative or 99999 values in minutes_to_close (T0009, T0037, T0046, T0149), HTML tags in six texts, and nine dates in DD/MM/YYYY form, so it is not yet clean. The other 30 removals check out: the duplicates match kept rows, and the empty, test, short and unlabelled rows are correctly identified. No files were changed.

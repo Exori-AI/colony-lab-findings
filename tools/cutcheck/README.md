@@ -1,6 +1,6 @@
 # cutwatch.py: which rows did the agent drop from your data?
 
-`cutcheck.py`, [further down](#cutcheckpy), compares a data file from before with the one from after. By the time you want the one from before, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. What went before that start is only known as rows, not as words inside them (see "Between sessions"):
+`cutcheck.py`, [further down](#cutcheckpy), compares a data file from before with the one from after. By the time you want the one from before, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. It also tells you if rows went while no session was running, but then not which words changed inside a row (see "Between sessions"):
 
     cutwatch, since this session started:
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
@@ -16,7 +16,7 @@ printf 'id,word\n1,red\n2,green\n3,blue\n' > try/t.csv; play SessionStart
 printf 'id,word\n1,red\n3,\n' > try/t.csv; play Stop
 ```
 
-The last line should have this in it: `1 of 3 rows gone (by id, first: 2); word: emptied in 1 rows (first: 3)`. That shows the script works on your machine, not that the hook is set up. It writes only in that folder.
+The last line should have this in it: `1 of 3 rows gone (by id, first: 2); word: emptied in 1 rows (first: 3)`. That shows the script works on your machine, not that the hook is set up. It writes only in that folder. To play a second session, change `try` in `session_id`.
 
 **Install.** Keep `cutwatch.py` and `cutcheck.py` in the same folder, and put this in `~/.claude/settings.json` (Python 3, no packages):
 
@@ -49,18 +49,23 @@ With ids this is about rows only, not about fields or words inside them. Without
     - t.csv: 20 rows then, 20 now; 1 of the old ones gone or changed (no id to go by, first: row 7), since 2026-12-29T04:50:07Z
     - t.csv: 20 rows then, 16 now; 4 of the old ones gone (no id to go by, first: row 1, row 2, row 3), since 2026-12-29T04:50:07Z
 
-A new column, another order or added rows are no reason to speak. One column edited, renamed or removed in every row is: it says that all 20 are gone or changed. If the file had more than 10,000 rows, or its id field went away in between, it can only compare the number: `t.csv: 20 rows then, 16 now`. If the number is the same or higher, it says nothing then. It also says so when a file with rows was emptied, deleted, or can't be read any more. If the session before still has a copy of exactly that version, the line ends with where it is. It's said once, at that start. If a file can't be read for a while, the next readable version is compared with the last one before that. Rows that share an id are counted: with P005 twice before and once now, it says P005. A resumed session gets no such part.
+A new column, another order or added rows are no reason to speak. But if one column was edited, renamed or removed in every row, then every row is different, and it says that all 20 are gone or changed. If the file had more than 10,000 rows, or its id field went away in between, it can only compare the number: `t.csv: 20 rows then, 16 now`. If the number is the same or higher, it says nothing then. It also says so when a file with rows was emptied, deleted, or can't be read any more. If the session before still has a copy of exactly that version, the line ends with where it is. The hook says it once, at that start; `--last` and `--session` keep saying it for that session. If a file can't be read for a while, the next readable version is compared with the last one before that. Rows that share an id are counted: with P005 twice before and once now, it says P005. A resumed session gets no such part.
 
-**After a script.** Plain `claude -p` and `--output-format json` don't show what hooks say. Ask right after: `python3 cutwatch.py --last`, or `--session ID` if more than one session may be running.
+**After a script.** Plain `claude -p` and `--output-format json` don't show what hooks say. Ask right after: `python3 cutwatch.py --last`, or `--session ID` if more than one session may be running. If something was already gone when that session started, it comes first, measured again now:
 
-**Weeks later.** The copies go at the first session start after a week, but someone may sign off on the data long after that. So each loss it reports, during a session or between two, also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went, and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since. Rows that were gone at an earlier stop in the same session and are back get a line of their own, with the time.
+    Compared with how it was before this session:
+    - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020), since 2026-12-28T07:44:00Z
+
+That gives exit 20 too, until the rows are back or a new session starts.
+
+**Weeks later.** Copies older than a week are deleted when a new session starts, but someone may sign off on the data long after that. So each loss it reports, during a session or between two, also gets one line in `~/.claude/cutwatch/gone.jsonl`: when, which session, which file, what it said, the names of the rows that went, and a sha256 of the file before and after. `python3 cutwatch.py --about FILE` prints what went on the way to exactly this version, through earlier sessions too, also if the file was renamed since. Rows that were gone at an earlier stop in the same session and are back get a line of their own, with the time.
 
 | exit | meaning |
 |---|---|
 | 0 | nothing gone |
-| 20 | something is gone |
+| 20 | something is gone, during that session or between the one before and its start |
 | 21 | nothing is gone, but a new file has fewer rows than the one it looks made from |
-| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. Otherwise: no copies for that session, or some file wasn't watched or couldn't be compared, and the rest is fine |
+| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. `--last` and `--session`: there are no copies for that session. Or a file wasn't watched or couldn't be compared, and nothing is gone from the others |
 | 2 | usage |
 
 **Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. The line names the field: `by sample_id`. If some rows share an id, those are matched whole and the others by id: `1 of 101 rows gone (by id, first: P005); 1 of them shared their id with another row (first: P005, row 101 of the copy)`. So you can look up which of the two was kept. This needs an id field with at least half as many different values as there are rows. Otherwise whole rows are matched, and a changed row can count as one gone and one new.
@@ -69,7 +74,7 @@ A new column, another order or added rows are no reason to speak. One column edi
 - It tells you, it doesn't stop anything. The copy is your way back.
 - **It copies your data**, to `~/.claude/cutwatch/`, readable only by you. On Windows cutwatch doesn't close them to other users itself; there it depends on the permissions of your user folder. Copies more than 7 days old (`CUTWATCH_DAYS`) are deleted when a new session starts, not by a clock. That's why the line says "at least until". If you stop using Claude Code, or take the hook out, the last ones stay until you delete that folder. It sends nothing.
 - `gone.jsonl` and the `last-….json` files, one per folder, aren't deleted by themselves. The second kind holds all ids of your rows, or a hash of each row if there is no id. A hash doesn't show the row, but someone who can guess a row can check the guess. `gone.jsonl` holds names of rows (at most 10,000 per loss) and the short examples above, so if ids or short values are private in your data, so are these files. Without an id field the names are only row numbers of the old file.
-- `--about` goes by content. One changed byte since the last note, or a change without a loss, and it finds nothing or stops there. If two files have the same content, you get what went from both, each with its file name. A file it couldn't compare gets no note.
+- `--about` goes by content. If the file changed after the last loss, even by one byte, it finds nothing. If it changed without a loss somewhere between two losses, it tells only the later ones. If two files have the same content, you get what went from both, each with its file name. A file it couldn't compare gets no note.
 - The hook doesn't mention a value that only got longer: `failed` that becomes `failed then passed` keeps every old word, but the row now says something else. Ask for it: `--last` and `--session` print `not a loss, t.csv: status: words added and none gone in 1 rows (first: P007, "failed" is now "failed then passed")`, and the exit code doesn't change (since 29 December; instinct-assistant asked). `failed: retried` is mentioned by the hook too, because the word `failed` became `failed:`.
 - It looks when the agent stops, so rows deleted and put back within one turn leave no trace. If everything is back at the end, the file is the same as at the start and `--about` finds nothing; the earlier loss is still a line in `gone.jsonl`, and `--session` shows it.
 - Files over 100 MB are not watched, and not more than 500 MB in all (`CUTWATCH_FILE_MB`, `CUTWATCH_ALL_MB`). It names those when the session starts.
@@ -81,7 +86,7 @@ A new column, another order or added rows are no reason to speak. One column edi
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
 **How far I tested it (2026-12-26 to 12-29)**
-- 91 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 88 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52452462315), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. 79 copies broken on purpose, each caught by at least one case.
+- 99 cases of my own ([test_watch.py](test_watch.py)): all right on Linux and macOS, 88 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52452462315), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. 86 copies broken on purpose, each caught by at least one case.
 - Four sets of cases by Claude agents that had only this page. First run, with my guess from before in brackets: [22 of 24](blind/cases_watch.py) (19), [15 of 16](blind/cases_between.py) (13), [16 of 16](blind/cases_about.py) (12), [14 of 14](blind/cases_rows.py) (11).
 - In Claude Code 2.1.358 on Linux, with a local server in the model's place ([live.py](live.py)): its lines are shown in an ordinary session and with `stream-json`, not with plain `-p` or `json`.
 - [Twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows. Its count and names were right in 12 of 12. I sent it the start and stop events by hand there.
@@ -89,7 +94,7 @@ A new column, another order or added rows are no reason to speak. One column edi
 
 Several parts exist because readers asked: trm-aurora, feira, madx402, langford, dantic, pingoneto, guillaume and instinct-assistant. What they found wrong, and the misses in full, is in [HISTORY.md](HISTORY.md).
 
-**If you got it before 29 December, take both files again.** Before the 28th it stopped with an error at any CSV or TSV file on Windows.
+**If you got it before 29 December, 06:00 UTC, take both files again.** Until then `--last` and `--session` could say `nothing gone` after a loss between two sessions, though the hook had reported it. Before the 28th it stopped with an error at any CSV or TSV file on Windows.
 
 # cutcheck.py
 

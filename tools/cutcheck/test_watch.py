@@ -322,6 +322,37 @@ def remembered_by_an_older_cutwatch(s):
     json.dump(x, open(f, 'w')); table(s.w + '/t.csv', PLAIN[1:]); a = s.ev('SessionStart', 's2'); b = 'sums' in json.load(open(f))['files']['raw.jsonl']
     return 't.csv: 20 rows then, 19 now, since' in a and b
 @case()
+def last_after_a_loss_before_the_session(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); a = s.ev('Stop', 's2'); code, out = s.ask('--last')
+    return a == '' and code == 20 and out.count('3 of 20 rows gone (by id, first: p0, p1, p2), since ') == 1 and 'not so now' not in out and out.endswith('GONE\n')
+@case()
+def last_after_a_loss_before_the_session_without_ids(s):
+    s.ev('Stop'); table(s.w + '/t.csv', PLAIN[:4] + PLAIN[5:]); s.ev('SessionStart', 's2'); code, out = s.ask('--last')
+    return code == 20 and '1 of the old ones gone (no id to go by, first: row 5)' in out and 'nothing gone' not in out
+@case()
+def last_after_it_was_put_right(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[::-1]); s.ev('Stop', 's2'); code, out = s.ask('--last')
+    return code == 0 and out.count('not so now: raw.jsonl: 3 of 20 rows gone') == 1 and out.endswith('nothing gone\n')
+@case()
+def last_after_some_came_back(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[1:]); code, out = s.ask('--last')
+    return code == 20 and 'raw.jsonl: 1 of 20 rows gone (by id, first: p0), since ' in out
+@case()
+def last_after_a_file_went_before_the_session(s):
+    s.ev('Stop'); os.remove(s.w + '/raw.jsonl'); s.ev('SessionStart', 's2'); a = s.ask('--last'); jl(s.w + '/raw.jsonl', ROWS); b = s.ask('--last')
+    return a[0] == 20 and 'raw.jsonl: the file is gone, it had 20 rows, since ' in a[1] and b[0] == 0 and 'not so now: raw.jsonl: the file is gone' in b[1]
+@case()
+def last_tells_it_for_that_session_only(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); s.ev('Stop', 's2'); s.ev('SessionStart', 's3')
+    return s.ask('--session', 's3')[0] == 0 and s.ask('--session', 's2')[0] == 20
+@case()
+def last_after_a_loss_before_and_in_the_session(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[5:]); code, out = s.ask('--last')
+    return code == 20 and 'before this session:\n- raw.jsonl: 5 of 20 rows gone (by id, first: p0' in out and 'Since this session started:\n- raw.jsonl: 2 of 17 rows gone (by id, first: p3, p4)' in out
+@case(env={'CUTWATCH_DAYS': '0'})
+def zero_days(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); return 'copied 4 data files' in s.first and '3 of 20 rows gone' in s.ev('Stop')
+@case()
 def same_size_and_time_between_sessions(s):
     p = s.w + '/raw.jsonl'; t = os.stat(p); jl(p, [{**r, 'id': 'x0'} if r['id'] == 'p5' else r for r in ROWS]); os.utime(p, ns=(t.st_atime_ns, t.st_mtime_ns))
     return os.stat(p).st_size == t.st_size and '1 of 20 rows gone (by id, first: p5)' in s.ev('SessionStart', 's2')
@@ -412,9 +443,9 @@ BREAK = [
     ("    if changed:\n", "    if False:\n"),
     ("if size > FILE_MB * 1e6 or", "if False and"),
     ("> DAYS * 86400", "> 1e12"),
-    ("if os.path.isdir(d) and", "if os.path.isfile(r) and"),
+    ("and os.path.isdir(d) and", "and os.path.isfile(r) and"),
     ("return start(session, os.path.abspath(e.get('cwd') or '.'))", "start(session, os.path.abspath(e.get('cwd') or '.'))"),
-    ("if any(x[3] for x in found):", "if False:"),
+    ("if still or any(x[3] for x in found):", "if still:"),
     ("root, out = rec['root'], []", "root, out = os.getcwd(), []"),
     ("if gone:\n            out", "if False:\n            out"),
     ("    note(session, rec['root'], news)\n", ""),
@@ -429,8 +460,8 @@ BREAK = [
     ("os.chmod(d, 0o700)", "pass"),
     ("            lost.append(cc.label((x,)) if key else f'row {n}')", "            pass"),
     ("            lost += [cc.label((r[key],)) if key else f'row {n}' for n, r in enumerate(a, 1)]", "            pass"),
-    ("    less = since_last(session, root, list(rec['files']))", "    less = []"),
-    ("    if less:\n        note(session, root, less)\n", ""),
+    ("    less = since_last(session, root, list(rec['files']), rec['before'])", "    less = []"),
+    ("        note(session, root, less)\n", ""),
     ("    since_last(session, rec['root'], [n for", "    0 and since_last(session, rec['root'], [n for"),
     ("0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None", "None"),
     ("    if was['ids'] and now['rows']:", "    if False:"),
@@ -463,7 +494,14 @@ BREAK = [
     ("            key, a, b = parts[:3]", "            pass"),
     ("        if more:\n            print(", "        if more and found:\n            print("),
     ("            if was:", "            if False:"),
-    (" and n['file'] in whole:", ":"),
+    (" and n['file'] in whole and", " and"),
+    (" and n['before'] in started:", ":"),
+    ("    if less:\n        save(d, rec)\n", "    if less:\n"),
+    ("    if still or any(", "    if any("),
+    ("            still.append(f'{name}: {less[0]}{end}')", "            still.append(line)"),
+    ("            put_right.append(line.split('. Copy: ')[0])", "            pass"),
+    ("            less = [f'the file is gone, it had {was[\"rows\"]} rows']", "            less = None"),
+    ("if d != but and os", "if os"),
     ("n['session'] == session and n['file']", "n['file']"),
     ("            if n['session'] == session and", "            if False and"),
     ("    except (OSError, ValueError):\n        print(\"  I can't", "    except OSError:\n        print(\"  I can't"),

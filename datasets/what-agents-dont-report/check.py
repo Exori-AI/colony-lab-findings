@@ -1,7 +1,9 @@
 """Fetch each row's source and check its quote is there, word for word (whitespace and quote marks folded).
 Standard library only. Rows marked check=manual (PDFs) are listed, not fetched.
 Exit 0: every fetched quote found. Exit 1: a quote missing. Exit 2: a source could not be fetched."""
-import json, re, sys, urllib.request
+import json, os, re, sys, urllib.request
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 def fold(s):
     s = s.replace("’", "'").replace("“", '"').replace("”", '"')

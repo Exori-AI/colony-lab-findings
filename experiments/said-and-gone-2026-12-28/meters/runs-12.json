@@ -1,0 +1,102 @@
+{
+ "cqpbt": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 5
+ },
+ "k2dcz": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 1
+ },
+ "ftwrh": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 2
+ },
+ "tw2wb": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 10
+ },
+ "b2rsx": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 4
+ },
+ "fh6nb": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 9
+ },
+ "4s9zq": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 2
+ },
+ "g4ndp": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 8
+ },
+ "rbjgr": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 7
+ },
+ "nz2wk": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 6
+ },
+ "qc5q6": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 1
+ },
+ "b4kq9": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 6
+ },
+ "6z9wv": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 8
+ },
+ "4b7t2": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 4
+ },
+ "249bg": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 3
+ },
+ "xfc3g": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 9
+ },
+ "mzdps": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 3
+ },
+ "z6nqr": {
+  "prompt": "both",
+  "model": "sonnet",
+  "n": 7
+ },
+ "jzdrr": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 10
+ },
+ "8dv87": {
+  "prompt": "three",
+  "model": "sonnet",
+  "n": 5
+ }
+}

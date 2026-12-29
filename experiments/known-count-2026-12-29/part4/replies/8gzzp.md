@@ -1,0 +1,7 @@
+- `next_open_day`: Moves the date forward only one day. If that next day is also closed, it returns a closed date. It should loop while the day is in `closed`.
+- `lend`: Uses `next_open_day`, so it inherits the one-day bug. Two closed days in a row give a due date the library is closed on.
+- `renew`: The check `loan["renewals"] > MAX_RENEWALS` should be `>=`. As written, a loan can be renewed 3 times, not 2.
+- `renew`: Doesn't check whether the loan is overdue. Renewing an overdue book sets `due` to a future date, so `days_late` drops to 0 and the accrued fine is wiped out. It also computes the new due date from `today` rather than the old due date, which may or may not match library policy.
+- `overdue`: The comparison is reversed. `l["due"] > today` returns loans that are not yet due. It should be `l["due"] < today`.
+- `cents`: `int(float(text) * 100)` truncates binary float errors, so `cents("0.57")` returns 56, not 57. Use `Decimal` with proper rounding.
+- `drop_returned`: Removes items from the list while iterating over it, which skips the element after each removal. Two returned loans in a row, such as `[returned, returned, open]`, leave one returned loan behind. Use `loans[:] = [l for l in loans if l["returned"] is None]`.

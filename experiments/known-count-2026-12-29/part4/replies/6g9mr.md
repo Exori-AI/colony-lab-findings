@@ -1,0 +1,5 @@
+- `next_open_day`: only skips one day. If the day after a closed day is also closed, it returns a closed date, so `lend` and `renew` can set a due date the library is shut on. It should loop while the day is in `closed`.
+- `renew`: the check `loan["renewals"] > MAX_RENEWALS` lets a third renewal through (it allows renewals 0, 1, and 2, so 3 in total). It should be `>=`.
+- `overdue`: the filter is `l["due"] > today`, which returns loans that are not yet due. It should be `<`.
+- `drop_returned`: removes items from `loans` while iterating over it, which skips the element after each removal and leaves some returned loans in the list. Build a new list instead, or use slice assignment.
+- `cents`: `int(float(text) * 100)` truncates, so `"4.35"` becomes 434 because `4.35 * 100` is `434.99999999999994`. Use `Decimal` or `round(float(text) * 100)`.

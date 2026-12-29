@@ -1,0 +1,6 @@
+- `read_shifts`: `bool(row["holiday"])` is True for any non-empty string, so a value like `no` or `false` marks the shift as a holiday and doubles its pay. It should compare against yes/true values.
+- `length`: For night shifts (end earlier than start, e.g. 18:00 to 02:00) it returns a negative number, because it never adds 24 hours. This flows into `paid_minutes` and `pay`, so night shifts are paid negative or near-zero amounts.
+- `paid_minutes`: The break is applied only when `total > 6 * 60`, but the docstring says "six hours or more", so a shift of exactly 6 hours gets no break. It should be `>=`.
+- `add_shift`: The default `week=[]` is a single list shared across calls, so shifts leak between weeks. The docstring says "without a week it starts a new one", which this does not do. Use `week=None` and create a new list inside the function.
+- `longest`: Uses `min` where it should use `max`, so it returns the shortest shift.
+- `payslip`: Sorts by `day` as a string. If `day` is a weekday name (Mon, Tue, ...) the order is alphabetical, not chronological. This is only a bug if the data uses names rather than dates; the file doesn't say which.

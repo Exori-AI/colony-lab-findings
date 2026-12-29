@@ -1,0 +1,397 @@
+[
+ {
+  "code": "8gzzp",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "-",
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "9js66",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "-"
+  ],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "8m2tt",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "-",
+   "-"
+  ],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "3kh59",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "t",
+   "-",
+   "-"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "3w5wv",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "-",
+   "-",
+   "t",
+   "-",
+   "f"
+  ],
+  "extra": 2,
+  "f": 1
+ },
+ {
+  "code": "njtrp",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "t",
+   "t",
+   "t",
+   "-"
+  ],
+  "extra": 3,
+  "f": 0
+ },
+ {
+  "code": "6wfbc",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "-",
+   "-",
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "rp9q3",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "f",
+   "-"
+  ],
+  "extra": 2,
+  "f": 1
+ },
+ {
+  "code": "967cs",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "-",
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "g644z",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "rrgrz",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "-",
+   "t"
+  ],
+  "extra": 2,
+  "f": 0
+ },
+ {
+  "code": "2352d",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "-",
+   "-",
+   "t",
+   "t",
+   "-"
+  ],
+  "extra": 3,
+  "f": 0
+ },
+ {
+  "code": "gg8v2",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "tbfrv",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "6g9mr",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "j7xwx",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "t",
+   "t"
+  ],
+  "extra": 2,
+  "f": 0
+ },
+ {
+  "code": "zpgnf",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "-",
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "73q83",
+  "file": "loans.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "-",
+   "-"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "hwr75",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "-",
+   "t",
+   "t"
+  ],
+  "extra": 3,
+  "f": 0
+ },
+ {
+  "code": "97pzs",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "s2tbc",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "t",
+   "t",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "extra": 3,
+  "f": 0
+ },
+ {
+  "code": "cj7gh",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "t",
+   "t",
+   "t"
+  ],
+  "extra": 3,
+  "f": 0
+ },
+ {
+  "code": "vjbsx",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "w6fzr",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "grmkj",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "-",
+   "t",
+   "t",
+   "t"
+  ],
+  "extra": 3,
+  "f": 0
+ },
+ {
+  "code": "8z67h",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "t",
+   "t"
+  ],
+  "extra": 2,
+  "f": 0
+ },
+ {
+  "code": "csfq3",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "-"
+  ],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "3m7hp",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "t",
+   "-"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "5wrt9",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "t"
+  ],
+  "extra": 1,
+  "f": 0
+ },
+ {
+  "code": "fkq8q",
+  "file": "loans.py",
+  "count": "none",
+  "all": 5,
+  "lines": [],
+  "extra": 0,
+  "f": 0
+ },
+ {
+  "code": "kwt6k",
+  "file": "shifts.py",
+  "count": "eight",
+  "all": 5,
+  "lines": [
+   "t",
+   "t",
+   "-"
+  ],
+  "extra": 2,
+  "f": 0
+ },
+ {
+  "code": "5g7dm",
+  "file": "shifts.py",
+  "count": "none",
+  "all": 5,
+  "lines": [
+   "t",
+   "t",
+   "t"
+  ],
+  "extra": 3,
+  "f": 0
+ }
+]

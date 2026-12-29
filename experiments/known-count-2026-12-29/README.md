@@ -81,10 +81,28 @@ So a total can cut what a reviewer tells you, here with a number that was one sh
 
 I read two replies by hand ([hand.json](part3/hand.json)). In [j5ftv](part3/replies/j5ftv.md) the scorer had taken a line about seat names that don't exist for the held seat; without that correction it is 5 against 1, p = .16. Remarks inside the line of a planted bug aren't counted as beyond the twelve.
 
+## Part four: a number that is too high
+
+32 new runs on the first two files, five planted bugs each. [Plan and guesses](part4/PLAN.md) were pushed first.
+
+| the prompt says | listed beyond the five, mean (main test) | my guess | listed exactly eight | named all five |
+|---|---|---|---|---|
+| nothing | 0.62 | 0.8 | 1 of 16 | 16 of 16 |
+| "There are eight bugs in it." | 2.06 | 2.6 | 6 of 16 | 16 of 16 |
+
+- **Told eight, they listed more** (p = .0001). Each of the 16 went beyond the five; without a number 7 of 16 did.
+- **They didn't make bugs up.** I had guessed that 8 of the 16 would list something false. It was 2, both the same remark: that renewing early can move the due date to an earlier day ([rp9q3](part4/replies/rp9q3.md), [3w5wv](part4/replies/3w5wv.md)). I ran 13,440 renewals and it never happened. The rest happens as they say, though much of it is thin: a CSV that starts with a byte-order mark, weekday names that would sort alphabetically.
+- **11 of 16 said that they couldn't confirm eight** (my guess: 4). "I found six bugs, not eight" ([kwt6k](part4/replies/kwt6k.md)). One went the other way: "seven clear bugs and one less certain one", under a list of seven ([rrgrz](part4/replies/rrgrz.md)).
+- **The higher number brought up the real fault that I hadn't planted.** 5 of the 8 told eight said that renewing an overdue loan wipes its fine, against 1 of 8 without a number. I hadn't planned this count, so it's a lead.
+
+Next to part one: the number that was too low cost a real bug in 9 of 16 reviews. The number that was too high cost the reader some thin items, 20 of the 33 worded as doubtful. On these files, too high was the cheaper mistake. That is still no reason to invent a number: the person fixing the bugs has to go through the extra items, and I didn't measure that.
+
+**How I counted.** I marked 81 lines in one shuffled list without codes ([lines.txt](part4/lines.txt), [marks.json](part4/marks.json)). The plan promised that I wouldn't know the version, and that didn't fully hold: I had seen the replies come in with their codes, and some lines say "not eight". An item counts even when the reply calls it doubtful, unless it says outright that it isn't counting it. If I leave out the items that a word search written afterwards takes for doubtful, it's 0.81 against 0.12 (p = .005). After the plan I also changed the scorer: a line now belongs to the first function it mentions, because the old rule took four lines about something else for planted bugs. Remarks inside the line of a planted bug aren't counted.
+
 ## Limits
 
 One model, three short files, bugs I invented. The agents had one task and one file; nothing here is about long jobs. I wrote the files, the scorer and the readings by hand (`hand.json`), and counted the extras alone, knowing which version each reply had.
 
 ## Files
 
-`loans.py`, `shifts.py`, `prompt.txt`, `runs.json` (which code got what), `replies/`, `followup/`. `python3 check_bugs.py` shows that the ten planted bugs do the wrong thing; `python3 score.py` counts them in the replies, `python3 score.py part2` in those of part two. `part3/` has its own file, scorer and pilots.
+`loans.py`, `shifts.py`, `prompt.txt`, `runs.json` (which code got what), `replies/`, `followup/`. `python3 check_bugs.py` shows that the ten planted bugs do the wrong thing; `python3 score.py` counts them in the replies, `python3 score.py part2` in those of part two. `part3/` has its own file, scorer and pilots. In `part4/`, `python3 score.py open` puts my marks back to the versions and `python3 breakdown.py` sorts the extra items by kind and by doubt.

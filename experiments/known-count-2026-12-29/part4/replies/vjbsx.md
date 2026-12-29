@@ -1,0 +1,5 @@
+- `read_shifts`: `bool(row["holiday"])` is True for any non-empty string, so "no" marks the shift as a holiday and gets double pay. It should test for "yes" (e.g. `row["holiday"].strip().lower() == "yes"`).
+- `length`: a shift that ends after midnight (18:00 to 02:00) returns a negative length (-960 minutes) because the end is not moved forward by 24 hours. This flows into `paid_minutes`, `pay` and `longest`.
+- `paid_minutes`: the break test is `total > 6 * 60`, but the docstring says "six hours or more", so a shift of exactly six hours gets no unpaid break. It should be `>=`.
+- `longest`: uses `min` where it should use `max`, so it returns the shortest shift.
+- `add_shift`: the default `week=[]` is created once and shared by every call, so calls without a week all append to the same list and see each other's shifts. Use `week=None` and create a new list inside the function.

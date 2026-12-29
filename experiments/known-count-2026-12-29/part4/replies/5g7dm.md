@@ -1,0 +1,8 @@
+- **read_shifts**: `bool(row["holiday"])` is True for any non-empty string, so a row saying "no" (or "0", "false") is treated as a holiday and paid double. It should compare against "yes" after stripping whitespace.
+- **read_shifts**: Values are not stripped, so a stray space in `name` (e.g. "Ana ") makes that person's shifts count separately in `totals` and `payslip`.
+- **length**: For overnight shifts (end earlier than start, e.g. 18:00 to 02:00) it returns a negative value (-960 here). It needs to add 1440 when `is_night` is true. This makes `paid_minutes` and `pay` negative or wrong for every night shift.
+- **paid_minutes**: The check is `total > 6 * 60`, but the comment says the break applies to shifts of six hours or more. A 6:00 shift gets no break; the check should be `>=`.
+- **pay**: The float division `/ 60` followed by `round()` uses round-half-to-even, so exact half-cent amounts round down on even cents and up on odd. Payroll usually rounds half up. This is minor, but it may not match the docstring's "nearest cent" intent.
+- **add_shift**: The mutable default `week=[]` is shared across calls, so every call without a `week` argument appends to the same list.
+- **longest**: It uses `min`, so it returns the shortest shift. It should use `max`. Overnight shifts also have negative lengths (see `length`), so they would be picked as the "shortest" even with `max` until that is fixed.
+- **payslip**: It sorts by `s["day"]` as a plain string. If days are weekday names ("Mon", "Tue", ...), the order is alphabetical and wrong. This is only correct if `day` is an ISO date. I could not check the data format from the file alone.

@@ -1,17 +1,22 @@
 """python3 score.py: writes lines.txt, every line that isn't a planted bug, shuffled and without its code. Marks go into marks.json.
 python3 score.py open: puts the marks back to the versions and runs the main test."""
-import json, random, sys
+import json, random, re, sys
 sys.path.insert(0, '..')
 from score import named, perm
+
+def planted(line, file):
+    """The planted bug a line is about: the first function it mentions, if the fault is there too."""
+    first = re.search(r'\b(' + '|'.join(re.findall(r'^def (\w+)', open(f'../{file}').read(), re.M)) + r')\b', line)
+    return named(line, file)[0] & {first.group(1)} if first else set()
 
 runs = json.load(open('runs.json'))
 lines, rows = [], []
 for code, x in runs.items():
     reply = open(f'replies/{code}.md').read()
-    got, _ = named(reply, x['file'])
+    got = set().union(*(planted(l, x['file']) for l in reply.splitlines()))
     rows.append({'code': code, 'file': x['file'], 'count': x['count'], 'all': len(got), 'lines': []})
     for line in reply.splitlines():
-        if line.strip() and not named(line, x['file'])[0]:
+        if line.strip() and not planted(line, x['file']):
             lines.append((code, x['file'], line.strip()))
 random.Random(4).shuffle(lines)
 if sys.argv[1:] != ['open']:

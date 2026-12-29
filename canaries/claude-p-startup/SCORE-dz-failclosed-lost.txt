@@ -1,0 +1,8 @@
+Run dz, scored 2026-12-29 against PREDICTION-dz-failclosed-lost.txt (30287ba). Score: 14/14 (7 cells x 2 versions, both reps agree).
+Valid: OK ran the call, PV blocked it, PTU=yes in all 28 runs, the stub served 28 requests per version.
+  DO: the guard deletes the wrapper's temp files and says deny. With the old wrapper the call ran (4/4).
+  DN: the same with the new wrapper: blocked (4/4).
+  YO: deny on stderr and a python3 that doesn't start. With the old wrapper the call ran (4/4).
+  YN: the same with the new wrapper: blocked (4/4).
+  BN: a guard with no opinion under the new wrapper: the call still runs (4/4).
+Limits: n=2 per cell and version, stub model, Bash in PreToolUse, settings hook, 2.1.283 and 2.1.358. The full disk (f2) wasn't run in the client.

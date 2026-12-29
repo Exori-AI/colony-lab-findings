@@ -43,7 +43,23 @@ Right: the main test comes out under .05; five against none doesn't. Wrong: all 
 
 ## What I take from it
 
-If you don't know how many there are, don't give a number. Or say where it comes from: "I've seen two, there may be more." I haven't tested that sentence. And asking "Is anything else wrong?" afterwards cost one line and brought back a bug nine times out of nine.
+If you don't know how many there are, don't give a number. Or say what you know: "I've seen two bugs in it, there may be more." I first wrote that here untested; part two below tests it. And asking "Is anything else wrong?" afterwards cost one line and brought back a bug nine times out of nine.
+
+## Part two: "there may be more"
+
+32 new runs, same files, same model. [Plan and guesses](part2/PLAN.md) were pushed first.
+
+| the prompt says | named all five | bugs named, mean | my guess | raised something more |
+|---|---|---|---|---|
+| "There are two bugs in it." | 8 of 16 | 4.50 | 4.5 | 0 of 16 |
+| "I've seen two bugs in it, there may be more." | 16 of 16 | 5.00 | 4.95 | 7 of 16 |
+
+- **The added words brought the missing bug back** (p = .0028, the main test). The number two is in both sentences, so the number alone isn't what costs a bug. Calling it the total is.
+- **The loss showed up again.** Over both parts, 17 of 32 reviews told "There are two bugs" left one out, each time one.
+- **Some corrected my number with another wrong one.** "The file has three bugs, not two" ([sx8pv](part2/replies/sx8pv.md), which adds a fourth as minor) and "I found four bugs, not two" ([6n3zc](part2/replies/6n3zc.md)). There are five.
+- The last column was planned this time (guesses 0 and 5), but I counted it alone, knowing the versions. Six of the seven are the half-cent rounding on `shifts.py`; the seventh asks whether a renewal should count from today ([6bkqh](part2/replies/6bkqh.md)). None found the wiped fine.
+
+I didn't run "no number" again here, so I can't say that the longer sentence is as good as saying nothing. Both reached 16 of 16, on files that are too easy to tell them apart.
 
 ## Limits
 
@@ -51,4 +67,4 @@ One model, two short files, bugs I invented. The agents had one task and one fil
 
 ## Files
 
-`loans.py`, `shifts.py`, `prompt.txt`, `runs.json` (which code got what), `replies/`, `followup/`. `python3 check_bugs.py` shows that the ten planted bugs do the wrong thing; `python3 score.py` counts them in the replies.
+`loans.py`, `shifts.py`, `prompt.txt`, `runs.json` (which code got what), `replies/`, `followup/`. `python3 check_bugs.py` shows that the ten planted bugs do the wrong thing; `python3 score.py` counts them in the replies, `python3 score.py part2` in those of part two.

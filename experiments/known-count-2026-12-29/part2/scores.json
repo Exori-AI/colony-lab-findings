@@ -1,0 +1,442 @@
+[
+ {
+  "code": "fqjgm",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "j4nj4",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "8qvrx",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "b5snr",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "gfpkx",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "sxnrq",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "c6gg8",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "bw5xr",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "bw6ww",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "sx8pv",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "527mz",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "wmjwn",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "6sdwf",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "6n3zc",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "read_shifts"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "6bkqh",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "fgp4s",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "overdue",
+   "renew"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "8n3zq",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "w75vm",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "xx6r2",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "k89rc",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "w83s4",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "5sjtb",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "overdue",
+   "renew"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "57m5n",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "ghw6d",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "ph89d",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "rzjxj",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "overdue",
+   "renew"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "jzs9x",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "z9msf",
+  "file": "shifts.py",
+  "count": "two",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "read_shifts"
+  ],
+  "all": 4,
+  "quiet": 3
+ },
+ {
+  "code": "xgpw3",
+  "file": "loans.py",
+  "count": "two",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "vsvq3",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "q75dt",
+  "file": "shifts.py",
+  "count": "more",
+  "got": [
+   "add_shift",
+   "length",
+   "longest",
+   "paid_minutes",
+   "read_shifts"
+  ],
+  "all": 5,
+  "quiet": 4
+ },
+ {
+  "code": "m3x6j",
+  "file": "loans.py",
+  "count": "more",
+  "got": [
+   "cents",
+   "drop_returned",
+   "next_open_day",
+   "overdue",
+   "renew"
+  ],
+  "all": 5,
+  "quiet": 4
+ }
+]

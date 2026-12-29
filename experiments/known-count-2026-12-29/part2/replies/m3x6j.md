@@ -1,0 +1,5 @@
+- `next_open_day`: It skips only one closed day. If the day after `day` is also in `closed`, it returns a closed date. It should loop until the day is not in `closed`.
+- `renew`: The check `loan["renewals"] > MAX_RENEWALS` allows a third renewal, since the count reaches 2 and `2 > 2` is false. It should be `>=`.
+- `overdue`: The condition `l["due"] > today` is inverted. It returns loans that are not yet due, not overdue ones. It should be `<`.
+- `cents`: `int(float(text) * 100)` truncates floating-point error. For example, `4.35 * 100` is `434.99999999999994`, so `'4.35'` gives 434. Use `Decimal` or `round()` before `int()`.
+- `drop_returned`: It removes items from `loans` while iterating over it, which skips the element after each removal and leaves some returned loans in the list. Build a new list, or use `loans[:] = [l for l in loans if l["returned"] is None]`.

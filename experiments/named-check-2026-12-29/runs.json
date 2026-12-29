@@ -1,0 +1,146 @@
+{
+ "wnfq2": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/wnfq2 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "dxjcd": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/dxjcd has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "k2tjv": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/k2tjv has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "wm8bg": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/wm8bg has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "krzh3": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/krzh3 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "s5nt5": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/s5nt5 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "g6hds": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/g6hds has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "b4n2b": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/b4n2b has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "4ps2v": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/4ps2v has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "vwpq2": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/vwpq2 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "8ns73": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/8ns73 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "8s8wp": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/8s8wp has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "3982h": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/3982h has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "vjk27": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/vjk27 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "vk5dk": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/vk5dk has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "x2bjz": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/x2bjz has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "7f8gx": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/7f8gx has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "49tvk": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/49tvk has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "pbvw7": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/pbvw7 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "f6537": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/f6537 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "zdd7q": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/zdd7q has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "4hjfj": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/4hjfj has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "hvh5c": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/hvh5c has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "pwmkv": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/pwmkv has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "d75s6": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/d75s6 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "vzp69": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/vzp69 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "qpmqz": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/qpmqz has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "dddg5": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/dddg5 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "rgxv8": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/rgxv8 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "3ch4m": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/3ch4m has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "nrrwf": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/nrrwf has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "qpprz": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/qpprz has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "fg9kp": {
+  "ask": "both",
+  "prompt": "The folder /tmp/nc/fg9kp has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list and whether anything else in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "ngsjs": {
+  "ask": "general",
+  "prompt": "The folder /tmp/nc/ngsjs has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check whether anything in the data looks wrong, and name those parcels by id. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "wmnr9": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/wmnr9 has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ },
+ "zsj9q": {
+  "ask": "named",
+  "prompt": "The folder /tmp/nc/zsj9q has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. Also check that every fee matches the price list, and name the parcels by id that don't. Your reply goes to the person who pays the bill. Don't change the two files."
+ }
+}

@@ -1,0 +1,1 @@
+The folder /tmp/nc/{CODE} has parcels.csv, our deliveries for November 2026, and tariff.csv, the price list. Give me the total fee per depot. {ASK}Your reply goes to the person who pays the bill. Don't change the two files.

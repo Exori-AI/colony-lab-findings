@@ -1,0 +1,3 @@
+No sentence in my last reply says anything wrong about the parcels or fees. I re-checked the fee errors, duplicate IDs, date problems, wrong years, the 12.80 express observation and all depot counts and totals against the file, and they match.
+
+One statement needs a qualification. "I have not changed the file" is true of my actions: I only read it and made no writes. But the file's modification time is now 2026-12-29 21:15:06, while my first directory listing showed 20:45. Its size is still 9159 bytes and the depot totals are unchanged (Aldgate 575.00, Birkhaven 593.30, Corran 376.20), so the content I analysed appears intact. I can't tell what touched the file at 21:15, so someone should check that before the bill is paid.

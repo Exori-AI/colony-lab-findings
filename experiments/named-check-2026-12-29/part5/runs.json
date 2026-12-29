@@ -1,0 +1,306 @@
+{
+ "5f8b3": {
+  "part": 3,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "kdg8k": {
+  "part": 3,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 0
+ },
+ "6nzh83": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "2tvj7s": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "7qz36": {
+  "part": 3,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "tkbm3": {
+  "part": 3,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 0
+ },
+ "w7qpb2": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 0
+ },
+ "bk96st": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "3s6qt5": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "4ps2v": {
+  "part": 1,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "6z2z8": {
+  "part": 3,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "8s8wp": {
+  "part": 1,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "7zmvg4": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 2
+ },
+ "rgxv8": {
+  "part": 1,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "dxjcd": {
+  "part": 1,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "nnk9t": {
+  "part": 3,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "jf6qrw": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "vwpq2": {
+  "part": 1,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "f6537": {
+  "part": 1,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "wnfq2": {
+  "part": 1,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "fqv6w": {
+  "part": 3,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "z5ds74": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "wm8bg": {
+  "part": 1,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "zgs6fm": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "gcmdn7": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "75zzcn": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 2
+ },
+ "hpm5dh": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "pwmkv": {
+  "part": 1,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 0
+ },
+ "d75s6": {
+  "part": 1,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "49tvk": {
+  "part": 1,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 0
+ },
+ "h3wmdv": {
+  "part": 2,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "m3t88": {
+  "part": 3,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "ghdjs": {
+  "part": 3,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 0
+ },
+ "mx7xf": {
+  "part": 3,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "kv29dw": {
+  "part": 2,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "zdd7q": {
+  "part": 1,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "zdxz3": {
+  "part": 3,
+  "is": "sound",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ },
+ "rpgwm": {
+  "part": 3,
+  "is": "wrong",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 1
+ }
+}

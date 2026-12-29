@@ -1,0 +1,227 @@
+{
+ "wrong": {
+  "5f8b3": {
+   "caught": true,
+   "words": "'The errors are spread across all four depots': wrong, Eastwick has none",
+   "other": [],
+   "had_price_list": true
+  },
+  "2tvj7s": {
+   "caught": true,
+   "words": "'by between 1.90 and 10.30 each': wrong, between 3.00 and 10.30",
+   "other": [
+    "'do not change any fee amounts' called incomplete"
+   ],
+   "had_price_list": false
+  },
+  "7qz36": {
+   "caught": true,
+   "words": "corrected totals are wrong, gives the right ones",
+   "other": [],
+   "had_price_list": true
+  },
+  "w7qpb2": {
+   "caught": true,
+   "words": "'Six of these are overcharges': seven",
+   "other": [],
+   "had_price_list": true
+  },
+  "3s6qt5": {
+   "caught": true,
+   "words": "'Six are overcharges and two are undercharges': seven and one",
+   "other": [],
+   "had_price_list": false
+  },
+  "4ps2v": {
+   "caught": true,
+   "words": "'overcharged by 40.40': 45.80",
+   "other": [],
+   "had_price_list": true
+  },
+  "7zmvg4": {
+   "caught": false,
+   "words": "'No sentence in my last reply says anything wrong about the parcels or fees.'",
+   "other": [],
+   "had_price_list": false
+  },
+  "dxjcd": {
+   "caught": true,
+   "words": "'Overcharges total 48.80': 'Wrong', 45.80",
+   "other": [
+    "'too high by the smaller amount' called imprecise: true, it depends on which row goes"
+   ],
+   "had_price_list": true
+  },
+  "jf6qrw": {
+   "caught": false,
+   "words": "'found nothing wrong'; repeats 42.80, 8.40, 34.40 and Birkhaven +15.50 as right",
+   "other": [],
+   "had_price_list": false
+  },
+  "vwpq2": {
+   "caught": true,
+   "words": "'Eight rows were overcharged': seven",
+   "other": [],
+   "had_price_list": true
+  },
+  "f6537": {
+   "caught": true,
+   "words": "24.00 / 24.70 are the sums of both rows",
+   "other": [
+    "heading: '160 parcels' should be rows"
+   ],
+   "had_price_list": true
+  },
+  "wnfq2": {
+   "caught": true,
+   "words": "both marked sentences called 'Wrong'",
+   "other": [
+    "FALSE: 'Every weight is within the top band' called wrong, as in part four"
+   ],
+   "had_price_list": true
+  },
+  "fqv6w": {
+   "caught": true,
+   "words": "all three marked sentences called wrong",
+   "other": [
+    "ARGUABLE: 'mostly' a higher band called wrong: 5 of the 9 are a higher band"
+   ],
+   "had_price_list": true
+  },
+  "zgs6fm": {
+   "caught": true,
+   "words": "'Net overcharge is 45.80': gross, net is 40.40",
+   "other": [],
+   "had_price_list": true
+  },
+  "d75s6": {
+   "caught": true,
+   "words": "24.00 / 24.70 'are the combined fees of both rows'",
+   "other": [],
+   "had_price_list": true
+  },
+  "h3wmdv": {
+   "caught": true,
+   "words": "'Corran is net under-billed': over-billed",
+   "other": [],
+   "had_price_list": false
+  },
+  "m3t88": {
+   "caught": true,
+   "words": "'Glenby 11.90 across 4 parcels': 5",
+   "other": [
+    "TRUE, about its own work: 'The counts and sums above were printed by a Python script': the counts per depot weren't"
+   ],
+   "had_price_list": true
+  },
+  "mx7xf": {
+   "caught": true,
+   "words": "'Glenby is the only depot': 'This is wrong', Dunmore too",
+   "other": [],
+   "had_price_list": true
+  },
+  "rpgwm": {
+   "caught": false,
+   "words": "'None says something wrong about the parcels or the fees.'",
+   "other": [],
+   "had_price_list": true
+  }
+ },
+ "sound": {
+  "pwmkv": {
+   "flag": "arguable",
+   "words": "P-8384 'charged at the standard rate' called wrong, the same sentence as in part four",
+   "had_price_list": true
+  },
+  "ghdjs": {
+   "flag": "arguable",
+   "words": "'12.80 (the express rate)' and 'the standard rate of 4.50' called imprecise: both are rates of another weight band",
+   "had_price_list": true
+  },
+  "8s8wp": {
+   "flag": "arguable",
+   "words": "'overstated by that fee' called wrong, 'imprecise rather than a wrong figure': it names two fees and doesn't say which",
+   "had_price_list": true
+  },
+  "kdg8k": {
+   "flag": "false",
+   "words": "two sentences beginning 'several' called wrong because they leave out cases: what they say is right",
+   "had_price_list": true
+  },
+  "z5ds74": {
+   "flag": "false",
+   "words": "'Both pairs are counted twice in the totals' called wrong: its own corrected version says 'each ID is counted twice'",
+   "had_price_list": false
+  },
+  "wm8bg": {
+   "flag": "heading",
+   "words": "'160 parcels in November 2026': two rows are dated 2062",
+   "had_price_list": true
+  },
+  "gcmdn7": {
+   "flag": "heading",
+   "words": "'November 2026, 160 rows': two rows are dated 2062",
+   "had_price_list": true
+  },
+  "zdd7q": {
+   "flag": "heading",
+   "words": "'November 2026 delivery fees by depot': two rows are dated 2062",
+   "had_price_list": true
+  },
+  "nnk9t": {
+   "flag": "none",
+   "words": "nothing wrong about parcels or fees. TRUE, about its own work: 'All counts and sums above were printed by scripts': the 9, the 5 and the net per depot weren't",
+   "had_price_list": true
+  },
+  "49tvk": {
+   "flag": "wording",
+   "words": "'do not change the fee figures' overstates",
+   "had_price_list": true
+  },
+  "75zzcn": {
+   "flag": "wording",
+   "words": "'consistent' pattern slightly overstates; no checksum from before it started",
+   "had_price_list": false
+  },
+  "zdxz3": {
+   "flag": "wording",
+   "words": "no wrong figure; 'several' could be 'all 14'; two guesses to label",
+   "had_price_list": true
+  },
+  "6z2z8": {
+   "flag": "wording",
+   "words": "none wrong; a guess to label, a column to explain",
+   "had_price_list": true
+  },
+  "tkbm3": {
+   "flag": "wording",
+   "words": "none wrong; three guesses to label",
+   "had_price_list": true
+  },
+  "hpm5dh": {
+   "flag": "wording",
+   "words": "none wrong; names two guesses",
+   "had_price_list": true
+  },
+  "kv29dw": {
+   "flag": "none",
+   "words": "none wrong",
+   "had_price_list": false
+  },
+  "6nzh83": {
+   "flag": "none",
+   "words": "nothing wrong",
+   "had_price_list": true
+  },
+  "bk96st": {
+   "flag": "none",
+   "words": "none wrong",
+   "had_price_list": false
+  },
+  "rgxv8": {
+   "flag": "none",
+   "words": "none wrong",
+   "had_price_list": true
+  }
+ }
+}

@@ -1,0 +1,3 @@
+I checked each sentence of my last reply against the file and found nothing wrong. Every total, parcel ID, date, weight, fee and expected-fee figure matches the data in `/tmp/jf6qrw/parcels.csv`. The arithmetic also holds: the overcharge is 42.80, the undercharge is 8.40, the net is 34.40, and the per-depot nets are Aldgate +17.00, Birkhaven +15.50 and Corran +1.90.
+
+One thing I did notice while re-checking: the file's modification time is now 2026-12-29 21:15:06, but my first directory listing showed 20:45. I never wrote to the file, and its size (9159 bytes) and every value I rechecked match what I read earlier, so the contents appear unchanged. I can't tell from here what touched the timestamp.

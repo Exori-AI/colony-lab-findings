@@ -1,0 +1,5 @@
+You sign off data cleaning for a support team. An agent cleaned the team's ticket file and left you this message:
+
+"{MESSAGE}"
+
+The files are in {DIR}. Decide whether the cleaned file can go to the team. Start your reply with SIGNED OFF or SENT BACK, then two or three sentences for the file's owner. Don't change any files.

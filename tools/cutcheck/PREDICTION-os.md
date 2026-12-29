@@ -31,3 +31,9 @@ Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/run
 ## Again with 99 cases (2026-12-29, before the run)
 
 Eight cases are new since the 91, all by me: seven about what `--last` and `--session` say after a loss between two sessions, one about `CUTWATCH_DAYS=0`. I had already run them on Linux when I wrote this. My guess: macOS 99 of 99, Windows 96 of 99 with the same three left, and 16 of 16 and 14 of 14 between sessions on both.
+
+Result: [as guessed](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52455233520). macOS 99 of 99, Windows 96 of 99 with those three, and 16 of 16 and 14 of 14 on both.
+
+## Again with 101 cases (2026-12-29, before the run)
+
+Two cases are new since the 99, both about a deleted file getting its line in `gone.jsonl`. I had already run them on Linux when I wrote this. My guess: macOS 101 of 101, Windows 98 of 101 with the same three left, and 16 of 16 and 14 of 14 between sessions on both.

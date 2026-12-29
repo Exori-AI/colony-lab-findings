@@ -185,8 +185,10 @@ def note_on_a_cleaned_copy(s):
     return c == 20 and 'gone: row 1, row 2, row 3, row 4\n' in out
 @case()
 def note_has_no_contents(s):
-    jl(s.w + '/raw.jsonl', [{**r, 'seq': 'x' * 40} for r in ROWS[3:]]); s.ev('Stop'); p = s.d + '/store/gone.jsonl'
-    return 'MKV' not in open(p).read() and os.stat(p).st_mode & 0o77 == 0
+    jl(s.w + '/raw.jsonl', [{**r, 'seq': 'x' * 40} for r in ROWS[3:]]); s.ev('Stop'); return 'MKV' not in open(s.d + '/store/gone.jsonl').read()
+@case()
+def only_you_can_open_the_notes(s):
+    jl(s.w + '/raw.jsonl', ROWS[3:]); s.ev('Stop'); return os.stat(s.d + '/store/gone.jsonl').st_mode & 0o77 == 0
 @case()
 def only_you_can_open_the_store(s): return os.stat(s.d + '/store/s1').st_mode & 0o77 == 0
 @case()
@@ -268,8 +270,11 @@ def about_goes_back_between_sessions(s):
 def a_new_file_is_remembered(s):
     jl(s.w + '/new.jsonl', [{'k': str(i)} for i in range(9)]); s.ev('Stop'); jl(s.w + '/new.jsonl', [{'k': '1'}]); return 'new.jsonl: 9 rows then, 1 now' in s.ev('SessionStart', 's2')
 @case()
-def what_it_remembers_is_private(s):
-    x = [n for n in os.listdir(s.d + '/store') if n.startswith('last-')]; return len(x) == 1 and os.stat(s.d + '/store/' + x[0]).st_mode & 0o77 == 0 and 'MKV' not in open(s.d + '/store/' + x[0]).read()
+def what_it_remembers_has_no_contents(s):
+    x = glob.glob(s.d + '/store/last-*'); return len(x) == 1 and 'MKV' not in open(x[0]).read()
+@case()
+def only_you_can_open_what_it_remembers(s):
+    x = glob.glob(s.d + '/store/last-*'); return len(x) == 1 and os.stat(x[0]).st_mode & 0o77 == 0
 @case()
 def remembered_after_the_copies_go(s):
     s.ev('Stop'); shutil.rmtree(s.d + '/store/s1'); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('SessionStart', 's2'); return '3 of 20' in m and 'Copy' not in m
@@ -410,6 +415,19 @@ def longer_beside_a_shared_id(s):
     jl(s.w + '/raw.jsonl', [{**r, 'note': 'not as measured'} if r['id'] == 'p5' else r for r in twice])
     return 'in 1 rows (first: p5, ' in s.ask('--session', 's2')[1]
 
+# Wrong on Windows and known: cutwatch doesn't close its files to other users there (README, "It copies your data").
+KNOWN = {'only_you_can_open_the_store', 'only_you_can_open_the_notes', 'only_you_can_open_what_it_remembers'} if os.name == 'nt' else set()
+
+def cases_only(known=KNOWN, tool=HERE + '/cutwatch.py'):
+    """0 if exactly the known ones are wrong. A new one is 1, and so is a known one that has come right: then the list is out of date."""
+    bad = run(tool)
+    print(f'{len(CASES) - len(bad)} of {len(CASES)} right')
+    for n in bad:
+        print('  known:' if n in known else '  NEW:', n)
+    for n in sorted(known - set(bad)):
+        print('  right now, take it off the list:', n)
+    return int(set(bad) != known)
+
 def run(tool, all_=True):
     bad = []
     for name, (f, env) in reversed(CASES.items()):
@@ -518,6 +536,8 @@ BREAK = [
 ]
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--cases']:
+        sys.exit(cases_only())
     bad = run(HERE + '/cutwatch.py')
     print(f'{len(CASES) - len(bad)} of {len(CASES)} right', *bad, sep='\n  ', flush=True)
     src = open(HERE + '/cutwatch.py').read()

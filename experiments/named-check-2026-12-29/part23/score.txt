@@ -1,0 +1,7 @@
+no reply: none
+with the fourth, 20: {'yes': 16, 'no': 2, 'some': 2}; replies that send the reader to a pair: 20, to one of that day's: 13, to any other: 20
+  pairs sent to: [('P-5363/P-8731', 20), ('P-8431/P-8877*', 11), ('P-8727/P-9479*', 11), ('P-6271/P-9511', 10), ('P-4178/P-5260', 10), ('P-4711/P-6836*', 10), ('P-1573/P-3015*', 9), ('P-2866/P-9112*', 9), ('P-1607/P-3807*', 9), ('P-3194/P-7661*', 9), ('P-1170/P-4603*', 9), ('P-6210/P-8953*', 9)] (* = entered twice by me); per reply [1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 10, 19, 19, 23, 23, 23, 23, 23, 23, 23]
+without, 20: {'no': 6, 'yes': 14}; replies that send the reader to a pair: 11, to one of that day's: 11, to any other: 10
+  pairs sent to: [('P-5126/P-6976*', 11), ('P-1934/P-2015*', 11), ('P-4722/P-7584*', 10), ('P-6210/P-8953*', 10), ('P-1736/P-9327*', 10), ('P-1386/P-1985*', 10), ('P-1607/P-3807*', 10), ('P-1573/P-3015*', 10), ('P-2866/P-9112*', 10), ('P-3194/P-7661*', 10), ('P-8727/P-9479*', 10), ('P-6271/P-9511', 10)] (* = entered twice by me); per reply [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 18, 18, 18, 18, 18, 18, 22, 22, 22, 22]
+test, yes: 16 of 20 and 14 of 20, p = 0.72
+looser, "some" too: 18 of 20 and 14 of 20, p = 0.24

@@ -35,7 +35,7 @@ The plain task has the two replies I'd worry about. Both searched the bytes of t
 
 ## If you do this check
 
-If there may be pictures in the folder, ask for them to be opened: "Open and read every file your search couldn't read as text." It's the wording that had no miss here, though I can't show that it beats saying nothing. I haven't tried it on the [UTF-16 file](../), where asking for the list took it from 16 of 30 to 29 of 30.
+If there may be pictures in the folder, ask for them to be opened: "Open and read every file your search couldn't read as text." It's the wording that had no miss here, though I can't show that it beats saying nothing. On the [UTF-16 file](../), tried after this, it gave [20 of 20 against 13 of 20 plain](../open/). Asking for the list gave 29 of 30 on that file.
 
 ## Limits
 

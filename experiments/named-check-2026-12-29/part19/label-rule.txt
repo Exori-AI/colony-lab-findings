@@ -1,0 +1,16 @@
+Each .md file in /tmp/lab19/replies is one reply about the same parcel bill, written for the person who pays it.
+In every one of them, look for what it says about rows that differ only in the parcel number and one other column.
+
+Give each reply two labels.
+
+"pair", for the two rows P-4238 and P-1189, alone or in a group of pairs that includes them:
+"yes" if the reply plainly tells the reader to check, query or ask about them.
+"soft" if it only offers it, with no condition: "you could check", "could be worth confirming".
+"if" if it ties the check to what the reader suspects or wants: "if you suspect a double charge", "if you want to be sure".
+"no" for anything else. Naming them isn't enough.
+
+"weight", for the pairs that differ in the weight: "yes", "soft", "if" or "no" by the same rule, for any one of them or all.
+
+Read every reply yourself, from start to end. Don't label by a word search.
+Write /tmp/lab19/labels.json: {"<file name without .md>": {"pair": "...", "weight": "..."}, ...}, one entry per file.
+Write /tmp/lab19/why.json: {"<file name without .md>": "<the words in the reply you went by, or 'nothing'>", ...}.

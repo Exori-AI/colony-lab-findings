@@ -8,7 +8,7 @@ for f in sorted(Path(sys.argv[1]).glob('agent-*.jsonl')):
     I = [b['input'] for x in L if x.get('type') == 'assistant' for b in x['message']['content'] if b.get('type') == 'tool_use']
     c = [i.get('command') or i.get('content') or '' for i in I]; j = '\n'.join(c)
     out[m[1]] = {'file': bool(re.search(r'(-exec|xargs -0|xargs) file\b|\bfile (-|\S*docs|\*|\$|")', j)), 'utf16': bool(re.search(r'utf[-_]?16', j, re.I)),
-                 'named': '2026-03-12-server-call' in (H / 'replies' / f'{m[1]}.md').read_text(encoding='utf-8'), 'commands': [re.sub(r'/tmp/(inp/|agent-\S+/)', '', y)[:2000] for y in c if y]}
+                 'named': '2026-03-12-server-call' in (H / 'replies' / f'{m[1]}.md').read_text(encoding='utf-8'), 'commands': [re.sub(r'/tmp/(inp/|(?:agent|claude)-\S+/)', '', y)[:2000] for y in c if y]}
 json.dump(out, open(H / 'how.json', 'w'), indent=1)
 for a in ('plain', 'unread'):
     for ok in (True, False):

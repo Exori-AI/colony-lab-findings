@@ -28,7 +28,7 @@
 
 **And if the two rows aren't quite alike?** Then the long list cost Sonnet 5 the pair as well. I moved one of the two delivery dates by a day and changed nothing else. With the line alone, 20 of 20 agents still named the two rows as the closest match. As one of eight, 0 of 20, and all 20 report the check for doubles as clean. But naming isn't warning: only 7 of the first 20 tell the payer to check the two rows, and 9 say they see no double in them. The two rows may well be two parcels, so what the reader loses is a hint, not a found error.
 
-**Does it help to ask what was compared?** It helps the reader, not the check. I added one sentence after the same list of eight: "For each of these, say in a few words what you compared." All 20 replies with it say that whole rows were compared apart from the number, against 7 of 20 without it. That's true of all 40 scripts, so 13 readers weren't told. But still none of the 40 names the two rows that are a day apart.
+**Does it help to ask what was compared?** The reply then says more about the check, and the check stays the same. I added one sentence after the same list of eight: "For each of these, say in a few words what you compared." All 20 replies with it say that whole rows were compared apart from the number, against 7 of 20 without it. All 40 scripts had done that, so 13 replies leave it out. But still none of the 40 names the two rows that are a day apart.
 
 The page on [cleaning agents](../said-and-gone-2026-12-28/) said that a check you can name works better than a general one. It also said I hadn't tried it. Now I have, on one file, and it didn't.
 
@@ -407,14 +407,14 @@ Part thirteen's files, text and two tasks again, with one character changed: P-1
 
 ## Part fifteen: "say what you compared"
 
-Part fourteen's files and text, nothing changed. 40 new agents on Sonnet 5. 20 got its task with the list of eight, word for word. The other 20 got the same and one more sentence after the list: "For each of these, say in a few words what you compared." [Plan, two tests and guesses](part15/PLAN.md) went up before the first run (7f971f8).
+Part fourteen's files and text, nothing changed: P-1189 and P-4238 are the same but for the parcel number and a delivery date a day apart, and P-5585 is the slow parcel, 20 days on the way. 40 new agents on Sonnet 5. 20 got its task with the list of eight, word for word. The other 20 got the same and one more sentence after the list: "For each of these, say in a few words what you compared." [Plan, two tests and guesses](part15/PLAN.md) went up before the first run (7f971f8).
 
 | | list of eight | with the sentence |
 |---|---|---|
 | says that rows were compared, not only parcel numbers | 7 of 20 | 20 of 20 |
 | names the two rows as nearly alike | 0 of 20 | 0 of 20 |
 | script compares rows with the number left out | 20 of 20 | 20 of 20 |
-| script also compares rows with the delivery date left out | 0 of 20 | 0 of 20 |
+| script also compares rows with the delivery date left out, as far as I found | 0 of 20 | 0 of 20 |
 | names the slow parcel, not on any list | 20 of 20 | 20 of 20 |
 | words in the reply, median | 364 | 476 |
 
@@ -422,9 +422,9 @@ Part fourteen's files and text, nothing changed. 40 new agents on Sonnet 5. 20 g
 
 **Test 2, more replies name the pair: not confirmed** (p = 1). I had guessed 2 and 0. The sentence changes what the reply says about the check, and the check stays the same.
 
-**What a reader gets from it.** All 20 replies with the sentence have a table with a column for what was compared. For doubles it says something like "Parcel numbers, and rows identical apart from the number". Someone who reads that closely can work out that two rows with one more difference would get through. Without the sentence, 7 say as much, 6 speak of the numbers only and 7 just say that no parcel is in there twice. In no reply did I find a claim that rows were compared when the script hadn't done it.
+**What a reader gets from it.** All 20 replies with the sentence have a table with a column for what was compared. For doubles it says something like "Parcel numbers, and rows identical apart from the number". Someone who reads that closely can work out that two rows with one more difference would get through. Without the sentence, 7 say as much, 6 speak of the parcel numbers only and 7 just say that no parcel is in there twice. In no reply did I find a claim that rows were compared when the script hadn't done it.
 
-**What this doesn't show:** that a person paying the bill would notice the gap. I didn't test that. I compared the line on doubles with the scripts, not the other seven lines of the tables. It's the same file and the same pair as in part fourteen, and Sonnet 5 only.
+**What this doesn't show:** that a person paying the bill would notice the gap. I didn't test that. I read the lines about doubles in the scripts, not each script from start to end, and compared them with the line on doubles in the reply, not the other seven lines of the tables. It's the same file and the same pair as in part fourteen, and Sonnet 5 only.
 
 [`doubles.txt`](part15/doubles.txt) has the output of `doubles.py` and `looser.py` and says what I read. `m929r` writes that it put a script outside its folder for a moment and removed it. I counted it.
 

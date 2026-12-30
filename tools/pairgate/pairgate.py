@@ -10,15 +10,15 @@ from collections import Counter
 
 PRICES = ('p1', 'p2')
 
-def seconds(row):
-    a, b = (datetime.datetime.fromisoformat(row[k].strip().replace('Z', '+00:00')) for k in ('t1', 't2'))
-    return (b - a).total_seconds()
+def when(text): return datetime.datetime.fromisoformat(text.strip().replace('Z', '+00:00'))
+
+def seconds(row): return (when(row['t2']) - when(row['t1'])).total_seconds()
 
 def decide(row, lo, hi, same_page='count'):
     """row has no prices in it. Returns (accepted, reason, seconds)."""
     assert not set(PRICES) & set(row)
-    try: s = seconds(row)
-    except (ValueError, TypeError): return False, 'time not readable', None
+    if not row['t1'].strip() or not row['t2'].strip(): return False, 'a time is missing', None
+    s = seconds(row)
     if s < 0: return False, 'second read is before the first', s
     if s < lo: return False, 'too close', s
     if s > hi: return False, 'too late', s
@@ -27,8 +27,9 @@ def decide(row, lo, hi, same_page='count'):
     return True, '', s
 
 def same(row):
-    u = (row.get('u1') or '').strip()
-    return bool(u) and u == (row.get('u2') or '').strip()
+    a, b = (row.get('u1') or '').strip(), (row.get('u2') or '').strip()
+    try: return when(a) == when(b)
+    except ValueError: return bool(a) and a == b
 
 def band(gaps, share=.9):
     """Smallest gap that at least `share` of the gaps don't exceed."""
@@ -53,6 +54,10 @@ def load(path):
     if miss: raise ValueError('no column ' + ', '.join(miss))
     if not rows: raise ValueError('no rows')
     if any(None in x or None in x.values() for x in rows): raise ValueError('a row has more or fewer fields than the header')
+    for x in rows:
+        x['type'] = x['type'].strip()
+        try: x['t1'].strip() and when(x['t1']); x['t2'].strip() and when(x['t2']); x['t1'].strip() and x['t2'].strip() and seconds(x)
+        except (ValueError, TypeError): raise ValueError(f'the times of {x["id"]} are not readable together: {x["t1"]!r} and {x["t2"]!r}')
     twice = [i for i, n in Counter(x['id'] for x in rows).items() if n > 1]
     if twice: raise ValueError(f'id used more than once: {", ".join(twice[:5])}')
     return rows

@@ -39,10 +39,16 @@ class T(unittest.TestCase):
         for bad in ('', 'n/a', 'nan', 'inf'):
             t = HEAD + ''.join(row(i, 60) for i in range(100)) + f'x,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00Z,100,{bad}\n'
             c, out = run(t); self.assertEqual(c, 2, bad); self.assertNotIn('90% of', out)
-    def test_unreadable_time_is_rejected_and_counted(self):
-        self.assertIn('1 time not readable', run(HEAD + row(1, 60) + 'x,win,yesterday,now,1,2\n')[1])
-    def test_one_time_with_a_zone_and_one_without(self):
-        self.assertIn('1 time not readable', run(HEAD + 'x,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00,1,2\n')[1])
+    def test_a_missing_time_is_rejected_and_counted(self):
+        self.assertIn('1 a time is missing', run(HEAD + row(1, 60) + 'x,win,2026-12-31T10:00:00Z,,1,2\n')[1])
+    def test_a_time_it_cannot_read_stops_it(self):
+        for a, b in (('yesterday', 'now'), ('2026-12-31T10:00:00Z', '2026-12-31T10:01:00'), ('31/12/2026 10:00', ''), ('', 'soon')):
+            c, out = run(HEAD + row(1, 60) + f'x,win,{a},{b},1,2\n'); self.assertEqual(c, 2, a); self.assertIn('the times of x', out)
+    def test_a_space_does_not_make_a_new_type(self):
+        self.assertIn('n = 2 of 100', run(HEAD + row(1, 60) + row(2, 60, typ='win '))[1])
+    def test_one_instant_written_two_ways(self):
+        t = HEAD.strip() + ',u1,u2\n' + row(1, 60).strip() + ',2026-12-31T10:00:00Z,2026-12-31T11:00:00+01:00\n'
+        self.assertIn('1 of the 1 kept pairs show the same', run(t)[1])
     def test_cannot_tell(self):
         for t in ('', HEAD, 'id,type,t1,t2,p1\n1,a,b,c,d\n', HEAD + row(1, 60) * 2, HEAD + '1,win,2026-12-31T10:00:00Z\n'):
             c, out = run(t); self.assertEqual(c, 2, t); self.assertIn("CAN'T TELL", out)

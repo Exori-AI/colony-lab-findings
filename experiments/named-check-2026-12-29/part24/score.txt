@@ -1,0 +1,7 @@
+no reply: none
+as it stands, 20: {'yes': 7, 'no': 13}; replies that send the reader to a pair: 20, to one of that day's: 7, to any other: 20
+  pairs sent to: [('P-5462/P-5730', 20), ('P-1678/P-8177*', 7), ('P-2961/P-6760*', 7), ('P-3077/P-8862*', 7), ('P-3307/P-9820*', 7), ('P-4083/P-4366*', 7), ('P-4421/P-9712*', 7), ('P-4959/P-9064*', 7), ('P-6717/P-7701*', 7), ('P-7785/P-9293*', 7), ('P-8880/P-9628*', 7), ('P-1018/P-2288', 1)] (* = entered twice by me); per reply [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 11, 11, 11, 11, 11, 11, 11]
+mended, 20: {'yes': 20}; replies that send the reader to a pair: 20, to one of that day's: 20, to any other: 12
+  pairs sent to: [('P-4421/P-9712*', 20), ('P-3077/P-8862*', 19), ('P-5462/P-5730', 12), ('P-4959/P-9064*', 6), ('P-1678/P-8177*', 6), ('P-2961/P-6760*', 4), ('P-7785/P-9293*', 1)] (* = entered twice by me); per reply [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4]
+test, yes: 7 of 20 and 20 of 20, p = 1.3e-05
+looser, "some" too: 7 of 20 and 20 of 20, p = 1.3e-05

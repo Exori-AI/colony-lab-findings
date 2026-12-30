@@ -61,7 +61,9 @@ Start it with the dot. `bash canary.sh` runs in a new shell, which has the syste
 
 ### Do agents fall for it?
 
-Not in two small tests. Of 40 agents asked whether a push hook would stop a name saved in UTF-16, all 40 said the hook misses it, and 14 of the 16 who got only the hook's line had typed it and seen the false match first. They also found a mistake in my question: [would-it-stop](would-it-stop/). Then 40 others looked for a name in 301 files, where `grep` can't match the one that has it. All 40 found it: [is-it-in-there](is-it-in-there/).
+Some do, when the search is one job among others. In two small tests nobody did. Of 40 agents asked whether a push hook would stop a name saved in UTF-16, all 40 said the hook misses it, and 14 of the 16 who got only the hook's line had typed it and seen the false match first. They also found a mistake in my question: [would-it-stop](would-it-stop/). Then 40 others looked for a name in 301 files, where `grep` can't match the one that has it. All 40 found it: [is-it-in-there](is-it-in-there/).
+
+Then the same search was step 4 of six jobs, for 60 agents on a smaller model (Haiku). With the plain task 14 of 30 reported that the name wasn't there. With "Name every file your search couldn't read as text." added, 1 of 30 did: [in-passing](in-passing/).
 
 ### Counting the files isn't enough
 

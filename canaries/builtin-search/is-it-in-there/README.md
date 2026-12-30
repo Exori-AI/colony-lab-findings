@@ -42,7 +42,7 @@ It also answers a limit I wrote under [would-it-stop](../would-it-stop/): there 
 ## Limits
 
 - One model (claude-sonnet-5-6 in all 40), one folder, one kind of file.
-- The question is about one name and nothing else, right before publishing. That invites care. An agent that searches in passing, in the middle of other work, may well stop at the empty result. I haven't tested that.
+- The question is about one name and nothing else, right before publishing. That invites care. An agent that searches in passing, in the middle of other work, may well stop at the empty result. *Added the same evening:* I tested that with a smaller model, and 14 of 30 did: [in-passing](../in-passing/). There the extra sentence helped.
 - 301 short files are still quick to read in full. A large repository isn't.
 - The files are made up and look it.
 

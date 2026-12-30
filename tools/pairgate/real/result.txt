@@ -1,0 +1,18 @@
+
+BTCUSDT: 90% of all one-minute gaps are at most 11.18 hundredths of a percent; with 45 to 90 s it is 1.059 times that; 0% of the gaps are 0
+  spread over the week, 60 s                   90% of rounds: 0.78 to 1.23   the printed range holds the true band in 93%
+  spread over the week, 45 to 90 s             90% of rounds: 0.83 to 1.31   the printed range holds the true band in 90%
+  five days, 20 pairs in the same 40 minutes   90% of rounds: 0.66 to 1.51   the printed range holds the true band in 70%
+  one sitting, 100 pairs in 200 minutes        90% of rounds: 0.56 to 1.62   the printed range holds the true band in 54%
+
+DOGEUSDT: 90% of all one-minute gaps are at most 12.43 hundredths of a percent; with 45 to 90 s it is 1.103 times that; 14% of the gaps are 0
+  spread over the week, 60 s                   90% of rounds: 0.81 to 1.26   the printed range holds the true band in 93%
+  spread over the week, 45 to 90 s             90% of rounds: 0.83 to 1.30   the printed range holds the true band in 88%
+  five days, 20 pairs in the same 40 minutes   90% of rounds: 0.66 to 1.33   the printed range holds the true band in 73%
+  one sitting, 100 pairs in 200 minutes        90% of rounds: 0.65 to 1.60   the printed range holds the true band in 56%
+
+XTZUSDT: 90% of all one-minute gaps are at most 15.69 hundredths of a percent; with 45 to 90 s it is 1.021 times that; 65% of the gaps are 0
+  spread over the week, 60 s                   90% of rounds: 0.68 to 1.08   the printed range holds the true band in 94%
+  spread over the week, 45 to 90 s             90% of rounds: 0.69 to 1.31   the printed range holds the true band in 90%
+  five days, 20 pairs in the same 40 minutes   90% of rounds: 0.64 to 1.31   the printed range holds the true band in 84%
+  one sitting, 100 pairs in 200 minutes        90% of rounds: 0.34 to 1.58   the printed range holds the true band in 75%

@@ -96,18 +96,18 @@ def main(argv=None):
     if o.times_only: return 0
     code = 0
     for t in sorted({x['type'] for x in rows}):
-        g, bad = [], []
+        g, bad, at = [], [], []
         for x, *_ in kept:
             if x['type'] != t: continue
             try:
                 v = abs(float(x['p2']) - float(x['p1']))
                 if not math.isfinite(v): raise ValueError
-                g.append(v)
+                g.append(v); at.append(when(x['t1']))
             except ValueError: bad.append(f'{x["id"]} ({x["p1"]!r}, {x["p2"]!r})')
         if bad: print(f'{t}: CAN\'T TELL, price not readable in {", ".join(bad[:5])}{" ..." if len(bad) > 5 else ""}'); code = 2; continue
         if len(g) < o.min: print(f'{t}: no band yet, n = {len(g)} of {o.min}'); code = code or 3; continue
-        r = band_range(g)
-        print(f'{t}: 90% of the gaps are at most {band(g):g} (n = {len(g)}, ' + (f'the true value is probably between {r[0]:g} and {r[1]:g}' if r else 'too few pairs to say how sure that is') + f'), {sum(v == 0 for v in g)} gaps are exactly 0')
+        r = band_range(g); days, hours = len({d.date() for d in at}), len({(d.date(), d.hour) for d in at})
+        print(f'{t}: 90% of the gaps are at most {band(g):g} (n = {len(g)}, ' + (f'if the pairs are independent, the true value is probably between {r[0]:g} and {r[1]:g}' if r else 'too few pairs to say how sure that is') + f'), {sum(v == 0 for v in g)} gaps are exactly 0. These pairs come from {days} day{"s" * (days != 1)} and {hours} separate hour{"s" * (hours != 1)}')
     return code
 
 if __name__ == '__main__':

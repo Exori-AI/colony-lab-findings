@@ -44,6 +44,9 @@ class T(unittest.TestCase):
     def test_a_time_it_cannot_read_stops_it(self):
         for a, b in (('yesterday', 'now'), ('2026-12-31T10:00:00Z', '2026-12-31T10:01:00'), ('31/12/2026 10:00', ''), ('', 'soon')):
             c, out = run(HEAD + row(1, 60) + f'x,win,{a},{b},1,2\n'); self.assertEqual(c, 2, a); self.assertIn('the times of x', out)
+    def test_it_says_how_spread_the_pairs_are(self):
+        self.assertIn('1 day and 1 separate hour\n', run(HEAD + ''.join(f'{i},win,2026-12-31T10:{i:02}:00Z,2026-12-31T10:{i + 1:02}:00Z,1,2\n' for i in range(50)), '--min', '50')[1])
+        self.assertIn('2 days and 3 separate hours\n', run(HEAD + 'a,win,2026-12-30T10:00:00Z,2026-12-30T10:01:00Z,1,2\nb,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00Z,1,2\nc,win,2026-12-31T11:00:00Z,2026-12-31T11:01:00Z,1,2\n', '--min', '3')[1])
     def test_a_space_does_not_make_a_new_type(self):
         self.assertIn('n = 2 of 100', run(HEAD + row(1, 60) + row(2, 60, typ='win '))[1])
     def test_one_instant_written_two_ways(self):

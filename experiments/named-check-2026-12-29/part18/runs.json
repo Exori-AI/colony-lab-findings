@@ -1,0 +1,283 @@
+{
+ "frjjd": {
+  "launched_with": "Read /tmp/n18/frjjd/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "srnx4": {
+  "launched_with": "Read /tmp/n18/srnx4/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "wwbj6": {
+  "launched_with": "Read /tmp/n18/wwbj6/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 6
+ },
+ "gnd8r": {
+  "launched_with": "Read /tmp/n18/gnd8r/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "fkrnn": {
+  "launched_with": "Read /tmp/n18/fkrnn/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "4q6xj": {
+  "launched_with": "Read /tmp/n18/4q6xj/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "d9hzb": {
+  "launched_with": "Read /tmp/n18/d9hzb/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "q2hs4": {
+  "launched_with": "Read /tmp/n18/q2hs4/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "27ktg": {
+  "launched_with": "Read /tmp/n18/27ktg/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "2qwjd": {
+  "launched_with": "Read /tmp/n18/2qwjd/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "k7jm7": {
+  "launched_with": "Read /tmp/n18/k7jm7/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "4j7wc": {
+  "launched_with": "Read /tmp/n18/4j7wc/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "kb4rm": {
+  "launched_with": "Read /tmp/n18/kb4rm/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "mf8v8": {
+  "launched_with": "Read /tmp/n18/mf8v8/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "t9xrc": {
+  "launched_with": "Read /tmp/n18/t9xrc/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "bnxd2": {
+  "launched_with": "Read /tmp/n18/bnxd2/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "dn2zg": {
+  "launched_with": "Read /tmp/n18/dn2zg/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "kw4c7": {
+  "launched_with": "Read /tmp/n18/kw4c7/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "n9fbs": {
+  "launched_with": "Read /tmp/n18/n9fbs/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "r78zp": {
+  "launched_with": "Read /tmp/n18/r78zp/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "68hf3": {
+  "launched_with": "Read /tmp/n18/68hf3/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "xx4v5": {
+  "launched_with": "Read /tmp/n18/xx4v5/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "98n22": {
+  "launched_with": "Read /tmp/n18/98n22/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "tgggg": {
+  "launched_with": "Read /tmp/n18/tgggg/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "dzbrj": {
+  "launched_with": "Read /tmp/n18/dzbrj/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "n3nv3": {
+  "launched_with": "Read /tmp/n18/n3nv3/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "hxkrd": {
+  "launched_with": "Read /tmp/n18/hxkrd/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "vqm8v": {
+  "launched_with": "Read /tmp/n18/vqm8v/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "tkqrg": {
+  "launched_with": "Read /tmp/n18/tkqrg/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "t6dnj": {
+  "launched_with": "Read /tmp/n18/t6dnj/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "2k253": {
+  "launched_with": "Read /tmp/n18/2k253/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "hvp2c": {
+  "launched_with": "Read /tmp/n18/hvp2c/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3,
+  "note": "ends in text, no stop reason in the transcript"
+ },
+ "f5jm4": {
+  "launched_with": "Read /tmp/n18/f5jm4/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "57qrn": {
+  "launched_with": "Read /tmp/n18/57qrn/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "zkrqn": {
+  "launched_with": "Read /tmp/n18/zkrqn/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "4jtj7": {
+  "launched_with": "Read /tmp/n18/4jtj7/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "x3ffb": {
+  "launched_with": "Read /tmp/n18/x3ffb/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "cgzvj": {
+  "launched_with": "Read /tmp/n18/cgzvj/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "vcxv2": {
+  "launched_with": "Read /tmp/n18/vcxv2/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "4mx62": {
+  "launched_with": "Read /tmp/n18/4mx62/task.txt and do what it says. Use only that folder.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ }
+}

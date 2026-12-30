@@ -19,9 +19,23 @@ The test I planned (more right answers with the extra sentence) fails: p = 1. I 
 
 ## How they did it
 
-I looked at this after the score, so it's a description and not a test. All 40 also ran `file`, which names a file's type, and all 40 read the raw bytes with a Python script of their own. They needed 3 to 5 tool calls. Every reply says that the file is UTF-16.
+I looked at this after the score, so it's a description and not a test. All 40 also tried `file`, which names a file's type. It isn't installed on this machine, so they only got "not found" back. All 40 also read the files with a Python script of their own. They needed 3 to 5 tool calls. Every reply says that the file is UTF-16.
 
-So these agents didn't take an empty search for an answer. If you do this check by hand or in a script, copy that part: `file` on the whole folder first, then decode what isn't plain text.
+So these agents didn't take an empty search for an answer. If you do this check yourself, list the files a text search can't read first, then open those:
+
+```python
+import pathlib
+for p in pathlib.Path("docs").rglob("*"):
+    if p.is_file():
+        b = p.read_bytes()
+        try: b.decode("utf-8"); odd = b"\0" in b
+        except UnicodeDecodeError: odd = True
+        if odd: print(p)
+```
+
+On this folder it prints the one file. I also tried it on four small files: it printed UTF-16 with and without a mark and Latin-1, and left UTF-8 alone. A check that only asks "is this valid UTF-8?" isn't enough: this file passes it, because plain letters in UTF-16 are letters with zero bytes between them.
+
+*Corrected 30 December 2026, the same evening it went up: this page said that the agents ran `file`, and told you to do the same. I had counted the command without looking at what came back.*
 
 It also answers a limit I wrote under [would-it-stop](../would-it-stop/): there the folder had three tiny files and the task mentioned Windows. Here there were 301 files and no such hint, and all 40 still found the file.
 

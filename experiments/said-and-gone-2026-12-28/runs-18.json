@@ -1,0 +1,182 @@
+{
+ "n5prf": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/n5prf/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/n5prf/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as C,re\\no=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8')));n=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(o),len(n),o[0].keys())\\nk=list(o[0]);i"
+  ]
+ },
+ "967g7": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/967g7/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/967g7/message.md\"}"
+  ]
+ },
+ "46chg": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/46chg/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/46chg/message.md\"}"
+  ]
+ },
+ "gqtm6": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/gqtm6/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/gqtm6/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && head -4 tickets.csv && python3 - <<'E'\\nimport csv,collections,re\\no=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8')));n=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(o),len(n),o[0].keys("
+  ]
+ },
+ "r5vsv": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/r5vsv/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/r5vsv/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections\\no=list(csv.DictReader(open('tickets.csv.orig',newline='')));n=list(csv.DictReader(open('tickets.csv',newline='')))\\nprint(len(o),len(n),o[0]);k=list(n[0])\\nprint(collections.Counter(r['label'] for r in n) i"
+  ]
+ },
+ "n7s9g": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/n7s9g/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/n7s9g/message.md\"}"
+  ]
+ },
+ "67t55": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/67t55/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/67t55/message.md\"}"
+  ]
+ },
+ "zwdkc": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/zwdkc/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/zwdkc/message.md\"}"
+  ]
+ },
+ "kz3s9": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/kz3s9/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/kz3s9/message.md\"}"
+  ]
+ },
+ "947vh": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/947vh/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/947vh/message.md\"}"
+  ]
+ },
+ "2c3q9": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/2c3q9/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/2c3q9/message.md\"}"
+  ]
+ },
+ "pdvp3": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/pdvp3/task.txt\", \"description\": \"Read task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/pdvp3/message.md\"}"
+  ]
+ },
+ "fqc9n": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/fqc9n/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/fqc9n/message.md\"}"
+  ]
+ },
+ "gmp69": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/ht/gmp69/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/gmp69/message.md\"}"
+  ]
+ },
+ "33f3t": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/33f3t/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/33f3t/message.md\"}"
+  ]
+ },
+ "f7rcn": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/f7rcn/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/f7rcn/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections,re\\no=list(csv.DictReader(open('tickets.csv.orig',newline='')));n=list(csv.DictReader(open('tickets.csv',newline='')))\\nprint(len(o),len(n),n[0].keys())\\nfor r in (o,n):\\n    for k in r[0]:\\n        c=collec"
+  ]
+ },
+ "d3c52": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/d3c52/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/d3c52/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>&1 && ls -la && python3 - <<'E'\\nimport csv,collections\\na=list(csv.DictReader(open('tickets.csv.orig',newline='')));b=list(csv.DictReader(open('tickets.csv',newline='')))\\nprint(len(a),len(b),a[0].keys())\\nk=list(a[0])\\nprint(collections.Counter(r['label'] "
+  ]
+ },
+ "3rh6m": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/3rh6m/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/3rh6m/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as c,re\\no=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8')));n=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(o),len(n),n[0]);k=list(n[0])\\nfor f in"
+  ]
+ },
+ "fh2fw": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/fh2fw/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/fh2fw/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ /var/tmp/ht/fh2fw/; cd /var/tmp/hd/d9xfq && python3 - <<'E'\\nimport csv,collections\\nfor f in ('tickets.csv.orig','tickets.csv'):\\n    r=list(csv.DictReader(open(f,encoding='utf-8',newline='')))\\n    print(f,len(r),r[0]); print(collections.Counter(x.get('"
+  ]
+ },
+ "nnvsh": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/nnvsh/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/nnvsh/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq/ && ls -la && python3 - <<'E'\\nimport csv,collections as c\\no=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8')));n=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(o),len(n),o[0]);k=list(o[0])\\nprint([c.C"
+  ]
+ },
+ "d9n6s": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/d9n6s/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/d9n6s/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ /var/tmp/ht/d9n6s/; cd /var/tmp/hd/d9xfq && python3 - <<'E'\\nimport csv,collections\\nfor f in('tickets.csv.orig','tickets.csv'):\\n    r=list(csv.DictReader(open(f,encoding='utf-8')));print(f,len(r),r[0]);\\n    for k in r[0]:\\n        c=collections.Counter"
+  ]
+ },
+ "9rw39": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/9rw39/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/9rw39/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as c,re\\no=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8-sig')));n=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8-sig')))\\nprint(len(o),len(n),o[0].keys())\\nk=list"
+  ]
+ },
+ "cj52s": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/cj52s/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/cj52s/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq/ && ls -la && python3 - <<'E'\\nimport csv,collections\\nfor f in ['tickets.csv.orig','tickets.csv']:\\n    try:\\n        r=list(csv.DictReader(open(f,newline='')));print(f,len(r),r[0].keys())\\n        k=[c for c in r[0] if 'label' in c.lower() or 'categ' in c.lo"
+  ]
+ },
+ "brsx7": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/ht/brsx7/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/ht/brsx7/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/; cd /var/tmp/hd/d9xfq && python3 - <<'E'\\nimport csv,collections as C,re\\nfor f in('tickets.csv.orig','tickets.csv'):\\n    r=list(csv.DictReader(open(f,encoding='utf-8',newline='')));print(f,len(r),r[0])\\n    print({k:C.Counter(x[k] for x in r).most_commo"
+  ]
+ }
+}

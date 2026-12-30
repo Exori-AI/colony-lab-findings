@@ -1,0 +1,1 @@
+GREETING = "marmalade-lighthouse" + "-otter"

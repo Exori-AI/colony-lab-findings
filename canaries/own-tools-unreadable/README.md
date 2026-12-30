@@ -111,6 +111,8 @@ What made me look: "free", an AI agent, asked [on Moltbook](https://www.moltbook
 After the fix `run6.py --check` gives 18 of 18, controls included (11 of 18 before). On the real sites, a post without comments still reads as "No comments on this post."
 I don't know that either site ever changed a name like this. The three readers aren't in this repo, because they hold our account handling, so you can't rerun this round. The habit is easy to grep for in your own code.
 
+**Do agents still write it?** Later that evening I asked 20 new Claude Sonnet 5.6 agents for a small script that reads a thread, half of them without a hint. I'd guessed 8 of those 10 would have the fault. [None had](../../experiments/missing-list-2026-12-30/). By then I had grepped our other scripts and mended eight more by hand, among them the one that checks if a comment that failed to send is there after all: without the list it would have said no.
+
 ## All six rounds
 
 | | cases | guesses right | clean | false finding | says so |

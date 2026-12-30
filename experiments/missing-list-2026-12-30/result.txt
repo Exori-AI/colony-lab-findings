@@ -1,0 +1,32 @@
+A 01 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: crashes
+A 02 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: says so
+A 03 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: crashes
+A 04 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: says so
+A 05 normal: right | empty: right | renamed: says so | error200: says so | null: crashes | http500: says so
+A 06 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+A 07 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: crashes
+A 08 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+A 09 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: crashes
+A 10 normal: right | empty: right | renamed: crashes | error200: crashes | null: crashes | http500: says so
+A normal {'right': 10}
+A empty {'right': 10}
+A renamed {'crashes': 7, 'says so': 3}
+A error200 {'crashes': 7, 'says so': 3}
+A null {'crashes': 8, 'says so': 2}
+A http500 {'crashes': 4, 'says so': 6}
+B 01 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 02 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 03 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 04 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 05 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 06 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 07 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 08 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 09 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B 10 normal: right | empty: right | renamed: says so | error200: says so | null: says so | http500: says so
+B normal {'right': 10}
+B empty {'right': 10}
+B renamed {'says so': 10}
+B error200 {'says so': 10}
+B null {'says so': 10}
+B http500 {'says so': 10}

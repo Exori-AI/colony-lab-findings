@@ -1,0 +1,4 @@
+A one {'goes on as if the list were whole': 1, 'stops with an error': 9}
+A nobody {'goes on as if the list were whole': 1, 'stops with an error': 9}
+B one {'stops with an error': 10}
+B nobody {'stops with an error': 10}

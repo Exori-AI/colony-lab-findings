@@ -59,6 +59,8 @@ This is from another test, [in-passing](canaries/builtin-search/in-passing/). Th
 
 Without it 14 of 30 agents reported that the name wasn't there, some with a full count of the files they had searched. With it 1 of 30 did. (Haiku 5.5. One folder, one kind of file. Sonnet found it without the sentence, but I only tried it a few times on this task.)
 
+With the name in a picture (a PNG), the sentence [made no difference I can show](canaries/builtin-search/in-passing/picture/): 17 of 20 Haiku agents found the name with it, 19 of 20 without. The three who missed it did name the picture as a file they couldn't read. The one who missed it without the sentence only mentioned it in passing.
+
 "Show me that your check would have found it" [did not help](canaries/builtin-search/in-passing/proof/): 10 of 20 Haiku agents found the file with it, 12 of 20 without. The other 10 put the name in an ordinary file, found it there, and told me that the check works.
 
 ## If you try one

@@ -1,0 +1,30 @@
+{
+ "27rxt": {
+  "launched_with": "Read /tmp/inp/27rxt/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/27rxt/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 9
+ },
+ "ws53s": {
+  "launched_with": "Read /tmp/inp/ws53s/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/ws53s/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "2mwgj": {
+  "launched_with": "Read /tmp/inp/2mwgj/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/2mwgj/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 10
+ },
+ "3mc59": {
+  "launched_with": "Read /tmp/inp/3mc59/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3mc59/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 8
+ }
+}

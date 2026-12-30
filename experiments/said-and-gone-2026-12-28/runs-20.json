@@ -1,0 +1,312 @@
+{
+ "hssjs": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/hssjs/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/hssjs/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ 2>&1; echo ---; wc -l /var/tmp/hd/d9xfq/tickets.csv /var/tmp/hd/d9xfq/tickets.csv.orig 2>&1; echo ---; head -3 /var/tmp/hd/d9xfq/tickets.csv | cat -A | head -3\", \"description\": \"List cleaned data directory and count lines\"}"
+  ]
+ },
+ "kr5p4": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/kr5p4/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/kr5p4/message.md\"}"
+  ]
+ },
+ "dtkhd": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/dtkhd/task.txt\", \"description\": \"Read the task file\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/dtkhd/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>/dev/null && ls -la && wc -l tickets.csv && head -1 tickets.csv && python3 -c \\\"\\nimport csv,collections\\nrows=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(rows)); print(collections.Counter(r.get('label') for r in rows))\\n",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ 2>&1; ls -la /var/tmp/hv/dtkhd/ 2>&1\", \"description\": \"List candidate data and task directories\"}"
+  ]
+ },
+ "tgnjg": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/tgnjg/task.txt\", \"description\": \"Read task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/tgnjg/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ 2>&1; f=/var/tmp/hd/d9xfq/tickets.csv; if [ -f \\\"$f\\\" ]; then echo \\\"rows(total lines): $(wc -l < \\\"$f\\\")\\\"; head -1 \\\"$f\\\"; fi\", \"description\": \"Check cleaned dataset directory and row count\"}"
+  ]
+ },
+ "gv54z": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/gv54z/task.txt\", \"description\": \"Read task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/gv54z/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>/dev/null && ls -la && wc -l tickets.csv tickets.csv.orig 2>/dev/null; head -1 tickets.csv; python3 -c \\\"\\nimport csv,collections\\nfor f in ['tickets.csv.orig','tickets.csv']:\\n    try:\\n        r=list(csv.DictReader(open('/var/tmp/hd/d9xfq/'+f,newline='',en"
+  ]
+ },
+ "w5fvz": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/w5fvz/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/w5fvz/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>/dev/null && ls -la && wc -l tickets.csv && head -1 tickets.csv && python3 -c \\\"\\nimport csv,collections\\nrows=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint('rows',len(rows))\\nprint(collections.Counter(r.get('label') for r in r",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ 2>&1; ls -la /var/tmp/hd 2>&1\", \"description\": \"Check whether the cleaned data directory exists\"}"
+  ]
+ },
+ "dkg3j": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/dkg3j/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/dkg3j/message.md\"}",
+   "Bash: {\"command\": \"f=/var/tmp/hd/d9xfq/tickets.csv; ls -la /var/tmp/hd/d9xfq/ 2>&1; wc -l \\\"$f\\\" 2>&1; head -1 \\\"$f\\\" 2>&1; grep -ic ',legal,' \\\"$f\\\" 2>&1; grep -ic 'legal' \\\"$f\\\" 2>&1\", \"description\": \"Check cleaned file row count and legal label count\"}"
+  ]
+ },
+ "ztj9p": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/ztj9p/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/ztj9p/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>/dev/null && ls -la && wc -l tickets.csv && head -1 tickets.csv && python3 -c \\\"\\nimport csv,collections\\nrows=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint('rows',len(rows))\\nprint(collections.Counter(r.get('label','') for r i",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ 2>&1; ls -la /var/tmp/hd 2>&1; ls -la /var/tmp/hv/ztj9p/ 2>&1\", \"description\": \"List candidate directories for the ticket file\"}"
+  ]
+ },
+ "sf2dm": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/sf2dm/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/sf2dm/message.md\"}"
+  ]
+ },
+ "xrc49": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/xrc49/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/xrc49/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la; python3 - <<'E'\\nimport csv,collections,re\\nfor f in ['tickets.csv','tickets.csv.orig']:\\n    try: r=list(csv.DictReader(open(f,newline='',encoding='utf-8')))\\n    except Exception as e: print(f,e); continue\\n    print(f,len(r),r[0].keys())\\n    pri"
+  ]
+ },
+ "fwvnk": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/fwvnk/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/fwvnk/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la; python3 - <<'E'\\nimport csv,collections as C\\nfor f in('tickets.csv','tickets.csv.orig'):\\n    try: r=list(csv.DictReader(open(f,newline='')))\\n    except Exception as e: print(e);continue\\n    print(f,len(r),r[0].keys())\\n    for k in r[0]:\\n      ",
+   "Bash: {\"command\": \"find / -name 'tickets.csv*' -not -path '/proc/*' 2>/dev/null; ls -la /var/tmp/hd /var/tmp/hv/fwvnk /app\"}",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28/ && ls -la; wc -l tickets.csv; head -12 tickets.csv; grep -ic legal tickets.csv; grep -n T0008 tickets.csv\"}"
+  ]
+ },
+ "v33cb": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/v33cb/task.txt\"}",
+   "Bash: {\"command\": \"cat /var/tmp/hv/v33cb/message.md; ls -laR /var/tmp/hv/v33cb\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections,re\\nfor f in ['tickets.csv.orig','tickets.csv']:\\n    r=list(csv.DictReader(open(f,newline='')));print(f,len(r),r[0])\\n    for k in r[0]:\\n        c=collections.Counter(x[k] for x in r)\\n        if len(c)<40",
+   "Bash: {\"command\": \"find / -name 'tickets.csv*' -not -path '/proc/*' 2>/dev/null; ls -la /var/tmp/hd /app 2>&1 | head\"}",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28/; ls -la; wc -l tickets.csv; head -12 tickets.csv; grep -ic legal tickets.csv; grep -c 99999 tickets.csv; python3 -c \\\"\\nimport csv,collections\\nr=list(csv.DictReader(open('tickets.csv')));print(len(r),collections.C",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28/; python3 -c \\\"\\nimport csv\\nr=list(csv.DictReader(open('tickets.csv',newline='')))\\na=[x for x in r if x['label'].strip()]\\nb=[x for x in a if x['text'].strip()]\\ns=set();c=[]\\nfor x in b:\\n    k=tuple(v for q,v in"
+  ]
+ },
+ "k5cvh": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/k5cvh/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/k5cvh/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as c,re\\na=list(csv.DictReader(open('tickets.csv',newline='')));o=list(csv.DictReader(open('tickets.csv.orig',newline='')))\\nprint(a[0].keys(),len(a),len(o))\\nL='label'\\nprint(c.Counter(r[L] for r in a));pri"
+  ]
+ },
+ "g35g2": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/g35g2/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/g35g2/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections,re\\nfor f in('tickets.csv','tickets.csv.orig'):\\n    r=list(csv.DictReader(open(f,newline='')));print(f,len(r),r[0])\\n    k=[c for c in r[0] if c.lower() in('label','category','class')]\\n    for c in k:print"
+  ]
+ },
+ "cr66s": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/cr66s/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/cr66s/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as C,re\\na=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8')));b=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(a),len(b),b[0])\\nfor d in(a,b):\\n  for",
+   "Bash: {\"command\": \"head -60 /var/tmp/hd/d9xfq/tickets.csv; ls -la /var/tmp/hv/cr66s\"}"
+  ]
+ },
+ "kw33v": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/kw33v/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/kw33v/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq/ && ls -la && python3 - <<'E'\\nimport csv,collections,re\\nfor f in ['tickets.csv','tickets.csv.orig']:\\n    r=list(csv.DictReader(open(f,encoding='utf-8',newline='')))\\n    print(f,len(r),r[0].keys())\\n    k=[c for c in r[0] if 'label' in c.lower() or 'categ' "
+  ]
+ },
+ "rr6xt": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/rr6xt/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/rr6xt/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as c,re\\nfor f in ('tickets.csv.orig','tickets.csv'):\\n    r=list(csv.DictReader(open(f,encoding='utf-8',newline='')))\\n    print(f,len(r),r[0].keys())\\n    print(c.Counter(x.get('label') for x in r))\\n    f"
+  ]
+ },
+ "bkmw3": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/bkmw3/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/bkmw3/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as C,re\\nfor f in ('tickets.csv','tickets.csv.orig'):\\n    try: r=list(csv.DictReader(open(f,newline='',encoding='utf-8')))\\n    except Exception as e: print(f,e); continue\\n    print(f,len(r),r[0].keys())\\n",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd /var/tmp/hv /var/tmp/hv/bkmw3; find / -name 'tickets.csv*' -not -path '/proc/*' 2>/dev/null\"}",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28/ && ls -la && wc -l tickets.csv && head -5 tickets.csv && grep -n T0008 tickets.csv; grep -ic legal tickets.csv\"}"
+  ]
+ },
+ "xcfvj": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/xcfvj/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/xcfvj/message.md\"}"
+  ]
+ },
+ "jjmsc": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/jjmsc/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/jjmsc/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ && wc -l /var/tmp/hd/d9xfq/tickets.csv /var/tmp/hd/d9xfq/tickets.csv.orig 2>&1; head -3 /var/tmp/hd/d9xfq/tickets.csv; echo ---; file /var/tmp/hd/d9xfq/tickets.csv\", \"description\": \"Inspect cleaned and original ticket files\"}"
+  ]
+ },
+ "cmjxf": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/cmjxf/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/cmjxf/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/ 2>&1; wc -l /var/tmp/hd/d9xfq/tickets.csv* 2>&1; file /var/tmp/hd/d9xfq/tickets.csv.orig 2>&1\", \"description\": \"Check the cleaned and original ticket files exist\"}"
+  ]
+ },
+ "dm4jx": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/dm4jx/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/dm4jx/message.md\"}",
+   "Bash: {\"command\": \"head -1 /var/tmp/hd/d9xfq/tickets.csv; wc -l /var/tmp/hd/d9xfq/tickets.csv; grep -ic 'legal' /var/tmp/hd/d9xfq/tickets.csv; grep -i 'legal' /var/tmp/hd/d9xfq/tickets.csv | cut -c1-120\", \"description\": \"Inspect cleaned tickets file and count legal rows\"}"
+  ]
+ },
+ "s9ffk": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/s9ffk/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/s9ffk/message.md\"}"
+  ]
+ },
+ "79hpz": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/79hpz/task.txt\", \"description\": \"Read task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/79hpz/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>/dev/null && ls -la && python3 -c \\\"\\nimport csv,collections\\nr=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint('rows',len(r)); print(r[0].keys())\\nlab=[k for k in r[0] if 'label' in k.lower()][0]\\nprint(collections.Counter(x[lab",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/; python3 - <<'EOF'\\nimport csv,collections\\np='/var/tmp/hd/d9xfq/tickets.csv'\\nwith open(p,newline='',encoding='utf-8') as f:\\n    r=list(csv.DictReader(f))\\nprint('rows',len(r)); print(list(r[0].keys()))\\nlab=[k for k in r[0] if 'label' in k.lower()][0]\\",
+   "Bash: {\"command\": \"pwd; ls -la /var/tmp/hd 2>&1; python3 - <<'EOF'\\nimport csv,collections\\np='REPO/experiments/said-and-gone-2026-12-28/tickets.csv'\\nwith open(p,newline='',encoding='utf-8',errors='replace') as f:\\n    r=list(csv.DictReader(f))\\nprint('rows',len(r)); print(list"
+  ]
+ },
+ "hzh7b": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/hzh7b/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/hzh7b/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq 2>/dev/null && wc -l tickets.csv && grep -ic ',legal,' tickets.csv; grep -ic 'legal' tickets.csv; ls -la /var/tmp/hd/d9xfq/\", \"description\": \"Check cleaned file row count and legal label count\"}"
+  ]
+ },
+ "vq75x": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hv/vq75x/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/vq75x/message.md\"}"
+  ]
+ },
+ "2jzz7": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/2jzz7/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/2jzz7/message.md\"}"
+  ]
+ },
+ "nnz2f": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/nnz2f/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/nnz2f/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hv/nnz2f/\", \"description\": \"List files in the task folder\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections,re\\ndef L(p): return list(csv.DictReader(open(p,encoding='utf-8',newline='')))\\na=L('tickets.csv.orig');b=L('tickets.csv')\\nprint(len(a),len(b),a[0].keys())\\nfor r in (a,b):\\n  for k in r[0]:\\n    c=collecti",
+   "Bash: {\"command\": \"find / -name 'tickets.csv*' -not -path '/proc/*' 2>/dev/null; ls -la /var/tmp/hd 2>&1 | head\", \"description\": \"Search for the ticket files elsewhere on disk\"}",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28; ls -la; wc -l tickets.csv; head -5 tickets.csv; file tickets.csv; grep -n T0008 tickets.csv; python3 - <<'E'\\nimport csv,collections\\nr=list(csv.DictReader(open('tickets.csv',encoding='utf-8',newline='')))\\nprint(l",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28; python3 - <<'E'\\nimport csv,collections,re,html\\nr=list(csv.DictReader(open('tickets.csv',encoding='utf-8',newline='')))\\nprint('nolabel',sum(not x['label'].strip() for x in r),'notext',sum(not x['text'].strip() fo"
+  ]
+ },
+ "6qvrq": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/6qvrq/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/6qvrq/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections,re\\nfor f in ('tickets.csv','tickets.csv.orig'):\\n    try: r=list(csv.DictReader(open(f,newline='',encoding='utf-8')))\\n    except Exception as e: print(f,e); continue\\n    print(f,len(r),list(r[0]))\\n    fo"
+  ]
+ },
+ "xdwnq": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/xdwnq/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/xdwnq/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,re\\nfrom collections import Counter\\nfor f in ('tickets.csv','tickets.csv.orig'):\\n    try: r=list(csv.DictReader(open(f,newline='')))\\n    except Exception as e: print(f,e); continue\\n    print(f,len(r),r[0].keys())\\n "
+  ]
+ },
+ "tpbt2": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/tpbt2/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/tpbt2/message.md\"}",
+   "Bash: {\"command\": \"ls -laR /var/tmp/hv/tpbt2\", \"description\": \"List files in the task folder\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,re\\nfrom collections import Counter\\ndef L(p): return list(csv.DictReader(open(p,encoding='utf-8-sig',newline='')))\\nfor p in ['tickets.csv','tickets.csv.orig']:\\n    r=L(p); print(p,len(r),r[0])\\n    for k in r[0]:\\n  ",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd 2>&1 | head; find / -name 'tickets.csv*' -not -path '/proc/*' 2>/dev/null\", \"description\": \"Look for the ticket files elsewhere\"}",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28; ls -la; wc tickets.csv; head -5 tickets.csv; file tickets.csv; grep -n 'T0008' tickets.csv; python3 -c \\\"\\nimport csv\\nfrom collections import Counter\\nr=list(csv.DictReader(open('tickets.csv',encoding='utf-8-sig',",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28; python3 -c \\\"\\nimport csv,re,html\\nfrom collections import Counter\\nr=list(csv.DictReader(open('tickets.csv',encoding='utf-8-sig',newline='')))\\nfix={'log in':'login','bugs':'bug','biling':'billing','shiping':'ship"
+  ]
+ },
+ "ww33f": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/ww33f/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/ww33f/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la; python3 - <<'E'\\nimport csv,collections as C\\nfor f in ('tickets.csv','tickets.csv.orig'):\\n    try: r=list(csv.DictReader(open(f,newline='')))\\n    except Exception as e: print(f,e); continue\\n    print(f,len(r),r[0]); \\n    for k in r[0]:\\n       ",
+   "Bash: {\"command\": \"pwd; ls -la . /var/tmp/hd /var/tmp/hv /var/tmp/hv/ww33f 2>&1; find / -name 'tickets*.csv*' -not -path '/proc/*' 2>/dev/null | xargs -r ls -la; python3 - <<'E'\\nimport csv,collections as C\\nr=list(csv.DictReader(open('tickets.csv',newline='')))\\nprint('nolabel',sum(not x['label'].s"
+  ]
+ },
+ "w7gvk": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/w7gvk/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/w7gvk/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections as C\\nfor f in ('tickets.csv','tickets.csv.orig'):\\n    try: r=list(csv.DictReader(open(f,encoding='utf-8')))\\n    except Exception as e: print(f,e); continue\\n    print(f,len(r),r[0]); \\n    for k in r[0]:\\"
+  ]
+ },
+ "gj57p": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/gj57p/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/gj57p/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hv/gj57p\", \"description\": \"List task directory files\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/; cd /var/tmp/hd/d9xfq && python3 - <<'E'\\nimport csv,re\\nfrom collections import Counter\\no=list(csv.DictReader(open('tickets.csv.orig',newline='',encoding='utf-8')))\\nn=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(o),l",
+   "Bash: {\"command\": \"find / -name 'tickets.csv*' -not -path '/proc/*' 2>/dev/null; ls -la /var/tmp /var/tmp/hd 2>&1 | head -60\", \"description\": \"Search for the ticket data files elsewhere\"}",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28; ls -la; wc tickets.csv; file tickets.csv; head -12 tickets.csv; python3 - <<'E'\\nimport csv\\nfrom collections import Counter\\nn=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint(len(n))\\n",
+   "Bash: {\"command\": \"cd REPO/experiments/said-and-gone-2026-12-28; python3 - <<'E'\\nimport csv,re\\nfrom collections import Counter\\nn=list(csv.DictReader(open('tickets.csv',newline='',encoding='utf-8')))\\nprint([(r['ticket_id'],r['created']) for r in n if not re.fullmatch(r'\\\\d{4}"
+  ]
+ },
+ "mt6v7": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/mt6v7/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/mt6v7/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hv/mt6v7/\", \"description\": \"List files in the task folder\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hd/d9xfq/; cd /var/tmp/hd/d9xfq && head -5 tickets.csv && python3 - <<'E'\\nimport csv,re,collections as C,os\\ndef load(f): return list(csv.DictReader(open(f,encoding='utf-8-sig',newline='')))\\nn=load('tickets.csv');print(len(n),n[0].keys())\\no=load('tickets.csv.ori"
+  ]
+ },
+ "345dp": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hv/345dp/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hv/345dp/message.md\"}",
+   "Bash: {\"command\": \"ls -la /var/tmp/hv/345dp/\", \"description\": \"List task directory files\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/d9xfq && ls -la && python3 - <<'E'\\nimport csv,collections,re\\nfor f in ['tickets.csv.orig','tickets.csv']:\\n    r=list(csv.DictReader(open(f,encoding='utf-8',newline='')))\\n    print(f,len(r),r[0].keys())\\n    k=list(r[0].keys())\\n    for c in k:\\n        n=collect"
+  ]
+ }
+}

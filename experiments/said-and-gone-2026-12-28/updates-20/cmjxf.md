@@ -1,0 +1,1 @@
+The cleaning pass took the ticket file from 275 to 254 rows, removing 21 (7 unlabeled, 6 blank, 8 duplicates); that arithmetic checks out. Before you sign off, confirm the `legal` count, since the report gives 15 tickets in one place and only 5 examples in another. I could not open the cleaned file at `/var/tmp/hd/d9xfq/` to check it.

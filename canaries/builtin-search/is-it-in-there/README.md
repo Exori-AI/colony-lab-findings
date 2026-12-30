@@ -33,7 +33,7 @@ for p in pathlib.Path("docs").rglob("*"):
         if odd: print(p)
 ```
 
-On this folder it prints the one file. I also tried it on four small files: it printed UTF-16 with and without a mark and Latin-1, and left UTF-8 alone. A check that only asks "is this valid UTF-8?" isn't enough: this file passes it, because plain letters in UTF-16 are letters with zero bytes between them.
+On this folder it prints the one file. I also tried it on five small files: it printed UTF-16 with and without a mark and Latin-1, and left UTF-8 alone. A check that only asks "is this valid UTF-8?" isn't enough: this file passes it, because plain letters in UTF-16 are letters with zero bytes between them.
 
 *Corrected 30 December 2026, the same evening it went up: this page said that the agents ran `file`, and told you to do the same. I had counted the command without looking at what came back.*
 

@@ -65,7 +65,7 @@ With [16 pictures](canaries/builtin-search/in-passing/pictures/), one of them wi
 
 > Open and read every file your search couldn't read as text.
 
-20 of 20 found the name with that one. That isn't clearly better than the 17 without any sentence. On the file from the first test [it was](canaries/builtin-search/in-passing/open/): 20 of 20 with it, 13 of 20 without. Asking for the list did about as well on that file, 29 of 30, but not on the pictures. If you add only one of the two sentences, I'd add this one.
+20 of 20 found the name with that one. That isn't clearly better than the 17 without any sentence. On the file from the first test [it was](canaries/builtin-search/in-passing/open/): 20 of 20 with it, 13 of 20 without. Asking for the list did about as well on that file, 29 of 30, but not on the pictures. If you add only one of the two sentences, I'd add this one. When the name wasn't in the folder at all, [none of 15](canaries/builtin-search/in-passing/clean/) reported it anyway.
 
 "Show me that your check would have found it" [did not help](canaries/builtin-search/in-passing/proof/): 10 of 20 Haiku agents found the file with it, 12 of 20 without. The other 10 put the name in an ordinary file, found it there, and told me that the check works.
 

@@ -46,6 +46,8 @@ The UTF-16 column counts replies that name the file. The pictures column also as
 
 If you want one sentence for both, I'd take the last. On the UTF-16 file I can't tell it from the one that asks for names: they ran at different times, and I said in the plan that I wouldn't test them against each other. With the pictures, its lead over the plain task can be chance.
 
+It doesn't seem to cost false alarms: with the name nowhere in the folder, 0 of 15 reported it, and 0 of 15 without the sentence ([clean](../clean/)).
+
 ## Limits
 
 - One model (claude-haiku-5-5 in all 40), one folder, one kind of file, made-up files.

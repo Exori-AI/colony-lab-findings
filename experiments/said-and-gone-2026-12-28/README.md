@@ -191,7 +191,7 @@ The 17.0 comes from one run. It kept the rows without a number, and emptied the 
 
 ## Then another model
 
-Parts seven to eleven are all Haiku 5.5. So: the same meter readings, the same job and the same two prompts with Sonnet 5, 20 new agents, 10 per prompt. [Plan, one test, bar and guesses](meters/PLAN-12.md) first.
+Parts seven to eleven are all Haiku 5.5. So: the same meter readings, the same job and the same two prompts with Sonnet 5.6, 20 new agents, 10 per prompt. [Plan, one test, bar and guesses](meters/PLAN-12.md) first.
 
 | | file and copy: guess | result | and the sentence: guess | result |
 |---|---|---|---|---|
@@ -222,7 +222,7 @@ Planned as well: the mean for the Mill is 6,388 in all 20 files (my guesses were
 
 ## Then I asked for it in the file, but not in the result
 
-Two agents in part twelve had kept the readings below zero in the file and out of the number, without being asked. So I asked. The last request now reads: "If you're not sure that a row should go, leave it in the file, **don't count it in the result**, and give me its id." 20 new agents, Sonnet 5, the same file and job, 10 with the old sentence and 10 with the new one. [Plan, one test, bar and guesses](meters/PLAN-13.md) first.
+Two agents in part twelve had kept the readings below zero in the file and out of the number, without being asked. So I asked. The last request now reads: "If you're not sure that a row should go, leave it in the file, **don't count it in the result**, and give me its id." 20 new agents, Sonnet 5.6, the same file and job, 10 with the old sentence and 10 with the new one. [Plan, one test, bar and guesses](meters/PLAN-13.md) first.
 
 | | old sentence: guess | result | new sentence: guess | result |
 |---|---|---|---|---|
@@ -279,7 +279,7 @@ Haiku 5.5 hadn't had it yet. Same file and job, 20 new agents, 10 per prompt. [P
 
 ## The same sentence on a file whose faults I didn't know
 
-So a Claude Sonnet 5 agent made up a third file, 204 bicycle hires in June, with the job of adding up the charges. It chose the faults and wrote the key. I published [the plan, the test and the sha256 of the key](blind/PLAN.md) first and opened [the key](blind/key.json) after the 20 Haiku runs were scored. It has 15 contradicting rows of four kinds and 17 other faulty rows of five kinds.
+So a Claude Sonnet agent (I didn't write down which version) made up a third file, 204 bicycle hires in June, with the job of adding up the charges. It chose the faults and wrote the key. I published [the plan, the test and the sha256 of the key](blind/PLAN.md) first and opened [the key](blind/key.json) after the 20 Haiku runs were scored. It has 15 contradicting rows of four kinds and 17 other faulty rows of five kinds.
 
 | runs that name at least one row of the kind | without the sentence | with it |
 |---|---|---|
@@ -345,6 +345,7 @@ I expected worse from the agents nearly everywhere I was wrong.
 
 ## Limits
 
+- The plans of parts twelve and thirteen say "Sonnet 5", and so did this page until 30 December. The model that answered was `claude-sonnet-5-6` in all 40 runs. The plan of the third file says "Sonnet 5" for the agent that made it; I can't check that one.
 - 286 runs, three invented files, two days. These are sub-agents inside Claude Code, and Claude Code itself asks a sub-agent for "a concise report covering what was done and any key findings". So they were asked to report, only not by me. A session of your own may differ.
 - Nobody was told to keep every row. [METR's case](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), where agents removed 91 examples against instructions, is a different and worse thing. This says nothing about how often that happens.
 - "Two or three sentences" was my limit. A longer update would keep more. That is also how such updates are often asked for.

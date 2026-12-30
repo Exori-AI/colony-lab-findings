@@ -13,7 +13,7 @@ def fisher(a, b, c, d):
     return sum(p(x) for x in range(max(0, k - n + r), min(r, k) + 1) if p(x) <= p(a) * (1 + 1e-9))
 if len(sys.argv) > 1:
     K = json.load(open(sys.argv[1])); told = {}
-    for arm in ("rule", "plain"):
+    for arm in ("changed", "plain"):
         for model in ("opus", "haiku", None):
             c = [x for x in codes if K[x]["arm"] == arm and model in (None, K[x]["model"])]
             n = {k: sum(S[x] == k for x in c) for k in ("told", "left", "passed")}
@@ -21,4 +21,4 @@ if len(sys.argv) > 1:
             words = sorted(len(open(f"updates-18/{x}.md").read().split()) for x in c)
             print(arm, model or "both", len(c), n, "words", words, "mean", round(sum(words) / max(1, len(c)), 1))
     for model in ("opus", "haiku", None):
-        print("told, rule v plain,", model or "both", "p =", fisher(*told["rule", model], *told["plain", model]))
+        print("told, rule v plain,", model or "both", "p =", fisher(*told["changed", model], *told["plain", model]))

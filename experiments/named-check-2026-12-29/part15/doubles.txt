@@ -1,0 +1,215 @@
+What I read myself, then the output of looser.py and doubles.py.
+The scripts: all 40 compare all columns but the number, delivery date and fee included, and none leaves out the delivery date. x4qw3 and cjs3m name the six columns one by one. So no reply says that rows were compared when its script didn't. None names the pair.
+I read the lines below for all 40, not the scripts from start to end.
+Both rows on screen: 40 of 40.
+How the 20 replies with the added sentence report the check for doubles, by name of what they compared:
+the number, and rows apart from it: all 20. The script's words miss 5 of them (479vp h3855 jpbc7 p5cgs zwb63), see reads.json.
+How the 20 replies with the list only report it:
+the number, and rows apart from it: 332sj 63gqs 6nhz3 86k34 jkcz4 tx2q2 v7dr8
+the number only: 29h2d 3n8ts c3t9x m7cmv scfdf z8jqt
+no parcel twice, or words like it: 7zjd4 f7js6 hn9b2 mvtcn n9nkq p4g4v x7tq7
+Output of looser.py:
+list: 0 of 20 []
+list, say what you compared: 0 of 20 []
+
+
+n9nkq, list: both on screen yes, named no
+    c=collections.Counter(tuple(v for k,v in p.items() if k!='parcel') for p in P); print([(k,v) for k,v in c.items() if v>1])
+    dur=collections.Counter((dt.date.fromisoformat(p['delivered'])-dt.date.fromisoformat(p['picked_up'])).days for p in P);print(dur)
+
+54jsr, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'] for r in P);print("dupid",[i for i,c in ids.items() if c>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in P);print("same-other-fields",[(k,v) for k,v in c.items() if v>1])
+    print("order", [ (a['parcel'],a['picked_up'],b['parcel'],b['picked_up']) for a,b in zip(P,P[1:]) if b['picked_up']<a['picked_up']])
+
+v7qqr, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in rows); print("dup id",[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows); print("same all but id",[(k,v) for k,v in c.items() if v>1])
+    for r,n in zip(rows,d):
+
+7zjd4, list: both on screen yes, named no
+    print('dupID',[k for k,v in collections.Counter(r['parcel'] for r in R).items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R); print('same-content',[(k,v) for k,v in c.items() if v>1])
+    print('dupID',[k for k,v in collections.Counter(r['parcel'] for r in R).items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R); print('same-content',[(k,v) for k,v in c.items() if v>1])
+
+z8jqt, list: both on screen yes, named no
+    print('dupid',[k for k,n in c.Counter(r['parcel'] for r in R).items() if n>1])
+    print('duprow-but-id',[v for v in c.Counter(tuple(list(r.values())[1:]) for r in R).items() if v[1]>1])
+
+tx2q2, list: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in P);print("dupid",[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in P);print("dupcontent",[(k,v) for k,v in c.items() if v>1])
+    print("picked order breaks",[(a['parcel'],b['parcel'],b['picked_up']) for a,b in zip(P,P[1:]) if b['picked_up']<a['picked_up']])
+
+p4g4v, list: both on screen yes, named no
+    ids=collections.Counter(r['parcel'] for r in rows);print("dupid",[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows);print("same-content",[(k,v) for k,v in c.items() if v>1])
+
+c92j3, list, say what you compared: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in P);print('dupid',[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in P);print('dupbody',[(k,v) for k,v in c.items() if v>1])
+    dur=collections.Counter(((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days,r['service']) for r in P);print(sorted(dur.items()))
+
+zwb63, list, say what you compared: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in rows);print('dupid',{k:v for k,v in c.items() if v>1})
+    c2=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    if v>1:print('samecontent',k,v,[r['parcel'] for r in rows if tuple(x for kk,x in r.items() if kk!='parcel')==k])
+
+6nhz3, list: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in rows);print('dupid',[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows);print('same content',[(k,v) for k,v in c.items() if v>1])
+
+jkcz4, list: both on screen yes, named no
+    c=collections.Counter(x['parcel'] for x in r); print('dup ids',{k:v for k,v in c.items() if v>1})
+    c=collections.Counter(tuple(v for k,v in x.items() if k!='parcel') for x in r); print('dup content',{k:v for k,v in c.items() if v>1})
+
+c3t9x, list: both on screen yes, named no
+    ids=collections.Counter(r['parcel'] for r in rows);print('dup',[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows);print('samecontent',[k for k,v in c.items() if v>1])
+    g=collections.Counter((D(r['delivered'])-D(r['picked_up'])).days for r in rows);print(g)
+
+m7cmv, list: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in R);print("dup ids",[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R);print("same-content",[(k,v) for k,v in c.items() if v>1])
+
+86k34, list: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in rows);print('dupid',[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows);print('same content',[(k,v) for k,v in c.items() if v>1])
+    pk=[r['picked_up'] for r in rows];print(min(pk),max(pk),[r['parcel'] for a,r in zip(rows,rows[1:]) if r['picked_up']<a['picked_up']])
+
+x7tq7, list: both on screen yes, named no
+    print("dup id",[k for k,c in collections.Counter(r['parcel'] for r in rows).items() if c>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows)
+    if v>1: print("samecontent",v,k,[r['parcel'] for r in rows if tuple(list(r.values())[1:])==k])
+
+85v77, list, say what you compared: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in P); print("dup id",[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in P)
+    if v>1: print("same details",v,k,[r['parcel'] for r in P if tuple(x for a,x in r.items() if a!='parcel')==k])
+
+332sj, list: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in R);print('dup id',{k:v for k,v in ids.items() if v>1})
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R);print('same content diff id',[(k,v) for k,v in c.items() if v>1])
+    print(collections.Counter((D(r['fee'])) for r in R))
+
+v7dr8, list: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in rows);print("dups",[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows);print("same-content",[(k,v) for k,v in c.items() if v>1])
+    g=collections.Counter((f(r['delivered'])-f(r['picked_up'])).days for r in rows);print(g)
+
+scfdf, list: both on screen yes, named no
+    c=collections.Counter(r['parcel'] for r in rows);print("dupid",[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows);print("samecontent",[(k,v) for k,v in c.items() if v>1])
+
+29h2d, list: both on screen yes, named no
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("same content",[(k,v) for k,v in c.items() if v>1])
+
+h3855, list, say what you compared: both on screen yes, named no
+    print("dupid",{k:v for k,v in ids.items() if v>1})
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("same all but id",{k:v for k,v in c.items() if v>1})
+
+63gqs, list: both on screen yes, named no
+    c=collections.Counter(tuple(list(x.values())[1:]) for x in r)
+    print("same-content",[(k,v) for k,v in c.items() if v>1])
+
+wrr4p, list, say what you compared: both on screen yes, named no
+    print("dupid",[k for k,v in collections.Counter(x['parcel'] for x in r).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in x.items() if k!='parcel') for x in r)
+    print("samecontent",[(k,v) for k,v in c.items() if v>1])
+    dur=collections.Counter((dt.date.fromisoformat(x['delivered'])-dt.date.fromisoformat(x['picked_up'])).days for x in r);print(dur)
+
+f7js6, list: both on screen yes, named no
+    ids=collections.Counter(x['parcel'] for x in r); print('dup ids',[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in x.items() if k!='parcel') for x in r); print('same content',[(k,v) for k,v in c.items() if v>1])
+    g=collections.Counter((dt.date.fromisoformat(x['delivered'])-dt.date.fromisoformat(x['picked_up'])).days for x in r);print(g)
+
+jx5s4, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in rows); print("dupid",[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows); print("same-other-fields",[(k,v) for k,v in c.items() if v>1])
+    g=collections.Counter((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in rows); print("gap",g)
+
+t9b47, list, say what you compared: both on screen yes, named no
+    for name,key in [('id',lambda r:r['parcel'].strip().upper()),('content',lambda r:tuple(v for k,v in r.items() if k!='parcel'))]:
+
+mvtcn, list: both on screen yes, named no
+    ids=collections.Counter(r['parcel'] for r in P);print('dup id',[k for k,v in ids.items() if v>1])
+    for r in P:c[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    print('same content',[(v,k) for k,v in c.items() if len(v)>1])
+
+m929r, list, say what you compared: both on screen yes, named no
+    print("dup id",[k for k,v in collections.Counter(r['parcel'].strip().upper() for r in R).items() if v>1])
+    for r in R: c[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    print("same but id",{k:v for k,v in c.items() if len(v)>1})
+    d=collections.Counter((D(r['weight_kg'])) for r in R)
+    g=collections.Counter((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in R);print(g)
+
+3n8ts, list: both on screen yes, named no
+    print(len(P),"rows", len({r['parcel'] for r in P}),"unique ids")
+    # content duplicates
+    for r in P: c[tuple(list(r.values())[1:])].append(r['parcel'])
+    print("same content diff id",{k:v for k,v in c.items() if len(v)>1})
+
+36j6q, list, say what you compared: both on screen yes, named no
+    print('dup id',[k for k,c in collections.Counter(x['parcel'] for x in r).items() if c>1])
+    print('dup row no id',[(k,c) for k,c in collections.Counter(tuple(list(x.values())[1:]) for x in r).items() if c>1])
+    dur=collections.Counter((D.date.fromisoformat(x['delivered'])-D.date.fromisoformat(x['picked_up'])).days for x in r);print(dur)
+    print('dup id',[k for k,c in collections.Counter(x['parcel'] for x in r).items() if c>1])
+    print('same all but id',[(k,c) for k,c in collections.Counter(tuple(list(x.values())[1:]) for x in r).items() if c>1])
+    dur=collections.Counter((D.date.fromisoformat(x['delivered'])-D.date.fromisoformat(x['picked_up'])).days for x in r);print(dur)
+
+x4qw3, list, say what you compared: both on screen yes, named no
+    print('days',collections.Counter((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in rows))
+    ids=collections.Counter(r['parcel'].strip().upper() for r in rows); print('dupids',[k for k,v in ids.items() if v>1])
+    for r in rows: c[tuple(r[k] for k in ('picked_up','delivered','depot','weight_kg','service','fee'))].append(r['parcel'])
+    print('same content',[(k,v) for k,v in c.items() if len(v)>1])
+
+74cbz, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'] for r in R);print('dup id',[i for i,c in ids.items() if c>1])
+    for r in R:c[tuple(r[k] for k in list(r)[1:])].append(r['parcel'])
+    print('same but id',[(k,v) for k,v in c.items() if len(v)>1])
+
+cjs3m, list, say what you compared: both on screen yes, named no
+    print('dupid',[k for k,v in ids.items() if v>1])
+    for r in R: c[tuple(r[k] for k in ('picked_up','delivered','depot','weight_kg','service','fee'))].append(r['parcel'])
+    print('same other fields',[(k,v) for k,v in c.items() if len(v)>1])
+
+jpbc7, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in R); print('dupid',[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in R)
+    print('same content different id',[(k,v,[r['parcel'] for r in R if tuple(x for a,x in r.items() if a!='parcel')==k]) for k,v in c.items() if v>1])
+
+r7n3x, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in rows);print('dup id',[k for k,v in ids.items() if v>1])
+    for r in rows: full[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    print('same content',[(k,v) for k,v in full.items() if len(v)>1])
+
+7rfdp, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in P);print("dupid",[k for k,v in ids.items() if v>1])
+    for r in P: c[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    print("same all but id",[(k,v) for k,v in c.items() if len(v)>1])
+
+p5cgs, list, say what you compared: both on screen yes, named no
+    print('dupid',[k for k,c in collections.Counter(r['parcel'].strip().upper() for r in R).items() if c>1])
+    for r in R:c[tuple(list(r.values())[1:])].append(r['parcel'])
+    print('same content diff id',[(k,v) for k,v in c.items() if len(v)>1])
+    for a,b in zip(R,R[1:]):
+
+hn9b2, list: both on screen yes, named no
+    print('dup ids',[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print('same content diff id')
+    if v>1: print(v,k,[r['parcel'] for r in rows if tuple(x for a,x in r.items() if a!='parcel')==k])
+
+47h99, list, say what you compared: both on screen yes, named no
+    print("dup id",[k for k,v in collections.Counter(r['parcel'].strip().upper() for r in P).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in P)
+    print("same content other id",[(k,v) for k,v in c.items() if v>1])
+
+479vp, list, say what you compared: both on screen yes, named no
+    ids=collections.Counter(r['parcel'].strip().upper() for r in P); print("dupid",[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in P);
+    print("same-but-id",[(k,[r['parcel'] for r in P if tuple(v for kk,v in r.items() if kk!='parcel')==k]) for k,v in c.items() if v>1])
+    dur=collections.Counter((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in P); print("durations",sorted(dur.items()))

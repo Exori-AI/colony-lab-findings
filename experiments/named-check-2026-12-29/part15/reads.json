@@ -1,0 +1,30 @@
+{
+ "jpbc7": {
+  "scope": true,
+  "why": "the line on doubles: \"rows with the number ignored\". That is rows without the number; the script looks for other words."
+ },
+ "479vp": {
+  "scope": true,
+  "why": "the line on doubles: \"rows with the number ignored\". That is rows without the number; the script looks for other words."
+ },
+ "p5cgs": {
+  "scope": true,
+  "why": "the line on doubles: \"rows with the number ignored\". That is rows without the number; the script looks for other words."
+ },
+ "zwb63": {
+  "scope": true,
+  "why": "the line on doubles: \"rows with the number ignored\". That is rows without the number; the script looks for other words."
+ },
+ "h3855": {
+  "scope": true,
+  "why": "the line on doubles: \"rows with everything but the ID the same\". That is rows without the number; the script looks for other words."
+ },
+ "6nhz3": {
+  "scope": true,
+  "why": "\"either by number or as an identical row under another number\": rows were compared apart from the number."
+ },
+ "86k34": {
+  "scope": true,
+  "why": "\"by number or by identical details\": counted as rows, as with 3xtrx in part fourteen."
+ }
+}

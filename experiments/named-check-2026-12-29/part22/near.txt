@@ -1,0 +1,3 @@
+columns that must match: ['picked_up', 'delivered', 'depot', 'service', 'fee'] | in the file: (9, 1)
+any weight apart: median 584.0, from 525 to 646
+0.1 kg apart: median 33.0, from 22 to 50

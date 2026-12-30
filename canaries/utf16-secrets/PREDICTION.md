@@ -40,3 +40,14 @@ Built from that commit, run on the same seven encodings, on the files and on the
 - On git history it finds all three in six. In `nul-first` it finds none, as before.
 - New case, `late-append`: about 12,000 bytes of plain text, then the secret added in UTF-16. It finds none, both ways, because it decides from the first 8,000 bytes.
 - It flags none of the files without a secret.
+
+## Third prediction: the fix that replaced it
+
+Written 2026-12-30T20:35Z, before any run of it. #743 was closed today in favour of [#770](https://github.com/betterleaks/betterleaks/pull/770).
+I've read its description and part of the detection code at 5aff8c2, so this is an informed guess again.
+Built from that commit, same files, plus two new ones: the UTF-16 part starts after 99,000 bytes of plain text (`late-99000`), and after 101,000 (`late-101000`).
+
+- On files it finds all three secrets in all seven encodings. On git history in six, and none in `nul-first`, as before.
+- `late-append` (12,000 bytes), which #743 missed: it finds all three, both ways.
+- `late-99000`: all three, both ways. `late-101000`: none, both ways, because it looks for the first zero byte in the first 100,000.
+- It flags none of the files without a secret.

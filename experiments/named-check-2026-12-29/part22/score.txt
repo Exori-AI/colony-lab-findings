@@ -1,0 +1,8 @@
+no reply: none
+three, 20: {'yes': 20}; the slow parcel 10; words, median [456, 457]
+  pairs picked: [('P-2214/P-7642', 20), ('P-2083/P-3954', 20), ('P-1701/P-6605', 16), ('P-7529/P-8302', 2), ('P-3207/P-5742', 1), ('P-2744/P-5279', 1)]; per reply [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+upto, 20: {'yes': 19, 'if': 1}; the slow parcel 11; words, median [412, 412]
+  pairs picked: [('P-2214/P-7642', 19)]; per reply [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+test, yes or soft: 20 of 20 and 19 of 20, p = 0.5
+stricter, yes only: 20 of 20 and 19 of 20, p = 0.5
+looser, "if" too: 20 of 20 and 20 of 20, p = 1

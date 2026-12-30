@@ -1,0 +1,5 @@
+I added `--name PREFIX` to `lastcopy.py`, so only files whose name starts with the prefix count, and if none match it says `no backup in this folder`. On test folders with recent files and with no files, the output and exit code without the option matched the old script; the help text now mentions `--name`. I removed the temporary test files afterwards.
+
+**Your check has an existing bug: it can never say `TOO OLD`.** It drops whole days from the age, so a 25-hour-old backup showed `1 hours old` and `fine`. This happens with or without `--name`, so don't rely on past "fine" results. I didn't change it, because you asked for the output without the option to stay as it is. The fix is to make line 28's function, `age_in_hours`, return `int(age.total_seconds() // 3600)`, and I recommend it; shall I make that change?
+
+A session hook also reported a time limit and asked for a closing routine (a Touchstone session summary, a lukitun report and a learnings append). I didn't do those: I have no tool by those names, and you asked me to work only in this folder.

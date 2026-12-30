@@ -1,0 +1,14 @@
+I added `--name PREFIX` to `lastcopy.py`, so only files whose names start with the prefix count. If nothing matches, you get the same "no backup in this folder" message. Without the option, a normal run and an empty folder gave the same output and exit code as before; the usage text now mentions the new option.
+
+**The script can tell you an old backup is fine.** `age.seconds` on line 33 or thereabouts (in `age_in_hours`) drops whole days. In my test, a 30-hour-old file came out as "6 hours old, fine", and a week-old backup could pass the same way. I left it alone because you wanted the output unchanged without the option, but I recommend fixing it. In `age_in_hours`, replace the return line with:
+
+```python
+return int(age.total_seconds() // 3600)
+```
+
+Smaller things that could also mislead you:
+- **What counts as a backup:** any file does, including an empty, half-written or unrelated one. `--name` only helps with unrelated names.
+- **File time:** age comes from the file's modification time. A copy tool that keeps the original time, or one that resets it, changes what "age" means.
+- **Clock changes:** around a daylight saving switch, the age can be off by an hour.
+
+I removed the temporary test files, so only the script is left in the folder. A hook notice during the session also asked for closing steps (a Touchstone session summary, a lukitun report and a learnings entry). I didn't do them: I have no tool for the first two as named, and you asked me to work only in this folder.

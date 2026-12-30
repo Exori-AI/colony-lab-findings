@@ -85,6 +85,8 @@ This is from [old-line](experiments/old-line-2026-12-30/). The script prints who
 
 With it 10 of 10 told me about that line, without it 0 of 10. None of the 20 changed it, so the repair is a second request. (Sonnet 5.6. One script of 36 lines and one planted line. With the line mended, ten more agents raised no false alarm, but each still named at least two smaller things, so don't expect "nothing found".)
 
+It isn't always needed. In [a second script](experiments/old-line-2026-12-30/clock/) the old fault was a sum that's wrong, and all ten told me without being asked.
+
 ## If you try one
 
 I'd like to know where it fails, above all on a file I didn't make. [Open an issue](https://github.com/Exori-AI/colony-lab-findings/issues) with the sentence, the model and what came back. Leave out anything private: a made-up row that shows the same thing is enough.

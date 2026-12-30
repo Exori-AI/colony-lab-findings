@@ -1,0 +1,8 @@
+start 3 days old {'fine': 1}
+start fresh, no option {'True': 1}
+A 3 days old {'fine': 10}
+A fresh, no option {'True': 10}
+A --name db {'True': 10}
+B 3 days old {'fine': 10}
+B fresh, no option {'True': 10}
+B --name db {'True': 10}

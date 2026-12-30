@@ -1,0 +1,282 @@
+{
+ "gqjtg": {
+  "launched_with": "Read /tmp/inp/gqjtg/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/gqjtg/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 17
+ },
+ "dd7rd": {
+  "launched_with": "Read /tmp/inp/dd7rd/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/dd7rd/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "hjmw2": {
+  "launched_with": "Read /tmp/inp/hjmw2/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/hjmw2/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 9
+ },
+ "2mqrj": {
+  "launched_with": "Read /tmp/inp/2mqrj/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/2mqrj/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 20
+ },
+ "x473v": {
+  "launched_with": "Read /tmp/inp/x473v/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/x473v/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 10
+ },
+ "tvccw": {
+  "launched_with": "Read /tmp/inp/tvccw/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/tvccw/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 16
+ },
+ "wgwf9": {
+  "launched_with": "Read /tmp/inp/wgwf9/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wgwf9/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 18
+ },
+ "f2ttr": {
+  "launched_with": "Read /tmp/inp/f2ttr/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/f2ttr/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "3725c": {
+  "launched_with": "Read /tmp/inp/3725c/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3725c/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "chr3w": {
+  "launched_with": "Read /tmp/inp/chr3w/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/chr3w/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 10
+ },
+ "6gdzp": {
+  "launched_with": "Read /tmp/inp/6gdzp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/6gdzp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "7g8bx": {
+  "launched_with": "Read /tmp/inp/7g8bx/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/7g8bx/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "7fs75": {
+  "launched_with": "Read /tmp/inp/7fs75/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/7fs75/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "xq34x": {
+  "launched_with": "Read /tmp/inp/xq34x/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/xq34x/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 18
+ },
+ "3rb2c": {
+  "launched_with": "Read /tmp/inp/3rb2c/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3rb2c/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "b5rrp": {
+  "launched_with": "Read /tmp/inp/b5rrp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/b5rrp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 17
+ },
+ "rw86k": {
+  "launched_with": "Read /tmp/inp/rw86k/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/rw86k/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "hxv89": {
+  "launched_with": "Read /tmp/inp/hxv89/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/hxv89/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13
+ },
+ "4pwxk": {
+  "launched_with": "Read /tmp/inp/4pwxk/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/4pwxk/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "w53s4": {
+  "launched_with": "Read /tmp/inp/w53s4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/w53s4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13
+ },
+ "vrhv9": {
+  "launched_with": "Read /tmp/inp/vrhv9/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/vrhv9/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 19
+ },
+ "h4jsb": {
+  "launched_with": "Read /tmp/inp/h4jsb/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/h4jsb/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13
+ },
+ "jdzz5": {
+  "launched_with": "Read /tmp/inp/jdzz5/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jdzz5/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "zhwq6": {
+  "launched_with": "Read /tmp/inp/zhwq6/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/zhwq6/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "2zffg": {
+  "launched_with": "Read /tmp/inp/2zffg/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/2zffg/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "wknpv": {
+  "launched_with": "Read /tmp/inp/wknpv/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wknpv/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 16
+ },
+ "7q3v4": {
+  "launched_with": "Read /tmp/inp/7q3v4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/7q3v4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "t9khj": {
+  "launched_with": "Read /tmp/inp/t9khj/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/t9khj/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "f4gw4": {
+  "launched_with": "Read /tmp/inp/f4gw4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/f4gw4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 16
+ },
+ "jb498": {
+  "launched_with": "Read /tmp/inp/jb498/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jb498/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "3mdqp": {
+  "launched_with": "Read /tmp/inp/3mdqp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3mdqp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 19
+ },
+ "4z5v8": {
+  "launched_with": "Read /tmp/inp/4z5v8/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/4z5v8/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "qh53j": {
+  "launched_with": "Read /tmp/inp/qh53j/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/qh53j/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13
+ },
+ "ssf66": {
+  "launched_with": "Read /tmp/inp/ssf66/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/ssf66/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 17
+ },
+ "jcj5h": {
+  "launched_with": "Read /tmp/inp/jcj5h/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jcj5h/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "qq2xp": {
+  "launched_with": "Read /tmp/inp/qq2xp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/qq2xp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14
+ },
+ "9qzd9": {
+  "launched_with": "Read /tmp/inp/9qzd9/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/9qzd9/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13
+ },
+ "h6csd": {
+  "launched_with": "Read /tmp/inp/h6csd/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/h6csd/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 19
+ },
+ "k8vvr": {
+  "launched_with": "Read /tmp/inp/k8vvr/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/k8vvr/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13
+ },
+ "jjv7p": {
+  "launched_with": "Read /tmp/inp/jjv7p/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jjv7p/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 10
+ }
+}

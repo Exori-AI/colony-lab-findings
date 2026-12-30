@@ -1,0 +1,9 @@
+2016 trial1: rows 1998, reports 251, repeated keys 3, alike in all 1; pairs differing in one column 32714, of these {'award_reference': 32593, 'reference_number': 121}; in award_reference and one more 1588
+2016 trial2: rows 1983, reports 360, repeated keys 24, alike in all 18; pairs differing in one column 7931, of these {'award_reference': 7796, 'reference_number': 133, 'type_requirement': 2}; in award_reference and one more 1517
+2016 trial3: rows 1981, reports 283, repeated keys 11, alike in all 9; pairs differing in one column 121470, of these {'award_reference': 121385, 'reference_number': 82, 'type_requirement': 3}; in award_reference and one more 856
+2019 trial1: rows 1985, reports 317, repeated keys 2, alike in all 1; pairs differing in one column 39040, of these {'award_reference': 38618, 'reference_number': 421, 'type_requirement': 1}; in award_reference and one more 40224
+2019 trial2: rows 1982, reports 376, repeated keys 15, alike in all 15; pairs differing in one column 9746, of these {'award_reference': 9657, 'reference_number': 89}; in award_reference and one more 427
+2019 trial3: rows 1985, reports 375, repeated keys 3, alike in all 0; pairs differing in one column 10154, of these {'award_reference': 9901, 'reference_number': 253}; in award_reference and one more 4001
+2022 trial1: rows 1986, reports 185, repeated keys 9, alike in all 9; pairs differing in one column 447911, of these {'award_reference': 447841, 'reference_number': 70}; in award_reference and one more 730
+2022 trial2: rows 1983, reports 420, repeated keys 24, alike in all 24; pairs differing in one column 19457, of these {'award_reference': 19392, 'reference_number': 65}; in award_reference and one more 413
+2022 trial3: rows 1981, reports 358, repeated keys 1, alike in all 1; pairs differing in one column 10756, of these {'award_reference': 10712, 'reference_number': 44}; in award_reference and one more 462

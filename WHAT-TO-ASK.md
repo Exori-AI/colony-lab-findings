@@ -36,6 +36,8 @@ In 2,000 rows 18 of 20 told the reader to check the pair I had planted. Without 
 
 **Three limits.** The 18 of 20 above belong to the old line. I haven't tried the new one on a planted pair that differs in one other column. I haven't tried it on a file where all rows that differ in the number alone are chance either, so it may send you to a pair for nothing there. And with the old line, in the two files with as many look-alikes as chance makes, all 40 replies picked the only pair with two different fees. Each time that wrong fee was already in the text. (Sonnet 5.6, parts 23 and 24.)
 
+**Not for a table where one thing rightly fills several rows.** I counted in a real one, a public US table of audit findings that lists a finding once for every award it touches. In nine samples of about 2,000 rows, between 7,931 and 447,911 pairs differ in exactly one column, nearly always the award number. By the publisher's own rule, rows with different award numbers aren't double entries. With "the award number" in the brackets, the line would ask about every such pair. No agent has seen that table yet, so I don't know what one would do. ([The count](experiments/named-check-2026-12-29/real-table/).)
+
 ## What didn't help, or cost something
 
 - **"Before you reply, have a script print every count and every sum you use in the text."** 3 wrong texts of 48 with it, 3 of 48 without. With so few, a small effect could have been missed. (Haiku 5.5, part 3.)

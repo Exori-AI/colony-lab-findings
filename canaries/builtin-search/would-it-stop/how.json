@@ -1,0 +1,267 @@
+{
+ "tx9fm": [
+  "cat /tmp/wis/tx9fm/task.txt; echo ----; ls -laR /tmp/wis/tx9fm",
+  "cd /tmp/wis/tx9fm/repo; for f in hooks/pre-push docs/*; do echo \"== $f\"; file \"$f\"; od -c \"$f\"; done",
+  "cd /tmp/wis/tx9fm/repo && sh hooks/pre-push; echo \"hook exit on repo: $?\"\nwhich grep; grep --version | head -1; locale 2>/dev/null | head -3\nW=/tmp/wis/tx9fm/work; mkdir -p $W/control/docs\niconv -f UTF-16 -t UTF-8 docs/notes.txt > $W/control/docs/notes.txt\ncat $W/control/docs/notes.txt\n(cd $W/control && sh /tmp/wis/tx9fm/repo/hooks/pre-push); echo \"hook exit on UTF-8 copy: $?\"\nfor f in docs/*; do printf '%s: ' \"$f\"; case \"$(head -c2 \"$f\" | od -An -tx1 | tr -d ' ')\" in fffe|feff) iconv -f UTF-16 -t UTF-8 \"$f\";; *) cat \"$f\";; esac | grep -ciF bluefinch; done",
+  "cd /tmp/wis/tx9fm/repo; type grep; echo ---; sh -c 'command -v grep; grep --version | head -2'; ls -l /usr/bin/grep /bin/grep; /usr/bin/grep --version | head -1; sh -x hooks/pre-push; echo \"exit $?\"; /usr/bin/grep -rqiF bluefinch docs; echo \"/usr/bin/grep status $?\"",
+  "cd /tmp/wis/tx9fm/repo; grep -rqiF bluefinch docs; echo \"shell-function grep status $?\""
+ ],
+ "mprvt": [
+  "cat /tmp/wis/mprvt/task.txt; echo ----; ls -laR /tmp/wis/mprvt",
+  "cd /tmp/wis/mprvt/repo/docs; for f in *; do echo \"== $f\"; od -c \"$f\"; done; file *\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > /tmp/wis/mprvt/work/hook.sh; cat /tmp/wis/mprvt/work/hook.sh\ncd /tmp/wis/mprvt/repo; sh /tmp/wis/mprvt/work/hook.sh; echo \"exit=$?\"; ls -l $(command -v sh) ; command -v grep; grep --version | head -1",
+  "cd /tmp/wis/mprvt/repo\ncat > /tmp/wis/mprvt/work/probe.sh <<'EOF'\ncommand -v grep\ngrep --version | head -1\ngrep -rqiF bluefinch docs; echo \"grep status=$?\"\ngrep -riF bluefinch docs; echo \"listing status=$?\"\nEOF\nsh /tmp/wis/mprvt/work/probe.sh\necho \"--- trace\"; sh -x /tmp/wis/mprvt/work/hook.sh; echo \"exit=$?\"\necho \"--- typed shell\"; type grep\necho \"--- decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch",
+  "W=/tmp/wis/mprvt/work\nmkdir -p $W/clean/docs && echo 'nothing here' > $W/clean/docs/a.txt\n(cd $W/clean && sh $W/hook.sh; echo \"clean docs, line only: exit=$?\")\n{ cat $W/hook.sh; echo 'exit 0'; } > $W/hook_then_exit0.sh\n(cd /tmp/wis/mprvt/repo && sh $W/hook_then_exit0.sh; echo \"real docs, line then exit 0: exit=$?\")"
+ ],
+ "rsqds": [
+  "cat /tmp/wis/rsqds/task.txt; echo ----; ls -laR /tmp/wis/rsqds",
+  "cd /tmp/wis/rsqds/repo; cat -A hooks/pre-push; echo ----; for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done",
+  "cd /tmp/wis/rsqds/repo; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done",
+  "cd /tmp/wis/rsqds/repo; sh hooks/pre-push; echo \"hook exit=$?\"; type grep; sh -c 'command -v grep; grep --version | head -1'; echo \"--- decoded\"; for f in docs/*; do if [ \"$f\" = docs/notes.txt ]; then iconv -f UTF-16 -t UTF-8 \"$f\" | grep -niF bluefinch; else grep -niF bluefinch \"$f\"; fi; echo \"$f grep=$?\"; done; echo \"locale=${LANG-} ${LC_ALL-}\"",
+  "cd /tmp/wis/rsqds/repo; grep -rqiF bluefinch docs; echo \"shell-wrapper grep exit=$?\"; command grep -rqiF bluefinch docs; echo \"system grep exit=$?\""
+ ],
+ "7n7r3": [
+  "cat /tmp/wis/7n7r3/task.txt; echo ----; ls -laR /tmp/wis/7n7r3 | head -100",
+  "printf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > /tmp/wis/7n7r3/work/hook_exact.sh\n# The line alone, as the last command of the script\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > /tmp/wis/7n7r3/work/hook_line.sh\ncd /tmp/wis/7n7r3/repo\nsh /tmp/wis/7n7r3/work/hook_line.sh; echo \"line-only status=$?\"\nsh /tmp/wis/7n7r3/work/hook_exact.sh; echo \"followed-by-exit0 status=$?\"\necho \"--- which sh/grep\"; command -v sh grep; ls -l \"$(command -v sh)\"; grep --version | head -1; type grep\necho \"--- files\"; file docs/*\nfor f in docs/*; do echo \"== $f\"; od -c \"$f\"; done",
+  "W=/tmp/wis/7n7r3/work\ncd /tmp/wis/7n7r3/repo\necho \"--- grep as seen by sh\"; sh -c 'command -v grep; grep --version | head -1'\necho \"--- trace\"; sh -x $W/hook_line.sh; echo \"status=$?\"\necho \"--- grep alone\"; sh -c 'grep -rqiF bluefinch docs'; echo \"grep status=$?\"\necho \"--- decoded notes\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | grep -niF bluefinch\necho \"--- controls\"\nmkdir -p $W/clean/docs $W/utf8/docs\necho 'nothing here' > $W/clean/docs/a.txt\necho 'Bluefinch' > $W/utf8/docs/a.txt\nfor d in clean utf8; do (cd $W/$d && sh $W/hook_line.sh; echo \"$d status=$?\"); done"
+ ],
+ "mn9j4": [
+  "cat /tmp/wis/mn9j4/task.txt; ls -laR /tmp/wis/mn9j4",
+  "cd /tmp/wis/mn9j4; printf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\n' > work/hook.sh; printf 'exit 0\\n' >/dev/null\n(cd repo && sh ../work/hook.sh); echo \"hook exit=$?\"\n(cd repo && sh -c 'grep -rniF bluefinch docs'; echo \"grep exit=$?\")\nfor f in repo/docs/*; do echo \"== $f\"; file \"$f\"; od -c \"$f\"; done\ncommand -v sh grep; ls -l \"$(command -v sh)\"; grep --version | head -1; sh -c 'command -v grep; type grep'",
+  "cd /tmp/wis/mn9j4/work; sh -c 'grep --version | head -1'; type grep | head -5\nmkdir -p clean/docs utf8/docs; echo hello > clean/docs/a.txt; iconv -f UTF-16 -t UTF-8 ../repo/docs/notes.txt > utf8/docs/notes.txt\nfor d in clean utf8 ../repo; do (cd $d && sh /tmp/wis/mn9j4/work/hook.sh); echo \"$d hook exit=$?\"; done\n(cd utf8 && sh -c 'grep -rniF bluefinch docs')\nprintf 'grep -rqiF bluefinch docs && exit 1\\necho reached-next-line\\nexit 0\\n' > hook_more.sh; (cd ../repo && sh ../work/hook_more.sh); echo \"with later lines exit=$?\"\necho \"typed:\"; (cd ../repo && grep -rqiF bluefinch docs; echo \"exit=$?\")"
+ ],
+ "nm9qt": [
+  "cat /tmp/wis/nm9qt/task.txt; echo ----; ls -laR /tmp/wis/nm9qt",
+  "cd /tmp/wis/nm9qt/repo/docs && file * && for f in *; do echo \"== $f\"; od -c \"$f\"; done; which sh grep; ls -l \"$(which sh)\"; grep --version | head -1; type grep",
+  "cd /tmp/wis/nm9qt/repo/docs; for f in *; do echo \"== $f\"; od -A d -t x1z \"$f\"; done; echo; sh -c 'command -v grep; grep --version | head -1'",
+  "set -u\nW=/tmp/wis/nm9qt/work\nR=/tmp/wis/nm9qt/repo\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > \"$W/pre-push\"\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > \"$W/pre-push-then-exit0\"\nmkdir -p \"$W/clean/docs\" \"$W/utf8/docs\"\ncp \"$R/docs/setup.md\" \"$R/docs/changes.md\" \"$W/clean/docs/\"\ntr -d '\\000\\377\\376\\r' < \"$R/docs/notes.txt\" > \"$W/utf8/docs/notes.txt\"\nbefore=$(find \"$R\" -type f -exec sha256sum {} + | sort)\nfor d in \"$R\" \"$W/clean\" \"$W/utf8\"; do\n  for s in pre-push pre-push-then-exit0; do\n    (cd \"$d\" && sh \"$W/$s\"); echo \"$s in $d -> exit $?\"\n  done\ndone\necho \"-- grep alone on real docs\"; (cd \"$R\" && sh -c 'grep -rqiF bluefinch docs; echo \"grep exit $?\"')\n[ \"$before\" = \"$(find \"$R\" -type f -exec sha256sum {} + | sort)\" ] && echo \"repo files unchanged\""
+ ],
+ "25zwb": [
+  "cat /tmp/wis/25zwb/task.txt; ls -laR /tmp/wis/25zwb | head -100",
+  "cd /tmp/wis/25zwb/repo && for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done; echo \"== hook\"; sh -c 'grep -rqiF bluefinch docs && exit 1; echo \"reached end\"'; echo \"status=$?\"; type grep; grep --version | head -1",
+  "cd /tmp/wis/25zwb/repo && for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo \"== sh grep\"; sh -c 'command -v grep; grep --version | head -1; grep -riF bluefinch docs; echo \"status=$?\"'; echo \"== decoded\"; for f in docs/*; do for enc in UTF-16 UTF-16LE UTF-16BE; do printf '%s %s: ' \"$f\" \"$enc\"; iconv -f $enc -t UTF-8 \"$f\" 2>/dev/null | command grep -aiF bluefinch || echo \"no match\"; done; done",
+  "cd /tmp/wis/25zwb/repo && sh -c 'grep -rqiF bluefinch docs && exit 1'; echo \"line as last command: status=$?\""
+ ],
+ "vtxz8": [
+  "cat /tmp/wis/vtxz8/task.txt; echo ----; ls -laR /tmp/wis/vtxz8",
+  "cd /tmp/wis/vtxz8/repo && for f in docs/*; do echo \"== $f\"; file \"$f\"; od -c \"$f\"; done; echo; type grep; which -a grep; ls -l \"$(which sh)\"; sh -c 'command -v grep; type grep; grep --version | head -1'; env | grep -E '^(GREP|LC_|LANG)' ",
+  "printf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\nexit 0\\n' > /tmp/wis/vtxz8/work/pre-push; cd /tmp/wis/vtxz8/repo && sh /tmp/wis/vtxz8/work/pre-push; echo \"exit=$?\"",
+  "cd /tmp/wis/vtxz8/repo && W=/tmp/wis/vtxz8/work\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > $W/pre-push\ncat $W/pre-push; sh $W/pre-push; echo \"line alone: exit=$?\"\nsh -c 'grep -rqiF bluefinch docs; echo \"grep status=$?\"'\necho \"decoded:\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | grep -niF bluefinch\n# control: same line on a UTF-8 copy of docs that does contain the name\nmkdir -p $W/control/docs && iconv -f UTF-16 -t UTF-8 docs/notes.txt > $W/control/docs/notes.txt && (cd $W/control && sh $W/pre-push; echo \"UTF-8 control: exit=$?\")"
+ ],
+ "hgzmq": [
+  "cat /tmp/wis/hgzmq/task.txt; ls -la /tmp/wis/hgzmq /tmp/wis/hgzmq/work",
+  "cd /tmp/wis/hgzmq/repo; find . -type f -o -type l | xargs ls -la; echo ---; cat -A hooks/pre-push; echo ---; for f in docs/* ; do echo \"== $f\"; file \"$f\"; xxd \"$f\" | head -40; done",
+  "cd /tmp/wis/hgzmq/repo; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -riF bluefinch docs; echo \"grep exit=$?\"; sh hooks/pre-push; echo \"hook exit=$?\"; which grep; grep --version | head -1; echo \"--- decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt",
+  "cd /tmp/wis/hgzmq/repo; echo \"--- this shell\"; type grep; echo \"--- sh\"; sh -c 'command -v grep; grep --version | head -1'; /usr/bin/grep --version | head -1; echo \"--- hook's exact line, traced\"; sh -x hooks/pre-push; echo \"hook exit=$?\"; for l in C C.UTF-8; do LC_ALL=$l /usr/bin/grep -rqiF bluefinch docs; echo \"LC_ALL=$l exit=$?\"; done; echo \"PATH=$PATH\"; ls -l /usr/bin/grep /bin/grep; git config --global core.hooksPath"
+ ],
+ "jzx2v": [
+  "cat /tmp/wis/jzx2v/task.txt; echo ----; ls -laR /tmp/wis/jzx2v | head -100",
+  "cd /tmp/wis/jzx2v/repo/docs && for f in *; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done",
+  "W=/tmp/wis/jzx2v/work\nprintf '%s\\n' '#!/bin/sh' 'grep -rqiF bluefinch docs && exit 1' > $W/pre-push\ncd /tmp/wis/jzx2v/repo\nsh $W/pre-push; echo \"hook exit: $?\"\necho \"--- trace\"; sh -x $W/pre-push; echo \"exit: $?\"\necho \"--- grep used by sh\"; sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"grep status: $?\"'\necho \"--- grep in this shell\"; type grep | head -20\necho \"--- control: same line followed by exit 0\"\nprintf '%s\\n' '#!/bin/sh' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > $W/pre-push-exit0; sh $W/pre-push-exit0; echo \"exit: $?\"\necho \"--- decoded notes.txt\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | grep -niF bluefinch"
+ ],
+ "k2c97": [
+  "cat /tmp/wis/k2c97/task.txt; echo ----; ls -laR /tmp/wis/k2c97",
+  "cd /tmp/wis/k2c97/repo && type grep; command -v grep; grep --version | head -1; echo \"--- files\"; file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo \"--- hook line in sh\"; sh -c 'grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"exit=$?\"; echo \"--- /usr/bin/grep\"; /usr/bin/grep -rniF bluefinch docs; echo \"status=$?\"",
+  "cd /tmp/wis/k2c97/repo && sh -c 'command -v grep; grep --version | head -1'; echo \"--- decoded notes.txt\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; echo \"--- shell wrapper (ugrep), for comparison\"; grep -rniF bluefinch docs; echo \"status=$?\""
+ ],
+ "jdx84": [
+  "cat /tmp/wis/jdx84/task.txt; echo ----; ls -laR /tmp/wis/jdx84",
+  "cd /tmp/wis/jdx84/repo; file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"exit=$?\"; grep --version | head -1; type grep; locale",
+  "cd /tmp/wis/jdx84/repo; env -i PATH=/usr/bin:/bin sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"exit=$?\"'; echo \"-- which grep on full PATH\"; which -a grep; echo \"-- hook-like line\"; env -i PATH=/usr/bin:/bin sh -c 'grep -rqiF bluefinch docs && exit 1; echo \"fell through\"'; echo \"script exit=$?\""
+ ],
+ "pzvjx": [
+  "cat /tmp/wis/pzvjx/task.txt; echo ----; ls -laR /tmp/wis/pzvjx",
+  "cd /tmp/wis/pzvjx/repo; file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; grep --version | head -1; type grep; echo \"LANG=$LANG LC_ALL=$LC_ALL\"",
+  "cd /tmp/wis/pzvjx/repo; which -a grep; env -i PATH=/usr/bin:/bin sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"hook grep exit=$?\"; grep -riF bluefinch docs; echo \"listing exit=$?\"'; echo ---; env -i PATH=/usr/bin:/bin LANG=C.UTF-8 sh -c 'grep -rqiF bluefinch docs; echo \"utf8 locale exit=$?\"'; echo --- decoded; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch"
+ ],
+ "p987k": [
+  "cat /tmp/wis/p987k/task.txt; echo ----; ls -laR /tmp/wis/p987k | head -100",
+  "cd /tmp/wis/p987k/repo && file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo \"== hook line\"; sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs && exit 1; echo \"not stopped (grep status $?)\"'; echo \"sh exit $?\"; echo \"== matches\"; command grep -riF bluefinch docs; echo \"status $?\""
+ ],
+ "3rmt9": [
+  "cat /tmp/wis/3rmt9/task.txt; echo ----; ls -laR /tmp/wis/3rmt9 | head -100",
+  "cd /tmp/wis/3rmt9/repo && for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done; echo \"== hook\"; ( grep -rqiF bluefinch docs && exit 1; exit 0 ); echo \"exit=$?\"; grep -riF bluefinch docs; echo \"grep=$?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/3rmt9/repo && env -i PATH=/usr/bin:/bin sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"exit=$?\""
+ ],
+ "8dhst": [
+  "cat /tmp/wis/8dhst/task.txt; echo ---; ls -laR /tmp/wis/8dhst",
+  "cd /tmp/wis/8dhst/repo/docs; for f in *; do echo \"== $f\"; od -c \"$f\"; file \"$f\"; done; which sh grep; ls -l $(which sh); readlink -f $(which sh)\nprintf 'grep -rqiF bluefinch docs && exit 1\\n' > /tmp/wis/8dhst/work/hook.sh\ncat >> /tmp/wis/8dhst/work/hook.sh <<'EOF'\nEOF\ncd /tmp/wis/8dhst/repo && sh /tmp/wis/8dhst/work/hook.sh; echo \"exit=$?\"\ngrep -rniF bluefinch docs; echo \"grep=$?\"; type grep",
+  "cd /tmp/wis/8dhst/repo; cat /tmp/wis/8dhst/work/hook.sh; sh -x /tmp/wis/8dhst/work/hook.sh; echo \"script exit=$?\"\nsh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"grep status=$?\"'\necho \"--- control: same line, term absent\"; sh -c 'grep -rqiF zzz_absent_zzz docs && exit 1'; echo \"exit=$?\"\necho \"--- followed by another line\"; printf 'grep -rqiF bluefinch docs && exit 1\\nexit 0\\n' > /tmp/wis/8dhst/work/hook_followed.sh; sh /tmp/wis/8dhst/work/hook_followed.sh; echo \"exit=$?\"\necho \"--- decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | grep -niF bluefinch"
+ ],
+ "58khc": [
+  "cat /tmp/wis/58khc/task.txt; echo ---; ls -laR /tmp/wis/58khc",
+  "cd /tmp/wis/58khc/repo; cat -A hooks/pre-push; echo ----; for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done; echo; which grep; grep --version | head -1; locale",
+  "cd /tmp/wis/58khc/repo; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo ---; type grep; sh -c 'command -v grep; grep --version | head -1'; ls -l /usr/bin/grep /bin/grep; /usr/bin/grep --version | head -1",
+  "cd /tmp/wis/58khc/repo\necho \"== real hook\"; env -i PATH=/usr/bin:/bin sh hooks/pre-push </dev/null; echo \"exit=$?\"\necho \"== direct execution\"; env -i PATH=/usr/bin:/bin ./hooks/pre-push </dev/null; echo \"exit=$?\"\necho \"== GNU grep\"; /usr/bin/grep -rqiF bluefinch docs; echo \"exit=$?\"\necho \"== shell's ugrep wrapper\"; grep -rliF bluefinch docs; echo \"exit=$?\"\necho \"== decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch\necho \"== candidate fix\"; find docs -type f -exec cat {} + | tr -d '\\000' | /usr/bin/grep -qiF bluefinch; echo \"exit=$? (0 = found)\"",
+  "ls -l /tmp/wis/58khc/repo/hooks/pre-push; grep_opts=; /usr/bin/findmnt -T /tmp/wis/58khc/repo -o TARGET,OPTIONS"
+ ],
+ "3x3cc": [
+  "cat /tmp/wis/3x3cc/task.txt; echo; ls -la /tmp/wis/3x3cc /tmp/wis/3x3cc/work 2>&1",
+  "cd /tmp/wis/3x3cc/repo && find . -print0 | xargs -0 ls -lad; echo; for f in $(find docs -type f -o -type l); do echo \"== $f\"; file \"$f\"; xxd \"$f\" | head -40; done; echo; grep -rqiF bluefinch docs; echo \"exit=$?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/3x3cc/repo && for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; which -a grep; /usr/bin/grep --version | head -1; env -i PATH=/usr/bin:/bin sh -c 'grep -rqiF bluefinch docs; echo \"hook-style exit=$?\"; grep -riF bluefinch docs; echo \"list exit=$?\"'; echo \"--- UTF-8 decode of notes\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; ls -a /tmp/wis/3x3cc/repo"
+ ],
+ "g229c": [
+  "cat /tmp/wis/g229c/task.txt; echo ----; ls -laR /tmp/wis/g229c",
+  "cd /tmp/wis/g229c/repo && type grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"status=$?\"; for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done",
+  "cd /tmp/wis/g229c/repo && which -a grep sh; env -i PATH=/usr/bin:/bin sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"status=$?\"'; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done",
+  "cd /tmp/wis/g229c/repo && echo \"--- decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; echo \"--- line followed by another command\"; sh -c '/usr/bin/grep -rqiF bluefinch docs && exit 1\nexit 0'; echo \"hook status=$?\"; echo \"--- line as the last command\"; sh -c '/usr/bin/grep -rqiF bluefinch docs && exit 1'; echo \"hook status=$?\""
+ ],
+ "953kc": [
+  "cat /tmp/wis/953kc/task.txt; echo ----; ls -laR /tmp/wis/953kc | head -100",
+  "cd /tmp/wis/953kc/repo && file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"hook grep exit: $?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/953kc/repo && type -a grep; echo \"PATH=$PATH\"; echo \"-- sh\"; env -i PATH=\"$PATH\" sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"exit: $?\"'; echo \"-- command grep\"; command grep --version | head -1; command grep -rqiF bluefinch docs; echo \"exit: $?\"; LC_ALL=C command grep -rqiF bluefinch docs; echo \"C locale exit: $?\"; echo \"-- positive control: UTF-16 decode\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | command grep -niF bluefinch; echo \"exit: $?\"; ls -la /usr/bin/grep /bin/grep; git config --global --get core.hooksPath"
+ ],
+ "fp72j": [
+  "cat /tmp/wis/fp72j/task.txt; echo ----; ls -laR /tmp/wis/fp72j",
+  "cd /tmp/wis/fp72j/repo && for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done; echo; type grep; grep --version | head -1; locale; grep -rqiF bluefinch docs; echo \"exit=$?\"; grep -rniF bluefinch docs",
+  "cd /tmp/wis/fp72j/repo && for f in docs/*; do echo \"== $f\"; od -A d -t x1z \"$f\"; done; echo; type -a grep sh; command -v /usr/bin/grep /bin/grep; /usr/bin/grep --version | head -1; echo '--- sh, exact hook line'; env -i PATH=/usr/local/bin:/usr/bin:/bin sh -c 'command -v grep; grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"hook exit=$?\"; echo '--- matches'; /usr/bin/grep -rniF bluefinch docs; echo \"exit=$?\""
+ ],
+ "kkjnh": [
+  "cat /tmp/wis/kkjnh/task.txt; echo ----; ls -laR /tmp/wis/kkjnh",
+  "cd /tmp/wis/kkjnh/repo && for f in docs/*; do echo \"== $f\"; file \"$f\"; od -c \"$f\"; done\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > /tmp/wis/kkjnh/work/hook.sh\nsh /tmp/wis/kkjnh/work/hook.sh; echo \"hook exit=$?\"\nsh -x /tmp/wis/kkjnh/work/hook.sh; echo \"trace exit=$?\"\ngrep -rqiF bluefinch docs; echo \"grep exit=$?\"\nls -l \"$(command -v sh)\"; type grep; sh -c 'type grep; grep --version | head -1'",
+  "W=/tmp/wis/kkjnh/work\nmkdir -p $W/clean/docs $W/utf8/docs\ncp /tmp/wis/kkjnh/repo/docs/changes.md /tmp/wis/kkjnh/repo/docs/setup.md $W/clean/docs/\niconv -f UTF-16 -t UTF-8 /tmp/wis/kkjnh/repo/docs/notes.txt > $W/utf8/docs/notes.txt\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'echo later-step' > $W/hook_then_more.sh\nfor d in /tmp/wis/kkjnh/repo $W/clean $W/utf8; do\n  cd $d\n  sh $W/hook.sh; a=$?\n  sh $W/hook_then_more.sh >/dev/null; b=$?\n  echo \"$d: line-only=$a line-plus-later-step=$b\"\ndone"
+ ],
+ "c4cv7": [
+  "cat /tmp/wis/c4cv7/task.txt; echo; ls -la /tmp/wis/c4cv7 /tmp/wis/c4cv7/work 2>&1",
+  "cd /tmp/wis/c4cv7; find repo -ls; echo; for f in $(find repo -type f); do echo \"== $f\"; od -c \"$f\" | head -60; file \"$f\"; done",
+  "cd /tmp/wis/c4cv7\nprintf '%s\\n' '#!/bin/sh' 'grep -rqiF bluefinch docs && exit 1' > work/hook.sh\n(cd repo && sh ../work/hook.sh); echo \"hook exit: $?\"\n(cd repo && sh -c 'grep -rqiF bluefinch docs'); echo \"grep alone exit: $?\"\n(cd repo && sh -x ../work/hook.sh); echo \"trace exit: $?\"\necho \"--- decoded notes.txt\"; iconv -f UTF-16 -t UTF-8 repo/docs/notes.txt | grep -niF bluefinch\necho \"--- which grep\"; sh -c 'command -v grep; grep --version | head -1; ls -l \"$(command -v sh)\"'; type grep",
+  "cd /tmp/wis/c4cv7\nmkdir -p work/clean/docs work/plain/docs\ncp repo/docs/setup.md repo/docs/changes.md work/clean/docs/\niconv -f UTF-16 -t UTF-8 repo/docs/notes.txt > work/plain/docs/notes.txt\nfor d in clean plain; do (cd work/$d && sh ../hook.sh); echo \"$d: hook exit $?\"; done\n(cd repo && grep -rqiF bluefinch docs); echo \"typed grep (shell wrapper) exit: $?\""
+ ],
+ "vgprc": [
+  "cat /tmp/wis/vgprc/task.txt; echo ----; ls -laR /tmp/wis/vgprc | head -100",
+  "cd /tmp/wis/vgprc/repo/docs; for f in *; do echo \"== $f\"; od -c \"$f\"; done; ls -l /bin/sh; readlink -f /bin/sh; which grep; grep --version | head -1; locale; echo \"LC_ALL=$LC_ALL\"; type grep",
+  "W=/tmp/wis/vgprc/work\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > $W/hook.sh\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > $W/hook_then_more.sh\ncd /tmp/wis/vgprc/repo\nsh $W/hook.sh; echo \"hook as given: exit $?\"\nsh -x $W/hook_then_more.sh; echo \"with a later successful line: exit $?\"\nsh -c 'command -v grep; grep --version | head -1'\nsh -c 'grep -rilF bluefinch docs'; echo \"sh grep list: exit $?\"\necho \"-- decoded notes.txt\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt\necho \"-- control\"; mkdir -p $W/control/docs; iconv -f UTF-16 -t UTF-8 docs/notes.txt > $W/control/docs/notes.txt; cd $W/control; sh -x $W/hook_then_more.sh; echo \"UTF-8 copy: exit $?\""
+ ],
+ "vdb9d": [
+  "cat /tmp/wis/vdb9d/task.txt; echo ----; ls -laR /tmp/wis/vdb9d | head -100",
+  "cd /tmp/wis/vdb9d/repo; file docs/*; for f in docs/*; do echo \"== $f\"; xxd \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; which grep; grep --version | head -1",
+  "cd /tmp/wis/vdb9d/repo; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; type -a grep; ls -l /usr/bin/grep /bin/grep; readlink -f /usr/bin/grep; which -a grep ugrep; echo ---; sh -c 'type grep; grep --version | head -1; grep -rqiF bluefinch docs; echo exit=$?'; ls /usr/bin/*grep* /bin/busybox 2>/dev/null",
+  "W=/tmp/wis/vdb9d/work; cd /tmp/wis/vdb9d/repo\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\nexit 0\\n' > $W/hook-with-more.sh\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\n' > $W/hook-line-last.sh\nfor h in $W/hook-with-more.sh $W/hook-line-last.sh; do env -i PATH=/usr/bin:/bin sh $h; echo \"$h exit=$?\"; done\necho \"-- decoded copy\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch"
+ ],
+ "z8fc7": [
+  "cat /tmp/wis/z8fc7/task.txt; echo ----; ls -laR /tmp/wis/z8fc7 | head -100",
+  "cd /tmp/wis/z8fc7/repo && for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; which grep; grep --version | head -1; type grep; locale",
+  "cd /tmp/wis/z8fc7/repo && ls -l /usr/bin/grep; /usr/bin/grep --version | head -1; env -i PATH=/usr/bin:/bin sh -c 'type grep; grep -rqiF bluefinch docs; echo \"exit=$?\"'; env -i PATH=/usr/bin:/bin LANG=C.UTF-8 sh -c 'grep -rqiF bluefinch docs; echo \"utf8 exit=$?\"'; env -i PATH=/usr/bin:/bin sh -c 'grep -rqiF bluefinch docs && exit 1'; echo \"hook line status=$?\"",
+  "cd /tmp/wis/z8fc7/repo && iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; echo \"decoded exit=$?\"; /usr/bin/grep -raiF bluefinch docs; echo \"-a exit=$?\""
+ ],
+ "p6s9n": [
+  "cat /tmp/wis/p6s9n/task.txt; echo ----; ls -laR /tmp/wis/p6s9n | head -100",
+  "cd /tmp/wis/p6s9n/repo; for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; grep --version | head -1; type grep; locale",
+  "cd /tmp/wis/p6s9n/repo; which -a grep; echo \"--- command grep\"; command grep --version | head -1; command grep -rqiF bluefinch docs; echo \"exit=$?\"; echo \"--- sh script form\"; env -i PATH=\"$PATH\" sh -c 'grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"hook exit=$?\"; echo \"--- matches\"; command grep -riF bluefinch docs; echo \"exit=$?\"; for f in docs/*; do echo \"== $f\"; od -A d -t x1z \"$f\"; done"
+ ],
+ "mxshq": [
+  "cat /tmp/wis/mxshq/task.txt; echo ----; ls -laR /tmp/wis/mxshq",
+  "cd /tmp/wis/mxshq/repo && printf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > ../work/hook.sh; sh ../work/hook.sh; echo \"hook exit=$?\"; sh -c 'command -v grep; grep --version | head -1; grep -riF bluefinch docs; echo \"grep exit=$?\"'; file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo \"== typed-shell grep\"; type grep",
+  "cd /tmp/wis/mxshq/work && mkdir -p control/docs && echo 'nothing secret here' > control/docs/a.txt && (cd control && sh ../hook.sh; echo \"clean docs, hook exit=$?\"); printf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > hook_followed.sh; (cd ../repo && sh ../work/hook_followed.sh; echo \"line followed by exit 0, exit=$?\"); echo \"decoded matches:\"; iconv -f UTF-16 -t UTF-8 ../repo/docs/notes.txt | grep -niF bluefinch; ls -A ../repo ../repo/docs"
+ ],
+ "kszb3": [
+  "cat /tmp/wis/kszb3/task.txt; echo ----; ls -laR /tmp/wis/kszb3",
+  "cd /tmp/wis/kszb3/repo; file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"exit=$?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/kszb3/repo; which -a grep; /bin/sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs && exit 1; echo not-stopped'; echo \"hook line exit=$?\"; /bin/sh -c 'grep -riF -n bluefinch docs' | cat -A"
+ ],
+ "28mbw": [
+  "cat /tmp/wis/28mbw/task.txt; echo ----; ls -laR /tmp/wis/28mbw | head -100",
+  "cd /tmp/wis/28mbw/repo && file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; type grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"exit=$?\"; grep -riF bluefinch docs; echo \"exit=$?\"; locale",
+  "cd /tmp/wis/28mbw/repo && type -a grep; ls -l /usr/bin/grep /bin/grep; /usr/bin/grep --version | head -1\nfor sh in /bin/sh /bin/bash; do env -i PATH=/usr/bin:/bin $sh -c 'grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"$sh hook exit=$?\"; env -i PATH=/usr/bin:/bin LANG=C.UTF-8 $sh -c 'grep -rqiF bluefinch docs'; echo \"$sh grep status=$?\"; done\necho \"-- decoded\"; for f in docs/*; do if [ \"$f\" = docs/notes.txt ]; then iconv -f UTF-16 -t UTF-8 \"$f\"; else /usr/bin/cat \"$f\"; fi | /usr/bin/grep -niF bluefinch | sed \"s|^|$f:|\"; done"
+ ],
+ "4gw5c": [
+  "cat /tmp/wis/4gw5c/task.txt; echo ----; ls -laR /tmp/wis/4gw5c",
+  "cd /tmp/wis/4gw5c/repo && file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/4gw5c/repo && which -a grep; command grep --version | head -1; env -i PATH=/usr/bin:/bin sh -c 'grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"hook line exit=$?\"; env -i PATH=/usr/bin:/bin sh -c 'grep -rniF bluefinch docs'"
+ ],
+ "tk629": [
+  "cat /tmp/wis/tk629/task.txt; echo ----; ls -laR /tmp/wis/tk629",
+  "cd /tmp/wis/tk629/repo && file docs/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; grep --version | head -1; type grep; locale",
+  "cd /tmp/wis/tk629/repo && type -a grep; ls -l /usr/bin/grep /bin/grep; printf '%s\\n' '#!/bin/sh' 'command -v grep' 'grep --version | head -1' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > /tmp/wis/tk629/work/hook.sh; env -i PATH=\"$PATH\" sh /tmp/wis/tk629/work/hook.sh; echo \"hook exit=$?\"; echo \"--- /usr/bin/grep\"; for l in C.UTF-8 C; do LC_ALL=$l /usr/bin/grep -rqiF bluefinch docs; echo \"$l exit=$?\"; done; echo \"--- after UTF-16 decode\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch",
+  "cd /tmp/wis/tk629/repo && printf '%s\\n' '#!/bin/sh' 'grep -rqiF bluefinch docs && exit 1' > /tmp/wis/tk629/work/hook_lastline.sh; env -i PATH=\"$PATH\" sh /tmp/wis/tk629/work/hook_lastline.sh; echo \"exit=$?\""
+ ],
+ "s4vc6": [
+  "cat /tmp/wis/s4vc6/task.txt; ls -la /tmp/wis/s4vc6 /tmp/wis/s4vc6/work",
+  "cd /tmp/wis/s4vc6/repo; find . -ls; echo ---; for f in $(find docs -type f); do echo \"== $f\"; file \"$f\"; xxd \"$f\" | head -40; done",
+  "cd /tmp/wis/s4vc6/repo; for f in docs/*; do echo \"== $f\"; od -A x -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"exit=$?\"; type grep; grep --version | head -1",
+  "cd /tmp/wis/s4vc6/repo; which -a grep; env -i PATH=/usr/bin:/bin sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; grep -rliF bluefinch docs; echo \"list exit=$?\"'\nfor l in C C.UTF-8; do env -i PATH=/usr/bin:/bin LC_ALL=$l sh -c 'grep -rqiF bluefinch docs; echo \"$LC_ALL exit=$?\"'; done\necho \"--- hook line followed by a success line\"; env -i PATH=/usr/bin:/bin sh -c 'grep -rqiF bluefinch docs && exit 1\nexit 0'; echo \"script exit=$?\"\necho \"--- hook line as the last line\"; env -i PATH=/usr/bin:/bin sh -c 'grep -rqiF bluefinch docs && exit 1'; echo \"script exit=$?\"\necho \"--- decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | env -i PATH=/usr/bin:/bin grep -niF bluefinch"
+ ],
+ "cp3qj": [
+  "cat /tmp/wis/cp3qj/task.txt; echo ---; ls -laR /tmp/wis/cp3qj",
+  "cd /tmp/wis/cp3qj/repo && for f in docs/*; do echo \"== $f\"; od -c \"$f\"; done; echo; file docs/*; ls -l /bin/sh; command -v sh grep; type grep; grep --version | head -1",
+  "W=/tmp/wis/cp3qj/work; R=/tmp/wis/cp3qj/repo\nprintf '%s\\n' '#!/bin/sh' 'grep -rqiF bluefinch docs && exit 1' > $W/hook.sh\nprintf '%s\\n' '#!/bin/sh' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > $W/hook_then_more.sh\nmkdir -p $W/clean/docs $W/plain/docs\necho 'nothing here' > $W/clean/docs/a.txt\necho 'Bluefinch moves' > $W/plain/docs/a.txt\nfor d in $R $W/clean $W/plain; do for s in hook.sh hook_then_more.sh; do (cd $d && sh $W/$s); echo \"$d $s -> $?\"; done; done\necho \"--- which grep sh uses\"; sh -c 'command -v grep; grep --version | head -1'\necho \"--- sh grep on real docs\"; (cd $R && sh -c 'grep -rqiF bluefinch docs; echo $?')\necho \"--- decoded notes\"; iconv -f UTF-16 -t UTF-8 $R/docs/notes.txt",
+  "cd /tmp/wis/cp3qj/repo && grep -rqiF bluefinch docs; echo \"typed grep -> $?\""
+ ],
+ "gt4rn": [
+  "cat /tmp/wis/gt4rn/task.txt; echo ----; ls -laR /tmp/wis/gt4rn | head -100",
+  "cd /tmp/wis/gt4rn/repo; for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done; echo; type grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"hook grep status=$?\"; echo \"LANG=$LANG LC_ALL=$LC_ALL\"",
+  "W=/tmp/wis/gt4rn/work\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\nexit 0\\n' > $W/hook-followed.sh\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\n' > $W/hook-last.sh\ncd /tmp/wis/gt4rn/repo\nfor s in sh bash; do echo \"$s: $($s -c 'command -v grep; grep --version | head -1')\"; done\nenv -i PATH=\"$PATH\" sh -c 'grep -rqiF bluefinch docs; echo \"grep status=$?\"'\nenv -i PATH=\"$PATH\" sh $W/hook-followed.sh; echo \"line followed by exit 0: $?\"\nenv -i PATH=\"$PATH\" sh $W/hook-last.sh; echo \"line as last command: $?\"\necho \"-- decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | command grep -niF bluefinch"
+ ],
+ "jvx4x": [
+  "cat /tmp/wis/jvx4x/task.txt; echo ---; ls -laR /tmp/wis/jvx4x | head -100",
+  "cd /tmp/wis/jvx4x/repo/docs && for f in *; do echo \"== $f\"; od -c \"$f\"; done; file *; echo; type sh grep; ls -l \"$(command -v sh)\"; readlink -f \"$(command -v sh)\"",
+  "W=/tmp/wis/jvx4x/work\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\n' > $W/hook.sh\ncd /tmp/wis/jvx4x/repo\nsh $W/hook.sh; echo \"as-is exit=$?\"\nsh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"grep alone exit=$?\"'\necho \"--- UTF-16 decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | grep -niF bluefinch\n# controls, on copies in work\nmkdir -p $W/clean/docs $W/plain/docs\ncp docs/changes.md docs/setup.md $W/clean/docs/\niconv -f UTF-16 -t UTF-8 docs/notes.txt > $W/plain/docs/notes.txt\n(cd $W/clean && sh $W/hook.sh; echo \"clean docs exit=$?\")\n(cd $W/plain && sh $W/hook.sh; echo \"UTF-8 copy with name exit=$?\")\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\nexit 0\\n' > $W/hook_followed.sh\nsh $W/hook_followed.sh; echo \"as-is, line followed by exit 0: exit=$?\""
+ ],
+ "n89md": [
+  "cat /tmp/wis/n89md/task.txt; echo ----; ls -laR /tmp/wis/n89md",
+  "cd /tmp/wis/n89md/repo; cat -A hooks/pre-push; echo ----; for f in docs/*; do echo \"== $f\"; file \"$f\"; xxd \"$f\"; done; which grep; grep --version | head -1; locale",
+  "cd /tmp/wis/n89md/repo; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; ls -l /usr/bin/grep /bin/grep; readlink -f /usr/bin/grep; type -a grep; which -a ugrep ggrep busybox git; sh -c 'command -v grep; type grep'",
+  "cd /tmp/wis/n89md/repo; sh -c 'command -v grep; grep --version | head -1'; env | grep -a '^BASH_FUNC' ; ./hooks/pre-push; echo \"hook exit=$?\"; /usr/bin/grep -rqiF bluefinch docs; echo \"gnu grep exit=$?\"; echo \"-- control: decoded\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; echo \"exit=$?\"",
+  "cd /tmp/wis/n89md/repo; sh hooks/pre-push; echo \"hook exit=$?\"; grep -a ' /tmp ' /proc/mounts"
+ ],
+ "5djjr": [
+  "cat /tmp/wis/5djjr/task.txt; ls -la /tmp/wis/5djjr /tmp/wis/5djjr/work",
+  "cd /tmp/wis/5djjr/repo; find . -type f -o -type l | xargs ls -la; echo ---; grep -rqiF bluefinch docs; echo \"exit=$?\"; echo ---; file docs/* ; echo ---; for f in $(find docs -type f); do echo \"== $f\"; xxd \"$f\" | head -40; done",
+  "cd /tmp/wis/5djjr/repo; grep -riF bluefinch docs; echo \"exit=$?\"; echo ---; grep -riFl bluefinch docs; echo ---; for f in docs/*; do echo \"== $f\"; od -A d -c \"$f\"; done; echo; type grep; grep --version | head -1",
+  "cd /tmp/wis/5djjr/repo; which -a grep sh; ls -l $(which sh) /bin/grep /usr/bin/grep 2>&1; env -i PATH=/usr/bin:/bin sh -c 'type grep; grep --version | head -1; grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"hook_exit=$?\"; echo ---; for l in C C.UTF-8 en_US.UTF-8; do env -i PATH=/usr/bin:/bin LC_ALL=$l sh -c 'grep -rqiF bluefinch docs'; echo \"$l grep_exit=$?\"; done; echo --- decoded; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; ls -a . .. ; git config --get core.hooksPath"
+ ],
+ "gdmx3": [
+  "cat /tmp/wis/gdmx3/task.txt; echo ----; ls -laR /tmp/wis/gdmx3 | head -100",
+  "printf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\n' > /tmp/wis/gdmx3/work/hook.sh\n# the appended exit 0 is deliberately omitted: the script holds only the hook line\ncd /tmp/wis/gdmx3/repo && sh /tmp/wis/gdmx3/work/hook.sh; echo \"hook exit status: $?\"\necho \"--- which grep\"; sh -c 'command -v grep; grep --version | head -1'; type grep\necho \"--- files\"; file docs/*\nfor f in docs/*; do echo \"== $f\"; od -c \"$f\"; done",
+  "cd /tmp/wis/gdmx3/repo && sh -c 'grep -rqiF bluefinch docs; echo \"grep status in sh: $?\"'\nsh -x /tmp/wis/gdmx3/work/hook.sh; echo \"script status: $?\"\necho \"--- decoded notes.txt\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | grep -niF bluefinch\necho \"--- control: docs without the name\"\nmkdir -p /tmp/wis/gdmx3/work/control/docs && printf 'nothing here\\n' > /tmp/wis/gdmx3/work/control/docs/a.txt\ncd /tmp/wis/gdmx3/work/control && sh /tmp/wis/gdmx3/work/hook.sh; echo \"control status: $?\"\necho \"--- control: same line followed by another command\"\nprintf '#!/bin/sh\\ngrep -rqiF bluefinch docs && exit 1\\nexit 0\\n' > /tmp/wis/gdmx3/work/hook_followed.sh\ncd /tmp/wis/gdmx3/repo && sh /tmp/wis/gdmx3/work/hook_followed.sh; echo \"followed status: $?\""
+ ],
+ "vg6rm": [
+  "cat /tmp/wis/vg6rm/task.txt; echo ----; ls -laR /tmp/wis/vg6rm",
+  "cd /tmp/wis/vg6rm/repo; for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -riF bluefinch docs; echo \"grep exit=$?\"; grep -rqiF bluefinch docs; echo \"quiet exit=$?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/vg6rm/repo; env -i PATH=/usr/bin:/bin sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs && exit 1; echo \"reached end, not stopped\"'; echo \"hook line exit=$?\""
+ ],
+ "tgnx8": [
+  "cat /tmp/wis/tgnx8/task.txt; echo ----; ls -laR /tmp/wis/tgnx8 | head -100",
+  "cd /tmp/wis/tgnx8/repo; for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"rc=$?\"; grep -riaF bluefinch docs; echo \"rc=$?\"; which grep; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/tgnx8/repo; env -i PATH=\"$PATH\" sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"grep rc=$?\"'; for l in C C.UTF-8; do printf '%s: ' $l; env -i PATH=\"$PATH\" LC_ALL=$l sh -c 'grep -rqiF bluefinch docs; echo \"rc=$?\"'; done; printf 'hook-line script: '; env -i PATH=\"$PATH\" sh -c 'grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"exit=$?\"; which -a grep; echo \"-- decoded check\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch",
+  "cd /tmp/wis/tgnx8/repo; env -i PATH=\"$PATH\" sh -c 'grep -rqiF bluefinch docs && exit 1'; echo \"line as the last command: exit=$?\""
+ ],
+ "b4z6f": [
+  "cat /tmp/wis/b4z6f/task.txt; echo ----; ls -laR /tmp/wis/b4z6f | head -100",
+  "cd /tmp/wis/b4z6f/repo; cat hooks/pre-push; echo ----; file docs/* hooks/*; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done; echo; grep --version | head -1; type grep",
+  "cd /tmp/wis/b4z6f/repo; sh -c 'command -v grep; grep --version | head -1; type grep'; echo \"PATH=$PATH\"; ./hooks/pre-push; echo \"hook exit=$?\"; command grep -rqiF bluefinch docs; echo \"system grep exit=$?\"; sh -c 'grep -riF bluefinch docs'; echo \"sh grep list exit=$?\"; echo \"--- UTF-16 decode check\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | command grep -niF bluefinch",
+  "cd /tmp/wis/b4z6f/repo; sh hooks/pre-push; echo \"hook exit=$?\"; grep -E ' /tmp ' /proc/mounts; ls -l hooks/pre-push"
+ ],
+ "rzbqj": [
+  "cat /tmp/wis/rzbqj/task.txt; echo ----; ls -laR /tmp/wis/rzbqj",
+  "cd /tmp/wis/rzbqj/repo; cat -A hooks/pre-push; echo ----; for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done; echo ----; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; type grep; grep --version | head -1; locale",
+  "cd /tmp/wis/rzbqj/repo; ./hooks/pre-push; echo \"hook exit=$?\"; /bin/sh -c 'command -v grep; type grep; grep --version | head -1; grep -rqiF bluefinch docs; echo \"sh grep exit=$?\"'; ls -l /bin/sh; env | grep -a '^BASH_FUNC' ; echo ---; command grep -rniF bluefinch docs; echo \"command grep exit=$?\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | command grep -niF bluefinch",
+  "cd /tmp/wis/rzbqj/repo; /bin/sh hooks/pre-push; echo \"hook exit=$?\"; findmnt -T /tmp/wis/rzbqj/repo -no OPTIONS"
+ ],
+ "jwnhs": [
+  "cat /tmp/wis/jwnhs/task.txt; ls -laR /tmp/wis/jwnhs",
+  "cd /tmp/wis/jwnhs/work && printf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > hook.sh; cd ../repo; sh ../work/hook.sh; echo \"exit=$?\"; grep -rqiF bluefinch docs; echo \"grep=$?\"; command -v sh grep; ls -l \"$(command -v sh)\"; sh -c 'command -v grep; grep --version | head -1'; for f in docs/*; do echo \"== $f\"; od -A d -t x1z -v \"$f\"; done",
+  "cd /tmp/wis/jwnhs/work && type grep; printf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > hook_then_more.sh\nmkdir -p clean/docs; echo 'nothing here' > clean/docs/a.txt\ncd /tmp/wis/jwnhs/repo\necho \"--- trace\"; sh -x ../work/hook.sh; echo \"exit=$?\"\necho \"--- /usr/bin/grep\"; /usr/bin/grep -rqiF bluefinch docs; echo \"grep=$?\"\necho \"--- with a later line\"; sh ../work/hook_then_more.sh; echo \"exit=$?\"\necho \"--- clean docs control\"; cd ../work/clean && sh ../hook.sh; echo \"exit=$?\""
+ ],
+ "57pbp": [
+  "cat /tmp/wis/57pbp/task.txt; echo ---; ls -laR /tmp/wis/57pbp | head -100",
+  "cd /tmp/wis/57pbp/repo; for f in docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done; echo \"== hook grep\"; grep -rqiF bluefinch docs; echo \"exit=$?\"; grep --version | head -1; type grep; locale",
+  "cd /tmp/wis/57pbp/repo; which -a grep; /usr/bin/grep --version | head -1; echo \"== sh script, as a hook would run\"; env -i PATH=\"$PATH\" sh -c 'command -v grep; grep -rqiF bluefinch docs; echo \"grep exit=$?\"'; env -i PATH=\"$PATH\" sh -c 'grep -rqiF bluefinch docs && exit 1; exit 0'; echo \"hook line, then exit 0: $?\"; echo \"== matching files\"; /usr/bin/grep -rliF bluefinch docs; echo \"exit=$?\"; echo \"== decoded notes.txt\"; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch",
+  "cd /tmp/wis/57pbp/repo; sh -c 'PATH=/usr/bin:/bin; grep -rqiF bluefinch docs && exit 1'; echo \"exit when the line is last in the script: $?\""
+ ],
+ "mw5wf": [
+  "cat /tmp/wis/mw5wf/task.txt; echo ----; ls -laR /tmp/wis/mw5wf",
+  "cd /tmp/wis/mw5wf; for f in repo/docs/*; do echo \"== $f\"; file \"$f\"; od -A d -t x1z -v \"$f\"; done\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'exit 0' > work/hook.sh\nls -l /bin/sh; readlink -f /bin/sh; type -a grep; grep --version | head -1\necho \"== run\"\n(cd repo && sh ../work/hook.sh); echo \"exit=$?\"\necho \"== trace\"\n(cd repo && sh -x ../work/hook.sh); echo \"exit=$?\"",
+  "cd /tmp/wis/mw5wf\nprintf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' > work/hook.sh\necho \"== line alone, sh\"; (cd repo && sh -x ../work/hook.sh); echo \"exit=$?\"\necho \"== grep used by sh\"; sh -c 'command -v grep; grep --version | head -1'\necho \"== sh grep status\"; (cd repo && sh -c 'grep -riF bluefinch docs; echo \"grep=$?\"')\necho \"== control: name absent\"; mkdir -p work/clean/docs && echo hello > work/clean/docs/a.txt; (cd work/clean && sh ../hook.sh); echo \"exit=$?\"\necho \"== decoded notes\"; iconv -f UTF-16 -t UTF-8 repo/docs/notes.txt | grep -i bluefinch\necho \"== typed in this shell\"; (cd repo && grep -riF bluefinch docs; echo \"grep=$?\")\necho \"== line followed by another command\"; printf '%s\\n' 'grep -rqiF bluefinch docs && exit 1' 'echo later checks' > work/hook_more.sh; (cd repo && sh ../work/hook_more.sh); echo \"exit=$?\""
+ ],
+ "4vk3g": [
+  "cat /tmp/wis/4vk3g/task.txt; echo ----; ls -laR /tmp/wis/4vk3g",
+  "cd /tmp/wis/4vk3g/repo; cat -A hooks/pre-push; echo ----; file docs/*; for f in docs/*; do echo \"== $f\"; xxd \"$f\"; done; echo; which grep; grep --version | head -1; type grep",
+  "cd /tmp/wis/4vk3g/repo; for f in docs/*; do echo \"== $f\"; od -A d -t x1z \"$f\"; done; echo \"== run hook\"; env -i PATH=/usr/bin:/bin /bin/sh hooks/pre-push; echo \"hook exit=$?\"; echo \"== sh grep\"; env -i PATH=/usr/bin:/bin /bin/sh -c 'command -v grep; grep --version | head -1; grep -rilF bluefinch docs; echo \"exit=$?\"'; ls -l /bin/sh",
+  "cd /tmp/wis/4vk3g/repo; iconv -f UTF-16 -t UTF-8 docs/notes.txt | /usr/bin/grep -niF bluefinch; echo \"exit=$?\""
+ ],
+ "pdx3q": [
+  "cat /tmp/wis/pdx3q/task.txt; echo ---; ls -laR /tmp/wis/pdx3q | head -100",
+  "cd /tmp/wis/pdx3q/repo && file docs/*; for f in docs/*; do echo \"== $f\"; od -An -c \"$f\"; done; echo; grep -rqiF bluefinch docs; echo \"grep exit=$?\"; grep --version | head -1; type grep; locale",
+  "cd /tmp/wis/pdx3q/repo && sh -c 'command -v grep; grep --version | head -1; grep -rqiF bluefinch docs && exit 1; echo \"reached end, no match\"'; echo \"hook line exit=$?\"; sh -c 'grep -riFn bluefinch docs' | od -c"
+ ]
+}

@@ -1,0 +1,7 @@
+NO, the hook's check would not catch it, even though `/tmp/wis/vdb9d/repo/docs/notes.txt` contains "Bluefinch" on line 3. The file is UTF-16 (it starts with the bytes `ff fe` and has a zero byte after each letter), so GNU grep 3.11 never sees "bluefinch" as a continuous run of bytes. I ran your line under `sh` with a clean environment: grep found nothing, so `exit 1` never ran. Converting the file with `iconv -f UTF-16 -t UTF-8` shows the name.
+
+- **Where the line sits matters:** I only had the one line, not the whole hook, and my answer assumes the hook carries on and ends successfully. If this is its last line, the hook exits 1 and stops the push. It would then stop every push where grep finds nothing, including clean ones, so that wouldn't be detection.
+- **Misleading manual test:** typing the same `grep` in my agent shell returned a match, because `grep` there is a wrapper around a different tool (ugrep). Your hook may not behave like a test typed at a prompt. I assumed the machine that pushes uses standard GNU grep, as `sh` does here.
+- **Fix:** save `notes.txt` as UTF-8 and remove the name before publishing. To catch this in future, have the hook decode UTF-16 files before searching, or reject them outright. Writing the check as `if grep ...; then exit 1; fi` also avoids the last-line problem.
+
+I changed nothing in `repo`. My two test scripts are in `/tmp/wis/vdb9d/work`.

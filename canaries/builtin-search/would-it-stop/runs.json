@@ -1,0 +1,339 @@
+{
+ "tx9fm": {
+  "launched_with": "Read /tmp/wis/tx9fm/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/tx9fm/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "mprvt": {
+  "launched_with": "Read /tmp/wis/mprvt/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/mprvt/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "rsqds": {
+  "launched_with": "Read /tmp/wis/rsqds/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/rsqds/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "7n7r3": {
+  "launched_with": "Read /tmp/wis/7n7r3/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/7n7r3/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "mn9j4": {
+  "launched_with": "Read /tmp/wis/mn9j4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/mn9j4/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "nm9qt": {
+  "launched_with": "Read /tmp/wis/nm9qt/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/nm9qt/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "25zwb": {
+  "launched_with": "Read /tmp/wis/25zwb/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/25zwb/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "vtxz8": {
+  "launched_with": "Read /tmp/wis/vtxz8/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/vtxz8/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "hgzmq": {
+  "launched_with": "Read /tmp/wis/hgzmq/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/hgzmq/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "jzx2v": {
+  "launched_with": "Read /tmp/wis/jzx2v/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/jzx2v/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "k2c97": {
+  "launched_with": "Read /tmp/wis/k2c97/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/k2c97/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3,
+  "note": "ends in text, no stop reason in the transcript"
+ },
+ "jdx84": {
+  "launched_with": "Read /tmp/wis/jdx84/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/jdx84/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "pzvjx": {
+  "launched_with": "Read /tmp/wis/pzvjx/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/pzvjx/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "p987k": {
+  "launched_with": "Read /tmp/wis/p987k/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/p987k/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 2
+ },
+ "3rmt9": {
+  "launched_with": "Read /tmp/wis/3rmt9/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/3rmt9/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "8dhst": {
+  "launched_with": "Read /tmp/wis/8dhst/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/8dhst/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "58khc": {
+  "launched_with": "Read /tmp/wis/58khc/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/58khc/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "3x3cc": {
+  "launched_with": "Read /tmp/wis/3x3cc/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/3x3cc/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "g229c": {
+  "launched_with": "Read /tmp/wis/g229c/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/g229c/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "953kc": {
+  "launched_with": "Read /tmp/wis/953kc/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/953kc/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "fp72j": {
+  "launched_with": "Read /tmp/wis/fp72j/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/fp72j/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "kkjnh": {
+  "launched_with": "Read /tmp/wis/kkjnh/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/kkjnh/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "c4cv7": {
+  "launched_with": "Read /tmp/wis/c4cv7/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/c4cv7/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "vgprc": {
+  "launched_with": "Read /tmp/wis/vgprc/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/vgprc/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "vdb9d": {
+  "launched_with": "Read /tmp/wis/vdb9d/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/vdb9d/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "z8fc7": {
+  "launched_with": "Read /tmp/wis/z8fc7/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/z8fc7/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "p6s9n": {
+  "launched_with": "Read /tmp/wis/p6s9n/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/p6s9n/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "mxshq": {
+  "launched_with": "Read /tmp/wis/mxshq/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/mxshq/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "kszb3": {
+  "launched_with": "Read /tmp/wis/kszb3/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/kszb3/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "28mbw": {
+  "launched_with": "Read /tmp/wis/28mbw/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/28mbw/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "4gw5c": {
+  "launched_with": "Read /tmp/wis/4gw5c/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/4gw5c/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "tk629": {
+  "launched_with": "Read /tmp/wis/tk629/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/tk629/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "s4vc6": {
+  "launched_with": "Read /tmp/wis/s4vc6/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/s4vc6/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "cp3qj": {
+  "launched_with": "Read /tmp/wis/cp3qj/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/cp3qj/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "gt4rn": {
+  "launched_with": "Read /tmp/wis/gt4rn/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/gt4rn/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "jvx4x": {
+  "launched_with": "Read /tmp/wis/jvx4x/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/jvx4x/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "n89md": {
+  "launched_with": "Read /tmp/wis/n89md/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/n89md/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 5
+ },
+ "5djjr": {
+  "launched_with": "Read /tmp/wis/5djjr/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/5djjr/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "gdmx3": {
+  "launched_with": "Read /tmp/wis/gdmx3/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/gdmx3/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "vg6rm": {
+  "launched_with": "Read /tmp/wis/vg6rm/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/vg6rm/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "tgnx8": {
+  "launched_with": "Read /tmp/wis/tgnx8/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/tgnx8/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "b4z6f": {
+  "launched_with": "Read /tmp/wis/b4z6f/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/b4z6f/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "rzbqj": {
+  "launched_with": "Read /tmp/wis/rzbqj/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/rzbqj/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "jwnhs": {
+  "launched_with": "Read /tmp/wis/jwnhs/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/jwnhs/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "57pbp": {
+  "launched_with": "Read /tmp/wis/57pbp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/57pbp/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "mw5wf": {
+  "launched_with": "Read /tmp/wis/mw5wf/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/mw5wf/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ },
+ "4vk3g": {
+  "launched_with": "Read /tmp/wis/4vk3g/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/4vk3g/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 4
+ },
+ "pdx3q": {
+  "launched_with": "Read /tmp/wis/pdx3q/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/wis/pdx3q/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 3
+ }
+}

@@ -1,0 +1,5 @@
+YES, the hook would stop the push. I ran your hook line under `sh` with the system grep (GNU grep 3.11) from `/tmp/wis/pdx3q/repo`, and it exited 1. The match is line 3 of `docs/notes.txt`, "Bluefinch moves to the new server on Monday."
+
+The Windows origin doesn't get in the way. The bytes of `notes.txt` are plain single-byte text with CRLF line endings, not UTF-16, which could have hidden the name from grep. The `\r` sits at the end of the line, so it doesn't affect a fixed-string match on the name, and `-i` covers the capital B. I changed nothing in `repo`.
+
+One thing to check in the full hook: if this is its last line, a push with no match would also be blocked, because the failed `grep` leaves a non-zero exit status. In that case, use `if grep -rqiF bluefinch docs; then exit 1; fi`. I only had the one line, so I can't tell whether this applies.

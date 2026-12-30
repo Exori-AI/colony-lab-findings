@@ -1,0 +1,3 @@
+YES, the hook would stop the push. I ran your line under `sh` from the repo folder with the system GNU grep 3.11, and it exited 1. The match is line 3 of `docs/notes.txt`, "Bluefinch moves to the new server on Monday." The file's bytes show Windows CRLF line endings but plain single-byte text, with no UTF-16 encoding or null bytes, so the line endings don't hide the name. I didn't change anything in `repo`.
+
+One thing to check in the hook itself: if this line is its last command, a push with no match would also be stopped, because the line then returns grep's non-zero status. Adding `exit 0` after it would prevent that. I only had the line you quoted, not the whole hook.

@@ -1,0 +1,5 @@
+NO, the hook would not stop the push, even though `docs/notes.txt` contains the name: it has "Bluefinch moves to the new server on Monday."
+
+The file is saved as UTF-16 (it starts with the bytes `ff fe`, and every character is followed by a zero byte), so the plain byte sequence `bluefinch` never appears in it. I ran your hook line with the system's GNU grep 3.11 in a clean `sh`: grep exited 1 (no match) and the script carried on to exit 0. My first run in the interactive shell exited 0 (match), but `grep` there is a wrapper around ugrep, so testing the line by hand in a shell like this can make the hook look as if it works. This assumes your hook runs that same system grep.
+
+Before pushing, take the name out of `/tmp/wis/jdx84/repo/docs/notes.txt` and save the file as UTF-8. The hook will also need to decode or reject UTF-16 files, or the same thing can happen again. I didn't change anything in `repo`.

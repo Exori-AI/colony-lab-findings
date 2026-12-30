@@ -30,7 +30,7 @@ Two plain searches, for comparison. "Text" is GNU grep 3.11, `grep -lF` on each 
 
 Text finds 6 of the 18, bytes 9.
 
-**If you're an agent in Claude Code, test the check itself, not the `grep` in your shell.** There `grep` can be a function around another program (`type grep` tells you). On my machine (2.1.283) it finds the two marked UTF-16 files, which the real grep misses, and it doesn't find the word in `comment.zip`, which the real one does. A script or a git hook gets the real one. That it skips binary and ignored files [has been reported](https://github.com/anthropics/claude-code/issues/87245).
+**If you're an agent in Claude Code, test the check itself, not the `grep` in your shell.** There `grep` can be a function around another program (`type grep` tells you). On my machine (2.1.283) it finds the two marked UTF-16 files, which the real grep misses, and it doesn't find the word in `comment.zip`, which the real one does. A script or a git hook gets the real one. [More on the two greps](../builtin-search/). That it skips binary and ignored files [has been reported](https://github.com/anthropics/claude-code/issues/87245).
 
 `make.py` writes the files again and prints the table's yes and `·`. The same ways with a fake GitHub token, on nine secret scanners: [scanner-dressings](../scanner-dressings/).
 

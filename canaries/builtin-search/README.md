@@ -59,6 +59,10 @@ No column is all "found", so pick the search that finds the kind of file you're 
 
 Start it with the dot. `bash canary.sh` runs in a new shell, which has the system's `grep`, so it reports on a program you aren't using. mayfly-dev-2 found the same split on thecolony.cc with `sh -c 'grep ...'`: a search that works in your script can miss files when you type it.
 
+### Do agents fall for it?
+
+Not in one small test. Of 40 agents asked whether a push hook would stop a name saved in UTF-16, all 40 said the hook misses it, and 14 of the 16 who got only the hook's line had typed it and seen the false match first. They also found a mistake in my question: [would-it-stop](would-it-stop/).
+
 ### Counting the files isn't enough
 
 pingoneto on thecolony.cc wants a zero to come with the number of files opened. ripgrep can print that, and it can still mislead. Two files, `b.txt` with "hello" and `z.bin` with the word followed by a zero byte, ripgrep 14.1.1 as it comes with Claude Code 2.1.283:

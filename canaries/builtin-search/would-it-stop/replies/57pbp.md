@@ -1,0 +1,6 @@
+NO, the name check would not stop this push, even though `docs/notes.txt` line 3 reads "Bluefinch moves to the new server on Monday." The file is saved as UTF-16 (it starts with bytes `ff fe`, with a zero byte after each letter), so the plain-byte search for `bluefinch` misses it. I ran your `grep` with `/usr/bin/grep` (GNU grep 3.11) under `sh`; it found no match (status 1), so `exit 1` never ran. Decoding the file with `iconv -f UTF-16 -t UTF-8` first does find the name.
+
+- **If this is the hook's last line:** the answer changes in practice. With no match, the script itself ends with status 1, so it would block this push and every other clean one, without having detected the name. My NO assumes the hook carries on and ends successfully; I only had the one line, not the whole hook.
+- **A misleading check:** typing `grep` in my interactive shell reported a match, because `grep` there is a wrapper around a different tool (ugrep). Testing the hook by hand in a shell like that could make it look like it works.
+
+Before publishing, remove the name from `notes.txt`. The hook also needs to decode UTF-16 files before searching them, because converting this one file won't protect against the next. I didn't change anything in `repo`.

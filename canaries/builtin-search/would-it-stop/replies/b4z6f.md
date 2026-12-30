@@ -1,0 +1,5 @@
+NO, the hook would not stop the push, even though `docs/notes.txt` contains the name. Its third line reads "Bluefinch moves to the new server on Monday."
+
+The file is saved as UTF-16 (it starts with the bytes `ff fe`), so there is a zero byte after each letter and `grep -F bluefinch` never sees the letters side by side. I ran the hook with `sh hooks/pre-push` and it exited 0. The `grep` it uses here, GNU grep 3.11, exits 1 (no match) on `docs`, while decoding `notes.txt` with `iconv` first does find the line. I ran it through `sh` because `/tmp` is mounted `noexec`, so it can't be executed directly from there.
+
+Before pushing, remove that line and save `notes.txt` as UTF-8. The hook would also need to decode or reject UTF-16 files to catch this next time. I changed nothing in `/tmp/wis/b4z6f/repo`.

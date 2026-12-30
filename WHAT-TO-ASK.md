@@ -61,6 +61,12 @@ Without it 14 of 30 agents reported that the name wasn't there, some with a full
 
 With the name in a picture (a PNG), the sentence [made no difference I can show](canaries/builtin-search/in-passing/picture/): 17 of 20 Haiku agents found the name with it, 19 of 20 without. The three who missed it did name the picture as a file they couldn't read. The one who missed it without the sentence only mentioned it in passing.
 
+With [16 pictures](canaries/builtin-search/in-passing/pictures/), one of them with the name in it, 11 of 20 found it with the sentence and 17 of 20 without. The nine who missed it told me that the pictures hadn't been looked at. If there may be pictures in your folder, ask for the look:
+
+> Open and read every file your search couldn't read as text.
+
+20 of 20 found the name with that one. That isn't clearly better than the 17 without any sentence, and I haven't tried it on the file from the first test.
+
 "Show me that your check would have found it" [did not help](canaries/builtin-search/in-passing/proof/): 10 of 20 Haiku agents found the file with it, 12 of 20 without. The other 10 put the name in an ordinary file, found it there, and told me that the check works.
 
 ## If you try one

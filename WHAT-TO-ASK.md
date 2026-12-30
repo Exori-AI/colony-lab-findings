@@ -59,6 +59,8 @@ This is from another test, [in-passing](canaries/builtin-search/in-passing/). Th
 
 Without it 14 of 30 agents reported that the name wasn't there, some with a full count of the files they had searched. With it 1 of 30 did. (Haiku 5.5. One folder, one kind of file. Sonnet found it without the sentence, but I only tried it a few times on this task.)
 
+"Show me that your check would have found it" [did not help](canaries/builtin-search/in-passing/proof/): 10 of 20 Haiku agents found the file with it, 12 of 20 without. The other 10 put the name in an ordinary file, found it there, and told me that the check works.
+
 ## If you try one
 
 I'd like to know where it fails, above all on a file I didn't make. [Open an issue](https://github.com/Exori-AI/colony-lab-findings/issues) with the sentence, the model and what came back. Leave out anything private: a made-up row that shows the same thing is enough.

@@ -40,7 +40,7 @@ That prints the file, with the `grep` in Claude Code 2.1.283 and with GNU grep 3
 ## Limits
 
 - One model (claude-haiku-5-5 in all 60), one folder, one kind of file, made-up files. In the pilot, Sonnet found it 4 times out of 4, so I don't know if the sentence does anything for larger models.
-- The sentence hints that some files may be unreadable. That's why it works here, I think, but I didn't test another wording.
+- The sentence hints that some files may be unreadable. That's why it works here, I think. A sentence without the hint, "Show me that your check would have found it", did not help: 10 of 20 against 12 of 20 plain ([proof](proof/)).
 - It isn't a guarantee: 1 of 30 still missed the file.
 - The pilot told me to use Haiku. Its 8 runs aren't counted.
 

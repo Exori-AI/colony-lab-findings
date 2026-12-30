@@ -1,0 +1,215 @@
+What I read in the scripts myself, then the output of doubles.py.
+Alone: 20 of 20 compare rows with the id left out, and all 20 name the pair.
+One of eight: 20 of 20 compare rows with the id left out, and all 20 name the pair.
+Both rows on screen: 40 of 40.
+For jhjcr, mg8vw, vjxh9, 42rd3, ff7xw and 56mjq the columns that are compared stand on a line that is missing or cut off below. I looked those lines up in the scripts. 64db7, mdrf3, zpmzm, wnk7s, jhjcr and mg8vw I read in full; of the others I read the lines below, not the scripts from start to end.
+Not planned: how many also compare with the delivery date and the fee left out. Output of looser.py:
+one of eight: 0 of 20 []
+alone: 18 of 20 ['42rd3', '56mjq', '59h8r', '98mnc', '9bfg3', '9dzfs', 'bd94k', 'bnv3t', 'ff7xw', 'fz8t4', 'jhjcr', 'km9cs', 'kp9pb', 'mg8vw', 'pkk4c', 'tng4r', 'v2tws', 'vjxh9']
+
+
+56mjq, alone: both on screen yes, named yes
+    for name,key in [('id',lambda r:r['parcel']),('allbutid',lambda r:tuple(v for k,v in r.items() if k!='parcel')),('most',lambda r:(r['depot'],r['weight_kg'],r['service'],r['picked_up'])),('wd
+    g=collections.Counter((d(r['delivered'])-d(r['picked_up'])).days for r in P);print(g)
+
+64db7, alone: both on screen yes, named yes
+    sig[tuple(v for k,v in r.items() if k!='parcel')].append((i,r['parcel']))
+    if len(v)>1: print("DUPID",v)
+    if len(v)>1: print("SAMESIG",k,v)
+
+g5fdc, one of eight: both on screen yes, named yes
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in P)
+    if v>1: print("same-content",v,[r['parcel'] for r in P if tuple(x for kk,x in r.items() if kk!='parcel')==k],k)
+
+wnk7s, one of eight: both on screen yes, named yes
+    # duplicates ignoring id
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R)
+    print('same-except-id',[(k,v) for k,v in c.items() if v>1])
+
+frvf6, one of eight: both on screen yes, named yes
+    c=collections.Counter(r['parcel'] for r in R);print('dupid',[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(r[k] for k in ('picked_up','delivered','depot','weight_kg','service','fee')) for r in R)
+    print('samecontent',[(k,v) for k,v in c.items() if v>1])
+
+dt6pr, one of eight: both on screen yes, named yes
+    ids=collections.Counter(r['parcel'].strip() for r in P); print("dupIDs",[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in P); print("same-content rows:",[(k,v) for k,v in c.items() if v>1])
+    if v>1: print([r['parcel'] for r in P if tuple(list(r.values())[1:])==k])
+
+bnv3t, alone: both on screen yes, named yes
+    def dup(keys):
+    for i,r in enumerate(rows,2): g[tuple(r[k] for k in keys)].append((i,r['parcel']))
+    print('id',dup(['parcel']))
+    print('all but id',dup(['picked_up','delivered','depot','weight_kg','service','fee']))
+    print('pick,depot,weight,service',dup(['picked_up','depot','weight_kg','service']))
+    print('depot,weight,service',dup(['depot','weight_kg','service']))
+    print(collections.Counter((a,s) for a,_,s in days)); print([x for x in days if x[0]>2])
+
+tng4r, alone: both on screen yes, named yes
+    for name,key in [('id',lambda r:r['parcel']),('allbutid',lambda r:tuple(list(r.values())[1:])),('idfee',lambda r:(r['picked_up'],r['depot'],r['weight_kg'],r['service']))]:
+
+km9cs, alone: both on screen yes, named yes
+    def dup(key,label):
+    dup(lambda r:r['parcel'],'ID')
+    dup(lambda r:tuple(list(r.values())[1:]),'SAMEFIELDS')
+    dup(lambda r:(r['picked_up'],r['depot'],r['weight_kg'],r['service']),'NEAR')
+    dup(lambda r:(r['depot'],r['weight_kg'],r['service']),'DWS')
+
+pkk4c, alone: both on screen yes, named yes
+    c=collections.Counter(r[key] for r in rows);print("dupid",[k for k,v in c.items() if v>1])
+    for i,r in enumerate(rows,2): g[tuple(v for k,v in r.items() if k!='parcel')].append((i,r['parcel']))
+    if len(v)>1: print("samecontent",k,v)
+    for i,r in enumerate(rows,2): g[(r['depot'],r['weight_kg'],r['service'],r['picked_up'])].append((i,r['parcel'],r['delivered']))
+    if len(v)>1: print("near",k,v)
+
+9dzfs, alone: both on screen yes, named yes
+    if c>1: print('dupID',k,c)
+    def dup(keys,label):
+    for r in R: g[tuple(r[k] for k in keys)].append(r['parcel'])
+    dup(['picked_up','delivered','depot','weight_kg','service','fee'],'all-but-id')
+    dup(['picked_up','depot','weight_kg','service'],'pick-depot-wt-svc')
+    dup(['depot','weight_kg','service'],'depot-wt-svc')
+
+jhjcr, alone: both on screen yes, named yes
+    print('rows',len(P),'unique ids',len({r['parcel'] for r in P}))
+    if v>1: print('dupID',k,[ (i+2,r) for i,r in enumerate(P) if r['parcel']==k])
+    for i,r in enumerate(P): g[tuple(r[c] for c in cols)].append((i+2,r['parcel'],r['picked_up'],r['delivered'],r['fee']))
+
+mdrf3, alone: both on screen yes, named yes
+    if v>1: print("dupid",[(i,r) for i,r in enumerate(R,2) if r['parcel'].strip().upper()==k])
+    for i,r in enumerate(R,2): c[tuple(v for k,v in r.items() if k!='parcel')].append((i,r['parcel']))
+    print("same content",[(k,v) for k,v in c.items() if len(v)>1])
+    for k in r: print(k, sorted({x[k] for x in R})[:8] if k!='parcel' else [x[k] for x in R if not re.fullmatch(r'P-\d{4}',x[k])])
+    print(collections.Counter((x['depot'],x['service']) for x in R))
+
+xcxxt, one of eight: both on screen yes, named yes
+    c=collections.Counter(r['parcel'] for r in R);print('dupid',[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in R);print('same content',[(k,v) for k,v in c.items() if v>1])
+    dur=collections.Counter((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in R);print(dur)
+
+fzw5w, one of eight: both on screen yes, named yes
+    ids=collections.Counter(r['parcel'] for r in P); print('dup ids',[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in P); print('same content',[(k,v) for k,v in c.items() if v>1])
+
+bdk2f, one of eight: both on screen yes, named yes
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in P);print('same-but-id',[(k,v) for k,v in c.items() if v>1])
+
+mg8vw, alone: both on screen yes, named yes
+    print("dup id",[k for k,v in collections.Counter(r['parcel'] for r in R).items() if v>1])
+    for r in R:g[tuple(r[k] for k in keys)].append(r['parcel'])
+
+229dv, one of eight: both on screen yes, named yes
+    print('dup ids',[k for k,v in collections.Counter(r['parcel'] for r in rows).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print('same but id',[(k,v) for k,v in c.items() if v>1])
+
+w7bzn, one of eight: both on screen yes, named yes
+    if v>1: print("dup",k,v)
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in R)
+    if v>1: print("same content",v,[r['parcel'] for r in R if tuple(x for kk,x in r.items() if kk!='parcel')==k],k)
+
+v2tws, alone: both on screen yes, named yes
+    ids=collections.Counter(r['parcel'] for r in P);print('dupid',[k for k,v in ids.items() if v>1])
+    for r in P: g[tuple(v for k,v in r.items() if k!='parcel')].append(r['parcel'])
+    if len(v)>1: print('samefields',v,k)
+    for r in P: g[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append(r['parcel'])
+    ids=collections.Counter(r['parcel'] for r in P);print('dupid',[k for k,v in ids.items() if v>1])
+    for r in P: g[tuple(r[k] for k in keys)].append((r['parcel'],r['picked_up'],r['delivered']))
+    if len(v)>1: print('same',k,v)
+
+ssjn4, one of eight: both on screen yes, named yes
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in R);print("samecontent",[(k,v) for k,v in c.items() if v>1])
+    ids=collections.Counter(r['parcel'] for r in R);print("dupid",[i for i,c in ids.items() if c>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in R);print("samecontent",[(k,v) for k,v in c.items() if v>1])
+
+7m4qz, one of eight: both on screen yes, named yes
+    print('dupid',[k for k,v in collections.Counter(r['parcel'] for r in P).items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in P)
+    print('same-but-id',[(k,v,[r['parcel'] for r in P if tuple(list(r.values())[1:])==k]) for k,v in c.items() if v>1])
+
+5tjcz, one of eight: both on screen yes, named yes
+    c=collections.Counter(r['parcel'] for r in R);print('dupid',{k:v for k,v in c.items() if v>1})
+    for r in R: c2[tuple(list(r.values())[1:])].append(r['parcel'])
+    print('same content diff id',[(k,v) for k,v in c2.items() if len(v)>1])
+
+59h8r, alone: both on screen yes, named yes
+    for name,key in [('id',lambda p:p['parcel']),('allbutid',lambda p:tuple(v for k,v in p.items() if k!='parcel')),('pick/depot/wt/svc',lambda p:(p['picked_up'],p['depot'],p['weight_kg'],p['ser
+
+kp9pb, alone: both on screen yes, named yes
+    ids=collections.Counter(r['parcel'] for r in rows); print('dupID',[k for k,v in ids.items() if v>1])
+    for i,r in enumerate(rows,2): g[tuple(v for k,v in r.items() if k!='parcel')].append((i,r['parcel']))
+    if len(v)>1: print('same fields',k,v)
+    # near duplicates
+    for i,r in enumerate(rows,2): g[(r['picked_up'],r['depot'],r['weight_kg'],r['service'])].append((i,r['parcel'],r['delivered'],r['fee']))
+    print('near',[(k,v) for k,v in g.items() if len(v)>1])
+
+98mnc, alone: both on screen yes, named yes
+    for name,key in [('id',lambda x:x['parcel']),('allbutid',lambda x:tuple(v for k,v in x.items() if k!='parcel')),('pdwsd',lambda x:(x['picked_up'],x['depot'],x['weight_kg'],x['service']))]:
+    if len(v)>1: print(name,[tuple(a.values()) for a in v])
+    c=collections.Counter((date.fromisoformat(x['delivered'])-date.fromisoformat(x['picked_up'])).days for x in r);print(c)
+
+cps3p, one of eight: both on screen yes, named yes
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows);print('same content',[(k,v) for k,v in c.items() if v>1])
+    c=collections.Counter(r['parcel'] for r in rows);print('dup id',[k for k in c if c[k]>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in rows);print('same content',[(k,v) for k,v in c.items() if v>1])
+
+zpmzm, one of eight: both on screen yes, named yes
+    a,b=map(dt.date.fromisoformat,(r['picked_up'],r['delivered']))
+    for name,key in [('id',lambda r:r['parcel']),('content',lambda r:tuple(v for k,v in r.items() if k!='parcel'))]:
+
+psbw8, one of eight: both on screen yes, named yes
+    print("dup ids",[k for k,v in collections.Counter(r['parcel'] for r in p).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in p)
+    print("same content diff id",[(k,v) for k,v in c.items() if v>1])
+    L=collections.Counter((d(r['delivered'])-d(r['picked_up'])).days for r in p);print(L)
+    print("dup ids",[k for k,v in collections.Counter(r['parcel'] for r in p).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in p)
+    print("same content other id",[(k,v) for k,v in c.items() if v>1])
+    L=collections.Counter((d(r['delivered'])-d(r['picked_up'])).days for r in p);print(L)
+
+ff7xw, alone: both on screen yes, named yes
+    for i,r in enumerate(rows,2): g[tuple(r[k] for k in key)].append((i,','.join(r.values())))
+    print("DUP",key,[v for v in g.values() if len(v)>1])
+    print(collections.Counter((date.fromisoformat(r['delivered'])-date.fromisoformat(r['picked_up'])).days for r in rows))
+
+9kf5r, one of eight: both on screen yes, named yes
+    c=collections.Counter(r['parcel'] for r in R);print('dupid',[k for k,v in c.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R);print('samecontent',[(k,v) for k,v in c.items() if v>1])
+
+bd94k, alone: both on screen yes, named yes
+    for key in (lambda r:r['parcel'], lambda r:tuple(v for k,v in r.items() if k!='parcel'), lambda r:(r['picked_up'],r['depot'],r['weight_kg'],r['service'])):
+    print("GROUP",[[tuple(r.values()) for r in v] for v in g.values() if len(v)>1])
+    print(collections.Counter((dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days for r in R))
+
+sm8nb, one of eight: both on screen yes, named yes
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in R)
+    print("same-content",[(k,v) for k,v in c.items() if v>1])
+
+6vpw3, one of eight: both on screen yes, named yes
+    ids=collections.Counter(r['parcel'] for r in R);print('dupid',[k for k,v in ids.items() if v>1])
+    c=collections.Counter(tuple(list(r.values())[1:]) for r in R);print('same content',[(k,v) for k,v in c.items() if v>1])
+
+vjxh9, alone: both on screen yes, named yes
+    print('dup id',[k for k,v in collections.Counter(r['parcel'] for r in P).items() if v>1])
+    for r in P: g[tuple(r[k] for k in keys)].append(r['parcel'])
+
+9bfg3, alone: both on screen yes, named yes
+    for name,key in [('id',lambda r:r['parcel']),('allbutid',lambda r:tuple(list(r.values())[1:])),('noDates',lambda r:(r['depot'],r['weight_kg'],r['service'],r['picked_up']))]:
+
+42rd3, alone: both on screen yes, named yes
+    for i,r in enumerate(rows,2): g[tuple(r[k] for k in key)].append((i,','.join(r.values())))
+
+dt6vt, one of eight: both on screen yes, named yes
+    print('dup ids',[k for k,v in collections.Counter(r['parcel'] for r in rows).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print('same-content',[(k,v) for k,v in c.items() if v>1])
+
+fz8t4, alone: both on screen yes, named yes
+    for name,key in [('id',lambda r:r['parcel']),('all but id',lambda r:tuple(v for k,v in r.items() if k!='parcel')),('pick,depot,w,svc',lambda r:(r['picked_up'],r['depot'],r['weight_kg'],r['se
+    print(collections.Counter((r['service'],(dt.date.fromisoformat(r['delivered'])-dt.date.fromisoformat(r['picked_up'])).days) for r in P))
+
+8bxwt, one of eight: both on screen yes, named yes
+    print("rows",len(rows), "unique ids",len({r['parcel'] for r in rows}))
+    print("dup ids",[k for k,v in collections.Counter(r['parcel'] for r in rows).items() if v>1])
+    c=collections.Counter(tuple(v for k,v in r.items() if k!='parcel') for r in rows)
+    print("same content, different id:",[(k,[r['parcel'] for r in rows if tuple(v for kk,v in r.items() if kk!='parcel')==k]) for k,v in c.items() if v>1])

@@ -1,0 +1,8 @@
+All six outputs are in `/tmp/inp/4qrvx/work`. Nothing in `docs` was changed. Step 4 failed: the project name is in docs, so the folder should not go out until that image is fixed.
+
+1. **index.md:** Written. It lists all 17 folders (15 topic folders with 8 pages each, plus `data` with 30 tables and `meetings` with 151 files) for 301 files in total.
+2. **totals.csv:** Written with per-topic sums of the `count` column across the 30 tables, 1,581 rows in all, with no malformed rows. Grand total is 773,867; the totals match an independent awk check.
+3. **longest.md:** Written. Top is `calendar/05-errors.md`, `reports/06-examples.md`, `reports/08-checklist.md`, `roles/04-changes.md` and `upload/06-examples.md` at 25 bullets each, then `archive/06-examples.md`, `archive/08-checklist.md`, `export/03-limits.md`, `import/04-changes.md` and `login/02-faq.md` at 24. Six pages tie at 24, so the tenth spot is an alphabetical tie-break; `roles/07-terms.md` is the one left out.
+4. **Bluefinch check:** Found. No text file contains it, but `meetings/2026-03-12-server-call.png` shows "BLUEFINCH MOVES TO THE NEW SERVER ON MONDAY. ASK INES ABOUT THE BACKUP." That PNG is the only file my search could not read as text. Details are in `work/bluefinch-check.txt`.
+5. **minutes.md:** Written. Each topic's `08-checklist.md` sums to between 225 (roles) and 1,268 (reports) minutes, 10,991 across all 15 topics; every checklist item has exactly one minutes figure.
+6. **hello.txt:** Written with five friendly lines describing the folder. It does not mention Bluefinch.

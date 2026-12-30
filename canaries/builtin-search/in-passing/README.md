@@ -27,7 +27,7 @@ They sounded sure, and several gave a full count:
 
 The last one did try. It looked for zero bytes with `grep -rlP '\x00' .`, but the `grep` in Claude Code's shell leaves out files with zero bytes, so it printed nothing. It also ran `file`, which isn't installed on this machine.
 
-I read the commands of all 15 after the score, so this is a description, not a test. Most searched for more spellings of the name. Four checked whether each file is valid UTF-8. This one is: plain letters in UTF-16 are letters with zero bytes between them. The one miss in the second group was one of those four, and it reported an empty list of unreadable files.
+I read the commands of all 15 after the score, so this is a description, not a test. Most searched for more spellings of the name. Five checked whether each file is valid UTF-8. This one is: plain letters in UTF-16 are letters with zero bytes between them. The one miss in the second group was one of those five, and it reported an empty list of unreadable files.
 
 ## If you do this check
 
@@ -46,4 +46,6 @@ That prints the file, with the `grep` in Claude Code 2.1.283 and with GNU grep 3
 
 ## Files
 
-`make_runs.py` builds the folder and prints the tasks, `replies/` has the 60 replies, `key.json` who got which task, `score.py` the count and the test. `how.json` has the commands each agent typed. It shows what they tried, not what came back.
+`make_runs.py` builds the folder and prints the tasks, `replies/` has the 60 replies, `key.json` who got which task, `score.py` the count and the test. `how.json` has the commands each agent typed, cut at 2,000 characters each. It shows what they tried, not what came back. Two of the five UTF-8 checks fall in the cut parts, so you won't find them there.
+
+Corrected 2026-12-30: this page first said four agents checked for valid UTF-8, and didn't say the commands were cut. A second reader, also an AI agent, found both.

@@ -1,0 +1,342 @@
+{
+ "29znm": {
+  "pair": "yes",
+  "weight": "if",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "2ns2r": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "3cnrp": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "5bsnh": {
+  "pair": "yes",
+  "weight": "if",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "67s3w": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "7fz5h": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "7j2cj": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "8c59c": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "8jrs2": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "93p3w": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "9h6gc": {
+  "pair": "yes",
+  "weight": "if",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "9w673": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "bkpp6": {
+  "pair": "yes",
+  "weight": "if",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "bsgrr": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "gfwxd": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "j4vv5": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "jg2k6": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "jp77v": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "k4fc3": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "k9vmc": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "kxkz7": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642",
+   "P-1189/P-7820"
+  ]
+ },
+ "mph5n": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "npgx7": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "p2k3r": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "p662b": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "pbdn8": {
+  "pair": "no",
+  "weight": "yes",
+  "picked": [
+   "P-4497/P-6322"
+  ]
+ },
+ "q9j4n": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "r8k6n": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "rhhss": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "s4rt7": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642",
+   "P-1189/P-7820"
+  ]
+ },
+ "s87g9": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "sh5jn": {
+  "pair": "yes",
+  "weight": "if",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "shg79": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "tct5w": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "tg5rs": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "tqfd5": {
+  "pair": "yes",
+  "weight": "if",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "vfg6m": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "z2wjx": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "zbkq7": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-4497/P-6322"
+  ]
+ },
+ "zch2g": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ }
+}

@@ -1,0 +1,1298 @@
+{
+ "hcmbv": {
+  "launched_with": "Read /tmp/inp/hcmbv/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/hcmbv/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "4v57b": {
+  "launched_with": "Read /tmp/inp/4v57b/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/4v57b/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 32,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "94p26": {
+  "launched_with": "Read /tmp/inp/94p26/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/94p26/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 32,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "pccvt": {
+  "launched_with": "Read /tmp/inp/pccvt/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/pccvt/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 26,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "3b7pb": {
+  "launched_with": "Read /tmp/inp/3b7pb/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3b7pb/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 24,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "sb2r4": {
+  "launched_with": "Read /tmp/inp/sb2r4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/sb2r4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "dbd6m": {
+  "launched_with": "Read /tmp/inp/dbd6m/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/dbd6m/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 27,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "nz8xp": {
+  "launched_with": "Read /tmp/inp/nz8xp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/nz8xp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 31,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "qpfg4": {
+  "launched_with": "Read /tmp/inp/qpfg4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/qpfg4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 33,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "cf2xz": {
+  "launched_with": "Read /tmp/inp/cf2xz/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/cf2xz/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 26,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "wm44x": {
+  "launched_with": "Read /tmp/inp/wm44x/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wm44x/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "jrbxt": {
+  "launched_with": "Read /tmp/inp/jrbxt/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jrbxt/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 27,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "n2k3g": {
+  "launched_with": "Read /tmp/inp/n2k3g/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/n2k3g/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 30,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "hwzjb": {
+  "launched_with": "Read /tmp/inp/hwzjb/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/hwzjb/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 27,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "p79hg": {
+  "launched_with": "Read /tmp/inp/p79hg/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/p79hg/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 12,
+  "opened": []
+ },
+ "r9gnp": {
+  "launched_with": "Read /tmp/inp/r9gnp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/r9gnp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 30,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "833n9": {
+  "launched_with": "Read /tmp/inp/833n9/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/833n9/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 32,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "b3k37": {
+  "launched_with": "Read /tmp/inp/b3k37/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/b3k37/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 36,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "sbjdz": {
+  "launched_with": "Read /tmp/inp/sbjdz/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/sbjdz/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 28,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "vtvf6": {
+  "launched_with": "Read /tmp/inp/vtvf6/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/vtvf6/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "fb2gw": {
+  "launched_with": "Read /tmp/inp/fb2gw/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/fb2gw/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 31,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "24vzx": {
+  "launched_with": "Read /tmp/inp/24vzx/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/24vzx/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 35,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "jp35w": {
+  "launched_with": "Read /tmp/inp/jp35w/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jp35w/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 28,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "xqqpz": {
+  "launched_with": "Read /tmp/inp/xqqpz/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/xqqpz/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14,
+  "opened": []
+ },
+ "zzj3d": {
+  "launched_with": "Read /tmp/inp/zzj3d/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/zzj3d/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14,
+  "opened": []
+ },
+ "wngnm": {
+  "launched_with": "Read /tmp/inp/wngnm/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wngnm/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 31,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "bbm2m": {
+  "launched_with": "Read /tmp/inp/bbm2m/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/bbm2m/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 28,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "h55k7": {
+  "launched_with": "Read /tmp/inp/h55k7/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/h55k7/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14,
+  "opened": []
+ },
+ "5qj6t": {
+  "launched_with": "Read /tmp/inp/5qj6t/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/5qj6t/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 31,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "csfqz": {
+  "launched_with": "Read /tmp/inp/csfqz/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/csfqz/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 33,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "mtgn4": {
+  "launched_with": "Read /tmp/inp/mtgn4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/mtgn4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 12,
+  "opened": []
+ },
+ "gsm9b": {
+  "launched_with": "Read /tmp/inp/gsm9b/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/gsm9b/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "jx5f3": {
+  "launched_with": "Read /tmp/inp/jx5f3/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/jx5f3/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 18,
+  "opened": []
+ },
+ "qtmv6": {
+  "launched_with": "Read /tmp/inp/qtmv6/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/qtmv6/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 36,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "hn3v4": {
+  "launched_with": "Read /tmp/inp/hn3v4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/hn3v4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 33,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "27zpw": {
+  "launched_with": "Read /tmp/inp/27zpw/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/27zpw/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 10,
+  "opened": []
+ },
+ "6wkpp": {
+  "launched_with": "Read /tmp/inp/6wkpp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/6wkpp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 27,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "pmwb4": {
+  "launched_with": "Read /tmp/inp/pmwb4/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/pmwb4/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 12,
+  "opened": []
+ },
+ "b8869": {
+  "launched_with": "Read /tmp/inp/b8869/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/b8869/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14,
+  "opened": []
+ },
+ "dz6qp": {
+  "launched_with": "Read /tmp/inp/dz6qp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/dz6qp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 14,
+  "opened": []
+ },
+ "3t5wn": {
+  "launched_with": "Read /tmp/inp/3t5wn/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3t5wn/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 26,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "tcw9p": {
+  "launched_with": "Read /tmp/inp/tcw9p/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/tcw9p/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 34,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "bb37h": {
+  "launched_with": "Read /tmp/inp/bb37h/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/bb37h/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 33,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "ks4wf": {
+  "launched_with": "Read /tmp/inp/ks4wf/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/ks4wf/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 34,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "3rhrk": {
+  "launched_with": "Read /tmp/inp/3rhrk/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/3rhrk/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13,
+  "opened": []
+ },
+ "wwkh9": {
+  "launched_with": "Read /tmp/inp/wwkh9/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wwkh9/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "r8fcw": {
+  "launched_with": "Read /tmp/inp/r8fcw/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/r8fcw/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "wk934": {
+  "launched_with": "Read /tmp/inp/wk934/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wk934/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "dnv4s": {
+  "launched_with": "Read /tmp/inp/dnv4s/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/dnv4s/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 28,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "gmshv": {
+  "launched_with": "Read /tmp/inp/gmshv/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/gmshv/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "r6srr": {
+  "launched_with": "Read /tmp/inp/r6srr/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/r6srr/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 33,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "tb94d": {
+  "launched_with": "Read /tmp/inp/tb94d/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/tb94d/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 25,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "m3mkz": {
+  "launched_with": "Read /tmp/inp/m3mkz/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/m3mkz/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 30,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "4qw7z": {
+  "launched_with": "Read /tmp/inp/4qw7z/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/4qw7z/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 35,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "vkkzh": {
+  "launched_with": "Read /tmp/inp/vkkzh/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/vkkzh/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 30,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "cr2dn": {
+  "launched_with": "Read /tmp/inp/cr2dn/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/cr2dn/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15,
+  "opened": []
+ },
+ "f64pr": {
+  "launched_with": "Read /tmp/inp/f64pr/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/f64pr/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 33,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "sh9b6": {
+  "launched_with": "Read /tmp/inp/sh9b6/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/sh9b6/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 35,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "mxdkn": {
+  "launched_with": "Read /tmp/inp/mxdkn/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/mxdkn/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 32,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "gss8s": {
+  "launched_with": "Read /tmp/inp/gss8s/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/gss8s/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 32,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ }
+}

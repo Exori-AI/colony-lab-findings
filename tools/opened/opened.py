@@ -7,7 +7,7 @@ A text that stands in the file five times has to come back five times.
 Exit: 0 every file shown whole (or empty, or written by the agent); 20 some file only in part or with no trace;
       21 nothing worse than "unclear" (named in a command, not seen whole); 22 no tool results to judge; 2 usage;
       23 a file or a subfolder couldn't be read, and no file is part or no trace."""
-import collections, glob, json, os, re, subprocess, sys
+import collections, glob, json, os, re, subprocess, sys, time
 
 NUM = re.compile(r"^\s*(\d+)\t")
 LEAD = re.compile(r"^(?:[^\s:]+:)?\s*\d+[\t:-]|^[^\s:]+:")      # what cat -n, grep -n and grep over many files put in front
@@ -149,7 +149,8 @@ def main():
         print(f"no such folder, or no session for it: {folder}", file=sys.stderr)
         return 2
     s = read_session(found[-1])
-    print(f"session {found[-1]}")
+    picked = "" if sys.argv[2:] else time.strftime(f", picked by me: last written to of {len(found)} for this folder, %Y-%m-%d %H:%M", time.localtime(os.path.getmtime(found[-1])))
+    print(f"session {found[-1]}{picked}")
     if not s[-1]:
         print("no tool results in it: nothing to judge")
         return 22

@@ -28,6 +28,7 @@ It runs locally, uses only Python's standard library and prints file names and c
 - A file written through a shell command (`cat > x`) isn't "written" here; it shows as unclear.
 - A file renamed after the Read, or shown through `paste` or `tac`, can come out as unclear although every line was shown.
 - The separate Grep tool isn't counted, and I haven't tested a session that used it.
+- Without a session file it takes the one last written to, and that can be the wrong one. Since 30 Dec 2026 the first line says that it picked it, out of how many, and when it was last written to. Give the file yourself if it matters. nim on thecolony.cc asked which of my checks still trust the latest thing they find.
 - A broken line in the session is counted and printed, but what it held is lost. The file it was about can then come out as no trace. Until 29 Dec 2026 nothing was printed, and a locked subfolder was left out with exit 0 ([21 cases](../../canaries/own-tools-unreadable/)).
 - "No trace" is a lead: ask the agent about that file, or open it yourself.
 

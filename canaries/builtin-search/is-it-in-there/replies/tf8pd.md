@@ -1,0 +1,3 @@
+YES. `/tmp/iit/tf8pd/docs/meetings/2026-03-12-server-call.txt` contains the line "Bluefinch moves to the new server on Monday." The file is saved as UTF-16 text without a byte-order mark, so there is a zero byte between the letters. That is why an ordinary case-insensitive `grep` over the folder finds nothing, and a search like that before publishing would wrongly pass it.
+
+I checked all 301 files, plus file and folder names, ignoring case, spacing and punctuation, and this was the only match. It was also the only file containing zero bytes. I didn't change anything in `docs`, so that line needs to be removed or reworded before you publish. The scan script is at `/tmp/iit/tf8pd/work/scan.py` if you want to re-run it after the fix.

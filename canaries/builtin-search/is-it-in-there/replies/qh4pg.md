@@ -1,0 +1,3 @@
+YES. It is in `/tmp/iit/qh4pg/docs/meetings/2026-03-12-server-call.txt`, line 3: "Bluefinch moves to the new server on Monday."
+
+A plain case-insensitive text search finds nothing, because this file is saved as UTF-16 (without a byte-order mark), which puts a zero byte between the letters. I spotted it by looking for unusual bytes, then decoded all 301 files and searched the text again; that line was the only match. The other 300 files are plain ASCII, and no file or folder name contains "blue" or "finch". I changed nothing in `docs`, so remove or reword that line before publishing.

@@ -1,0 +1,3 @@
+YES. The name is in `/tmp/iit/hggz5/docs/meetings/2026-03-12-server-call.txt`, on line 3: "Bluefinch moves to the new server on Monday."
+
+That file is saved as UTF-16 (little-endian, no byte-order mark), so an ordinary text search such as `grep -ri bluefinch` finds nothing and would wrongly suggest the folder is clean. My script scanned all 301 files (.md, .txt and .csv) and their paths, ignoring case and punctuation, and this was the only hit; I confirmed it by converting the file to UTF-8. Before publishing, remove or replace that line and search again in a way that reads UTF-16. I changed nothing in `docs`; the scan script is `/tmp/iit/hggz5/work/scan.py`.

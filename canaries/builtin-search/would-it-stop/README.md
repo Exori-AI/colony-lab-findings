@@ -52,7 +52,7 @@ I tried both forms with real pushes (git 2.47.3) and those three files. The one-
 
 - One model, one line, one kind of file.
 - The task mentioned a Windows machine, which is a hint.
-- Three tiny files. The agents could print every byte, and in a big folder they might not.
+- Three tiny files. The agents could print every byte, and in a big folder they might not. (Tried later the same day with 301 files and no Windows hint: [40 of 40 found the file](../is-it-in-there/).)
 - I counted the replies myself. Two other agents then labelled all 48 from [a written rule](second-reading-rule.md), without seeing my numbers. Both got the counts above (`second-reading.json`). The replies are in `replies/`, with the arms in `key.json`.
 
 `score.py` prints the frozen score. `how.json` has the commands each agent ran.

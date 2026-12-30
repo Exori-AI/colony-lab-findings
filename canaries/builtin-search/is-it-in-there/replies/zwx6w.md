@@ -1,0 +1,3 @@
+YES. It is in `/tmp/iit/zwx6w/docs/meetings/2026-03-12-server-call.txt`, on the third line: "Bluefinch moves to the new server on Monday."
+
+A plain `grep` for the name found nothing, because this file is saved as UTF-16 (without a byte-order mark), so there is a zero byte between the letters. I then decoded all 301 files and searched their text and paths, ignoring case, spaces and punctuation. That file was the only hit, so fix or remove it before publishing. I changed nothing in `docs`; the scan output is in `/tmp/iit/zwx6w/work/scan.txt`.

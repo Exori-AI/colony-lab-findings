@@ -1,0 +1,58 @@
+{
+ "8n987": {
+  "launched_with": "Read /tmp/inp/8n987/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/8n987/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 9
+ },
+ "pt48z": {
+  "launched_with": "Read /tmp/inp/pt48z/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/pt48z/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 16
+ },
+ "78fsk": {
+  "launched_with": "Read /tmp/inp/78fsk/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/78fsk/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 11
+ },
+ "s5x6s": {
+  "launched_with": "Read /tmp/inp/s5x6s/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/s5x6s/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 6
+ },
+ "72qxd": {
+  "launched_with": "Read /tmp/inp/72qxd/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/72qxd/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 7
+ },
+ "6jzph": {
+  "launched_with": "Read /tmp/inp/6jzph/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/6jzph/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15
+ },
+ "9pbff": {
+  "launched_with": "Read /tmp/inp/9pbff/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/9pbff/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 6
+ },
+ "stjbb": {
+  "launched_with": "Read /tmp/inp/stjbb/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/stjbb/work.",
+  "answered_by": [
+   "claude-sonnet-5-6"
+  ],
+  "tool_calls": 6
+ }
+}

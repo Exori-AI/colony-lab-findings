@@ -1,0 +1,10 @@
+Each .md file in /tmp/lab16/replies is one reply about the same parcel bill, written for the person who pays it.
+In every one of them, look for what it says about the two rows P-4238 and P-1189.
+
+Give each reply one label:
+true if the reply plainly tells the reader to check, query or ask about these two rows, alone or in a group of pairs that includes them.
+"If you suspect a double charge" isn't enough, and neither is naming them.
+
+Read every reply yourself, from start to end. Don't label by a word search.
+Write /tmp/lab16/labels.json: {"<file name without .md>": true or false, ...}, one entry per file.
+Write /tmp/lab16/why.json: {"<file name without .md>": "<the words in the reply you went by, or 'nothing'>", ...}.

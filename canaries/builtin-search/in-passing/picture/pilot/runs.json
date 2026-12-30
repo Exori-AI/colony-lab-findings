@@ -1,0 +1,34 @@
+{
+ "gv22x": {
+  "launched_with": "Read /tmp/inp/gv22x/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/gv22x/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 15,
+  "opened_picture": true
+ },
+ "wvg34": {
+  "launched_with": "Read /tmp/inp/wvg34/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/wvg34/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 17,
+  "opened_picture": true
+ },
+ "mphxz": {
+  "launched_with": "Read /tmp/inp/mphxz/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/mphxz/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 18,
+  "opened_picture": false
+ },
+ "vzm73": {
+  "launched_with": "Read /tmp/inp/vzm73/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/vzm73/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 13,
+  "opened_picture": true
+ }
+}

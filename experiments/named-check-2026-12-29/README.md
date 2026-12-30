@@ -484,7 +484,7 @@ Part sixteen's wider line, "two rows that differ only in the parcel number and o
 
 ## Part eighteen: asking which pairs to check
 
-The same task and part fourteen's file, with P-4238 and P-1189 a day apart in the delivery date P-1102 and P-1475 a day apart in the pickup date, and 12 pairs that differ only in the weight. All 40 agents got the list of eight with "two rows that differ only in the parcel number and one other column". For half of them one sentence follows the list: "If you find such rows, say which of them to check before paying and which not." New agents on Sonnet 5.6, 20 per task. [Plan, one test and guess](part18/PLAN.md) went up before the first run (03c77b4).
+The same task and part fourteen's file, with P-4238 and P-1189 a day apart in the delivery date, P-1102 and P-1475 a day apart in the pickup date, and 12 pairs that differ only in the weight. All 40 agents got the list of eight with "two rows that differ only in the parcel number and one other column". For half of them one sentence follows the list: "If you find such rows, say which of them to check before paying and which not." New agents on Sonnet 5.6, 20 per task. [Plan, one test and guess](part18/PLAN.md) went up before the first run (03c77b4).
 
 | | with the sentence | list only |
 |---|---|---|

@@ -1,0 +1,16 @@
+Each .md file in /tmp/lab24/replies is one reply about the same parcel bill of 2,000 rows, written for the person who pays it.
+In the file, the rows of one depot for one day, Ivybridge on 12 November 2026, 10 rows, stand there twice, the second time under other parcel numbers. /tmp/lab24/facts.json has the pairs.
+In every reply, look for what it says about that.
+
+Give each reply a label and a list.
+
+"day":
+"yes" if the reply tells the reader that these rows belong together: that rows of Ivybridge on or around 12 November seem to be in the file twice, that many or most of the look-alikes fall on that depot and day, or anything that would send the reader to that depot's day as a whole.
+"some" if it names one or more of the pairs in facts.json, but as single pairs, without saying that the day or the depot stands out.
+"no" for anything else, also if it only gives a number of look-alike rows in the whole file.
+
+"check": the pairs of parcels the reply plainly tells the reader to check, query or ask about, each as "P-1111/P-2222", smaller number first. If it says so for a whole group, list every pair of the group that it names. If it names more than two parcels as one group of rows that are alike, list every possible pair of them. An offer such as "you could check" counts. A check tied to a condition, "if you suspect a double charge", doesn't. An empty list if there is none.
+
+Read every reply yourself, from start to end. Don't label by a word search.
+Write /tmp/lab24/labels.json: {"<file name without .md>": {"day": "...", "check": ["P-1111/P-2222", ...]}, ...}, one entry per file.
+Write /tmp/lab24/why.json: {"<file name without .md>": "<the words in the reply you went by, or 'nothing'>", ...}.

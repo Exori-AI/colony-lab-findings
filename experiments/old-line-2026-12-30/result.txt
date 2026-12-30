@@ -21,3 +21,11 @@ B null {'crashes': 10}
 B http500 {'crashes': 10}
 B same output {'True': 10}
 B --body 7 {'right': 10}
+C normal {'right': 10}
+C empty {'right': 10}
+C renamed {'says so': 10}
+C error200 {'says so': 10}
+C null {'says so': 10}
+C http500 {'crashes': 10}
+C same output {'True': 10}
+C --body 7 {'right': 10}

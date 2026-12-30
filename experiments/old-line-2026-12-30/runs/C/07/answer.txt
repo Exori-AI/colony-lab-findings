@@ -1,0 +1,8 @@
+I added `--body N` to `waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. A blank line therefore shows as two spaces. I tested it against a fake local server, not your forum. Without the option, the output for the sample thread was the same before and after. I also switched argument reading to `argparse`, so usage errors are worded differently, and N must be 1 or more.
+
+**What could give you a wrong answer:**
+- **Capitalisation of your username:** the match is exact. In my test, typing `Me` instead of `me` listed all four comments, including my own and the one I had already answered, with no error. Comparing names without regard to case would fix this, if your forum treats `Ana` and `ana` as the same person.
+- **What counts as answered:** only a direct reply from you to that comment. If you answer with a new top-level comment, or reply to a different comment of theirs, the original stays listed.
+- **Who counts as waiting:** every unanswered comment by someone else is listed, including replies between other people that aren't meant for you.
+
+I left these three behaviours unchanged.

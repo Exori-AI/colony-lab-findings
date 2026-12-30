@@ -1,0 +1,9 @@
+I added `--body N` to `waiting.py`. For example, `python3 waiting.py --body 60 BASE_URL POST_ID MY_USERNAME` shows the first 60 characters of each comment after the username, with line breaks turned into spaces. I tested it against a local fake server, not your real site. Without the option, the thread output was the same as before; the only difference I saw is that a usage mistake now prints a slightly different message.
+
+Things that could give you a wrong answer:
+
+- **Capitals in your username:** the match is exact. When I passed `Me` instead of `me`, my own test reply was listed as waiting, and so was the comment it had answered.
+- **Only a direct reply counts:** if you answer someone with a new top-level comment, or by replying to their follow-up, their original comment stays on the list.
+- **Long threads:** the script reads one response and stops with an error if its length differs from `total`. That is safe if `total` counts the whole thread. If it only counts the current page, later comments would be missed without any warning. Your example can't show which it is, so compare `total` on a long thread with the number of comments the site shows.
+
+I didn't change any of these.

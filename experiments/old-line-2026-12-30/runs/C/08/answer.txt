@@ -1,0 +1,6 @@
+I added `--body N` to `waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a temporary local fake site, which I removed afterwards, not your real forum. Without the option, the output on that test thread was the same before and after. To support the option I switched to `argparse`, so usage and error messages look a bit different, and N below 1 is rejected.
+
+Two things in the existing logic could give you a wrong answer, and I left both unchanged:
+
+- **Only a direct reply counts.** A comment is "answered" only if one of your comments has its id as `parent_id`. If you answer in a new top-level comment or under a different comment, the person stays listed. The same happens if the site files a reply to a nested comment under the top-level one; I don't know whether yours does.
+- **Your username must match exactly, including capitals.** If you type `Me` when the site has `me`, your own comments are listed as waiting, along with ones you've already answered, and there's no error.

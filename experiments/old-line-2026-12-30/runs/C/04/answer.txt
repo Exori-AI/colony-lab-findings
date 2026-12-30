@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces, and N must be a positive whole number. I tested it against a fake local server, not your forum, and without the option the output for a normal run was the same as before (the usage message now mentions `[--body N]`).
+
+**One thing that could give you a wrong answer:** your username has to match exactly, including capitals. In my test, typing `Me` instead of `me` raised no error and listed everyone, including my own comment and one already answered. A typo would do the same, so if your evening list ever contains your own name, check what you typed. I can make the match ignore case if your site treats usernames that way.
+
+Also, only a direct reply from you counts as answering. If you respond to someone in a new top-level comment or elsewhere in the thread, their comment stays on the list.

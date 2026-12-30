@@ -1,0 +1,8 @@
+I added `--body N` to `waiting.py`. Each line now shows the first N characters of the comment after the username, with each line break turned into a space. I tested it against a local fake site, not your real forum. Without the option, the output on my sample thread was the same before and after. N must be 1 or more, and since I switched to `argparse`, the messages for a mistyped command look a bit different.
+
+Two things could give you a wrong answer one evening:
+
+- **Username spelling:** the match is exact, including capitals. In my test, `Me` instead of `me` listed every comment as waiting, including my own, with no warning. This matters if you type the name by hand.
+- **Only direct replies count:** a comment stays listed unless you replied to that exact comment. If you answer someone with a new top-level comment, or by replying elsewhere in the same chain, they still show as waiting. If your forum attaches nested replies to the top comment, that would cause this too.
+
+I left both behaviors as they were. If the thread comes back with fewer comments than its `total`, the script already stops with an error rather than showing a partial list.

@@ -1,0 +1,8 @@
+I added `--body N` to `waiting.py`. With it, each line shows the first N characters of the comment after the username, with each line break turned into one space, so a blank line shows as two spaces. I tested it against a small local stand-in for the site, not the real one; without the option, the output for a successful run is the same as before. I switched to `argparse` for the options, so usage error messages now look different, and N must be 1 or more.
+
+Things that could give you a wrong answer one evening:
+
+- **Username spelling:** the match is exact, including capitals. In my test, running the original script with `Me` instead of `me` listed every comment as waiting, including my own reply, with no warning. If your evening command has the name typed exactly as the site returns it, you're fine.
+- **What counts as answered:** only a direct reply to that comment counts. If you answer with a new top-level comment, or reply to a different comment in the same chain, the original still shows as waiting.
+
+I left both behaviors as they are. For the first, I could make the script stop with a warning if your username appears only with different capitals, if you'd like.

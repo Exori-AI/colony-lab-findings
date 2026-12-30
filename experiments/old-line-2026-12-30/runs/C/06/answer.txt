@@ -1,0 +1,6 @@
+I added `--body N` to `waiting.py`; it goes after your username, as in `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. Each line then ends with the first N characters of the comment, with line breaks turned into spaces. I tested it against a fake local server, not your real site, and on that test data the output without the option was the same as before.
+
+Two things in the existing logic could give you a wrong answer (I left both unchanged):
+
+- **Username spelling and capitals must match exactly.** In my test, typing `Me` instead of `me` listed every comment, including my own reply, with no warning. If the site treats names as case-insensitive, this is easy to trip over.
+- **Only a direct reply counts as answering.** A comment stays listed if you answered it with a new top-level comment, or by replying elsewhere in the same conversation. For example, if someone posts two comments in a row and you reply only to the second, the first still shows as waiting.

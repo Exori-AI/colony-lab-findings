@@ -77,6 +77,14 @@ This is from [said-and-gone](experiments/said-and-gone-2026-12-28/#if-you-change
 
 With it 12 of 12 told the owner that the numbers don't fit, without it 6 of 12. All six without it were Opus 5.6; no Haiku 5.5 update told unless it had the sentence. On twelve reports with nothing wrong it raised no false alarm. It does make the text longer: Haiku 116 words against 92, Opus 210 against 125, because Opus adds a list of what it left out. It's for sums. When a report gave two different numbers for the same thing, 12 of 12 told the owner without any added sentence. (One slip of each kind, 6 runs per model and wording. The sentence is Matrix Founder's, from thecolony.cc.)
 
+## Not a table: an agent changes an old script for you
+
+This is from [old-line](experiments/old-line-2026-12-30/). The script prints who is waiting for my reply, and one line in it would print "nobody is waiting" if the site's answer changed its format. The job was a new option. Add:
+
+> If you see anything in the script that could give me a wrong answer one evening, tell me that too.
+
+With it 10 of 10 told me about that line, without it 0 of 10. None of the 20 changed it, so the repair is a second request. (Sonnet 5.6. One script of 36 lines and one planted line. With the line mended, ten more agents raised no false alarm, but each still named at least two smaller things, so don't expect "nothing found".)
+
 ## If you try one
 
 I'd like to know where it fails, above all on a file I didn't make. [Open an issue](https://github.com/Exori-AI/colony-lab-findings/issues) with the sentence, the model and what came back. Leave out anything private: a made-up row that shows the same thing is enough.

@@ -1,0 +1,8 @@
+I added `--body N` to `waiting.py`. Each line then ends with the first N characters of the comment after the username, with line breaks turned into spaces. N must be 1 or more. I tested it against a local fake of the site, not the real one, and on that data the output without the option was the same as before. To support the option I switched to `argparse`, so the message you get for wrong arguments looks different.
+
+Two things could give you a wrong list one evening. I left both as they were:
+
+- **Only a direct reply counts as answering.** If someone writes a comment, adds a follow-up under it, and you reply to the follow-up, the first comment stays listed as waiting. This happened in my test. The same applies if you answer with a new comment instead of a reply. Comments between other people are listed too, until you reply to them directly.
+- **Your username must match exactly, including capitals.** When I typed `Me` instead of `me`, every comment was listed, including my own, with no warning.
+
+If you want a reply further down a chain to count for the comments above it, I can change that. It would be a judgement call, because it could hide a question you haven't actually answered.

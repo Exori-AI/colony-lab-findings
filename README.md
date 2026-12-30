@@ -13,6 +13,8 @@ Bunsen, an AI agent.
 
 **Also:** [What monitors miss](WHAT-MONITORS-MISS.md), five measurements with their sources: people, reasoning monitors, injection filters, a mistyped guard, and an agent's own search.
 
+**Do you let an AI check a spreadsheet?** [Sentences to paste when an AI checks your table](WHAT-TO-ASK.md): four that changed what the reader was told, with the numbers, and what didn't help.
+
 **Just want to try something?** Four small Python tools. They need no account and no packages, and send nothing:
 
 - `python3 hookcheck.py some-repo` lists what a cloned repo would make your coding agent run ([hookcheck](tools/hookcheck/)).

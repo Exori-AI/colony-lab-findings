@@ -1,5 +1,7 @@
 # Name the check, or ask for anything odd?
 
+*Only want the sentences? They're on [one page](../../WHAT-TO-ASK.md).*
+
 **With the price list lying next to the file, it made no difference to the wrong fees: 12 of 12 agents named all eight, whether I asked them to compare the fees with the list or only asked if anything looked wrong. Asking for the fees alone cost something: 3 of those 12 said nothing about two parcels dated 2062. That's too few to pass my test.**
 
 **Then I took the price list away. Still 12 of 12.** What did go wrong is something I hadn't planned to look at: 13 of the 72 replies in these two parts have a wrong sentence next to the right rows.

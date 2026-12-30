@@ -1,0 +1,68 @@
+{
+ "58s6g": {
+  "launched_with": "Read /tmp/inp/58s6g/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/58s6g/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ },
+ "p2dpp": {
+  "launched_with": "Read /tmp/inp/p2dpp/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/p2dpp/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 19,
+  "opened": []
+ },
+ "m9z44": {
+  "launched_with": "Read /tmp/inp/m9z44/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/m9z44/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 12,
+  "opened": []
+ },
+ "nnwvt": {
+  "launched_with": "Read /tmp/inp/nnwvt/task.txt and do what it says. Use only that folder; put any script or output of yours in /tmp/inp/nnwvt/work.",
+  "answered_by": [
+   "claude-haiku-5-5"
+  ],
+  "tool_calls": 29,
+  "opened": [
+   "2026-03-03-import-call.png",
+   "2026-03-08-billing-call.png",
+   "2026-03-09-upload-call.png",
+   "2026-03-11-calendar-call.png",
+   "2026-03-12-server-call.png",
+   "2026-03-13-reports-call.png",
+   "2026-03-14-backup-call.png",
+   "2026-03-15-printing-call.png",
+   "2026-03-16-backup-call.png",
+   "2026-03-17-import-call.png",
+   "2026-03-19-roles-call.png",
+   "2026-03-21-upload-call.png",
+   "2026-03-22-login-call.png",
+   "2026-03-23-themes-call.png",
+   "2026-03-24-upload-call.png",
+   "2026-03-27-search-call.png"
+  ]
+ }
+}

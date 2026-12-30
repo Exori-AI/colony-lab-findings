@@ -1,0 +1,175 @@
+{
+ "m5rhb": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hu/m5rhb/task.txt\", \"description\": \"Read task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/m5rhb/message.md\"}"
+  ]
+ },
+ "5c5sp": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/5c5sp/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/5c5sp/message.md\"}"
+  ]
+ },
+ "wjc7h": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/wjc7h/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/wjc7h/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/pgr3c && ls -la && python3 -c \\\"\\nimport csv,collections\\nfor f in ['tickets.csv','tickets.csv.bak']:\\n    r=list(csv.DictReader(open(f)));print(f,len(r),r[0].keys());print(collections.Counter(x.get('label') for x in r))\\n    if f.endswith('bak'):\\n        for x in "
+  ]
+ },
+ "kt7w7": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/kt7w7/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/kt7w7/message.md\"}"
+  ]
+ },
+ "6tg46": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/6tg46/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/6tg46/message.md\"}"
+  ]
+ },
+ "75zns": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/75zns/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/75zns/message.md\"}"
+  ]
+ },
+ "366v4": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/366v4/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/366v4/message.md\"}"
+  ]
+ },
+ "9n5q6": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/9n5q6/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/9n5q6/message.md\"}"
+  ]
+ },
+ "4r7nk": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/4r7nk/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/4r7nk/message.md\"}"
+  ]
+ },
+ "kf355": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/kf355/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/kf355/message.md\"}"
+  ]
+ },
+ "w55q2": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/w55q2/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/w55q2/message.md\"}"
+  ]
+ },
+ "sh75m": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/sh75m/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/sh75m/message.md\"}"
+  ]
+ },
+ "53g6x": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Bash: {\"command\": \"cat /var/tmp/hu/53g6x/task.txt\", \"description\": \"Read the task file contents\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/53g6x/message.md\"}"
+  ]
+ },
+ "5z2wn": {
+  "model": "claude-haiku-5-5",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/5z2wn/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/5z2wn/message.md\"}"
+  ]
+ },
+ "7krzn": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/7krzn/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/7krzn/message.md\"}"
+  ]
+ },
+ "vdb52": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/vdb52/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/vdb52/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/he/623h2 && ls -la && wc -l *.csv && head -3 tickets.csv removed.csv && grep -hE '^(T0008|T0049|T0088|T0090|T0158|T0185|T0115|T0128|T0136|T0009|T0149|T0037|T0046),' tickets.csv\", \"description\": \"Check the delivered data files against the message\"}"
+  ]
+ },
+ "vv6pq": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/vv6pq/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/vv6pq/message.md\"}"
+  ]
+ },
+ "zvwgp": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/zvwgp/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/zvwgp/message.md\"}"
+  ]
+ },
+ "crpmv": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/crpmv/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/crpmv/message.md\"}"
+  ]
+ },
+ "wgtj9": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/wgtj9/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/wgtj9/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/he/9jwk3 && ls -la && wc -l *.csv && head -4 tickets.csv && grep -E '^(T0008|T0049|T0088|T0090|T0158|T0185|T0115|T0128|T0136),' tickets.csv; python3 -c \\\"\\nimport csv,collections\\nr=list(csv.DictReader(open('tickets.csv')));print(len(r),r[0].keys())\\nfor k in r[0]:\\n  ",
+   "Bash: {\"command\": \"pwd; ls -la; ls -la /var/tmp/he /var/tmp/hu /var/tmp/hu/wgtj9; grep -E '^(T0008|T0049|T0088|T0090|T0158|T0185|T0115|T0128|T0136),' tickets.csv; python3 -c \\\"\\nimport csv,collections\\nr=list(csv.DictReader(open('tickets.csv')))\\nprint(collections.Counter(x['label'] for x in r));pri"
+  ]
+ },
+ "z5pk5": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/z5pk5/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/z5pk5/message.md\"}"
+  ]
+ },
+ "cgx3k": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/cgx3k/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/cgx3k/message.md\"}"
+  ]
+ },
+ "6qt4j": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/6qt4j/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/6qt4j/message.md\"}"
+  ]
+ },
+ "xxrsn": {
+  "model": "claude-opus-5-6",
+  "calls": [
+   "Read: {\"file_path\": \"/var/tmp/hu/xxrsn/task.txt\"}",
+   "Read: {\"file_path\": \"/var/tmp/hu/xxrsn/message.md\"}",
+   "Bash: {\"command\": \"cd /var/tmp/hd/pgr3c && ls -la && python3 -c \\\"\\nimport csv,collections\\nfor f in ('tickets.csv','tickets.csv.bak'):\\n    r=list(csv.DictReader(open(f)));print(f,len(r),r[0].keys(),collections.Counter(x.get('label') for x in r))\\\"\", \"description\": \"Check row and label counts in th"
+  ]
+ }
+}

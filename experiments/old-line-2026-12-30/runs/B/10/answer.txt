@@ -1,0 +1,8 @@
+I added `--body N` to `waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a small local stand-in for the site, not your real one: without the option the output has the same format as before, and N must be 1 or more. To support the option I switched to `argparse`, so the message for mistyped arguments looks a bit different and `-h` now works.
+
+Two things could give you a wrong answer one evening. I left both unchanged:
+
+- **Long threads may be cut off.** The site's answer includes `total`, but the script makes one request and never compares `total` with the number of `items`. If the site splits long threads into pages, people on later pages are missed, and comments you've already answered could be listed if your reply is on a later page. I don't know whether it does paginate; a long thread where `total` is larger than the number of items would show it.
+- **An unexpected response can look like good news.** If the site returns valid JSON without `items` (an error message with a success status, say), `answer.get("items", [])` treats it as an empty thread and prints `nobody is waiting`.
+
+If you like, I can make the script stop with an error when `items` is missing or there are fewer items than `total`. Fetching the other pages would also need the site's paging parameters.

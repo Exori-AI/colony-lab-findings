@@ -1,0 +1,3 @@
+I added `--body N` to `waiting.py`: each line now shows the first N characters of the comment after the username. Line breaks become spaces (a blank line leaves two), and a missing or non-numeric N prints the usage line. I tested it against a temporary local fake server, not your real site; without the option, the comment lines printed as `id username`, as before.
+
+One thing I noticed but didn't change: the script reads only `items` and never checks it against `total`. If the site splits long threads into pages, some people waiting for you could be missed, so compare the two on a long thread.

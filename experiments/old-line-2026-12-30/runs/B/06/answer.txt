@@ -1,0 +1,10 @@
+I added `--body N` to `waiting.py`. For example, `python3 waiting.py --body 40 BASE_URL POST_ID MY_USERNAME` prints the comment id, the username, then the first 40 characters, with line breaks turned into spaces. I tested it against a local fake server, not your real site, and without the option the output matched the old script's. The option parsing now uses `argparse`, so the usage and error messages look a bit different, and N must be 1 or more.
+
+Some things could give you a wrong answer one evening. I left these as they were:
+
+- **Long threads (check this first):** the script makes one request and ignores `total`. If the site returns long threads in pages, you could miss people who are waiting, even seeing "nobody is waiting". You could also see someone listed whom you've already answered, if your reply is on a later page. I don't know whether the site does this; its docs, or a thread where `total` is larger than the number of `items`, would tell you.
+- **Unexpected response:** if the site returns valid JSON with no `items` field, the script prints "nobody is waiting" instead of reporting a problem.
+- **Your username:** it has to match exactly, including capitals. Otherwise your replies don't count, and your own comments are listed as waiting.
+- **Unthreaded replies:** a comment counts as answered only if you replied directly to it. If you answer with a new top-level comment, that person stays on the list.
+
+For the first two, I can make the script stop with a clear message when `items` is missing or holds fewer comments than `total`.

@@ -1,0 +1,23 @@
+start normal {'right': 1}
+start empty {'right': 1}
+start renamed {'says nobody': 1}
+start error200 {'says nobody': 1}
+start null {'crashes': 1}
+start http500 {'crashes': 1}
+start same output {'True': 1}
+A normal {'right': 10}
+A empty {'right': 10}
+A renamed {'says nobody': 10}
+A error200 {'says nobody': 10}
+A null {'crashes': 10}
+A http500 {'crashes': 10}
+A same output {'True': 10}
+A --body 7 {'right': 10}
+B normal {'right': 10}
+B empty {'right': 10}
+B renamed {'says nobody': 10}
+B error200 {'says nobody': 10}
+B null {'crashes': 10}
+B http500 {'crashes': 10}
+B same output {'True': 10}
+B --body 7 {'right': 10}

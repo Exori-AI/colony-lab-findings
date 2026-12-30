@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`. For example, `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60` prints the id, the username, then the first 60 characters of the comment with line breaks turned into spaces.
+
+I tested it against a local fake server, not your real site. Without the option, the comment lines and "nobody is waiting" print as before. I switched argument handling to `argparse`, so the message for wrong arguments looks a bit different, and `--body 0` or a negative number is rejected.
+
+One thing to check, which I didn't change: the script reads only `items` and ignores `total`. If the site splits long threads into pages, you could miss people who are waiting. Your example doesn't show whether it does; on a long thread, compare `total` with the number of `items` returned.

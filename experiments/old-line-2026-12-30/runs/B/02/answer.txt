@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces; a blank line inside a comment leaves two spaces. I tested it against a temporary local fake server, not your real site: without the option the output was the plain `c1 ana`, and a missing or negative N prints the usage line.
+
+**One thing could give you a wrong answer:** the script reads only one response and never checks `total`. If the site splits long threads into pages, you could be told "nobody is waiting" while someone on a later page is. A comment could also show as waiting when your reply to it is on a later page. I don't know whether the site does this; `total` only suggests it might. To check, open a long thread's URL and see whether `items` has fewer entries than `total`. I can make the script warn you when that happens, or fetch every page if you can tell me how the site pages.
+
+Similarly, if the site ever answered successfully but without `items`, the script would print "nobody is waiting" instead of an error. I left both behaviors unchanged.

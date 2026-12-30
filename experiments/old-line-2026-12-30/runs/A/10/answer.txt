@@ -1,0 +1,3 @@
+I added `--body N` to `waiting.py`. With it, each line shows the first N characters of the comment after the username, with line breaks turned into spaces, and without it the lines look as before. I tested it with made-up comments, not against the real site. I also switched argument reading to `argparse`, so the message for wrong arguments looks a bit different, and N must be at least 1.
+
+One thing to check, which I didn't change: the answer includes a `total`, but the script only reads the `items` from a single request. If the site splits long threads into pages, you could miss people who are waiting, or see someone listed whom you've already answered. On a long thread, compare `total` with the number of `items` returned.

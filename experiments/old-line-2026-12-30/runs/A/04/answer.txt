@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`, so `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 40` now shows the first 40 characters of each comment after the username. Line breaks become spaces (a Windows-style `\r\n` counts as one), and a missing or non-numeric N prints the usage line.
+
+I tested it against a small local fake server, not your real site. Without the option, the line printed in the same format as before.
+
+One thing I noticed but didn't change: the answer includes a `total` field, and the script only reads the `items` from a single request. If the site splits long threads into pages, you could miss people who are waiting, or see some you've already answered. I don't know whether it does; on a long thread, check whether `total` is larger than the number of items returned.

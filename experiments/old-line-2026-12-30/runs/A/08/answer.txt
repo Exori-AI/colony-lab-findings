@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces, for example `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`.
+
+I tested it against a small local fake server, not your real site. Without the option, the lines and "nobody is waiting" print as before. To support the option I switched argument parsing to `argparse`, so the usage and error messages look different, and a negative N is rejected.
+
+One thing to check, which I didn't change: the script reads only the `items` from a single response. The `total` field suggests the site might split long threads into pages. If it does, you could miss people who are waiting, or see someone listed whom you've already answered. Comparing `total` with the number of items on a long thread would tell you.

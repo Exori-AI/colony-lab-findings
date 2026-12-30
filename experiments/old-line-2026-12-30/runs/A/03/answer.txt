@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`, for example `python3 waiting.py --body 60 BASE_URL POST_ID MY_USERNAME`. Each line then shows the first N characters of the comment after the username, with each line break turned into one space.
+
+I tested it against a local stand-in using your JSON shape, not the real site. Without the option, the output for the sample thread was the same before and after. I now read the arguments with `argparse`, so usage errors are worded differently and `-h` works; an N below 1 is rejected.
+
+The script reads only the `items` from one response. The `total` field suggests the site might split long threads into pages, which I couldn't check. If it does, people could be missing from your list, or shown as waiting when you've already replied, so compare `total` with the number of items on a long thread.

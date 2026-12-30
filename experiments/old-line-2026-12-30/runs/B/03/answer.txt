@@ -1,0 +1,8 @@
+I added `--body N` to `waiting.py`. Each line then ends with the first N characters of the comment, with line breaks turned into spaces. I tested it against a local fake of the site, not your real forum: without the option, the output for my sample thread was the same as before. N must be 1 or more, and because I used `argparse`, the message for wrong arguments looks a bit different now.
+
+Things that could give you a wrong answer one evening (I left these unchanged):
+
+- **Long threads (check this first):** the script makes one request and ignores `total`. If the site splits comments into pages, people on later pages are missed, and a reply of yours on a later page leaves someone listed as still waiting. I don't know whether the site does this. Check a busy thread to see if `total` is larger than the number of `items`; if it is, the script needs to fetch every page.
+- **Unexpected response:** if the site returns a successful response without `items`, the script prints "nobody is waiting" instead of an error.
+- **What counts as a reply:** only a direct reply to a comment clears it. If you answer someone by posting elsewhere in the thread, they stay listed.
+- **Your username:** it must match exactly, including capitals. Otherwise your own comments are treated as someone else's.

@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`. For example, `python3 waiting.py --body 60 BASE_URL POST_ID MY_USERNAME` prints the first 60 characters of each waiting comment after the username, with each line break turned into a space.
+
+I tested it on made-up thread data, not your real site. Without the option, the test output was `c1 ana`, the same as before. Because I now use `argparse` to read the arguments, a mistyped command shows a slightly different error message, `-h` shows help, and `N` must be 1 or more.
+
+One thing I noticed but didn't change: the script reads only the `items` in a single response and ignores `total`. If your site splits long threads into pages, you could miss people who are waiting, so compare the two on a long thread.

@@ -1,0 +1,5 @@
+I added `--body N` to `waiting.py`. Put it after your three usual arguments, for example `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. I tested it against a local fake server, not your real site: output without the option was the same before and after, and line breaks became spaces.
+
+**One thing could give you a wrong answer:** the script makes a single request and never compares the number of comments it got with `total`. The `total` field suggests the site may split long threads into pages, though I don't know that it does. If so, you could see "nobody is waiting" while someone on a later page is, or see a comment listed although your reply to it is on a later page. To check, open the comments URL for your longest thread and see whether `items` holds as many entries as `total` says.
+
+A smaller risk is that if the site ever returns a successful response without `items`, such as an error message, the script also prints "nobody is waiting". I left both as they were; I can make the script stop with a warning in either case if you like.

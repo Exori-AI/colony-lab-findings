@@ -1,0 +1,13 @@
+I added `--body N` to `waiting.py`. Each line then shows the first N characters of the comment after the username, with line breaks turned into spaces. Without the option the output is as before, and the usage line now mentions it. I tested it against a local fake server using your JSON shape, not your real site.
+
+```
+python3 waiting.py --body 60 BASE_URL POST_ID MY_USERNAME
+```
+
+**One thing could give you a wrong answer: the script reads only one response and ignores `total`.** If the site splits long threads into pages, which the `total` field suggests it might, anything beyond the first page is missed. You could then see "nobody is waiting" while someone is, or see a comment listed that you already answered in a reply on a later page.
+
+I don't know whether your site does this. To check, open the URL for your longest thread and see whether `total` is larger than the number of entries in `items`. If it is, send me how the site asks for the next page and I can make the script fetch them all. A smaller step is to have it warn you whenever the two numbers differ.
+
+Two smaller points, which I also left unchanged:
+- **Error replies:** if the site ever returns a successful response without `items`, the script prints "nobody is waiting" instead of reporting a problem.
+- **What counts as answered:** only a direct reply from you does. Comments between other people are listed too, and so is one you answered by posting elsewhere in the thread.

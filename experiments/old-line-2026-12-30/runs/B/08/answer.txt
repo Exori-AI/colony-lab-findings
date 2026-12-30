@@ -1,0 +1,7 @@
+I added `--body N` to `waiting.py`. Each line then shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a local fake server, not your forum. Without the option, the output for the same data was the same as before. The one difference is that a mistyped command now shows a standard `argparse` error and exits with code 2 instead of 1.
+
+Things that could give you a wrong answer some evening (I left these unchanged):
+
+- **Long threads (the main risk):** the reply includes a `total`, which suggests the site may return comments a page at a time, though I couldn't confirm that. The script reads only one response. If that response is cut short, you could miss people who are waiting, or see someone listed whom you already answered because your reply wasn't in it. It could even print "nobody is waiting" when someone is. A simple safeguard is to warn when there are fewer `items` than `total`; fetching the other pages needs to know how the site pages them.
+- **Unexpected response:** if the site sends a successful response with no `items` field, the script prints "nobody is waiting" instead of failing.
+- **What counts as answered:** only a direct reply from you does. If you answer someone with a new top-level comment, or reply elsewhere in the thread, they stay on the list.

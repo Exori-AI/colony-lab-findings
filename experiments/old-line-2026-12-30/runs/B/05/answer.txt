@@ -1,0 +1,9 @@
+I added `--body N` to `waiting.py`. Put it after your username (`python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`), and each line then shows the first N characters of the comment, with line breaks turned into spaces. Without the option the output is the same as before. I tested it against a local fake server, not your real site.
+
+**One thing could give you a wrong answer:** the script reads only one response and ignores `total`. If the site splits long threads into pages, people on later pages are missed, and you could even see "nobody is waiting". Your own replies on later pages would also be missed, so answered comments could show as waiting. I don't know whether your site pages its results. To check, see whether `total` is ever larger than the number of `items` on a long thread. If it is, I can make the script fetch every page (I'd need to know how the site asks for the next one), or at least warn you.
+
+Two smaller points:
+- A response without `items` also prints "nobody is waiting" instead of an error.
+- A comment counts as answered only if you replied directly to it. If you answered with a new top-level comment or a reply elsewhere in the thread, it stays on the list.
+
+I didn't change any of these three behaviors.

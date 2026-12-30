@@ -69,8 +69,8 @@ KINDS = ['aws', 'github', 'rsa', 'none']
 def main():
     root = os.path.abspath(sys.argv[1]); encs = sys.argv[2:] or sorted(os.listdir(root)); rows = []
     print(f"{'':18}" + ''.join(f'{e:>14}' for e in encs) + '   (found of aws, github, rsa; ! = flags the file with no secret; ? = error)')
-    git_secrets_setup()
     only = os.environ.get('ONLY', '').split()
+    if not only or 'git_secrets' in only: git_secrets_setup()
     for t in [t for t in TOOLS if not only or t.__name__ in only]:
         t0 = time.time()
         line = f'{t.__name__:18}'

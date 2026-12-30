@@ -1,0 +1,904 @@
+[
+{
+"tool": "betterleaks_files",
+"enc": "mixed-append",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~116 bytes (116 bytes) in 995ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "mixed-append",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~67 bytes (67 bytes) in 723ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "mixed-append",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=deploy.pem\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~1714 bytes (1.71 KB) in 794ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "mixed-append",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~39 bytes (39 bytes) in 680ms\n8:42PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "nul-first",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~105 bytes (105 bytes) in 821ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "nul-first",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~56 bytes (56 bytes) in 781ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "nul-first",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=deploy.pem\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~1703 bytes (1.70 KB) in 773ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "nul-first",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~28 bytes (28 bytes) in 506ms\n8:42PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16be-bom",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~104 bytes (104 bytes) in 771ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16be-bom",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~55 bytes (55 bytes) in 703ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16be-bom",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=deploy.pem\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~1702 bytes (1.70 KB) in 691ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16be-bom",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~27 bytes (27 bytes) in 527ms\n8:42PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~104 bytes (104 bytes) in 808ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~55 bytes (55 bytes) in 720ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=deploy.pem\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~1702 bytes (1.70 KB) in 786ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~27 bytes (27 bytes) in 590ms\n8:42PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le-bom",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~104 bytes (104 bytes) in 789ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le-bom",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~55 bytes (55 bytes) in 714ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le-bom",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=deploy.pem\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~1702 bytes (1.70 KB) in 593ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf16le-bom",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~27 bytes (27 bytes) in 572ms\n8:42PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~102 bytes (102 bytes) in 721ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~54 bytes (54 bytes) in 790ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=deploy.pem\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~1675 bytes (1.67 KB) in 678ms\n8:42PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:42PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:42PM INF scanned ~25 bytes (25 bytes) in 510ms\n8:42PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8-bom",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:42PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~107 bytes (107 bytes) in 712ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8-bom",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~58 bytes (58 bytes) in 789ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8-bom",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=deploy.pem\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1705 bytes (1.71 KB) in 844ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "utf8-bom",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~30 bytes (30 bytes) in 712ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "mixed-append",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~116 bytes (116 bytes) in 986ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "mixed-append",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~67 bytes (67 bytes) in 789ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "mixed-append",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1714 bytes (1.71 KB) in 692ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "mixed-append",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~39 bytes (39 bytes) in 590ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "nul-first",
+"kind": "aws",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~0 bytes (0) in 593ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "nul-first",
+"kind": "github",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~0 bytes (0) in 863ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "nul-first",
+"kind": "rsa",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~0 bytes (0) in 674ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "nul-first",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~0 bytes (0) in 597ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16be-bom",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~104 bytes (104 bytes) in 634ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16be-bom",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~55 bytes (55 bytes) in 809ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16be-bom",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1702 bytes (1.70 KB) in 682ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16be-bom",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~27 bytes (27 bytes) in 583ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~104 bytes (104 bytes) in 813ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~55 bytes (55 bytes) in 894ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1702 bytes (1.70 KB) in 644ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~27 bytes (27 bytes) in 589ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le-bom",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~104 bytes (104 bytes) in 784ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le-bom",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~55 bytes (55 bytes) in 709ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le-bom",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1702 bytes (1.70 KB) in 771ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf16le-bom",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~27 bytes (27 bytes) in 586ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~102 bytes (102 bytes) in 709ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~54 bytes (54 bytes) in 718ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1675 bytes (1.67 KB) in 609ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~25 bytes (25 bytes) in 509ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8-bom",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~107 bytes (107 bytes) in 771ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8-bom",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~58 bytes (58 bytes) in 699ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8-bom",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~1705 bytes (1.71 KB) in 600ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "utf8-bom",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~30 bytes (30 bytes) in 508ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-append",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~12104 bytes (12.10 KB) in 682ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-append",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~12055 bytes (12.06 KB) in 599ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-append",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=deploy.pem\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~13702 bytes (13.70 KB) in 579ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-append",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~12027 bytes (12.03 KB) in 431ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-append",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~12104 bytes (12.10 KB) in 689ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-append",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~12055 bytes (12.06 KB) in 603ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-append",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~13702 bytes (13.70 KB) in 582ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-append",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~12027 bytes (12.03 KB) in 511ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-101000",
+"kind": "aws",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~101208 bytes (101.21 KB) in 507ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-101000",
+"kind": "github",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~101110 bytes (101.11 KB) in 499ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-101000",
+"kind": "rsa",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=deploy.pem\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~104412 bytes (104.41 KB) in 601ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-101000",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~101054 bytes (101.05 KB) in 561ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-99000",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~99104 bytes (99.10 KB) in 672ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-99000",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~99055 bytes (99.06 KB) in 698ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-99000",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=deploy.pem\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~100706 bytes (100.71 KB) in 583ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_files",
+"enc": "late-99000",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF auto: selected source source=filesystem target=.env\n8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~99027 bytes (99.03 KB) in 499ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-101000",
+"kind": "aws",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~101208 bytes (101.21 KB) in 582ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-101000",
+"kind": "github",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~101110 bytes (101.11 KB) in 494ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-101000",
+"kind": "rsa",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~104412 bytes (104.41 KB) in 481ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-101000",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~101054 bytes (101.05 KB) in 566ms\n8:43PM INF no leaks found\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-99000",
+"kind": "aws",
+"n": 1,
+"why": [
+"aws-access-token"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~99104 bytes (99.10 KB) in 686ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-99000",
+"kind": "github",
+"n": 1,
+"why": [
+"github-pat"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~99055 bytes (99.06 KB) in 695ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-99000",
+"kind": "rsa",
+"n": 1,
+"why": [
+"private-key"
+],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~100706 bytes (100.71 KB) in 532ms\n8:43PM WRN leaks found: 1\n"
+]
+},
+{
+"tool": "betterleaks_git",
+"enc": "late-99000",
+"kind": "none",
+"n": 0,
+"why": [],
+"err": [
+"8:43PM INF starting scan config_hash=396b0362e7e1097e7fad49bfbe352afb9f5a7120c0b34400fa41fb19e27aa88c\n8:43PM INF scanned ~99027 bytes (99.03 KB) in 505ms\n8:43PM INF no leaks found\n"
+]
+}
+]

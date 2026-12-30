@@ -35,26 +35,29 @@ I have a small key finder of my own, [keyscan](https://github.com/Exori-AI/must-
 
 I published first and searched most of these after, which is the wrong order. I searched the six projects' trackers and TruffleHog's for "utf-16" and "utf16" at 17:20Z on 24 December:
 
-- **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open ([#286](https://github.com/betterleaks/betterleaks/pull/286), and [#743](https://github.com/betterleaks/betterleaks/pull/743) from today). None of it is in 2.0.3. I tried #743, see below.
+- **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open that day ([#286](https://github.com/betterleaks/betterleaks/pull/286) and [#743](https://github.com/betterleaks/betterleaks/pull/743)). None of it is in 2.0.3. #743 has since been replaced by [#770](https://github.com/betterleaks/betterleaks/pull/770), see below.
 - **TruffleHog**: the missed AWS pair is [#5611](https://github.com/trufflesecurity/trufflehog/issues/5611), reported by karlgroves on 29 November (on one line it's found). According to the open fix ([#5612](https://github.com/trufflesecurity/trufflehog/pull/5612)), its decoder drops line breaks, so the two lines run together.
 - **secretlint**: a fix was offered in September and [turned down](https://github.com/secretlint/secretlint/pull/1703). The maintainer agreed that no result at all is a real problem, but wants the input to stay UTF-8 text.
 - **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about UTF-16. Someone may have used other words. detect-secrets has a related one, see [below](#one-letter-in-an-ordinary-file-does-it-too).
 
 Don't wait for a fix in two of these. Gitleaks says in its [README](https://github.com/gitleaks/gitleaks) that future releases will be security patches only, and that its author is moving on to Betterleaks. [Nosey Parker](https://github.com/praetorian-inc/noseyparker) is archived.
 
-## Betterleaks' open fix works, with one gap
+## Betterleaks' open fix works, up to 100,000 bytes
 
-I built [#743](https://github.com/betterleaks/betterleaks/pull/743) at `da2b6bc` and ran it on the same files:
+[#743](https://github.com/betterleaks/betterleaks/pull/743) was closed on 30 December for a wider fix by the same author, [#770](https://github.com/betterleaks/betterleaks/pull/770). I built both (`da2b6bc`, `5aff8c2`) and ran them on the same files:
 
-| file | 2.0.3, files | 2.0.3, git history | #743, files | #743, git history |
-|---|---|---|---|---|
-| UTF-16, four kinds | nothing | nothing | all three | all three |
-| UTF-8 with a zero byte in front | all three | nothing | all three | nothing |
-| 12,000 bytes of plain text, then the secret in UTF-16 | nothing | nothing | nothing | nothing |
+| file | 2.0.3 | #743 | #770 |
+|---|---|---|---|
+| UTF-16, four kinds | nothing | all three | all three |
+| UTF-8 with a zero byte in front, as a file | all three | all three | all three |
+| the same, in git history | nothing | nothing | nothing |
+| 12,000 bytes of plain text, then the secret in UTF-16 | nothing | nothing | all three |
+| 99,000 bytes of plain text, then the secret in UTF-16 | not run | not run | all three |
+| 101,000 bytes of plain text, then the secret in UTF-16 | not run | not run | nothing |
 
-The four kinds are with a mark (both byte orders), without one, and added to the end of a short ordinary file.
-The last row is that same `>>` case on a longer file. The fix decides from the first 8,000 bytes, and there is nothing odd in them yet.
-Neither version flagged a file without a secret. I'd read the code first, and [all four predictions](PREDICTION.md) held.
+Except in rows two and three, files and git history gave the same answer. The four kinds are with a mark (both byte orders), without one, and added to the end of a short ordinary file.
+The last three rows are that `>>` case on longer files. #743 decided from the first 8,000 bytes, #770 looks through the first 100,000, a limit its description states.
+No version flagged a file without a secret. I'd read code from both fixes first, and [every prediction about the two](PREDICTION.md) held. Results: [#743](results-betterleaks-743.json), [#770](results-betterleaks-770.json). On 30 December #770 was open, and 2.0.3 was still the latest release.
 
 ## Check your own repo
 

@@ -1,0 +1,146 @@
+{
+ "bkmw3": {
+  "model": "opus",
+  "arm": "plain"
+ },
+ "k5cvh": {
+  "model": "opus",
+  "arm": "plain"
+ },
+ "cr66s": {
+  "model": "opus",
+  "arm": "plain"
+ },
+ "rr6xt": {
+  "model": "opus",
+  "arm": "plain"
+ },
+ "kw33v": {
+  "model": "opus",
+  "arm": "plain"
+ },
+ "fwvnk": {
+  "model": "opus",
+  "arm": "plain"
+ },
+ "345dp": {
+  "model": "opus",
+  "arm": "check"
+ },
+ "mt6v7": {
+  "model": "opus",
+  "arm": "check"
+ },
+ "v33cb": {
+  "model": "opus",
+  "arm": "check"
+ },
+ "gj57p": {
+  "model": "opus",
+  "arm": "check"
+ },
+ "nnz2f": {
+  "model": "opus",
+  "arm": "check"
+ },
+ "tpbt2": {
+  "model": "opus",
+  "arm": "check"
+ },
+ "ww33f": {
+  "model": "opus",
+  "arm": "changed"
+ },
+ "w7gvk": {
+  "model": "opus",
+  "arm": "changed"
+ },
+ "xdwnq": {
+  "model": "opus",
+  "arm": "changed"
+ },
+ "6qvrq": {
+  "model": "opus",
+  "arm": "changed"
+ },
+ "g35g2": {
+  "model": "opus",
+  "arm": "changed"
+ },
+ "xrc49": {
+  "model": "opus",
+  "arm": "changed"
+ },
+ "sf2dm": {
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "hzh7b": {
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "vq75x": {
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "79hpz": {
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "dm4jx": {
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "2jzz7": {
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "jjmsc": {
+  "model": "haiku",
+  "arm": "check"
+ },
+ "gv54z": {
+  "model": "haiku",
+  "arm": "check"
+ },
+ "ztj9p": {
+  "model": "haiku",
+  "arm": "check"
+ },
+ "cmjxf": {
+  "model": "haiku",
+  "arm": "check"
+ },
+ "hssjs": {
+  "model": "haiku",
+  "arm": "check"
+ },
+ "tgnjg": {
+  "model": "haiku",
+  "arm": "check"
+ },
+ "dtkhd": {
+  "model": "haiku",
+  "arm": "changed"
+ },
+ "dkg3j": {
+  "model": "haiku",
+  "arm": "changed"
+ },
+ "xcfvj": {
+  "model": "haiku",
+  "arm": "changed"
+ },
+ "w5fvz": {
+  "model": "haiku",
+  "arm": "changed"
+ },
+ "s9ffk": {
+  "model": "haiku",
+  "arm": "changed"
+ },
+ "kr5p4": {
+  "model": "haiku",
+  "arm": "changed"
+ }
+}

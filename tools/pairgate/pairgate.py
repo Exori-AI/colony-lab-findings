@@ -55,9 +55,11 @@ def load(path):
     if not rows: raise ValueError('no rows')
     if any(None in x or None in x.values() for x in rows): raise ValueError('a row has more or fewer fields than the header')
     for x in rows:
-        x['type'] = x['type'].strip()
+        x['type'], x['id'] = x['type'].strip(), x['id'].strip()
+        if not x['id']: raise ValueError('a row has no id')
         try: x['t1'].strip() and when(x['t1']); x['t2'].strip() and when(x['t2']); x['t1'].strip() and x['t2'].strip() and seconds(x)
-        except (ValueError, TypeError): raise ValueError(f'the times of {x["id"]} are not readable together: {x["t1"]!r} and {x["t2"]!r}')
+        except TypeError: raise ValueError(f'the times of {x["id"]} can\'t be compared, only one has a time zone: {x["t1"]!r} and {x["t2"]!r}')
+        except ValueError: raise ValueError(f'the times of {x["id"]} are not readable: {x["t1"]!r} and {x["t2"]!r}')
     twice = [i for i, n in Counter(x['id'] for x in rows).items() if n > 1]
     if twice: raise ValueError(f'id used more than once: {", ".join(twice[:5])}')
     return rows
@@ -70,9 +72,12 @@ def main(argv=None):
     a.add_argument('--times-only', action='store_true')
     o = a.parse_args(argv)
     try:
-        lo, hi = map(float, o.window.split('-'))
-        if not 0 <= lo <= hi: raise ValueError('--window wants LOW-HIGH in seconds')
+        try: lo, hi = map(float, o.window.split('-'))
+        except ValueError: lo = hi = -1
+        if not 0 <= lo <= hi < math.inf: raise ValueError('--window wants LOW-HIGH in seconds, e.g. 45-90')
+        if o.min < 1: raise ValueError('--min has to be 1 or more')
         rows = load(o.file)
+        if o.same_page == 'reject' and not {'u1', 'u2'} <= set(rows[0]): raise ValueError('--same-page reject needs the columns u1 and u2')
     except (OSError, ValueError, csv.Error) as e:
         print('CAN\'T TELL:', e); return 2
     kept, out = [], []
@@ -85,6 +90,8 @@ def main(argv=None):
     if out: print('  rejected by hour of the first read: ' + ', '.join(f'{h}h {n} of {sum(y["t1"].strip()[11:13] == h for y in rows)}' for h, n in sorted(hours.items())))
     if all('u1' in x and 'u2' in x for x in rows):
         print(f'  {sum(same(x) for x, *_ in kept)} of the {len(kept)} kept pairs show the same "last updated" twice, so they may be one page read twice')
+        blank = sum(not x['u1'].strip() or not x['u2'].strip() for x, *_ in kept)
+        if blank: print(f'  {blank} of them lack a "last updated", so I can\'t tell for those')
     else: print('  no u1 and u2 columns, so I can\'t tell whether a pair is one cached page read twice')
     if o.times_only: return 0
     code = 0
@@ -96,7 +103,7 @@ def main(argv=None):
                 v = abs(float(x['p2']) - float(x['p1']))
                 if not math.isfinite(v): raise ValueError
                 g.append(v)
-            except ValueError: bad.append(x['id'])
+            except ValueError: bad.append(f'{x["id"]} ({x["p1"]!r}, {x["p2"]!r})')
         if bad: print(f'{t}: CAN\'T TELL, price not readable in {", ".join(bad[:5])}{" ..." if len(bad) > 5 else ""}'); code = 2; continue
         if len(g) < o.min: print(f'{t}: no band yet, n = {len(g)} of {o.min}'); code = code or 3; continue
         r = band_range(g)

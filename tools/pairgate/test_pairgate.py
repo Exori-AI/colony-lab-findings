@@ -49,6 +49,21 @@ class T(unittest.TestCase):
     def test_one_instant_written_two_ways(self):
         t = HEAD.strip() + ',u1,u2\n' + row(1, 60).strip() + ',2026-12-31T10:00:00Z,2026-12-31T11:00:00+01:00\n'
         self.assertIn('1 of the 1 kept pairs show the same', run(t)[1])
+    def test_a_space_does_not_make_a_new_id(self):
+        self.assertIn('id used more than once: 1', run(HEAD + row(1, 60) + row('1 ', 60))[1])
+    def test_reject_needs_the_columns(self):
+        c, out = run(HEAD + ''.join(row(i, 60) for i in range(100)), '--same-page', 'reject'); self.assertEqual(c, 2); self.assertIn('needs the columns', out)
+    def test_blank_last_updated_is_said(self):
+        t = HEAD.strip() + ',u1,u2\n' + row(1, 60).strip() + ',a,\n' + row(2, 60).strip() + ',a,b\n'
+        self.assertIn('1 of them lack', run(t)[1])
+    def test_settings_that_make_no_sense(self):
+        f = HEAD + row(1, 60)
+        for a in (('--min', '0'), ('--window', '90-45'), ('--window', '45'), ('--window', '45-inf'), ('--window', 'nan-nan')):
+            c, out = run(f, *a); self.assertEqual(c, 2, a); self.assertIn(a[0], out)
+    def test_it_says_which_reason(self):
+        self.assertIn('only one has a time zone', run(HEAD + 'x,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00,1,2\n')[1])
+        self.assertIn("£5.50", run(HEAD + 'x,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00Z,1,£5.50\n')[1])
+    def test_a_row_without_an_id(self): self.assertIn('a row has no id', run(HEAD + row('', 60))[1])
     def test_cannot_tell(self):
         for t in ('', HEAD, 'id,type,t1,t2,p1\n1,a,b,c,d\n', HEAD + row(1, 60) * 2, HEAD + '1,win,2026-12-31T10:00:00Z\n'):
             c, out = run(t); self.assertEqual(c, 2, t); self.assertIn("CAN'T TELL", out)

@@ -26,7 +26,7 @@ So spreading the pairs over days matters more than being strict about the minute
 
 ## Limits
 
-One quiet week between holidays, three coins, one exchange. Tezos often doesn't trade for a minute: 65% of its gaps are 0, and its price moves in coarse steps, which is why it behaves differently.
+One week around Christmas, three coins, one exchange. Tezos often doesn't trade for a minute: 65% of its gaps are 0, and its price moves in coarse steps, which is why it behaves differently.
 A coin isn't a betting line, which can stand still for hours and then jump on news. I'd expect one sitting to do worse there, but I haven't measured it.
 I ran the coverage a second time to get the decimals in guess 3. The other numbers are from the first run.
 

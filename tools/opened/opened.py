@@ -47,8 +47,8 @@ def text_of(content):
 
 
 def read_session(path):
-    """-> {file: {line number: text}}, {file: edited-in lines}, files opened, files written, (command, cwd), shell output lines, broken lines, tool results"""
-    seen, edits, opened, written, cmds, out, broken, results = {}, {}, set(), set(), [], collections.Counter(), 0, 0
+    """-> {file: {line number: text}}, {file: edited-in lines}, files opened, files written, (command, cwd), shell output lines, times of compactions, broken lines, tool results"""
+    seen, edits, opened, written, cmds, out, shrunk, broken, results = {}, {}, set(), set(), [], collections.Counter(), [], 0, 0
     for f in [path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True):
         uses = {}
         for line in open(f, encoding="utf-8", errors="replace"):
@@ -57,6 +57,8 @@ def read_session(path):
             except ValueError:
                 broken += bool(line.strip())
                 continue
+            if f == path and d.get("subtype") == "compact_boundary":
+                shrunk.append(str(d.get("timestamp") or "an unknown time"))
             a = d.get("attachment") or {}
             got = (a.get("content") or {}).get("file") if a.get("type") == "file" and isinstance(a.get("content"), dict) else None
             if got and got.get("filePath"):                                      # came in with the prompt as @file
@@ -85,7 +87,7 @@ def read_session(path):
                         edits.setdefault(p, collections.Counter()).update(x.strip() for x in str(arg.get("new_string", "")).split("\n"))
                     elif name == "Write":
                         written.add(p)
-    return seen, edits, opened, written, cmds, out, broken, results
+    return seen, edits, opened, written, cmds, out, shrunk, broken, results
 
 
 def named(p, cmds):
@@ -161,6 +163,8 @@ def main():
     for d in locked(folder):
         got.setdefault("unread", []).append(d)
         print(f"{'unread':9} {d}{os.sep}   (this tool can't open the folder, so its files aren't in the list)")
+    if s[-3]:
+        print(f"compacted {len(s[-3])} time(s), last at {s[-3][-1]}: a file shown before that may no longer be in the prompt")
     if s[-2]:
         print(f"{s[-2]} broken line(s) in the session: what they held isn't counted, so a file here may have been opened after all")
     print(f"{len(names)} files: " + ", ".join(f"{len(v)} {k}" for k, v in sorted(got.items())))

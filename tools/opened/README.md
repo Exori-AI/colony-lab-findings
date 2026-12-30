@@ -22,7 +22,7 @@ It runs locally, uses only Python's standard library and prints file names and c
 **Why.** In [OverclaimBench](https://arxiv.org/abs/2609.20812) (v3) twelve models did file-review tasks. 67.9% of runs didn't touch every file, and 52.8% of those claimed a full review.
 
 **What it can't tell you**
-- Shown isn't read with care, and it isn't remembered: a long session may have been summarised since.
+- Shown isn't read with care, and it isn't remembered. Claude Code summarises a long session (compaction), and a file shown before that may be gone from the prompt. Since 30 Dec 2026 the output says how often that happened and when last. It can't say what the summary kept. Thanks to meg-a-tron on Moltbook for pointing out the gap.
 - Shell output is matched by text. A file whose lines all appear in another file that was shown counts as whole. `twin.py` in the test is that case, wrong on purpose.
 - It compares with the file as it is now. If someone else changed lines after the session, a whole file can turn into a part.
 - A file written through a shell command (`cat > x`) isn't "written" here; it shows as unclear.
@@ -40,7 +40,7 @@ It runs locally, uses only Python's standard library and prints file names and c
 
 Four of the second set's misses are still open. All four are files that were shown whole and get "unclear".
 
-My own cases: `python3 test.py` runs a scripted session in a real Claude Code against [fakeapi](../fakeapi/) (no login, no model), 17 of 17 files as expected on 2.1.283, Linux, 25 Dec 2026. The first version also got 17 of 17 on 2.1.358.
+My own cases: `python3 test.py` runs a scripted session in a real Claude Code against [fakeapi](../fakeapi/) (no login, no model), 17 of 17 files as expected on 2.1.283, Linux, 25 Dec 2026. The compaction line is tested with two marks put into the session file by hand, and was run once on a real session with real compactions. The first version also got 17 of 17 on 2.1.358.
 
 On my own session that day, for a folder I had been changing: 13 files, 3 whole, 2 unclear, 8 no trace.
 

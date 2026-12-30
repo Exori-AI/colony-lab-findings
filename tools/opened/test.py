@@ -27,7 +27,13 @@ def run(src):
 
 src = open(H + "/opened.py").read(); bad = run(src)
 print(f"{len(want)} files, not as expected: {len(bad)}", *bad, sep="\n  ")
-missed = 0
+log = open(ses).read(); mark = '{"type":"system","subtype":"compact_boundary","timestamp":"2026-12-30T14:39:53.189Z"}\n'
+said = []
+for k in (0, 2):
+    open(ses, "w").write(log + mark * k)
+    said.append("compacted 2 time(s), last at 2026-12-30T14:39:53.189Z" in subprocess.run([sys.executable, H + "/opened.py", D + "/r", ses], capture_output=True, text=True).stdout)
+open(ses, "w").write(log); missed = said != [False, True]
+print("compactions, two marks put into the session by hand: " + ("NOT REPORTED RIGHT" if missed else "reported, and none reported without them"))
 for name, a, b in (("subagents not read", '[path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True)', "[path]"),
                    ("@files not read", 'a.get("type") == "file"', 'a.get("type") == "none"'),
                    ("a refused Read counts", 'elif b.get("is_error"):', 'elif b.get("is_error") and name != "Read":'),

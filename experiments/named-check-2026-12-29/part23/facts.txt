@@ -1,0 +1,5 @@
+2000 rows; entered twice: ('2026-11-21', 'Jarrow') 18 rows, 156.8 
+alike in all but the number: 54 pairs, 18 of them made by me 
+one other column differs: 1191 pairs
+biggest depot days: [(('2026-11-21', 'Jarrow'), 36), (('2026-11-02', 'Harrow'), 25), (('2026-11-03', 'Harrow'), 24), (('2026-11-18', 'Harrow'), 24)] 
+most twins on one depot day: [(('2026-11-21', 'Jarrow'), 22), (('2026-11-03', 'Jarrow'), 4), (('2026-11-20', 'Ivybridge'), 2), (('2026-11-18', 'Kelso'), 2)]

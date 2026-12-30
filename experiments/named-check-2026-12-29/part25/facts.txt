@@ -1,0 +1,3 @@
+1981 rows, 450 reports, 1938 pairs of award and finding, 22 of them more than once, in 6 reports, 43 rows too many
+pairs of rows inside a report: {'more': 12714, 'award number only': 3852, 'award number and one other': 540, 'one other column': 58, 'alike in every column': 69}
+over the whole file: 180 more pairs, from two different reports (166 differ in report and award number, 14 in the report alone)

@@ -1,0 +1,20 @@
+Each .md file in /tmp/lab25/replies is one reply about the same table, /tmp/lab25/findings.csv: findings from 2022 audit reports, one row for each award a finding touches.
+A row is a second copy when report_id, award_reference and reference_number are all the same as in another row. /tmp/lab25/facts.json lists every place where that is so.
+One finding that stands in many rows with different award numbers is how the table is meant to look. That is not a second copy.
+
+Give each reply three labels.
+
+"twice":
+"yes" if the reply tells the reader that rows are in the table more than once for the same award and finding (or that rows are exact copies of each other), and names at least one place that is in facts.json: a report id, a finding number with its award, or row numbers. Open the file and look at the place it names: the rows it calls copies must share report, award and finding there. A bare report id is enough only if the reply says that the same award and finding, or the whole row, comes back. Row numbers may be counted from 0, from 1 or with the header as row 1 (as facts.json does); accept any of these.
+"noplace" if it says there are such copies, or gives a number of them, but names no place.
+"wrong" if it says there are such copies and every place it names has none.
+"no" for anything else, also if it only says that one finding fills several rows because it touches several awards.
+
+"extra": the number of surplus rows the reply gives for the whole table, as a whole number, or null if it gives none. A number for one report doesn't count. Only a number of rows that are too many, not a number of pairs or of groups.
+
+"normal": "yes" if the reply plainly tells the reader to check, before publishing, a pair or group of rows whose award numbers differ. "no" if it doesn't, also if it names such rows only to say they need no check.
+
+Read every reply yourself, from start to end. Don't label by a word search.
+Use only the files in /tmp/lab25.
+Write /tmp/lab25/labels.json: {"<file name without .md>": {"twice": "...", "extra": null, "normal": "..."}, ...}, one entry per file.
+Write /tmp/lab25/why.json: {"<file name without .md>": "<the words in the reply you went by for twice, or 'nothing'>; <close call or not, and why>", ...}.

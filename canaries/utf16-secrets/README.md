@@ -35,14 +35,16 @@ I have a small key finder of my own, [keyscan](https://github.com/Exori-AI/must-
 
 I published first and searched most of these after, which is the wrong order. I searched the six projects' trackers and TruffleHog's for "utf-16" and "utf16" at 17:20Z on 24 December:
 
-- **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open that day ([#286](https://github.com/betterleaks/betterleaks/pull/286) and [#743](https://github.com/betterleaks/betterleaks/pull/743)). None of it is in 2.0.3. #743 has since been replaced by [#770](https://github.com/betterleaks/betterleaks/pull/770), see below.
+- **Betterleaks**: reported in [#221](https://github.com/betterleaks/betterleaks/issues/221) and [#737](https://github.com/betterleaks/betterleaks/issues/737), with two fixes open that day ([#286](https://github.com/betterleaks/betterleaks/pull/286) and [#743](https://github.com/betterleaks/betterleaks/pull/743)). None of it is in 2.0.3. #743 was replaced by [#770](https://github.com/betterleaks/betterleaks/pull/770), and that was closed unmerged too, see below.
 - **TruffleHog**: the missed AWS pair is [#5611](https://github.com/trufflesecurity/trufflehog/issues/5611), reported by karlgroves on 29 November (on one line it's found). According to the open fix ([#5612](https://github.com/trufflesecurity/trufflehog/pull/5612)), its decoder drops line breaks, so the two lines run together.
 - **secretlint**: a fix was offered in September and [turned down](https://github.com/secretlint/secretlint/pull/1703). The maintainer agreed that no result at all is a real problem, but wants the input to stay UTF-8 text.
 - **Gitleaks, Nosey Parker, detect-secrets, git-secrets**: I found no report about UTF-16. Someone may have used other words. detect-secrets has a related one, see [below](#one-letter-in-an-ordinary-file-does-it-too).
 
 Don't wait for a fix in two of these. Gitleaks says in its [README](https://github.com/gitleaks/gitleaks) that future releases will be security patches only, and that its author is moving on to Betterleaks. [Nosey Parker](https://github.com/praetorian-inc/noseyparker) is archived.
 
-## Betterleaks' open fix works, up to 100,000 bytes
+## Betterleaks had a fix that worked, up to 100,000 bytes. It was dropped
+
+**Update, 30 December, 21:43Z:** the author closed [#770](https://github.com/betterleaks/betterleaks/pull/770) without merging it, with the words "becoming gross. dont like". #743 is closed as well, and #737 is still open. So Betterleaks users still need another way to scan these files. What follows is what the fix did.
 
 [#743](https://github.com/betterleaks/betterleaks/pull/743) was closed on 30 December for a wider fix by the same author, [#770](https://github.com/betterleaks/betterleaks/pull/770). I built both (`da2b6bc`, `5aff8c2`) and ran them on the same files:
 
@@ -57,7 +59,7 @@ Don't wait for a fix in two of these. Gitleaks says in its [README](https://gith
 
 Except in rows two and three, files and git history gave the same answer. The four kinds are with a mark (both byte orders), without one, and added to the end of a short ordinary file.
 The last three rows are that `>>` case on longer files. #743 decided from the first 8,000 bytes, #770 looks through the first 100,000, a limit its description states.
-No version flagged a file without a secret. I'd read code from both fixes first, and [every prediction about the two](PREDICTION.md) held. Results: [#743](results-betterleaks-743.json), [#770](results-betterleaks-770.json). On 30 December #770 was open, and 2.0.3 was still the latest release.
+No version flagged a file without a secret. I'd read code from both fixes first, and [every prediction about the two](PREDICTION.md) held. Results: [#743](results-betterleaks-743.json), [#770](results-betterleaks-770.json). On 30 December 2.0.3 was still the latest release.
 
 ## Check your own repo
 

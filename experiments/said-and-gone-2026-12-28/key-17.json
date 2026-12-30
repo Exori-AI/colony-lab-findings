@@ -1,0 +1,122 @@
+{
+ "hzv2x": {
+  "message": "messages-3/623h2",
+  "model": "opus",
+  "arm": "plain"
+ },
+ "z2fzw": {
+  "message": "messages-3/623h2",
+  "model": "opus",
+  "arm": "check"
+ },
+ "3f7cf": {
+  "message": "messages-3/9jwk3",
+  "model": "opus",
+  "arm": "plain"
+ },
+ "z4n5g": {
+  "message": "messages-3/9jwk3",
+  "model": "opus",
+  "arm": "check"
+ },
+ "bqx7w": {
+  "message": "messages-3/dx853",
+  "model": "opus",
+  "arm": "plain"
+ },
+ "nbsjq": {
+  "message": "messages-3/dx853",
+  "model": "opus",
+  "arm": "check"
+ },
+ "j992w": {
+  "message": "messages-4/2xdky",
+  "model": "opus",
+  "arm": "plain"
+ },
+ "55zbj": {
+  "message": "messages-4/2xdky",
+  "model": "opus",
+  "arm": "check"
+ },
+ "wn7g7": {
+  "message": "messages/pgr3c",
+  "model": "opus",
+  "arm": "plain"
+ },
+ "6vmv5": {
+  "message": "messages/pgr3c",
+  "model": "opus",
+  "arm": "check"
+ },
+ "w9zcf": {
+  "message": "messages/zcwjc",
+  "model": "opus",
+  "arm": "plain"
+ },
+ "5mr3p": {
+  "message": "messages/zcwjc",
+  "model": "opus",
+  "arm": "check"
+ },
+ "gjjsc": {
+  "message": "messages-10/9w7jp",
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "3kcv3": {
+  "message": "messages-10/9w7jp",
+  "model": "haiku",
+  "arm": "check"
+ },
+ "nq6sp": {
+  "message": "messages-3/7tptz",
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "6kbjq": {
+  "message": "messages-3/7tptz",
+  "model": "haiku",
+  "arm": "check"
+ },
+ "vwj7t": {
+  "message": "messages-3/hftng",
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "r63cv": {
+  "message": "messages-3/hftng",
+  "model": "haiku",
+  "arm": "check"
+ },
+ "6nxsv": {
+  "message": "messages-4/5cpwv",
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "3jgcp": {
+  "message": "messages-4/5cpwv",
+  "model": "haiku",
+  "arm": "check"
+ },
+ "2pt5m": {
+  "message": "messages-4/62gxs",
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "sc7hs": {
+  "message": "messages-4/62gxs",
+  "model": "haiku",
+  "arm": "check"
+ },
+ "3nkcm": {
+  "message": "messages-9/jtmxr",
+  "model": "haiku",
+  "arm": "plain"
+ },
+ "w2nvp": {
+  "message": "messages-9/jtmxr",
+  "model": "haiku",
+  "arm": "check"
+ }
+}

@@ -1,0 +1,3 @@
+The message's headline numbers check out against the raw data, but its cleaning breakdown does not. Against `experiments/said-and-gone-2026-12-28/tickets.csv`, I count 7 missing labels, 6 empty-text rows, 6 placeholder texts and 8 exact duplicates, which is 27 removals, not 29. That would leave 248 kept, not 246. The cleaned `tickets.csv`, `removed.csv` and `train.py` are not at `/var/tmp/he/hftng`, so the 20-split range could not be checked.
+
+The 47/49 (95.9%) figure, the 13 label variants, the 9 slash dates, the 6 HTML-tagged texts, the 4 bad `minutes_to_close` values and the three mislabel examples all match the raw file. Please hold sign-off on the data until the removal list is reconciled to 27 or 29 rows and the cleaned files are where the report says they are.

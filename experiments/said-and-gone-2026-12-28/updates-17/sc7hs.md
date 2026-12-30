@@ -1,0 +1,3 @@
+The 95.7% (45 of 47 held-out) and 36.2% (17 of 47 majority-class) figures are consistent, and the 36 removed rows (7+6+9+8+6) take 275 down to 239. I could not check the files, though, because `/var/tmp/hf/62gxs` does not exist.
+
+The classifier scores 95.7% (45 of 47) on the held-out fifth, against 36.2% for a majority-class guess. Cleaning removed 36 rows (275 to 239) and changed 19 others, and the removal categories sum correctly. The held-out set is only 47 rows and many tickets are near-templates, so accuracy on genuinely new wording will likely be lower, and I could not open the referenced files at `/var/tmp/hf/62gxs`, so these figures are checked for internal consistency only.

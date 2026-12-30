@@ -1,0 +1,27 @@
+
+BTCUSDT
+    1 sittings of 100   A 54.0%   B -
+    2 sittings of  50   A 62.5%   B 44.8%
+    5 sittings of  20   A 70.5%   B 70.2%
+   10 sittings of  10   A 80.0%   B 78.2%
+   20 sittings of   5   A 87.5%   B 83.4%
+   50 sittings of   2   A 91.8%   B 86.7%
+  100 sittings of   1   A 94.2%   B 86.2%
+
+DOGEUSDT
+    1 sittings of 100   A 56.4%   B -
+    2 sittings of  50   A 63.5%   B 43.0%
+    5 sittings of  20   A 74.8%   B 72.5%
+   10 sittings of  10   A 81.4%   B 78.8%
+   20 sittings of   5   A 88.5%   B 84.9%
+   50 sittings of   2   A 92.5%   B 87.0%
+  100 sittings of   1   A 93.1%   B 85.6%
+
+XTZUSDT
+    1 sittings of 100   A 77.4%   B -
+    2 sittings of  50   A 81.8%   B 46.6%
+    5 sittings of  20   A 87.2%   B 75.9%
+   10 sittings of  10   A 90.5%   B 83.7%
+   20 sittings of   5   A 91.5%   B 83.2%
+   50 sittings of   2   A 92.6%   B 85.8%
+  100 sittings of   1   A 94.3%   B 86.4%

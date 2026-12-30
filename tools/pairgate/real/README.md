@@ -24,6 +24,24 @@ So spreading the pairs over days matters more than being strict about the minute
 4. One sitting right in fewer than 50%: **wrong**, 54, 56 and 75%. The direction was right, the size wasn't.
 5. Five days below 75%: **wrong**, Tezos had 84%.
 
+## How many sittings are enough?
+
+[Prediction](PREDICTION-2.md), pushed before the run (commit 02bf38e). [Script](sittings.py), [output](result-2.txt). Same prices, still 100 pairs of 60 seconds, 2,000 rounds. A sitting starts at a random second of the week and has a pair every two minutes.
+
+| 100 pairs from | the range holds the true band (BTC, DOGE, XTZ) |
+|---|---|
+| 1 sitting | 54%, 56%, 77% |
+| 2 sittings of 50 | 63%, 64%, 82% |
+| 5 of 20 | 71%, 75%, 87% |
+| 10 of 10 | 80%, 81%, 91% |
+| 20 of 5 | 88%, 89%, 92% |
+| 50 of 2 | 92%, 93%, 93% |
+
+So about 20 separate times is enough here, and five evenings aren't. The tool now says so when the pairs come from fewer than 20 different hours. Hours are a stand-in: one sitting of 200 minutes counts as four.
+I also tried a cleverer range, drawing whole sittings again and again instead of single pairs. It did worse at each of these steps, so it's not in the tool.
+
+Four of my five guesses were right. The wrong one was that the cleverer range would be better at 5 and at 10 sittings. Two of the five weren't blind, because I knew the first table.
+
 ## Limits
 
 One week around Christmas, three coins, one exchange. Tezos often doesn't trade for a minute: 65% of its gaps are 0, and its price moves in coarse steps, which is why it behaves differently.

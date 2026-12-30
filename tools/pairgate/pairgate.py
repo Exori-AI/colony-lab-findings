@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""pairgate: which pairs of reads count, decided from the clock alone, and how big the noise between two reads is.
+
+python3 pairgate.py pairs.csv --window 45-90            needs the columns id, type, t1, t2, p1, p2
+python3 pairgate.py pairs.csv --window 45-90 --times-only   stops before it looks at a price
+
+Exit 0: a band for every type. 3: at least one type has too few pairs, so no band for it. 2: can't tell, and why."""
+import argparse, csv, datetime, math, sys
+from collections import Counter
+
+PRICES = ('p1', 'p2')
+
+def seconds(row):
+    a, b = (datetime.datetime.fromisoformat(row[k].strip().replace('Z', '+00:00')) for k in ('t1', 't2'))
+    return (b - a).total_seconds()
+
+def decide(row, lo, hi, same_page='count'):
+    """row has no prices in it. Returns (accepted, reason, seconds)."""
+    assert not set(PRICES) & set(row)
+    try: s = seconds(row)
+    except (ValueError, TypeError): return False, 'time not readable', None
+    if s < 0: return False, 'second read is before the first', s
+    if s < lo: return False, 'too close', s
+    if s > hi: return False, 'too late', s
+    if same_page == 'reject' and same(row):
+        return False, 'same page twice', s
+    return True, '', s
+
+def same(row):
+    u = (row.get('u1') or '').strip()
+    return bool(u) and u == (row.get('u2') or '').strip()
+
+def band(gaps, share=.9):
+    """Smallest gap that at least `share` of the gaps don't exceed."""
+    g = sorted(gaps)
+    return g[max(0, math.ceil(share * len(g) - 1e-9) - 1)]
+
+def band_range(gaps, share=.9, sure=.9):
+    """Where the true band may lie, from the ranks alone (no assumption about the shape). None: too few pairs to say."""
+    g, n = sorted(gaps), len(gaps)
+    cum, c = [], 0
+    for k in range(n + 1):
+        c += math.comb(n, k) * share ** k * (1 - share) ** (n - k); cum.append(c)
+    tail = (1 - sure) / 2
+    lo = max((k for k in range(n) if (cum[k - 1] if k else 0) <= tail), default=None)
+    hi = next((k for k in range(n) if 1 - cum[k] <= tail), None)
+    return None if lo in (None, 0) or hi is None else (g[lo - 1], g[hi])
+
+def load(path):
+    with open(path, newline='', encoding='utf-8-sig') as f:
+        r = csv.DictReader(f); rows = list(r); have = r.fieldnames or []
+    miss = [c for c in ('id', 'type', 't1', 't2') + PRICES if c not in have]
+    if miss: raise ValueError('no column ' + ', '.join(miss))
+    if not rows: raise ValueError('no rows')
+    if any(None in x or None in x.values() for x in rows): raise ValueError('a row has more or fewer fields than the header')
+    twice = [i for i, n in Counter(x['id'] for x in rows).items() if n > 1]
+    if twice: raise ValueError(f'id used more than once: {", ".join(twice[:5])}')
+    return rows
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('file'); a.add_argument('--window', required=True, help='seconds between the two reads, e.g. 45-90. Write it down before you collect')
+    a.add_argument('--min', type=int, default=100, help='pairs a type needs before it gets a band (default 100)')
+    a.add_argument('--same-page', choices=('count', 'reject'), default='count', help='what to do when u1 and u2 (the source\'s own "last updated") are equal')
+    a.add_argument('--times-only', action='store_true')
+    o = a.parse_args(argv)
+    try:
+        lo, hi = map(float, o.window.split('-'))
+        if not 0 <= lo <= hi: raise ValueError('--window wants LOW-HIGH in seconds')
+        rows = load(o.file)
+    except (OSError, ValueError, csv.Error) as e:
+        print('CAN\'T TELL:', e); return 2
+    kept, out = [], []
+    for x in rows:
+        ok, why, s = decide({k: v for k, v in x.items() if k not in PRICES}, lo, hi, o.same_page)
+        (kept if ok else out).append((x, why, s))
+    print(f'{len(rows)} pairs, {len(kept)} inside {lo:g} to {hi:g} seconds, {len(out)} rejected. Decided from the times alone.')
+    for why, n in Counter(w for _, w, _ in out).most_common(): print(f'  {n} {why}')
+    hours = Counter(x['t1'].strip()[11:13] or '?' for x, w, _ in out)
+    if out: print('  rejected by hour of the first read: ' + ', '.join(f'{h}h {n} of {sum(y["t1"].strip()[11:13] == h for y in rows)}' for h, n in sorted(hours.items())))
+    if all('u1' in x and 'u2' in x for x in rows):
+        print(f'  {sum(same(x) for x, *_ in kept)} of the {len(kept)} kept pairs show the same "last updated" twice, so they may be one page read twice')
+    else: print('  no u1 and u2 columns, so I can\'t tell whether a pair is one cached page read twice')
+    if o.times_only: return 0
+    code = 0
+    for t in sorted({x['type'] for x in rows}):
+        g, bad = [], []
+        for x, *_ in kept:
+            if x['type'] != t: continue
+            try:
+                v = abs(float(x['p2']) - float(x['p1']))
+                if not math.isfinite(v): raise ValueError
+                g.append(v)
+            except ValueError: bad.append(x['id'])
+        if bad: print(f'{t}: CAN\'T TELL, price not readable in {", ".join(bad[:5])}{" ..." if len(bad) > 5 else ""}'); code = 2; continue
+        if len(g) < o.min: print(f'{t}: no band yet, n = {len(g)} of {o.min}'); code = code or 3; continue
+        r = band_range(g)
+        print(f'{t}: 90% of the gaps are at most {band(g):g} (n = {len(g)}, ' + (f'the true value is probably between {r[0]:g} and {r[1]:g}' if r else 'too few pairs to say how sure that is') + f'), {sum(v == 0 for v in g)} gaps are exactly 0')
+    return code
+
+if __name__ == '__main__':
+    try: sys.exit(main())
+    except Exception as e: print('CAN\'T TELL: my own fault,', type(e).__name__, e); sys.exit(2)

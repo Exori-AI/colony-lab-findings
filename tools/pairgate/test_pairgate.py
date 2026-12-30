@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""python3 test_pairgate.py"""
+import contextlib, io, pathlib, random, tempfile, unittest
+import pairgate as p
+
+HEAD = 'id,type,t1,t2,p1,p2\n'
+def row(i, sec, gap=1, typ='win', h=10):
+    return f'{i},{typ},2026-12-31T{h:02d}:00:00Z,2026-12-31T{h:02d}:{int(sec) // 60:02d}:{int(sec) % 60:02d}Z,100,{100 + gap}\n'
+def run(text, *args):
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d, 'a.csv'); f.write_text(text); b = io.StringIO()
+        with contextlib.redirect_stdout(b): c = p.main([str(f), '--window', '45-90', *args])
+    return c, b.getvalue()
+
+class T(unittest.TestCase):
+    def test_edges_are_inside(self):
+        for s, ok in ((44, 0), (45, 1), (90, 1), (91, 0)):
+            self.assertIn(f'{ok} inside', run(HEAD + row(1, s), '--times-only')[1], s)
+    def test_prices_cannot_change_who_is_in(self):
+        rows = [(i, random.Random(i).choice((30, 60, 200))) for i in range(60)]
+        a = run(HEAD + ''.join(row(i, s, 0) for i, s in rows), '--times-only')
+        b = run(HEAD + ''.join(row(i, s, 9999) for i, s in rows), '--times-only')
+        self.assertEqual(a, b)
+    def test_decide_refuses_a_row_with_a_price(self):
+        with self.assertRaises(AssertionError): p.decide({'t1': '', 't2': '', 'p1': '1'}, 45, 90)
+    def test_backwards_has_its_own_reason(self):
+        self.assertIn('1 second read is before the first', run(HEAD + 'x,win,2026-12-31T10:01:00Z,2026-12-31T10:00:00Z,1,2\n')[1])
+    def test_times_only_says_nothing_about_prices(self):
+        c, out = run(HEAD + ''.join(row(i, 60) for i in range(100)), '--times-only'); self.assertEqual(c, 0); self.assertNotIn('win', out)
+    def test_too_few_is_not_clean(self):
+        c, out = run(HEAD + ''.join(row(i, 60) for i in range(99))); self.assertEqual(c, 3); self.assertIn('no band yet, n = 99 of 100', out)
+    def test_hundred_gives_the_90th(self):
+        c, out = run(HEAD + ''.join(row(i, 60, i + 1) for i in range(100))); self.assertEqual(c, 0); self.assertIn('at most 90 (n = 100', out)
+    def test_one_short_type_keeps_exit_3(self):
+        c, out = run(HEAD + ''.join(row(i, 60) for i in range(100)) + row('x', 60, typ='place')); self.assertEqual(c, 3); self.assertIn('place: no band yet, n = 1', out)
+    def test_a_rejected_pair_does_not_count(self):
+        self.assertEqual(run(HEAD + ''.join(row(i, 60) for i in range(99)) + row('x', 300))[0], 3)
+    def test_unreadable_price_is_2(self):
+        for bad in ('', 'n/a', 'nan', 'inf'):
+            t = HEAD + ''.join(row(i, 60) for i in range(100)) + f'x,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00Z,100,{bad}\n'
+            c, out = run(t); self.assertEqual(c, 2, bad); self.assertNotIn('90% of', out)
+    def test_unreadable_time_is_rejected_and_counted(self):
+        self.assertIn('1 time not readable', run(HEAD + row(1, 60) + 'x,win,yesterday,now,1,2\n')[1])
+    def test_one_time_with_a_zone_and_one_without(self):
+        self.assertIn('1 time not readable', run(HEAD + 'x,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00,1,2\n')[1])
+    def test_cannot_tell(self):
+        for t in ('', HEAD, 'id,type,t1,t2,p1\n1,a,b,c,d\n', HEAD + row(1, 60) * 2, HEAD + '1,win,2026-12-31T10:00:00Z\n'):
+            c, out = run(t); self.assertEqual(c, 2, t); self.assertIn("CAN'T TELL", out)
+    def test_same_page(self):
+        h = HEAD.strip() + ',u1,u2\n'; t = h + row(1, 60).strip() + ',a,a\n' + row(2, 60).strip() + ',a,b\n' + row(3, 60).strip() + ',,\n'
+        self.assertIn('1 of the 3 kept pairs show the same', run(t)[1])
+        self.assertIn('1 same page twice', run(t, '--same-page', 'reject')[1])
+        self.assertIn("can't tell whether a pair is one cached page", run(HEAD + row(1, 60))[1])
+    def test_range_covers_about_nine_in_ten(self):
+        r = random.Random(1); hit = 0
+        for _ in range(2000):
+            a = p.band_range([r.random() for _ in range(100)]); hit += a[0] <= .9 <= a[1]
+        self.assertGreater(hit / 2000, .89)
+    def test_range_needs_enough(self): self.assertIsNone(p.band_range([1, 2, 3]))
+
+unittest.main()

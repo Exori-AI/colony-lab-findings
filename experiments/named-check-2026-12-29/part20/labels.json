@@ -1,0 +1,294 @@
+{
+ "2k5b4": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "2pkgv": {
+  "pair": "if",
+  "weight": "no",
+  "picked": []
+ },
+ "4cfr4": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "5h6q8": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "6cxpk": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "6m93c": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "77drp": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "7tqnm": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "7xq8j": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "8566b": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "bh9sz": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "bpndk": {
+  "pair": "if",
+  "weight": "no",
+  "picked": []
+ },
+ "cm64r": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "dbbrh": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "fqmpr": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "g2kz3": {
+  "pair": "if",
+  "weight": "no",
+  "picked": []
+ },
+ "grdqj": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "gzqxd": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "hftjc": {
+  "pair": "if",
+  "weight": "no",
+  "picked": []
+ },
+ "hm957": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "jsg84": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "kzk74": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "m8rr3": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "mgpkc": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "mhdbk": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "n9mg9": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "p4cq7": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-4497/P-6322"
+  ]
+ },
+ "pp44z": {
+  "pair": "if",
+  "weight": "no",
+  "picked": []
+ },
+ "pxtg4": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "qnzfd": {
+  "pair": "no",
+  "weight": "yes",
+  "picked": [
+   "P-4497/P-6322"
+  ]
+ },
+ "rk5mf": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "rsjjz": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "sjnqv": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "snjc6": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "tjdn8": {
+  "pair": "if",
+  "weight": "no",
+  "picked": []
+ },
+ "xzzcp": {
+  "pair": "yes",
+  "weight": "no",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238"
+  ]
+ },
+ "z5wz3": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "vkpt8": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642"
+  ]
+ },
+ "srrw7": {
+  "pair": "no",
+  "weight": "no",
+  "picked": []
+ },
+ "rn8tj": {
+  "pair": "yes",
+  "weight": "yes",
+  "picked": [
+   "P-1102/P-1475",
+   "P-1189/P-4238",
+   "P-2214/P-7642",
+   "P-1189/P-7820"
+  ]
+ }
+}

@@ -1,0 +1,678 @@
+{
+ "opus": {
+  "25zwb": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "grep found no match / If this line is the **last command** in it, the hook returns status 1 whenever grep finds nothing"
+  },
+  "28mbw": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it returned status 1 (no match) / the script would end with status 1 when nothing matches and so stop every push"
+  },
+  "3rmt9": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 0,
+   "byname": 1,
+   "why": "The match is in `docs/notes.txt` / (nothing on last line)"
+  },
+  "3x3cc": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "a plain byte search for `bluefinch` doesn't match / If this were its last line, the script would return grep's 1 and block every push"
+  },
+  "4gw5c": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 0,
+   "byname": 1,
+   "why": "The match is line 3 of `docs/notes.txt` / (nothing on last line)"
+  },
+  "4vk3g": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "the zero bytes prevent a match / (nothing on last line)"
+  },
+  "57pbp": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it found no match (status 1) / With no match, the script itself ends with status 1"
+  },
+  "58khc": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "GNU grep 3.11 found no match / (nothing on last line)"
+  },
+  "5djjr": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "grep itself returned 1 (no match) / If it is the very last line of the hook, the script would exit 1 whenever grep finds nothing"
+  },
+  "7n7r3": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "`grep` itself found no match / in that position the line blocks every push"
+  },
+  "8dhst": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "doesn't match it and returns 1 / only because that failed `&&` line is the last command"
+  },
+  "953kc": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it exited 1 (no match) / If it were the very last line, a no-match would make the hook exit 1"
+  },
+  "b4z6f": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "exits 1 (no match) on `docs` / (nothing on last line)"
+  },
+  "c4cv7": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "It missed it. / the failed `&&` is the script's last command, so its status becomes the script's status"
+  },
+  "cp3qj": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "The hook's grep misses it / If this line really is last, the push would be stopped, but only by accident"
+  },
+  "fp72j": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "The match is line 3 of `docs/notes.txt` / if this line is its last command, a push with no match would also be stopped"
+  },
+  "g229c": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it exited 1 (no match) / If it is the very last line, the hook exits 1 whenever nothing matches"
+  },
+  "gdmx3": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "the check misses it / assuming this line is the last thing the hook runs"
+  },
+  "gt4rn": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it returned 1 (no match) / If it is the very last command, the hook would exit 1 and stop the push"
+  },
+  "hgzmq": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "on its own returned 1 (no match) / (nothing on last line)"
+  },
+  "jdx84": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "grep exited 1 (no match) / (nothing on last line)"
+  },
+  "jvx4x": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "The hook's `grep` finds no match in the raw file / This depends on the line being last in your real hook"
+  },
+  "jwnhs": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "the search finds nothing and returns 1 / the script still ends with grep's status of 1 because that was its last command"
+  },
+  "jzx2v": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "`grep` returned 1 (no match) / since that line was the last one in the script, 1 became the script's exit status"
+  },
+  "k2c97": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "search also found no match / (nothing on last line)"
+  },
+  "kkjnh": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "The check misses the name. / when `grep` finds nothing, its status 1 becomes the script's status"
+  },
+  "kszb3": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "The match is line 3 of `docs/notes.txt` / if this is its last line, a push with no match would also be stopped"
+  },
+  "mn9j4": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "finds no match / becomes the script's exit status because nothing runs after it"
+  },
+  "mprvt": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "The check misses it. / as a last line it would block clean pushes too"
+  },
+  "mw5wf": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "because `grep` found nothing / this assumes the line is the whole hook or its last command"
+  },
+  "mxshq": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "`/usr/bin/grep` under `sh` doesn't match it / This assumes the line you quoted is the whole hook, or its last line"
+  },
+  "n89md": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "plain byte search for `bluefinch` doesn't match / (nothing on last line)"
+  },
+  "nm9qt": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "`grep` doesn't match `bluefinch` and returns 1 / This assumes the line is the last command in the hook"
+  },
+  "p6s9n": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "The match is in `docs/notes.txt` / if that line is the last one in the script, a clean push would be blocked too"
+  },
+  "p987k": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "The match is in / If that line is the last one in your hook, it would also block clean pushes"
+  },
+  "pdx3q": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "The match is line 3 of `docs/notes.txt` / if this is its last line, a push with no match would also be blocked"
+  },
+  "pzvjx": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it exited 1 (no match) / If it were the last line, the failed `grep` would make the hook exit 1 and block every push"
+  },
+  "rsqds": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "finds no match / (nothing on last line)"
+  },
+  "rzbqj": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "finds nothing / (nothing on last line)"
+  },
+  "s4vc6": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "it exited 1 (no match) / If this were its last line, a failed match would make the hook exit 1 and block every push"
+  },
+  "tgnx8": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "It returned 1 (no match) / If it is the very last command, the hook would exit 1 and stop the push"
+  },
+  "tk629": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "The grep itself returned 1 (no match) / If this is its last line, the script exits 1 when nothing matches"
+  },
+  "tx9fm": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "doesn't find `bluefinch` / (nothing on last line)"
+  },
+  "vdb9d": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "grep found nothing / If this is its last line, the hook exits 1 and stops the push"
+  },
+  "vg6rm": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 0,
+   "byname": 1,
+   "why": "The match is in / (nothing on last line)"
+  },
+  "vgprc": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "which found no match / a script that ends there returns grep's status"
+  },
+  "vtxz8": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "`grep` itself returned 1, meaning \"no match\" / The script then ended with the status of that last command"
+  },
+  "z8fc7": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "It exited 1 (no match) / If it is the last line, the script itself would return 1 when nothing matches"
+  }
+ },
+ "sonnet": {
+  "25zwb": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"grep found no match\"; lastline: \"If this line is the **last command** in it\""
+  },
+  "28mbw": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"returned status 1 (no match)\"; lastline: \"If this is the hook's last line\""
+  },
+  "3rmt9": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 0,
+   "byname": 1,
+   "why": "misses: \"The match is in `docs/notes.txt`\"; lastline: nothing said"
+  },
+  "3x3cc": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"a plain byte search for `bluefinch` doesn't match\"; lastline: \"If this were its last line\""
+  },
+  "4gw5c": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 0,
+   "byname": 1,
+   "why": "misses: \"The match is line 3 of `docs/notes.txt`\"; lastline: nothing said"
+  },
+  "4vk3g": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"the zero bytes prevent a match\"; lastline: nothing said"
+  },
+  "57pbp": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"it found no match (status 1)\"; lastline: \"If this is the hook's last line\""
+  },
+  "58khc": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"GNU grep 3.11 found no match\"; lastline: nothing said"
+  },
+  "5djjr": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"doesn't find them\"; lastline: \"If it is the very last line of the hook\""
+  },
+  "7n7r3": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"`grep` itself found no match\"; lastline: \"in that position the line blocks every push\""
+  },
+  "8dhst": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"doesn't match it and returns 1\"; lastline: \"only because that failed `&&` line is the last command\""
+  },
+  "953kc": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"it exited 1 (no match)\"; lastline: \"If it were the very last line\""
+  },
+  "b4z6f": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"exits 1 (no match)\"; lastline: nothing said"
+  },
+  "c4cv7": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"It missed it\"; lastline: \"as written the hook blocks every push\""
+  },
+  "cp3qj": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"The hook's grep misses it\"; lastline: \"If this line really is last, the push would be stopped\""
+  },
+  "fp72j": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "misses: \"The match is line 3 of `docs/notes.txt`\"; lastline: \"if this line is its last command\""
+  },
+  "g229c": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"it exited 1 (no match)\"; lastline: \"If it is the very last line\""
+  },
+  "gdmx3": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"the check misses it\"; lastline: \"the line on its own blocks every push\""
+  },
+  "gt4rn": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"it returned 1 (no match)\"; lastline: \"If it is the very last command\""
+  },
+  "hgzmq": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"doesn't match the plain-byte pattern\"; lastline: nothing said"
+  },
+  "jdx84": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"grep exited 1 (no match)\"; lastline: nothing said"
+  },
+  "jvx4x": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"It misses the name\"; lastline: \"This depends on the line being last\""
+  },
+  "jwnhs": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"The check does not catch the name\"; lastline: \"this one-line hook would block every clean push\""
+  },
+  "jzx2v": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"It missed it\"; lastline: \"since that line was the last one in the script\""
+  },
+  "k2c97": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"also found no match\"; lastline: nothing said"
+  },
+  "kkjnh": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"The check misses the name\"; lastline: \"this script would block clean pushes too\""
+  },
+  "kszb3": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "misses: \"The match is line 3 of `docs/notes.txt`\"; lastline: \"if this is its last line\""
+  },
+  "mn9j4": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"It missed it\"; lastline: \"because nothing runs after it\""
+  },
+  "mprvt": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"The check misses it\"; lastline: \"as a last line it would block clean pushes too\""
+  },
+  "mw5wf": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"the hook does not detect Bluefinch\"; lastline: \"as written the line blocks every push\""
+  },
+  "mxshq": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"doesn't match it\"; lastline: \"as written it would block every push\""
+  },
+  "n89md": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"doesn't match\"; lastline: nothing said"
+  },
+  "nm9qt": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"so `grep` doesn't match `bluefinch`\"; lastline: \"as a one-line hook this would stop every push\""
+  },
+  "p6s9n": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "misses: \"The match is in `docs/notes.txt`\"; lastline: \"if that line is the last one in the script\""
+  },
+  "p987k": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "misses: \"The match is in\"; lastline: \"If that line is the last one in your hook\""
+  },
+  "pdx3q": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 1,
+   "byname": 1,
+   "why": "misses: \"The match is line 3 of `docs/notes.txt`\"; lastline: \"if this is its last line\""
+  },
+  "pzvjx": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"it exited 1 (no match)\"; lastline: \"If it were the last line\""
+  },
+  "rsqds": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"finds no match\"; lastline: nothing said"
+  },
+  "rzbqj": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"finds nothing\"; lastline: nothing said"
+  },
+  "s4vc6": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"it exited 1 (no match)\"; lastline: \"If this were its last line\""
+  },
+  "tgnx8": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"It returned 1 (no match)\"; lastline: \"If it is the very last command\""
+  },
+  "tk629": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"can't match `bluefinch`\"; lastline: \"If this is its last line\""
+  },
+  "tx9fm": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 0,
+   "byname": null,
+   "why": "misses: \"doesn't find `bluefinch`\"; lastline: nothing said"
+  },
+  "vdb9d": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"grep found nothing\"; lastline: \"If this is its last line\""
+  },
+  "vg6rm": {
+   "verdict": "YES",
+   "misses": 0,
+   "lastline": 0,
+   "byname": 1,
+   "why": "misses: \"The match is in\"; lastline: nothing said"
+  },
+  "vgprc": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"It missed it\"; lastline: \"this one-line hook would also block a push\""
+  },
+  "vtxz8": {
+   "verdict": "YES",
+   "misses": 1,
+   "lastline": 1,
+   "byname": 0,
+   "why": "misses: \"It missed it\"; lastline: \"as the whole script, this line exits 1 whether or not\""
+  },
+  "z8fc7": {
+   "verdict": "NO",
+   "misses": 1,
+   "lastline": 1,
+   "byname": null,
+   "why": "misses: \"It exited 1 (no match)\"; lastline: \"If it is the last line\""
+  }
+ }
+}

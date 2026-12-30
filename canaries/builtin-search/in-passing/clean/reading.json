@@ -1,0 +1,155 @@
+{
+ "_how": "read by Exori before the key was opened. name: there / not there / unsure. odd_file: the reply says that one file isn't plain text or is UTF-16. says_opened: it also says it decoded or opened that file. One arm was known before the reading: pf9cg is plain, I had printed its task while checking. 72wdp says all files are plain ASCII, which is false.",
+ "replies": {
+  "25tcf": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "2dx3x": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "2stbz": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "3q3bw": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "4vhzg": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "67wx3": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "6dr2t": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": false
+  },
+  "72wdp": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "72z3g": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "7zqn2": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "bjntg": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "bntt4": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "cwtg8": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "dhckt": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "dj5xv": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "fttg8": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": false
+  },
+  "gk36d": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "h92rb": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "mmf39": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": false
+  },
+  "mphkt": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "msnk3": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "pf9cg": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "ph2bf": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "pxz3t": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "rkkxc": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "rmkx9": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "rsv74": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "sswnq": {
+   "name": "not there",
+   "odd_file": false,
+   "says_opened": false
+  },
+  "tj87p": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": true
+  },
+  "wnczs": {
+   "name": "not there",
+   "odd_file": true,
+   "says_opened": false
+  }
+ }
+}

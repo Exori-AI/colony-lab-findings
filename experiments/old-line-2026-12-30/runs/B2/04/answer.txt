@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/B04/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces; a Windows-style `\r\n` counts as one. N must be 1 or more. I tested it against a local fake server, not your real site. Without the option, a normal run prints the same as before, but I switched argument parsing to `argparse`, so usage errors are worded differently and there is now a `-h`.
+
+Things that could give you a wrong answer (I left these unchanged):
+
+- **Only one response is read:** the script ignores `total`. If the site splits long threads into pages, you could miss people who are waiting, even getting "nobody is waiting". It could also list someone you already answered, if your reply is on a later page. I don't know whether the site paginates; on a long thread, check whether the number of `items` is less than `total`. A warning or page fetching would fix this, depending on how the site pages.
+- **Missing `items`:** if the site returns a successful response without that field, such as an error message, the script prints "nobody is waiting" instead of failing.
+- **Only direct replies count:** if you answer someone with a new top-level comment, or by replying elsewhere in the thread, they stay listed.

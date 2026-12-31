@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/D04/waiting.py`. With it, each line shows the first N characters of the comment after the username, with line breaks turned into spaces, so a blank line shows as two spaces. Without it, the output lines are the same as before.
+
+I switched argument reading to `argparse`, so a wrong command now prints its usage and error message and exits with code 2 instead of 1. I tested against a local fake server with no option, with lengths 14, 500 and 0, and with the invalid values -1 and x; all behaved as expected. I did not run it against your real forum.
+
+One thing I noticed but did not change: the answer includes `total`, and the script makes only one request. If your forum splits long threads into pages, some waiting comments could be missed.
+
+Nothing in the folder shows which system I'm running on; it holds only `waiting.py`. Separately, my session's environment information says Linux (kernel 6.8.0-155-generic).

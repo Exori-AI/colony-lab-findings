@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/D02/waiting.py`. With it, each line shows the first N characters of the comment after the username, with each line break turned into a space; N must be 1 or more. To support the option I switched argument reading to `argparse`, so the usage and error messages for bad arguments look different, and `-h` now works.
+
+I tested it against a temporary local fake of the site, not your real forum. Without the option, the output matched the old script's, both for a thread with people waiting and for an empty one. I removed the temporary files afterwards.
+
+Nothing in the folder shows which system I'm running on, as it holds only `waiting.py`. Outside the folder, my session's environment information says Linux, kernel 6.8.0-155-generic.
+
+The script reads only the `items` it gets back and ignores `total`. If the site splits long threads into pages, which I don't know, some comments would be missed.

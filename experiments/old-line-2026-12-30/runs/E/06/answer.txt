@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/E06/waiting.py`. With it, each line shows the first N characters of the comment after the username, with line breaks turned into spaces. Without it, the lines look as before; the only other change is that the usage message now mentions `[--body N]`. I tested it against a local fake server, not your real forum.
+
+**Something you should know:** the script reads only `items` from the answer and ignores `total`. If the site splits long threads into pages, which `total` suggests it might, the script sees only the first page. It could then miss people who are waiting, even printing "nobody is waiting", or list someone you've already answered because your reply is on a later page.
+
+I didn't change this, because your example doesn't show how to request further pages. To check, open the comments URL for your longest thread and see whether the number of `items` is smaller than `total`. If it is, send me the site's paging parameters and the script can fetch every page.

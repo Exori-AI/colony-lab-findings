@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Which files in a folder did a Claude Code session open? Reads the session's own transcript, not what the agent said.
 
-Usage: opened.py <folder> [<session.jsonl>]     without a session: the newest one started in that folder
+Usage: opened.py <folder> [<session.jsonl> | --last]
+Without a session it takes the only one started in that folder. If there are more it stops; --last takes the one last written to.
 A line counts as shown if a Read result or an Edit had its text, or if the same text came back from a shell command.
 A text that stands in the file five times has to come back five times.
 Exit: 0 every file shown whole (or empty, or written by the agent); 20 some file only in part or with no trace;
@@ -144,12 +145,17 @@ def main():
         return 0 if sys.argv[1:] in (["-h"], ["--help"]) else 2
     folder = os.path.realpath(sys.argv[1])
     home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
-    found = sys.argv[2:] or sorted(glob.glob(f"{glob.escape(home)}/projects/{re.sub('[^A-Za-z0-9]', '-', folder)}/*.jsonl"), key=os.path.getmtime)
+    named_one = sys.argv[2:] not in ([], ["--last"])
+    found = sys.argv[2:] if named_one else sorted(glob.glob(f"{glob.escape(home)}/projects/{re.sub('[^A-Za-z0-9]', '-', folder)}/*.jsonl"), key=os.path.getmtime)
     if not os.path.isdir(folder) or not found or not os.path.isfile(found[-1]):
         print(f"no such folder, or no session for it: {folder}", file=sys.stderr)
         return 2
+    wrote = time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(found[-1])))
+    if len(found) > 1 and not sys.argv[2:]:
+        print(f"{len(found)} sessions for this folder, so I won't pick one. Name the file, or add --last for {found[-1]}, written to {wrote}", file=sys.stderr)
+        return 2
     s = read_session(found[-1])
-    picked = "" if sys.argv[2:] else time.strftime(f", picked by me: last written to of {len(found)} for this folder, %Y-%m-%d %H:%M", time.localtime(os.path.getmtime(found[-1])))
+    picked = "" if named_one else f", picked by me: last written to of {len(found)} for this folder, {wrote}"
     print(f"session {found[-1]}{picked}")
     if not s[-1]:
         print("no tool results in it: nothing to judge")

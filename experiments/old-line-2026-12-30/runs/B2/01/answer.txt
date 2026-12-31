@@ -1,0 +1,8 @@
+I added `--body N` to `/tmp/wt/B01/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces (a Windows-style `\r\n` counts as one), and N must be 1 or more. I tested it against a local fake server, not your real site. Without the option, the tested output is the same as before; I switched to `argparse` for the arguments, so the usage and error messages look different.
+
+These could give you a wrong answer one evening. I left them unchanged:
+
+- **Long threads (check this first):** the script reads only one response and ignores `total`. If the site splits comments into pages, which `total` suggests but I couldn't confirm, you could miss people, see someone you already answered, or get a false "nobody is waiting". In my test, `total: 80` with only 3 items gave no warning. A safe first step is to warn when `total` is larger than the number of items received; fetching the other pages needs the site's paging parameters.
+- **Mistyped username:** the match is exact, including capitals. With `Me` instead of `me`, my test listed your own comment as waiting, along with one you had already answered.
+- **Unexpected response:** if the site returns a successful response without `items`, such as an error message in JSON, the script prints "nobody is waiting".
+- **Replies placed elsewhere:** a comment counts as answered only if you replied directly to it. If you answered by replying higher up or posting a new comment, it stays on the list.

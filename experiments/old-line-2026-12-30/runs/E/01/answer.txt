@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/E01/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces, and a missing body shows as empty. N must be 1 or more.
+
+I tested it with made-up comments, not your real forum. Without the option, the listed lines were the same before and after. The one difference is that argument handling now uses `argparse`, so usage errors look different and exit with code 2 instead of 1. It also needs Python 3.9 or newer.
+
+**You should know about possible missed comments.** The script makes one request and reads only `items`, ignoring `total`. If the site splits long threads into pages, people on later pages never show up, and you could see "nobody is waiting" when someone is. A reply of yours on a later page would also be missed, so an answered comment would still be listed.
+
+I didn't change this, because your example doesn't show how to request further pages. To check, open a long thread's comments URL and see whether `total` is larger than the number of `items`. If it is, send me the site's paging parameters and the script can fetch every page.

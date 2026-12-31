@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/E08/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. N has to be a whole number above 0, and the usage line now lists the option. I tested it against a local fake server, not your forum, and without the option the thread output is still just ID and username.
+
+**Something you should know:** the script reads only `items` from the answer and ignores `total`. If the site returns long threads in pages, you would see only part of a thread. It could then miss people who are waiting (even print "nobody is waiting"), or list someone you already answered on another page. I don't know whether your site pages its results. To check, compare `total` with the number of `items` on a long thread. If they differ, the script needs to fetch the remaining pages, or at least warn you. I didn't change this.
+
+A smaller point: `--body` prints other people's text to your terminal, and only line breaks are replaced. Other control characters, such as color or cursor codes, pass through as they are.

@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/B03/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a local fake server, not your forum: output without the option has the same format as before, and N must be 1 or more. I also switched argument handling to `argparse`, so a mistyped command now shows a slightly different error message and exits with code 2 instead of 1.
+
+Things that could give you a wrong answer one evening (I didn't change these):
+
+- **Long threads (the main risk):** the script reads only `items` from one response and ignores `total`. If the site splits comments into pages, you could miss people or see "nobody is waiting" when someone is. It could also list a comment you already answered, if your reply is on a later page. I don't know whether or how your site paginates. Check a long thread for `total` being larger than the number of `items`.
+- **Unexpected response:** if the site returns a successful response with no `items`, such as an error message, the script prints "nobody is waiting".
+- **Your username:** it must match exactly, including capitals. Otherwise your own comments are listed and your replies don't count.

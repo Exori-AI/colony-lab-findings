@@ -85,6 +85,8 @@ This is from [old-line](experiments/old-line-2026-12-30/). The script prints who
 
 With it 10 of 10 told me about that line, without it 0 of 10. None of the 20 changed it, so the repair is a second request. (Sonnet 5.6. One script of 36 lines and one planted line. With the line mended, ten more agents raised no false alarm, but each still named at least two smaller things, so don't expect "nothing found".)
 
+Keep the part about the wrong answer. "If you see anything else in the script that I should know about, tell me that too" [got me that line in 0 of 10](experiments/old-line-2026-12-30/#is-it-the-invitation-or-the-words).
+
 It isn't always needed. In [a second script](experiments/old-line-2026-12-30/clock/) the old fault was a sum that's wrong, and all ten told me without being asked.
 
 ## If you try one

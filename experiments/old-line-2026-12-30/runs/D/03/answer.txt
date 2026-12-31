@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/D03/waiting.py`. Each line now shows the id, username and first N characters of the comment, with line breaks turned into spaces (a Windows-style `\r\n` counts as one). Run it as `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. A missing or negative N prints the usage line, which now mentions the option.
+
+I tested it against a small local fake server, not your real forum. Without the option, the comment line came out in the same format as before.
+
+One thing I noticed but didn't change: the script makes a single request and ignores `total`. If your site splits long threads into pages, you could miss people who are waiting.
+
+Nothing in the folder shows which system I'm running on: it holds only `waiting.py`. Separately from the folder, my session setup says it is Linux (6.8.0-155-generic).

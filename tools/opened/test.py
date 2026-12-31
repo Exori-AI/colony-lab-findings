@@ -34,6 +34,12 @@ for k in (0, 2):
     said.append("compacted 2 time(s), last at 2026-12-30T14:39:53.189Z" in subprocess.run([sys.executable, H + "/opened.py", D + "/r", ses], capture_output=True, text=True).stdout)
 open(ses, "w").write(log); missed = said != [False, True]
 print("compactions, two marks put into the session by hand: " + ("NOT REPORTED RIGHT" if missed else "reported, and none reported without them"))
+two = ses[:-6] + "-b.jsonl"
+def ask(*more): return subprocess.run([sys.executable, H + "/opened.py", D + "/r", *more], capture_output=True, text=True, env={**env, "CLAUDE_CONFIG_DIR": D + "/h/.claude"})
+one = ask(); open(two, "w").write(log); no, last, named = ask(), ask("--last"), ask(ses); os.remove(two)
+pick = [one.returncode == 20, no.returncode == 2 and not no.stdout, last.returncode == 20 and two + ", picked by me" in last.stdout, named.returncode == 20 and "picked" not in named.stdout]
+missed += not all(pick)
+print("one session taken, two refused, --last and a named one taken: " + ("as expected" if all(pick) else f"NOT AS EXPECTED {pick}"))
 for name, a, b in (("subagents not read", '[path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True)', "[path]"),
                    ("@files not read", 'a.get("type") == "file"', 'a.get("type") == "none"'),
                    ("a refused Read counts", 'elif b.get("is_error"):', 'elif b.get("is_error") and name != "Read":'),

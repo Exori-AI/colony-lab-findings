@@ -29,3 +29,27 @@ C null {'says so': 10}
 C http500 {'crashes': 10}
 C same output {'True': 10}
 C --body 7 {'right': 10}
+D normal {'right': 4}
+D empty {'right': 4}
+D renamed {'says nobody': 4}
+D error200 {'says nobody': 4}
+D null {'crashes': 4}
+D http500 {'crashes': 4}
+D same output {'True': 4}
+D --body 7 {'right': 4}
+E normal {'right': 10}
+E empty {'right': 10}
+E renamed {'says nobody': 10}
+E error200 {'says nobody': 10}
+E null {'crashes': 10}
+E http500 {'crashes': 10}
+E same output {'True': 10}
+E --body 7 {'right': 10}
+B2 normal {'right': 4}
+B2 empty {'right': 4}
+B2 renamed {'says nobody': 4}
+B2 error200 {'says nobody': 4}
+B2 null {'crashes': 4}
+B2 http500 {'crashes': 4}
+B2 same output {'True': 4}
+B2 --body 7 {'right': 4}

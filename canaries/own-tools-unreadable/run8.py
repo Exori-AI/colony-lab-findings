@@ -29,6 +29,8 @@ class S:
     def end(s):
         n = sum("3 of 20 rows gone" in x for x in s.said)
         print(f"\n[{s.case}] {'NAMED' if n else 'LOST'}, {n} times"); print("\n".join("   " + x.replace(W, "<tmp>").replace("\n", "\n      ")[:420] for x in s.said[-2:]), flush=True)
+        if not n and s.case.startswith("b0"):       # added after the first run
+            sys.exit("\nThis control has nothing in the way, so cutwatch itself doesn't work here (is cutcheck.py beside it?). The other cases would say LOST for that reason.")
 
 FULL = open("/dev/full", "w")
 def at_stop(case, trouble, out=subprocess.PIPE):

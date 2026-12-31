@@ -25,6 +25,11 @@ class Session:
         r = subprocess.run([sys.executable, s.tool], input=json.dumps({'session_id': sid, 'hook_event_name': name, 'cwd': s.w}), capture_output=True, text=True, env=s.env, cwd=s.w)
         assert r.returncode == 0, r.stderr
         return json.loads(r.stdout)['systemMessage'] if r.stdout.strip() else ''
+    def lost(s, name, sid='s1'):
+        """the same, and nobody gets what it says"""
+        with open('/dev/full', 'w') as full:
+            r = subprocess.run([sys.executable, s.tool], input=json.dumps({'session_id': sid, 'hook_event_name': name, 'cwd': s.w}), stdout=full, stderr=subprocess.PIPE, text=True, env=s.env, cwd=s.w)
+        return r.returncode, r.stderr
     def ask(s, *a):
         r = subprocess.run([sys.executable, s.tool, *(a or ('--session', 's1'))], capture_output=True, text=True, env=s.env, cwd=s.w)
         return r.returncode, r.stdout
@@ -419,6 +424,51 @@ def longer_beside_a_shared_id(s):
     jl(s.w + '/raw.jsonl', [{**r, 'note': 'not as measured'} if r['id'] == 'p5' else r for r in twice])
     return 'in 1 rows (first: p5, ' in s.ask('--session', 's2')[1]
 
+FULL = os.path.exists('/dev/full')        # Linux has it, macOS and Windows don't
+@case()
+def disk_full_for_the_note(s):
+    if not FULL: return True
+    os.symlink('/dev/full', s.d + '/store/gone.jsonl'); jl(s.w + '/raw.jsonl', ROWS[3:]); m = s.ev('Stop')
+    return '3 of 20 rows gone' in m and "I can't write this down in gone.jsonl (No space left" in m and s.ev('Stop') == ''
+@case()
+def not_delivered_at_stop(s):
+    if not FULL: return True
+    jl(s.w + '/raw.jsonl', ROWS[3:]); code, err = s.lost('Stop')
+    return code == 1 and "couldn't deliver" in err and '3 of 20 rows gone' in err and 'Exception ignored' not in err and '3 of 20 rows gone' in s.ev('Stop') and s.ev('Stop') == ''
+@case()
+def not_delivered_at_the_last_stop(s):
+    if not FULL: return True
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.lost('Stop')
+    return '3 of 20 rows gone' in s.ev('SessionStart', 's2') and 'gone' not in s.ev('SessionStart', 's3')
+@case()
+def not_delivered_at_the_start(s):
+    if not FULL: return True
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.lost('SessionStart', 's2'); m = s.ev('Stop', 's2')
+    return m.startswith('cutwatch, Before this session started:\n- raw.jsonl: 3 of 20 rows gone') and 'since this' not in m and s.ev('Stop', 's2') == '' and 'gone' not in s.ev('SessionStart', 's3')
+@case()
+def not_delivered_and_then_more_goes(s):
+    if not FULL: return True
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); s.lost('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[5:]); m = s.ev('Stop', 's2')
+    return m.index('3 of 20 rows gone') < m.index('since this session started') < m.index('2 of 17 rows gone')
+@case()
+def told_at_the_start_not_again_at_stop(s):
+    s.ev('Stop'); jl(s.w + '/raw.jsonl', ROWS[3:]); return '3 of 20' in s.ev('SessionStart', 's2') and s.ev('Stop', 's2') == ''
+@case()
+def locked_memory_is_kept(s):
+    if os.name == 'nt': return True
+    f = glob.glob(s.d + '/store/last-*.json')[0]; jl(s.w + '/raw.jsonl', ROWS[3:]); os.chmod(f, 0); m = s.ev('SessionStart', 's2'); s.ev('Stop', 's2'); os.chmod(f, 0o600)
+    return "I can't read last-" in m and '3 of 20 rows gone' in s.ev('SessionStart', 's3')
+@case()
+def broken_memory_is_replaced(s):
+    f = glob.glob(s.d + '/store/last-*.json')[0]; open(f, 'w').write('{"at": '); m = s.ev('SessionStart', 's2'); jl(s.w + '/raw.jsonl', ROWS[3:])
+    return 'not JSON' in m and '3 of 20 rows gone' in s.ev('SessionStart', 's3')
+@case()
+def memory_that_cannot_be_kept(s):
+    """nothing gone, and it says that it failed"""
+    if os.name == 'nt': return True
+    os.chmod(s.d + '/store/s1', 0o500); m = s.ev('Stop'); os.chmod(s.d + '/store/s1', 0o700)
+    return m.startswith('cutwatch failed: PermissionError')
+
 # Wrong on Windows and known: cutwatch doesn't close its files to other users there (README, "It copies your data").
 KNOWN = {'only_you_can_open_the_store', 'only_you_can_open_the_notes', 'only_you_can_open_what_it_remembers'} if os.name == 'nt' else set()
 
@@ -479,7 +529,7 @@ BREAK = [
     ("if still or any(x[3] for x in found):", "if still:"),
     ("root, out = rec['root'], []", "root, out = os.getcwd(), []"),
     ("if gone:\n            out", "if False:\n            out"),
-    ("    unwritten = note(session, rec['root'], news)\n", "    unwritten = ''\n"),
+    (" + note(session, rec['root'], news))", ")"),
     ("            shas.add(n['before'])", "            pass"),
     ("if n['after'] in shas:", "if True:"),
     ("            out.append((n, back(n, notes[:i])))\n", "            out.append((n, back(n, notes[:i]))); shas.discard(n['after'])\n"),
@@ -491,9 +541,9 @@ BREAK = [
     ("os.chmod(d, 0o700)", "pass"),
     ("            lost.append(cc.label((x,)) if key else f'row {n}')", "            pass"),
     ("            lost += [cc.label((r[key],)) if key else f'row {n}' for n, r in enumerate(a, 1)]", "            pass"),
-    ("    less = since_last(session, root, list(rec['files']), rec['before'])", "    less = []"),
+    ("    less, keep = since_last(session, root, list(rec['files']), rec['before'])", "    less, keep = [], lambda: 0"),
     ("        unwritten = note(session, root, less)\n", ""),
-    ("    since_last(session, rec['root'], [n for", "    0 and since_last(session, rec['root'], [n for"),
+    ("        save(folder(session), rec)\n        keep()\n", "        save(folder(session), rec)\n"),
     ("0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None", "None"),
     ("    if was['ids'] and now['rows']:", "    if False:"),
     ("    if now['rows'] < was['rows'] or lost:", "    if lost:"),
@@ -527,7 +577,18 @@ BREAK = [
     ("            if was:", "            if False:"),
     (" and n['file'] in whole and", " and"),
     (" and n['before'] in started:", ":"),
-    ("    if less:\n        save(d, rec)\n", "    if less:\n"),
+    ("for x in less)\n        save(d, rec)\n", "for x in less)\n"),
+    ("        if unread and 'not JSON' not in unread:", "        if False:"),
+    ("        if unread and 'not JSON' not in unread:", "        if unread:"),
+    ("        save(folder(session), rec)\n        keep()\n", "        keep()\n"),
+    ("            save(d, rec)\n    if not names", "            pass\n    if not names"),
+    ("    say = [rec.pop('untold', '')] ", "    say = [''] "),
+    ("    say = [rec.pop('untold', '')] ", "    say = [rec.get('untold', '')] "),
+    ("    except OSError as e:                        # can't open it", "    except ZeroDivisionError as e:                        # can't open it"),
+    ("    sys.stdout.flush()\n", ""),
+    ("            return 1\n        try:", "        try:"),
+    ("            os.dup2(os.open(os.devnull, os.O_WRONLY), 1) ", "            pass "),
+    ("            if not say:\n                tell(", "            if False:\n                tell("),
     ("    if still or any(", "    if any("),
     ("            still.append(f'{name}: {less[0]}{end}')", "            still.append(line)"),
     ("            put_right.append(line.split('. Copy: ')[0])", "            pass"),

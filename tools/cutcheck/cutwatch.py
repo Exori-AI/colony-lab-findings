@@ -80,13 +80,13 @@ def note(session, root, found):
     p = os.path.join(STORE, 'gone.jsonl')
     try:
         f = os.fdopen(os.open(p, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), 'a')
-    except OSError as e:
+        with f:
+            for name, _, line, _, more in found:
+                if more:
+                    f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'file': os.path.join(root, name),
+                                        'says': line.split('. Copy: ')[0], **more, 'gone': more['gone'][:MAX_IDS], 'n': len(more['gone'])}) + '\n')
+    except OSError as e:                        # can't open it, or the disk is full
         return f"\nI can't write this down in gone.jsonl ({e.strerror}), so --about won't know it"
-    with f:
-        for name, _, line, _, more in found:
-            if more:
-                f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'file': os.path.join(root, name),
-                                    'says': line.split('. Copy: ')[0], **more, 'gone': more['gone'][:MAX_IDS], 'n': len(more['gone'])}) + '\n')
     return ''
 
 def notes_kept():
@@ -176,10 +176,12 @@ def last_state(root):
         return None, f"what went before this session (I can't read {os.path.basename(last_file(root))}: {getattr(e, 'strerror', None) or 'not JSON'})"
 
 def since_last(session, root, names, before=None):
-    """Compares each file with how it was when cutwatch last looked in this folder, and keeps how it is now. -> losses, as in look
+    """Compares each file with how it was when cutwatch last looked in this folder. -> (losses, as in look, what keeps how it is now)
 
+    Call the second one when the losses have been told: after that they are never found again.
     Puts {name: [how it was, the line, the end of the line]} of the losses in before."""
-    last = last_state(root)[0] or {'at': None, 'session': session, 'files': {}}
+    last, unread = last_state(root)
+    last = last or {'at': None, 'session': session, 'files': {}}
     old, files, out = last['files'], {}, []
     def lose(name, was, now, says, more):
         end = f', since {was.get("at", last["at"])}{copy_from(last["session"], name, was["sha"])}'
@@ -212,11 +214,14 @@ def since_last(session, root, names, before=None):
             files.setdefault(name, was)         # not looked at this time, too big or locked for example
         elif was['rows'] and was['sha'] not in (x['sha'] for x in files.values()):
             lose(name, was, 'no file', f'the file is gone, it had {was["rows"]} rows', {'before': was['sha'], 'after': None, 'gone': []})
-    tmp = f'{last_file(root)}.{os.getpid()}.tmp'
-    with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as f:
-        json.dump({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'files': files}, f)
-    os.replace(tmp, last_file(root))
-    return out
+    def keep():
+        if unread and 'not JSON' not in unread:         # locked for example: it may open next time, and then it knows what went
+            return
+        tmp = f'{last_file(root)}.{os.getpid()}.tmp'
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as f:
+            json.dump({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'session': session, 'files': files}, f)
+        os.replace(tmp, last_file(root))
+    return out, keep
 
 def lost_before(rec):
     """What was gone when this session started, measured again. -> ([lines still true], [lines that aren't])"""
@@ -259,10 +264,10 @@ def forget_old(but):
             shutil.rmtree(d, ignore_errors=True)
 
 def start(session, root):
-    """Copies the data files once per session. -> what to say, or None"""
+    """Copies the data files once per session. -> (what to say, or None, what to do once it is said, or None)"""
     d = folder(session)
     if os.path.exists(os.path.join(d, 'record.json')):
-        return None
+        return None, None
     os.makedirs(os.path.join(d, 'files'), mode=0o700, exist_ok=True)
     os.chmod(d, 0o700)              # makedirs gives the mode to the last folder only
     forget_old(d)
@@ -290,19 +295,24 @@ def start(session, root):
     if unread:
         rec['not_watched'].append(unread)
     save(d, rec)
-    less = since_last(session, root, list(rec['files']), rec['before'])
+    less, keep = since_last(session, root, list(rec['files']), rec['before'])
     unwritten = ''
     if less:
+        rec['untold'] = 'Before this session started:\n' + '\n'.join('- ' + x[2] for x in less)
         save(d, rec)
         unwritten = note(session, root, less)
+    def told():
+        keep()
+        if rec.pop('untold', ''):
+            save(d, rec)
     if not names and not rec['not_watched'] and not less:
-        return None
+        return None, told
     say = f"cutwatch: copied {len(rec['files'])} data file{'s' * (len(rec['files']) != 1)} ({total / 1e6:.1f} MB) to {d}"
     if rec['not_watched']:
         say += f"\nNOT watched, too big or unreadable: {listed(rec['not_watched'])}"
     if less:
-        say += '\nBefore this session started:\n' + '\n'.join('- ' + x[2] for x in less) + unwritten
-    return say
+        say += '\n' + rec['untold'] + unwritten
+    return say, told
 
 def listed(names, n=5):
     return ', '.join(names[:n]) + (f' and {len(names) - n} more' if len(names) > n else '')
@@ -505,35 +515,52 @@ def look(session):
     return rec, out
 
 def hook(e):
+    """-> (what to say, or None, what to do once it is said, or None). It remembers a loss as told only after that, so a message that got lost comes again"""
     session, event = str(e.get('session_id') or ''), e.get('hook_event_name')
     if not session:
-        return None
+        return None, None
     if event == 'SessionStart':
         return start(session, os.path.abspath(e.get('cwd') or '.'))
     if event != 'Stop':
-        return None
+        return None, None
     try:
         rec, found = look(session)
     except FileNotFoundError:
-        return "cutwatch: no copies from the start of this session, so I can't say what is gone"
-    since_last(session, rec['root'], [n for n in data_files(rec['root'])[0] if n not in rec['not_watched']])
+        return "cutwatch: no copies from the start of this session, so I can't say what is gone", None
+    keep = since_last(session, rec['root'], [n for n in data_files(rec['root'])[0] if n not in rec['not_watched']])[1]
     news = [x for x in found if [x[0], x[1]] not in rec['told']]
-    if not news:
-        save(folder(session), rec)
-        return None
     rec['told'] += [[x[0], x[1]] for x in news]
-    save(folder(session), rec)
-    unwritten = note(session, rec['root'], news)
-    return 'cutwatch, since this session started:\n' + '\n'.join('- ' + x[2] for x in news) + unwritten
+    say = [rec.pop('untold', '')]               # the message at the start didn't get out
+    if news:
+        say.append('since this session started:\n' + '\n'.join('- ' + x[2] for x in news) + note(session, rec['root'], news))
+    def told():
+        save(folder(session), rec)
+        keep()
+    return 'cutwatch, ' + '\n'.join(filter(None, say)) if any(say) else None, told
+
+def tell(say):
+    print(json.dumps({'systemMessage': say}))
+    sys.stdout.flush()
 
 def main(argv):
     if not argv:
         try:
-            say = hook(json.load(sys.stdin))
+            say, told = hook(json.load(sys.stdin))
         except Exception as e:                  # never stand in the way of a session, but don't be quiet either
-            say = f'cutwatch failed: {type(e).__name__}: {e}'
-        if say:
-            print(json.dumps({'systemMessage': say}))
+            say, told = f'cutwatch failed: {type(e).__name__}: {e}', None
+        try:
+            if say:
+                tell(say)
+        except OSError as e:                    # nobody got it, so don't remember it as told
+            os.dup2(os.open(os.devnull, os.O_WRONLY), 1)        # or Python tries to write it again when it ends
+            print(f"cutwatch: I couldn't deliver this ({e.strerror}): {say}", file=sys.stderr)
+            return 1
+        try:
+            if told:
+                told()
+        except Exception as e:                  # then the same message comes again next time
+            if not say:
+                tell(f'cutwatch failed: {type(e).__name__}: {e}')
         return 0
     if argv == ['--last']:
         try:

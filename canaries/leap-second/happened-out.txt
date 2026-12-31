@@ -1,0 +1,7 @@
+2016-12-31T23:59:60Z  yes
+2017-01-01T08:59:60+09:00  yes
+2016-12-31T12:34:60Z  no
+2026-12-31T23:59:60Z  no
+2027-06-30T23:59:60Z  can't tell
+2016-12-31T23:59:61Z  not a time
+asked 1928544 yes 27 all at 23:59:60Z True same dates as the other list True 27

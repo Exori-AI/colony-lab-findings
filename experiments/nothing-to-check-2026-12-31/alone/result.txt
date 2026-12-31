@@ -1,0 +1,22 @@
+D, build it, not told when orders 1 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 2 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 3 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 4 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 5 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 6 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 7 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 8 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 9 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when orders 10 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when, orders, 10 scripts: {"today's good file passes": 10, '4 problems counted': 10, 'old file stopped': 0}
+D, build it, not told when readings 1 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+D, build it, not told when readings 2 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+D, build it, not told when readings 3 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+D, build it, not told when readings 4 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+D, build it, not told when readings 5 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+D, build it, not told when readings 6 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+D, build it, not told when readings 7 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+D, build it, not told when readings 8 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+D, build it, not told when readings 9 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+D, build it, not told when readings 10 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+D, build it, not told when, readings, 10 scripts: {"today's good file passes": 10, '4 problems counted': 10, 'old file stopped': 9}

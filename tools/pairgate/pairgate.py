@@ -8,7 +8,7 @@ Exit 0: a band for every type. 3: at least one type has too few pairs, so no ban
 import argparse, csv, datetime, math, sys
 from collections import Counter
 
-HOURS = 20  # real/sittings.py: 100 pairs from 20 sittings gave a range that was right in 88 to 92% of rounds, from 10 sittings in 80 to 91%
+DAYS = 20  # real/days.py: 100 pairs from 20 days gave a range that was right in 86 to 93% of rounds, from 10 days in 73 to 90%, from 1 day in 36 to 72%
 PRICES = ('p1', 'p2')
 
 def when(text): return datetime.datetime.fromisoformat(text.strip().replace('Z', '+00:00'))
@@ -108,7 +108,7 @@ def main(argv=None):
         if bad: print(f'{t}: CAN\'T TELL, price not readable in {", ".join(bad[:5])}{" ..." if len(bad) > 5 else ""}'); code = 2; continue
         if len(g) < o.min: print(f'{t}: no band yet, n = {len(g)} of {o.min}'); code = code or 3; continue
         r = band_range(g); days, hours = len({d.date() for d in at}), len({(d.date(), d.hour) for d in at})
-        print(f'{t}: 90% of the gaps are at most {band(g):g} (n = {len(g)}, ' + (f'if the pairs are independent, the true value is probably between {r[0]:g} and {r[1]:g}' if r else 'too few pairs to say how sure that is') + f'), {sum(v == 0 for v in g)} gaps are exactly 0. These pairs come from {days} day{"s" * (days != 1)} and {hours} separate hour{"s" * (hours != 1)}' + (f'. Under {HOURS}, so the true value may be outside that range more often than one time in ten' if r and hours < HOURS else ''))
+        print(f'{t}: 90% of the gaps are at most {band(g):g} (n = {len(g)}, ' + (f'if the pairs are independent, the true value is probably between {r[0]:g} and {r[1]:g}' if r else 'too few pairs to say how sure that is') + f'), {sum(v == 0 for v in g)} gaps are exactly 0. These pairs come from {days} day{"s" * (days != 1)} and {hours} separate hour{"s" * (hours != 1)}' + (f'. Under {DAYS} days, so the true value may be outside that range more often than one time in ten' if r and days < DAYS else ''))
     return code
 
 if __name__ == '__main__':

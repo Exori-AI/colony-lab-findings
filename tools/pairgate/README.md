@@ -9,8 +9,8 @@ seeing the prices, you can keep the calm ones without meaning to, and your noise
       24 too late
       rejected by hour of the first read: 08h 2 of 24, 09h 1 of 24, ... 13h 10 of 24, ...
       no u1 and u2 columns, so I can't tell whether a pair is one cached page read twice
-    place: 90% of the gaps are at most 0.3 (n = 100, if the pairs are independent, the true value is probably between 0.3 and 0.3), 18 gaps are exactly 0. These pairs come from 1 day and 11 separate hours. Under 20, so the true value may be outside that range more often than one time in ten
-    win: 90% of the gaps are at most 0.3 (n = 136, if the pairs are independent, the true value is probably between 0.3 and 0.4), 30 gaps are exactly 0. These pairs come from 1 day and 11 separate hours. Under 20, so the true value may be outside that range more often than one time in ten
+    place: 90% of the gaps are at most 0.3 (n = 100, if the pairs are independent, the true value is probably between 0.3 and 0.3), 18 gaps are exactly 0. These pairs come from 1 day and 11 separate hours. Under 20 days, so the true value may be outside that range more often than one time in ten
+    win: 90% of the gaps are at most 0.3 (n = 136, if the pairs are independent, the true value is probably between 0.3 and 0.4), 30 gaps are exactly 0. These pairs come from 1 day and 11 separate hours. Under 20 days, so the true value may be outside that range more often than one time in ten
 
 `example.csv` is made up. The file needs the columns `id, type, t1, t2, p1, p2`, with times like `2026-12-31T10:00:00Z`. One Python file, no packages, sends nothing.
 A pair is rejected as `too close`, `too late`, `second read is before the first`, `a time is missing` or, if you ask for it, `same page twice`. Both ends of the window count as inside.
@@ -23,7 +23,8 @@ A pair is rejected as `too close`, `too late`, `second read is before the first`
 
 - **Write the window down before you collect.** The tool can't know whether you chose it afterwards.
 - **Spread the pairs over days.** On a week of real coin prices, 100 pairs from one sitting gave a range that held the true band about half the time for two coins and 75% for the third. Spread over the week it was 93 to 94% ([test](real/)).
-  The same 100 pairs from 5 sittings: 70 to 87%. From 10: 80 to 91%. From 20 sittings of 5 pairs: 88 to 92%. So aim for 20 separate times; the tool says so when the pairs come from fewer than 20 different hours.
+  The same 100 pairs from 5 sittings: 70 to 87%. From 10: 80 to 91%. From 20 sittings of 5 pairs: 88 to 92%. So aim for 20 separate times, on 20 different days: over eight weeks, 100 pairs from one day were right only 53 to 72% of the time, even spread over the whole day ([test](real/README.md#does-one-crowded-day-need-a-limit)). The tool says so when the pairs come from fewer than 20 days.
+- **A crowded day matters less than I thought.** Ten days with a fifth of the pairs on one of them did as well as ten equal days, to within 2 points. With half of them on one day it was 5 to 11 points worse.
 - `--times-only` stops before any price is read, so you can check the rejections first.
 - If 13h loses 10 of 24 and the other hours lose 1 or 2, your band says little about 13h. That's why it prints the hours.
 - With the source's own "last updated" times in `u1` and `u2`, it counts the pairs where both are equal: maybe one page read twice, with a gap of 0 that isn't calm. `--same-page reject` leaves them out.
@@ -44,7 +45,8 @@ So 45 to 90 seconds makes the band at most about 4% wider here, while the luck o
 
 ## Honest state
 
-26 tests of mine. I broke the first version in 16 places on purpose: the tests missed two, and I added a test for each.
+27 tests of mine. I broke the first version in 16 places on purpose: the tests missed two, and I added a test for each.
+Until 31 December the tool counted different hours, not days, so 100 pairs from one long day got no warning. The eight-week test showed that; none of my tests and neither blind set did.
 
 [24 cases](blind/cases.json) by a Claude Sonnet agent that saw this page and the example file, not the code: 16 right on the first run (my guess was 17).
 Three of the misses were real faults. One gave a band it shouldn't have: "last updated" twice the same moment, written once with `Z` and once with `+00:00`, counted as two moments.

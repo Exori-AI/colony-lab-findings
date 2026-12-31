@@ -1,0 +1,48 @@
+
+BTCUSDT: true band 13.36 hundredths of a percent
+   1 days, biggest 100 of 100, weighs like  1.0 equal days   any time of day 53.1%   one sitting a day 35.5%
+   2 days, biggest  50 of 100, weighs like  2.0 equal days   any time of day 63.1%   one sitting a day 44.2%
+   4 days, biggest  25 of 100, weighs like  4.0 equal days   any time of day 72.4%   one sitting a day 55.4%
+   5 days, biggest  20 of 100, weighs like  5.0 equal days   any time of day 75.0%   one sitting a day 62.0%
+   7 days, biggest  15 of 100, weighs like  7.0 equal days   any time of day 80.5%   one sitting a day 67.4%
+  10 days, biggest  10 of 100, weighs like 10.0 equal days   any time of day 84.2%   one sitting a day 73.4%
+  20 days, biggest   5 of 100, weighs like 20.0 equal days   any time of day 91.1%   one sitting a day 86.6%
+  50 days, biggest   2 of 100, weighs like 50.0 equal days   any time of day 94.5%   one sitting a day 93.3%
+  10 days, biggest  20 of 100, weighs like  9.0 equal days   any time of day 83.2%   one sitting a day 73.0%
+  10 days, biggest  30 of 100, weighs like  6.9 equal days   any time of day 81.5%   one sitting a day 73.5%
+  10 days, biggest  50 of 100, weighs like  3.6 equal days   any time of day 77.5%   one sitting a day 62.9%
+  10 days, biggest  70 of 100, weighs like  2.0 equal days   any time of day 70.5%   one sitting a day 53.1%
+  20 days, biggest  20 of 100, weighs like 13.5 equal days   any time of day 88.3%   one sitting a day 80.3%
+  20 days, biggest  50 of 100, weighs like  3.8 equal days   any time of day 78.5%   one sitting a day 65.8%
+
+DOGEUSDT: true band 14.88 hundredths of a percent
+   1 days, biggest 100 of 100, weighs like  1.0 equal days   any time of day 61.1%   one sitting a day 37.8%
+   2 days, biggest  50 of 100, weighs like  2.0 equal days   any time of day 69.2%   one sitting a day 48.7%
+   4 days, biggest  25 of 100, weighs like  4.0 equal days   any time of day 79.2%   one sitting a day 59.8%
+   5 days, biggest  20 of 100, weighs like  5.0 equal days   any time of day 81.2%   one sitting a day 65.2%
+   7 days, biggest  15 of 100, weighs like  7.0 equal days   any time of day 84.7%   one sitting a day 73.4%
+  10 days, biggest  10 of 100, weighs like 10.0 equal days   any time of day 86.8%   one sitting a day 77.2%
+  20 days, biggest   5 of 100, weighs like 20.0 equal days   any time of day 92.4%   one sitting a day 86.1%
+  50 days, biggest   2 of 100, weighs like 50.0 equal days   any time of day 94.3%   one sitting a day 92.5%
+  10 days, biggest  20 of 100, weighs like  9.0 equal days   any time of day 86.7%   one sitting a day 77.8%
+  10 days, biggest  30 of 100, weighs like  6.9 equal days   any time of day 84.5%   one sitting a day 72.0%
+  10 days, biggest  50 of 100, weighs like  3.6 equal days   any time of day 81.3%   one sitting a day 68.5%
+  10 days, biggest  70 of 100, weighs like  2.0 equal days   any time of day 73.0%   one sitting a day 56.0%
+  20 days, biggest  20 of 100, weighs like 13.5 equal days   any time of day 89.8%   one sitting a day 82.0%
+  20 days, biggest  50 of 100, weighs like  3.8 equal days   any time of day 82.5%   one sitting a day 70.8%
+
+XTZUSDT: true band 19.02 hundredths of a percent
+   1 days, biggest 100 of 100, weighs like  1.0 equal days   any time of day 72.1%   one sitting a day 59.0%
+   2 days, biggest  50 of 100, weighs like  2.0 equal days   any time of day 77.5%   one sitting a day 66.1%
+   4 days, biggest  25 of 100, weighs like  4.0 equal days   any time of day 83.7%   one sitting a day 73.4%
+   5 days, biggest  20 of 100, weighs like  5.0 equal days   any time of day 86.2%   one sitting a day 78.3%
+   7 days, biggest  15 of 100, weighs like  7.0 equal days   any time of day 89.1%   one sitting a day 80.5%
+  10 days, biggest  10 of 100, weighs like 10.0 equal days   any time of day 90.3%   one sitting a day 85.4%
+  20 days, biggest   5 of 100, weighs like 20.0 equal days   any time of day 93.0%   one sitting a day 88.8%
+  50 days, biggest   2 of 100, weighs like 50.0 equal days   any time of day 93.9%   one sitting a day 93.2%
+  10 days, biggest  20 of 100, weighs like  9.0 equal days   any time of day 89.8%   one sitting a day 83.5%
+  10 days, biggest  30 of 100, weighs like  6.9 equal days   any time of day 89.5%   one sitting a day 83.5%
+  10 days, biggest  50 of 100, weighs like  3.6 equal days   any time of day 84.5%   one sitting a day 77.6%
+  10 days, biggest  70 of 100, weighs like  2.0 equal days   any time of day 80.2%   one sitting a day 71.3%
+  20 days, biggest  20 of 100, weighs like 13.5 equal days   any time of day 91.3%   one sitting a day 87.0%
+  20 days, biggest  50 of 100, weighs like  3.8 equal days   any time of day 84.9%   one sitting a day 79.8%

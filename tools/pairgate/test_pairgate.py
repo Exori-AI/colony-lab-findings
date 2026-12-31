@@ -45,13 +45,16 @@ class T(unittest.TestCase):
         for a, b in (('yesterday', 'now'), ('2026-12-31T10:00:00Z', '2026-12-31T10:01:00'), ('31/12/2026 10:00', ''), ('', 'soon')):
             c, out = run(HEAD + row(1, 60) + f'x,win,{a},{b},1,2\n'); self.assertEqual(c, 2, a); self.assertIn('the times of x', out)
     def test_it_says_how_spread_the_pairs_are(self):
-        self.assertIn('1 day and 1 separate hour. Under 20, so', run(HEAD + ''.join(f'{i},win,2026-12-31T10:{i:02}:00Z,2026-12-31T10:{i + 1:02}:00Z,1,2\n' for i in range(50)), '--min', '50')[1])
+        self.assertIn('1 day and 1 separate hour. Under 20 days, so', run(HEAD + ''.join(f'{i},win,2026-12-31T10:{i:02}:00Z,2026-12-31T10:{i + 1:02}:00Z,1,2\n' for i in range(50)), '--min', '50')[1])
         self.assertIn('2 days and 3 separate hours\n', run(HEAD + 'a,win,2026-12-30T10:00:00Z,2026-12-30T10:01:00Z,1,2\nb,win,2026-12-31T10:00:00Z,2026-12-31T10:01:00Z,1,2\nc,win,2026-12-31T11:00:00Z,2026-12-31T11:01:00Z,1,2\n', '--min', '3')[1])
-    def test_twenty_separate_hours_get_no_warning(self):
-        at = lambda h: ''.join(f'{i},win,2026-12-{29 + i % h // 24}T{i % h % 24:02}:{i // h:02}:00Z,2026-12-{29 + i % h // 24}T{i % h % 24:02}:{i // h + 1:02}:00Z,1,2\n' for i in range(100))
-        c, out = run(HEAD + at(20)); self.assertEqual(c, 0); self.assertIn('20 separate hours\n', out)
-        self.assertIn('19 separate hours. Under 20', run(HEAD + at(19))[1])
+    def test_twenty_days_get_no_warning(self):
+        at = lambda d: ''.join(f'{i},win,2026-12-{1 + i % d:02}T10:{i // d:02}:00Z,2026-12-{1 + i % d:02}T10:{i // d + 1:02}:00Z,1,2\n' for i in range(100))
+        c, out = run(HEAD + at(20)); self.assertEqual(c, 0); self.assertIn('20 days and 20 separate hours\n', out)
+        self.assertIn('19 separate hours. Under 20 days', run(HEAD + at(19))[1])
         self.assertNotIn('Under 20', run(HEAD + at(3), '--min', '101')[1])
+    def test_one_whole_day_is_still_one_day(self):
+        t = ''.join(f'{i},win,2026-12-30T{i % 24:02}:{i // 24:02}:00Z,2026-12-30T{i % 24:02}:{i // 24 + 1:02}:00Z,1,2\n' for i in range(100))
+        self.assertIn('1 day and 24 separate hours. Under 20 days', run(HEAD + t)[1])
     def test_a_space_does_not_make_a_new_type(self):
         self.assertIn('n = 2 of 100', run(HEAD + row(1, 60) + row(2, 60, typ='win '))[1])
     def test_one_instant_written_two_ways(self):

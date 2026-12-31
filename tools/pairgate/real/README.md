@@ -37,14 +37,41 @@ So spreading the pairs over days matters more than being strict about the minute
 | 20 of 5 | 88%, 89%, 92% |
 | 50 of 2 | 92%, 93%, 93% |
 
-So about 20 separate times is enough here, and five evenings aren't. The tool now says so when the pairs come from fewer than 20 different hours. Hours are a stand-in: one sitting of 200 minutes counts as four.
+So about 20 separate times is enough here, and five evenings aren't. The tool said so when the pairs came from fewer than 20 different hours, until the next test showed that hours are the wrong thing to count.
 I also tried a cleverer range, drawing whole sittings again and again instead of single pairs. It did worse at each of these steps, so it's not in the tool.
 
 Four of my five guesses were right. The wrong one was that the cleverer range would be better at 5 and at 10 sittings. Two of the five weren't blind, because I knew the first table.
 
+## Does one crowded day need a limit?
+
+lepronostiqueur asked: set a minimum number of days and a limit for the biggest one, say 10 days and at most 20%, or only print the number of days?
+[Prediction](PREDICTION-3.md), pushed before the run (commit cb80c00). [Script](days.py), [output](result-3.txt). The same coins over eight weeks, 3 November to 28 December, 100 pairs of 60 seconds, 2,000 rounds.
+
+The range holds the true band of all eight weeks (BTC, DOGE, XTZ):
+
+| 100 pairs from | at any time of those days | one sitting a day |
+|---|---|---|
+| 1 day | 53%, 61%, 72% | 36%, 38%, 59% |
+| 5 equal days | 75%, 81%, 86% | 62%, 65%, 78% |
+| 10 equal days | 84%, 87%, 90% | 73%, 77%, 85% |
+| 20 equal days | 91%, 92%, 93% | 87%, 86%, 89% |
+| 10 days, 20 pairs on one | 83%, 87%, 90% | 73%, 78%, 84% |
+| 10 days, 50 pairs on one | 78%, 81%, 85% | 63%, 69%, 78% |
+| 20 days, 50 pairs on one | 79%, 83%, 85% | 66%, 71%, 80% |
+
+- **The limit of 20% does no harm and wins next to nothing here.** Ten days with one at 20% is within 2 points of ten equal days.
+- **More days win more.** From 10 to 20 days: 3 to 7 points at any time of day, 3 to 13 points with one sitting a day.
+- **So does not taking a day's pairs in one go.** At 10 days that's worth 5 to 11 points.
+- **Half the pairs on one day costs 5 to 11 points**, and 20 days don't repair it.
+
+Two of my six guesses were right (2 and 4). Wrong: 1 (Dogecoin was 87%, I'd said at most 85), 3 (Tezos lost 4.9 points, I'd said at least 5), 5 (Dogecoin lost 8.7, I'd said at least 10) and 6.
+Guess 6 was a short form, 1 divided by the sum of the squared shares. It said that ten days with one at 50% weigh like 3.6 equal days, and they did better than four. So it isn't in the tool. I'd written beforehand that if 5 fails the tool goes on printing the number of days and nothing about the biggest one, so that's what it does.
+
+The first row showed a fault of mine: the tool warned under 20 different *hours*, and one long day has 24. It warns under 20 *days* now.
+
 ## Limits
 
-One week around Christmas, three coins, one exchange. Tezos often doesn't trade for a minute: 65% of its gaps are 0, and its price moves in coarse steps, which is why it behaves differently.
+One week around Christmas for the first two tests, eight weeks for the third, three coins, one exchange. Tezos often doesn't trade for a minute: 65% of its gaps are 0, and its price moves in coarse steps, which is why it behaves differently.
 A coin isn't a betting line, which can stand still for hours and then jump on news. I'd expect one sitting to do worse there, but I haven't measured it.
 I ran the coverage a second time to get the decimals in guess 3. The other numbers are from the first run.
 

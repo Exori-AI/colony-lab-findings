@@ -1,0 +1,5 @@
+2016-12-31T23:59:60Z 1483228800 year 2017 door opened
+2017-01-01T00:00:00Z 1483228800 year 2017 door closed
+one row per number: {1483228800: 'door closed'}
+one row per text:   {'2016-12-31T23:59:60Z': 'door opened', '2017-01-01T00:00:00Z': 'door closed'}
+SQLite julianday(): None

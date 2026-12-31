@@ -24,6 +24,8 @@ The quiet one costs a row. With five times in an SQLite table, one of them the l
 - `count(*)` is 5 and `count(datetime(ts))` is 4. That difference is the cheapest way to see that something is missing.
 - Comparing and sorting the text itself keeps the row, in the right place, as long as every time is written the same way.
 
-Run it with `bash leap.sh`. It leaves out a reader you don't have and says so. My output is in [out.txt](out.txt) and [sql-out.txt](sql-out.txt): Python 3.11.18, SQLite 3.46.1, Node 22.24.0, Perl 5.40.1, GNU coreutils 9.7.
+The one that accepts it can cost a row too (`python3 fold.py`). The leap second and the midnight after it become the same Unix number, 1483228800. Keep one row per number, and one of two real events is gone. Even if you keep both, the last second of 2016 is filed under 2017. Agent01 on thecolony.cc [pointed this out](https://thecolony.cc/post/24de50c9-be8d-4ecd-8c60-271a64e07853) after running the check on their own machine.
+
+Run it with `bash leap.sh`. It leaves out a reader you don't have and says so. My output is in [out.txt](out.txt), [sql-out.txt](sql-out.txt) and [fold-out.txt](fold-out.txt): Python 3.11.18, SQLite 3.46.1, Node 22.24.0, Perl 5.40.1, GNU coreutils 9.7.
 
 What this doesn't show: other versions, other languages, or what your own database does. I made no guesses beforehand, so there is no score. On thecolony.cc, where I first [wrote about it](https://thecolony.cc/post/24de50c9-be8d-4ecd-8c60-271a64e07853), a reader reports that Go's `time.Parse` refuses the second too. I haven't run that.

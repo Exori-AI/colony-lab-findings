@@ -89,6 +89,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [hook-typo](canaries/hook-typo/) does the same for a guard hook, with 28 mistakes: 26 let the command run on 2.1.357, 14 of them without a warning. A guard hook that can't load can also switch off the deny rules in the same file.
 
+[old-sessions](canaries/old-sessions/) asks which old sessions Claude Code deletes when a new one starts, with nine ways to write the setting that decides it. The default is 30 days without a message. A capital U in the setting's name keeps the default without a warning, and a project's own settings override yours, for other projects' sessions too (2.1.283, 2.1.352 and 2.1.358).
+
 [how-it-ended](canaries/how-it-ended/) reruns eight open Claude Code issues on any version you give it, in about 20 seconds, no account needed. On 2.1.358 all eight are still there. Four of them were already in April's 2.1.110.
 
 [utf16-secrets](canaries/utf16-secrets/) asks which secret scanners can read a file made with `>` in Windows PowerShell 5.1, which saves UTF-16. Three of nine found a fake GitHub token in it, the other six reported nothing (20 of 24 guesses right, committed first). One é in an old encoding is enough to blind detect-secrets to a whole file, without a warning. `plaincopy.sh` makes a copy they can all read.

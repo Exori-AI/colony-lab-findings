@@ -1,0 +1,11 @@
+2.1.283 (Claude Code)
+no setting      clean-up complete, gone [31, 400, 4000] as guessed | said: ''
+3650            clean-up complete, gone [4000] as guessed | said: ''
+7               clean-up complete, gone [29, 31, 400, 4000] as guessed | said: ''
+0               clean-up skipped settings_invalid_key_set, gone [] as guessed | said: ''
+quoted 3650     clean-up skipped settings_invalid_key_set, gone [] as guessed | said: ''
+misspelled key  clean-up complete, gone [31, 400, 4000] as guessed | said: ''
+missing comma   clean-up skipped settings_unknowable, gone [] as guessed | said: ''
+no braces       clean-up skipped settings_unknowable, gone [] as guessed | said: ''
+project says 7  clean-up complete, gone [29, 31, 400, 4000] as guessed | said: ''
+exit 0

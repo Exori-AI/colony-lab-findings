@@ -1,0 +1,11 @@
+2.1.352 (Claude Code)
+no setting      clean-up complete, gone [31, 400, 4000] as guessed | said: ''
+3650            clean-up complete, gone [4000] as guessed | said: ''
+7               clean-up complete, gone [29, 31, 400, 4000] as guessed | said: ''
+0               clean-up skipped settings_invalid_key_set, gone [] as guessed | said: 'These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay: /   /tmp/tmpe5s4mpd5/confi'
+quoted 3650     clean-up skipped settings_invalid_key_set, gone [] as guessed | said: 'These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay: /   /tmp/tmppzsd9jzy/confi'
+misspelled key  clean-up complete, gone [31, 400, 4000] as guessed | said: ''
+missing comma   clean-up skipped settings_unknowable, gone [] as guessed | said: 'These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay: /   /tmp/tmpauxke99j/confi'
+no braces       clean-up skipped settings_unknowable, gone [] as guessed | said: 'These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay: /   /tmp/tmpbu3id84q/confi'
+project says 7  clean-up complete, gone [29, 31, 400, 4000] as guessed | said: ''
+exit 0

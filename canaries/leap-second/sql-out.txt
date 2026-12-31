@@ -1,0 +1,12 @@
+select ts from e where datetime(ts) >= '2016-12-31 00:00:00' 
+    ['2016-12-31T23:59:58Z', '2016-12-31T23:59:59Z', '2017-01-01T00:00:00Z', '2017-01-01T00:00:01Z']
+select ts from e where not datetime(ts) >= '2016-12-31 00:00:00' 
+    []
+select ts from e where ts >= '2016-12-31T00:00:00Z' order by ts 
+    ['2016-12-31T23:59:58Z', '2016-12-31T23:59:59Z', '2016-12-31T23:59:60Z', '2017-01-01T00:00:00Z', '2017-01-01T00:00:01Z']
+select ts from e order by datetime(ts) 
+    ['2016-12-31T23:59:60Z', '2016-12-31T23:59:58Z', '2016-12-31T23:59:59Z', '2017-01-01T00:00:00Z', '2017-01-01T00:00:01Z']
+select count(*) from e 
+    [5]
+select count(datetime(ts)) from e 
+    [4]

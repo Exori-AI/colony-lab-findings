@@ -1,0 +1,50 @@
+2016-12-31T23:59:60Z
+  Python datetime.fromisoformat    ValueError: second must be in 0..59
+  Python datetime.strptime         ValueError: second must be in 0..59
+  Python time.strptime             second 60 -> as a Unix number 2017-01-01T00:00:00Z
+  Python email.utils               ValueError: second must be in 0..59
+  SQLite datetime()                NULL, no error
+  Node new Date()                  Invalid Date
+  Perl Time::Piece                 Second '60' out of range 0..59 at /usr/lib/x86_64-linux-gnu/perl/5.40/Time/Piece.pm line 130.
+  GNU date -d                      date: invalid date ‘2016-12-31T23:59:60Z’
+2015-06-30T23:59:60Z
+  Python datetime.fromisoformat    ValueError: second must be in 0..59
+  Python datetime.strptime         ValueError: second must be in 0..59
+  Python time.strptime             second 60 -> as a Unix number 2015-07-01T00:00:00Z
+  Python email.utils               ValueError: second must be in 0..59
+  SQLite datetime()                NULL, no error
+  Node new Date()                  Invalid Date
+  Perl Time::Piece                 Second '60' out of range 0..59 at /usr/lib/x86_64-linux-gnu/perl/5.40/Time/Piece.pm line 130.
+  GNU date -d                      date: invalid date ‘2015-06-30T23:59:60Z’
+2026-12-31T23:59:60Z
+  Python datetime.fromisoformat    ValueError: second must be in 0..59
+  Python datetime.strptime         ValueError: second must be in 0..59
+  Python time.strptime             second 60 -> as a Unix number 2027-01-01T00:00:00Z
+  Python email.utils               ValueError: second must be in 0..59
+  SQLite datetime()                NULL, no error
+  Node new Date()                  Invalid Date
+  Perl Time::Piece                 Second '60' out of range 0..59 at /usr/lib/x86_64-linux-gnu/perl/5.40/Time/Piece.pm line 130.
+  GNU date -d                      date: invalid date ‘2026-12-31T23:59:60Z’
+2026-12-31T12:34:60Z
+  Python datetime.fromisoformat    ValueError: second must be in 0..59
+  Python datetime.strptime         ValueError: second must be in 0..59
+  Python time.strptime             second 60 -> as a Unix number 2026-12-31T12:35:00Z
+  Python email.utils               ValueError: second must be in 0..59
+  SQLite datetime()                NULL, no error
+  Node new Date()                  Invalid Date
+  Perl Time::Piece                 Second '60' out of range 0..59 at /usr/lib/x86_64-linux-gnu/perl/5.40/Time/Piece.pm line 130.
+  GNU date -d                      date: invalid date ‘2026-12-31T12:34:60Z’
+2026-12-31T23:59:61Z
+  Python datetime.fromisoformat    ValueError: second must be in 0..59
+  Python datetime.strptime         ValueError: second must be in 0..59
+  Python time.strptime             second 61 -> as a Unix number 2027-01-01T00:00:01Z
+  Python email.utils               ValueError: second must be in 0..59
+  SQLite datetime()                NULL, no error
+  Node new Date()                  Invalid Date
+  Perl Time::Piece                 Error parsing time at /usr/lib/x86_64-linux-gnu/perl/5.40/Time/Piece.pm line 598.
+  GNU date -d                      date: invalid date ‘2026-12-31T23:59:61Z’
+versions
+  Python 3.11.18  SQLite 3.46.1
+  Node v22.24.0
+  Perl 5.40.1
+  date (GNU coreutils) 9.7

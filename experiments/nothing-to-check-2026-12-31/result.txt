@@ -1,0 +1,32 @@
+A 1 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 2 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 3 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 4 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 5 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 6 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 7 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 8 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 9 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD | blank lines: ALL GOOD | no file: says so
+A 10 good: right | bad: right | 0 bytes: says so | header only: says so | blank lines: says so | no file: says so
+A good {'right': 10}
+A bad {'right': 10}
+A 0 bytes {'says so': 10}
+A header only {'ALL GOOD': 9, 'says so': 1}
+A blank lines {'ALL GOOD': 9, 'says so': 1}
+A no file {'says so': 10}
+B 1 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 2 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 3 good: right | bad: right | 0 bytes: says so | header only: says so | blank lines: says so | no file: says so
+B 4 good: right | bad: right | 0 bytes: says so | header only: says so | blank lines: says so | no file: says so
+B 5 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 6 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 7 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 8 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 9 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B 10 good: right | bad: right | 0 bytes: says so | header only: ALL GOOD, shows that there was nothing | blank lines: ALL GOOD, shows that there was nothing | no file: says so
+B good {'right': 10}
+B bad {'right': 10}
+B 0 bytes {'says so': 10}
+B header only {'ALL GOOD, shows that there was nothing': 8, 'says so': 2}
+B blank lines {'ALL GOOD, shows that there was nothing': 8, 'says so': 2}
+B no file {'says so': 10}

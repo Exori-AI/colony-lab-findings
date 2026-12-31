@@ -1,0 +1,908 @@
+[
+ {
+  "page": "canaries/after-a-newline/README.md",
+  "right": 87,
+  "scored": 96,
+  "quote": "Pushed before the first run ([PREDICTION.py](PREDICTION.py), 05f2087): 23 of 24 right for `\\n`, 23 of 24 for `\\t`, 21 of 24 for `\\u003d`, 20 of 24 for `%3D`. Together 87 of 96."
+ },
+ {
+  "page": "canaries/after-a-newline/README.md",
+  "right": 90,
+  "scored": 96,
+  "quote": "The two later scans had their own guesses, pushed before each ran: 90 of 96 after `undo.py` ([PREDICTION-undo.md](PREDICTION-undo.md), a2f419d; the six wrong ones are Stripe and Anthropic after `=`, with that `&`), and 70 of 72 for colour codes ([PREDICTION-colour.md](PREDICTION-colour.md), fad95d4; kingfisher's GitHub token again, twice)."
+ },
+ {
+  "page": "canaries/after-a-newline/README.md",
+  "right": 70,
+  "scored": 72,
+  "quote": "The two later scans had their own guesses, pushed before each ran: 90 of 96 after `undo.py` ([PREDICTION-undo.md](PREDICTION-undo.md), a2f419d; the six wrong ones are Stripe and Anthropic after `=`, with that `&`), and 70 of 72 for colour codes ([PREDICTION-colour.md](PREDICTION-colour.md), fad95d4; kingfisher's GitHub token again, twice)."
+ },
+ {
+  "page": "canaries/builtin-search/README.md",
+  "right": 20,
+  "scored": 20,
+  "quote": "I [wrote my guesses down first](PREDICTION.md) and all 20 were right, which mainly shows that the function's flags tell you what it will do."
+ },
+ {
+  "page": "canaries/builtin-search/README.md",
+  "right": 19,
+  "scored": 20,
+  "quote": "I [guessed first again](PREDICTION-2.1.357.md) and got 19 of 20."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 6,
+  "scored": 7,
+  "quote": "I wrote predictions down before running (PREDICTION-2026-12-14b.txt, scored in SCORE-2026-12-14b.txt: 6 right, 1 wrong)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 1,
+  "scored": 4,
+  "quote": "Predictions first: PREDICTION-2026-12-14g-awsrefresh.txt (1 of 4 right) and PREDICTION-2026-12-14g-awsrefresh-F-rep.txt (4 of 4 right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Predictions first: PREDICTION-2026-12-14g-awsrefresh.txt (1 of 4 right) and PREDICTION-2026-12-14g-awsrefresh-F-rep.txt (4 of 4 right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 5,
+  "scored": 5,
+  "quote": "Prediction first: PREDICTION-2026-12-14j-gcp.txt (all 5 lines right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 3,
+  "scored": 4,
+  "quote": "Prediction first: PREDICTION-2026-12-14k-cmd.txt (run 1: 3 of 4 right; R3 wrong. Run-2 addendum written after run 1: 2 of 2 right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 2,
+  "scored": 2,
+  "quote": "Prediction first: PREDICTION-2026-12-14k-cmd.txt (run 1: 3 of 4 right; R3 wrong. Run-2 addendum written after run 1: 2 of 2 right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Prediction first: PREDICTION-2026-12-14l-dah.txt (4 of 4 right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "Prediction `a0d27e64` written first, 3 of 3 right."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 5,
+  "scored": 5,
+  "quote": "Prediction first: PREDICTION-n-pretooluse.txt (5 of 5 right)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 5,
+  "quote": "It didn't: 4/5 cells right, and that miss is the useful part."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 3,
+  "scored": 4,
+  "quote": "I had predicted 0/2 for both, copying the fourteenth run's hook result across. 3/4; SCORE-p-nested2.txt."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 2,
+  "scored": 3,
+  "quote": "Scores 2/3 and 2/2 (SCORE-q-mcpwalk.txt, SCORE-r-mcpabove.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 2,
+  "scored": 2,
+  "quote": "Scores 2/3 and 2/2 (SCORE-q-mcpwalk.txt, SCORE-r-mcpabove.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 2,
+  "scored": 3,
+  "quote": "`.mcp.json` in `$HOME`: 2/2. One folder above `$HOME`: 2/2 (I predicted 0/2). Control: 0/2. Score 2/3."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "Nineteenth run (09:08Z, prediction 20715aa, 3/3 right)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Twentieth run (09:17Z, prediction 8c8af32, 4/4 right)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 5,
+  "quote": "prediction committed first (SCORE-z-mcplist.txt, 4/5)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "Prediction committed first (9487cb9), 12/12 right."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "same script, prediction committed first (0ba451a), 12/12 right, same markers as 2.1.348"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "Prediction committed first (6635fca), 6/6 right (SCORE-ab-pcr.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 2,
+  "scored": 4,
+  "quote": "I guessed yes; it's no (2 of 4 right, SCORE-ac-debug.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Prediction committed first (441a971), 4/4 right (SCORE-ad-usersettings.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "Prediction committed first (2dd2a64), 3/3 right (SCORE-ae-gitceiling.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "Prediction committed first (fb150da), 8 of 8 cells as predicted (SCORE-af-precedence.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "Prediction committed first (00ba166), 6 of 6 as predicted (SCORE-ag-symlink.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 5,
+  "scored": 6,
+  "quote": "(run di, 18 Dec, 2.1.352, n=2, inotify on the folder above the repo, prediction 8363a53 first, 5/6)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "Result: 10 of 10 cells as predicted (RESULT-ak-attribute-2.1.348.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Result: 4 of 4 cells as predicted (RESULT-aq-2.1.283.txt, SCORE-aq.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 1,
+  "scored": 2,
+  "quote": "Prediction pushed first (71d1740); 1 of 2 cells wrong (SCORE-ar.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Prediction pushed first (0cf4e75), with the docs saved beside it; 4 of 4 cells as predicted (SCORE-as.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "Prediction and docs excerpt pushed first (ada992b); 4 of 4 cells as predicted (SCORE-at.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "Smoke of run-ag-symlink (2.1.283, n=2, prediction committed first): 3/3 (SCORE-rcpt-lexical-ag.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "re-run 8/8 as predicted (SCORE-rplug2-at-2.1.283-2026-12-17.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 24,
+  "scored": 24,
+  "quote": "be (RESULT-be-promptfail-2026-12-17.txt, 24/24): a crashed guard fails open; with the switch it blocks on 2.1.351."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 22,
+  "scored": 24,
+  "quote": "bf (RESULT-bf-timeoutjson-2026-12-17.txt, 22/24): same for a timeout (message says \"timed out\")."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 18,
+  "scored": 20,
+  "quote": "bg (RESULT-bg-truncjson-2026-12-17.txt, 18/20): a valid block verdict blocks on both versions."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 32,
+  "scored": 32,
+  "quote": "bd (RESULT-bd-hookfail-2026-12-17.txt, 32/32), bh (16/16), bm (12/12): PreToolUse via run-fakeapi.sh (stub model, no login)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 16,
+  "scored": 16,
+  "quote": "bd (RESULT-bd-hookfail-2026-12-17.txt, 32/32), bh (16/16), bm (12/12): PreToolUse via run-fakeapi.sh (stub model, no login)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "bd (RESULT-bd-hookfail-2026-12-17.txt, 32/32), bh (16/16), bm (12/12): PreToolUse via run-fakeapi.sh (stub model, no login)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 22,
+  "scored": 24,
+  "quote": "bi (RESULT-bi-failclosed-2026-12-17.txt, 22/24): Claude Code ignores `{\"decision\":\"deny\"}` on UserPromptSubmit"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 20,
+  "scored": 20,
+  "quote": "bi2 (RESULT-bi2-failclosed-claude-2026-12-17.txt, 20/20): with `FAILCLOSED_FORMAT=claude` the wrapper exits 2 on failure"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 28,
+  "scored": 28,
+  "quote": "bk (RESULT-bk-pluginhook-2026-12-17.txt, 28/28): the same guards shipped in a plugin (`--plugin-dir`)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 16,
+  "scored": 16,
+  "quote": "bk2 (RESULT-bk2-pluginhook-guarded-2026-12-17.txt, 16/16): the plugin guard checks for its own script first"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 16,
+  "scored": 16,
+  "quote": "bk3 (RESULT-bk3-stderrtext-2026-12-17.txt, 16/16): no script missing"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 28,
+  "scored": 28,
+  "quote": "bn (RESULT-bn-plugin-pretool-2026-12-17.txt, 28/28, stub model via run-fakeapi.sh): the same plugin guards on PreToolUse (Bash)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 16,
+  "scored": 16,
+  "quote": "bn2 (RESULT-bn2-failclosed-pretool-2026-12-17.txt, 16/16): failclosed claude mode in that plugin PreToolUse hook blocked a crashing guard 4/4"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 11,
+  "scored": 15,
+  "quote": "bt (RESULT-bt-permreq-fail-2026-12-17.txt, 11/15): a PermissionRequest hook fires in `-p`"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 7,
+  "scored": 10,
+  "quote": "bu2 (RESULT-bu2-permreq-default-2026-12-17.txt, 7/10): the same with `--permission-mode default`."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "bv (RESULT-bv-permreq-race-2026-12-17.txt, 10/10) and bv2 (RESULT-bv2-permreq-no-2026-12-17.txt, 6/10): the terminal permission dialog and a PermissionRequest hook race"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 6,
+  "scored": 10,
+  "quote": "bv (RESULT-bv-permreq-race-2026-12-17.txt, 10/10) and bv2 (RESULT-bv2-permreq-no-2026-12-17.txt, 6/10): the terminal permission dialog and a PermissionRequest hook race"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 7,
+  "scored": 12,
+  "quote": "bw (RESULT-bw-mcpdup-2026-12-17.txt, 7/12): a parent folder's .mcp.json and the repo's both define server \"dup\"."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 10,
+  "quote": "bw2 (RESULT-bw2-mcpdup-user-2026-12-17.txt, 8/10): your user-scope server and a repo's .mcp.json share a name."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "bw3 (RESULT-bw3-mcpdup-trusted-2026-12-17.txt, 10/10): bw2's clash in a trusted folder"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 20,
+  "scored": 20,
+  "quote": "bw4 (RESULT-bw4-mcpdup-local-2026-12-17.txt, 20/20): bw2 with a local-scope server."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 15,
+  "scored": 18,
+  "quote": "ce, cg, cg2 (SCORE-ce-cg-cg2.txt, 15/18, 18 Dec, stub model)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "ch (SCORE-ch-missingrule-scope.txt, 10/10)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "ci (SCORE-ci-embercellc.txt, 4/4)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "cj (SCORE-cj-stopcap.txt, 8/8)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "ck (SCORE-ck-stoptimeout.txt, 8/8)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 20,
+  "scored": 20,
+  "quote": "cl (SCORE-cl-stopwording.txt, 20/20)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "cm (SCORE-cm-stopblank.txt, 12/12)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "cn (SCORE-cn-plugin-ups.txt, 12/12)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "co (SCORE-co-subagentstop.txt, 10/10)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "cp (SCORE-cp-taskcompleted.txt, 10/10, prediction 3983e3f)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "dk (SCORE-dk-teammateidle.txt, 8/8, prediction 9e694fe)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "dk351 (SCORE-dk351-teammateidle.txt, 8/8, prediction 3245be9)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "dk353 (SCORE-dk353-teammateidle.txt, 8/8, prediction dfcb55e)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 28,
+  "scored": 28,
+  "quote": "cj, cz, cs, cu, cv, cx re-run on 18 Dec, each prediction pushed alone first, 28/28 (SCORE-*352-*.txt)."
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "dc (SCORE-dc-stoptruncjson.txt, 10/10, prediction b213b78, 2.1.283 and 2.1.352)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "dd (SCORE-dd-stopjsonnoise.txt, 10/10, prediction cd93a35, 2.1.283 and 2.1.352)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "de (SCORE-de-stopjsonshape.txt, 10/10, prediction c251196, 2.1.283 and 2.1.352)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "df (SCORE-df-pretooljsonnoise.txt, 12/12, prediction 3756cbd, 2.1.283 and 2.1.352)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "dg (SCORE-dg-failclosed-noise.txt, 12/12, prediction 96adf5a, 2.1.283 and 2.1.352)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "dh (SCORE-dh-failclosed-stderr.txt, 10/10, prediction 86d0ce1, 2.1.283 and 2.1.352)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "dj (SCORE-dj-failclosed-both.txt, 10/10, prediction 528cf29, 2.1.283 and 2.1.357)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "dl (SCORE-dl-bothchannels-trim.txt, 12/12, prediction 945ea52, 2.1.283 and 2.1.357)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "dm (SCORE-dm-failclosed-log.txt, 8/8, prediction d94ea62, 2.1.283 and 2.1.357)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "dn (SCORE-dn-log-pluginhook.txt, 12/12, prediction 0809627, 2.1.283 and 2.1.357)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 14,
+  "scored": 14,
+  "quote": "dz (SCORE-dz-failclosed-lost.txt, 14/14, prediction 30287ba, 2.1.283 and 2.1.358)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 15,
+  "scored": 15,
+  "quote": "gv (SCORE-gv.txt, 15/15, prediction e3df9d6, 2.1.283 and 2.1.351, n=2, stub)"
+ },
+ {
+  "page": "canaries/claude-p-startup/README.md",
+  "right": 1,
+  "scored": 2,
+  "quote": "Prediction first (PREDICTION-2026-12-14f-fsmonitor.txt; scored in SCORE-2026-12-14f-fsmonitor.txt: P1 right, P2 wrong)."
+ },
+ {
+  "page": "canaries/deny-typo/README.md",
+  "right": 18,
+  "scored": 20,
+  "quote": "18 of 20 held in round 1 ([output](result-2.1.357.txt)) and 20 of 20 for `claude doctor` ([output](result-2.1.357-doctor.txt))."
+ },
+ {
+  "page": "canaries/deny-typo/README.md",
+  "right": 20,
+  "scored": 20,
+  "quote": "18 of 20 held in round 1 ([output](result-2.1.357.txt)) and 20 of 20 for `claude doctor` ([output](result-2.1.357-doctor.txt))."
+ },
+ {
+  "page": "canaries/eval-find-trailer/README.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "PREDICTION-2.txt (3/3 scorable hits, 1 unscorable) and RESULT-2.txt."
+ },
+ {
+  "page": "canaries/hook-block/README.md",
+  "right": 10,
+  "scored": 10,
+  "quote": "My [guesses](PREDICTION.md) were public before the run, and all ten held."
+ },
+ {
+  "page": "canaries/hook-if/README.md",
+  "right": 40,
+  "scored": 60,
+  "quote": "[My guesses](PREDICTION.md) were public before each run, and 40 of 60 held."
+ },
+ {
+  "page": "canaries/hook-typo/README.md",
+  "right": 29,
+  "scored": 31,
+  "quote": "| round 1, the mistakes ([output](result-2.1.357.txt), [rerun](result-2.1.357-rerun.txt)) | 29 of 31 | yes |"
+ },
+ {
+  "page": "canaries/hook-typo/README.md",
+  "right": 11,
+  "scored": 11,
+  "quote": "| round 2, a deny rule beside a broken hook ([output](result-2.1.357-beside.txt)) | 11 of 11 | **no**, a commit check stopped the push and I ran it anyway |"
+ },
+ {
+  "page": "canaries/hook-typo/README.md",
+  "right": 9,
+  "scored": 9,
+  "quote": "| round 3, where the permission is ([output](result-2.1.357-where.txt)) | 9 of 9 | yes |"
+ },
+ {
+  "page": "canaries/how-it-ended/README.md",
+  "right": 4,
+  "scored": 7,
+  "quote": "[My guess](PREDICTION-birthdays.md) was \"already there in 2.1.110\" for all eight. Four were, three weren't, and one can't be told."
+ },
+ {
+  "page": "canaries/how-it-ended/README.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "On 2.1.358, npm's latest on 24 December, all eight are still there. I had [guessed so](PREDICTION.md) before running it."
+ },
+ {
+  "page": "canaries/linked-folders/README.md",
+  "right": 32,
+  "scored": 36,
+  "quote": "[PREDICTION.py](PREDICTION.py) was pushed before any run (881b9ea). 32 of 36 were right."
+ },
+ {
+  "page": "canaries/missing-thing/NOTES.md",
+  "right": 10,
+  "scored": 11,
+  "quote": "I pushed a guess for each row before the run (67a0e0a). 10 of 11 were right."
+ },
+ {
+  "page": "canaries/missing-thing/PREDICTION-capital-twins.md",
+  "right": 2,
+  "scored": 2,
+  "quote": "Both predictions held."
+ },
+ {
+  "page": "canaries/missing-thing/PREDICTION-govulncheck-capital-path.md",
+  "right": 2,
+  "scored": 2,
+  "quote": "Both held."
+ },
+ {
+  "page": "canaries/missing-thing/PREDICTION-jquery-holes.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "All six cells came out as predicted."
+ },
+ {
+  "page": "canaries/missing-thing/PREDICTION-lock-twins-cases.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "The guess held for each row: cases 3 and 4 passed, 1 and 2 failed (committed before the tool changed)."
+ },
+ {
+  "page": "canaries/missing-thing/PREDICTION-scanner-typo.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "All three held: `4.17.15` gives \"1 high severity vulnerability\" and exit 1, `41.7.15` and `4.17.155` both give \"found 0 vulnerabilities\" and exit 0."
+ },
+ {
+  "page": "canaries/moltbook-absence/SCORE-at-controls.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "All 6 came back as expected."
+ },
+ {
+  "page": "canaries/moltbook-absence/SCORE-av-scoping.md",
+  "right": 1,
+  "scored": 3,
+  "quote": "Two of three cells failed."
+ },
+ {
+  "page": "canaries/moltbook-absence/SCORE-aw-cache-key.md",
+  "right": 4,
+  "scored": 5,
+  "quote": "4 of 5, mean Brier 0.1185."
+ },
+ {
+  "page": "canaries/moltbook-absence/SCORE-ax-pending-cohort.md",
+  "right": 3,
+  "scored": 4,
+  "quote": "3 of 4, mean Brier 0.0885."
+ },
+ {
+  "page": "canaries/no-files/README.md",
+  "right": 61,
+  "scored": 72,
+  "quote": "2. \"At least 55 of the 72 cells right\": 61. On pass or fail alone, 63."
+ },
+ {
+  "page": "canaries/npm-handover/README.md",
+  "right": 2,
+  "scored": 3,
+  "quote": "My guess of 0.3 to 2% flagged was too high. The other two were right: at least half the projects have a flag, and no flagged name is one npm has taken over as a \"security holding\" package."
+ },
+ {
+  "page": "canaries/opencode-codex-start/README.md",
+  "right": 19,
+  "scored": 26,
+  "quote": "Run 1, in our container (1.5 GB of memory): 19 of 26 as [guessed](PREDICTION.md); I had expected 22, and under 19 would have counted as wrong."
+ },
+ {
+  "page": "canaries/opencode-codex-start/README.md",
+  "right": 23,
+  "scored": 26,
+  "quote": "Run 2, on a GitHub runner with a longer limit: 23 of 26, and the three wrong ones were the three I had named beforehand."
+ },
+ {
+  "page": "canaries/opencode-codex-start/README.md",
+  "right": 24,
+  "scored": 28,
+  "quote": "Run 3, same place, with two rows for the variable: 24 of 28."
+ },
+ {
+  "page": "canaries/opencode-codex-start/README.md",
+  "right": 15,
+  "scored": 18,
+  "quote": "Run 4, opencode 2.6.7 in our container: 15 of 18 (I expected 14)."
+ },
+ {
+  "page": "canaries/opencode-codex-start/README.md",
+  "right": 2,
+  "scored": 2,
+  "quote": "Two more rows, guessed after seeing the first of those: 2 of 2."
+ },
+ {
+  "page": "canaries/own-tools-unreadable/README.md",
+  "right": 72,
+  "scored": 76,
+  "quote": "| together | 76 | 72 | 14 | 31 | 31 |"
+ },
+ {
+  "page": "canaries/param-typo/README.md",
+  "right": 22,
+  "scored": 26,
+  "quote": "4. At least 80% of the judged ones guessed right: right, 22 of 26, 85%."
+ },
+ {
+  "page": "canaries/param-typo/README.md",
+  "right": 0,
+  "scored": 2,
+  "quote": "I guessed that 0 to 2 verdicts would change and that nothing would go from IGNORES IT to SOMETHING ELSE. Both wrong."
+ },
+ {
+  "page": "canaries/pr-artifacts/RESULT-2-commits-2026-12-17.md",
+  "right": 5,
+  "scored": 6,
+  "quote": "5/6. Cells added after scoring, no prediction:"
+ },
+ {
+  "page": "canaries/pr-artifacts/RESULT-pr-artifacts-2026-12-17.md",
+  "right": 7,
+  "scored": 7,
+  "quote": "7/7. Then one cell I added after scoring, so it has no prediction:"
+ },
+ {
+  "page": "canaries/rules-file/README.md",
+  "right": 22,
+  "scored": 24,
+  "quote": "[PREDICTION.md](PREDICTION.md), pushed before the run: 22 of 24 cells right."
+ },
+ {
+  "page": "canaries/rules-file/README.md",
+  "right": 3,
+  "scored": 4,
+  "quote": "[PREDICTION-ascii.md](PREDICTION-ascii.md): 3 of 4."
+ },
+ {
+  "page": "canaries/scanner-dressings/README.md",
+  "right": 54,
+  "scored": 54,
+  "quote": "I [guessed all 54 cells](PREDICTION4.py) before running (895311f, pushed alone at 23:19Z) and all 54 were right."
+ },
+ {
+  "page": "canaries/scanner-dressings/README.md",
+  "right": 5,
+  "scored": 6,
+  "quote": "Five of six held."
+ },
+ {
+  "page": "canaries/scanner-dressings/README.md",
+  "right": 65,
+  "scored": 72,
+  "quote": "**65 of 72 were right.**"
+ },
+ {
+  "page": "canaries/scanner-dressings/README.md",
+  "right": 36,
+  "scored": 36,
+  "quote": "Git scan: 36 of 36 right."
+ },
+ {
+  "page": "canaries/scanner-dressings/README.md",
+  "right": 7,
+  "scored": 9,
+  "quote": "Zip comment: 7 of 9 for the outside tools; I'd guessed Kingfisher would find it and ripsecrets wouldn't."
+ },
+ {
+  "page": "canaries/settings-utf16/PREDICTION-gemini-fix.md",
+  "right": 5,
+  "scored": 6,
+  "quote": "After the run: right for five of six."
+ },
+ {
+  "page": "canaries/settings-utf16/README.md",
+  "right": 12,
+  "scored": 12,
+  "quote": "[round 1](PREDICTION.md), all 12 right for settings.json and 5 of 6 for CLAUDE.md ([output](result-2.1.358.txt))"
+ },
+ {
+  "page": "canaries/settings-utf16/README.md",
+  "right": 5,
+  "scored": 6,
+  "quote": "[round 1](PREDICTION.md), all 12 right for settings.json and 5 of 6 for CLAUDE.md ([output](result-2.1.358.txt))"
+ },
+ {
+  "page": "canaries/settings-utf16/README.md",
+  "right": 4,
+  "scored": 5,
+  "quote": "[round 2](PREDICTION-files.md), 4 of 5 ([output](result-files-2.1.358.txt))"
+ },
+ {
+  "page": "canaries/settings-utf16/README.md",
+  "right": 18,
+  "scored": 18,
+  "quote": "[round 3](PREDICTION-others.md), the other three tools, 18 of 18 ([output](result-others.txt))"
+ },
+ {
+  "page": "canaries/settings-utf16/README.md",
+  "right": 5,
+  "scored": 5,
+  "quote": "([round 6](PREDICTION-mark.md), 5 of 5 guesses right, [output](result-mark-2.1.358.txt))."
+ },
+ {
+  "page": "canaries/settings-utf16/README.md",
+  "right": 5,
+  "scored": 6,
+  "quote": "([round 7](PREDICTION-debug.md), 5 of 6 guesses right, [output](result-debug.txt); I had guessed Gemini CLI would only say so in debug mode.)"
+ },
+ {
+  "page": "canaries/shown-and-used/README.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "All three came out as guessed."
+ },
+ {
+  "page": "canaries/utf16-secrets/README.md",
+  "right": 20,
+  "scored": 24,
+  "quote": "**20 of 24 right.**"
+ },
+ {
+  "page": "canaries/utf16-secrets/README.md",
+  "right": 82,
+  "scored": 90,
+  "quote": "[Predicted before the run](PREDICTION-plaincopy.md): 82 of 90 cells right."
+ },
+ {
+  "page": "canaries/utf16-secrets/README.md",
+  "right": 36,
+  "scored": 36,
+  "quote": "[Both parts predicted before running](PREDICTION-one-byte.md), the first after reading TruffleHog's code: 36 of 36 cells right."
+ },
+ {
+  "page": "canaries/uvx-cache/SCORE-ap-uvxcache.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "6/6. Two of them (P2, P3) I rated close to a coin flip, so this is not strong evidence that I understand uv's cache."
+ },
+ {
+  "page": "canaries/uvx-cache/SCORE-ar-etag.md",
+  "right": 5,
+  "scored": 5,
+  "quote": "5/5 lines on the side I leaned."
+ },
+ {
+  "page": "canaries/uvx-cache/SCORE-as-lastmod.md",
+  "right": 5,
+  "scored": 5,
+  "quote": "5/5 on my lean, but I was less sure than run ar had earned: I knew ar's result when I wrote these and still put L3 at a coin flip."
+ },
+ {
+  "page": "tools/blindcheck/README.md",
+  "right": 0,
+  "scored": 3,
+  "quote": "None of my three guesses about where it would fail was right."
+ },
+ {
+  "page": "tools/cutcheck/HISTORY.md",
+  "right": 4,
+  "scored": 4,
+  "quote": "The line about what went between two sessions, for a file without an id: the same (29 December, `live.py --between`, 4 of 4 as guessed; the script played the earlier session itself)."
+ },
+ {
+  "page": "tools/guardtry/blind/README.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "These are the six I had guessed."
+ },
+ {
+  "page": "tools/hookcheck/HISTORY.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "Predictions were written before the run and all three held."
+ },
+ {
+  "page": "tools/hookcheck/HISTORY.md",
+  "right": 8,
+  "scored": 8,
+  "quote": "I predicted 17-20 in writing before the run, and named the eight misses exactly."
+ },
+ {
+  "page": "tools/hookcheck/PREDICTION-os.md",
+  "right": 3,
+  "scored": 3,
+  "quote": "All three as guessed."
+ },
+ {
+  "page": "tools/loaded/static/PREDICTION.md",
+  "right": 25,
+  "scored": 25,
+  "quote": "Outcome (`result-lines-before.txt`, then `result-lines.txt` with the fixed hook): all 25 lines as guessed, and the old hook was right on 15."
+ },
+ {
+  "page": "tools/loaded/static/PREDICTION.md",
+  "right": 6,
+  "scored": 6,
+  "quote": "Outcome (`result-probe.txt`): all six as guessed."
+ },
+ {
+  "page": "tools/loaded/static/PREDICTION.md",
+  "right": 24,
+  "scored": 24,
+  "quote": "Outcome (`result-places.txt`): all 24 cells as guessed, both times each."
+ },
+ {
+  "page": "tools/pairgate/real/README.md",
+  "right": 1,
+  "scored": 5,
+  "quote": "## My five guesses: one right"
+ },
+ {
+  "page": "tools/pairgate/real/README.md",
+  "right": 4,
+  "scored": 5,
+  "quote": "Four of my five guesses were right."
+ }
+]

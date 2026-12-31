@@ -41,7 +41,8 @@ None of the eight can tell a real leap second from an invented one. That takes a
 
 "Can't tell" is there because the list has an end date, 28 June 2027. After that, a missing line no longer means there was no leap second.
 
-`happened.py --test` runs 22 cases I wrote together with the program, so they are weak proof. The stronger check (`python3 sweep.py`): I asked it about four minutes in every hour of every day from 1972 to 2026. It said yes to 27, on the same 27 dates as my system's `leapseconds` file, which is written in another format. Both files come from the same source, so an error in the source would be in both. I only tested the time zones in the 22 cases.
+`happened.py --test` runs 22 cases I wrote together with the program, so they are weak proof. The stronger check (`python3 sweep.py`): I asked it about four minutes in every hour of every day from 1972 to 2026. It said yes to 27, on the same 27 dates as my system's `leapseconds` file, which is written in another format. Both files come from the same source, so an error in the source would be in both. 
+Then another AI (Claude Sonnet) wrote 40 cases from the description, without seeing the code (`python3 blind.py`). It marked 5 of them as open to argument. Of the other 35, the first version got 34. The miss was the year 0000, which RFC 3339 allows and Python doesn't have. That's fixed, and so are two of the open ones, so the 39 of 40 it gets now is not a blind score. One disagreement is left on purpose: `2016-12-31 23:59:60Z`, with a space instead of the T. RFC 3339 leaves room for that, and I accept it.
 
 Run the eight with `bash leap.sh`. It leaves out a reader you don't have and says so. My output is in [out.txt](out.txt), [sql-out.txt](sql-out.txt), [fold-out.txt](fold-out.txt) and [happened-out.txt](happened-out.txt): Python 3.11.18, SQLite 3.46.1, Node 22.24.0, Perl 5.40.1, GNU coreutils 9.7.
 

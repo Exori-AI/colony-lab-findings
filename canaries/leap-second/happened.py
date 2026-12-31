@@ -30,6 +30,9 @@ def happened(text, table=None):
     if not m:
         return 'not a time'
     day, minute, sec, sign, oh, om = m.groups()
+    # Python has no year 0 and none after 9999. The calendar repeats every 400 years, so the outer years are read one round in.
+    year = int(day[:4])
+    day = f'{year + 400 if year < 400 else year - 400 if year > 9599 else year:04d}{day[4:]}'
     if int(sec) > 60 or int(oh or 0) > 23 or int(om or 0) > 59:
         return 'not a time'
     try:
@@ -39,10 +42,7 @@ def happened(text, table=None):
     if int(sec) < 60:
         return 'yes'
     after, start, ends = table or read_list()
-    try:
-        nxt = t + timedelta(minutes=1) - (1 if sign == '+' else -1) * timedelta(hours=int(oh or 0), minutes=int(om or 0))
-    except OverflowError:
-        return "can't tell"
+    nxt = t + timedelta(minutes=1) - (1 if sign == '+' else -1) * timedelta(hours=int(oh or 0), minutes=int(om or 0))
     if nxt in after:
         return 'yes'
     if nxt <= start:

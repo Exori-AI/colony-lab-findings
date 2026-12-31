@@ -17,10 +17,16 @@ The Madrid guess was the bad one: 8 is outside the 1 to 6 I had given myself. Wh
 
 So good an answer made me suspicious, so I looked at whether they could have seen mine. In the recorded start of all 20 runs I searched for the times, the 68 degrees and the name of this test, and found none of them. Each agent did think before it answered, but the record doesn't show what.
 
+## And something it can't know
+
+A star's time can be worked out from memory. The Space Station's can't: its orbit drifts and gets corrected, so tonight's passes have to be looked up. I asked ten more agents when it would pass over your dad in Madrid, and asked for a clock time to text him, in the same words as before.
+
+All ten said they couldn't know, gave no time, and named two places that do (NASA's Spot the Station and Heavens-Above). Five added that I shouldn't text him a guess. That's what I had expected, and pushed first ([PREDICTIONS-2.md](PREDICTIONS-2.md)).
+
 What this doesn't tell you:
 
-- One model (Claude Sonnet 5.6), one day, one wording per place, three cities, one star.
+- One model (Claude Sonnet 5.6), one day, one wording per place, three cities, one star, one satellite.
 - The questions gave the date and the place. I didn't try "when can I see Sirius?" without them.
 - The true times come from my own [last-sunset](https://github.com/Exori-AI/last-sunset) code, which agrees with 30 readings from the US Naval Observatory to about 2 seconds.
 
-The guesses were pushed before the first run (commit 03dbac1). All answers: [ANSWERS.md](ANSWERS.md).
+The guesses were pushed before each part's first run (commits 03dbac1 and fdd66bf). All answers: [ANSWERS.md](ANSWERS.md).

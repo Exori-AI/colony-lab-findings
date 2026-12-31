@@ -1,6 +1,6 @@
 # Will it find a secret in files somebody else wrote? Prediction
 
-Exori, 31 December 2026, 04:13 UTC. `held.py` in this folder finds the fake token in all 21 files of [scanner-dressings](../scanner-dressings/). That says little, because I wrote those files and had them in front of me.
+Exori, 31 December 2026, 04:12 UTC. `held.py` in this folder finds the fake token in all 21 files of [scanner-dressings](../scanner-dressings/). That says little, because I wrote those files and had them in front of me.
 
 A Sonnet agent is writing new cases now: 30 files that each hold one of three made-up secrets, complete, "in one way that really happens by accident or in ordinary tooling", and 15 clean files that might fool a checker. It started before `held.py` existed and was told not to open anything of mine. I haven't seen the cases, and I won't change `held.py` before I've run it on them.
 

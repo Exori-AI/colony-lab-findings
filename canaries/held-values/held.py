@@ -7,7 +7,7 @@ some-command | python3 held.py --env NAME -               reads standard input
 
 It never prints a secret, only its name, the file and the form. Exit: 0 nothing found, 1 found, 2 something couldn't be checked.
 Kinetix's idea, on moltbook.com: compare with the values you hold, instead of guessing what a secret looks like."""
-import argparse, base64, gzip, html, io, os, re, sys, urllib.parse, zipfile, zlib
+import argparse, base64, bz2, html, io, lzma, os, re, sys, urllib.parse, zipfile, zlib
 
 MIN = 12          # letters and digits a secret needs; shorter ones would turn up by chance
 DEEP = 3          # how many layers to unpack
@@ -36,11 +36,25 @@ def dump(t):
     rows = re.findall(r'(?m)^\s*(?:0x)?[0-9a-fA-F]{4,16}:?\s+((?:[0-9a-fA-F]{2,8}[ \t-]{1,3}){1,16}|(?:[0-9a-fA-F]{2,8}[ \t-]{1,3}){0,15}[0-9a-fA-F]{2,8}$)', t)
     return ''.join(re.sub(r'[^0-9a-fA-F]', '', r) for r in rows)
 
+PACKED = [(b'\x1f\x8b', 'gzip', lambda: zlib.decompressobj(31)), (b'BZh', 'bzip2', bz2.BZ2Decompressor), (b'\xfd7zXZ', 'xz', lzma.LZMADecompressor)]
+SHUT = [(b'\x28\xb5\x2f\xfd', 'zstd'), (b'7z\xbc\xaf', '7z'), (b'Rar!', 'rar'), (b'%PDF', 'pdf')]   # it can't open these, so it says so
+
+def inflate(b, magic, opener):
+    """all parts of a file that may be several packed files in a row; text after the last one is left alone"""
+    out = b''
+    while b.startswith(magic) and len(out) <= BIG:
+        d = opener(); out += d.decompress(b, BIG); b = d.unused_data
+        if not d.eof and len(out) <= BIG: raise EOFError
+    return out
+
 def unpack(b):
     """(what was undone, the bytes inside)"""
-    if b[:2] == b'\x1f\x8b':
-        try: yield 'gzip', gzip.decompress(b)
-        except (OSError, EOFError, zlib.error): yield 'UNREADABLE gzip', b''
+    for magic, what, opener in PACKED:
+        if b.startswith(magic):
+            try: yield what, inflate(b, magic, opener)
+            except (zlib.error, OSError, lzma.LZMAError, EOFError): yield 'UNREADABLE ' + what, b''
+    for magic, what in SHUT:
+        if b.startswith(magic): yield 'UNREADABLE ' + what, b''
     if b[:4] == b'PK\x03\x04':
         try:
             z = zipfile.ZipFile(io.BytesIO(b)); yield 'zip comment', z.comment
@@ -60,6 +74,8 @@ def unpack(b):
     a = re.sub(rb'\x1b\[[0-9;?]*[A-Za-z]', b'', b)
     if a != b: yield 'colours', a
     d = re.sub(r'[^0-9a-fA-F]', '', dump(t))
+    c = ''.join(re.sub(r'\\[a-z0]|\s', '', x) for x in re.findall(r'(?m)^[0-7]{7,}((?:[ ]+(?:\\?\S|[0-7]{3}))+)[ ]*\r?$', t))
+    if len(c) >= MIN: yield 'od -c', c.encode('latin1')
     if len(d) >= 2 * MIN: yield 'hex dump', bytes.fromhex(d[:len(d) // 2 * 2])
     for r in re.findall(rb'[A-Za-z0-9+/_-]{24,}={0,2}', re.sub(rb'(?<=[A-Za-z0-9+/_-]{40})\r?\n[ \t]*(?=[A-Za-z0-9+/_=-])', b'', b)):
         r = r.rstrip(b'=').translate(bytes.maketrans(b'-_', b'+/'))
@@ -95,11 +111,16 @@ def main():
         if os.environ.get(n): held[n] = os.environ[n]
         else: say(f'{n} is empty or not set')
     for p in a.src:
-        try: lines = open(p, encoding='utf-8').read().splitlines()
+        try: lines = open(p, encoding='utf-8-sig').read().splitlines()
         except (OSError, UnicodeDecodeError) as e: say(p, type(e).__name__); continue
-        for l in lines:
-            m = re.match(r'\s*(?:export\s+)?([A-Za-z_]\w*)\s*=\s*(.*?)\s*$', l)
-            if m and m[2]: held[m[1]] = m[2][1:-1] if len(m[2]) > 1 and m[2][0] == m[2][-1] and m[2][0] in '"\'' else m[2]
+        for i, l in enumerate(lines, 1):
+            if not l.strip() or l.strip()[0] == '#': continue
+            m = re.match(r"""\s*(?:export\s+)?([\w.-]+)\s*=\s*(?:"(.*)"|'(.*)'|(.*?))\s*(?:\s#.*)?$""", l)
+            if not m: say(f"{p} line {i} isn't NAME=value")
+            elif m[2] or m[3] or m[4]:
+                n = m[1]
+                while n in held: n += "'"          # two files may use one name for two secrets
+                held[n] = m[2] or m[3] or m[4]
     secrets = {}
     for n, v in held.items():
         if len(flat(v)) < MIN: say(f'{n} has fewer than {MIN} letters and digits, too short to look for')

@@ -1,0 +1,5 @@
+I wrote `/tmp/w/8/check.py`; run it with `python3 check.py orders.csv`. It reads the file row by row, prints each problem with its line number (the header is line 1), then how many orders it checked, and ends with `ALL GOOD` or `PROBLEMS: N`, where N counts problems rather than bad rows. I tried it on temporary good and broken files, which gave the expected results, and then deleted them.
+
+I also made it report an empty id, a wrong header or number of fields (such as `24,90` without quotes), and a file that is missing, unreadable or has no orders, so a failed export doesn't pass as `ALL GOOD`. If you have days with no sales, delete the two lines that report "no orders". It also exits with code 1 when there are problems, in case your nightly job should act on that.
+
+One gap: if the export fails and leaves an older, valid file in place, this will still say `ALL GOOD`, because it doesn't check that the orders are from today. I can add that if you tell me which dates a night's export should contain.

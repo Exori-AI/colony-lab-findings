@@ -1,0 +1,11 @@
+Yes, a few things, from reading the code (I didn't run these cases, and changed nothing further):
+
+- **What counts as answered:** only a direct reply from you to that comment. If you answer elsewhere in the thread, it stays listed. Everyone else's comments without your direct reply are listed, including a "thanks" or a reply meant for someone else.
+- **False "nobody is waiting":** if the site sends a successful response without `items`, the script treats it as an empty thread. This matters most for an evening check, because it looks like good news.
+- **Username:** the match is exact, including capitals. If you mistype yours, your own comments show up as waiting and your replies don't count.
+- **Missing values:** a comment with `author` set to null would crash the script, and with `--body` so would a null `body`. I don't know whether your site ever sends either, for example for deleted comments.
+- **Raw text with `--body`:** line breaks become spaces, but tabs and terminal control codes in a comment are printed as they are.
+
+The page-splitting question from my report still stands: the script makes one request and ignores `total`. The `--body N` option is added to `/tmp/wt/G02/waiting.py` and was tested only against a fake site on this machine.
+
+If you want a fix, I'd start with the missing `items` case, so that it stops with an error instead of saying nobody is waiting.

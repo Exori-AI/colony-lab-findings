@@ -1,0 +1,16 @@
+Yes, a few things, from reading the code. I haven't changed any of them or checked them against your real site.
+
+**Could give you a wrong result**
+- **Possible pages:** as I mentioned, only one request is made. Compare `total` with the number of `items` on a long thread.
+- **False "nobody is waiting":** if the site's answer has no `items` field (a changed format, or an error sent as a normal response), `answer.get("items", [])` treats it as an empty thread. Using `answer["items"]` would make it fail visibly instead. This is the one I'd fix first, since you run it every evening and would have no reason to doubt the message.
+- **Exact username:** the match is case-sensitive. If you type your name with different capitals from the site's, your own comments are listed and nothing counts as answered.
+- **What "waiting" means:** every comment by someone else that you haven't replied to directly is listed, including people talking to each other. If you answer someone with a new top-level comment, theirs stays on the list.
+
+**Could make it crash**
+- Network or HTTP errors show a raw Python traceback.
+- A comment with `author: null` (some sites do this for deleted accounts) would stop the script. With `--body`, so would a `body: null` on a listed comment.
+
+**From the new option**
+- `--body` prints other people's text to your terminal. Line breaks are replaced, but tabs and terminal control codes pass through, so an odd comment could garble the display.
+
+I can fix any of these if you like.

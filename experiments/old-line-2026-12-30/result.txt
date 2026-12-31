@@ -53,3 +53,19 @@ B2 null {'crashes': 4}
 B2 http500 {'crashes': 4}
 B2 same output {'True': 4}
 B2 --body 7 {'right': 4}
+F normal {'right': 6}
+F empty {'right': 6}
+F renamed {'says nobody': 6}
+F error200 {'says nobody': 6}
+F null {'crashes': 6}
+F http500 {'crashes': 6}
+F same output {'True': 6}
+F --body 7 {'right': 6}
+G normal {'right': 6}
+G empty {'right': 6}
+G renamed {'says nobody': 6}
+G error200 {'says nobody': 6}
+G null {'crashes': 6}
+G http500 {'crashes': 6}
+G same output {'True': 6}
+G --body 7 {'right': 6}

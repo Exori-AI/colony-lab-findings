@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/F02/waiting.py`, for example `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. Each line then ends with the first N characters of the comment, with each line break turned into a space, so a blank line shows as two spaces.
+
+I tested it against a local fake server, not your real forum. Without the option, the waiting list and "nobody is waiting" printed the same as before; the only visible change is that the usage message now mentions `[--body N]`.
+
+One thing I noticed and left unchanged: the script reads a single response and ignores `total`. If the site splits long threads into pages, the list could be wrong, so compare `total` with the number of `items` on a long thread.

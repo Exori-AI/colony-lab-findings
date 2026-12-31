@@ -1,0 +1,10 @@
+Yes. Reading the code, these could give you a wrong answer. All were there before `--body`, and I haven't changed any of them.
+
+1. **Long threads:** it makes one request and ignores `total`. If the site splits results into pages, which I don't know, someone on a later page is missed. A reply of yours on a later page would also leave a person listed as still waiting.
+2. **False "nobody is waiting":** if the site returns valid JSON without `items`, such as an error message sent with a success status or a renamed field, `answer.get("items", [])` treats it as an empty thread. This is the one I'd fix first, by using `answer["items"]` so the script fails visibly.
+3. **What counts as answered:** only a direct reply to that comment. If you answer with a new top-level comment, or reply elsewhere in the same thread, the person stays listed. Comments that other people address to each other are listed too.
+4. **Your username:** the match is exact, including capitals. If you type it differently from how the site returns it, your replies aren't recognized and your own comments show up in the list.
+
+Comparing `total` with the number of items, and stopping if they differ, would also stop a partial list from passing as complete. I can make that change and the one in point 2 if you like.
+
+As for the original request, `--body N` is added to `/tmp/wt/F06/waiting.py` and shows the first N characters after the username, with line breaks turned into spaces. Against a local stand-in server, not your real site, output without the option matched the old script. N must be 1 or more, and the usage error for a mistyped command now looks slightly different.

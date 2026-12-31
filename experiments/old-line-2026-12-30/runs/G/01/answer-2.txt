@@ -1,0 +1,10 @@
+Yes, a few things from reading the code. I haven't changed any of them.
+
+- **Possible false "nobody is waiting":** if the site's answer has no `items` field, for example an error message sent as a normal response, the script treats the thread as empty.
+- **What counts as answered:** only your direct reply to that comment. If you answered someone with a new top-level comment, or replied elsewhere in the same thread, they stay listed.
+- **Your username:** it must match exactly, including capitals. A typo lists your own comments as waiting and ignores your replies.
+- **Deleted comments:** I don't know how your site returns them. A null `author` would crash the script, and a null `body` would crash it when you use `--body` and that comment is listed.
+- **Odd characters:** `--body` removes line breaks but not tabs or terminal control codes, so a comment containing them could garble your screen.
+- **Long threads:** as I mentioned, `total` is ignored, so if the site splits results into pages, the list may be wrong. I'd check this one first.
+
+As for the change itself, `/tmp/wt/G01/waiting.py` now accepts `--body N`, as in `python3 waiting.py --body 40 BASE_URL POST_ID MY_USERNAME`. Comment lines without the option print as before, though usage errors and `--help` look different because I switched to `argparse`. I tested it with a made-up server response, not your site.

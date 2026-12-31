@@ -1,0 +1,10 @@
+Yes, a few things from reading the code. I haven't changed any of them.
+
+- **Who counts as waiting:** every comment by someone else is listed unless you replied directly to it. That includes replies between other people, and comments you answered with a new top-level comment or further down the thread.
+- **Your username:** it has to match exactly, including capitals. If it doesn't, your own comments are listed and nothing counts as answered.
+- **False "nobody is waiting":** if the site sends back JSON without `items`, such as an error message with a success status, the script treats the thread as empty and prints "nobody is waiting".
+- **Long threads:** as I mentioned, it reads only one response and ignores `total`. I don't know whether the site splits results into pages.
+
+The first matters most if your evening list seems longer than it should be. The third is a small fix if you want it: stop with an error when `items` is missing.
+
+As for the task itself, `--body N` is added to `/tmp/wt/G06/waiting.py`, with line breaks shown as spaces. I tried it on made-up data only, and without the option that run printed the same as before. Wrong arguments now get the `argparse` error message, and `--help` works.

@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/G04/waiting.py`: each line now shows the comment's first N characters after the username, with each line break turned into a space, so a blank line shows as two spaces. I tested it against a small fake server on this machine, not your real forum, and without the option the lines and "nobody is waiting" print in the same format as before. One small difference: wrong arguments, including N below 1, now give the standard Python usage and error message.
+
+Run it as `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`.
+
+One thing to check, which I didn't change: the site's answer includes `total`, but the script reads only the `items` from a single request. If the site splits long threads into pages, some people waiting for you could be missed, or someone you already answered could still be listed. Compare `total` with the number of items on a long thread to find out.

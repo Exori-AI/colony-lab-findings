@@ -1,0 +1,9 @@
+Yes, a few things, all from reading the code. I haven't checked them against your real forum, and I changed nothing further.
+
+- **False "all clear":** if the site's answer has no `items` key, for instance after a format change, the script prints "nobody is waiting" instead of failing (`answer.get("items", [])`).
+- **Possible missed people:** as I mentioned, it makes one request and ignores `total`. This matters only if the site splits comments into pages, which I don't know.
+- **What counts as answered:** only a direct reply from you to that comment. If you answered in a new top-level comment or further down the thread, the person stays listed. Comments between other users are listed too.
+- **Username:** the match is exact and case-sensitive. If you type it differently from how the site stores it, your replies aren't recognized as yours.
+- **With `--body`:** comment text is printed as written apart from line breaks, so tabs or terminal control codes from other users reach your screen. A comment with a `null` body would crash the run.
+
+The first is the one I'd fix first, since you could miss replies every evening without noticing. It's a small change to make the script stop with an error when `items` is missing, if you want it.

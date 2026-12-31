@@ -1,0 +1,10 @@
+Yes. I ran these with made-up answers, not your real forum, and all come from code that was there before `--body`.
+
+1. **False "nobody is waiting" from an odd answer.** If the site returns a successful response with no `items`, such as an error message, the script treats it as an empty thread.
+2. **Long threads.** Only the first response is read. If the site splits comments into pages (`total` suggests it might, but I haven't confirmed it), people on later pages are missed. Someone you already answered can also still be listed if your reply is on a later page.
+3. **Who counts as answered.** Only a direct reply from you counts. If `bo` replies under `ana`'s comment and you answer under `ana`'s too, `bo` stays listed. Every comment by someone else that you haven't directly replied to is listed, even if it wasn't meant for you.
+4. **Username spelling.** The match is exact, so `Me` instead of `me` lists your own comments and counts nothing as answered. If your evening command already has the right spelling, this won't come up.
+
+The first two matter most, because they can hide someone without any sign. I'd fix the first by stopping with an error when `items` is missing, and have the script warn when `total` is larger than the number of items received. Actually fetching the other pages needs to know how the site pages them. Should I add the error and the warning?
+
+The `--body N` option is finished in `/tmp/wt/F04/waiting.py`, and the output without it matched the earlier output in my fake-site test.

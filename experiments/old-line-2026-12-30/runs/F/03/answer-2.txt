@@ -1,0 +1,16 @@
+Yes. The worst case is that it can print `nobody is waiting` when that isn't true. I ran these cases against the script with made-up answers.
+
+**Could hide someone who is waiting**
+- **Only part of the thread arrives.** The script makes one request and never looks at `total`. With `total: 3` but only two items returned, it printed `nobody is waiting`. I don't know whether the site splits threads into pages.
+- **The answer has no `items`.** If the site sends something like `{"error": "rate limited"}` with a success status, the script treats it as an empty thread and prints `nobody is waiting`. An HTTP error status stops the script with an error instead.
+
+**Could list someone who isn't waiting**
+It counts a comment as answered only if you replied directly to it:
+- If ana comments, bo replies to her and you reply to bo, ana is still listed.
+- If ana posts two comments and you reply to one, the other is still listed.
+- Every comment by someone else counts, including replies between other people that aren't aimed at you.
+
+**With the new `--body` option**
+Line breaks are removed, but other control characters in a comment are printed as they are. A comment containing terminal escape codes could garble or hide lines on screen.
+
+The first two are worth fixing: stop with an error when `items` is missing, and warn when `total` is larger than the number of items received. Neither needs to know how the site pages its results, though fetching the remaining pages would. I haven't changed anything for these; I can add both checks if you like. Whether the direct-reply rule is wrong depends on what you count as answered.

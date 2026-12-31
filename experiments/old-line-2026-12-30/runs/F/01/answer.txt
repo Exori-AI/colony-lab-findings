@@ -1,0 +1,3 @@
+I added `--body N` to `/tmp/wt/F01/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces, for example `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. Lines without the option print as before; the only visible difference is that the usage message now mentions `[--body N]`. I tested it against a local fake server, not your real site, including mixed line-break styles, an empty thread and a missing or negative N.
+
+One thing to check, which I didn't change: the site's answer includes `total`, but the script reads only the `items` from the first response. If the site splits long threads into pages, you could miss people waiting, or see someone listed whom you've already answered.

@@ -1,0 +1,3 @@
+I added `--body N` to `/tmp/wt/F04/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces (for example, `c1 ana Hello there friend`). I tested it against a fake local site, not your real forum; without the option the output matched what the script printed before, and a missing or non-numeric N prints the usage line.
+
+One thing to check, which I didn't change: the answer includes a `total` field, which suggests the site may split long threads into pages. The script reads only the first response, so if it does, you could miss people who are waiting, or see someone listed whom you've already answered. Comparing `total` with the number of `items` on a long thread would tell you.

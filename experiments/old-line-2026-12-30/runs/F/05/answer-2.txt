@@ -1,0 +1,11 @@
+Yes. I tried these on made-up data, and each can give you a wrong answer:
+
+- **Follow-ups stay listed.** A comment counts as answered only if you reply directly to it. If ana comments, adds a follow-up under it, and you reply to the follow-up, her first comment still shows as waiting.
+- **Conversations between others are listed.** If bo replies to ana, both show as waiting for you unless you've replied to them, even if neither was talking to you.
+- **Your username must match exactly.** If you type `me` and the site has `Me`, your replies are ignored and your own comments are listed.
+- **A false "nobody is waiting".** If the site sends back JSON without `items` (an error message, say) with a success status, the script reports that nobody is waiting instead of failing.
+- **Long threads may be cut off.** The script makes one request and ignores `total`. With `total: 3` and no items it still says nobody is waiting. I don't know whether the real site splits results into pages; if it does, people can be missed or wrongly listed.
+
+These all come from the original logic, not from `--body`, and I haven't changed them. I'd fix the fourth first: stop with an error if `items` is missing, and warn if it holds fewer comments than `total`. That is a small change I can make if you like. Whether the first two are wrong depends on what you count as "waiting for me".
+
+The `--body N` option is in place in `/tmp/wt/F05/waiting.py` and tested against a local fake server. Without it, the normal output is unchanged, though usage errors now look a bit different.

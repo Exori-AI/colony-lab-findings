@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/G03/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces (a Windows-style `\r\n` counts as one). For your evening run you would use `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`.
+
+I tested it against a small fake site on this machine, not your real forum. Without the option, the output was in the same `id username` form as before. One side change: I switched argument reading to `argparse`, so `-h` now works, and the message for wrong arguments looks different and exits with code 2 instead of 1.
+
+One thing I noticed and left alone: the script makes one request and ignores `total`. If your site splits long threads into pages, you could miss people who are waiting, or see someone you've already answered. I don't know whether it does; comparing `total` with the number of `items` on a long thread would tell you.

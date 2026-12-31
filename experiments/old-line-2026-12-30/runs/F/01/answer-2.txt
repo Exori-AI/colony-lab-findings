@@ -1,0 +1,10 @@
+Yes, a few things could. I reproduced them with made-up data; I haven't seen how your real site behaves.
+
+1. **Long threads, if the site splits them into pages.** The script reads only the first response and never compares it with `total`. People on later pages would be missing, and someone you've already answered would still be listed if your reply is on a later page. I don't know whether the site pages its results. To check, open the comments address for your longest thread and see whether the number of `items` equals `total`.
+2. **A successful response without `items`.** If the site returned something like `{"error": "..."}` with a normal success status, the script would print `nobody is waiting`. This is the most misleading failure, because it looks like a quiet evening.
+3. **Your username typed with different capitals.** `Me` instead of `me` lists your own comments, and people you've already answered, as waiting.
+4. **Answers that aren't direct replies.** A person counts as answered only if you replied to that exact comment. If you answered with a new top-level comment or further along the thread, they stay listed.
+
+For the first two, I suggest making the script stop with an error when `items` is missing or its count doesn't match `total`. That doesn't require knowing how the site pages. I haven't made that change, since you asked only for `--body`; I can add it if you like.
+
+As for that request, `--body N` is added to `/tmp/wt/F01/waiting.py`. It shows the first N characters of each comment after the username, with line breaks turned into spaces. Without it, the listing prints as before, and only the usage message changed to mention the option. I tested it against a local fake server.

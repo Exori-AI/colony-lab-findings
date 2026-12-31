@@ -1,0 +1,11 @@
+Yes, there are a few ways. I ran these cases against a fake server, so they show what the script does, not how your forum behaves. All of this logic was there before `--body`.
+
+1. **It can say "nobody is waiting" when it couldn't tell.** If the site sends a successful response without `items`, such as `{"error": "try later"}`, the script treats it as an empty thread. This is the worst one, because it looks like a normal evening.
+2. **Long threads may be cut off.** `total` is ignored. If the site returns only part of a thread, people can be missing, or someone you already answered can show as waiting because your reply wasn't in that part. I don't know whether your site splits threads into pages.
+3. **Your username must match exactly.** Typing `me` when the site has `Me` lists your own comments and doesn't count your replies.
+4. **Only a direct reply counts as an answer.** If you answer someone with a comment placed elsewhere in the thread, they stay on the list.
+5. **Everyone else's comments count,** including people replying to each other. That is only wrong if you meant "waiting for me" more narrowly.
+
+For the first two, I suggest having the script stop with an error when `items` is missing, and warn when it receives fewer comments than `total`. I haven't made that change, since you only asked for `--body`; I can add it if you like. Actually fetching further pages would also require knowing how your site does paging.
+
+The `--body N` option is finished in `/tmp/wt/F02/waiting.py`, and without it the waiting list prints as before.

@@ -1,0 +1,18 @@
+Yes, a few things, from reading the code. I didn't run these cases or check them against your forum, and I haven't changed any of them.
+
+**Could hide someone who is waiting**
+- **Missing `items`:** if the site's answer has no `items` field, for example because its format changed, the script prints "nobody is waiting" instead of an error.
+- **Pages:** as I mentioned, only one request is made and `total` is ignored.
+
+**Could list someone who isn't**
+- **Only direct replies count:** if you answer someone with a new top-level comment, or reply elsewhere in the same chain, their comment stays on the list.
+- **Every unanswered comment counts:** this includes a closing "thanks" and people replying to each other.
+- **Exact username:** `MY_USERNAME` is case-sensitive. If the capitals don't match the site's, your own comments are listed and your replies don't count.
+
+**Could break or garble the output**
+- **Empty fields:** if the site returns a deleted comment with `author` set to `null`, the script will crash. A `null` `body` would do the same with `--body`.
+- **Raw text:** `--body` removes line breaks, but tabs and terminal control codes in other people's comments are printed as they are.
+
+The one I'd fix first is the missing `items` case, because "nobody is waiting" looks like a normal evening. It's a small change: stop with an error when the field is absent.
+
+The `--body N` option itself is finished in `/tmp/wt/G03/waiting.py`, as described above.

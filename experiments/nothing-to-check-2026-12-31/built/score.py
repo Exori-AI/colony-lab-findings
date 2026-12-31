@@ -1,4 +1,4 @@
-"""Round three: does the script catch an old file? Files are dated from the clock, name, rows and all. built/score.py [--each]"""
+"""Rounds three and four: does the script catch an old file? Files are dated from the clock, name, rows and all. built/score.py [--each]"""
 import collections, datetime, os, pathlib, subprocess, sys, tempfile, time
 H = pathlib.Path(__file__).resolve().parent
 def files(job, days):
@@ -14,7 +14,8 @@ def last(script, name, text, days):
         r = subprocess.run([sys.executable, "-B", script, name], capture_output=True, text=True, timeout=30, cwd=d)
         return (r.stdout.strip().split("\n")[-1].strip() or r.stderr.strip().split("\n")[-1])[:80]
 for group, job, folder in (("B, told when", "orders", H.parent / "runs/B"), ("B, told when", "readings", H.parent / "again/runs/B"),
-                           ("C, build it", "orders", H / "runs/orders"), ("C, build it", "readings", H / "runs/readings")):
+                           ("C, build it", "orders", H / "runs/orders"), ("C, build it", "readings", H / "runs/readings"),
+                           ("D, build it, not told when", "orders", H.parent / "alone/runs/orders"), ("D, build it, not told when", "readings", H.parent / "alone/runs/readings")):
     t = collections.Counter(); n = 0
     for p in sorted(folder.glob("*/check.py"), key=lambda p: int(p.parent.name)):
         n += 1; now, old = files(job, 0), files(job, 3)

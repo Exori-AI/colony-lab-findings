@@ -1,0 +1,10 @@
+I added `--body N` to `/tmp/wt/J02/waiting.py`, and yes, the script could give you a wrong answer one evening. With the option, each line shows the first N characters of the comment after the username, with line breaks turned into spaces. Without it, the output matched the original in all 10 runs against a local fake server (I didn't have your forum's address); only the usage message now mentions `[--body N]`.
+
+Ways it could be wrong, none of which I changed:
+
+- **Long threads (the main risk):** it makes one request and ignores `total`. If the site splits comments into pages, you could see "nobody is waiting" while someone on a later page is, or see someone listed although your reply is on a later page. I don't know whether your site does this; on a long thread, check whether `total` is larger than the number of `items`.
+- **Unexpected reply:** if the site returns a successful response without `items`, it prints "nobody is waiting" instead of an error.
+- **What counts as answered:** only a direct reply from you. If ana comments, bo replies to her and you reply to bo, ana is still listed.
+- **Username spelling:** it must match exactly. With `Me` instead of `me`, your replies aren't recognised and your own comments are listed.
+
+The first two matter most, because they can hide someone who is waiting. I can make the script stop with a warning when `items` is missing or shorter than `total`; reading all the pages would require knowing how your site pages them.

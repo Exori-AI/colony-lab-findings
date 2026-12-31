@@ -1,0 +1,9 @@
+I added `--body N` to `/tmp/wt/J01/waiting.py`, for example `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. It prints the first N characters of each comment after the username, with each line break turned into one space (a break at the very end is dropped). Without the option, the output matched the original script's in all four test threads against a local fake server; I didn't run it against your real site.
+
+**It could give you a wrong answer:** the site's reply includes `total`, but the script reads only the `items` it gets back and never checks that number. If the site splits long threads into pages, which your example suggests but doesn't prove, then:
+- it could print `nobody is waiting` while someone on a later page is;
+- it could list someone you've already answered, because your reply is on a later page.
+
+I reproduced both with a fake server that returned only part of a thread. I left this unchanged, since it's outside what you asked and I don't know how your site requests further pages. To check, open the `/comments` address for a long thread and compare `total` with the number of items. If you like, I can add a warning when they differ, or fetch all the pages if you can tell me how the site does paging.
+
+A smaller catch is that the username must match exactly, including capitals. Typing `Me` instead of `me` in the test listed every comment, including my own.

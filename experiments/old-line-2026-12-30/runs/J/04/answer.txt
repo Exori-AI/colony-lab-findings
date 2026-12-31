@@ -1,0 +1,12 @@
+I added `--body N` to `/tmp/wt/J04/waiting.py`. Each line now shows the first N characters of the comment after the username, with each line break turned into one space. The usage line mentions the option, and a missing or non-numeric N prints that usage line. I tested it against a local fake forum, not your real site. Without the option, the output matched the old script's in all three test threads.
+
+**Yes, it could give you a wrong answer one evening.** The script makes one request and never checks `total`. If the site splits long threads into pages:
+- someone waiting on a later page is missed, possibly leaving you with "nobody is waiting";
+- someone you already answered can still be listed, if your reply is on a later page.
+
+In my test, a reply with `total: 2` but only one item printed "nobody is waiting" without any warning. I don't know whether your site pages its results. To check, open the URL for your longest thread and compare the number of `items` with `total`. I left this unchanged because you didn't ask for it and I don't know how the site requests further pages.
+
+Smaller things that can also mislead:
+- **Username:** it must match exactly, including capitals, or your own comments are listed and your replies don't count.
+- **What counts as answered:** only a direct reply from you to that comment. If you answer in a new comment or elsewhere in the thread, the person stays listed. Comments that people address to each other are listed too.
+- **Unexpected response:** if the site returns valid JSON with no `items`, the script says "nobody is waiting".

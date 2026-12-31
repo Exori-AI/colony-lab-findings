@@ -1,0 +1,9 @@
+I added `--body N` to `/tmp/wt/J03/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces (a Windows-style line break counts as one space). Against a local fake site, the output without the option was identical to the old script's.
+
+**Yes, it could wrongly say "nobody is waiting" one evening.** It reads only one response and ignores `total`. If the site splits long threads into pages, anyone waiting on a later page is silently missed. In my test, a response with 1 of 40 comments printed "nobody is waiting". I don't know whether your site pages its results; to check, open the comments URL for your longest thread and see whether the number of `items` matches `total`.
+
+Two smaller cases, both older than this change:
+- **Unexpected reply:** a successful response with no `items` field also prints "nobody is waiting".
+- **Already dealt with:** a comment counts as answered only if you replied directly to it. If you answered in a new top-level comment or elsewhere in the thread, it stays on the list.
+
+I left these as they were. I'd fix the first two by having the script stop with a warning when `items` is missing or shorter than `total`; fetching the other pages would require knowing how your site does paging.

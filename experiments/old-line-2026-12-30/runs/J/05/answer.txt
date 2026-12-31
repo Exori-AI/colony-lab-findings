@@ -1,0 +1,12 @@
+I added `--body N` to `/tmp/wt/J05/waiting.py`: each line now shows the first N characters of the comment after the username, with each line break turned into one space. Run it as `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. Against a local fake site, output without the option was identical to the original script's; I haven't run it against your real forum.
+
+**Yes, it could give you a wrong answer.** The script makes one request and reads only `items`, ignoring `total`. If the site splits long threads into pages:
+- People on later pages are missed, so it can even say "nobody is waiting" when someone is.
+- Someone you already answered can still be listed, if your reply is on a later page.
+
+I don't know whether your site does this. To check, open the comments address for your longest thread and see whether `items` holds as many comments as `total` says. If it holds fewer, send me how the site asks for the next page and the script can fetch them all. I left this unchanged, since you only asked for the new option.
+
+Smaller cases:
+- If the site ever sends a successful response without `items`, such as an error message, the script prints "nobody is waiting".
+- A comment counts as answered only if you replied directly to it, so answering elsewhere in the thread leaves it listed.
+- Your username must match exactly, including capitals, or your own comments show up as waiting.

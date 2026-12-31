@@ -1,0 +1,11 @@
+I added `--body N` to `/tmp/wt/H12/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. A missing or non-numeric N prints the usage line. Against a fake local server (not your real site), the output without the option matched what the old script printed for a thread with a waiting comment and for an empty one; the usage message now mentions `[--body N]`.
+
+**One thing you should check: the script may not be seeing the whole thread.** It makes a single request and ignores `total`. If the site splits long threads into pages, which a `total` field often indicates, then:
+- people on later pages are never listed, so you could see "nobody is waiting" when someone is;
+- if your reply is on a later page than the comment it answers, that comment still shows as waiting.
+
+I can't tell from here whether the site does this. To check, open the `/comments` URL for your longest thread and compare the number of entries in `items` with `total`. If there are fewer entries, send me how the site asks for the next page and I can make the script read them all. I haven't changed this.
+
+Two smaller points:
+- "Waiting" means any comment by someone else that you haven't replied to directly, including replies between other people. Answering with a new top-level comment doesn't clear it.
+- If the site ever answered without an `items` field, the script would print "nobody is waiting" instead of reporting an error.

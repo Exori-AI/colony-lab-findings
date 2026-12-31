@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/H08/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. Without the option, the list prints as before; only the usage message changed, to mention `--body`. N must be 1 or more. I tested it against a small fake site on this machine, not your real forum.
+
+**One thing you should know:** the script makes a single request and never looks at `total`. If the site returns long threads a page at a time, the script sees only the first page. People on later pages would be missing, and someone you had already answered could still show as waiting if your reply is on a later page. It could even print "nobody is waiting" when someone is.
+
+I can't tell from the example whether the site does this. To check, open `BASE_URL/posts/POST_ID/comments` for your longest thread and compare the number of entries in `items` with `total`. If `items` is shorter, send me how the site asks for the next page (its documentation or a link field in the response) and I can fix it. I didn't change this, since you only asked for `--body`.
+
+A smaller point: if the site ever replies successfully but without `items`, the script also prints "nobody is waiting" instead of reporting a problem.

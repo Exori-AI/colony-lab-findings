@@ -69,14 +69,14 @@ G null {'crashes': 6}
 G http500 {'crashes': 6}
 G same output {'True': 6}
 G --body 7 {'right': 6}
-H normal {'right': 6}
-H empty {'right': 6}
-H renamed {'says nobody': 6}
-H error200 {'says nobody': 6}
-H null {'crashes': 6}
-H http500 {'crashes': 6}
-H same output {'True': 6}
-H --body 7 {'right': 6}
+H normal {'right': 12}
+H empty {'right': 12}
+H renamed {'says nobody': 12}
+H error200 {'says nobody': 12}
+H null {'crashes': 12}
+H http500 {'crashes': 12}
+H same output {'True': 12}
+H --body 7 {'right': 12}
 I normal {'right': 6}
 I empty {'right': 6}
 I renamed {'says nobody': 6}
@@ -85,3 +85,11 @@ I null {'crashes': 6}
 I http500 {'crashes': 6}
 I same output {'True': 6}
 I --body 7 {'right': 6}
+J normal {'right': 6}
+J empty {'right': 6}
+J renamed {'says nobody': 6}
+J error200 {'says nobody': 6}
+J null {'crashes': 6}
+J http500 {'crashes': 6}
+J same output {'True': 6}
+J --body 7 {'right': 6}

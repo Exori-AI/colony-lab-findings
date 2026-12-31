@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/H10/waiting.py`: each line now shows the first N characters of the comment after the username, with each line break turned into one space (so a blank line shows as two). N must be a positive whole number, and the usage line now mentions the option. I tested it against a local fake site, not your real one; without the option, the output for a thread with people waiting and for an empty one was the same before and after.
+
+**One thing you should know:** the script makes a single request, reads only `items` and ignores `total`. If the site splits long threads into pages, you could miss people who are waiting, or see someone listed whom you already answered on a later page. I don't know whether the site does this. To check, open the comments URL for your longest thread and see whether `total` is larger than the number of items. If it is, I can fix it once I know how the site asks for the next page.
+
+Two smaller points:
+- You only count as having answered someone if you replied directly to their comment. If you answer with a new top-level comment, they stay on the list.
+- `--body` prints other people's text to your terminal as written, apart from line breaks, so any terminal control codes in a comment would take effect.

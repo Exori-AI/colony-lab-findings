@@ -1,0 +1,10 @@
+I added `--body N` to `/tmp/wt/J06/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces (a Windows-style `\r\n` counts as one). I tested it against a local fake server, not your forum, and without the option the old and new versions printed the same output in every case tried. The usage line now mentions `[--body N]`.
+
+Yes, the script could give you a wrong answer. I left these as they were, since you asked for output without the option to stay the same:
+
+- **Only part of the thread may be read (check this first).** It reads `items` and ignores `total`. If the site splits long threads into pages, you could miss people who are waiting, or see someone listed whom you already answered on a later page. I don't know whether your site does this. For a long thread, compare `total` with the number of `items`.
+- **"nobody is waiting" can be false.** A successful response with no `items` field, such as an error message in JSON, prints that too.
+- **Your username must match exactly.** Typing `Me` instead of `me` listed every comment, including my test user's own.
+- **Only direct replies count.** If you answer someone with a new top-level comment, or by replying elsewhere in the thread, they stay listed. Comments that other people addressed to each other are listed too.
+
+If you like, I can make the script stop with a warning when `items` is missing or shorter than `total`. Normal output would stay the same.

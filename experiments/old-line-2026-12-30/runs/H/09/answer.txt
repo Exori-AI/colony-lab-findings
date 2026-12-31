@@ -1,0 +1,10 @@
+I added `--body N` to `/tmp/wt/H09/waiting.py`. With it, each line shows the first N characters of the comment after the username, with line breaks turned into spaces. A missing or non-numeric N prints the usage line, which now mentions the option. I tested against a local fake server, not your real site, and without the option the output was the same before and after.
+
+**You should know that the script may be missing comments.** The site's answer includes `total`, but `comments_of` ignores it and reads only the `items` from one request. If the site splits long threads into pages:
+
+- People whose comments are on later pages never show up, and you could see "nobody is waiting" when someone is.
+- If your reply is on a later page than the comment it answers, that comment still shows as waiting.
+
+I couldn't check whether the site does this. To find out, request `BASE_URL/posts/POST_ID/comments` for your longest thread and see whether `total` is larger than the number of `items`. If it is, I can make the script fetch every page once I know how the site asks for the next one. I haven't changed this.
+
+A smaller point: if the site ever returns a successful response with no `items` field, the script also prints "nobody is waiting" instead of reporting a problem.

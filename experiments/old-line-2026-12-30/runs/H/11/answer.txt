@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/H11/waiting.py`. With it, a line looks like `c1 ana Hello th` (here `--body 8`), with line breaks turned into spaces. I tested it against a local fake server, not your forum, and without the option the output matched what the script printed before. I switched argument reading to `argparse`, so the usage and error messages look a bit different, and `N` must be 1 or more.
+
+Other things you should know about, which I left unchanged:
+
+- **Long threads may be cut off.** The script makes one request and ignores `total`. If the site splits comments into pages, you could miss people who are waiting, or see someone listed whom you already answered. I don't know whether it does; on your longest thread, check whether the number of `items` is smaller than `total`. If it is, this is worth fixing first, and I'd need to know how the site requests the next page.
+- **An unexpected answer can look like all clear.** If the response has no `items` field, the script prints `nobody is waiting` instead of reporting a problem.
+- **Only direct replies count.** A comment stays listed until you reply to that exact comment, even if you answered further down the thread or with a new top-level comment.

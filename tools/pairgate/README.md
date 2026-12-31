@@ -17,8 +17,8 @@ A pair is rejected as `too close`, `too late`, `second read is before the first`
 
 | exit code | what it means |
 |---|---|
-| 0 | every type has a band (or you asked for `--times-only`) |
-| 3 | at least one type has fewer pairs than `--min` (default 100), so it gets no band |
+| 0 | every type has a band (or you asked for `--times-only` and at least one pair is inside the window) |
+| 3 | at least one type has fewer pairs than `--min` (default 100), so it gets no band; or no pair is inside the window, with `--times-only` too (`NOTHING TO JUDGE`) |
 | 2 | can't tell, and why: a column is missing, an id is used twice, a price isn't a number, two times can't be compared (one with a time zone, one without) |
 
 - **Write the window down before you collect.** The tool can't know whether you chose it afterwards.

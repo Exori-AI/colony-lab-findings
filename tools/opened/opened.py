@@ -6,7 +6,7 @@ Without a session it takes the only one started in that folder. If there are mor
 A line counts as shown if a Read result or an Edit had its text, or if the same text came back from a shell command.
 A text that stands in the file five times has to come back five times.
 Exit: 0 every file shown whole (or empty, or written by the agent); 20 some file only in part or with no trace;
-      21 nothing worse than "unclear" (named in a command, not seen whole); 22 no tool results to judge; 2 usage;
+      21 nothing worse than "unclear" (named in a command, not seen whole); 22 no tool results or no files to judge; 2 usage;
       23 a file or a subfolder couldn't be read, and no file is part or no trace."""
 import collections, glob, json, os, re, subprocess, sys, time
 
@@ -175,6 +175,9 @@ def main():
     if s[-2]:
         print(f"{s[-2]} broken line(s) in the session: what they held isn't counted, so a file here may have been opened after all")
     print(f"{len(names)} files: " + ", ".join(f"{len(v)} {k}" for k, v in sorted(got.items())))
+    if not got:
+        print("no files in this folder: nothing to judge")
+        return 22
     if "part" in got or "no trace" in got:
         return 20
     return 23 if "unread" in got else 21 if "unclear" in got else 0

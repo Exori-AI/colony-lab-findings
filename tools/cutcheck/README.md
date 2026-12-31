@@ -67,7 +67,7 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 | 0 | nothing gone |
 | 20 | something is gone, during that session or between the one before and its start |
 | 21 | nothing is gone, but a new file has fewer rows than the one it looks made from |
-| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. `--last` and `--session`: there are no copies for that session. Or a file or folder wasn't watched or couldn't be compared, and nothing is gone from the others. Or a newer session has copies that can't be opened |
+| 22 | `--about`: no note on this exact version, which is not the same as nothing gone. `--last` and `--session`: there are no copies for that session. Or a file or folder wasn't watched or couldn't be compared, and nothing is gone from the others. Or a newer session has copies that can't be opened. Or there was no data file when the session started (`NOTHING TO COMPARE`) |
 | 2 | usage |
 
 **Rows are matched by id** if there is a field called `id`, `uuid`, `guid` or `key`, or ending in one of those (`sample_id`, `userId`), that is filled and different in every row of both files. The line names the field: `by sample_id`. If some rows share an id, those are matched whole and the others by id: `1 of 101 rows gone (by id, first: P005); 1 of them shared their id with another row (first: P005, row 101 of the copy)`. So you can look up which of the two was kept. This needs an id field with at least half as many different values as there are rows. Otherwise whole rows are matched, and a changed row can count as one gone and one new.

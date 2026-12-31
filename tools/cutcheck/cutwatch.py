@@ -8,7 +8,7 @@ By hand:  cutwatch.py --session ID    compare now with the copies from that sess
 
 exit 0   nothing gone          20  something is gone, in that session or between the one before and its start
      21  nothing is gone, but a new file has fewer of the rows of the file it looks made from
-     22  no copies for that session, or a file couldn't be compared and nothing else is gone, or (--about) no note on this version
+     22  no copies for that session, no data file at its start, or a file couldn't be compared and nothing else is gone, or (--about) no note on this version
      2   usage
 """
 import hashlib, json, os, re, shutil, sys, time
@@ -617,6 +617,9 @@ def main(argv):
         return 21
     if found or rec['not_watched']:
         print("CAN'T SAY for all of it")
+        return 22
+    if not rec['files']:
+        print(f"NOTHING TO COMPARE: no {', '.join(KINDS)} file was there when the session started")
         return 22
     print('nothing gone')
     return 0

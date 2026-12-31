@@ -4,7 +4,7 @@
 python3 pairgate.py pairs.csv --window 45-90            needs the columns id, type, t1, t2, p1, p2
 python3 pairgate.py pairs.csv --window 45-90 --times-only   stops before it looks at a price
 
-Exit 0: a band for every type. 3: at least one type has too few pairs, so no band for it. 2: can't tell, and why."""
+Exit 0: a band for every type. 3: at least one type has too few pairs, so no band for it, or no pair is inside the window. 2: can't tell, and why."""
 import argparse, csv, datetime, math, sys
 from collections import Counter
 
@@ -94,7 +94,8 @@ def main(argv=None):
         blank = sum(not x['u1'].strip() or not x['u2'].strip() for x, *_ in kept)
         if blank: print(f'  {blank} of them lack a "last updated", so I can\'t tell for those')
     else: print('  no u1 and u2 columns, so I can\'t tell whether a pair is one cached page read twice')
-    if o.times_only: return 0
+    if not kept: print('NOTHING TO JUDGE: no pair is inside the window')
+    if o.times_only: return 0 if kept else 3
     code = 0
     for t in sorted({x['type'] for x in rows}):
         g, bad, at = [], [], []

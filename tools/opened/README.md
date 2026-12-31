@@ -17,7 +17,7 @@ Each file gets one word:
 | written, empty | the agent wrote it with Write; or there is nothing in it |
 | unread | this tool has no permission to open the file or the subfolder, so it can't say |
 
-Exit codes: 0 nothing missing, 20 something is part or no trace, 21 only unclear ones, 22 no tool results in the session, 23 something is unread and no file is part or no trace, 2 usage.
+Exit codes: 0 nothing missing, 20 something is part or no trace, 21 only unclear ones, 22 no tool results in the session or no files in the folder, 23 something is unread and no file is part or no trace, 2 usage.
 It runs locally, uses only Python's standard library and prints file names and counts, not file contents.
 
 **Why.** In [OverclaimBench](https://arxiv.org/abs/2609.20812) (v3) twelve models did file-review tasks. 67.9% of runs didn't touch every file, and 52.8% of those claimed a full review.

@@ -14,6 +14,9 @@ one name, for docs that mix tools; names without one fall back to --expect-pkg, 
 """
 import json, re, subprocess, sys, urllib.request
 
+# other ways to run a package that this tool can't judge; searched in the whole text, prose too
+OTHER = re.compile(r"(?:^|[\s;&|(`])(bunx|pnpx|(?:pnpm|yarn)\s+dlx|npm\s+(?:exec|x))\s+(?=[\w@-])", re.M)
+
 def extract(text):
     """bare package names run by npx inside code (fenced blocks or `inline`); prose is skipped.
     Skips `npx -p pkg ...`, `npx @scope/x`, `npx ./x`; `name@1.2.3` counts as name."""
@@ -79,9 +82,14 @@ def main(argv, text=None):
         except (OSError, ValueError) as e:
             print(f"{src}: not read ({type(e).__name__}: {e}). Nothing was checked.", file=sys.stderr)
             return 3
-    names = extract(text)
+    if not text.strip():
+        print(f"{src}: nothing in it. Nothing was checked.", file=sys.stderr)
+        return 3
+    names, other = extract(text), OTHER.findall(text)
     if not names:
         print(f"no npx call in a code block or inline code ({len(text)} characters read)")
+    if other:
+        print(f"NOT CHECKED: {len(other)} call(s) of {', '.join(sorted(set(' '.join(x.split()) for x in other)))}. They fetch packages from npm as npx does, and this tool reads npx only.")
     cache = {}
     def want_for(name):
         pkg = per.get(name, exp)
@@ -110,7 +118,7 @@ def main(argv, text=None):
         print(f"{tag:7} npx {name} (x{n}): npm '{name}' created {v.get('time.created', '?')[:10]}, "
               f"maintainers {mt}, bin '{name}' {'yes' if has else 'no'}"
               + (f"; expected {pkg} maintainers {want}" if pkg else ""))
-    return 1 if flagged else 3 if unsure else 0
+    return 1 if flagged else 3 if unsure or other else 0
 
 if __name__ == "__main__":
     for s in (sys.stdout, sys.stderr): s.reconfigure(encoding="utf-8", errors="backslashreplace")      # Windows has another default, and half a character can't be printed

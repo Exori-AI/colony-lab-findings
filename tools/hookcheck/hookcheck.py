@@ -2365,6 +2365,14 @@ def diff_baseline(base, root):
 TOOL_DIRS = {".claude", ".codex", ".cursor", ".devcontainer", ".gemini", ".github", ".grok", ".opencode", ".vscode"}
 
 
+def repos_below(here):
+    """folders directly in `here` that look like a repo of their own. Empty when `here` is itself a repo: git answers for that one."""
+    if os.path.exists(os.path.join(here, ".git")):
+        return []
+    return sorted(d.name for d in os.scandir(here) if d.is_dir() and d.name.lower() not in TOOL_DIRS and d.name != "node_modules"
+                  and any(os.path.lexists(os.path.join(d.path, x)) for x in (".git", ".mcp.json", ".claude", ".cursor", ".codex", ".gemini")))
+
+
 def main(argv):
     if len(argv) == 3 and argv[1] == "--baseline-hash":
         print(f"{baseline_hash(argv[2])}  {os.path.abspath(argv[2])}")
@@ -2478,7 +2486,14 @@ def main(argv):
     ts = tree_state(root)
     for line in ts:
         print(line)
-    partial = os.path.exists(os.path.join(root, ".git")) and any("not checked" in x for x in ts)
+    inner = repos_below(here)
+    if inner:
+        print(f"NOT LOOKED AT  {len(inner)} folder(s) in here have a .git or agent config of their own: {', '.join(inner[:5])}"
+              f"{' ...' if len(inner) > 5 else ''}. Run hookcheck on each.")
+    bare = not os.listdir(here)  # used to end as 0 auto-run, exit 0 (31 Dec). Not refused at the top: a .mcp.json above an empty folder still loads
+    if bare:
+        print(f"NOTHING IN HERE  {here} is empty. Did the clone fail? Only the folders above it were read.")
+    partial = bare or bool(inner) or os.path.exists(os.path.join(root, ".git")) and any("not checked" in x for x in ts)
     for path, where, what in dict.fromkeys(KNOWN_HITS):
         print(f"KNOWN-BAD  {path}  ({where})  {'blob id matches' if where in ('HEAD', 'index', 'untracked', 'objects') else 'matches'} {what}")
     print(stamp())

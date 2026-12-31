@@ -5,7 +5,13 @@ With --check it compares each case with what the tools should say since the fix,
 import json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 T, W = os.path.join(HERE, "..", "..", "tools"), os.path.realpath(tempfile.mkdtemp(prefix="unread7-"))
-WANT = {}
+WANT = {"e1": (2, "nothing came in on standard input"), "e1-control": (0, "0 found"), "e2": (2, "something was not checked"),
+        "e3": (22, "nothing to judge"), "e4": (0, "2 files: 2 empty"), "e4-control": (0, "1 whole"),
+        "e5": (3, "nothing in it"), "e6": (3, "NOT CHECKED: 2 call(s) of bunx, pnpm dlx"),
+        "e7": (0, "0 files loaded"), "e8": (20, "MISSING"), "e8-control": (0, "1 files loaded"), "e9": (22, "UNREAD"),
+        "e10": (22, "NOTHING TO COMPARE"), "e11": (22, "NOTHING TO COMPARE"), "e10-control": (0, "nothing gone"), "e12": (22, "no rows"),
+        "e13": (3, "NOTHING TO JUDGE"), "e13-control": (0, "5 inside"), "e14": (3, "NOTHING TO JUDGE"),
+        "e15": (3, "NOTHING IN HERE"), "e15-control": (0, "0 auto-run"), "e16": (3, "NOT LOOKED AT"), "e16-control": (1, "AUTO")}
 CHECK, wrong = "--check" in sys.argv, []
 
 def put(rel, data=""):

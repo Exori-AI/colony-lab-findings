@@ -161,6 +161,7 @@ def main():
     for p in a.files:
         try: b = sys.stdin.buffer.read() if p == '-' else open(p, 'rb').read()
         except OSError as e: say(p, type(e).__name__); continue
+        if p == '-' and not b.strip(): say('nothing came in on standard input; did the command before it fail?')
         try: found, bad = look(b, secrets)
         except Exception as e: say(p, 'my own fault,', type(e).__name__); continue
         for x in bad: say(p, x)

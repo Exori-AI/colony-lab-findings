@@ -24,7 +24,7 @@ FOUND GITHUB_TOKEN in 28-test-failure.txt: numbers
 |---|---|
 | 0 | nothing found |
 | 1 | found |
-| 2 | nothing found, but something couldn't be checked: a file that won't open, an empty variable, a secret that's too short |
+| 2 | nothing found, but something couldn't be checked: a file that won't open, an empty variable, a secret that's too short, nothing at all on standard input |
 
 ## What it looks through
 

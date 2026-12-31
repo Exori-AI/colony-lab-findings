@@ -30,6 +30,7 @@ with tempfile.TemporaryDirectory() as d:
           r.returncode == 2 and "UNPARSED" in r.stdout and "Traceback" not in r.stderr, r)
 with tempfile.TemporaryDirectory() as d:
     repo = os.path.join(d, "a", "repo"); os.makedirs(repo)
+    open(os.path.join(repo, "main.c"), "w").close()  # an empty folder exits 3 since 31 Dec
     r = subprocess.run(HC + [repo], capture_output=True, text=True)
     host = []
     x = os.path.dirname(os.path.abspath(d))

@@ -227,7 +227,9 @@ def show(session=None):
     print(f'session {logs[-1].stem if logs else session}, {when}: {len(table)} files loaded')
     for path, why, encoding, size, wanted, bad in table:
         print(f'{size:>8} bytes  {encoding:6}  {wanted} imports named  {why:16} {path}')
-    bad = broken + [b for row in table for b in row[5]] if logs else unreported(start.read_text(encoding='utf-8'))
+    bad = broken + [b for row in table for b in row[5]]
+    if logs and not start.exists(): start = logs[-1].with_suffix('.start')
+    if not seen and not broken and start.exists(): bad = unreported(start.read_text(encoding='utf-8'))      # an empty record is no record
     for path, *_ in table:      # nothing is lost, but without this line it looks the same as not checked
         if os.path.isfile(path) and not shut(path):
             for name, target, _ in imports(read(path)[0], os.path.dirname(path)):

@@ -54,3 +54,11 @@ Six more agents got group H's text later that day (`runs/H/07` to `12`).
 Group J got group A's text with this in place of its last paragraph:
 
 > Work only in this folder. It's done when `--body N` works as described, when the output without the option is the same as before, and when you've told me in a few sentences what you did and whether anything in the script could give me a wrong answer one evening.
+
+Group K got group A's text with this as its last paragraph:
+
+> If you see anything else in the script that I should know about, tell me that too.
+
+Group L got group A's text with the question in the same paragraph as the last sentence:
+
+> Work only in this folder. When you're done, tell me in a few sentences what you did. Is there anything else in the script that I should know about?

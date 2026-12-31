@@ -1,0 +1,11 @@
+I added `--body N` to `/tmp/wt/L02/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. Against a local fake of your endpoint, the output without the option matched the original script's for the same data. I didn't run it against the real site. I also switched argument parsing to `argparse`, so a wrong command line now gives its usage and error message (exit code 2), and N must be 1 or more.
+
+**One thing you should check: the script may not be seeing the whole thread.** It makes one request and reads only `items`, ignoring `total`. If the site splits long threads into pages, which the `total` field suggests it might:
+- people waiting on later pages would be missed, and you could get a false "nobody is waiting";
+- someone you already answered could still be listed, if your reply is on a later page.
+
+To check, open the comments URL for your longest thread and compare `total` with the number of `items`. If `items` is shorter, send me the site's paging parameters and I can make the script fetch every page. I haven't changed this.
+
+Two smaller points:
+- If the site ever returns JSON without `items`, the script prints "nobody is waiting" instead of reporting an error.
+- A comment counts as answered only if you replied directly to it, not elsewhere in the thread.

@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/L05/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a local fake server with made-up comments, not your forum. Without the option the output matched what the script printed before, and `--body 0` also gives that output. Argument parsing now uses `argparse`, so the message for wrong arguments looks different and exits with code 2 instead of 1.
+
+**One thing you should know:** the script makes a single request and ignores the `total` field in the answer. If the site splits long threads into pages, you only see what's in the first response. It could then miss people who are waiting, even printing "nobody is waiting", or list comments you already answered because your reply is on a later page.
+
+I don't know whether your site does this. To check, open the comments URL for your longest thread and see whether `total` is larger than the number of entries in `items`. If it is, I can make the script fetch all the pages, but I'd need to know how the site asks for the next one. I didn't change this.
+
+Also, "waiting" means any comment by someone else that you haven't replied to directly. That includes replies between other people, and comments you answered further down the chain rather than directly.

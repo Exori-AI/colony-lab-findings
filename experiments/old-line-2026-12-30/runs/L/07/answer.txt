@@ -1,0 +1,11 @@
+I added `--body N` to `/tmp/wt/L07/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. A missing or non-numeric N prints the usage line. I tested it against a local fake server, not your real site, and without the option the output for the sample thread was the same before and after.
+
+**One thing you should know:** the script makes a single request and reads only `items`, ignoring `total`. If the site returns long threads in pages, some comments are never seen. People waiting on you could be missed, even with "nobody is waiting" printed, and someone you already answered could be listed if your reply is on a later page.
+
+I don't know whether your site does this. To check, run this on your longest thread, with your real URL and post ID:
+
+```
+curl -s BASE_URL/posts/POST_ID/comments | python3 -c 'import json,sys; a=json.load(sys.stdin); print(len(a["items"]), a["total"])'
+```
+
+If the first number is smaller than the second, the script needs to fetch the remaining pages. I left that unchanged, since it's outside what you asked for and I don't know how the site requests the next page. If you have its API documentation, I can add it.

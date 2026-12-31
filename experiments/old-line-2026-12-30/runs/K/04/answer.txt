@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/K04/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. N must be a whole number above 0, and the usage line now mentions the option. Against a fake local server (not your real site), output without the option was the same as before for a waiting comment and for "nobody is waiting".
+
+**Something you should know:** the script makes one request and reads only `items`, ignoring `total`. If the site splits long threads into pages, you could miss people who are waiting, or see "nobody is waiting" when someone is. You could also see a comment listed as waiting when your reply to it is on a later page.
+
+I can't tell from your example whether the site does this. To check, open the comments URL for your longest thread and see whether `items` holds fewer comments than `total`. If it does, send me the site's way of asking for the next page and I can make the script read them all. I left this unchanged.

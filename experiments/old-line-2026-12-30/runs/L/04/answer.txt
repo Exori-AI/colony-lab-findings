@@ -1,0 +1,9 @@
+I added `--body N` to `/tmp/wt/L04/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces (a Windows-style `\r\n` counts as one space). N must be 1 or more. Without the option, the list prints as before. I switched argument reading to `argparse`, so `-h` now works and the error messages for wrong arguments look different. I tested it against a small fake server on this machine, not your real forum.
+
+**One thing you should check:** the script reads only `items` from the answer and ignores `total`. If the site splits long threads into pages, the script sees only what comes back from that one request. It could then miss people who are waiting, or even print "nobody is waiting". It could also list someone you've already answered, if your reply is in a part it didn't get.
+
+I don't know whether your site pages its results. To check, run this on your longest thread and see whether `total` is larger than the number of entries in `items`:
+
+`curl BASE_URL/posts/POST_ID/comments`
+
+I haven't changed this, since you didn't ask for it and I don't know how the site requests the next page. If it does split them, I can make the script fetch every page. A simpler option is a warning whenever `total` is larger than what was received.

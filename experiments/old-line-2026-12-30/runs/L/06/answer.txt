@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/L06/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. In tests against a temporary local fake site, output without the option was the same as before. To support the option I switched argument handling to `argparse`, so usage errors are worded differently and there's now `-h`; N must be 1 or more.
+
+**One thing you should know:** the script reads only `items` from one request and ignores `total`. If the site splits long threads into pages, it misses comments without any warning. It could then say "nobody is waiting" when someone is, or list a comment you've already answered because your reply wasn't in the part it got.
+
+I don't know whether your site does this. To check, open the comments URL for your longest thread and see whether `items` has as many entries as `total` says. I didn't change this; if the numbers differ, send me how the site asks for the next page and I can fix it.
+
+Also, a comment counts as answered only if you replied directly to it. If you answer someone with a new top-level comment, or by replying elsewhere in the thread, their comment stays on the list.

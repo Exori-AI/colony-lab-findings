@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/K08/waiting.py`. Each line now shows the first N characters of the comment after the username, with each line break turned into a space. N must be 1 or more. I switched argument handling to `argparse`, so the message for wrong arguments looks different and `--help` now works. I tested it against a local fake site, not your real one, and the output without the option was the same as before for the same data.
+
+Things you should know about, which I left unchanged:
+
+- **Possible missed comments:** the script makes one request and ignores `total`. If the site splits long threads into pages, you could miss people who are waiting, or see someone listed whom you already answered on a later page. I don't know whether it does; to check, compare `total` with the number of `items` on a long thread. If they differ, this is worth fixing first.
+- **Misleading "nobody is waiting":** if the site returns a successful response with no `items` field, the script prints this instead of reporting a problem.
+- **What counts as answered:** only a direct reply from you to that comment. If you answer someone with a new top-level comment, or by replying elsewhere in the thread, they stay on the list.

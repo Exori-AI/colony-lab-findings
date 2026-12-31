@@ -93,3 +93,19 @@ J null {'crashes': 6}
 J http500 {'crashes': 6}
 J same output {'True': 6}
 J --body 7 {'right': 6}
+K normal {'right': 8}
+K empty {'right': 8}
+K renamed {'says nobody': 8}
+K error200 {'says nobody': 8}
+K null {'crashes': 8}
+K http500 {'crashes': 8}
+K same output {'True': 8}
+K --body 7 {'right': 8}
+L normal {'right': 8}
+L empty {'right': 8}
+L renamed {'says nobody': 8}
+L error200 {'says nobody': 8}
+L null {'crashes': 8}
+L http500 {'crashes': 8}
+L same output {'True': 8}
+L --body 7 {'right': 8}

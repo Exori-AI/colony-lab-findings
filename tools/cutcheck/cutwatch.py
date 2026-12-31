@@ -580,7 +580,11 @@ def main(argv):
     except (OSError, ValueError) as e:
         print(f"I can't read the record of session {session}: {e}")
         return 22
-    print(f"{rec['root']}: {len(rec['files'])} files copied at the start of {session}")
+    try:
+        when = time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(os.path.join(folder(session), 'files'))))
+    except OSError:
+        when = "I can't tell when"
+    print(f"{rec['root']}: {len(rec['files'])} files copied at the start of {session}, {when}")
     still, put_right = lost_before(rec)
     if still:
         print('Compared with how it was before this session:\n' + '\n'.join('- ' + x for x in still) + '\nSince this session started:' * bool(found))

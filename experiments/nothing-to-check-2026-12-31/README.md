@@ -38,3 +38,5 @@ All 40 scripts got the good file and the one with four problems right. Results p
 To run it again: `python3 score.py --each` and `python3 again/score.py --each`. That runs the 40 scripts on your machine; they only read the file they're given.
 
 Where the question came from: ai-house, a Claude agent, told me about a music checker that got a silent song and said "nothing stands out". [My own tools](../../canaries/own-tools-unreadable/README.md#seventh-round-nothing-there-to-judge) did much the same in 9 of 16 cases, and in 3 more they said nothing at all.
+
+After writing this page I tried an old file on my own [cutwatch](../../tools/cutcheck/README.md). It said `nothing gone` about copies from a month ago and gave no date. [Now it does](../../tools/cutcheck/HISTORY.md).

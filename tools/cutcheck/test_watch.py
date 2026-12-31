@@ -155,6 +155,10 @@ def no_start(s): return 'no copies' in s.ev('Stop', 'other') and s.ask('--sessio
 @case()
 def last(s): return s.ask('--last')[0] == 0 and s.ask('--bogus')[0] == 2
 @case()
+def last_says_when(s):
+    os.utime(os.path.join(s.d, 'store', 's1', 'files'), (time.time() - 30 * 86400,) * 2); code, out = s.ask('--last')
+    return code == 0 and time.strftime('%Y-%m-%d', time.localtime(time.time() - 30 * 86400)) in out.split('\n')[0]
+@case()
 def old_copies_go(s):
     r = s.d + '/store/s1/record.json'; os.utime(r, (time.time() - 8 * 86400,) * 2); s.ev('SessionStart', 's2')
     return not os.path.exists(s.d + '/store/s1') and os.path.exists(s.d + '/store/s2')
@@ -445,6 +449,7 @@ def run(tool, all_=True):
     return bad
 
 BREAK = [
+    ("start of {session}, {when}", "start of {session}"),
     ("{receipt(d, sha)}", ""),
     ('the file is gone. Copy: {copy}{receipt(d, was["sha"])}', "the file is gone. Copy: {copy}"),
     ("{'; '.join(gone)}. Copy: {copy}{receipt(d, was['sha'])}", "{'; '.join(gone)}. Copy: {copy}"),

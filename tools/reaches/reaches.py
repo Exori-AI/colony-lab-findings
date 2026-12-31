@@ -74,8 +74,10 @@ class File:
                     if name in s.base:
                         ex = [f for f in s.fn.get('__exit__', []) + s.fn.get('__aexit__', []) if getattr(s.up[f], 'name', '') == name]
                         rets = [r for f in ex for r in ast.walk(f) if isinstance(r, ast.Return) and r.value is not None]
+                        if rets and all(isinstance(r.value, ast.Constant) and r.value.value for r in rets):
+                            yield 'EATEN', rets[0].lineno, '__exit__ returns true'; return
                         if any(not (isinstance(r.value, ast.Constant) and not r.value.value) for r in rets):
-                            yield 'EATEN', rets[0].lineno, '__exit__ can return true'; return
+                            yield "CAN'T SHOW", rets[0].lineno, '__exit__ can return true'; return
                     elif name in s.fn: yield "CAN'T SHOW", n.lineno, f'{name}() is a context manager made here'; return
             if isinstance(n, ast.Lambda): yield "CAN'T SHOW", n.lineno, 'inside a lambda'; return
             if isinstance(n, FN): yield from s.callers(n, exc, seen); return
@@ -112,6 +114,9 @@ class File:
         out = ends(h.body)
         if not out:
             last = h.body[-1]
+            if h.name and any(isinstance(x, (ast.Assign, ast.Call)) and any(isinstance(y, ast.Name) and y.id == h.name for y in (
+                    [x.value] if isinstance(x, ast.Assign) else x.args if nm(x.func) in ('append', 'put', 'put_nowait', 'set_exception') else [])) for b in h.body for x in ast.walk(b)):
+                yield "CAN'T SHOW", h.lineno, 'caught and kept: is it raised later?'; return
             ret = last.value if isinstance(last, ast.Return) else None
             if ret is not None and not (isinstance(ret, ast.Constant) and (ret.value is None or ret.value is True or (ret.value == 0 and ret.value is not False))):
                 yield "CAN'T SHOW", last.lineno, 'turned into a return value: ' + ast.unparse(ret)[:50]; return
@@ -157,9 +162,18 @@ class File:
             else: yield "CAN'T SHOW", u.lineno, f'{f.name} is handed on, not called'
 
 
+def piped(n):
+    """A shell line with a pipe: only the last command's exit code comes back, unless pipefail is on."""
+    if not isinstance(n, ast.Call) or not n.args: return False
+    if nm(n.func) not in ('system', 'popen', 'getoutput') and not any(k.arg == 'shell' and getattr(k.value, 'value', 1) for k in n.keywords): return False
+    t = ''.join(x.value for x in ast.walk(n.args[0]) if isinstance(x, ast.Constant) and isinstance(x.value, str))
+    return '|' in t.replace('||', '') and 'pipefail' not in t
+
+
 def judge(path):
     s = File(ast.parse(open(path, errors='replace').read()))
     for n in ast.walk(s.tree):
+        if piped(n): yield n.lineno, 'shell', "CAN'T SHOW", [("CAN'T SHOW", n.lineno, 'a shell pipe gives back only the last exit code')]; continue
         if isinstance(n, ast.Raise) and n.exc is not None and s.code(n) != 0: e = nm(n.exc.func if isinstance(n.exc, ast.Call) else n.exc)
         elif isinstance(n, ast.Call) and ast.unparse(n.func) in EXITS and s.code(n) != 0:
             if s.owner(n) is None and n.args and isinstance(n.args[0], ast.Call): continue  # sys.exit(main()) is the end, not a refusal

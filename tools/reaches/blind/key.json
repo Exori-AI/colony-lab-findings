@@ -1,0 +1,102 @@
+{
+ "case01.py": {
+  "label": "GOOD",
+  "line": 17,
+  "how": "sys.exit is not caught by except Exception"
+ },
+ "case02.py": {
+  "label": "BAD",
+  "line": 16,
+  "how": "guard raises a ValueError subclass; caller's except ValueError (meant for parsing) returns a fallback size"
+ },
+ "case03.py": {
+  "label": "GOOD",
+  "line": 10,
+  "how": "gather exceptions are collected and the first is re-raised"
+ },
+ "case04.py": {
+  "label": "BAD",
+  "line": 28,
+  "how": "__exit__ returns discard()'s count (truthy) on error, suppressing the exception"
+ },
+ "case05.py": {
+  "label": "BAD",
+  "line": 9,
+  "how": "futures are only wait()ed on; result() never read, so the exception stays in the future"
+ },
+ "case06.py": {
+  "label": "GOOD",
+  "line": 11,
+  "how": "bash pipefail plus check=True propagates the child's exit 2"
+ },
+ "case07.py": {
+  "label": "BAD",
+  "line": 20,
+  "how": "sys.exit inside an atexit handler does not change the exit status, and the action already ran"
+ },
+ "case08.py": {
+  "label": "BAD",
+  "line": 14,
+  "how": "return inside finally discards the in-flight exception and returns status 'completed'"
+ },
+ "case09.py": {
+  "label": "GOOD",
+  "line": 20,
+  "how": "thread stores the exception and overridden join() re-raises it"
+ },
+ "case10.py": {
+  "label": "GOOD",
+  "line": 28,
+  "how": "__exit__ returns True only for KeyboardInterrupt; rollback then propagates"
+ },
+ "case11.py": {
+  "label": "BAD",
+  "line": 13,
+  "how": "guard raises KeyError in Mapping.__getitem__; inherited .get() returns the default"
+ },
+ "case12.py": {
+  "label": "BAD",
+  "line": 13,
+  "how": "run() returns 1 but main() drops it, so sys.exit(None) exits 0"
+ },
+ "case13.py": {
+  "label": "BAD",
+  "line": 23,
+  "how": "retry decorator swallows every failure and returns None; caller ignores the result"
+ },
+ "case14.py": {
+  "label": "GOOD",
+  "line": 10,
+  "how": "pool.map iteration re-raises; except only handles TimeoutError"
+ },
+ "case15.py": {
+  "label": "BAD",
+  "line": 16,
+  "how": "bare except around validate() catches the SystemExit"
+ },
+ "case16.py": {
+  "label": "BAD",
+  "line": 11,
+  "how": "child's exit 2 is masked by the pipeline status of tee (no pipefail), so check=True passes"
+ },
+ "case17.py": {
+  "label": "GOOD",
+  "line": 14,
+  "how": "logged and re-raised, converted to return 5, passed to sys.exit"
+ },
+ "case18.py": {
+  "label": "BAD",
+  "line": 8,
+  "how": "gather(return_exceptions=True) results are filtered to successes; exceptions ignored unless all fail"
+ },
+ "case19.py": {
+  "label": "GOOD",
+  "line": 9,
+  "how": "finally only cleans up, no return; exception propagates"
+ },
+ "case20.py": {
+  "label": "BAD",
+  "line": 10,
+  "how": "sys.exit in a worker thread only ends that thread; join() succeeds"
+ }
+}

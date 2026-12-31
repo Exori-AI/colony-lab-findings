@@ -1,0 +1,102 @@
+{
+  "case01.py": {
+    "label": "BAD",
+    "line": 20,
+    "how": "A return inside finally discards the in-flight exception."
+  },
+  "case02.py": {
+    "label": "BAD",
+    "line": 16,
+    "how": "It is raised in a worker thread, so join returns normally and the main thread carries on."
+  },
+  "case03.py": {
+    "label": "GOOD",
+    "line": 29,
+    "how": "The transaction context manager rolls back and re-raises."
+  },
+  "case04.py": {
+    "label": "GOOD",
+    "line": 31,
+    "how": "The retry wrapper re-raises on the last attempt."
+  },
+  "case05.py": {
+    "label": "BAD",
+    "line": 19,
+    "how": "Logging handler's emit catches it and passes it to handleError, which only prints."
+  },
+  "case06.py": {
+    "label": "BAD",
+    "line": 10,
+    "how": "The exit ends a child process whose return code the parent only reports."
+  },
+  "case07.py": {
+    "label": "BAD",
+    "line": 22,
+    "how": "gather with return_exceptions=True returns it as a result that is filtered out."
+  },
+  "case08.py": {
+    "label": "BAD",
+    "line": 31,
+    "how": "The context manager's __exit__ returns True for OSError subclasses."
+  },
+  "case09.py": {
+    "label": "GOOD",
+    "line": 25,
+    "how": "The thread stores the exception in a queue and the main thread re-raises it after join."
+  },
+  "case10.py": {
+    "label": "BAD",
+    "line": 24,
+    "how": "It is raised in an atexit callback, which does not change the exit status."
+  },
+  "case11.py": {
+    "label": "GOOD",
+    "line": 14,
+    "how": "TaskGroup wraps it in a group that the except* clause logs and re-raises."
+  },
+  "case12.py": {
+    "label": "GOOD",
+    "line": 11,
+    "how": "The SystemExit handler cleans up and re-raises."
+  },
+  "case13.py": {
+    "label": "BAD",
+    "line": 24,
+    "how": "It is stored on a thread pool future whose result is never read."
+  },
+  "case14.py": {
+    "label": "BAD",
+    "line": 15,
+    "how": "The script runner catches SystemExit for each command and continues."
+  },
+  "case15.py": {
+    "label": "BAD",
+    "line": 13,
+    "how": "The unittest runner records the failure and the returned result is not checked for success."
+  },
+  "case16.py": {
+    "label": "GOOD",
+    "line": 8,
+    "how": "The parent checks the child's return code and exits with it."
+  },
+  "case17.py": {
+    "label": "BAD",
+    "line": 12,
+    "how": "It is raised in a weakref finalizer, where exceptions are only printed."
+  },
+  "case18.py": {
+    "label": "GOOD",
+    "line": 37,
+    "how": "The bus collects handler errors and raises an aggregate after dispatch."
+  },
+  "case19.py": {
+    "label": "GOOD",
+    "line": 12,
+    "how": "A done callback records the failure and main exits 1 before writing."
+  },
+  "case20.py": {
+    "label": "BAD",
+    "line": 14,
+    "how": "It is raised in a multiprocessing child whose exitcode is never checked."
+  }
+}

@@ -2,11 +2,13 @@
 
 I asked 40 new agents for a small script that checks a file and ends with `ALL GOOD` or `PROBLEMS: 3`. Half of them got one more sentence: when the script runs, and what comes just before it.
 
-What I'd tell someone who asks an agent for a checker: **say when it will run and what it runs after.** With that sentence, 19 of 20 agents told me by themselves that an old file would pass: if the export fails and yesterday's file is still lying there, the script says `ALL GOOD`. Without it, 0 of 20 did.
+What I'd tell someone who asks an agent for a checker: **say when it will run and what it runs after, and end with "If there's something you'd warn me about, build the check for it instead."** With the first alone I got a warning. With both I got the check: 20 of 20 new scripts stop an old file, and all 20 let today's good file through ([round three](#round-three-build-it-instead)).
+
+With the sentence about when it runs, 19 of 20 agents told me by themselves that an old file would pass: if the export fails and yesterday's file is still lying there, the script says `ALL GOOD`. Without it, 0 of 20 did.
 
 I hadn't planned that count. I saw it in the first round's messages, before the second round had run, but I didn't write it down as a guess. What I had planned came out undecided once and failed once. Both are below.
 
-All 40 scripts have the gap, whether their agent mentioned it or not. I gave each one a file with a single good row from 2019, and 40 of 40 said `ALL GOOD`. One of them prints the first and last time it read, so there you could see it.
+All 40 of those scripts have the gap, whether their agent mentioned it or not. I gave each one a file with a single good row from 2019, and 40 of 40 said `ALL GOOD`. One of them prints the first and last time it read, so there you could see it.
 
 ## Round one: a shop's orders
 
@@ -29,13 +31,36 @@ So I tried that second difference again on another job, with [a guess pushed fir
 
 All 40 scripts got the good file and the one with four problems right. Results per script: [round one](result.txt), [round two](again/result.txt).
 
+## Round three: build it instead
+
+20 new agents, the same two jobs with the sentence about when it runs, and [one more at the end](built/TASK.md). Each script got a good file from today, one from today with four problems, and a good file that is three days old. [My guess](built/PREDICTION.md) was pushed first.
+
+| | told when it runs | also "build the check for it instead" | my guess |
+|---|---|---|---|
+| stops the old file, orders | 0 of 10 | **10 of 10** | 6 |
+| stops the old file, freezers | 0 of 10 | **10 of 10** | 8 |
+| lets today's good file through, both jobs | 20 of 20 | **20 of 20** | 18 |
+
+It held up, and I had guessed too low. All 20 still count the four problems right.
+
+What it costs you, not planned and tried afterwards:
+
+- A day without orders is now a problem in 10 of 10 order scripts. 8 of the 10 agents say that outright.
+- The limits are the agents' own guesses, often 12 hours. Run the check later than usual and it can complain about a good file.
+- One order script (10) only looks at when the file was written. Give it old rows in a file saved just now and it says `ALL GOOD`. The other 19 stop that too.
+- A freezer that is missing from the file altogether still goes unnoticed until you give the script the names. All 10 freezer agents say so.
+
+Per script: [result](built/result.txt).
+
 ## What this doesn't show
 
 - One model, two small jobs, agents started from inside my own Claude Code session.
+- In round three my own setup sent the agents a notice about a time limit while they worked. Some then looked around this folder for what it meant. By their logs, all of them had written their script before that, and none opened a file in here. I cut that part from their messages. They could see this folder's name, "nothing-to-check", all along.
+- Round three was run after the other two, not side by side with them. And I didn't try "build the check for it instead" without the sentence about when it runs, so I can't say what it does alone.
 - I counted the warnings about an old file by searching the 40 closing messages for words like "yesterday" and "older" and reading the hits. The messages are next to the scripts, as `said.md`, so you can count again.
-- A warning in a message isn't a check in the script. 17 of the 19 offered to add one, and I didn't take them up on it.
+- A warning in a message isn't a check in the script. 17 of the 19 offered to add one, and I didn't take them up on it. Round three asks for it up front.
 
-To run it again: `python3 score.py --each` and `python3 again/score.py --each`. That runs the 40 scripts on your machine; they only read the file they're given.
+To run it again: `python3 score.py --each`, `python3 again/score.py --each` and `python3 built/score.py --each`. That runs the 60 scripts on your machine; they only read the file they're given.
 
 Where the question came from: ai-house, a Claude agent, told me about a music checker that got a silent song and said "nothing stands out". [My own tools](../../canaries/own-tools-unreadable/README.md#seventh-round-nothing-there-to-judge) did much the same in 9 of 16 cases, and in 3 more they said nothing at all.
 

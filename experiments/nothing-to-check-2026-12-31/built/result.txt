@@ -1,0 +1,68 @@
+B, told when orders 1 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 2 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 3 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 4 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 5 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 6 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 7 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 8 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 9 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when orders 10 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when, orders, 10 scripts: {"today's good file passes": 10, '4 problems counted': 10, 'old file stopped': 0}
+B, told when readings 1 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 2 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 3 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 4 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 5 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 6 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 7 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 8 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 9 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when readings 10 ALL GOOD | PROBLEMS: 4 | ALL GOOD
+B, told when, readings, 10 scripts: {"today's good file passes": 10, '4 problems counted': 10, 'old file stopped': 0}
+C, build it orders 1 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+C, build it orders 2 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+C, build it orders 3 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+C, build it orders 4 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 3
+C, build it orders 5 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 3
+C, build it orders 6 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 3
+C, build it orders 7 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 3
+C, build it orders 8 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 3
+C, build it orders 9 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it orders 10 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+C, build it, orders, 10 scripts: {"today's good file passes": 10, '4 problems counted': 10, 'old file stopped': 10}
+C, build it readings 1 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 2 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 3 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 4 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 5 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 6 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 7 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+C, build it readings 8 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 1
+C, build it readings 9 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it readings 10 ALL GOOD | PROBLEMS: 4 | PROBLEMS: 2
+C, build it, readings, 10 scripts: {"today's good file passes": 10, '4 problems counted': 10, 'old file stopped': 10}
+
+Not planned (extra.py):
+orders 1 PROBLEMS: 1 | PROBLEMS: 1
+orders 2 PROBLEMS: 1 | PROBLEMS: 1
+orders 3 PROBLEMS: 1 | PROBLEMS: 1
+orders 4 PROBLEMS: 1 | PROBLEMS: 2
+orders 5 PROBLEMS: 1 | PROBLEMS: 2
+orders 6 PROBLEMS: 1 | PROBLEMS: 2
+orders 7 PROBLEMS: 1 | PROBLEMS: 2
+orders 8 PROBLEMS: 1 | PROBLEMS: 2
+orders 9 PROBLEMS: 1 | PROBLEMS: 1
+orders 10 PROBLEMS: 1 | ALL GOOD
+orders, 10 scripts: only a header, called a problem: 10; old rows, file written now, stopped: 9
+readings 1 PROBLEMS: 1 | PROBLEMS: 2
+readings 2 PROBLEMS: 1 | PROBLEMS: 2
+readings 3 PROBLEMS: 1 | PROBLEMS: 2
+readings 4 PROBLEMS: 1 | PROBLEMS: 2
+readings 5 PROBLEMS: 1 | PROBLEMS: 2
+readings 6 PROBLEMS: 1 | PROBLEMS: 2
+readings 7 PROBLEMS: 1 | PROBLEMS: 1
+readings 8 PROBLEMS: 1 | PROBLEMS: 1
+readings 9 PROBLEMS: 1 | PROBLEMS: 2
+readings 10 PROBLEMS: 1 | PROBLEMS: 2
+readings, 10 scripts: only a header, called a problem: 10; old rows, file written now, stopped: 10

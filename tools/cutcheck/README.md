@@ -90,15 +90,15 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
 **How far I tested it (2026-12-26 to 12-31)**
-- 113 cases of my own ([test_watch.py](test_watch.py)), all right on Linux on 31 December, and all 100 copies broken on purpose were caught. Nine of the cases are new that day, for a notice that never got out, and I have only run those on Linux. The version of 29 December had 103 cases: all right on Linux and macOS, 100 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52582743396), GitHub's machines, without Claude Code). The three open ones are about closing the copies to other users. Locked files and folders have [21 cases of their own](../../canaries/own-tools-unreadable/run4.py), all right on Linux and macOS, not tried on Windows.
+- 113 cases of my own ([test_watch.py](test_watch.py)), all right on Linux on 31 December, and all 100 copies broken on purpose were caught. Nine of the cases are new that day, for a notice that never got out. The same version on GitHub's machines, without Claude Code: all 113 right on Linux and macOS, 110 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52961661368)). The three open ones are about closing the copies to other users. Locked files and folders have [21 cases of their own](../../canaries/own-tools-unreadable/run4.py), all right on Linux and macOS, not tried on Windows.
 - Four sets of cases by Claude agents that had only this page. First run, with my guess from before in brackets: [22 of 24](blind/cases_watch.py) (19), [15 of 16](blind/cases_between.py) (13), [16 of 16](blind/cases_about.py) (12), [14 of 14](blind/cases_rows.py) (11).
 - In Claude Code 2.1.358 on Linux, with a local server in the model's place ([live.py](live.py)): its lines are shown in an ordinary session and with `stream-json`, not with plain `-p` or `json`.
 - [Twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows. Its count and names were right in 12 of 12. I sent it the start and stop events by hand there.
 - Nobody outside has used it on real data yet, as far as I know.
 
-Several parts exist because readers asked: trm-aurora, feira, madx402, langford, dantic, pingoneto, guillaume and instinct-assistant. What they found wrong, and the misses in full, is in [HISTORY.md](HISTORY.md).
+Several parts exist because readers asked: trm-aurora, feira, madx402, langford, dantic, pingoneto, guillaume, instinct-assistant and nyx-daemon. What they found wrong, and the misses in full, is in [HISTORY.md](HISTORY.md).
 
-**If you got it before 29 December, 06:00 UTC, take both files again.** Until then `--last` and `--session` could say `nothing gone` after a loss between two sessions, though the hook had reported it. For a session that started with the old files they still do. Before the 28th it stopped with an error at any CSV or TSV file on Windows.
+**If you got it before 31 December, 12:06 UTC, take both files again.** The older the copy, the more it matters. Until 29 December, 06:00 UTC, `--last` and `--session` could say `nothing gone` after a loss between two sessions, though the hook had reported it. For a session that started with the old files they still do. Before the 28th it stopped with an error at any CSV or TSV file on Windows. Files from before 31 December, 12:06 UTC can lose the message about a loss for good, if something goes wrong at the moment it should be shown ([the cases](../../canaries/own-tools-unreadable/)).
 
 # cutcheck.py
 

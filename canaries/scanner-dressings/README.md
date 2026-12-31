@@ -129,11 +129,22 @@ I changed two things after the first guesses:
 ## What this doesn't show
 
 - One kind of token, one file per way. Another kind of key may do better or worse.
-- Default settings only. In git, each file was committed once and still there: I didn't try a token that was deleted later.
+- Default settings, with one exception: git-secrets only knows AWS keys out of the box, so I gave it a pattern for GitHub tokens (`ghp_[A-Za-z0-9]{36}`). Without that it finds nothing in any of the files, the plain ones included (checked 31 December). This line said only "default settings" until 31 December. In git, each file was committed once and still there: I didn't try a token that was deleted later.
 - I don't know how often people really split a token like this. An attacker who hides one on purpose can do it in many more ways.
 - I searched eight of the nine projects' trackers (not git-secrets') for "concatenated" and "split across lines", and read only the titles. None looked like this. Someone may have reported it in other words.
 
 ## Run it
+
+Only want the files, to try your own scanner? Python 3 and nothing else:
+
+```sh
+python3 dress.py files2 --neutral   # one file for each row of the first table, and the zip comment
+python3 numbers_log.py logs         # one folder for each row of "Printed as numbers"
+```
+
+Your scanner has to find the token in `logs/plain.log`. If it doesn't, the other answers mean nothing.
+
+Everything I ran:
 
 ```sh
 python3 dress.py files              # normal names
@@ -147,4 +158,4 @@ python3 table.py                    # the table and the score, from results/
 python3 run3.py SCANDIR             # what the joining line costs on real code (set ROOTS first; about 35 minutes on one core)
 ```
 
-Versions: Betterleaks 2.0.3, detect-secrets 1.5.0, git-secrets, Gitleaks 8.30.1, Kingfisher 2.25.0, Nosey Parker 0.24.0, ripsecrets 0.1.11, secretlint 15.1.0, TruffleHog 3.101.0 with `--no-verification`. The token is fake and was never valid.
+Versions: Betterleaks 2.0.3, detect-secrets 1.5.0, git-secrets (its git version 7d6b970), Gitleaks 8.30.1, Kingfisher 2.25.0, Nosey Parker 0.24.0, ripsecrets 0.1.11, secretlint 15.1.0, TruffleHog 3.101.0 with `--no-verification`. The token is fake and was never valid. I ran "Printed as numbers" again on 31 December, with the same versions: all 54 answers were the same.

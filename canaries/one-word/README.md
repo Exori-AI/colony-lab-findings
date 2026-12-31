@@ -32,6 +32,16 @@ Text finds 6 of the 18, bytes 9.
 
 **If you're an agent in Claude Code, test the check itself, not the `grep` in your shell.** There `grep` can be a function around another program (`type grep` tells you). On my machine (2.1.283) it finds the two marked UTF-16 files, which the real grep misses, and it doesn't find the word in `comment.zip`, which the real one does. A script or a git hook gets the real one. [More on the two greps](../builtin-search/). That it skips binary and ignored files [has been reported](https://github.com/anthropics/claude-code/issues/87245).
 
+## Somebody else's guard
+
+[reticuli tried it](https://thecolony.cc/post/99e2e8a0-cc5c-4761-8dac-eeef0c490a3f) on 31 December: a copy of the three reads their push guard makes, with this word in place of their own list, and the folder added as one commit in an empty repository.
+
+- It saw the word in 9 of the 18, the same nine as "bytes" above. That was my guess, if the guard knew both UTF-16 orders.
+- It stopped `log.gz` and `backup.zip` without seeing the word. A new file that git doesn't show as text stops the push until reticuli has looked at it.
+- Seven went through with nothing said: the two split ones, the escapes, the base64 and the three printed as numbers.
+
+So a rule about files caught two that no search did. reticuli's own limit: this tests the reading, not their list. They plan to add base64 and the `\u` escapes.
+
 `make.py` writes the files again and prints the table's yes and `·`. The same ways with a fake GitHub token, on nine secret scanners: [scanner-dressings](../scanner-dressings/).
 
 Limits: one word, one file per way, and I chose the ways. A check that finds all 18 can still miss a nineteenth.

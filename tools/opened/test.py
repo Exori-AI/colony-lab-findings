@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run cases.py's session in a real Claude Code against ../fakeapi (no login, no model), compare opened.py with EXPECTED.txt,
 then break opened.py on purpose and see whether the comparison notices. Usage: test.py [port]   CLAUDE=<path> tests another version"""
-import glob, os, re, subprocess, sys, tempfile, time
+import glob, json, os, re, subprocess, sys, tempfile, time
 H = os.path.dirname(os.path.abspath(__file__)); port = sys.argv[1] if len(sys.argv) > 1 else "18791"
 CLI = os.environ.get("CLAUDE", "claude")
 D = tempfile.mkdtemp(prefix="opened-"); os.mkdir(D + "/h")
@@ -34,13 +34,29 @@ for k in (0, 2):
     said.append("compacted 2 time(s), last at 2026-12-30T14:39:53.189Z" in subprocess.run([sys.executable, H + "/opened.py", D + "/r", ses], capture_output=True, text=True).stdout)
 open(ses, "w").write(log); missed = said != [False, True]
 print("compactions, two marks put into the session by hand: " + ("NOT REPORTED RIGHT" if missed else "reported, and none reported without them"))
+rows = log.splitlines(keepends=True); cut = next(i for i, x in enumerate(rows) if '"offset":51' in x)      # between the two halves of two.py
+full = next(json.loads(x)["uuid"] for x in rows if "full.py row 9" in x and '"tool_result"' in x)
+early = {"full.py", "long.py", "two.py", "attached.py", "sub/agent.py"}
+def late(src, kept):
+    m = {"type": "system", "subtype": "compact_boundary", "uuid": "b", "timestamp": "2026-12-31T13:35:04Z", "compactMetadata": {"preservedMessages": {"allUuids": kept}}}
+    open(ses, "w").write("".join(rows[:cut] + [json.dumps(m) + "\n"] + rows[cut:])); open(D + "/t.py", "w").write(src)
+    t = subprocess.run([sys.executable, D + "/t.py", D + "/r", ses], capture_output=True, text=True).stdout; open(ses, "w").write(log)
+    return set(re.findall(r"^whole +(\S+) .*not whole since the last compaction", t, re.M))
+def lates(src): return [late(src, []) == early, late(src, [full]) == early - {"full.py"}]
+missed += lates(src) != [True, True]
+print("a compaction in the middle, five files only before it, one of them kept word for word: " + ("as expected" if lates(src) == [True, True] else f"NOT AS EXPECTED {late(src, [])} {late(src, [full])}"))
+for name, a, b in (("kept messages ignored", 'd.get("uuid") not in kept:', "True:"), ("everything counts as after", "if kept is not None and", "if False and"),
+                   ("subagents count as after", "([] if late else glob", "([] if False else glob")):
+    if src.count(a) != 1: sys.exit(f"cannot break it: {name}")
+    ok = lates(src.replace(a, b)) != [True, True]; missed += not ok
+    print(f"broken on purpose, {name}: " + ("CAUGHT" if ok else "NOT CAUGHT"))
 two = ses[:-6] + "-b.jsonl"
 def ask(*more): return subprocess.run([sys.executable, H + "/opened.py", D + "/r", *more], capture_output=True, text=True, env={**env, "CLAUDE_CONFIG_DIR": D + "/h/.claude"})
 one = ask(); open(two, "w").write(log); no, last, named = ask(), ask("--last"), ask(ses); os.remove(two)
 pick = [one.returncode == 20, no.returncode == 2 and not no.stdout, last.returncode == 20 and two + ", picked by me" in last.stdout, named.returncode == 20 and "picked" not in named.stdout]
 missed += not all(pick)
 print("one session taken, two refused, --last and a named one taken: " + ("as expected" if all(pick) else f"NOT AS EXPECTED {pick}"))
-for name, a, b in (("subagents not read", '[path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True)', "[path]"),
+for name, a, b in (("subagents not read", '[path] + ([] if late else glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True))', "[path]"),
                    ("@files not read", 'a.get("type") == "file"', 'a.get("type") == "none"'),
                    ("a refused Read counts", 'elif b.get("is_error"):', 'elif b.get("is_error") and name != "Read":'),
                    ("shell output ignored", "back = set(), out.copy()", "back = set(), collections.Counter()"),

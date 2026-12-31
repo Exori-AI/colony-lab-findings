@@ -47,10 +47,27 @@ def text_of(content):
     return "\n".join(b.get("text", "") for b in content or [] if isinstance(b, dict) and b.get("type") == "text")
 
 
-def read_session(path):
-    """-> {file: {line number: text}}, {file: edited-in lines}, files opened, files written, (command, cwd), shell output lines, times of compactions, broken lines, tool results"""
+def blocks_of(d):
+    c = (d.get("message") or {}).get("content")
+    return [b for b in c if isinstance(b, dict)] if isinstance(c, list) else []
+
+
+def read_session(path, late=False):
+    """late: only what the main agent was shown after the last compaction, or before it in a message the compaction kept word for word.
+    -> {file: {line number: text}}, {file: edited-in lines}, files opened, files written, (command, cwd), shell output lines, times of compactions, broken lines, tool results"""
     seen, edits, opened, written, cmds, out, shrunk, broken, results = {}, {}, set(), set(), [], collections.Counter(), [], 0, 0
-    for f in [path] + glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True):
+    kept = None
+    if late:
+        for line in open(path, encoding="utf-8", errors="replace"):
+            if '"compact_boundary"' in line:
+                try:
+                    d = json.loads(line)
+                except ValueError:
+                    continue
+                if d.get("subtype") == "compact_boundary":
+                    m = (d.get("compactMetadata") or {}).get("preservedMessages") or {}
+                    kept, last = set(m.get("allUuids") or m.get("uuids") or []), d.get("uuid") or d.get("timestamp")
+    for f in [path] + ([] if late else glob.glob(glob.escape(path[:-6]) + "/subagents/**/*.jsonl", recursive=True)):
         uses = {}
         for line in open(f, encoding="utf-8", errors="replace"):
             try:
@@ -60,14 +77,18 @@ def read_session(path):
                 continue
             if f == path and d.get("subtype") == "compact_boundary":
                 shrunk.append(str(d.get("timestamp") or "an unknown time"))
+                if late and (d.get("uuid") or d.get("timestamp")) == last:
+                    kept = None                                                  # from here on everything counts
+            if kept is not None and d.get("uuid") not in kept:
+                uses.update((b["id"], (b["name"], b.get("input") or {}, d.get("cwd") or "")) for b in blocks_of(d) if b.get("type") == "tool_use")
+                continue
             a = d.get("attachment") or {}
             got = (a.get("content") or {}).get("file") if a.get("type") == "file" and isinstance(a.get("content"), dict) else None
             if got and got.get("filePath"):                                      # came in with the prompt as @file
                 p = os.path.realpath(got["filePath"])
                 opened.add(p)
                 seen.setdefault(p, {}).update((i, x.strip()) for i, x in enumerate((got.get("content") or "").split("\n"), got.get("startLine", 1)))
-            blocks = (d.get("message") or {}).get("content")
-            for b in blocks if isinstance(blocks, list) else []:
+            for b in blocks_of(d):
                 if b.get("type") == "tool_use":
                     uses[b["id"]] = (b["name"], b.get("input") or {}, d.get("cwd") or "")
                     if b["name"] == "Bash":
@@ -162,9 +183,12 @@ def main():
         return 22
     used = [os.path.relpath(p, folder) for p in s[2] | s[3] if p.startswith(folder + os.sep) and os.path.isfile(p)]
     names = sorted({*files_in(folder), *used})                                   # git may ignore a file the agent opened
-    got = {}
+    got, late, gone = {}, read_session(found[-1], late=True) if s[-3] else None, 0
     for n in names:
         kind, note = judge(folder, n, s)
+        if late and kind == "whole" and judge(folder, n, late)[0] != "whole":
+            gone += 1
+            note += "; " * bool(note) + "not whole since the last compaction"
         got.setdefault(kind, []).append(n)
         print(f"{kind:9} {n}" + (f"   ({note})" if note else ""))
     for d in locked(folder):
@@ -172,6 +196,7 @@ def main():
         print(f"{'unread':9} {d}{os.sep}   (this tool can't open the folder, so its files aren't in the list)")
     if s[-3]:
         print(f"compacted {len(s[-3])} time(s), last at {s[-3][-1]}: a file shown before that may no longer be in the prompt")
+        print(f"{gone} of {len(got.get('whole', []))} whole files weren't shown whole to the main agent after it: at most a part and the summary are left of them")
     if s[-2]:
         print(f"{s[-2]} broken line(s) in the session: what they held isn't counted, so a file here may have been opened after all")
     print(f"{len(names)} files: " + ", ".join(f"{len(v)} {k}" for k, v in sorted(got.items())))

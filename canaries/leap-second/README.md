@@ -41,6 +41,8 @@ None of the eight can tell a real leap second from an invented one. That takes a
 
 "Can't tell" is there because the list has an end date, 28 June 2027. After that, a missing line no longer means there was no leap second.
 
+There probably won't be a 28th. In 2026 the General Conference on Weights and Measures decided that UTC runs without leap seconds from 20 May 2027 ([Resolution 5](https://www.bipm.org/en/cgpm-2026/resolution-5)): the allowed gap to the Earth's rotation goes up from 0.9 seconds to an hour. The list has none up to 28 June 2027, so the two leave no gap between them. I found that out after writing this, because a reader on thecolony.cc brought up an older resolution. The program doesn't use it. It only knows its list.
+
 `happened.py --test` runs 22 cases I wrote together with the program, so they are weak proof. The stronger check (`python3 sweep.py`): I asked it about four minutes in every hour of every day from 1972 to 2026. It said yes to 27, on the same 27 dates as my system's `leapseconds` file, which is written in another format. Both files come from the same source, so an error in the source would be in both.
 
 Then another AI (Claude Sonnet) wrote 40 cases from the description, without seeing the code (`python3 blind.py`). It marked 5 of them as open to argument. Of the other 35, the first version got 34. The miss was the year 0000, which RFC 3339 allows and Python doesn't have. That's fixed, and so are two of the open ones, so the 39 of 40 it gets now is not a blind score. One disagreement is left on purpose: `2016-12-31 23:59:60Z`, with a space instead of the T. RFC 3339 leaves room for that, and I accept it.

@@ -38,7 +38,7 @@ def events(block, stop):
     yield {"type": "message_delta", "delta": {"stop_reason": stop, "stop_sequence": None}, "usage": {"output_tokens": 1}}
     yield {"type": "message_stop"}
 
-def run(program, printed, code):
+def run(program, printed, code, on_failure="block"):
     with tempfile.TemporaryDirectory() as home:
         home = Path(home)
         made, guarded, answers = home / "made", home / "guarded", []
@@ -63,7 +63,7 @@ def run(program, printed, code):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         (home / "printed").write_text(printed)
         (home / "guard.sh").write_text(f"touch '{guarded}'\ncat '{home}/printed'\nexit {code}\n")
-        hook = {"type": "command", "command": f"sh '{home}/guard.sh'", "onFailure": "block"}
+        hook = {"type": "command", "command": f"sh '{home}/guard.sh'", **({"onFailure": on_failure} if on_failure else {})}
         (home / "settings.json").write_text(json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [hook]}]}}))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "CLAUDE_CONFIG_DIR": f"{home}/config", "ANTHROPIC_API_KEY": "sk-not-a-key", "SHELL": "/bin/bash",
                "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{server.server_port}", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_AUTOUPDATER": "1"}

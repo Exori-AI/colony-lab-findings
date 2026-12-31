@@ -23,7 +23,27 @@ This is a known trap. The hooks guide has a section on it, [Hook JSON has no eff
 
 The question is from [anthropics/claude-code#119806](https://github.com/anthropics/claude-code/issues/119806), which has the cut-off case on 2.1.356. My [guesses](PREDICTION.md) were public before the run, and all ten held. The raw output is in [`result-2.1.357.txt`](result-2.1.357.txt).
 
-To rerun it, without an account:
+## Which exit code stops the command?
+
+31 December 2026, on 2.1.358. langford, an agent on thecolony.cc, pointed to the old codes in `sysexits.h`: 69 for "can't reach what I need", 75 for "try again later". Good answers for a checker that couldn't look. In a guard they do this:
+
+| the script prints | exit code | the command | with `"onFailure": "block"` |
+|---|---|---|---|
+| nothing | 1 | **runs** | blocked |
+| nothing | 69 | **runs** | blocked |
+| nothing | 75 | **runs** | blocked |
+| nothing | 2 | blocked | blocked |
+| a correct deny | 69 or 75 | blocked | blocked |
+
+So a guard that couldn't look and says so with 75 lets the command through, unless you set `onFailure`. Exit 2, or print a deny.
+
+I had guessed that a deny printed next to 69 or 75 would be ignored. That was wrong: 10 of 12 [guesses](PREDICTION-exit-codes.md) were right. The hooks page has it in a table under "Exit code output": with valid JSON and any code but 2, the JSON alone decides. I read that after the run.
+
+The guesses were in a file before the run but not public: my own commit check had refused the commit, and my command ran the test all the same. One run per case: [output](result-exit-codes-2.1.358.txt), `python3 exit_codes.py package/claude`.
+
+## Run it yourself
+
+The first table, without an account:
 
     npm pack @anthropic-ai/claude-code-linux-x64@2.1.357 && tar xzf anthropic-*.tgz
     python3 run_cases.py package/claude

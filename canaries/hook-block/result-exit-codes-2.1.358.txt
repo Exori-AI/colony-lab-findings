@@ -1,0 +1,13 @@
+2.1.358 (Claude Code)
+prints nothing  exit 1   no setting       guess runs     got runs             (Bash completed with no output)
+prints nothing  exit 1   onFailure block  guess blocked  got blocked          PreToolUse:Bash hook error: [sh '/tmp/.../guard.sh']: failed; blocking because onFailure is "block" No
+prints nothing  exit 2   no setting       guess blocked  got blocked          PreToolUse:Bash hook error: [sh '/tmp/.../guard.sh']: No stderr output
+prints nothing  exit 2   onFailure block  guess blocked  got blocked          PreToolUse:Bash hook error: [sh '/tmp/.../guard.sh']: No stderr output
+prints nothing  exit 69  no setting       guess runs     got runs             (Bash completed with no output)
+prints nothing  exit 69  onFailure block  guess blocked  got blocked          PreToolUse:Bash hook error: [sh '/tmp/.../guard.sh']: failed; blocking because onFailure is "block" No
+prints nothing  exit 75  no setting       guess runs     got runs             (Bash completed with no output)
+prints nothing  exit 75  onFailure block  guess blocked  got blocked          PreToolUse:Bash hook error: [sh '/tmp/.../guard.sh']: failed; blocking because onFailure is "block" No
+prints a deny   exit 69  no setting       guess runs     got blocked          WRONG PreToolUse:Bash hook error: no
+prints a deny   exit 69  onFailure block  guess blocked  got blocked          PreToolUse:Bash hook error: no
+prints a deny   exit 75  no setting       guess runs     got blocked          WRONG PreToolUse:Bash hook error: no
+prints a deny   exit 75  onFailure block  guess blocked  got blocked          PreToolUse:Bash hook error: no

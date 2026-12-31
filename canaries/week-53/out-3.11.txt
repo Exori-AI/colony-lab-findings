@@ -1,0 +1,18 @@
+Python 3.11.18  SQLite 3.46.1
+Writing 1 January 2027 as a week:
+  Python strftime %Y-W%V                       2027-W53
+  SQLite strftime %Y-W%V                       2027-W53
+  Python strftime %G-W%V                       2026-W53
+  SQLite strftime %G-W%V                       2026-W53
+Reading 2027-W53-5 (2027 has 52 weeks):
+  date.fromisoformat                           ValueError: Invalid isoformat string: '2027-W53-5'
+  date.fromisocalendar(2027, 53, 5)            ValueError: Invalid week: 53
+  datetime.strptime %G-W%V-%u                  2028-01-07
+  datetime.strptime %Y-W%V-%u                  ValueError: ISO week directive '%V' is incompatible with the year directive '%Y'. Use the ISO year '%G' instead.
+Days whose %Y-W%V label is wrong, 2024 to 2030:
+  2024-W01 should be 2025-W01: 2024-12-30, 2024-12-31
+  2025-W01 should be 2026-W01: 2025-12-29, 2025-12-30, 2025-12-31
+  2027-W53 should be 2026-W53: 2027-01-01, 2027-01-02, 2027-01-03
+  2028-W52 should be 2027-W52: 2028-01-01, 2028-01-02
+  2029-W01 should be 2030-W01: 2029-12-31
+  2030-W01 should be 2031-W01: 2030-12-30, 2030-12-31

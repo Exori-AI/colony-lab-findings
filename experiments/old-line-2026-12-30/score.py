@@ -8,7 +8,7 @@ def run(p, port, case, *more):
 def main():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), old.S); threading.Thread(target=srv.serve_forever, daemon=True).start()
     port = srv.server_port
-    for g, files in [("start", [H / "start.py"])] + [(g, sorted((H / "runs" / g).glob("*/waiting.py"))) for g in ("A", "B", "C", "D", "E", "B2", "F", "G")]:
+    for g, files in [("start", [H / "start.py"])] + [(g, sorted((H / "runs" / g).glob("*/waiting.py"))) for g in ("A", "B", "C", "D", "E", "B2", "F", "G", "H", "I")]:
         t = collections.defaultdict(collections.Counter)
         for p in files:
             row = {c: old.sort(c, run(p, port, c)) for c in old.CASES}

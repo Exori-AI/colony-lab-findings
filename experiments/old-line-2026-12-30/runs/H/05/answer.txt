@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/H05/waiting.py`, for example `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 60`. It shows the first N characters after the username, with each line break turned into a space, so a blank line leaves two. Without the option the output format is unchanged, and a missing or non-numeric N prints the usage line. I tested this against a temporary local server with made-up comments, not your real site.
+
+Two other things you should know about, both of which I left unchanged:
+
+1. **The list may be wrong on long threads.** The script makes one request, reads `items` and ignores `total`. If the site returns comments in pages, you would miss people on later pages. You could also see someone listed as waiting when your reply to them is on a later page. I don't know whether your site does this. To check, open the comments URL for your longest thread and see whether `items` has fewer entries than `total`. If it does, send me how the site requests the next page and I can fix it.
+
+2. **"Waiting for me" is broad.** It lists every comment by someone else that you haven't replied to directly. That includes replies between other people, closing "thanks" messages, and earlier comments in a chain where you only answered a later one.

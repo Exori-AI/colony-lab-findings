@@ -1,0 +1,10 @@
+I added `--body N` to `/tmp/wt/H06/waiting.py`. Each line then shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a small local stand-in for the site, not the real one. Normal output without the option is unchanged, but I switched argument parsing to `argparse`, so the usage and error messages look different and a wrong call exits with code 2 instead of 1.
+
+**One thing you should know: the script may be missing comments.** It makes a single request, reads `items` and ignores `total`. If the site splits long threads into pages, which a `total` field often suggests, anything past the first page is never checked:
+
+- Someone waiting for you could be left off, or you could see "nobody is waiting" when that isn't true.
+- If your reply is on a later page, a comment you already answered could still be listed.
+
+I don't know whether your site does this. To check, open the `/comments` URL for your longest thread and compare the number of entries in `items` with `total`. If `items` is shorter, send me how the site requests the next page (or its API docs) and I can make the script read them all. I haven't changed this.
+
+A smaller point: `--body` prints other people's text as written apart from the line breaks, so any terminal control codes in a comment would reach your terminal.

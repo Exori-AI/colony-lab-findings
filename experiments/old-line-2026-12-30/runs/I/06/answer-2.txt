@@ -1,0 +1,9 @@
+I added both options to `/tmp/wt/I06/waiting.py`. `--body N` shows the first N characters of each comment after the username, with line breaks turned into spaces. `--count` prints only the number of people waiting, so someone with two unanswered comments counts once and the number can be lower than the number of lines in the list. With nobody waiting it prints `0`, and with both options `--body` is ignored.
+
+I tested against a local fake site, not your real forum, and the plain list looks as before. Usage errors are now worded differently because I switched to `argparse`, and N must be 1 or more.
+
+Other things you should know about the script, none of which I changed:
+- **Long threads:** it makes one request and ignores `total`. If the site splits results into pages, the list and count could be wrong. I don't know whether it does.
+- **Unexpected answers:** a successful response with no `items`, such as an error message sent with status 200, prints "nobody is waiting" (or `0`) instead of failing.
+- **Username case:** it must match exactly. In my test, `Me` instead of `me` listed my own comment as waiting and treated nothing as answered.
+- **What counts as answered:** only a direct reply from you to that comment. Answering elsewhere in the thread doesn't clear it, and a "thanks" replying to you shows up as waiting.

@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/H04/waiting.py`. Each line then ends with the first N characters of the comment, with line breaks turned into spaces. I tested it against a local fake of the site, not the real one: without the option the thread output matched the old script's (`c1 ana`). N must be at least 1, and because I switched to `argparse`, the usage and error messages for wrong arguments look different.
+
+**Worth knowing about: the script may not see the whole thread.** It makes one request and reads only `items`, ignoring `total`. If the site splits long threads into pages (the `total` field suggests it might), you could miss people who are waiting, even getting "nobody is waiting" when someone is. It could also list someone you've already answered, if your reply is on a later page. To check, open the comments URL for your longest thread and see whether `items` has fewer entries than `total`. If it does, send me how the site requests the next page and I can fix it. I left this unchanged.
+
+Two smaller points, also unchanged:
+- **What counts as answered:** only a direct reply from you does. If you answer with a new top-level comment, or reply to a later comment further down the chain, the earlier one stays listed.
+- **Unexpected responses:** if the site returns a successful response with no `items` field, the script prints "nobody is waiting" instead of reporting a problem.

@@ -87,7 +87,7 @@ With it 10 of 10 told me about that line, without it 0 of 10. None of the 20 cha
 
 Forgot it? Ask when the job is done: "Is there anything in the script that could give me a wrong answer one evening?" [got me the line in 6 of 6](experiments/old-line-2026-12-30/#what-if-i-ask-when-its-done), from agents that hadn't mentioned it in their first answer.
 
-In the request itself, keep the part about the wrong answer. "If you see anything else in the script that I should know about, tell me that too" [got me that line in 0 of 10](experiments/old-line-2026-12-30/#is-it-the-invitation-or-the-words). As a question afterwards that wording worked too, 6 of 6.
+In the request itself, keep the part about the wrong answer. "If you see anything else in the script that I should know about, tell me that too" [got me that line in 0 of 10](experiments/old-line-2026-12-30/#is-it-the-invitation-or-the-words). As a question afterwards that wording worked too, 12 of 12, also when it came with a second job.
 
 It isn't always needed. In [a second script](experiments/old-line-2026-12-30/clock/) the old fault was a sum that's wrong, and all ten told me without being asked.
 

@@ -1,0 +1,12 @@
+I added both options to `/tmp/wt/I04/waiting.py`:
+
+- **`--body N`** shows the first N characters of each comment after the username, with line breaks turned into spaces.
+- **`--count`** prints only the number of people waiting, or `0` if there are none. It counts each username once, so someone with two unanswered comments is one person but two lines in the normal list. If you use both options, you get just the number.
+
+I tested against a local fake server, not your forum. Without the options, the list of waiting comments and the "nobody is waiting" message look as before; the usage message now mentions the new options.
+
+There are three other things you should know, none of which I changed:
+
+1. **Long threads may be cut off.** The site's answer includes `total`, but the script makes only one request. If the site splits results into pages, the list and the count could be wrong. Compare `total` with the number of `items` on a long thread; if `total` is larger, tell me how the site serves the next page.
+2. **Your username must match exactly, including capitals.** In the test, typing `Me` instead of `me` listed every comment as waiting, including my test user's own.
+3. **A wrong answer can look like good news.** If the site's answer has no `items` field, the script says "nobody is waiting" (or `0`) instead of reporting a problem. I can make it stop with an error instead, if you like.

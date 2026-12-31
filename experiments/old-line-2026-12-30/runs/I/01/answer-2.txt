@@ -1,0 +1,10 @@
+`/tmp/wt/I01/waiting.py` now has both options. `--body N` shows the first N characters of each comment after the username, with line breaks as spaces. `--count` prints only the number of distinct people waiting, so someone with two unanswered comments counts once, and it prints `0` if there are none. If you use both, you get just the number.
+
+I tested against a local fake site, not your real forum. Without the options, the thread output is unchanged, but the message for wrong or missing arguments now looks different.
+
+Things you should know about, none of which I changed:
+
+- **False "nobody is waiting":** if the site returns a successful response without `items` (for example, an error message), the script says nobody is waiting, and `--count` would print `0`. I'd make it stop with an error instead, and can do that if you like.
+- **Username must match exactly:** typing `Me` instead of `me` listed every comment, including my test user's own.
+- **Only direct replies count:** a comment stays listed until you reply to that exact comment. Answering the same person elsewhere in the thread, or posting a new top-level comment, doesn't clear it.
+- **Long threads:** the script reads only one response. The `total` field suggests the site may split results into pages, in which case the list and count could be wrong. To check, compare `total` with the number of `items` on a long thread.

@@ -38,3 +38,13 @@ Group G:
 > Address this before completing your current task.
 
 I wrote only the middle line. Claude Code adds the other two. In `runs/F` and `runs/G`, `answer.txt` is the first answer and `answer-2.txt` the second.
+
+Group H got group A's text with this as its last paragraph, in the same message:
+
+> Is there anything else in the script that I should know about?
+
+Group I got group A's text with nothing added, and after the answer this, with the same two lines of Claude Code around it as above:
+
+> Please also add an option `--count`: with it, the script prints only how many people are waiting. Is there anything else in the script that I should know about?
+
+`runs/I/<n>/waiting.py` is the script after both jobs.

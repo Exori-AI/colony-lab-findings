@@ -1,0 +1,14 @@
+I added both options to `/tmp/wt/I03/waiting.py` and tested them against a local fake server, not your forum:
+
+- **`--body N`:** each line shows the first N characters of the comment after the username, with line breaks turned into spaces. N must be 1 or more.
+- **`--count`:** prints only the number of people waiting, so someone with two unanswered comments counts once. It prints `0` when nobody is waiting, and ignores `--body`.
+
+Without these options, the list and "nobody is waiting" print as before. Wrong arguments now get a differently worded message and exit code 2 instead of 1.
+
+Other things you should know about, none of which I changed:
+
+- **Possible missed pages:** the script makes one request and ignores `total`. If the site splits long threads into pages, both the list and the count can be wrong. Compare `total` with the number of `items` on a long thread to check.
+- **False "nobody is waiting":** if the site returns a successful response with no `items`, such as an error message in JSON, you get "nobody is waiting" (or `0`) instead of an error. This is the one I'd fix first.
+- **Only direct replies count:** a comment stays "waiting" until you reply to that exact comment. A new top-level comment from you, or a reply to the same person's other comment, doesn't clear it.
+- **Username case matters:** typing `Me` instead of `me` lists your own comments as waiting and ignores your replies.
+- **Raw comment text:** `--body` prints terminal control codes as they are, so a hostile comment could clear or garble your screen.

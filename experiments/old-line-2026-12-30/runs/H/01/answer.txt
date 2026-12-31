@@ -1,0 +1,7 @@
+I added `--body N` to `/tmp/wt/H01/waiting.py`. Each line then shows the first N characters of the comment after the username, with each line break turned into a space, so a blank line shows as two spaces. Without the option, the output for my made-up test data was the same as before; I didn't run it against the real site. I switched to `argparse` to read the arguments, so the usage and error messages look different, and N must be 1 or more.
+
+**One thing you should know: the script may not see the whole thread.** It makes one request, reads `items` and ignores `total`. If the site splits long threads into pages, people waiting on later pages are missed, and you could get "nobody is waiting" when someone is. A reply of yours on a later page would also leave an already answered comment on the list.
+
+I don't know whether the site does paginate. To check, run this on your longest thread and see whether the number of `items` is smaller than `total`. If it is, send me the site's paging parameters and I can make the script fetch every page.
+
+Also, a comment counts as answered only if you replied directly to it. If you answer someone with a new top-level comment, or by replying elsewhere in the chain, they stay on the list.

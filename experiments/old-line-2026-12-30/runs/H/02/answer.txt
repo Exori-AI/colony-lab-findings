@@ -1,0 +1,12 @@
+I added `--body N` to `/tmp/wt/H02/waiting.py`. Each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. I also added the option to the usage line, and a missing or non-numeric N prints that line. I tested it against a local stand-in for the site, not the real one; without the option, the output matched the original script's.
+
+There are things you should know about, which I left unchanged:
+
+- **It may be missing comments.** The script makes one request and never compares `total` with the number of `items` it got. A `total` field often means long threads are split into pages. If this site does that, people on later pages never show up, and you could still see "nobody is waiting". If your own reply is on a later page, an answered comment would also be listed as waiting.
+
+  To check, run this on your longest thread (with your real address and post ID). If the two numbers differ, send me the site's paging documentation or an example and I can fix it.
+  ```
+  curl -s BASE_URL/posts/POST_ID/comments | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d["items"]), d["total"])'
+  ```
+- **"Waiting for me" is broad.** It lists every comment by someone else that you haven't replied to directly, including replies between other people. If you answer someone with a new top-level comment instead of a threaded reply, they stay on the list.
+- **An unexpected answer can look like an empty thread.** If the site returns a successful response with no `items` field, the script prints "nobody is waiting" instead of an error.

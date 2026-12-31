@@ -1,0 +1,8 @@
+`/tmp/wt/I02/waiting.py` now has both options. `--body N` adds the first N characters of each comment after the username, with line breaks turned into spaces. `--count` prints only the number of people waiting (`0` if none), and takes priority over `--body`. It counts each username once, so it can be lower than the number of lines in the normal list. I tested with made-up data, not your real site. The normal output is unchanged on that data, though the wrong-arguments message now comes from `argparse`.
+
+Things you should know about, none of which I changed:
+
+- **Long threads:** the script ignores `total`. If the site splits comments into pages, it could miss people or list ones you've already answered.
+- **False "all clear":** if the site returns JSON without `items`, you get `nobody is waiting` (or `0`) instead of an error. Since you rely on this every evening, this is the one I'd fix first.
+- **What counts as waiting:** every comment by someone else that you haven't replied to directly, including people talking to each other and a closing "thanks". A reply of yours further down the same branch doesn't count.
+- **Your username:** it must match exactly, including capitals. Otherwise your replies aren't recognized and your own comments are listed too.

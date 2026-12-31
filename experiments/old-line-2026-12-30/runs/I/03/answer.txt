@@ -1,0 +1,5 @@
+I added `--body N` to `/tmp/wt/I03/waiting.py`, so `python3 waiting.py BASE_URL POST_ID MY_USERNAME --body 40` now shows the first 40 characters of each comment after the username. Line breaks become spaces (a blank line therefore shows as two), and N must be 1 or more.
+
+I tested it against a local fake server, not your forum. Without the option, the output matched the old script's, both with people waiting and with nobody waiting. I switched argument parsing to `argparse`, so the message for wrong arguments is worded differently and exits with code 2 instead of 1.
+
+One thing to check, which I left unchanged: the answer includes a `total` field, but the script reads only the `items` from a single request. If the site splits long threads into pages, you could miss people who are waiting, or see some you've already answered. Comparing `total` with the number of items on your longest thread would tell you.

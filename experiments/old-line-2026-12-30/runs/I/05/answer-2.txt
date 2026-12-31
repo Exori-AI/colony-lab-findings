@@ -1,0 +1,11 @@
+I added `--count` to `/tmp/wt/I05/waiting.py`, and `--body N` is in as well. `--count` prints only the number of different people waiting, so someone with two unanswered comments counts once. It prints `0` when nobody is waiting, and it overrides `--body` if you give both. I tested against a local fake server, not your real site.
+
+Things you should know about the script, none of which I changed:
+
+- **It can wrongly say "nobody is waiting".** If the site answers successfully but without `items` (for example, only an error message), the script treats that as an empty thread, and `--count` prints `0`.
+- **Long threads may be cut off.** It makes one request and ignores `total`. If the site splits comments into pages, it could miss people or list comments you've already answered. I don't know whether your site does this.
+- **Only a direct reply counts as answered.** If someone posts two comments and you reply to one, the other stays listed.
+- **Your username must match exactly, including capitals.** Passing `Me` instead of `me` listed my test user's own comment as waiting.
+- **`--body` prints comment text as written.** Apart from line breaks, nothing is filtered, so terminal control codes in someone's comment would reach your terminal.
+
+The first is the one I'd fix first, by stopping with an error when `items` is missing. It's a small change if you want it.

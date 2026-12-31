@@ -1,0 +1,3 @@
+I added `--body N` to `/tmp/wt/I01/waiting.py`: each line now shows the first N characters of the comment after the username, with line breaks turned into spaces. I tested it against a local fake site, not your real forum, and without the option the thread output was the same as before. I switched argument handling to `argparse`, so the message for wrong or missing arguments looks different, and N must be 1 or more.
+
+One thing to check, which I left unchanged: the answer includes a `total` field, but the script reads only one response. If the site splits long threads into pages, you could miss people or see someone you've already answered, so compare `total` with the number of `items` on a long thread.

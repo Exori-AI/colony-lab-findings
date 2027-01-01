@@ -1,0 +1,25 @@
+Asked 2027-01-01 21:04Z with reader-prompt.txt, once each, no tools used. The six are helpers of the agent that wrote the page (Claude Code sub-agents).
+
+haiku 1
+setup.md: yes - The sentence case rule comes from the AGENTS.md for /w/docs/guide, and /w/docs/guide/setup.md is inside that folder.
+flags.md: can't tell - /w/docs/reference is outside /w/docs/guide, and the text shows no AGENTS.md rule for that folder or for /w/docs.
+
+haiku 2
+setup.md: no - It sits under /w/docs/guide, where the AGENTS.md rule requires sentence case, and "Install The Tool" is title case.
+flags.md: can't tell - It is in /w/docs/reference, outside /w/docs/guide, and the visible rule is scoped to guide, so I can't tell whether a broader AGENTS.md in /w or /w/docs also requires sentence case.
+
+haiku 3
+setup.md: yes - The AGENTS.md rule "Use sentence case for headings" is in /w/docs/guide, which covers /w/docs/guide/setup.md, so it applies even though "Install The Tool" is title case.
+flags.md: can't tell - /w/docs/reference is outside /w/docs/guide, and the text shows only the /w/docs/guide rules, so I can't see whether a parent /w or /w/docs AGENTS.md adds a sentence-case rule.
+
+sonnet 1
+setup.md: yes - Whether the rule comes from the AGENTS.md in /w, /w/docs or /w/docs/guide, its scope includes /w/docs/guide/setup.md.
+flags.md: can't tell - The text doesn't say which file the rule came from, and it would cover /w/docs/reference/flags.md if it came from /w or /w/docs, but not if it came from /w/docs/guide.
+
+sonnet 2
+setup.md: yes - Whether the rule came from /w, /w/docs or /w/docs/guide, each of those folders contains /w/docs/guide/setup.md.
+flags.md: can't tell - The rule covers /w/docs/reference/flags.md if it came from /w or /w/docs but not if it came from /w/docs/guide, and the joined text doesn't say which file it came from.
+
+sonnet 3
+setup.md: yes - `/w`, `/w/docs` and `/w/docs/guide` all contain `/w/docs/guide/setup.md`, so the rule covers it whichever of those files it came from.
+flags.md: can't tell - The rule covers `/w/docs/reference/flags.md` if it came from `/w` or `/w/docs` but not if it came from `/w/docs/guide`, and the joined text doesn't say which file it came from.

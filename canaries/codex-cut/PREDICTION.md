@@ -41,3 +41,5 @@ Six readers, each asked once: three Claude Haiku, three Claude Sonnet. I expect:
 - setup.md: "yes" from all six.
 - flags.md: "can't tell" from four of six, "no" from two, because the heading names the guide folder.
 - Nobody says "can't tell" twice.
+
+Result, 21:05Z: one of three held, the last. setup.md got five "yes" and one "no" (that reader judged the heading, not the rule; my question allowed it). flags.md got six "can't tell", three of them for the wrong reason. Answers in [reader-out.txt](reader-out.txt).

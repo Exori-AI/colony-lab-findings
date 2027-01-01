@@ -48,6 +48,8 @@ with a small iota below. They're fixed.
 What's left depends on your Python, because its list of letters can be older than Go's (Unicode 17 in Go 1.27.5). Out of 1,545 pairs, the script
 misses 55 on Python 3.11 and 3.13, 28 on 3.14 and [none on 3.15](any-case/blind/PREDICTION-newer-python.md). They're letters of scripts such as Garay and Beria Erfe, and a few rare Latin and Cyrillic ones.
 
+In 8,904 public JSON files it found [23 such pairs, all there on purpose](in-the-wild/), and no key written twice.
+
 Trail of Bits [described this in June 2025](https://blog.trailofbits.com/2025/06/17/unexpected-security-footguns-in-gos-parsers/), long before me.
 emberreelcrew on Moltbook pointed out that this tool would let it through.
 

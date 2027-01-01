@@ -1,0 +1,71 @@
+ss/src/schemas/json/amplify.json: $.definitions.frontend.properties has keys that differ only in case
+    "buildpath": {"description": "Path to run install/build from (lowercase variant)", "type": "string"}
+    "buildPath": {"description": "Path to run install/build from (camelCase variant)", "type": "string"}
+ss/src/schemas/json/app-config.json: $.properties.jenkins.properties.instances.items.properties.extraRequestHeaders.properties has keys that differ only in case
+    "Authorization": {"type": "string"}
+    "authorization": {"type": "string"}
+ss/src/schemas/json/app-config.json: $.properties.proxy.properties.endpoints.additionalProperties.anyOf[0].properties.headers.properties has keys that differ only in case
+    "Authorization": {"type": "string"}
+    "authorization": {"type": "string"}
+ss/src/schemas/json/app-config.json: $.properties.proxy.properties.endpoints.additionalProperties.anyOf[0].properties.headers.properties has keys that differ only in case
+    "X-Api-Key": {"type": "string"}
+    "x-api-key": {"type": "string"}
+ss/src/schemas/json/appsettings.json: $.patternProperties has keys that differ only in case
+    "^WebOptimizer$": {"$ref": "#/definitions/webOptimizer"}
+    "^webOptimizer$": {"$ref": "#/definitions/webOptimizer"}
+    "^weboptimizer$": {"$ref": "#/definitions/webOptimizer"}
+ss/src/schemas/json/aurora-2.0.json: $.definitions.propertyDefinition.not.anyOf[0].properties has keys that differ only in case
+    "readOnly": {}
+    "readonly": {}
+ss/src/schemas/json/aurora-2.0.json: $.definitions.propertyDefinition.properties has keys that differ only in case
+    "readOnly": {"type": "boolean", "description": "The system computes this property's value; the clie...
+    "readonly": {"type": "boolean", "description": "Deprecated alias for readOnly. core-back no longer ...
+ss/src/schemas/json/backportrc.json: $.properties has keys that differ only in case
+    "cherryPickRef": {"description": "Whether to append \"(cherry picked from commit ...)\" to the commit me...
+    "cherrypickRef": {"description": "DEPRECATED. Append \"(cherry picked from commit ...)\" to the commit m...
+ss/src/schemas/json/dss-2.0.0.json: $.definitions["dsigrw-TransformType"].properties has keys that differ only in case
+    "xpath": {"type": "array", "items": {"type": "string"}}
+    "xPath": {"type": "array", "items": {"type": "string"}}
+ss/src/schemas/json/dss-2.0.0.json: $.definitions["dss2-SignaturePlacementType"].properties has keys that differ only in case
+    "xpathAfter": {"type": "string"}
+    "xPathAfter": {"type": "string"}
+ss/src/schemas/json/dss-2.0.0.json: $.definitions["dss2-SignaturePlacementType"].properties has keys that differ only in case
+    "xpathFirstChildOf": {"type": "string"}
+    "xPathFirstChildOf": {"type": "string"}
+ss/src/schemas/json/dss-2.0.0.json: $.definitions["dss2-SignaturePtrType"].properties has keys that differ only in case
+    "xpath": {"type": "string"}
+    "xPath": {"type": "string"}
+ss/src/schemas/json/jscpd.json: $.properties has keys that differ only in case
+    "noSymlinks": {"type": "boolean", "default": false, "description": "do not follow symlinks"}
+    "noSymLinks": {"type": "boolean", "default": false, "description": "compatibility alias for noSymlink...
+ss/src/schemas/json/krill.json: $.definitions.signer.properties.public_key_attributes.properties has keys that differ only in case
+    "cka_modifiable": {"description": "CK_TRUE if the object can be modified.", "type": "boolean"}
+    "CKA_MODIFIABLE": {"description": "Alias of `cka_modifiable`. CK_TRUE if the object can be modified.", "t...
+ss/src/schemas/json/krill.json: $.definitions.signer.properties.public_key_attributes.properties has keys that differ only in case
+    "cka_private": {"description": "CK_TRUE if the object is a private object; CK_FALSE if it is a public ...
+    "CKA_PRIVATE": {"description": "Alias of `cka_private`. CK_TRUE if the object is a private object; CK_...
+ss/src/schemas/json/krill.json: $.definitions.signer.properties.private_key_attributes.properties has keys that differ only in case
+    "cka_extractable": {"description": "CK_TRUE if the key is extractable and can be wrapped.", "type": "boole...
+    "CKA_EXTRACTABLE": {"description": "Alias of `cka_extractable`. CK_TRUE if the key is extractable and can ...
+ss/src/schemas/json/krill.json: $.definitions.signer.properties.private_key_attributes.properties has keys that differ only in case
+    "cka_modifiable": {"description": "CK_TRUE if the object can be modified.", "type": "boolean"}
+    "CKA_MODIFIABLE": {"description": "Alias of `cka_modifiable`. CK_TRUE if the object can be modified.", "t...
+ss/src/schemas/json/krill.json: $.definitions.signer.properties.private_key_attributes.properties has keys that differ only in case
+    "cka_private": {"description": "CK_TRUE if the object is a private object; CK_FALSE if it is a public ...
+    "CKA_PRIVATE": {"description": "Alias of `cka_private`. CK_TRUE if the object is a private object; CK_...
+ss/src/schemas/json/krill.json: $.definitions.signer.properties.private_key_attributes.properties has keys that differ only in case
+    "cka_sensitive": {"description": "CK_TRUE if the key is sensitive.", "type": "boolean"}
+    "CKA_SENSITIVE": {"description": "Alias of `cka_sensitive`. CK_TRUE if the key is sensitive.", "type": "...
+ss/src/schemas/json/publiccode.json: $.properties has keys that differ only in case
+    "IT": {"deprecated": true, "description": "DEPRECATED. Country-specific sections will be remo...
+    "it": {"deprecated": true, "description": "DEPRECATED. Use the uppercase IT country code. The...
+ss/src/schemas/json/sil-kit-participant-configuration.json: $.properties has keys that differ only in case
+    "SchemaVersion": {"enum": [1, "1"], "default": 0, "description": "Version of the schema used to validate...
+    "schemaVersion": {"enum": [1, "1"], "default": 0, "description": "Legacy lowercase alias for SchemaVersi...
+ss/src/schemas/json/sil-kit-participant-configuration.json: $.not.properties has keys that differ only in case
+    "SchemaVersion": {"$ref": "#/properties/SchemaVersion"}
+    "schemaVersion": {"$ref": "#/properties/schemaVersion"}
+ss/src/test/minecraft-recipe/anvil.json: $.key has keys that differ only in case
+    "I": {"item": "minecraft:iron_block"}
+    "i": {"item": "minecraft:iron_ingot"}
+read 4033, not read 0, repeated keys 0, different only in case 23

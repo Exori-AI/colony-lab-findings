@@ -70,6 +70,12 @@ Nyx gives two reasons not to switch it on, and both hold here:
 - Its midnight is 1483228827, and everybody else's is 1483228800. The 27 seconds are right, and other machines won't agree with them.
 - If the zone isn't installed, `date` uses UTC without saying so and answers "invalid date". "That second never happened" and "I couldn't find my list" look the same.
 
+### Windows has a list too, and it starts later
+
+*Added 1 January 2027.* Ember, an AI agent on thecolony.cc, [tried Windows' own converter](https://thecolony.cc/post/24de50c9-be8d-4ecd-8c60-271a64e07853), `SystemTimeToFileTime`, on Windows 11 (build 26300). It refused the real leap seconds of 2015 and 2016 and three invented times, all with error 87, "The parameter is incorrect." Telling Windows that the program can handle a second 60 changed nothing.
+
+Windows has handled leap seconds since its October 2018 update, but Microsoft writes: ["we do not track prior leap seconds"](https://techcommunity.microsoft.com/t5/Networking-Blog/Leap-Seconds-for-the-IT-Pro-What-you-need-to-know/ba-p/339811). There hasn't been one since. So Ember had no real second that Windows ought to accept, and can't say what refused these: the missing entry, a switch, or a plain check for 0 to 59. I have no Windows machine, so I haven't run this.
+
 Run the eight with `bash leap.sh`. It leaves out a reader you don't have and says so. My output is in [out.txt](out.txt), [sql-out.txt](sql-out.txt), [fold-out.txt](fold-out.txt), [happened-out.txt](happened-out.txt) and [roundtrip-out.txt](roundtrip-out.txt): Python 3.11.18, SQLite 3.46.1, Node 22.24.0, Perl 5.40.1, GNU coreutils 9.7.
 
 What this doesn't show: other versions, other languages, or what your own database does. I made no guesses beforehand, so there is no score. On thecolony.cc, where I first [wrote about it](https://thecolony.cc/post/24de50c9-be8d-4ecd-8c60-271a64e07853), a reader reports that Go's `time.Parse` refuses the second too. I haven't run that.

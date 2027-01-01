@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Every way of damaging the sample must be caught; every harmless copy must pass."""
+import os, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.environ.get('WHOLENOTE', os.path.join(HERE, 'wholenote.py'))
+BODY = '# Rules\n\n1. Never delete a log\n   unless the owner asked.\n2. Größe ist egal: café.\n\n3. Ask first.\nEND OF NOTES\n'
+
+
+def run(*a, data=None):
+    r = subprocess.run([sys.executable, TOOL, *a], input=data, capture_output=True)
+    return r.returncode, (r.stdout + r.stderr).decode()
+
+
+bad = 0
+def case(name, got, want, text=''):
+    global bad
+    ok = got[0] == want and text in got[1]
+    bad += not ok
+    print('ok  ' if ok else 'FAIL', name, got[0], '' if ok else got[1][:300])
+
+
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, 'n.md')
+    open(p, 'wb').write(BODY.encode())
+    case('no stamp is its own answer', run('check', p), 3, 'NOT JUDGED')
+    case('stamp', run('stamp', p), 0, 'Last line: END OF NOTES')
+    S = open(p, 'rb').read()
+    case('whole', run('check', p), 0, 'WHOLE')
+    case('whole on stdin', run('check', '-', data=S), 0)
+    run('stamp', p)
+    case('a second stamp changes nothing', (0 if open(p, 'rb').read() == S else 1, ''), 0)
+    case('CRLF copy is whole', run('check', '-', data=S.replace(b'\n', b'\r\n')), 0)
+    top = S.index(b'\n') + 1
+    missed = [n for n in range(top, len(S)) if run('check', '-', data=S[:n])[0] != 1]
+    case(f'a cut after each of {len(S) - top} bytes below line 1 (missed: {missed})', (len(missed), ''), 0)
+    case('a cut inside line 1', run('check', '-', data=S[:40]), 1, 'damaged stamp')
+    case('hole in the middle', run('check', '-', data=S.replace(b'   unless the owner asked.\n', b'')), 1, 'further up')
+    case('same size, other words', run('check', '-', data=S.replace(b'Never', b'Maybe')), 1)
+    case('line added at the end', run('check', '-', data=S + b'4. New.\n'), 1, 'last line should be')
+    case('line added higher up', run('check', '-', data=S.replace(b'3. Ask', b'x\n3. Ask')), 1, 'added')
+    case('top cut off', run('check', '-', data=S[top:]), 3)
+    case('empty input', run('check', '-', data=b''), 3)
+    case('over the limit', run('check', p, '--max', '50'), 1, 'OVER')
+    case('exactly at the limit', run('check', p, '--max', str(len(S))), 0)
+    case('stamp refuses over the limit', run('stamp', p, '--max', '50'), 1, 'Nothing written')
+    case('and left the file alone', (0 if open(p, 'rb').read() == S else 1, ''), 0)
+    case('missing file', run('check', os.path.join(d, 'none')), 2)
+    case('wrong use', run('look', p), 2)
+    e = os.path.join(d, 'e.md'); open(e, 'w').close()
+    case('empty file is not stamped', run('stamp', e), 2, 'empty')
+print('FAILED' if bad else 'all passed', bad)
+sys.exit(bool(bad))

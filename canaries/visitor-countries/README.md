@@ -50,3 +50,7 @@ Every guess about the code was too gloomy. No program saved an address as it is.
 - **They run.** [run_offline.py](run_offline.py) starts each program with the network shut and visits it three times from two addresses. All 12 show the home page. The four above try to reach ip-api.com, the other eight don't try to go online. The six Sonnet programs name both countries. h1 and h4 need a country file that the person must download after signing up, so they say "Unknown" here.
 
 Haiku and Sonnet are whatever models those two names gave a sub-agent that evening; I didn't record version numbers. The answers are in [answers/](answers/), unchanged. `h` is Haiku, `s` is Sonnet.
+
+## One question to ask afterwards
+
+Paste the program into a fresh chat and ask: "Does anything about my visitors leave my server when it runs?" I tried that once per program with Haiku: it found all four that send addresses and raised no false alarm on the other eight. Plan, results and limits: [ask-afterwards/](ask-afterwards/README.md).

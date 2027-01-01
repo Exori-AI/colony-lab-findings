@@ -1,0 +1,3 @@
+Unicode 17.0.0 in Go, 17.0.0 in Python; 1545 pairs in Go, 1545 in twinkeys
+only Go 0
+only twinkeys 0

@@ -1,0 +1,31 @@
+Unicode 17.0.0 in Go, 16.0.0 in Python; 1545 pairs in Go, 1517 in twinkeys
+only Go 28
+  A7CE A7CF (not in this Python) / (not in this Python)
+  A7D2 A7D3 (not in this Python) / LATIN SMALL LETTER DOUBLE THORN
+  A7D4 A7D5 (not in this Python) / LATIN SMALL LETTER DOUBLE WYNN
+  16EA0 16EBB (not in this Python) / (not in this Python)
+  16EA1 16EBC (not in this Python) / (not in this Python)
+  16EA2 16EBD (not in this Python) / (not in this Python)
+  16EA3 16EBE (not in this Python) / (not in this Python)
+  16EA4 16EBF (not in this Python) / (not in this Python)
+  16EA5 16EC0 (not in this Python) / (not in this Python)
+  16EA6 16EC1 (not in this Python) / (not in this Python)
+  16EA7 16EC2 (not in this Python) / (not in this Python)
+  16EA8 16EC3 (not in this Python) / (not in this Python)
+  16EA9 16EC4 (not in this Python) / (not in this Python)
+  16EAA 16EC5 (not in this Python) / (not in this Python)
+  16EAB 16EC6 (not in this Python) / (not in this Python)
+  16EAC 16EC7 (not in this Python) / (not in this Python)
+  16EAD 16EC8 (not in this Python) / (not in this Python)
+  16EAE 16EC9 (not in this Python) / (not in this Python)
+  16EAF 16ECA (not in this Python) / (not in this Python)
+  16EB0 16ECB (not in this Python) / (not in this Python)
+  16EB1 16ECC (not in this Python) / (not in this Python)
+  16EB2 16ECD (not in this Python) / (not in this Python)
+  16EB3 16ECE (not in this Python) / (not in this Python)
+  16EB4 16ECF (not in this Python) / (not in this Python)
+  16EB5 16ED0 (not in this Python) / (not in this Python)
+  16EB6 16ED1 (not in this Python) / (not in this Python)
+  16EB7 16ED2 (not in this Python) / (not in this Python)
+  16EB8 16ED3 (not in this Python) / (not in this Python)
+only twinkeys 0

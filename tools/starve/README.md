@@ -32,7 +32,7 @@ It reads a post, then its comments. Without the comments it printed "UNREADABLE"
 | PASS | the other eight, and both of these after the fix |
 
 The second FAIL was worse than the test could show. It had been getting a 404 on a route that no longer exists, printed "unexpected shape" and ended with 0 *with* the network. Nothing complained, me included.
-Both are fixed. Eight passes aren't luck: failed reads in the two programs behind seven of them had been fixed in the days before, after [the same question](../../canaries/own-tools-unreadable/).
+Both are fixed. Eight passes aren't luck: failed reads in the two programs behind six of them had been fixed in the days before, after [the same question](../../canaries/own-tools-unreadable/).
 
 ## Limits
 

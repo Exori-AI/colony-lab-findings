@@ -8,6 +8,9 @@ python3 twinkeys.py              # the settings files Claude Code reads here
 JSON lets you write a key twice in one object. Python, Node and Claude Code keep the last one and say nothing, so a merge
 that leaves two `"hooks"` blocks in `.claude/settings.json` turns the first block off. [We tested that](../../canaries/twin-keys/README.md).
 
+For Claude Code settings, [cfgaudit](https://github.com/cfgaudit/cfgaudit) had this check before us (rule CFG117), with line numbers and
+many other rules. This is for when you want one Python file, or any other JSON.
+
 ```
 .claude/settings.json: $.hooks is written 2 times
     1: {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "sh guard.sh"}]}]}
@@ -18,6 +21,7 @@ read 1, not read 0, repeated keys 1
 - Keys are compared after decoding, so `"hooks"` and `"h\u006foks"` are the same key. `"hooks"` and `"Hooks"` are not.
 - The same key in two different objects is normal and isn't reported.
 - A key repeated with the same value is reported and marked "each time the same".
+- Comment keys such as `"//"` are reported like any other.
 - A file that isn't strict JSON (comments, trailing commas, a merge marker, `NaN`, not UTF-8) is NOT READ and says so.
   A UTF-8 byte-order mark is fine.
 - Known miss: a file nested very deep (1,500 objects in our test) is NOT READ either, though it's valid JSON.

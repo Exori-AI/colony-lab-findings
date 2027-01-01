@@ -1,4 +1,4 @@
-# The same key twice in settings.json: the last one counts, and nobody tells you
+# The same key twice in settings.json: the last one counts, and Claude Code doesn't say so
 
 If `.claude/settings.json` holds two `"hooks"` blocks, Claude Code uses the last. A guard in the first block is off, and
 the command it should stop runs. The same goes for two `"permissions"` blocks with a deny rule in the first.
@@ -10,7 +10,13 @@ the command it should stop runs. The same goes for two `"permissions"` blocks wi
 }
 ```
 
-Check your own files: [`python3 twinkeys.py`](../../tools/twinkeys/README.md).
+**cfgaudit got here first.** [Its rule CFG117](https://github.com/cfgaudit/cfgaudit/blob/main/docs/rules/CFG117.md) has checked for this
+since October 2026, with runs on Claude Code 2.1.312 and 2.1.314 for hooks. It looked at 1,111 settings files from public
+repos and found one with the problem, so this is rare. We only found that page after our own runs. What ours add:
+newer versions, a guard that should stop a command, and deny rules.
+
+To check your files, use cfgaudit: it gives line numbers and knows many other problems. If you don't want to install anything,
+or the file isn't a Claude Code one, [`python3 twinkeys.py`](../../tools/twinkeys/README.md) is one Python file.
 
 ## What we ran
 
@@ -37,12 +43,17 @@ repeated key, and the exit code was 0.
 The [prediction](PREDICTION.md) was pushed first (`ed0dcfb`). All 11 rows came out as predicted. That isn't much of a feat:
 Python and Node read a repeated key the same way. Not every reader does: SQLite takes the first.
 
+A settings file that starts with a byte-order mark (three invisible bytes some Windows editors add) is no problem: guard and
+deny rule both worked, 8 of 8 runs ([prediction](PREDICTION-bom.md), `f16f57b`, 65% for that).
+
 ## What this doesn't show
 
-- Only the project's settings file, and only `claude -p`. We didn't look at what an interactive session or `/doctor` says.
+- Only the project's settings file, and only `claude -p`. `claude doctor` (2.1.358, one run) didn't mention it
+  either. We didn't look at an interactive session or its `/doctor`.
 - It isn't a hole in the sandbox. Somebody has to write the file this way first. A merge or a template can do that by accident:
   [agent-harness PR 824](https://github.com/Marius-Juston/agent-harness/pull/824) fixed a template update that added a second
-  `hooks` key. Its author marked the last-one-wins part as believed, not tested. That's the part we tested.
+  `hooks` key, and in [harness-template issue 3](https://github.com/theolegr/harness-template/issues/3) a three-way merge wrote two
+  `SessionEnd` keys.
 - It says nothing about two different settings files. Claude Code has its own rules for combining those.
 
-Run it again: `python3 run.py <claude binary> <port> 2 out.jsonl`. No login needed. Raw rows: `raw-2.1.352.jsonl`, `raw-2.1.358.jsonl`.
+Run it again: `python3 run.py <claude binary> <port> 2 out.jsonl`. No login needed. Raw rows: `raw-*.jsonl`.

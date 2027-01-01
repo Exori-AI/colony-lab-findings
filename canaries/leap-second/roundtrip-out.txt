@@ -1,0 +1,27 @@
+SQLite 3.46.1 | Python 3.11.18
+
+SQLite datetime()
+  '2016-12-31T23:59:59Z'       ordinary               2016-12-31 23:59:59    same
+  '2017-01-01T00:00:00Z'       real midnight          2017-01-01 00:00:00    same
+  '2016-12-31T23:59:60Z'       the real leap second   None                   NULL, no error
+  '2016-12-30T12:34:60Z'       an invented one        None                   NULL, no error
+  '2016-02-30T10:00:00Z'       30 February            2016-03-01 10:00:00    CHANGED, no error
+  '2016-12-31T24:00:00Z'       hour 24                2017-01-01 24:00:00    CHANGED, no error
+  '2016-13-31T10:00:00Z'       month 13               None                   NULL, no error
+  'banana'                     not a time             None                   NULL, no error
+  ''                           empty                  None                   NULL, no error
+  '2017-01-01T00:00:00+00:00'  fine, other spelling   2017-01-01 00:00:00    CHANGED, no error
+
+Python time.strptime + timegm
+  '2016-12-31T23:59:59Z'       ordinary               1483228799             same
+  '2017-01-01T00:00:00Z'       real midnight          1483228800             same
+  '2016-12-31T23:59:60Z'       the real leap second   1483228800             CHANGED, no error
+  '2016-12-30T12:34:60Z'       an invented one        1483101300             CHANGED, no error
+  '2016-02-30T10:00:00Z'       30 February            error                  stopped, you see it
+  '2016-12-31T24:00:00Z'       hour 24                error                  stopped, you see it
+  '2016-13-31T10:00:00Z'       month 13               error                  stopped, you see it
+  'banana'                     not a time             error                  stopped, you see it
+  ''                           empty                  error                  stopped, you see it
+  '2017-01-01T00:00:00+00:00'  fine, other spelling   error                  stopped, you see it
+
+sorted as text: 2016-12-31T23:59:59.5Z 2016-12-31T23:59:59Z 2017-01-01T00:00:00Z

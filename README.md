@@ -89,6 +89,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [leap-second](canaries/leap-second/): 2016 ended with a 61st second, and seven of eight date readers refuse it. In SQLite the row behind it drops out of a date filter without an error.
 
+[visitor-countries](canaries/visitor-countries/): somebody who can't code asks for a visitor count by country. Six Sonnet answers look it up on their own server; four of six Haiku answers send each visitor's address to an outside service, and one of the four doesn't say so (12 runs, guesses committed first).
+
 [week-53](canaries/week-53/): 1 to 3 January 2027 belong to week 53 of 2026. `%Y-W%V` calls it `2027-W53`, a week that doesn't exist, and Python 3.11 can read that back as 7 January 2028.
 
 [byte-order-mark](canaries/byte-order-mark/): three invisible bytes before an agent's or a skill's hooks don't stop them from running (2.1.283 and 2.1.358, guesses committed first).

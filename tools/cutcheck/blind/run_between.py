@@ -8,6 +8,8 @@ TOOL = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE),
 for c in cases_between.CASES:
     if c['name'] == 'no_id_replaced_same_number':      # until 2026-12-29 the README said cutwatch can only compare the number here, now it says this
         c.update(has=['notes.jsonl: 20 rows then, 20 now; 8 of the old ones gone or changed (no id to go by, first: row 13, row 14, row 15)'], hasnt=[])
+    if c['name'] == 'all_rows_kept_rest_changed':       # until 2027-01-01 the README said that with ids this is about rows only, so the writer expected silence
+        c.update(has=['proteins.csv: 30 rows have fewer words than before (first: P001, 6 then, 2 now)'], hasnt=['rows gone'])
 
 def run(cases):
     right = 0

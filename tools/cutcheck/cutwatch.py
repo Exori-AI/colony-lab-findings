@@ -128,30 +128,47 @@ def row_sums(a, fields):
     """A short hash of each row, of these fields only, so that a new column doesn't count"""
     return [hashlib.sha256(json.dumps({f: x for f, x in r.items() if f in fields}, sort_keys=True).encode()).hexdigest()[:16] for r in a]
 
+def words_in(r, fields):
+    return sum(len(r.get(f, '').split()) for f in fields)
+
 def rows_in(p):
-    """-> the number of rows, the id field and the ids, or without an id the fields and a hash of each row. rows is None if it isn't a list of rows."""
+    """-> the number of rows, the fields, the id field with the ids and the number of words in each row, or without an id a hash of each row. rows is None if it isn't a list of rows."""
     try:
         a = cc.load(p)
     except cc.Cannot as e:
-        return {'rows': 0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None, 'key': None, 'ids': None, 'fields': None, 'sums': None}
+        return {'rows': 0 if str(e).endswith(': no rows') or not os.path.getsize(p) else None, 'key': None, 'ids': None, 'fields': None, 'sums': None, 'words': None}
     key = None
     if len(a) <= MAX_IDS:
         many = {f: len({r[f] for r in a}) for f in ids(a, a)}
         key = max(many, key=many.get, default=None)         # some rows may share an id, as in split
         if key and many[key] * 2 < len(a):
             key = None
-    fields = None if key or len(a) > MAX_IDS else sorted({f for r in a for f in r})
-    return {'rows': len(a), 'key': key, 'ids': [r[key] for r in a] if key else None, 'fields': fields, 'sums': fields and row_sums(a, set(fields))}
+    fields = None if len(a) > MAX_IDS else sorted({f for r in a for f in r})
+    return {'rows': len(a), 'key': key, 'ids': [r[key] for r in a] if key else None, 'fields': fields,
+            'sums': row_sums(a, set(fields)) if fields and not key else None, 'words': [words_in(r, fields) for r in a] if key else None}
+
+def shorter(was, rows, have):
+    """-> [(id, words then, words now)] of the rows with fewer words in the fields of then. Only ids that name one row, then and now."""
+    if not was.get('words'):        # an older cutwatch wrote it
+        return []
+    once, now = cc.Counter(was['ids']), {r.get(was['key'], ''): r for r in rows}
+    out = [(x, n, words_in(now[x], was['fields'])) for x, n in zip(was['ids'], was['words']) if once[x] == have[x] == 1]
+    return [(cc.label((x,)), n, m) for x, n, m in out if m < n]
 
 def fewer(was, p, now):
-    """-> (what is gone, in words, [names of the rows]) or None. Rows only: there is nothing left to compare the fields with."""
+    """-> (what is gone, in words, [names of the rows]) or None. Rows, and with an id how many words are in them: there is nothing left to compare the fields with."""
     if now['rows'] is None:
         return f"had {was['rows']} rows, and I can't read it now", []
     if was['ids'] and now['rows']:
-        have = cc.Counter(r.get(was['key'], '') for r in cc.load(p))
+        rows = cc.load(p)
+        have = cc.Counter(r.get(was['key'], '') for r in rows)
         if set(have) != {''}:                   # the field is still there
             lost = [cc.label((x,)) for x in (cc.Counter(was['ids']) - have).elements()]
-            return (f"{len(lost)} of {was['rows']} rows gone (by {was['key']}, first: {', '.join(lost[:3])})", lost) if lost else None
+            says = [f"{len(lost)} of {was['rows']} rows gone (by {was['key']}, first: {', '.join(lost[:3])})"] if lost else []
+            less = shorter(was, rows, have)
+            if less:
+                says.append('{} {} fewer words than before (first: {}, {} then, {} now)'.format(len(less), 'row has' if len(less) == 1 else 'rows have', *less[0]))
+            return ('; '.join(says), lost) if says else None
     says, lost = f"{was['rows']} rows then, {now['rows']} now", []
     if was.get('sums') and now['rows']:
         left = cc.Counter(row_sums(cc.load(p), set(was['fields'])))
@@ -194,11 +211,11 @@ def since_last(session, root, names, before=None):
             now = {'stamp': stamp(p)}
             if now['stamp'][0] > FILE_MB * 1e6:
                 continue
-            if was and 'sums' in was and untouched(now['stamp'], was['stamp']):      # not in it if an older cutwatch wrote it
+            if was and 'words' in was and untouched(now['stamp'], was['stamp']):      # not in it if an older cutwatch wrote it
                 files[name] = was
                 continue
             now['sha'] = digest(p)
-            now.update({k: was[k] for k in ('rows', 'key', 'ids', 'fields', 'sums')} if was and 'sums' in was and was['sha'] == now['sha'] else rows_in(p))
+            now.update({k: was[k] for k in ('rows', 'key', 'ids', 'fields', 'sums', 'words')} if was and 'words' in was and was['sha'] == now['sha'] else rows_in(p))
             files[name] = now
             if was and was['rows'] and now['rows'] is None:     # keep the last version it could read, to compare with later
                 files[name] = {**was, 'stamp': now['stamp'], 'bad': now['sha'], 'at': was.get('at', last['at'])}

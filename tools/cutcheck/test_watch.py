@@ -269,7 +269,7 @@ def between_sessions_unreadable(s):
     open(s.w + '/raw.jsonl', 'a').write('{"id"'); return "raw.jsonl: had 20 rows, and I can't read it now" in s.ev('SessionStart', 's2')
 @case()
 def between_sessions_quiet(s):
-    os.rename(s.w + '/t.csv', s.w + '/u.csv'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'x'} for r in ROWS[::-1]] + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); os.utime(s.w + '/sub/deep.jsonl', (1, 1))
+    os.rename(s.w + '/t.csv', s.w + '/u.csv'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'x y'} for r in ROWS[::-1]] + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); os.utime(s.w + '/sub/deep.jsonl', (1, 1))
     return 'Before' not in s.ev('SessionStart', 's2')
 @case()
 def about_goes_back_between_sessions(s):
@@ -325,6 +325,32 @@ def between_sessions_the_same_row_twice(s):
 def between_sessions_every_row_changed(s):
     table(s.w + '/t.csv', [{**r, 'a': 'x'} for r in PLAIN]); return '20 rows then, 20 now; 20 of the old ones gone or changed (no' in s.ev('SessionStart', 's2')
 @case()
+def between_sessions_fewer_words(s):
+    jl(s.w + '/raw.jsonl', [{**r, 'note': ''} if r['id'] in ('p4', 'p9') else r for r in ROWS]); m = s.ev('SessionStart', 's2')
+    return 'raw.jsonl: 2 rows have fewer words than before (first: p4, 4 then, 2 now), since 2' in m and 'rows gone' not in m and 'Before' not in s.ev('SessionStart', 's3')
+@case()
+def between_sessions_row_gone_and_fewer_words(s):
+    jl(s.w + '/raw.jsonl', [{**ROWS[1], 'note': 'measured'}] + ROWS[2:]); return '1 of 20 rows gone (by id, first: p0); 1 row has fewer words than before (first: p1, 4 then, 3 now), since' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_words_lost_in_a_new_column(s):
+    """a new column doesn't make up for what went"""
+    jl(s.w + '/raw.jsonl', [{'id': r['id'], 'seq': r['seq'], 'why': 'a b c'} for r in ROWS]); return '20 rows have fewer words than before (first: p0, 4 then, 2 now)' in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_fewer_words_shared_id_quiet(s):
+    """which of the two was it? It can't tell, so it says nothing"""
+    p = s.w + '/raw.jsonl'; jl(p, ROWS + ROWS[5:6]); s.ev('Stop'); jl(p, ROWS + [{**ROWS[5], 'note': ''}]); return 'Before' not in s.ev('SessionStart', 's2')
+@case()
+def between_sessions_fewer_words_put_back(s):
+    jl(s.w + '/raw.jsonl', [{**ROWS[0], 'note': ''}] + ROWS[1:]); s.ev('SessionStart', 's2'); a = s.ask('--session', 's2'); jl(s.w + '/raw.jsonl', ROWS); b = s.ask('--session', 's2')
+    return a[0] == 20 and '1 row has fewer words' in a[1] and b[0] == 0
+@case()
+def between_sessions_remembered_by_an_older_one(s):
+    """no word counts in it: quiet about them, and written at the next look"""
+    f, = glob.glob(s.d + '/store/last-*'); x = json.load(open(f))
+    for v in x['files'].values(): del v['words']
+    json.dump(x, open(f, 'w')); s.ev('Stop'); y = json.load(open(f))['files']['raw.jsonl']['words']
+    json.dump(x, open(f, 'w')); jl(s.w + '/raw.jsonl', [{**r, 'note': ''} for r in ROWS]); return y == [4] * 20 and 'Before' not in s.ev('SessionStart', 's2')
+@case()
 def about_names_rows_without_ids(s):
     table(s.w + '/t.csv', PLAIN[:3] + PLAIN[5:]); s.ev('SessionStart', 's2'); a = s.ask('--about', s.w + '/t.csv')[1]
     open(s.w + '/t.csv', 'w').close(); s.ev('SessionStart', 's3'); b = s.ask('--about', s.w + '/t.csv')[1]
@@ -332,7 +358,7 @@ def about_names_rows_without_ids(s):
 @case()
 def remembered_by_an_older_cutwatch(s):
     f = s.d + '/store/' + [n for n in os.listdir(s.d + '/store') if n.startswith('last-')][0]; x = json.load(open(f))
-    for v in x['files'].values(): del v['fields'], v['sums']
+    for v in x['files'].values(): del v['fields'], v['sums'], v['words']
     json.dump(x, open(f, 'w')); table(s.w + '/t.csv', PLAIN[1:]); a = s.ev('SessionStart', 's2'); b = 'sums' in json.load(open(f))['files']['raw.jsonl']
     return 't.csv: 20 rows then, 19 now, since' in a and b
 @case()
@@ -552,9 +578,14 @@ BREAK = [
     ("' or changed' * any(left.values())", "''"),
     ("                left[x] -= 1\n            else:\n                lost.append(f'row {n}')", "                pass\n            else:\n                lost.append(f'row {n}')"),
     ("for f, x in r.items() if f in fields}", "for f, x in r.items()}"),
+    (" if once[x] == have[x] == 1]", " if have[x]]"),
+    (" if m < n]", " if m != n]"),
+    ("words_in(now[x], was['fields'])", "words_in(now[x], now[x])"),
+    ("    if not was.get('words'):        # an older cutwatch wrote it\n        return []\n", "    was = {'words': [9] * 99, **was}\n"),
+    (" if once[x] == have[x] == 1]", "]"),
     (" or [f'row {n + 1}' for n in range(len(was.get('sums') or []))]", ""),
-    ("if was and 'sums' in was and untouched(", "if was and untouched("),
-    ("if was and 'sums' in was and was['sha']", "if was and was['sha']"),
+    ("if was and 'words' in was and untouched(", "if was and untouched("),
+    ("if was and 'words' in was and was['sha']", "if was and was['sha']"),
     ("    if now['rows'] is None:", "    if False:"),
     ("        elif was['rows'] and was['sha'] not in", "        elif was['sha'] not in"),
     (" and was['sha'] not in (x['sha'] for x in files.values()):", ":"),

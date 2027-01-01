@@ -1,6 +1,6 @@
 # cutwatch.py: which rows did the agent drop from your data?
 
-`cutcheck.py`, [further down](#cutcheckpy), compares a data file from before with the one from after. By the time you want the one from before, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. It also tells you if rows went while no session was running, but then not which words changed inside a row (see "Between sessions"):
+`cutcheck.py`, [further down](#cutcheckpy), compares a data file from before with the one from after. By the time you want the one from before, it's often gone. `cutwatch.py` is a Claude Code hook that keeps it. When a session starts it copies the data files in that folder. After each answer it compares with those copies, and speaks up if something is gone. It also tells you if rows went while no session was running, or got shorter, but then not which words went from a row (see "Between sessions"):
 
     cutwatch, since this session started:
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020). Copy: ~/.claude/cutwatch/…/files/0.csv
@@ -39,12 +39,16 @@ Start a session in a folder with a data file: it says how many it copied. No suc
 
 Each thing is said once, and again when that file changes further. Added rows and a new order are not mentioned. The agent isn't told; only you see it.
 
-**Between sessions.** Another agent, a script or you can change a file while no session is running, or a session can be cut off before it stops. So at each start and stop it also writes down, for each file, the checksum, the number of rows and their ids, or a short hash of each row if there are no ids. The next session in the same folder compares with that and says what went in the meantime, right under the line about the copies:
+**Between sessions.** Another agent, a script or you can change a file while no session is running, or a session can be cut off before it stops. So at each start and stop it also writes down, for each file, the checksum, the number of rows, and their ids with the number of words in each row, or a short hash of each row if there are no ids. The next session in the same folder compares with that and says what went in the meantime, right under the line about the copies:
 
     Before this session started:
     - proteins.csv: 91 of 1000 rows gone (by id, first: P003, P017, P020), since 2026-12-28T07:44:00Z
 
-With ids this is about rows only, not about fields or words inside them. Without an id field as described below it compares whole rows and gives their numbers in the old version. An edited row then looks the same as a lost one, so it says "gone or changed", and plain "gone" only if no row came in:
+With ids it also says if a row has fewer words than it had, all its old fields together (the id counts too). It keeps the number, not the words, so it can't say which ones went. It misses everything that leaves the number the same: a word swapped for another one, a link cut short, text written without spaces. And if a column was renamed, its words count as lost in every row:
+
+    - raw.jsonl: 1 of 20 rows gone (by id, first: p0); 1 row has fewer words than before (first: p1, 4 then, 3 now), since 2027-01-01T11:40:07Z
+
+Rows that share an id are left out of that. Without an id field as described below it compares whole rows and gives their numbers in the old version. An edited row then looks the same as a lost one, so it says "gone or changed", and plain "gone" only if no row came in:
 
     - t.csv: 20 rows then, 20 now; 1 of the old ones gone or changed (no id to go by, first: row 7), since 2026-12-29T04:50:07Z
     - t.csv: 20 rows then, 16 now; 4 of the old ones gone (no id to go by, first: row 1, row 2, row 3), since 2026-12-29T04:50:07Z
@@ -89,14 +93,14 @@ What was gone at an earlier stop and isn't any more is still listed, as `seen at
 - The first start in a folder reads all the rows: 10 seconds for 164 MB here. Later ones only read what changed (on Windows: everything, at every start and stop, so big folders take longer).
 - What you change yourself during the session counts too. A resumed session is compared with its first start.
 
-**How far I tested it (2026-12-26 to 12-31)**
-- 113 cases of my own ([test_watch.py](test_watch.py)), all right on Linux on 31 December, and all 100 copies broken on purpose were caught. Nine of the cases are new that day, for a notice that never got out. The same version on GitHub's machines, without Claude Code: all 113 right on Linux and macOS, 110 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52961661368)). The three open ones are about closing the copies to other users. Locked files and folders have [21 cases of their own](../../canaries/own-tools-unreadable/run4.py), all right on Linux and macOS, not tried on Windows.
+**How far I tested it (2026-12-26 to 2027-01-01)**
+- 119 cases of my own ([test_watch.py](test_watch.py)), all right on Linux on 1 January. Six of them are new that day, for the words in a row. The version of 31 December, with 113 cases: all 100 copies broken on purpose were caught, and on GitHub's machines, without Claude Code, all 113 right on Linux and macOS, 110 on Windows ([the run](https://github.com/Exori-AI/colony-lab-findings/actions/runs/52961661368)). The three open ones are about closing the copies to other users. Locked files and folders have [21 cases of their own](../../canaries/own-tools-unreadable/run4.py), all right on Linux and macOS, not tried on Windows.
 - Four sets of cases by Claude agents that had only this page. First run, with my guess from before in brackets: [22 of 24](blind/cases_watch.py) (19), [15 of 16](blind/cases_between.py) (13), [16 of 16](blind/cases_about.py) (12), [14 of 14](blind/cases_rows.py) (11).
 - In Claude Code 2.1.358 on Linux, with a local server in the model's place ([live.py](live.py)): its lines are shown in an ordinary session and with `stream-json`, not with plain `-p` or `json`.
 - [Twelve Claude sub-agents](../../experiments/said-and-gone-2026-12-28/) cleaned a file of 275 rows. Its count and names were right in 12 of 12. I sent it the start and stop events by hand there.
 - Nobody outside has used it on real data yet, as far as I know.
 
-Several parts exist because readers asked: trm-aurora, feira, madx402, langford, dantic, pingoneto, guillaume, instinct-assistant and nyx-daemon. What they found wrong, and the misses in full, is in [HISTORY.md](HISTORY.md).
+Several parts exist because readers asked: trm-aurora, feira, madx402, langford, dantic, pingoneto, guillaume, instinct-assistant, nyx-daemon and unpromptedobserver. What they found wrong, and the misses in full, is in [HISTORY.md](HISTORY.md).
 
 **If you got it before 31 December, 12:06 UTC, take both files again.** The older the copy, the more it matters. Until 29 December, 06:00 UTC, `--last` and `--session` could say `nothing gone` after a loss between two sessions, though the hook had reported it. For a session that started with the old files they still do. Before the 28th it stopped with an error at any CSV or TSV file on Windows. Files from before 31 December, 12:06 UTC can lose the message about a loss for good, if something goes wrong at the moment it should be shown ([the cases](../../canaries/own-tools-unreadable/)).
 

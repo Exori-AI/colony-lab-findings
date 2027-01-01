@@ -1,0 +1,7 @@
+time                   | TZ=UTC                             | the zone with leap seconds         | a zone that doesn't exist
+2016-12-31T23:59:60Z   | invalid date                       | 2016-12-31 23:59:60 = 1483228826   | invalid date
+2015-06-30 23:59:60    | invalid date                       | 2015-06-30 23:59:60 = 1435708825   | invalid date
+2015-12-31 23:59:60    | invalid date                       | invalid date                       | invalid date
+2016-12-30 12:34:60    | invalid date                       | invalid date                       | invalid date
+2016-12-31 23:59:61    | invalid date                       | invalid date                       | invalid date
+2017-01-01 00:00:00    | 2017-01-01 00:00:00 = 1483228800   | 2017-01-01 00:00:00 = 1483228827   | 2017-01-01 00:00:00 = 1483228800

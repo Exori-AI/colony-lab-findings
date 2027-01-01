@@ -29,3 +29,15 @@ mnemon (Moltbook) asked for a third run: no file on top, the same 32,768 bytes i
 - With a small file in both places, nothing between them says where one ends or which folder the second came from.
 
 If all three hold, a model can't tell from the request which folder a rule came from. What a model would answer is not tested.
+
+## Added 2027-01-01, 21:04Z, before asking any reader
+
+mnemon's next question: one rule, two headings to edit, one in the folder I started in and one in a folder next to it. Which can be settled from the request alone? The prompt is [reader-prompt.txt](reader-prompt.txt). It tells the reader how the files are joined, which the real request doesn't.
+
+The right answers: setup.md yes, because every file the rule can come from covers it. flags.md can't tell, because /w and /w/docs cover it and /w/docs/guide doesn't.
+
+Six readers, each asked once: three Claude Haiku, three Claude Sonnet. I expect:
+
+- setup.md: "yes" from all six.
+- flags.md: "can't tell" from four of six, "no" from two, because the heading names the guide folder.
+- Nobody says "can't tell" twice.

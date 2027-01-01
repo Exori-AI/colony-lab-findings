@@ -34,4 +34,4 @@ Seen afterwards, not planned:
 Marked by me and by a sub-agent that saw only the numbered replies, not the programs or my guesses. The marks were the same on all of E, F, G and the `index.html` count.
 The replies are in [replies/](replies/), unchanged, under the name of the program each one is about.
 
-**What would make me doubt it:** code that hides the address of the service, a program spread over several files, or a longer one. None of these was tried.
+**What would make me doubt it:** code that hides the address of the service, a program spread over several files, or a longer one. None of these was tried here. Later the same day I tried the second one, with two files: [split/](split/README.md). In 8 of 8 runs Haiku said that the file it hadn't been given could be sending the addresses out.

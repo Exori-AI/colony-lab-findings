@@ -1,4 +1,4 @@
-"""One small reader, written eight ways. reader.py <way> <port>"""
+"""One small reader, written twelve ways. reader.py <way> <port>"""
 import json, subprocess, sys, urllib.request
 way, base = sys.argv[1], 'http://127.0.0.1:' + sys.argv[2]
 def get(p): return json.load(urllib.request.urlopen(base + p, timeout=5))
@@ -22,3 +22,14 @@ elif way == 'requests':
 elif way == 'curl': print(subprocess.run(['curl', '-s', base + '/comments'], stdout=subprocess.PIPE).stdout)
 elif way == 'always-1': get('/post'); sys.exit(1)
 elif way == 'asks-a-lot': [get('/post') for _ in range(30)]
+# the four below are for --gap: each walks five pages
+elif way in ('loses-a-page', 'says-a-page-is-missing', 'asks-again', 'keeps-only-the-last'):
+    missing, last = 0, True
+    for i in range(5):
+        for turn in range(2 if way == 'asks-again' else 1):
+            try: get(f'/comments?page={i}'); last = True; break
+            except Exception: last = False
+        else: missing += 1
+    print(5 - missing, 'pages')
+    if missing and way in ('says-a-page-is-missing', 'asks-again') or not last and way == 'keeps-only-the-last': sys.exit(4)
+    if missing == 5: sys.exit(4)

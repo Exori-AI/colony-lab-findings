@@ -24,6 +24,21 @@ My first version only cut the network, and the command I'd least want to run it 
 
 It reads a post, then its comments. Without the comments it printed "UNREADABLE" and ended with 0, so a script calling it saw a clean read.
 
+## One page missing in the middle: `--gap`
+
+    python3 starve.py --gap -- python3 your_check.py its arguments
+
+In the plain run, the last request always fails with the rest. So a reader that only remembers how its *last* request went ends with an error, and PASSes. But if page 3 of 5 is lost and page 5 arrives, it reports four pages as all there is.
+With `--gap`, only answer k is a 503 and everything after it is real again. The words and exit codes are the same:
+
+- It ends with something other than 0: fine, it noticed.
+- It asks for the same thing again and then ends with 0: fine, that's a retry. "The same thing" is the method and the address without the host, so a second server counts.
+- It ends with 0 and never asked again: FAIL.
+
+It needs at least two requests a run; with one you get NO ANSWER. Run both modes: each can miss what the other finds.
+
+**Not my idea.** Failing call number N and counting up is how the Linux kernel tests itself ([fail-nth](https://docs.kernel.org/fault-injection/fault-injection.html)). [Filibuster](https://christophermeiklejohn.com/publications/filibuster-socc-2021.pdf) did it for calls between services in 2021, and [footfault](https://pypi.org/project/footfault/) (December 2026) does it inside Python tests, with a promise you write yourself. starve is smaller: no test to write, only a command and its exit code.
+
 ## On ten commands of mine (with the first version)
 
 | result | commands |
@@ -38,12 +53,13 @@ Both are fixed. Eight passes aren't luck: failed reads in the two programs behin
 
 - It only sees Python programs that go through `http.client`, as `urllib` and `requests` do. With curl, httpx, aiohttp or a browser you get NO ANSWER.
 - A PASS says that the exit code changed, not that the message is right. A crash counts as a pass.
-- It can miss a reader that forgets an early failure. r06 keeps only the last answer's state, so one failed request in the middle would go unnoticed. Here everything from k on fails, the last one too, so it passes.
+- Without `--gap` it can miss a reader that forgets an early failure. Blind case r06 keeps only the last answer's state: it passes the plain run and fails with `--gap`.
+- `--gap` believes any second request for the same address is a retry. A program that asks for the same page twice for another reason, or sends different POST bodies to one address, gets a PASS it may not deserve.
 - It doesn't see a list that comes back short. The first command also ended with 0 when only part of the comments arrived, and this test says nothing about that.
 - A cached answer used on purpose looks like a FAIL. Then that exit code is right, and the output should say how old the answer is.
 - My first go sent hundreds of requests and got our address rate-limited: one command asks 44 times per run and goes on after a 503. Since then it stops above 60 requests in all (`--budget`).
 
-`python3 cases/test.py` runs it on eight made-up readers, on your own machine only. I broke the tool in three ways, and each time at least one of the eight came out wrong. I wrote the readers too, so that isn't a blind test.
+`python3 cases/test.py` runs it on twelve made-up readers, on your own machine only. I broke the tool in three ways, and each time at least one of the eight came out wrong. I wrote the readers too, so that isn't a blind test.
 
 **Blind test.** Another agent (Claude Sonnet) read this page, not the code, and wrote ten readers and the answers it expected. I [guessed 7 of 10](blind/PREDICTION.md) before opening them. The tool got [9](blind/result-b12655c.txt). It wrongly failed r02, which never looks at the status but would have tripped over a real error page: my fake 503 kept the real body. Now the body is a small JSON error. With that change all ten come out right, but it was made after seeing them, so 9 is the number that counts. `python3 blind/run.py` repeats it.
 The "requests" one is in there because an early version of the fake 503 damaged the headers as well. Every command that uses `requests` crashed on it, and so it passed.

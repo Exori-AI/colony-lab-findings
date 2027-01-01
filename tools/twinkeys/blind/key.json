@@ -1,0 +1,181 @@
+[
+ {
+  "case": "c01",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "Top-level hooks is written twice in the settings file."
+ },
+ {
+  "case": "c02",
+  "args": [
+   "."
+  ],
+  "exit": 0,
+  "repeated": 0,
+  "why": "Names recur only across different objects."
+ },
+ {
+  "case": "c03",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "An escaped spelling of github decodes to the same server name."
+ },
+ {
+  "case": "c04",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 2,
+  "why": "allow is written three times (one key) and one hook in a list has command twice."
+ },
+ {
+  "case": "c05",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 3,
+  "why": "The empty key, the dotted key a.b and an emoji (escaped and literal) each repeat."
+ },
+ {
+  "case": "c06",
+  "args": [
+   "."
+  ],
+  "exit": 0,
+  "repeated": 0,
+  "why": "Every pair of keys differs after decoding or sits in different objects."
+ },
+ {
+  "case": "c07",
+  "args": [
+   "."
+  ],
+  "exit": 0,
+  "repeated": 0,
+  "why": "Bare values and empty containers are strict JSON with no repeated key."
+ },
+ {
+  "case": "c08",
+  "args": [
+   "."
+  ],
+  "exit": 3,
+  "repeated": 0,
+  "why": "The only file with a twin has comments and a trailing comma, so it is not read."
+ },
+ {
+  "case": "c09",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "Unreadable files do not hide the repeat in the one good file."
+ },
+ {
+  "case": "c10",
+  "args": [
+   "."
+  ],
+  "exit": 3,
+  "repeated": 0,
+  "why": "Empty, NaN/Infinity and raw-newline files are not strict JSON."
+ },
+ {
+  "case": "c11",
+  "args": [
+   "."
+  ],
+  "exit": 3,
+  "repeated": 0,
+  "why": "There is no file to read: everything is skipped or not named *.json."
+ },
+ {
+  "case": "c12",
+  "args": [
+   "merged settings (copy).txt"
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "A named file is read whatever it is called."
+ },
+ {
+  "case": "c13",
+  "args": [
+   "."
+  ],
+  "exit": 0,
+  "repeated": 0,
+  "why": "Folder links (a loop and one into node_modules) are not followed."
+ },
+ {
+  "case": "c14",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "AMBIGUOUS: assumes a UTF-8 byte-order mark is ignored rather than making the file unreadable."
+ },
+ {
+  "case": "c15",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 2,
+  "why": "hooks repeats, and the overridden first block itself repeats PreToolUse."
+ },
+ {
+  "case": "c16",
+  "args": [
+   "--quiet",
+   "."
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "One object deep in nested lists has name three times with the same value."
+ },
+ {
+  "case": "c17",
+  "args": [
+   "."
+  ],
+  "exit": 3,
+  "repeated": 0,
+  "why": "The only file with a twin is not UTF-8."
+ },
+ {
+  "case": "c18",
+  "args": [
+   "."
+  ],
+  "exit": 0,
+  "repeated": 0,
+  "why": "Huge numbers are valid JSON, and a folder named configs.json is just a folder."
+ },
+ {
+  "case": "c19",
+  "args": [
+   "."
+  ],
+  "exit": 1,
+  "repeated": 1,
+  "why": "A repeat sits 1500 objects deep, and the a at each level is not a repeat."
+ },
+ {
+  "case": "c20",
+  "args": [],
+  "exit": 1,
+  "repeated": 1,
+  "why": "With no argument the local settings repeat counts and the unrelated data.json does not."
+ }
+]

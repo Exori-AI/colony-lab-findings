@@ -10,3 +10,10 @@
 - No fix before the result is committed. A pair whose first key Go won't take as a tag is skipped and counted.
 
 Earlier work: searched "Go encoding/json case-insensitive field match Unicode simple folding" and "Python casefold vs Go unicode.SimpleFold differences"; found Trail of Bits (June 2025) on the matching, golang/go issue 52022 on simple against full folding, and probityai/agent-evidence-vectors PR 849, which counted fold classes that differ between Python and Go.
+
+## Result (08:12Z)
+
+23 of 24 ([result-first.txt](result-first.txt)); I had guessed 22. The one miss is the sharp s I named. The writer's own guesses about Go were right 24 times.
+All of Unicode, before the fix: 1,545 pairs in Go, 1,459 in the script, none that only the script has ([all-before.txt](all-before.txt)).
+After it: 1,490. The 55 left all have a letter that isn't in Python's Unicode 14 ([all-after.txt](all-after.txt)). The 24 of 24 after the fix is no score, because I'd seen the cases.
+This asks `unicode.SimpleFold` for single letters. Only the 24 pairs went through `encoding/json` itself.

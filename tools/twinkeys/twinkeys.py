@@ -40,8 +40,8 @@ def twins(v, path="$"):
         for i, x in enumerate(v): yield from twins(x, f"{path}[{i}]")
 
 def fold(k):
-    """Letter by letter, as Go does it: the long s is an s, but a German sharp s isn't two."""
-    return "".join(f if len(f := c.casefold()) == 1 else c for c in k)
+    """Letter by letter, as Go does it: the long s is an s, and a German sharp s is its own capital but never two."""
+    return tuple(c.casefold() for c in k)
 
 def pairs(v, path="$"):
     """Keys of one object that differ only in case, as (path, [(key, value), ...])."""

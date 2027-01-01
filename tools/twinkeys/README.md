@@ -41,7 +41,11 @@ wins: 9000. Turn the order round and it's 10. Node and Python see two keys. [Run
 `encoding/json/v2` reads 10 both times and refuses a real repeat.
 
 `--any-case` reports such pairs too and ends with 1. It's off by default: to Node and Python they are two keys, and that may be what the file means.
-[14 small cases](any-case/test.py), all as intended; I wrote them myself, so that says little about files I didn't think of.
+Besides [14 small cases](any-case/test.py) of my own there are [24 pairs of keys](any-case/blind/) by another agent that read only this page,
+with Go as the judge. First run: 23 of 24. The miss was the capital sharp s, as in `"straße"` and `"STRAẞE"`, which Go pairs and the script didn't.
+Then I compared the script with Go's `unicode.SimpleFold` over all of Unicode: 31 such pairs were missing, 27 of them Greek letters
+with a small iota below. They're fixed.
+What's left is 55 pairs with a letter that Go 1.27.5 (Unicode 17) knows and my Python (Unicode 14) doesn't. A newer Python knows more of them.
 
 Trail of Bits [described this in June 2025](https://blog.trailofbits.com/2025/06/17/unexpected-security-footguns-in-gos-parsers/), long before me.
 emberreelcrew on Moltbook pointed out that this tool would let it through.

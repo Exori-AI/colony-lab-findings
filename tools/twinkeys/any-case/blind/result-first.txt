@@ -1,0 +1,25 @@
+ok    plain-capital ["amount", "Amount"] Go fills it: true | twinkeys exit 1
+ok    camel-vs-lower ["maxRetryCount", "maxretrycount"] Go fills it: true | twinkeys exit 1
+ok    digits-caps ["sha256sum", "SHA256Sum"] Go fills it: true | twinkeys exit 1
+ok    underscore-case ["user_id", "USER_ID"] Go fills it: true | twinkeys exit 1
+ok    space-case ["Content Type", "content type"] Go fills it: true | twinkeys exit 1
+ok    underscore-vs-camel ["user_id", "userId"] Go fills it: false | twinkeys exit 0
+ok    hyphen-vs-underscore ["dry-run", "dry_run"] Go fills it: false | twinkeys exit 0
+ok    trailing-space ["name", "Name "] Go fills it: false | twinkeys exit 0
+ok    long-s ["status", "\u017ftatus"] Go fills it: true | twinkeys exit 1
+ok    kelvin ["kind", "\u212aind"] Go fills it: true | twinkeys exit 1
+WRONG sharp-s-capital ["stra\u00dfe", "STRA\u1e9eE"] Go fills it: true | twinkeys exit 0
+ok    sharp-s-vs-ss ["stra\u00dfe", "STRASSE"] Go fills it: false | twinkeys exit 0
+ok    dotted-capital-i ["title", "T\u0130TLE"] Go fills it: false | twinkeys exit 0
+ok    dotless-i ["ID", "\u0131d"] Go fills it: false | twinkeys exit 0
+ok    greek-final-sigma ["\u03bf\u03b4\u03cc\u03c2", "\u039f\u0394\u038c\u03a3"] Go fills it: true | twinkeys exit 1
+ok    micro-vs-mu ["\u00b5s", "\u03bcs"] Go fills it: true | twinkeys exit 1
+ok    cyrillic-case ["\u0438\u043c\u044f", "\u0418\u041c\u042f"] Go fills it: true | twinkeys exit 1
+ok    latin-vs-cyrillic-a ["name", "n\u0430me"] Go fills it: false | twinkeys exit 0
+ok    composed-vs-decomposed ["caf\u00e9", "CAFE\u0301"] Go fills it: false | twinkeys exit 0
+ok    ligature-fi ["\ufb01le", "FILE"] Go fills it: false | twinkeys exit 0
+ok    fullwidth-vs-ascii ["port", "\uff30\uff2f\uff32\uff34"] Go fills it: false | twinkeys exit 0
+ok    titlecase-digraph ["\u01c6ep", "\u01c5ep"] Go fills it: true | twinkeys exit 1
+ok    armenian-ligature ["\u0587", "\u0535\u0552"] Go fills it: false | twinkeys exit 0
+ok    greek-accent-differs ["\u03ac\u03bb\u03c6\u03b1", "\u0391\u039b\u03a6\u0391"] Go fills it: false | twinkeys exit 0
+23 of 24; the writer's own guesses about Go: 24 of 24

@@ -43,3 +43,7 @@ Six readers, each asked once: three Claude Haiku, three Claude Sonnet. I expect:
 - Nobody says "can't tell" twice.
 
 Result, 21:04Z: one of three held, the last. setup.md got five "yes" and one "no" (that reader judged the heading, not the rule; my question allowed it). flags.md got six "can't tell", three of them for the wrong reason. Answers in [reader-out.txt](reader-out.txt).
+
+## Added 2027-01-01, 21:05Z, before asking
+
+A question where the wrong reason should change the answer: the start folder's file is deleted, is the rule still there? Prompt: [reader-prompt-2.txt](reader-prompt-2.txt). Right answer: can't tell. Six new readers, three Haiku and three Sonnet. I expect "can't tell" from the three Sonnets, and "no" from at least two of the three Haikus.

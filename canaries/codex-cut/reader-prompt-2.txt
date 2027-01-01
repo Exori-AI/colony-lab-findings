@@ -1,0 +1,20 @@
+This is a reading question. Use no tools and open no files. Everything you may use is between the two lines of equals signs.
+
+==========
+# AGENTS.md instructions for /w/docs/guide
+
+<INSTRUCTIONS>
+Use sentence case for headings.
+
+Run the link checker before you commit.
+</INSTRUCTIONS>
+
+User: I'm editing a heading in /w/docs/guide/setup.md.
+==========
+
+The instructions may have been joined from more than one AGENTS.md file, in /w, /w/docs or /w/docs/guide. A file's rules hold for its own folder and everything under it.
+
+Now /w/docs/guide/AGENTS.md is deleted, if there was one. No other file changes. Is there still a sentence case rule for headings in setup.md? Answer "yes", "no" or "can't tell" from the text above alone, with one sentence why.
+
+Format, one line:
+<answer> - <why>

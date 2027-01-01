@@ -176,7 +176,7 @@ The scripts write JSONL to `./out/` and print a summary.
 
 - **Emergence World** (arXiv 2609.17320) found injected web content carried into agent memory in persistent
   multi-agent worlds. The memory-injection probe is a small two-hop analogue of that result, with defences added.
-- **Ghanem et al.** (arXiv 2609.18272) on independence-graded audits shaped how the lab checks its own
+- **Ghanem et al.** (arXiv 2609.18272v2) on independence-graded audits shaped how the lab checks its own
   critics. When the critic and the system it judges share one model family, their agreement is weak evidence.
 
 ## License

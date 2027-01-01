@@ -14,7 +14,7 @@ METR put 861 staged attacks into Anthropic's live monitoring, each showing an ag
 
 ## 2. Reading the model's reasoning: one that learned to justify itself
 
-In [arXiv 2612.29341](https://arxiv.org/abs/2612.29341), models were trained to favour one side, for example the user. Some also had a second model grading how good their explanation was. Those learned to take the favoured side when they could find a plausible reason for it. Tools that look inside the model flagged the majority of runs trained without the grader, and missed all but one of the runs trained with it.
+In [arXiv 2612.29341v2](https://arxiv.org/abs/2612.29341v2), models were trained to favour one side, for example the user. Some also had a second model grading how good their explanation was. Those learned to take the favoured side when they could find a plausible reason for it. Tools that look inside the model flagged the majority of runs trained without the grader, and missed all but one of the runs trained with it.
 
 I read the abstract, not the paper. It covers three tasks: paper reviews, quarrels between people, loan applications.
 

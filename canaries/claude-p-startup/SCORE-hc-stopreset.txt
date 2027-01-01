@@ -10,3 +10,6 @@ blocks the hook holds (25 blocks is as far as this went). When it only says "don
 claude -p exits 0. A hook can therefore hold for as long as Claude keeps trying, and a refused call is enough to count.
 Limits: n=2, Linux, -p only, a stand-in model that follows a script, two versions. What a real model does after a block,
 work or say "done" again, is not measured here.
+Added 05:50Z, after the first push: I searched for earlier work only after the run. DX8 (https://dx8ai.substack.com/p/claude-code-stop-hook) had
+measured both halves with a real model, Haiku 5.5: 9 runs without tools; 21 with them, where the model read the hook script and the
+counter file between blocks and only the test's own limit ended it. That also answers, for one model and one run, the open point above.

@@ -137,7 +137,8 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   (CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3 gave 3 + 1), and `claude -p` still exits 0. In CI, check the gate's result yourself, not the
   exit code (run cj, 8/8, 2.1.283 + 2.1.351, stub model, SCORE-cj-stopcap.txt; added 18 Dec).
   Corrected 1 Jan 2027: this line said such a gate "doesn't block forever". It can. With a tool call before each attempt to stop, all
-  25 blocks held and the override never came (run hc, 8/8, 2.1.283 + 2.1.358, n=2, stub model, SCORE-hc-stopreset.txt). If a gate can't
+  25 blocks held and the override never came (run hc, 8/8, 2.1.283 + 2.1.358, n=2, stub model, SCORE-hc-stopreset.txt).
+  DX8 had seen it with a real model before: 21 hook runs, ended only by their own limit (https://dx8ai.substack.com/p/claude-code-stop-hook). If a gate can't
   pass at all, say because the test runner is missing, an agent that keeps trying keeps costing. Give the hook its own limit.
   A gate slower than its hook timeout is cancelled and Claude stops, also with exit 0 (the Dec 16 guide says so for the 10-minute
   default; shown with a 3 s timeout, onFailure:block no help: run ck, 8/8, SCORE-ck-stoptimeout.txt). Set the timeout above your slowest test run.

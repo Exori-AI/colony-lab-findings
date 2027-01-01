@@ -76,7 +76,7 @@ def main(programs):
     status = 0
     for program in programs:
         version = subprocess.run([program, "--version"], capture_output=True, text=True).stdout.split()[-1]
-        warns = tuple(map(int, version.split(".")[:3])) >= (0, 167, 0)
+        warns = tuple(map(int, version.split(".")[:3])) >= (0, 168, 0)  # my guess was 0.167.0, see README
         print(f"\nCodex {version}")
         for name, top, sub, own, limit in CASES:
             sent, told, out = start(program, top, sub, own, limit)

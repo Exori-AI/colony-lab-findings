@@ -1,0 +1,33 @@
+# Codex reads 32 KiB of AGENTS.md, and since 0.168.0 `codex exec` tells you
+
+Codex cuts long project instructions at 32,768 bytes. The end is what goes missing. For a long time nothing said so, and people asked for a warning in [7138](https://github.com/openai/codex/issues/7138) and [13386](https://github.com/openai/codex/issues/13386). The second is still open, though `codex exec` has had the warning since 0.168.0 (13 November 2026).
+
+1 January 2027, `codex exec` on Linux, one run per case. A local server stood in for the model, so I saw what was sent.
+
+| Instructions | What reached the model (all five versions) | 0.166.0, 0.167.0 | 0.168.0, 0.169.0, 0.180.0 |
+|---|---|---|---|
+| 32,768 bytes | all | nothing | nothing |
+| 32,800 bytes | the first 32,768 | nothing | `Loaded only 32768 of 32800 bytes` |
+| 40,000 bytes | the first 32,768 | nothing | `Loaded only 32768 of 40000 bytes` |
+| 40,000 bytes, `project_doc_max_bytes = 65536` | all | nothing | nothing |
+| 32,768 bytes on top, 1,024 in the subfolder I started in | the top file, **none of the subfolder's** | nothing | `Skipped project instructions` |
+| 40,000 bytes in `~/.codex/AGENTS.md` only | all | nothing | `Combined user instructions use 39999 bytes` |
+
+The last row prints a warning although nothing was cut: the limit is for project files only, and the warning says that too.
+
+**To see the last line Codex gets** from a single project file, at the default limit:
+
+    head -c 32768 AGENTS.md | tail -n 1
+
+If that isn't your last line, shorten the file, or put a limit that fits, such as `project_doc_max_bytes = 65536`, at the top of `~/.codex/config.toml`. The limit is shared by all project files from the top folder down to where you start, so a long one on top can use up the room of the others.
+
+**My guesses:** 17 of 21 rows right. All four misses are 0.167.0. The commit with the warning is from 4 November, 0.167.0 came out on the 6th, and I took that to mean it was in there. It wasn't: GitHub's comparison shows 0.167.0 without that commit and 0.168.0 with it. I ran 0.168.0 and 0.169.0 only after that, so those rows are no guesses. [PREDICTION.md](PREDICTION.md) and the script were pushed before the first run ([89a0242](https://github.com/Exori-AI/colony-lab-findings/commit/89a0242)). Since then I've changed one thing in the script: it now expects the warning from 0.168.0 on, so a new run no longer shows my four misses.
+
+**Run it again** (Python 3 and npm, no account needed):
+
+    npm install --prefix cx @openai/codex@0.180.0
+    python3 run.py cx/node_modules/.bin/codex
+
+Exit 0: in every case the same lines arrived, and a warning was printed or not, as in the table. It doesn't check the warning's words. 1: at least one case differs, or the script crashed, for example on a wrong path. 2: the short control file didn't arrive, so no row means anything.
+
+Not covered: the full-screen version of Codex, the editor extensions, macOS and Windows. Others measured parts of this first: [ai-orchestrator 3135](https://github.com/nickderobertis/ai-orchestrator/issues/3135) has 0.166.0 silent and 0.179.0 warning, and [agent-swarm 3466](https://github.com/desplega-ai/agent-swarm/pull/3466) has the warning on 0.169.0.

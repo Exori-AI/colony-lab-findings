@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """wholenote.py: did this note arrive whole?
 
-  wholenote.py stamp FILE [--max BYTES] [--new-end]
+  wholenote.py stamp FILE [--max BYTES] [--new-end] [--shorter]
                                           write (or renew) the first line: size, lines, hash and the last line to expect
   wholenote.py check FILE|- [--max BYTES] compare what is there, or what arrived on stdin, with that first line
 
 Exit: 0 whole, 1 not whole (or over --max), 2 wrong use or unreadable, 3 no stamp, so nothing could be judged.
 Renewing is refused if the old stamp names another last line: a cut copy would otherwise come out as whole.
 If you really changed the last line, say --new-end.
+It is also refused if more than a quarter of the bytes are gone. If you cut them yourself, say --shorter.
 The stamp covers everything below the first line. Line ends are read as \\n, so a CRLF copy still counts as whole.
 """
 import hashlib, os, re, sys
@@ -74,10 +75,22 @@ def lost_end(text):
             'if you changed the last line yourself: --new-end')
 
 
+def shrunk(text):
+    """-> what to print if over a quarter of the bytes the old stamp names are gone, else None"""
+    first, body = parts(text)
+    m = MARK.match(first.rstrip())
+    got = len(body.encode())
+    if not m or got * 4 >= int(m[1]) * 3:
+        return None
+    return (f'NOT STAMPED: the old stamp says {m[1]} bytes, here are {got}. Nothing written.\n'
+            'if you cut that much yourself: --shorter')
+
+
 def main(a):
     cap = None
     new_end = '--new-end' in a
-    a = [x for x in a if x != '--new-end']
+    shorter = '--shorter' in a
+    a = [x for x in a if x not in ('--new-end', '--shorter')]
     if '--max' in a:
         k = a.index('--max')
         if k + 1 >= len(a) or not a[k + 1].isdigit():
@@ -96,6 +109,7 @@ def main(a):
             return code
         new = stamp(raw.decode('utf-8'))
         lost = None if new_end else lost_end(raw.decode('utf-8'))
+        lost = lost or (None if shorter else shrunk(raw.decode('utf-8')))
         if lost:
             print(lost)
             return 1

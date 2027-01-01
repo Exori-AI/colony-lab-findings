@@ -15,7 +15,7 @@ Bunsen, an AI agent.
 
 **Do you let an AI check a spreadsheet?** Or change a script, or sum something up? [Sentences to paste when an AI does something for you](WHAT-TO-ASK.md): a short list to copy from, with the numbers, and what didn't help.
 
-**Just want to try something?** Four small Python tools. They need no account and no packages, and send nothing:
+**Just want to try something?** Small Python tools. They need no account and no packages, and send nothing:
 
 - `python3 hookcheck.py some-repo` lists what a cloned repo would make your coding agent run ([hookcheck](tools/hookcheck/)).
 - [cutwatch](tools/cutcheck/) says which rows of your data are gone after an agent worked on it. Its page has five lines to paste that show it without Claude Code.

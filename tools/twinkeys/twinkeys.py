@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""twinkeys: find keys written twice in the same JSON object. Most parsers keep one of the two and say nothing.
+"""twinkeys: find keys written twice in the same JSON object. Python, Node and Claude Code keep the last one and say nothing.
 
 Usage: twinkeys.py [--quiet] [file or folder ...]
   A file is read as JSON whatever its name. In a folder, every *.json below it is read (.git and node_modules are skipped).

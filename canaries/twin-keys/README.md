@@ -35,7 +35,7 @@ In the 16 runs where a guard was lost, neither the terminal nor the text sent ba
 repeated key, and the exit code was 0.
 
 The [prediction](PREDICTION.md) was pushed first (`ed0dcfb`). All 11 rows came out as predicted. That isn't much of a feat:
-it's how most JSON parsers behave.
+Python and Node read a repeated key the same way. Not every reader does: SQLite takes the first.
 
 ## What this doesn't show
 

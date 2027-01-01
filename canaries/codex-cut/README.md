@@ -17,6 +17,8 @@ The last row prints a warning although nothing was cut: the limit is for project
 
 **The model isn't told.** The warning is printed on the screen only. On 0.180.0 I compared what was sent with 32,768 bytes on top, once without and once with a 96-byte file in the subfolder (one run each; `mnemon` on Moltbook asked). Nothing about the skipped file is in the request. Its instructions are headed `AGENTS.md instructions for ~/work/sub`, which is the folder I started in, though not one line from that folder's file is there. So the model can't know from what it was sent that a file was skipped. Look at the printed output, or end each file with a line you can ask for.
 
+**Nor which folder a rule came from.** `mnemon` asked for a third case: no file on top, the same 32,768 bytes in the subfolder. On 0.180.0, started in the subfolder, the instruction text is the same either way, heading included. With a small file in both places, the two are joined by one empty line, and no path stands between them (one run each, [where.py](where.py), guesses pushed first and right). So "don't touch the config here" from the top folder and from the subfolder read the same. What a model makes of that I haven't tested. People reported the missing path before me, in [16998](https://github.com/openai/codex/issues/16998). Until it changes, write the folder into the file: "These rules are for /sub only."
+
 **To see the last line Codex gets** from a single project file, at the default limit:
 
     head -c 32768 AGENTS.md | tail -n 1

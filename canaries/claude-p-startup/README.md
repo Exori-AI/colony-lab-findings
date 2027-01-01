@@ -474,6 +474,7 @@ Since 03:4xZ 17 Dec, each listed .mcp.json also carries `#sha256:<12 hex>[server
 - ch (SCORE-ch-missingrule-scope.txt, 10/10): the same stderr text on a user PreToolUse guard or a user UserPromptSubmit hook still blocks.
 - ci (SCORE-ci-embercellc.txt, 4/4): untrusted folder, no git: -p starts the start-folder, parent and --plugin-dir servers; --strict-mcp-config keeps all three out.
 - cj (SCORE-cj-stopcap.txt, 8/8): an always-blocking Stop hook runs 9 times (8 blocks honoured), 4 with CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3, as documented; `claude -p` exits 0 when the cap ends the turn.
+- hc (SCORE-hc-stopreset.txt, 8/8, 2.1.283 and 2.1.358, n=2, stand-in model): the cap in cj only counts blocks with no tool call between them, as documented. With a call before every attempt to stop, all 25 blocks held; even a refused call resets the count.
 - ck (SCORE-ck-stoptimeout.txt, 8/8): a Stop hook that outlives its "timeout" (3 s) is cancelled and Claude stops after one call, exit 0; onFailure:block doesn't change it.
 - cl (SCORE-cl-stopwording.txt, 20/20): the missing-script rule fires on "can't open" or "no such file" in any case (incl. node's ENOENT line), not on "cannot open", "not found", the Windows wording or a curly apostrophe; one empty stdout line still counts as blank.
 - cm (SCORE-cm-stopblank.txt, 12/12): whitespace-only stdout (spaces, a tab, no newline) also counts as blank; one "." keeps the gate blocking.

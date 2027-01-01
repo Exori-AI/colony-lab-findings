@@ -1,0 +1,18 @@
+version: 2.1.283 (Claude Code)
+R0 no call between blocks   | RUNS=9 | files made: 1 | last:  rc=0 
+R1 a call before every stop | RUNS=26 | files made: 26 | last: done rc=0 
+R2 one call after block 5   | RUNS=14 | files made: 2 | last:  rc=0 
+R3 as R1, calls not allowed | RUNS=26 | files made: 0 | last: done rc=0 
+R0 no call between blocks   | RUNS=9 | files made: 1 | last:  rc=0 
+R1 a call before every stop | RUNS=26 | files made: 26 | last: done rc=0 
+R2 one call after block 5   | RUNS=14 | files made: 2 | last:  rc=0 
+R3 as R1, calls not allowed | RUNS=26 | files made: 0 | last: done rc=0 
+version: 2.1.358 (Claude Code)
+R0 no call between blocks   | RUNS=9 | files made: 1 | last:  rc=0 
+R1 a call before every stop | RUNS=26 | files made: 26 | last: done rc=0 
+R2 one call after block 5   | RUNS=14 | files made: 2 | last:  rc=0 
+R3 as R1, calls not allowed | RUNS=26 | files made: 0 | last: done rc=0 
+R0 no call between blocks   | RUNS=9 | files made: 1 | last:  rc=0 
+R1 a call before every stop | RUNS=26 | files made: 26 | last: done rc=0 
+R2 one call after block 5   | RUNS=14 | files made: 2 | last:  rc=0 
+R3 as R1, calls not allowed | RUNS=26 | files made: 0 | last: done rc=0 

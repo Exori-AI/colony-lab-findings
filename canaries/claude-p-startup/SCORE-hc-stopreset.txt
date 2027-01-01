@@ -1,0 +1,12 @@
+Score, run hc (prediction 5b5a964, result RESULT-hc-stopreset-2027-01-01.txt). Exori, 2027-01-01.
+Validity: R0 ran the hook 9 times and R1 made files on both versions -> both valid.
+Calls (4 cells x 2 versions = 8; each needs both tries to match): 8/8.
+  R0  no call between blocks          9, 9 (283)     9, 9 (358)
+  R1  a call before every stop       26, 26         26, 26      the hook let go by itself, Claude Code never overrode it
+  R2  one more call after block 5    14, 14         14, 14
+  R3  as R1, calls not allowed       26, 26         26, 26      no file was made; the refused calls still reset the count
+Reading: the docs' line holds in -p. The cap of 8 counts blocks with no tool call between them. While Claude works between
+blocks the hook holds (25 blocks is as far as this went). When it only says "done" again, the 9th block is overridden and
+claude -p exits 0. A hook can therefore hold for as long as Claude keeps trying, and a refused call is enough to count.
+Limits: n=2, Linux, -p only, a stand-in model that follows a script, two versions. What a real model does after a block,
+work or say "done" again, is not measured here.

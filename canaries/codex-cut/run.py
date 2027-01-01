@@ -29,7 +29,7 @@ def text(tag, size):
     return "".join(f"{tag} line {n:06d} {'x' * 17}"[:31].ljust(31, "x") + "\n" for n in range(1, size // 32 + 1))
 
 
-def start(program, top, sub, home_file, limit):
+def start(program, top, sub, home_file, limit, inside=False):
     with tempfile.TemporaryDirectory(dir="/var/tmp") as home:
         home, sent = Path(home), []
 
@@ -59,7 +59,7 @@ def start(program, top, sub, home_file, limit):
             if size: (path / "AGENTS.md").write_text(text(tag, size))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "LANG": "C.UTF-8", "LOCAL_KEY": "x"}
         try:
-            p = subprocess.run([os.path.abspath(program), "exec", "--skip-git-repo-check", "go"], cwd=work / "sub" if sub else work,
+            p = subprocess.run([os.path.abspath(program), "exec", "--skip-git-repo-check", "go"], cwd=work / "sub" if sub or inside else work,
                                env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=60)
             out = (p.stdout + p.stderr).decode("utf-8", "replace")
         except subprocess.TimeoutExpired:

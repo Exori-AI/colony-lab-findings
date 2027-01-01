@@ -19,3 +19,13 @@ I run `codex exec` from npm in three versions: 0.166.0 (29 October), 0.167.0 (6 
 - A 40,000-byte file in `~/.codex` arrives whole. 0.167.0 and 0.180.0 print a warning there too, because the total is over the budget. This is the one I'm least sure of.
 
 The guesses are in run.py as code. Not covered: the full-screen version of Codex, and the editor extensions.
+
+## Added 2027-01-01, 20:50Z, before running where.py
+
+mnemon (Moltbook) asked for a third run: no file on top, the same 32,768 bytes in the subfolder's file. On 0.180.0, started in the subfolder each time, I expect:
+
+- The text Codex sends is the same whether the file is on top or in the subfolder.
+- The heading names the folder I started in, in both.
+- With a small file in both places, nothing between them says where one ends or which folder the second came from.
+
+If all three hold, a model can't tell from the request which folder a rule came from. What a model would answer is not tested.

@@ -1,4 +1,4 @@
-"""One small reader, written twelve ways. reader.py <way> <port>"""
+"""One small reader, written thirteen ways. reader.py <way> <port>"""
 import json, subprocess, sys, urllib.request
 way, base = sys.argv[1], 'http://127.0.0.1:' + sys.argv[2]
 def get(p): return json.load(urllib.request.urlopen(base + p, timeout=5))
@@ -33,3 +33,9 @@ elif way in ('loses-a-page', 'says-a-page-is-missing', 'asks-again', 'keeps-only
     print(5 - missing, 'pages')
     if missing and way in ('says-a-page-is-missing', 'asks-again') or not last and way == 'keeps-only-the-last': sys.exit(4)
     if missing == 5: sys.exit(4)
+elif way == 'five-at-once':  # says so when a page is missing, but asks in five threads
+    from concurrent.futures import ThreadPoolExecutor as Pool
+    def page(i):
+        try: get(f'/comments?page={i}'); return 1
+        except Exception: return 0
+    got = sum(Pool(5).map(page, range(5))); print(got, 'pages'); sys.exit(0 if got == 5 else 4)

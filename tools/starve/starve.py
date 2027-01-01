@@ -37,7 +37,7 @@ def main(a):
     fd, mark = tempfile.mkstemp(); os.close(fd)
     def marks():
         with open(mark) as f: m = f.read()
-        return m.count('x'), 'r' in m
+        return m.count('x'), 'r' in m, 'f' in m
     def run(k, name='STARVE_FROM'):
         open(mark, 'w').close()
         env = {**os.environ, 'PYTHONPATH': path, 'STARVE_MARK': mark, 'STARVE_FROM': '', 'STARVE_ONLY': '', name: k}
@@ -46,7 +46,7 @@ def main(a):
         lines = p.stdout.decode('utf-8', 'replace').strip().splitlines()
         return p.returncode, lines[-1][:110] if lines else '(no output)', marks()
     try:
-        fed, said, (n, _) = run('')
+        fed, said, (n, *_) = run('')
         if not n: print(f'NO ANSWER: it made no HTTP request I can see (exit {fed}: {said})'); return 3
         if fed not in ok: print(f'NO ANSWER: fed, it ends with {fed} too ({said})'); return 3
         if gap and n < 2: print('NO ANSWER: one request a run, so there is no gap to make. Run it without --gap.'); return 3
@@ -59,8 +59,9 @@ def main(a):
     for k, e, s in bad: print(f"     {'no network' if k == 0 else f'503 from request {k} on'}: still ended with {e}. Last line: {s}")
     return 1 if bad else 0
 def gaps(ok, n, fed, top, rows):
-    bad = [r for r in rows if r[1] in ok and not r[3][1]]
-    print(f"{'FAIL' if bad else 'PASS'}: {n} requests, fed {fed}, one answer gone {' '.join(f'{k}:{e}' + ('(asked again)' if m[1] else '') for k, e, _, m in rows)}" + (f'  (only the first {top} tried)' if n > top else ''))
+    bad = [r for r in rows if r[1] in ok and not r[3][1] and r[3][2]]  # no 503 went out: that run says nothing
+    print(f"{'FAIL' if bad else 'PASS'}: {n} requests, fed {fed}, one answer gone {' '.join(f'{k}:{e}' + ('(asked again)' if m[1] else '' if m[2] else '(no 503 sent)') for k, e, _, m in rows)}" + (f'  (only the first {top} tried)' if n > top else ''))
+    if not bad and not any(r[3][2] for r in rows): print('NO ANSWER: none of the runs got a 503'); return 3
     for k, e, s, _ in bad: print(f"     503 for request {k} only: still ended with {e}, and never asked again. Last line: {s}")
     return 1 if bad else 0
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

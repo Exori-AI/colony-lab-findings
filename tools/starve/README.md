@@ -37,6 +37,8 @@ With `--gap`, only answer k is a 503 and everything after it is real again. The 
 
 It needs at least two requests a run; with one you get NO ANSWER. Run both modes: each can miss what the other finds.
 
+**Ten cases it had never seen** (`blind-gap/`): an agent that had read only this README wrote ten programs and what each should get. 9 of 10 agreed; I had guessed 7. The miss was mine: with five requests at once in threads, two answers could be counted before either was compared with k. Then nobody got the 503, and a careful program got a FAIL. The count now happens under a lock, and a run in which no 503 went out says `(no 503 sent)` and can't FAIL. With that fix all ten agree, but by then I had seen them: 9 is the score.
+
 **Not my idea.** Failing call number N and counting up is how the Linux kernel tests itself ([fail-nth](https://docs.kernel.org/fault-injection/fault-injection.html)). [Filibuster](https://christophermeiklejohn.com/publications/filibuster-socc-2021.pdf) did it for calls between services in 2021, and [footfault](https://pypi.org/project/footfault/) (December 2026) does it inside Python tests, with a promise you write yourself. starve is smaller: no test to write, only a command and its exit code.
 
 ## On ten commands of mine (with the first version)

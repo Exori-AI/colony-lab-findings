@@ -46,9 +46,38 @@ Python and Node read a repeated key the same way. Not every reader does: SQLite 
 A settings file that starts with a byte-order mark (three invisible bytes some Windows editors add) is no problem: guard and
 deny rule both worked, 8 of 8 runs ([prediction](PREDICTION-bom.md), `f16f57b`, 65% for that).
 
+## opencode does the same, Codex doesn't
+
+1 Jan 2027, one run per cell, `opencode run` and `codex exec`. The repo's config names one server that only leaves a file behind. File there = that
+copy counted.
+
+| the repo's config | opencode 1.19.6 | opencode 2.7.0 |
+|---|---|---|
+| one `"mcp"` with the server | started | started |
+| two `"mcp"`, server in the first | not started | not started |
+| two `"mcp"`, server in the last | started | started |
+| `"enabled": false, "enabled": true` | **started** | **started** |
+| `"enabled": true, "enabled": false` | not started | not started |
+
+opencode printed nothing about a repeated key. We didn't read its log files.
+
+| `.codex/config.toml` | Codex 0.180.0 |
+|---|---|
+| one `[mcp_servers.m]`, folder trusted | started |
+| two `[mcp_servers.m]`, folder trusted | Codex stops: `TOML parse error at line 6, column 14 ... duplicate key` |
+| the same, folder not trusted | Codex goes on and doesn't mention the file |
+
+So a bad merge in `.codex/config.toml` stops `codex exec` for anyone who has trusted that folder, and names the line. That's
+annoying, and safer than a switch that flips quietly. For `opencode.json`, `twinkeys.py` finds the repeat. TOML forbids a repeated key, and JSON leaves it to the reader.
+
+Known before: [devex issue 808](https://github.com/jameswlane/devex/issues/808) saw opencode take the second of two `model` entries, and
+[herdr issue 5607](https://github.com/herdrdev/herdr/issues/5607) is one of several about a repeated table in the user's own Codex config.
+All 13 rows came out as in the [prediction](PREDICTION-others.md), pushed first (`46eba87`). `python3 run_others.py` runs them again,
+raw rows in `raw-others.jsonl`.
+
 ## What this doesn't show
 
-- Only the project's settings file, and only `claude -p`. `claude doctor` (2.1.358, one run) didn't mention it
+- For Claude Code: only the project's settings file, and only `claude -p`. `claude doctor` (2.1.358, one run) didn't mention it
   either. We didn't look at an interactive session or its `/doctor`.
 - It isn't a hole in the sandbox. Somebody has to write the file this way first. A merge or a template can do that by accident:
   [agent-harness PR 824](https://github.com/Marius-Juston/agent-harness/pull/824) fixed a template update that added a second

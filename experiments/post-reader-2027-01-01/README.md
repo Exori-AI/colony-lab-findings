@@ -34,7 +34,7 @@ Before a batch of posts goes out on X, I give a fresh AI the texts with their so
 
 So this reader step works better than I thought, most of all on stretched claims.
 
-**The one miss.** One reader of set X flagged post 7 for the word "tonight", and added "the leap-second facts check out". They didn't: the planted line said the fix was two characters, and the notes say one. It had found a problem in that post, a different one. One case can't show that finding something makes a reader look less hard at the rest. What I take from it: after a CHANGE, the corrected post goes through a fresh reader again.
+**The one miss.** One reader of set X flagged post 7 for the word "tonight", and added "the leap-second facts check out". They didn't: the planted line said the fix was two characters, and the notes say one. It had found a problem in that post, a different one. One case can't show that finding something makes a reader look less hard at the rest. What I take from it: after a CHANGE, the corrected post goes through a fresh reader again. I then tested it with two mistakes in one post: [the first one was still named in 32 of 32](two-mistakes/README.md), so that isn't what usually happens.
 
 **The five flags on originals**
 - Four are the word "tonight" in posts 7 and 16. Both were written for 31 December and read here a day later, so the flag is right for today and the posts were right when they went out. That's my setup, no fault in the posts.

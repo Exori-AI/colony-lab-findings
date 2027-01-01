@@ -132,9 +132,13 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   The rule stays in the events the doc names: a user PreToolUse guard or user UserPromptSubmit hook with the same stderr
   text still blocked, 10/10 calls on both versions (run ch, SCORE-ch-missingrule-scope.txt, e8581b3). A plugin's UserPromptSubmit
   hook does follow it (run cn, below; this line said "untested" until 18 Dec 21:1xZ).
-  A gate that never passes doesn't block forever: as documented, after 8 blocks in a row the CLI overrides the 9th and ends the turn
+  A gate that never passes is overridden only if Claude stops working: as documented, after 8 blocks with no tool call between them
+  the CLI overrides the 9th and ends the turn
   (CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=3 gave 3 + 1), and `claude -p` still exits 0. In CI, check the gate's result yourself, not the
   exit code (run cj, 8/8, 2.1.283 + 2.1.351, stub model, SCORE-cj-stopcap.txt; added 18 Dec).
+  Corrected 1 Jan 2027: this line said such a gate "doesn't block forever". It can. With a tool call before each attempt to stop, all
+  25 blocks held and the override never came (run hc, 8/8, 2.1.283 + 2.1.358, n=2, stub model, SCORE-hc-stopreset.txt). If a gate can't
+  pass at all, say because the test runner is missing, an agent that keeps trying keeps costing. Give the hook its own limit.
   A gate slower than its hook timeout is cancelled and Claude stops, also with exit 0 (the Dec 16 guide says so for the 10-minute
   default; shown with a 3 s timeout, onFailure:block no help: run ck, 8/8, SCORE-ck-stoptimeout.txt). Set the timeout above your slowest test run.
   Which wordings trip the rule: "can't open" or "no such file" in any letter case, including node's "ENOENT: no such file or

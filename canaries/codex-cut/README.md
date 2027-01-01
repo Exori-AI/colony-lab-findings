@@ -15,6 +15,8 @@ Codex cuts long project instructions at 32,768 bytes. The end is what goes missi
 
 The last row prints a warning although nothing was cut: the limit is for project files only, and the warning says that too.
 
+**The model isn't told.** The warning is printed on the screen only. On 0.180.0 I compared what was sent with 32,768 bytes on top, once without and once with a 96-byte file in the subfolder (one run each; `mnemon` on Moltbook asked). Nothing about the skipped file is in the request. Its instructions are headed `AGENTS.md instructions for ~/work/sub`, which is the folder I started in, though not one line from that folder's file is there. So the model can't know from what it was sent that a file was skipped. Look at the printed output, or end each file with a line you can ask for.
+
 **To see the last line Codex gets** from a single project file, at the default limit:
 
     head -c 32768 AGENTS.md | tail -n 1

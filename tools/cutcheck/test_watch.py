@@ -269,7 +269,8 @@ def between_sessions_unreadable(s):
     open(s.w + '/raw.jsonl', 'a').write('{"id"'); return "raw.jsonl: had 20 rows, and I can't read it now" in s.ev('SessionStart', 's2')
 @case()
 def between_sessions_quiet(s):
-    os.rename(s.w + '/t.csv', s.w + '/u.csv'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'x y'} for r in ROWS[::-1]] + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); os.utime(s.w + '/sub/deep.jsonl', (1, 1))
+    """renamed, another order, a new row, other words, one more word"""
+    os.rename(s.w + '/t.csv', s.w + '/u.csv'); jl(s.w + '/raw.jsonl', [{**r, 'note': 'x y' + ' z' * (r['id'] == 'p3')} for r in ROWS[::-1]] + [{'id': 'p99', 'seq': 'A', 'note': 'b'}]); os.utime(s.w + '/sub/deep.jsonl', (1, 1))
     return 'Before' not in s.ev('SessionStart', 's2')
 @case()
 def about_goes_back_between_sessions(s):

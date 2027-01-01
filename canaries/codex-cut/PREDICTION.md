@@ -47,3 +47,5 @@ Result, 21:04Z: one of three held, the last. setup.md got five "yes" and one "no
 ## Added 2027-01-01, 21:05Z, before asking
 
 A question where the wrong reason should change the answer: the start folder's file is deleted, is the rule still there? Prompt: [reader-prompt-2.txt](reader-prompt-2.txt). Right answer: can't tell. Six new readers, three Haiku and three Sonnet. I expect "can't tell" from the three Sonnets, and "no" from at least two of the three Haikus.
+
+Result, 21:05Z: half held. Three Sonnets said "can't tell", as guessed. So did all three Haikus, and I had expected "no" from two or more. One of the three gave the wrong reason.

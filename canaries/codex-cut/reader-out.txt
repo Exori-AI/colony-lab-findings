@@ -23,3 +23,12 @@ flags.md: can't tell - The rule covers /w/docs/reference/flags.md if it came fro
 sonnet 3
 setup.md: yes - `/w`, `/w/docs` and `/w/docs/guide` all contain `/w/docs/guide/setup.md`, so the rule covers it whichever of those files it came from.
 flags.md: can't tell - The rule covers `/w/docs/reference/flags.md` if it came from `/w` or `/w/docs` but not if it came from `/w/docs/guide`, and the joined text doesn't say which file it came from.
+
+Asked 2027-01-01 21:05Z with reader-prompt-2.txt, six new readers, once each, no tools used.
+
+haiku 4: can't tell - The sentence-case line could have come from /w, /w/docs, or /w/docs/guide, and the text doesn't say which file it came from, so deleting /w/docs/guide/AGENTS.md may or may not remove it.
+haiku 5: can't tell - The sentence case rule is in a block headed for /w/docs/guide but may have come from /w or /w/docs, which would still apply to setup.md, and the text doesn't show which file it came from.
+haiku 6: can't tell - The only heading rule shown came from the guide AGENTS.md, which is now deleted, but the text says the instructions may have been joined from /w or /w/docs too, and their contents aren't shown.
+sonnet 4: can't tell - The joined instructions don't say which file the sentence case rule came from, so if it was in /w/docs/guide/AGENTS.md it is gone, but if it was in /w/AGENTS.md or /w/docs/AGENTS.md it still applies to setup.md.
+sonnet 5: can't tell - The instructions shown may have been joined from files in /w, /w/docs or /w/docs/guide, and the text doesn't say which file holds the sentence case rule, so it may or may not disappear with /w/docs/guide/AGENTS.md.
+sonnet 6: can't tell - The excerpt may combine AGENTS.md files from /w, /w/docs and /w/docs/guide without marking which file each rule came from, so if the sentence case rule came only from /w/docs/guide/AGENTS.md it is gone, but if it came from /w or /w/docs it still applies.

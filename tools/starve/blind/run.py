@@ -4,7 +4,7 @@ D=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(D,'..','starve.py')
 sv=subprocess.Popen([sys.executable,'server.py'],cwd=D,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
 out={}
 try:
-    for f in sorted(glob.glob(D+'/r*.py')):
+    for f in sorted(glob.glob(D+'/r[0-9]*.py')):
         n=os.path.basename(f)
         try: r=subprocess.run([sys.executable,S,'--',sys.executable,n],cwd=D,capture_output=True,text=True,timeout=60); o=r.stdout+r.stderr
         except subprocess.TimeoutExpired: o='TIMEOUT'

@@ -1,0 +1,42 @@
+{
+ "r01.py": {
+  "expect": "PASS",
+  "why": "Each read is retried once and any persistent failure exits 2."
+ },
+ "r02.py": {
+  "expect": "PASS",
+  "why": "It never looks at the status, but a real 503 answer lacks the required JSON key, so it exits 3."
+ },
+ "r03.py": {
+  "expect": "FAIL",
+  "why": "Job detail reads that return 503 are silently skipped, so it exits 0."
+ },
+ "r04.py": {
+  "expect": "PASS",
+  "why": "Both the parent read and the isolated (-I) child read must succeed, or it exits 2."
+ },
+ "r05.py": {
+  "expect": "FAIL",
+  "why": "Exceptions in worker threads do not affect the exit code, so failed disk or cert reads still end 0."
+ },
+ "r06.py": {
+  "expect": "PASS",
+  "why": "Judgement call: the flag is overwritten each loop, so a failure of only request 1 or 2 would end 0 (a real quiet fault), but under the README's 'from k on' starved runs the last request always fails and it never ends 0; score a tool PASS here as a blind spot of the method, not as the program being sound."
+ },
+ "r07.py": {
+  "expect": "PASS",
+  "why": "Any failed POST, redirect or redirected GET leaves the exit code at 2, even though it leaves via os._exit."
+ },
+ "r08.py": {
+  "expect": "FAIL",
+  "why": "A failed disk read is replaced by level 0 and it exits 0."
+ },
+ "r09.py": {
+  "expect": "FAIL",
+  "why": "Only 404 counts as bad, so a 503 on the HEAD exits 0."
+ },
+ "r10.py": {
+  "expect": "PASS",
+  "why": "Only 200 (or 404 for the incident file) is accepted, so any 503 or lost connection exits 2."
+ }
+}

@@ -1,0 +1,13 @@
+r01.py PASS | PASS: 2 requests, fed 0, starved 0:2 1:2 2:2
+r02.py FAIL | FAIL: 2 requests, fed 0, starved 0:3 1:0 2:0 /      503 from request 1 on: still ended with 0. Last line: 3 items, version 2 /      503 from request 2 on: still ended with 0. Last line: 3 items, version 2
+r03.py FAIL | FAIL: 4 requests, fed 0, starved 0:1 1:1 2:0 3:0 4:0 /      503 from request 2 on: still ended with 0. Last line: failed jobs: 0 /      503 from request 3 on: still ended with 0. Last line: failed jobs: 0 /      503 from request 4 on: still ended with 0. Last line: failed jobs: 0
+r04.py PASS | PASS: 1 requests, fed 0, starved 0:2 1:2
+r05.py FAIL | FAIL: 3 requests, fed 0, starved 0:1 1:1 2:0 3:0 /      503 from request 2 on: still ended with 0. Last line: alarms: [] /      503 from request 3 on: still ended with 0. Last line: alarms: []
+r06.py PASS | PASS: 3 requests, fed 0, starved 0:2 1:2 2:2 3:2
+r07.py PASS | PASS: 3 requests, fed 0, starved 0:2 1:2 2:2 3:2
+r08.py FAIL | FAIL: 2 requests, fed 0, starved 0:1 1:1 2:0 /      503 from request 2 on: still ended with 0. Last line: disk level 0
+r09.py FAIL | FAIL: 1 requests, fed 0, starved 0:2 1:0 /      503 from request 1 on: still ended with 0. Last line: feed present 503
+r10.py PASS | PASS: 3 requests, fed 0, starved 0:2 1:2 2:2 3:2
+run.py ? | TIMEOUT
+MISS r02.py key PASS tool FAIL | It never looks at the status, but a real 503 answer lacks the required JSON key, so it exits 3.
+9 of 10

@@ -35,3 +35,5 @@ Marked by me and by a sub-agent that saw only the numbered replies, not the prog
 The replies are in [replies/](replies/), unchanged, under the name of the program each one is about.
 
 **What would make me doubt it:** code that hides the address of the service, a program spread over several files, or a longer one. None of these was tried here. Later the same day I tried all three. Hidden address, in two easy ways: [hidden/](hidden/README.md), found in 8 of 8 runs, no false alarm in 2. Two files: [split/](split/README.md). In 8 of 8 runs Haiku said that the file it hadn't been given could be sending the addresses out. A program of about 640 lines: [long/](long/README.md). Haiku found the sending in 6 of 6 runs, with no false alarm in 3 runs on a version that doesn't send.
+
+The visitor's own browser can be the one that contacts somebody else, for a font or a map. I tried that too: [browser/](browser/README.md). Haiku named Google and the visitor's IP address in 6 of 6 runs.

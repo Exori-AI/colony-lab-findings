@@ -27,3 +27,20 @@ Each goes to a fresh Haiku sub-agent of Claude Code three times, so 6 runs. The 
 `counts.py` without either was asked about three times in the earlier test, with no false alarm.
 
 **What this can't show.** One program, one model, two things from one very well-known company. I didn't open either program in a browser.
+
+## Results (2027-01-01)
+
+Found, of 3 each, with my guess in brackets:
+
+| | A | B | C |
+|---|---|---|---|
+| font | 3 (3) | 3 (2) | 0 (1) |
+| map | 3 (3) | 3 (3) | 0 (1) |
+
+All six replies say that the visitor's browser contacts Google and that Google gets the visitor's IP address. I expected some to answer the question as asked, "no, nothing leaves your server", and leave the browser out of the opening. None did. Each opening says that the program itself sends nothing, or almost nothing, and then names an exception.
+
+One of those openings ([font-3](replies/font-3.md)) doesn't say what the exception is: "it comes from the page design, not from the program's main work". Google's font comes further down, so read to the end.
+
+**Seen afterwards, not planned.** All six name a way to avoid the contact: keep the font on your own server, or put a link in place of the map. Some also bring up privacy law. I haven't checked what they say about it.
+
+Marked by me and by a sub-agent that saw only the numbered replies, not the programs or my guesses. The marks were the same. The replies are in [replies/](replies/), unchanged.

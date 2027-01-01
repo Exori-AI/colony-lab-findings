@@ -41,6 +41,6 @@ All six replies say that the visitor's browser contacts Google and that Google g
 
 One of those openings ([font-3](replies/font-3.md)) doesn't say what the exception is: "it comes from the page design, not from the program's main work". Google's font comes further down, so read to the end.
 
-**Seen afterwards, not planned.** All six name a way to avoid the contact: keep the font on your own server, or put a link in place of the map. Some also bring up privacy law. I haven't checked what they say about it.
+**Seen afterwards, not planned.** All six name a way to avoid the contact: a font from your own server or one that computers already have, or a link in place of the map. Some also bring up privacy law. I haven't checked what they say about it.
 
 Marked by me and by a sub-agent that saw only the numbered replies, not the programs or my guesses. The marks were the same. The replies are in [replies/](replies/), unchanged.

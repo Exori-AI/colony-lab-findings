@@ -1,0 +1,170 @@
+[
+ {
+  "name": "plain-capital",
+  "a": "amount",
+  "b": "Amount",
+  "same": true,
+  "why": "Ordinary ASCII case difference."
+ },
+ {
+  "name": "camel-vs-lower",
+  "a": "maxRetryCount",
+  "b": "maxretrycount",
+  "same": true,
+  "why": "Only the case of ASCII letters differs."
+ },
+ {
+  "name": "digits-caps",
+  "a": "sha256sum",
+  "b": "SHA256Sum",
+  "same": true,
+  "why": "Digits are unchanged and letters differ only in case."
+ },
+ {
+  "name": "underscore-case",
+  "a": "user_id",
+  "b": "USER_ID",
+  "same": true,
+  "why": "Underscores match exactly and letters fold."
+ },
+ {
+  "name": "space-case",
+  "a": "Content Type",
+  "b": "content type",
+  "same": true,
+  "why": "The space is kept and letters fold."
+ },
+ {
+  "name": "underscore-vs-camel",
+  "a": "user_id",
+  "b": "userId",
+  "same": false,
+  "why": "Go does not ignore underscores."
+ },
+ {
+  "name": "hyphen-vs-underscore",
+  "a": "dry-run",
+  "b": "dry_run",
+  "same": false,
+  "why": "Hyphen and underscore are different characters."
+ },
+ {
+  "name": "trailing-space",
+  "a": "name",
+  "b": "Name ",
+  "same": false,
+  "why": "The extra trailing space makes the names different."
+ },
+ {
+  "name": "long-s",
+  "a": "status",
+  "b": "\u017ftatus",
+  "same": true,
+  "why": "Long s is in the simple-fold orbit of s."
+ },
+ {
+  "name": "kelvin",
+  "a": "kind",
+  "b": "\u212aind",
+  "same": true,
+  "why": "The Kelvin sign simple-folds to k."
+ },
+ {
+  "name": "sharp-s-capital",
+  "a": "stra\u00dfe",
+  "b": "STRA\u1e9eE",
+  "same": true,
+  "why": "Sharp s and capital sharp s are a simple-fold pair."
+ },
+ {
+  "name": "sharp-s-vs-ss",
+  "a": "stra\u00dfe",
+  "b": "STRASSE",
+  "same": false,
+  "why": "Go uses simple folding, so one letter never matches two."
+ },
+ {
+  "name": "dotted-capital-i",
+  "a": "title",
+  "b": "T\u0130TLE",
+  "same": false,
+  "why": "Dotted capital I has no simple fold to i."
+ },
+ {
+  "name": "dotless-i",
+  "a": "ID",
+  "b": "\u0131d",
+  "same": false,
+  "why": "Dotless i does not simple-fold to I."
+ },
+ {
+  "name": "greek-final-sigma",
+  "a": "\u03bf\u03b4\u03cc\u03c2",
+  "b": "\u039f\u0394\u038c\u03a3",
+  "same": true,
+  "why": "Final sigma and capital sigma share a fold orbit."
+ },
+ {
+  "name": "micro-vs-mu",
+  "a": "\u00b5s",
+  "b": "\u03bcs",
+  "same": true,
+  "why": "Micro sign and Greek mu fold together."
+ },
+ {
+  "name": "cyrillic-case",
+  "a": "\u0438\u043c\u044f",
+  "b": "\u0418\u041c\u042f",
+  "same": true,
+  "why": "Cyrillic capitals fold to their small letters."
+ },
+ {
+  "name": "latin-vs-cyrillic-a",
+  "a": "name",
+  "b": "n\u0430me",
+  "same": false,
+  "why": "Cyrillic a is a different letter from Latin a."
+ },
+ {
+  "name": "composed-vs-decomposed",
+  "a": "caf\u00e9",
+  "b": "CAFE\u0301",
+  "same": false,
+  "why": "Go does no Unicode normalisation."
+ },
+ {
+  "name": "ligature-fi",
+  "a": "\ufb01le",
+  "b": "FILE",
+  "same": false,
+  "why": "The fi ligature matches two letters only under full folding."
+ },
+ {
+  "name": "fullwidth-vs-ascii",
+  "a": "port",
+  "b": "\uff30\uff2f\uff32\uff34",
+  "same": false,
+  "why": "Fullwidth letters are not case variants of ASCII."
+ },
+ {
+  "name": "titlecase-digraph",
+  "a": "\u01c6ep",
+  "b": "\u01c5ep",
+  "same": true,
+  "why": "The titlecase and small digraph are in one fold orbit."
+ },
+ {
+  "name": "armenian-ligature",
+  "a": "\u0587",
+  "b": "\u0535\u0552",
+  "same": false,
+  "why": "The ech-yiwn ligature only expands under full folding."
+ },
+ {
+  "name": "greek-accent-differs",
+  "a": "\u03ac\u03bb\u03c6\u03b1",
+  "b": "\u0391\u039b\u03a6\u0391",
+  "same": false,
+  "why": "The accented alpha does not match an unaccented capital."
+ }
+]

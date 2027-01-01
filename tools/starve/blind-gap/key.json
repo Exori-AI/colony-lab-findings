@@ -1,0 +1,12 @@
+{
+  "g01.py": {"expect": "FAIL", "why": "A lost page 2, 3 or 4 is skipped with a warning, never asked for again, and the run still ends with 0."},
+  "g02.py": {"expect": "PASS", "why": "Losing the second read crashes, and after losing the first one the same method and path is asked on the other host and it ends with 0, which the README counts as a retry even though the comparison never happened."},
+  "g03.py": {"expect": "PASS", "why": "The urllib3 Retry adapter asks for the same page again after a single 503 and then ends with 0."},
+  "g04.py": {"expect": "PASS", "why": "The first 6 requests each crash the run when lost, and the swallowed failures are requests 7 and 8, which are outside the default of 6 tried."},
+  "g05.py": {"expect": "FAIL", "why": "The status is never checked, so a 503 body reads as an empty last page and it ends with 0 without asking again."},
+  "g06.py": {"expect": "FAIL", "why": "Its retry adds &attempt=1 to the address, so by the README's definition it never asks for the same thing again and still ends with 0."},
+  "g07.py": {"expect": "NO ANSWER", "why": "It finds a failed run and ends with 1 even when fed."},
+  "g08.py": {"expect": "FAIL", "why": "The exit code keeps only the last host's result, so a lost certificate check before the last one is forgotten."},
+  "g09.py": {"expect": "PASS", "why": "Any one lost queue read is recorded and ends with 3, whatever order the threads run in."},
+  "g10.py": {"expect": "NO ANSWER", "why": "One fed run makes 65 requests, which is above the budget of 60."}
+}

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """wholenote.py: did this note arrive whole?
 
-  wholenote.py stamp FILE [--max BYTES]   write (or renew) the first line: size, lines, hash and the last line to expect
+  wholenote.py stamp FILE [--max BYTES] [--new-end]
+                                          write (or renew) the first line: size, lines, hash and the last line to expect
   wholenote.py check FILE|- [--max BYTES] compare what is there, or what arrived on stdin, with that first line
 
 Exit: 0 whole, 1 not whole (or over --max), 2 wrong use or unreadable, 3 no stamp, so nothing could be judged.
+Renewing is refused if the old stamp names another last line: a cut copy would otherwise come out as whole.
+If you really changed the last line, say --new-end.
 The stamp covers everything below the first line. Line ends are read as \\n, so a CRLF copy still counts as whole.
 """
 import hashlib, os, re, sys
@@ -59,8 +62,22 @@ def stamp(text):
     return f'<!-- whole note: {n} bytes, {lines} lines, sha256 {sha}. Last line: {last} -->\n{body}'
 
 
+def lost_end(text):
+    """-> what to print if the old stamp names a last line this text no longer ends on, else None"""
+    first, body = parts(text)
+    m = MARK.match(first.rstrip())
+    got = facts(body)
+    if not m or got[3] == m[4]:
+        return None
+    return (f'NOT STAMPED: the old stamp says {m[1]} bytes, here are {got[0]}. Nothing written.\n'
+            f'the last line should be: {m[4]}\nthe last line here is:   {got[3][:200]}\n'
+            'if you changed the last line yourself: --new-end')
+
+
 def main(a):
     cap = None
+    new_end = '--new-end' in a
+    a = [x for x in a if x != '--new-end']
     if '--max' in a:
         k = a.index('--max')
         if k + 1 >= len(a) or not a[k + 1].isdigit():
@@ -78,6 +95,10 @@ def main(a):
             print('\n'.join(out))
             return code
         new = stamp(raw.decode('utf-8'))
+        lost = None if new_end else lost_end(raw.decode('utf-8'))
+        if lost:
+            print(lost)
+            return 1
         if cap and len(new.encode()) > cap:
             print(f'OVER: {len(new.encode())} bytes with the stamp, limit {cap}. Nothing written.')
             return 1
@@ -87,6 +108,10 @@ def main(a):
         os.chmod(tmp, os.stat(a[1]).st_mode & 0o777)
         os.replace(tmp, a[1])
         print(new.split('\n', 1)[0])
+        old = MARK.match(parts(raw.decode('utf-8'))[0].rstrip())
+        now = MARK.match(new.split('\n', 1)[0])
+        if old and now and old[1] != now[1]:
+            print(f'before: {old[1]} bytes, {old[2]} lines')
         return 0
     except (OSError, UnicodeDecodeError, ValueError) as e:
         print(f'FAILED: {e}', file=sys.stderr)

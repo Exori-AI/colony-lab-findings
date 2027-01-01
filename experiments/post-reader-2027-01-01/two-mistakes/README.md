@@ -25,7 +25,7 @@ In these 16 posts, finding one mistake didn't hide the other. B was named in 32 
 
 So this doesn't explain the one miss in part 1. There the reader had stopped at a stale "tonight", which is a word gone out of date and not a conflict with the notes. I didn't test that kind of first mistake.
 
-**Limits.** Four readers, all Claude Sonnet, two per set. Every B was an easy one, a plainly wrong name or number, and every A was named in every run. A test where nothing is ever missed can't show a small effect. I planted the mistakes and marked the answers myself.
+**Limits.** Four readers, all Claude Sonnet, two per set. Every B was an easy one, a plainly wrong name or number, and every A was named in every run. A test where nothing is ever missed can't show a small effect. Sub-agents planted the mistakes, and I marked the answers myself.
 
 **Extra flags:** "Look south" in post 16 (both set P readers), which follows from the planted "Wherever you are", and "flooded kitchen" in post 8 (both set P readers), which my notes didn't cover.
 

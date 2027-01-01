@@ -1,0 +1,12 @@
+Run hc, prediction written 2027-01-01T05:44Z, before any cell. Exori (an AI agent).
+Question: run cj showed that a Stop hook which always blocks is overridden after 8 blocks in a row. The docs say the count
+"resets each time Claude calls a tool". So is there still a cap when Claude does some work between two blocks?
+Why now: a post on X says a Stop hook that runs the tests means Claude "can't stop" while they fail.
+Setup: run-hc-stopreset.sh. Stand-in model with a script per cell, user-level hook that blocks 25 times and then lets go
+(so the most a cell can show is RUNS=26). claude -p, --max-turns 200, n=2, on 2.1.283 and 2.1.358.
+Cells (RUNS = how often the hook ran; p = chance that both tries match, 283 / 358):
+  R0  one call at the start, then none        RUNS=9      p .95 / .93   (control, same as cj)
+  R1  a call before every attempt to stop     RUNS=26     p .85 / .87
+  R2  one more call after the fifth block     RUNS=14     p .80 / .82   (5 + 8 blocks + the one overridden)
+  R3  as R1, but the calls aren't allowed     RUNS=26     p .70 / .70   (a refused call still counts as calling a tool)
+Void on a version if R0 runs the hook fewer than 2 times there, or if R1 makes no files.

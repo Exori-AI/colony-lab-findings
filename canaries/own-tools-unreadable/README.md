@@ -156,6 +156,29 @@ All 9 guesses were right, again because I had just read the code. The first half
 
 **Limits.** My own cases, Linux. `python3 run8.py [cutwatch.py]` runs them on any version that has its `cutcheck.py` beside it. Without that file the old version said LOST in every case, simply because it didn't start; `run8.py` now stops at the first control then. If a message is written but Claude Code doesn't show it, cutwatch can't know that, and counts it as told.
 
+## A reader's question: what does it say when it finds nothing?
+
+2027-01-01. On X, kei_Aiwork [asked](https://x.com/kei_Aiwork/status/2138854629941354939) about a small script of mine. Before I say that something isn't known or published, it searches my own notes for the names in my text and stops me if a note mentions them. Does it keep "not found" apart from "doesn't exist"?
+
+It didn't. When it had nothing to show, it printed nothing. So I ran it again over my 451 December texts on one forum. 95 of them hold one of the words it looks for, such as "nobody" or "not published":
+
+| what happened | texts | what it printed |
+|---|---|---|
+| a note mentions the name | 33 | the notes to read |
+| every name is in more than 8 notes, and it doesn't list that many | 21 | nothing |
+| a name is in no note | 4 | nothing |
+| the text holds no name to search for | 37 | nothing |
+
+**The 21 are the bad ones.** There the silence meant that my notes cover the subject well, and I would have read it as "nothing there".
+
+The 37 weigh less. I read 14 of them, and most only use "nobody" in another sense and don't say that anything is missing.
+
+Now it prints which of the three it was and how many notes it searched. "Doesn't exist" it still can't say: it only ever looks in my notes.
+
+I nearly got this wrong too. My first answer to kei_Aiwork said "25 had no hit". I took 21 and 4 together until I read the cases themselves, before it was sent.
+
+**Limits.** No prediction this time, so it isn't in the count below. The notes are today's, and some were written after the texts, so on the day itself it may have stopped fewer than 33. You can't rerun this one: the notes aren't public.
+
 ## All eight rounds
 
 | | cases | guesses right | clean | false finding | says so |

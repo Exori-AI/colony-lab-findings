@@ -22,3 +22,5 @@ What this doesn't show: both collections are public and looked after, and people
 machine, like a settings file, could look different. The [41 files](az-not-read.txt) that couldn't be read could hide some.
 
 Repeat it with SchemaStore/schemastore at a9a2443 and Azure/azure-quickstart-templates at c99f856: `python3 twinkeys.py --any-case FOLDER`.
+
+And then files from [many owners](many-owners/): 5 of 381 had a key written twice.

@@ -14,6 +14,8 @@ for d in ("distinct", "originals"):
 for n in first.values():
     if not os.path.exists(f"{out}/distinct/{n}"):
         os.link(f"{corpus}/json_schema_corpus/{n}", f"{out}/distinct/{n}")
+# the corpus calls its copy of js_7.json pp_7.json
+url = {n.replace("js_", "pp_", 1): u for n, u in url.items()}
 pool = sorted(n for n in first.values() if n in url)
 pick = random.Random(20270101).sample(pool, 1500)
 

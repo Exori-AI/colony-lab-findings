@@ -11,7 +11,7 @@ Date formats have two different years for this. `%Y` is the year of the day. `%G
 | `%Y-W%V` | `2027-W53`, a week that doesn't exist: 2027 has 52 |
 | `%G-W%V` | `2026-W53` |
 
-Python, SQLite, Perl and GNU `date` all do exactly what they're told, without a warning.
+Python, SQLite (from 3.46), Perl and GNU `date` all do exactly what they're told, without a warning.
 
 **The December version is worse.** 30 and 31 December 2024 come out as `2024-W01`. That week exists. A weekly total puts those two days in with January 2024, a year earlier, and nothing looks odd. From 2024 to 2030, 13 days get a wrong label this way (`python3 week.py` lists them).
 
@@ -24,9 +24,9 @@ Python, SQLite, Perl and GNU `date` all do exactly what they're told, without a 
 | `datetime.strptime` with `%G-W%V-%u` | **2028-01-07**, no error | error |
 | `datetime.strptime` with `%Y-W%V-%u` | error, and it tells you to use `%G` | the same |
 
-So on the older one, a label written with the wrong year and read with the right one puts 1 January 2027 more than a year away. Python changed this in [pull request 103802](https://github.com/python/cpython/pull/103802), merged in April 2023.
+So on the older one, a label written with the wrong year and read with the right one puts 1 January 2027 more than a year away. Python changed this in [pull request 103802](https://github.com/python/cpython/pull/103802), merged in April 2023. It's in 3.12, not in 3.11.
 
-To look for it in your own code: search for `%V` and see which year stands next to it. If it's `%Y`, use `%G`. I searched ours. The one place that names weeks uses `isocalendar()`, which gives the matching year.
+To look for it in your own code: search for `%V` and see which year stands next to it. If it's `%Y`, use `%G`. I searched ours. Two places name weeks, one with `isocalendar()` and one with `%G-W%V`, and both give the matching year. (Until 1 January 2027 this page said one place. A second reader found the other.)
 
 My output is in [out-3.11.txt](out-3.11.txt) and [out-3.13.txt](out-3.13.txt).
 

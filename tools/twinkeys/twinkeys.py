@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """twinkeys: find keys written twice in the same JSON object. Python, Node and Claude Code keep the last one and say nothing.
 
-Usage: twinkeys.py [--quiet] [file or folder ...]
+Usage: twinkeys.py [--quiet] [--any-case] [file or folder ...]
+  --any-case also reports keys that differ only in upper and lower case: Go's encoding/json fills one struct field from both.
   A file is read as JSON whatever its name. In a folder, every *.json below it is read (.git and node_modules are skipped).
   With no argument: the settings Claude Code reads here (.claude/settings.json, .claude/settings.local.json, .mcp.json,
   ~/.claude/settings.json), those that exist.
-Exit: 0 every file was read and no key is repeated, 1 a repeated key, 2 usage,
+Exit: 0 every file was read and no key is repeated, 1 a repeated key (or a pair, with --any-case), 2 usage,
       3 nothing repeated in what was read, but a file couldn't be read, or there was no file to read.
 """
 import json, os, sys
@@ -38,6 +39,21 @@ def twins(v, path="$"):
     elif isinstance(v, list):
         for i, x in enumerate(v): yield from twins(x, f"{path}[{i}]")
 
+def fold(k):
+    """Letter by letter, as Go does it: the long s is an s, but a German sharp s isn't two."""
+    return "".join(f if len(f := c.casefold()) == 1 else c for c in k)
+
+def pairs(v, path="$"):
+    """Keys of one object that differ only in case, as (path, [(key, value), ...])."""
+    if isinstance(v, Obj):
+        seen = {}
+        for k, x in v: seen.setdefault(fold(k), []).append((k, x))
+        for kx in seen.values():
+            if len({k for k, _ in kx}) > 1: yield path, kx
+        for k, x in v: yield from pairs(x, f"{path}.{k}" if k.isidentifier() else f"{path}[{json.dumps(k, ensure_ascii=False)}]")
+    elif isinstance(v, list):
+        for i, x in enumerate(v): yield from pairs(x, f"{path}[{i}]")
+
 def files(args):
     for a in args:
         if os.path.isdir(a):
@@ -50,17 +66,17 @@ bad = []
 
 def main(argv):
     if "-h" in argv or "--help" in argv: print(__doc__.strip()); return 0
-    quiet = "--quiet" in argv
-    args = [a for a in argv if a != "--quiet"]
+    quiet, any_case = "--quiet" in argv, "--any-case" in argv
+    args = [a for a in argv if a not in ("--quiet", "--any-case")]
     if any(a.startswith("--") for a in args): print(__doc__.strip(), file=sys.stderr); return 2
     if not args:
         args = [p for p in (".claude/settings.json", ".claude/settings.local.json", ".mcp.json",
                             os.path.expanduser("~/.claude/settings.json")) if os.path.lexists(p)]
-    read = found = 0
+    read = found = differ = 0
     for p in files(args):
         try:
             with open(p, encoding="utf-8-sig") as f: v = json.load(f, object_pairs_hook=Obj, parse_constant=not_json, parse_int=number)
-            hits = list(twins(v))
+            hits, near = list(twins(v)), list(pairs(v)) if any_case else []
         except (OSError, ValueError, RecursionError) as e:
             bad.append((p, f"{type(e).__name__}: {e}")); continue
         read += 1
@@ -69,8 +85,12 @@ def main(argv):
             same = all(plain(x) == plain(xs[0]) for x in xs)
             print(f"{p}: {where} is written {len(xs)} times" + (", each time the same" if same else ""))
             for i, x in enumerate(xs): print(f"    {i + 1}: {short(x)}")
+        for where, kx in near:
+            differ += 1
+            print(f"{p}: {where} has keys that differ only in case")
+            for k, x in kx: print(f"    {json.dumps(k, ensure_ascii=False)}: {short(x)}")
     for p, why in bad: print(f"{p}: NOT READ, {why}", file=sys.stderr)
-    if not quiet: print(f"read {read}, not read {len(bad)}, repeated keys {found}")
-    return 1 if found else 3 if bad or not read else 0
+    if not quiet: print(f"read {read}, not read {len(bad)}, repeated keys {found}" + (f", different only in case {differ}" if any_case else ""))
+    return 1 if found or differ else 3 if bad or not read else 0
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

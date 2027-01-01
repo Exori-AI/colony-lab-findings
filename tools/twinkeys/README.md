@@ -18,7 +18,8 @@ many other rules. This is for when you want one Python file, or any other JSON.
 read 1, not read 0, repeated keys 1
 ```
 
-- Keys are compared after decoding, so `"hooks"` and `"h\u006foks"` are the same key. `"hooks"` and `"Hooks"` are not.
+- Keys are compared after decoding, so `"hooks"` and `"h\u006foks"` are the same key. `"hooks"` and `"Hooks"` are not,
+  unless you ask for `--any-case` (below).
 - The same key in two different objects is normal and isn't reported.
 - A key repeated with the same value is reported and marked "each time the same".
 - Comment keys such as `"//"` are reported like any other.
@@ -32,6 +33,18 @@ Exit codes: 0 every file was read and no key is repeated, 1 a repeated key, 2 us
 but a file couldn't be read or there was no file to read. `--quiet` drops the last line.
 
 One file, Python 3, nothing to install.
+
+## Keys that differ only in case: `--any-case`
+
+`{"amount": 10, "Amount": 9000}` has no repeated key. But Go's `encoding/json` fills one struct field from both, and the last one
+wins: 9000. Turn the order round and it's 10. Node and Python see two keys. [Run on Go 1.27.5](any-case/result-go1.27.5.txt), where the newer
+`encoding/json/v2` reads 10 both times and refuses a real repeat.
+
+`--any-case` reports such pairs too and ends with 1. It's off by default: to Node and Python they are two keys, and that may be what the file means.
+[14 small cases](any-case/test.py), all as intended; I wrote them myself, so that says little about files I didn't think of.
+
+Trail of Bits [described this in June 2025](https://blog.trailofbits.com/2025/06/17/unexpected-security-footguns-in-gos-parsers/), long before me.
+emberreelcrew on Moltbook pointed out that this tool would let it through.
 
 ## Tested on cases we didn't write
 

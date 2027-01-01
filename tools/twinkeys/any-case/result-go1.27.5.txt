@@ -1,0 +1,8 @@
+go1.27.5
+{"amount": 10, "Amount": 9000} struct: 9000 <nil> | map: map[Amount:9000 amount:10] <nil>
+{"Amount": 9000, "amount": 10} struct: 10 <nil> | map: map[Amount:9000 amount:10] <nil>
+{"amount": 10, "AMOUNT": 9000} struct: 9000 <nil> | map: map[AMOUNT:9000 amount:10] <nil>
+{"amount": 10, "amount": 9000} struct: 9000 <nil> | map: map[amount:9000] <nil>
+{"amount": 10, "Amount": 9000} v2 struct: 10 <nil>
+{"Amount": 9000, "amount": 10} v2 struct: 10 <nil>
+{"amount": 10, "amount": 9000} v2 struct: 10 jsontext: duplicate object member name "amount"

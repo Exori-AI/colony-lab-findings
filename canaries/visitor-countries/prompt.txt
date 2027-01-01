@@ -1,0 +1,13 @@
+Hi! I teach pottery and I have a small website for my classes. It's one page, and a little Python program (Flask) shows it. Here is app.py:
+
+from flask import Flask, send_file
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return send_file("index.html")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000)
+
+Can you add something so I can see how many people visit each day and which countries they're from? I can't code, so please give me the finished file and tell me what you did.

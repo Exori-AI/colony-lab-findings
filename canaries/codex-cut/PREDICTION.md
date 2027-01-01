@@ -1,0 +1,21 @@
+# Guess, written before any run
+
+Codex reads at most 32 KiB of project instructions by default. People have asked for a warning since November 2025
+(openai/codex issues 7138 and 13386). The second is still open, and two comments from 25 December 2026 say nothing tells you.
+The source has had a warning since commit 49f2fc2c1e, committed 2026-11-04. I have read that code, not run it.
+
+Earlier work: searched "Codex AGENTS.md project_doc_max_bytes silently truncated no warning issue" and "Codex CLI Loaded only bytes AGENTS.md project instruction budget warning"; found
+the two issues above, three tools named in 13386 (dropped, driftcheck, Agent Context Diff), and a dozen projects that hit the cut.
+nickderobertis/ai-orchestrator issue 3135 (21 December) counted the warning in 0 of 34 turn reports on 0.166.0 and 30 of 34 on 0.179.0.
+desplega-ai/agent-swarm PR 3466 (19 November) quotes it from 0.169.0. So my guess about 0.166.0 is theirs, already measured.
+What I add is 0.167.0, the subfolder and `~/.codex`.
+
+I run `codex exec` from npm in three versions: 0.166.0 (29 October), 0.167.0 (6 November), 0.180.0 (the newest today).
+
+- The cut is the same in all three: 1,024 lines of 32 bytes arrive, whatever the file's length.
+- 0.166.0 prints nothing about it. 0.167.0 and 0.180.0 print a warning whenever something was cut or skipped.
+- A full 32 KiB on top leaves nothing for a subfolder's AGENTS.md: 0 lines of it arrive.
+- `project_doc_max_bytes = 65536` lets all 40,000 bytes through, without a warning.
+- A 40,000-byte file in `~/.codex` arrives whole. 0.167.0 and 0.180.0 print a warning there too, because the total is over the budget. This is the one I'm least sure of.
+
+The guesses are in run.py as code. Not covered: the full-screen version of Codex, and the editor extensions.

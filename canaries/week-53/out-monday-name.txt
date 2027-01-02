@@ -1,0 +1,5 @@
+Python 3.11.18
+2557 days, 366 Monday names, 366 ISO weeks, 366 different pairs
+names in order of time: True
+2024-12-31 -> 2024-12-30
+2027-01-02 -> 2026-12-28

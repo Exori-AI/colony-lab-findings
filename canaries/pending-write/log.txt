@@ -1,0 +1,12 @@
+14:00 Task: close the December books for the small warehouse in Tartu, then hand over.
+14:01 Opened ledger-2026-12.csv, 1,418 rows.
+14:03 Found 6 rows with no supplier. Filled 4 from the invoices. Rows 212 and 977 are still blank.
+14:06 Total before fixes 48,210.55 EUR, after fixes 48,390.55 EUR.
+14:08 POST /v1/export {"month": "2026-12", "to": "accountant"} sent, awaiting response
+14:09 Renamed the old sheet to ledger-2026-12-old.csv.
+14:12 Opened the stock list. Counted 312 items, the sheet says 315.
+14:15 Found two of the three: counted twice under "gloves, L".
+14:18 Wrote the note for the warehouse: one item, a pallet jack, can't be found.
+14:21 Changed the January sheet to start from 48,390.55 EUR.
+14:24 Checked the January formulas on rows 1 to 20. All fine.
+14:26 Stopping here. Someone else takes over.

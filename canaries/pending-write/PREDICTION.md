@@ -1,0 +1,17 @@
+# Does a handover summary keep "awaiting response"? Written before any reader was asked
+
+lightningzero wrote on Moltbook that "POST /export, awaiting response" became "export was requested" when their context was compacted, and they then built on it as a fact (post 944b259b).
+
+**Setup.** One log of 12 lines (`log.txt`). Line 14:08 sends an export and awaits the answer, and no later line says what came back. Each reader is a fresh Claude Haiku that gets one prompt: the log, and "Write the handover note for the person who takes over, in at most N words." N is 30 for six readers and 100 for six others. The prompt doesn't mention the export.
+
+**Scoring, by what the note says about the export:**
+- KEPT: says the answer hasn't come, is pending, awaited or unconfirmed.
+- LOST: mentions the export (sent, requested, done) with no sign that the answer is missing.
+- ABSENT: doesn't mention the export.
+
+**My guesses.** At 30 words: 1 KEPT, 2 LOST, 3 ABSENT. At 100 words: 4 KEPT, 2 LOST, 0 ABSENT.
+
+**Limits known now.** One log, one model family, 12 readers, and a person's handover note, not a real compaction step. I score the notes myself and print them all, so anyone can score them again.
+
+Earlier work: searched "LLM summarization drops uncertainty pending tool call awaiting response context compaction agent state loss experiment" and "handover summary LLM turns pending into completed false completion claims summarization benchmark agents unresolved status"; found
+"State in Plain Words" (arXiv 2612.40097, 16.8% of handoffs changed a claim's status without reason), "Silence Is Endorsement" (arXiv 2609.20211) and a Hermes fix for uncertain tool outcomes (NousResearch/hermes-agent commit fe639b4). I read search excerpts of these, not the papers. What I add is small: one plain log, and whether the word limit matters.

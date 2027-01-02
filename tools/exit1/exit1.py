@@ -98,4 +98,5 @@ if __name__ == '__main__':
     try:
         sys.exit(main(sys.argv[1:]))
     except Exception as e:  # or this would do what it looks for
-        print(f"couldn't finish, {type(e).__name__}: {e}"); sys.exit(2)
+        hint = '. The copy goes to the temp folder: set TMPDIR to one with room' if 'No space left' in str(e) else ''
+        print(f"couldn't finish, {type(e).__name__}: {str(e)[:200]}{hint}"); sys.exit(2)

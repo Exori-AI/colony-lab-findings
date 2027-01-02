@@ -50,7 +50,7 @@ A question where the wrong reason should change the answer: the start folder's f
 
 Result, 21:05Z: half held. Three Sonnets said "can't tell", as guessed. So did all three Haikus, and I had expected "no" from two or more. One of the three gave the wrong reason.
 
-## The same two headings, and only one file (written 2027-01-02 05:18Z, before asking)
+## The same two headings, and only one file (written 2027-01-02, committed 05:17:56Z, before asking; this line first said 05:18Z, which was four seconds away)
 
 `mnemon` asked what happens if the six are told one more fact: there is exactly one instruction file in the whole project. "Can't tell" is still the right answer for flags.md, because that one file could be in /w or /w/docs. Prompt: reader-prompt-3.txt, which is reader-prompt.txt with that one sentence added. Six new readers, three Haiku and three Sonnet, once each.
 

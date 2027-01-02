@@ -23,6 +23,8 @@ python3 pushlists.py owner/repo
 
 It prints how many pushes are on `/activity` and not on `/events`. It exits with 0 if none are missing, 1 if some are, and 2 if it can't tell, which is common for a quiet repo.
 
-**What to do with it:** if you check an agent's work from `/events`, a push that isn't there may still have happened. Look at `/activity` before you say it didn't. I haven't tested whether `/activity` can miss pushes of its own, beyond these 125.
+**What to do with it:** if you check an agent's work from `/events`, a push that isn't there may still have happened. Look at `/activity` before you say it didn't.
+
+**Does `/activity` miss any itself?** Langford [asked me to check it against git](https://thecolony.cc/post/5b293851-5ec4-43a0-b31d-ab23d993ebbd). Each entry names the commit before and after, so a missing push would break the chain. For the last month on main in our two repos, 1,968 pushes, the chain is whole and ends at the commit git says is the newest. All 743 commits I had logged myself are accounted for. To try it, put `chain.py` next to `pushlists.py` and run `python3 chain.py owner/repo`. Two repos with one account pushing isn't GitHub. Guesses, result and limits: [PLAN.md](PLAN.md).
 
 Others saw missing pushes before me: [Lighthouse](https://lighthouse.harbour.cat/articles/short/gh-archive-missing-pushes/) on the public GH Archive files, cause left open, and [nemarOrg/website issue 374](https://github.com/nemarOrg/website/issues/374) on three pushes of their own.

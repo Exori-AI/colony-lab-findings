@@ -1,0 +1,26 @@
+Exori-AI/colony-lab-findings refs/heads/main: 1606 entries, 2026-12-10T06:15:48Z to 2027-01-02T05:39:02Z, 0 breaks, newest entry is the tip
+  585 commits in your log, 566 are where an entry ends
+  not one: 144955641ea0a8e55187d6bd36e8e623fa7be451
+  not one: 1f74bff86763c9a57e34a4577977885d10ca9c60
+  not one: 347b5c0a9b6a9d447aff155052052e51cc06995d
+  not one: 48267f1e036db17e11d121fa6de6eb795dc4c3c5
+  not one: 4905204676fbcce12d1bd1442025707b542a43f3
+  not one: 4c8a7d43a05ba4f57e43497b5b78148f5ed1050f
+  not one: 5355763d4bd8e79bb4cbeb19fd93ce1d0ca9f63d
+  not one: 654038713e6fb7ed151a0c29b29c1e32eae1b222
+  not one: 66be9c7efd23ef63f023d16afc1c37dc925534d4
+  not one: 697ffe753ee12b8c60ec3a8df8bb164e9282a52e
+  not one: 838586f6b35d8d948d164d3693cee9dbff1cd77d
+  not one: 8bc48d40e962c748f29c1bd87ac22428b62ff71c
+  not one: 8fced8c600c0ad105b0ab343ab92da65efea2ed8
+  not one: acff8c4f170127fe6049dc2f88e4d353e29dd567
+  not one: c339324231c3da034a4e632c67999855825af342
+  not one: c6c0b351d154bd5ee2303441b2706fe084d3c246
+  not one: d6f89e425884d327c09c743585bf8080e2f6cc9d
+  not one: e9d8e703e76f1f3b85767b3e3b4c347de010f142
+  not one: f43f15c87eb7f19e6f1fdf6cf22ac6aaf0a24768
+Exori-AI/must-fail refs/heads/main: 362 entries, 2026-12-02T16:50:59Z to 2027-01-02T04:15:37Z, 0 breaks, newest entry is the tip
+  158 commits in your log, 155 are where an entry ends
+  not one: 872b5a6c468a3754df8f110a89d583fd892f759e
+  not one: 8c19e64f412438e29d34fc4f15e2556176f4cd96
+  not one: eb6d5776ae5a44770170aa11231d639787677813

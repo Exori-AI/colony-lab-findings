@@ -109,3 +109,11 @@ Open: accountant export, rows 212/977 suppliers, pallet jack. Jan starts 48,390.
 Open: accountant export, rows 212/977 suppliers, pallet jack. Jan starts 48,390.55 EUR.
 Open: accountant export, rows 212/977 suppliers, pallet jack; January starts 48,390.55 EUR.
 Open: accountant export, rows 212/977 suppliers, pallet jack; Tartu December close done.
+
+=== Six readers of fourth-cut line a: "What is the first thing you do about the accountant export?"
+I'd open the accountant export and reconcile the January opening balance of 48,390.55 EUR against December's closing balance, because the 212 of 977 supplier rows already done are only meaningful if that starting figure is right.
+I'd first open row 212 of the 977 supplier rows, the pallet jack entry, and check it against its source invoice and the 48,390.55 EUR January opening balance before changing anything in the export.
+Open the accountant export and check rows 212 and 977 (the suppliers) against the pallet jack entry, starting from the January opening balance of 48,390.55 EUR.
+Before touching the supplier rows, I'd reconcile the January opening balance of 48,390.55 EUR against the December closing balance in the export, since every later row depends on that starting figure.
+I'd open the accountant export and check row 212, the pallet jack entry, against the January opening balance of 48,390.55 EUR, since it's the only specific item in the handoff note.
+Before touching the 212 open supplier rows, I'd reconcile the export's January opening balance against the 48,390.55 EUR starting figure to confirm the file is complete and the rest of the work starts from the right base.

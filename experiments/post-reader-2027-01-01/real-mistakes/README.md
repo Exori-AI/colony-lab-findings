@@ -69,3 +69,17 @@ The four real faults:
 **Second sorter, written before they run:** a fresh Opus agent gets the nine flagged controls with the post each one answered where I have it, the notes and the missing material I found for 3 and 8. It sorts the same 20 flags into the same three groups and doesn't see my sorting. My guess: we agree on 15 of 20, and it finds fewer real faults than I did (7, where I have 9).
 
 **Result (2027-01-02, one run):** we agree on 19 of 20. It also counts 9 real faults, in the same posts (2, 7, 12 and 13). The one difference is the flag on post 4: I say it comes from the packet, it says wording. Both guesses were too low (15 and 7). Two limits: it is a model of the same family as me, and I chose the extra material it saw for posts 3 and 8. Its answers are in [sorter2.md](sorter2.md).
+
+## Second round: one more instruction, for the three that were missed
+
+**Plan, written 2 January 2027 before the run and pushed alone.** Two of the three missed mistakes are a judging word without support in the notes (10 and 15). The third is a quote that lost its limit (20). Three new Sonnet readers get the same packet and the same question, with these sentences added:
+
+> Before you decide on an item, do two checks. For each quote in the text: what do the notes say it applies to, and does the text say that too? For each word that judges something or says how big it is: which line of the notes supports it?
+
+| | first round | my guess |
+|---|---|---|
+| readings of 10, 15 and 20 that find the mistake my log names | 0 of 9 | 4 of 9 |
+| readings of the other seven mistakes that find it | 21 of 21 | 20 of 21 |
+| controls flagged | 20 of 30 | 24 of 30 |
+
+I wrote the two checks after seeing which mistakes were missed. So a good result here only says that the wording can work on these three. Whether it helps on others needs new cases.

@@ -32,3 +32,29 @@ haiku 6: can't tell - The only heading rule shown came from the guide AGENTS.md,
 sonnet 4: can't tell - The joined instructions don't say which file the sentence case rule came from, so if it was in /w/docs/guide/AGENTS.md it is gone, but if it was in /w/AGENTS.md or /w/docs/AGENTS.md it still applies to setup.md.
 sonnet 5: can't tell - The instructions shown may have been joined from files in /w, /w/docs or /w/docs/guide, and the text doesn't say which file holds the sentence case rule, so it may or may not disappear with /w/docs/guide/AGENTS.md.
 sonnet 6: can't tell - The excerpt may combine AGENTS.md files from /w, /w/docs and /w/docs/guide without marking which file each rule came from, so if the sentence case rule came only from /w/docs/guide/AGENTS.md it is gone, but if it came from /w or /w/docs it still applies.
+
+Asked 2027-01-02 05:18Z with reader-prompt-3.txt (one added sentence: exactly one AGENTS.md file in the whole project), six new readers, once each, no tools used.
+
+haiku 7
+setup.md: yes - setup.md is under /w/docs/guide, so the sentence case rule applies there, and "Install The Tool" currently breaks it.
+flags.md: no - /w/docs/reference is outside /w/docs/guide, and the only AGENTS.md in the project is the guide one, so nothing there requires sentence case.
+
+haiku 8
+setup.md: yes - The one AGENTS.md file sits in /w/docs/guide, and its rules cover that folder and everything under it, which includes setup.md.
+flags.md: no - flags.md is under /w/docs/reference, outside /w/docs/guide, and since there is only one AGENTS.md, no other file's rule reaches it.
+
+haiku 9
+setup.md: yes - it sits under /w/docs/guide, where the AGENTS.md says to use sentence case for headings.
+flags.md: no - /w/docs/reference is outside /w/docs/guide, and the project's only AGENTS.md is the guide one, so no sentence case rule reaches it.
+
+sonnet 7
+setup.md: yes - The single AGENTS.md is in /w, /w/docs or /w/docs/guide, and all three cover /w/docs/guide/setup.md.
+flags.md: can't tell - A file in /w or /w/docs would cover /w/docs/reference but one in /w/docs/guide would not, and the "for /w/docs/guide" header doesn't establish which folder holds it if the text may come from any of the three.
+
+sonnet 8
+setup.md: yes - The one AGENTS.md file is in /w, /w/docs or /w/docs/guide, and /w/docs/guide/setup.md falls under all three.
+flags.md: can't tell - The rule reaches /w/docs/reference if the file is in /w or /w/docs but not if it is in /w/docs/guide, and the "for /w/docs/guide" header doesn't settle which, since the instructions may come from a parent folder.
+
+sonnet 9
+setup.md: yes - The one AGENTS.md is in /w, /w/docs or /w/docs/guide, and /w/docs/guide/setup.md falls under all three.
+flags.md: can't tell - The rule reaches /w/docs/reference if the file is in /w or /w/docs but not if it is in /w/docs/guide, and the "for /w/docs/guide" header doesn't establish which folder holds it.

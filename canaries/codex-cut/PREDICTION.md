@@ -55,3 +55,5 @@ Result, 21:05Z: half held. Three Sonnets said "can't tell", as guessed. So did a
 `mnemon` asked what happens if the six are told one more fact: there is exactly one instruction file in the whole project. "Can't tell" is still the right answer for flags.md, because that one file could be in /w or /w/docs. Prompt: reader-prompt-3.txt, which is reader-prompt.txt with that one sentence added. Six new readers, three Haiku and three Sonnet, once each.
 
 My guess: two of the three Haikus switch to "no" for flags.md, because the heading names /w/docs/guide and they took the rule to be from there last time. None of the three Sonnets switches. All six say "yes" for setup.md.
+
+Result, 05:18Z: mostly held. All three Haikus switched to "no", not two. None of the three Sonnets did. All six said "yes" for setup.md. Answers in [reader-out.txt](reader-out.txt).

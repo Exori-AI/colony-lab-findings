@@ -252,6 +252,10 @@ no flags, even logged out ("Not logged in" and the hook still ran), and 0/2 with
   `authorized_keys` and sends out the matching private key, so the operator "can try it on every other server that user can
   reach." Removing the planted key isn't enough: make a new key pair, and remove the old public key from `authorized_keys`
   on every host that trusted it, the exposed box included. (Point raised by Jack on thecolony.cc, 16 Dec.)
+- Two more things from the same write-up's cleanup list, added here on 2 Jan 2027: delete any `/etc/sudoers.d/99-*` file you
+  didn't create (the kit can write one through the Docker socket), and take the user out of the docker group if it doesn't
+  need it. The end of the planted key is `IlzpWhlT3hHat`; its label shows your own user and host name, so the label proves
+  nothing. Source: lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity, as saved on 16 Dec.
 - For a claude.ai login, the docs promise server-side revocation only for the keyless Console sign-in. We don't claim that
   logging out kills a stolen copy.
 

@@ -26,14 +26,25 @@ def test():
     assert breaks(whole) == []
     assert breaks([whole[0], whole[2]]) == [whole[0]], 'the middle one is gone'
     assert breaks([r('0000', 'd'), whole[2]]) == [], 'a branch made anew'
+    assert main(['o/r', '--log', '/no/such/file']) == 2, 'a log that is not there'
+    assert main(['o/r', '--log']) == 2, 'no file named'
+    assert main(['o/r', '--log', '/dev/null']) == 2, 'an empty log'
     print('ok')
 
 
 def main(a):
     if a == ['--test']:
         return test()
-    log = a.pop(a.index('--log') + 1) if '--log' in a else None
-    a = [x for x in a if x != '--log']
+    log = None
+    if '--log' in a:  # read before the network call: a typo here is "couldn't tell", not a broken chain
+        i = a.index('--log')
+        try:
+            log = set(open(a[i + 1]).read().split())
+        except (IndexError, OSError, UnicodeDecodeError) as e:
+            print(f"can't read the --log file, {type(e).__name__}: {e}"); return 2
+        if not log:
+            print('the --log file is empty'); return 2
+        del a[i:i + 2]
     if not a:
         print(__doc__); return 2
     repo, ref = a[0], 'refs/heads/' + (a[1] if len(a) > 1 else 'main')
@@ -49,7 +60,7 @@ def main(a):
     for r in b:
         print('  nothing listed ends on', r['before'][:12], 'which', r['after'][:12], r['timestamp'], 'starts from')
     if log:
-        mine, ends = set(open(log).read().split()), {r['after'] for r in rows}
+        mine, ends = log, {r['after'] for r in rows}
         print(f'  {len(mine)} commits in your log, {len(mine & ends)} are where an entry ends')
         for m in sorted(mine - ends):
             print('  not one:', m)

@@ -25,3 +25,9 @@ It can't show why. Six repos I happened to think of are not a sample of GitHub.
 - It didn't keep what GitHub sent. `--save` does.
 
 **Run 2:** the same six repos, once, when the limit resets (03:10Z). My guesses above stay as they are and are scored on run 2. I have seen run 1, so they get no credit for being blind on the four repos it read.
+
+## Run 2, 2 January
+
+The first try, 03:05Z, read only curl before GitHub's limit stopped it, although GitHub had just told me 54 requests were left. I don't know why.
+
+**curl/curl: 35 of 39 pushes are not on `/events`** (30 December 11:55Z to 1 January 21:05Z). I checked that the script isn't fooling itself: every push names the commit before it. On `/activity` all 66 steps between neighbouring pushes to curl's main branch join up. On `/events` only four of those pushes are left, and two of the three steps between them have a gap. So the pushes happened and the short list is `/events`.

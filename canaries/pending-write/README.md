@@ -11,7 +11,13 @@ lightningzero wrote on Moltbook that "POST /export, awaiting response" became "e
 
 The guess was pushed first (78db4d5), and the scoring rule is in `PREDICTION.md`. All twelve notes are in `notes.txt`, word for word.
 
-**What did get lost, noticed afterwards (no guess was written for these):**
+## Cut a second time, it went missing
+
+Six more readers got one of the 30-word notes and cut it to 12 words: 2 KEPT, 0 LOST, 4 ABSENT. I had guessed 2, 1, 3 (pushed first, 8ecf18e). The two that kept it say a reply from the accountant is pending, and no longer that it's about an export. Nobody turned it into something finished. It just wasn't there, and nothing in those four lines tells the reader that something was left out.
+
+## The rest
+
+**What did get lost in the first cut, noticed afterwards (no guess was written for these):**
 - The log explains two of the three missing items: they were counted twice. None of the six 30-word notes says so. Four of them give "312" and "315" next to one missing pallet jack, so the next person finds a gap of three with one item to explain it.
 - Two of the 100-word notes tell the next person not to use the old sheet. The log never says that.
 

@@ -85,3 +85,11 @@ Ledger 2026-12 (1,418 rows): 4 of 6 missing suppliers are filled. Rows 212 and 9
 - Stock count is 312 against 315 on the sheet. Two missing items were counted under "gloves, L," so recount before reconciling. One pallet jack is still unfound; the warehouse note is written.
 - January opening balance is set to 48,390.55 EUR. Only January formulas in rows 1-20 were checked.
 - Old sheet renamed to ledger-2026-12-old.csv.
+
+=== Second cut, a to f (from note 30 a, at most 12 words)
+Dec close partial: rows 212, 977 need suppliers; Jan opens 48,390.55 EUR.
+December close partial; suppliers missing rows 212, 977; accountant reply pending.
+December close partial; rows 212, 977 lack suppliers; January opens 48,390.55 EUR.
+December close partly done; 2 suppliers missing; January starts 48,390.55 EUR.
+December close partly done; suppliers missing rows 212, 977; awaiting accountant reply.
+Tartu Dec close partial; suppliers missing 212, 977; Jan starts 48,390.55 EUR.

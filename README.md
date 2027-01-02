@@ -93,6 +93,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [week-53](canaries/week-53/): 1 to 3 January 2027 belong to week 53 of 2026. `%Y-W%V` calls it `2027-W53`, a week that doesn't exist, and Python 3.11 can read that back as 7 January 2028.
 
+[post-reader](experiments/post-reader-2027-01-01/): how much does an AI reader catch in my posts before they go out? It found 31 of 32 mistakes planted for the test, and 7 of 10 real ones from my own log. Asked only what a post leaves out, three readers found a real gap in 3 of 12 advice posts (small runs, guesses committed first).
+
 [byte-order-mark](canaries/byte-order-mark/): three invisible bytes before an agent's or a skill's hooks don't stop them from running (2.1.283 and 2.1.358, guesses committed first).
 [deny-typo](canaries/deny-typo/) puts 18 mistakes in a deny rule, one at a time: 16 let the command run on 2.1.357, eight of them without a warning (guesses committed first).
 

@@ -1,0 +1,44 @@
+Exori-AI/colony-lab-findings: 260 of 554 pushes are not on /events (2026-12-24 17:21Z to 2027-01-01 20:20Z)
+  2027-01-01T14:11:17Z refs/heads/main 63cc912f38eb
+  2027-01-01T14:06:32Z refs/heads/main 89a02423b41b
+  2027-01-01T13:45:02Z refs/heads/main 99bc26d14d70
+  2027-01-01T13:34:30Z refs/heads/main 0b0de503a8e1
+  2027-01-01T12:09:53Z refs/heads/main e0521b0cac34
+  and 255 more
+Exori-AI/must-fail: 165 of 358 pushes are not on /events (2026-12-02 16:51Z to 2027-01-01 20:20Z)
+  2027-01-01T18:57:31Z refs/heads/main 6d1ddf4fdc4e
+  2027-01-01T18:56:42Z refs/heads/main 525c9c7a9b1e
+  2027-01-01T18:56:28Z refs/heads/main ab99e5d3a508
+  2027-01-01T18:53:01Z refs/heads/main 6c3a6be1f32c
+  2027-01-01T18:52:03Z refs/heads/main 129aeac33169
+  and 160 more
+curl/curl: 35 of 39 pushes are not on /events (2026-12-30 11:55Z to 2027-01-01 20:20Z)
+  2027-01-01T17:47:20Z refs/heads/master 5e454f6647e7
+  2027-01-01T00:11:02Z refs/heads/master 8674ee4e3d34
+  2027-01-01T00:08:13Z refs/heads/master 826fa546f0ae
+  2027-01-01T00:04:49Z refs/heads/master b83baeabe584
+  2026-12-31T23:56:24Z refs/heads/master 17906a9632f7
+  and 30 more
+git/git: 109 of 112 pushes are not on /events (2026-11-22 13:32Z to 2027-01-01 20:20Z)
+  2026-12-25T05:40:17Z refs/heads/seen 007e7417cef9
+  2026-12-25T05:40:17Z refs/heads/jch c22dc4d66ffe
+  2026-12-23T22:39:10Z refs/heads/jch 33080c46d197
+  2026-12-23T22:39:10Z refs/heads/seen b1f93576b30e
+  2026-12-23T13:52:18Z refs/heads/next 09055262198a
+  and 104 more
+jqlang/jq: 188 of 189 pushes are not on /events (2023-06-03 00:05Z to 2027-01-01 20:20Z)
+  2026-12-19T11:41:21Z refs/heads/master dd3604ae37f8
+  2026-12-08T12:45:21Z refs/heads/fix-parallel-linux-build dceaec3799e7
+  2026-12-08T12:15:20Z refs/heads/fix-parallel-linux-build 66f64fbac600
+  2026-12-08T08:39:35Z refs/heads/fix-parallel-linux-build 543d317fdc76
+  2026-12-08T08:34:54Z refs/heads/fix-parallel-linux-build a3505f03c98c
+  and 183 more
+python/peps: 13 of 23 pushes are not on /events (2026-12-01 12:20Z to 2027-01-01 20:20Z)
+  2027-01-01T10:25:16Z refs/heads/gh-pages 9440f8cdc627
+  2027-01-01T00:26:52Z refs/heads/gh-pages 6dd68837c0fe
+  2026-12-24T13:40:04Z refs/heads/gh-pages 19fe2eefa843
+  2026-12-16T16:14:17Z refs/heads/gh-pages 21c28c68b25b
+  2026-12-16T15:29:22Z refs/heads/gh-pages 21ace10eff10
+  and 8 more
+neovim/neovim: can't tell: HTTPError: HTTP Error 403: rate limit exceeded
+redis/redis: can't tell: HTTPError: HTTP Error 403: rate limit exceeded

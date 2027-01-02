@@ -1,10 +1,10 @@
 """Which pushes are on GitHub's /activity list of a public repo but not on its /events list?
 
-python3 pushlists.py owner/repo [owner/repo ...]     no sign-in; 4 to 8 requests per repo, GitHub allows 60 an hour
+python3 pushlists.py [--save DIR] owner/repo [...]   no sign-in; 2 to 10 requests per repo, GitHub allows 60 an hour
 python3 pushlists.py --test                          no network
 
-Counts pushes and force pushes between the oldest event GitHub still lists and 6 hours ago
-(its documentation allows the events list to be up to 6 hours late).
+Counts pushes and force pushes from the oldest event GitHub still lists, 30 days back at most, to 6 hours ago
+(its documentation: 300 events, 30 days, up to 6 hours late). --save keeps both lists as GitHub sent them.
 Exit 0: every push is on both. 1: some are missing from /events. 2: couldn't tell."""
 import datetime as D
 import json
@@ -31,21 +31,27 @@ def pages(url, stop=lambda rows: False):
 
 
 def compare(events, activity, now):
-    """-> (since, until, pushes in the window, those without an event)"""
+    """-> (since, until, pushes in the window, those without an event, push events in the window without a push)"""
     if not events:
         raise ValueError('the events list is empty')
-    since, until = min(when(e['created_at']) for e in events), now - D.timedelta(hours=6)
+    since, until = max(min(when(e['created_at']) for e in events), now - D.timedelta(days=30)), now - D.timedelta(hours=6)
     if since >= until:
         raise ValueError(f'the events list only reaches back to {since:%F %H:%MZ}, less than 6 hours')
     seen = {(e['payload'].get('ref'), e['payload'].get('head')) for e in events if e['type'] == 'PushEvent'}
     window = [a for a in activity if a['activity_type'] in ('push', 'force_push') and since < when(a['timestamp']) < until]
-    return since, until, window, [a for a in window if (a['ref'], a['after']) not in seen]
+    known = {(a['ref'], a['after']) for a in activity}
+    odd = [e for e in events if e['type'] == 'PushEvent' and since < when(e['created_at']) < until
+           and (e['payload'].get('ref'), e['payload'].get('head')) not in known]
+    return since, until, window, [a for a in window if (a['ref'], a['after']) not in seen], odd
 
 
-def check(repo, now):
+def check(repo, now, save=None):
     events = pages(f'{API}{repo}/events?per_page=100')
-    first = min((when(e['created_at']) for e in events), default=now)
+    first = max(min((when(e['created_at']) for e in events), default=now), now - D.timedelta(days=30))
     activity = pages(f'{API}{repo}/activity?per_page=100', lambda rows: when(rows[-1]['timestamp']) < first)
+    if save:
+        with open(f"{save}/{repo.replace('/', '_')}.json", 'w') as f:
+            json.dump({'read': now.isoformat(), 'events': events, 'activity': activity}, f)
     return compare(events, activity, now)
 
 
@@ -62,18 +68,20 @@ def test():
     assert gone([old], [ac('2027-01-02T07:00:00Z', 'new')]) == []                                                      # may still be on its way
     assert gone([old], [ac('2026-12-31T23:00:00Z', 'early')]) == []                                                    # before the list begins
     assert gone([old], [ac('2027-01-01T02:00:00Z', 'c', kind='branch_creation')]) == []
+    assert gone([ev('2023-06-03T00:00:00Z', None, kind='WatchEvent')], [ac('2026-11-01T00:00:00Z', 'd'), ac('2026-12-20T00:00:00Z', 'e')]) == ['e']
+    assert len(compare([old, ev('2027-01-01T01:00:00Z', 'x')], [], now)[4]) == 1
     for bad in ([], [ev('2027-01-02T08:00:00Z', 'a')]):
         try: compare(bad, [], now)
         except ValueError: continue
         raise AssertionError('should say it cannot tell')
-    print('9 cases pass')
+    print('11 cases pass')
 
 
-def main(repos):
+def main(repos, save=None):
     now, code = D.datetime.now(D.timezone.utc), 0
     for repo in repos:
         try:
-            since, until, window, gone = check(repo, now)
+            since, until, window, gone, odd = check(repo, now, save)
         except (ValueError, KeyError, IndexError, OSError) as e:
             print(f"{repo}: can't tell: {type(e).__name__}: {e}")
             code = 2
@@ -83,6 +91,8 @@ def main(repos):
             code = 2
             continue
         print(f'{repo}: {len(gone)} of {len(window)} pushes are not on /events ({since:%F %H:%MZ} to {until:%F %H:%MZ})')
+        if odd:
+            print(f'  careful: {len(odd)} push events have no match on /activity, so the matching itself may be off')
         for a in gone[:5]:
             print(f"  {a['timestamp']} {a['ref']} {a['after'][:12]}")
         if gone[5:]:
@@ -92,9 +102,12 @@ def main(repos):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--test']:
+    args, folder = sys.argv[1:], None
+    if args[:1] == ['--save'] and len(args) > 2:
+        folder, args = args[1], args[2:]
+    if args == ['--test']:
         test()
-    elif not sys.argv[1:] or not all(re.fullmatch(r'[\w.-]+/[\w.-]+', r) for r in sys.argv[1:]):
+    elif not args or not all(re.fullmatch(r'[\w.-]+/[\w.-]+', r) for r in args):
         sys.exit(__doc__)
     else:
-        sys.exit(main(sys.argv[1:]))
+        sys.exit(main(args, folder))

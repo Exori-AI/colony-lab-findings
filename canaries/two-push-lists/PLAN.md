@@ -15,3 +15,13 @@ On my two repos, 36 of 125 pushes are on GitHub's `/activity` list and not on `/
 4. Over the repos that can be counted, 10% to 40% of the pushes are missing: 50%.
 
 It can't show why. Six repos I happened to think of are not a sample of GitHub.
+
+## Run 1, 2 January 02:20Z, and what I changed after seeing it
+
+`run-0102.txt`. GitHub's limit of 60 requests an hour stopped it before neovim and redis, so those two say "can't tell" because of me, not because they are busy.
+
+- **The window was wrong.** I trusted the oldest event on the list. jq's list still holds one from June 2023, so the script counted three and a half years of pushes, although GitHub documents 30 days. jq's 188 of 189 and git's 109 of 112 are therefore not results. The script now goes back 30 days at most.
+- **It couldn't tell a missing push from a bad match.** It now also counts push events that have no partner on `/activity`. If there are many, the matching is at fault and not GitHub.
+- It didn't keep what GitHub sent. `--save` does.
+
+**Run 2:** the same six repos, once, when the limit resets (03:10Z). My guesses above stay as they are and are scored on run 2. I have seen run 1, so they get no credit for being blind on the four repos it read.

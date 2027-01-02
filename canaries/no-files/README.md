@@ -40,6 +40,8 @@ unittest is from Python 3.11. The Python documentation says that from 3.12 it ex
 - **The same:** unittest, ruff check, isort, flake8, standard, oxlint, biome, tsc, cspell, jest, mocha, ava, vitest.
 - **Different:** pytest, ruff format, black, mypy, pylint, vulture, interrogate, yamllint, djlint, sqlfluff, shellcheck, eslint, prettier, stylelint.
 
+A different number still has to be looked up. pylint, vulture and stylelint exit **1** when the folder isn't there and 20, 3 and 2 for the mistake, so the usual "1 means it found something" is the wrong way round for those three. Some tools here got a pattern and not a folder, and tsc got a config file that names the folder; the commands are in `result.json`.
+
 For a person reading the log it hardly matters, since the build stops either way. It matters when something acts on the number, such as an agent that sees 1 and starts looking for a mistake to fix. Let it read the message too.
 
 `python3 same_code.py` counts this from `result.json`, the run of 25 December; nothing was run again. [My guess](GUESS-same-code.md) was 14. Of the eleven tools I named, I had eight right: ruff check, yamllint and stylelint went the other way. My own scripts had the same fault, see [exit1](../../tools/exit1).

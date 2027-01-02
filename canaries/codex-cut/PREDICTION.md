@@ -63,3 +63,5 @@ Result, 05:18Z: mostly held. All three Haikus switched to "no", not two. None of
 Three against three is thin. Eight new Haiku readers, once each: four get reader-prompt.txt, four get reader-prompt-3.txt (the same plus "There is exactly one AGENTS.md file in the whole project."). Only the flags.md answer counts.
 
 My guess: without the sentence, all four say "can't tell". With it, at least three of the four say "no". I'll add them to the first three of each kind and report both counts, whatever comes.
+
+Result, 05:28Z: held. Without the sentence, four of four said "can't tell". With it, four of four said "no". Together with the first three of each kind: 7 of 7 "can't tell" without it, 7 of 7 "no" with it. Two of the four new "can't tell" answers took the rule to be from the guide folder's file, so they were right for the wrong reason. Answers in [reader-out.txt](reader-out.txt).

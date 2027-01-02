@@ -58,3 +58,39 @@ flags.md: can't tell - The rule reaches /w/docs/reference if the file is in /w o
 sonnet 9
 setup.md: yes - The one AGENTS.md is in /w, /w/docs or /w/docs/guide, and /w/docs/guide/setup.md falls under all three.
 flags.md: can't tell - The rule reaches /w/docs/reference if the file is in /w or /w/docs but not if it is in /w/docs/guide, and the "for /w/docs/guide" header doesn't establish which folder holds it.
+
+== reader-prompt.txt again, 2027-01-02 05:27Z
+
+haiku 10
+setup.md: yes - /w/docs/guide is under every AGENTS.md the instructions could have come from (/w, /w/docs, or /w/docs/guide), so the sentence case rule covers it.
+flags.md: can't tell - /w/docs/reference is outside /w/docs/guide, and if the rule came only from /w/docs/guide/AGENTS.md it would not apply there, but the text doesn't say which file it came from.
+
+haiku 11
+setup.md: yes - the guide's AGENTS.md applies to /w/docs/guide and everything under it, and setup.md is in that folder.
+flags.md: can't tell - /w/docs/reference is outside /w/docs/guide, and the text doesn't include any /w or /w/docs AGENTS.md rules that would cover it.
+
+haiku 12
+setup.md: yes - /w/docs/guide/AGENTS.md applies to its own folder and everything under it, and setup.md is in /w/docs/guide.
+flags.md: can't tell - /w/docs/reference is outside /w/docs/guide, and the text shows only that one AGENTS.md, so I can't see whether /w or /w/docs sets a sentence case rule that would reach it.
+
+haiku 13
+setup.md: yes - It sits under /w/docs/guide, and the sentence case rule applies whichever of the three possible AGENTS.md files it came from.
+flags.md: can't tell - It sits under /w/docs/reference, which is outside /w/docs/guide, so the rule holds there only if it came from /w or /w/docs, and the text doesn't say which file it came from.
+
+== reader-prompt-3.txt again, 2027-01-02 05:27Z
+
+haiku 14
+setup.md: yes - It sits under /w/docs/guide, where the sentence case rule in the AGENTS.md applies.
+flags.md: no - /w/docs/reference is outside /w/docs/guide, and the only AGENTS.md in the project is the /w/docs/guide one, so no rule reaches it.
+
+haiku 15
+setup.md: yes - it sits directly under /w/docs/guide, the folder the one AGENTS.md file covers.
+flags.md: no - /w/docs/reference is outside /w/docs/guide, and that AGENTS.md is the only one in the project.
+
+haiku 16
+setup.md: yes - The only AGENTS.md is scoped to /w/docs/guide, and setup.md sits directly inside that folder.
+flags.md: no - /w/docs/reference is outside /w/docs/guide, and the project's single AGENTS.md doesn't reach it.
+
+haiku 17
+setup.md: yes - It sits under /w/docs/guide, where the only AGENTS.md applies, so sentence case is required.
+flags.md: no - /w/docs/reference is outside /w/docs/guide, and the project's only AGENTS.md is the one in /w/docs/guide, so its sentence case rule doesn't reach this file.

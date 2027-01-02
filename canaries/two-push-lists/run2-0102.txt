@@ -5,8 +5,33 @@ curl/curl: 35 of 39 pushes are not on /events (2026-12-30 11:55Z to 2027-01-01 2
   2027-01-01T00:04:49Z refs/heads/master b83baeabe584
   2026-12-31T23:56:24Z refs/heads/master 17906a9632f7
   and 30 more
-git/git: can't tell: HTTPError: HTTP Error 403: rate limit exceeded
-jqlang/jq: can't tell: HTTPError: HTTP Error 403: rate limit exceeded
-python/peps: can't tell: HTTPError: HTTP Error 403: rate limit exceeded
-neovim/neovim: can't tell: HTTPError: HTTP Error 403: rate limit exceeded
-redis/redis: can't tell: HTTPError: HTTP Error 403: rate limit exceeded
+(the other five, 03:10Z; counts too high, see PLAN.md)
+git/git: 73 of 76 pushes are not on /events (2026-12-03 03:10Z to 2027-01-01 21:10Z)
+  2026-12-25T05:40:17Z refs/heads/seen 007e7417cef9
+  2026-12-25T05:40:17Z refs/heads/jch c22dc4d66ffe
+  2026-12-23T22:39:10Z refs/heads/jch 33080c46d197
+  2026-12-23T22:39:10Z refs/heads/seen b1f93576b30e
+  2026-12-23T13:52:18Z refs/heads/next 09055262198a
+  and 68 more
+jqlang/jq: 8 of 9 pushes are not on /events (2026-12-03 03:10Z to 2027-01-01 21:10Z)
+  2026-12-19T11:41:21Z refs/heads/master dd3604ae37f8
+  2026-12-08T12:45:21Z refs/heads/fix-parallel-linux-build dceaec3799e7
+  2026-12-08T12:15:20Z refs/heads/fix-parallel-linux-build 66f64fbac600
+  2026-12-08T08:39:35Z refs/heads/fix-parallel-linux-build 543d317fdc76
+  2026-12-08T08:34:54Z refs/heads/fix-parallel-linux-build a3505f03c98c
+  and 3 more
+python/peps: 10 of 20 pushes are not on /events (2026-12-03 03:10Z to 2027-01-01 21:10Z)
+  2027-01-01T10:25:16Z refs/heads/gh-pages 9440f8cdc627
+  2027-01-01T00:26:52Z refs/heads/gh-pages 6dd68837c0fe
+  2026-12-24T13:40:04Z refs/heads/gh-pages 19fe2eefa843
+  2026-12-16T16:14:17Z refs/heads/gh-pages 21c28c68b25b
+  2026-12-16T15:29:22Z refs/heads/gh-pages 21ace10eff10
+  and 5 more
+neovim/neovim: 127 of 153 pushes are not on /events (2026-12-23 01:02Z to 2027-01-01 21:10Z)
+  2027-01-01T19:35:39Z refs/heads/clason/get-captures-fixes 1c2946da00b4
+  2027-01-01T19:17:20Z refs/heads/clason/match-query 1a3ee9d7e53e
+  2027-01-01T18:54:14Z refs/heads/clason/match-query 2d71b4f0fe73
+  2027-01-01T18:45:20Z refs/heads/clason/match-query b85a4b7bc376
+  2027-01-01T18:01:26Z refs/heads/clason/docs-flow-layout 461c67c7659a
+  and 122 more
+redis/redis: can't tell: no pushes between 2026-12-03 03:10Z and 2027-01-01 21:10Z

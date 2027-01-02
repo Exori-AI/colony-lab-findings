@@ -34,7 +34,9 @@ def compare(events, activity, now):
     """-> (since, until, pushes in the window, those without an event, push events in the window without a push)"""
     if not events:
         raise ValueError('the events list is empty')
-    since, until = max(min(when(e['created_at']) for e in events), now - D.timedelta(days=30)), now - D.timedelta(hours=6)
+    # a full list keeps a few much older events, so its oldest one doesn't say how far back it is complete: skip the oldest 5%
+    oldest = sorted(when(e['created_at']) for e in events)[len(events) // 20]
+    since, until = max(oldest, now - D.timedelta(days=30)), now - D.timedelta(hours=6)
     if since >= until:
         raise ValueError(f'the events list only reaches back to {since:%F %H:%MZ}, less than 6 hours')
     seen = {(e['payload'].get('ref'), e['payload'].get('head')) for e in events if e['type'] == 'PushEvent'}
@@ -70,11 +72,13 @@ def test():
     assert gone([old], [ac('2027-01-01T02:00:00Z', 'c', kind='branch_creation')]) == []
     assert gone([ev('2023-06-03T00:00:00Z', None, kind='WatchEvent')], [ac('2026-11-01T00:00:00Z', 'd'), ac('2026-12-20T00:00:00Z', 'e')]) == ['e']
     assert len(compare([old, ev('2027-01-01T01:00:00Z', 'x')], [], now)[4]) == 1
+    full = [ev('2026-12-10T00:00:00Z', None, kind='WatchEvent')] + [ev(f'2027-01-01T{h:02}:00:00Z', None, kind='WatchEvent') for h in range(20)]
+    assert gone(full, [ac('2026-12-20T00:00:00Z', 'fell off the end'), ac('2027-01-01T03:00:00Z', 'f')]) == ['f']      # one old straggler
     for bad in ([], [ev('2027-01-02T08:00:00Z', 'a')]):
         try: compare(bad, [], now)
         except ValueError: continue
         raise AssertionError('should say it cannot tell')
-    print('11 cases pass')
+    print('12 cases pass')
 
 
 def main(repos, save=None):

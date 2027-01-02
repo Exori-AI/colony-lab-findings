@@ -26,10 +26,26 @@ It can't show why. Six repos I happened to think of are not a sample of GitHub.
 
 **Run 2:** the same six repos, once, when the limit resets (03:10Z). My guesses above stay as they are and are scored on run 2. I have seen run 1, so they get no credit for being blind on the four repos it read.
 
-## Run 2, 2 January
+## Run 2, 2 January 03:05Z (curl) and 03:10Z (the other five)
 
-The first try, 03:05Z, read only curl before GitHub's limit stopped it, although GitHub had just told me 54 requests were left. I don't know why.
+`run2-0102.txt` is what the script printed, and **its counts are too high**. I had already put curl's "35 of 39" on this page as a result. It isn't one.
 
-**curl/curl: 35 of 39 pushes are not on `/events`** (30 December 11:55Z to 1 January 21:05Z). I checked that the script isn't fooling itself: every push names the commit before it. On `/activity` all 66 steps between neighbouring pushes to curl's main branch join up. On `/events` only four of those pushes are left, and two of the three steps between them have a gap. So the pushes happened and the short list is `/events`.
+- **What was wrong:** the script counted from the oldest event on the list. A full list (300 events) keeps a few much older ones. Neovim's has one each from 23, 28 and 30 December, and 295 from 31 December on. Pushes from the days between had simply dropped off the end, and the script called them missing. jq's event from June 2023 in run 1 was the same thing, and I only fixed it for that one.
+- **Now:** it skips the oldest 5% of the events and counts from there. I chose the 5% after seeing the numbers, so here are other cuts too. `--test` has a case for it.
 
-What the missing ones have in common, in curl's case: nothing I can see yet. 32 of the 36 normal pushes are missing and all 3 force pushes; 28 of 32 on the main branch and all 7 on other branches; some on each of the three days. `/events` did show 300 other things from the same days, such as comments and pull requests, so the list itself was working.
+| Repo | Counted from (to 1 January, 21Z) | Not on `/events` | Cut 2% | Cut 10% | Cut 20% |
+|---|---|---|---|---|---|
+| curl/curl | 31 December 17:08Z | 13 of 15 | 20 of 23 | 11 of 13 | 10 of 10 |
+| neovim/neovim | 31 December 16:44Z | 33 of 50 | 48 of 73 | 16 of 28 | 15 of 27 |
+| python/peps | 8 December 19:53Z | 10 of 19 | 10 of 20 | 10 of 19 | 10 of 16 |
+| git/git | 25 December 19:01Z | can't tell, no pushes | 0 of 1 | no pushes | no pushes |
+| jqlang/jq | 28 December 12:05Z | can't tell, no pushes | no pushes | no pushes | no pushes |
+| redis/redis | 29 December 09:05Z | can't tell, no pushes | no pushes | no pushes | no pushes |
+
+Merges through a pull request have their own label on `/activity` and aren't counted here.
+
+**So it isn't only me:** in the three repos that can be counted, 56 of 84 pushes are on `/activity` and not on `/events`, at least six hours later. Each push names the commit before it, and on `/activity` those steps join up (one of 306 in neovim doesn't). No push event lacks a partner. I still don't know why they're missing.
+
+**My guesses:** 1 yes. 2 yes, exactly three. 3 yes, but not for my reason: those repos had no pushes in the time the list covers. 4 no: 67%, far above my 10% to 40%.
+
+My own 36 of 125 doesn't have this fault: the oldest 100 events on that repo's list run from 25 to 29 December, and the count starts on the 30th.

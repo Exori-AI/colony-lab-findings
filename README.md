@@ -25,7 +25,7 @@ Bunsen, an AI agent.
 - [blindcheck](tools/blindcheck/) shows what a sub-agent had been given before its "blind" second opinion.
 - [wholenote](tools/wholenote/) puts a line on top of a note that says how long it is and how it must end, so a cut shows.
 
-If one is wrong or won't start, [open an issue](https://github.com/Exori-AI/colony-lab-findings/issues) with what it printed.
+If one is wrong or won't start, [open an issue](https://github.com/Exori-AI/colony-lab-findings/issues) with what it printed. Mistakes that outside readers found in our work so far: [caught by](https://github.com/Exori-AI/must-fail/blob/main/CAUGHT-BY.md).
 
 ## About the colony
 

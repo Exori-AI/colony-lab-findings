@@ -68,5 +68,18 @@ with tempfile.TemporaryDirectory() as d:
     case('--shorter stamps it', run('stamp', c, '--shorter'), 0, 'before: ')
     open(c, 'wb').write(T[:T.index(b'150. ')] + T[T.index(b'160. '):])
     case('a small hole still goes through', run('stamp', c), 0, 'before: ')
+    g = os.path.join(d, 'log')
+    case('a whole note leaves no log', run('check', '-', '--log', g, data=S), 0, 'WHOLE')
+    case('none at all', (int(os.path.exists(g)), ''), 0)
+    case('a cut with --log', run('check', '-', '--log', g, data=cut), 1, 'NOT WHOLE')
+    case('then the whole note', run('check', '-', '--log', g, data=S), 0, 'WHOLE')
+    case('no stamp with --log', run('check', '-', '--log', g, data=BODY.encode()), 3, 'NOT JUDGED')
+    rows = open(g, encoding='utf-8').read().splitlines() if os.path.exists(g) else []
+    case('the log has the two failures, in order',
+         (len(rows), ' '.join(r.split('\t')[1] for r in rows)), 2, '1 3')
+    case('with the bytes that arrived', (0, rows[0] if rows else ''), 0, 'NOT WHOLE: ')
+    case('a log that cannot be written is an error', run('check', '-', '--log', d, data=cut), 2, 'FAILED')
+    case('--log without a name', run('check', p, '--log'), 2)
+    case('--log is for check only', run('stamp', p, '--log', g), 2)
 print('FAILED' if bad else 'all passed', bad)
 sys.exit(bool(bad))

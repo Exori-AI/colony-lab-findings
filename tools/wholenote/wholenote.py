@@ -3,15 +3,17 @@
 
   wholenote.py stamp FILE [--max BYTES] [--new-end] [--shorter]
                                           write (or renew) the first line: size, lines, hash and the last line to expect
-  wholenote.py check FILE|- [--max BYTES] compare what is there, or what arrived on stdin, with that first line
+  wholenote.py check FILE|- [--max BYTES] [--log FILE]
+                                          compare what is there, or what arrived on stdin, with that first line
 
 Exit: 0 whole, 1 not whole (or over --max), 2 wrong use or unreadable, 3 no stamp, so nothing could be judged.
 Renewing is refused if the old stamp names another last line: a cut copy would otherwise come out as whole.
 If you really changed the last line, say --new-end.
 It is also refused if more than a quarter of the bytes are gone. If you cut them yourself, say --shorter.
+--log adds one line to FILE for every check that isn't whole, so that fetching the rest doesn't hide the cut.
 The stamp covers everything below the first line. Line ends are read as \\n, so a CRLF copy still counts as whole.
 """
-import hashlib, os, re, sys
+import datetime, hashlib, os, re, sys
 
 MARK = re.compile(r'^<!-- whole note: (\d+) bytes, (\d+) lines, sha256 ([0-9a-f]{12})\. Last line: (.*) -->$')
 LIKE = '<!-- whole note:'
@@ -86,8 +88,15 @@ def shrunk(text):
             'if you cut that much yourself: --shorter')
 
 
+def note_failure(log, name, code, out):
+    """One line per failed check. Written before anybody repairs the read."""
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    with open(log, 'a', encoding='utf-8') as f:
+        f.write('\t'.join([now, str(code), name] + out[:1]) + '\n')
+
+
 def main(a):
-    cap = None
+    cap = log = None
     new_end = '--new-end' in a
     shorter = '--shorter' in a
     a = [x for x in a if x not in ('--new-end', '--shorter')]
@@ -97,7 +106,13 @@ def main(a):
             print(__doc__, file=sys.stderr)
             return 2
         cap, a = int(a[k + 1]), a[:k] + a[k + 2:]
-    if len(a) != 2 or a[0] not in ('stamp', 'check') or a == ['stamp', '-']:
+    if '--log' in a:
+        k = a.index('--log')
+        if k + 1 >= len(a):
+            print(__doc__, file=sys.stderr)
+            return 2
+        log, a = a[k + 1], a[:k] + a[k + 2:]
+    if len(a) != 2 or a[0] not in ('stamp', 'check') or a == ['stamp', '-'] or (log and a[0] == 'stamp'):
         print(__doc__, file=sys.stderr)
         return 2
     try:
@@ -106,6 +121,8 @@ def main(a):
             # a cut can fall inside a character, which must read as "not whole", not as a crash
             code, out = check(raw.decode('utf-8', 'replace'), cap)
             print('\n'.join(out))
+            if log and code:
+                note_failure(log, a[1], code, out)
             return code
         new = stamp(raw.decode('utf-8'))
         lost = None if new_end else lost_end(raw.decode('utf-8'))

@@ -1,0 +1,14 @@
+2024-12-30 2024-W01-1 accepted same key as 2024-01-01
+2024-12-31 2024-W01-2 accepted same key as 2024-01-02
+2025-12-29 2025-W01-1 accepted 
+2025-12-30 2025-W01-2 accepted 
+2025-12-31 2025-W01-3 accepted same key as 2025-01-01
+2027-01-01 2027-W53-5 rejected 
+2027-01-02 2027-W53-6 rejected 
+2027-01-03 2027-W53-7 rejected 
+2028-01-01 2028-W52-6 accepted same key as 2028-12-30
+2028-01-02 2028-W52-7 accepted same key as 2028-12-31
+2029-12-31 2029-W01-1 accepted same key as 2029-01-01
+2030-12-30 2030-W01-1 accepted 
+2030-12-31 2030-W01-2 accepted same key as 2030-01-01
+2557 days, 13 wrong labels, 3 rejected, 7 share a key

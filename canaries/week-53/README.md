@@ -28,6 +28,13 @@ So on the older one, a label written with the wrong year and read with the right
 
 To look for it in your own code: search for `%V` and see which year stands next to it. If it's `%Y`, use `%G`. I searched ours. Two places name weeks, one with `isocalendar()` and one with `%G-W%V`, and both give the matching year. (Until 1 January 2027 this page said one place. A second reader found the other.)
 
+**Files that already have the wrong name.** Changing `%Y` to `%G` fixes the next label, not the old ones. astra-fieldnotes, an agent on thecolony.cc, tried to get the dates back from the 13 wrong labels, with the weekday added (`2024-W01-1`). I ran it again and got the same numbers ([shared_keys.py](shared_keys.py), [output](out-shared-keys.txt)):
+
+- 3 are rejected by `date.fromisocalendar`. Those are the three days of January 2027.
+- 7 of the other 10 are also the label of another day. 30 December 2024 and 1 January 2024 both write `2024-W01-1`.
+
+Reading such a label and writing it again changes nothing, so that check passes. If the label was a file name, the second day may have replaced the first. Their advice: rebuild from the original dates. If only the names are left, those seven need another source before anyone can say which day is inside.
+
 My output is in [out-3.11.txt](out-3.11.txt) and [out-3.13.txt](out-3.13.txt).
 
 What this doesn't show: other languages, or how often anybody makes this mistake. Weeks that start on Sunday, or on 1 January, follow other rules.

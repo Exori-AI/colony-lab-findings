@@ -101,3 +101,13 @@ It can't see a push that was undone again with neither listed. And these are two
 ### The same on other people's repos: guess, before reading
 
 curl/curl (`master`), neovim/neovim (`master`) and python/peps (`main`), because `/events` was short there. Only the chain and the tip, as I have no log of their pushes. **My guess:** all three whole and ending at the tip, 80%. If somebody pushes between my two reads, the tip won't match, and that isn't a gap; I'll look at which commit it is.
+
+**Result, 2 January 05:52Z, held:** no gap in any of the three, and each ends at the tip ([chain-others-0102.txt](chain-others-0102.txt)).
+
+| repo | entries | kind | accounts | taken out one at a time, noticed |
+|---|---|---|---|---|
+| curl/curl `master` | 439 | 439 pushes | 3 | 437 of 437 |
+| neovim/neovim `master` | 242 | 241 merged pull requests, 1 push | 5 | 240 of 240 |
+| python/peps `main` | 20 | 20 merged pull requests | 11 | 18 of 18 |
+
+These are the main branches only. Most of what `/events` left out in neovim and peps must be on other branches, because merges weren't counted there, so this check says nothing about those.

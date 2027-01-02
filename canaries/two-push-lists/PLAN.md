@@ -49,3 +49,7 @@ Merges through a pull request have their own label on `/activity` and aren't cou
 **My guesses:** 1 yes. 2 yes, exactly three. 3 yes, but not for my reason: those repos had no pushes in the time the list covers. 4 no: 67%, far above my 10% to 40%.
 
 My own 36 of 125 doesn't have this fault: the oldest 100 events on that repo's list run from 25 to 29 December, and the count starts on the 30th.
+
+## Do they turn up later? 2 January, 04:51Z
+
+I read `/events` once more for curl, neovim and peps and looked for the same 56 pushes. All 56 were still within reach of the lists. One had turned up (neovim, `b85a4b7bc376`, pushed 1 January 18:45Z, so more than 8 hours late), and nothing that was listed before had gone. On my own repos it went from 40 missing to 36 and then to 35 in about 16 hours. So waiting helps a little. No guess was written down before this one.

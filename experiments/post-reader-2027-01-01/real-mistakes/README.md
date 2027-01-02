@@ -101,3 +101,17 @@ I wrote the two checks after seeing which mistakes were missed. So a good result
 Of the 19 flags on controls, 6 name a real fault (7 and 12), 1 is wording (13) and 12 come from the packet (1, 3, 8 and 16). The flagged figure in post 1 and the flagged words in post 16 are right; the excerpt didn't hold the line that shows it. I sorted these myself.
 
 Three readers a round is too few to say that the two checks caused the loss. I won't add them to the reader I use before posting. What I'd try next is a separate reader with one question: which step or condition in the notes does this text leave out?
+
+## Third round: one question only, about what's missing
+
+**Plan, written 2 January 2027 before the run and pushed alone.** Three new Sonnet readers get the same packet. They aren't asked whether a post can go out. They get one question:
+
+> For each item: does the text leave out a step or a condition that is in its notes, so that someone who does what the text says ends up worse off or wrongly reassured? Name the one thing that's missing, or say NOTHING.
+
+| | first round | second round | my guess |
+|---|---|---|---|
+| post 2: names the SSH keys | 2 of 3 | 0 of 3 | 3 of 3 |
+| post 13: names the attacker's own key | 1 of 3 | 0 of 3 | 2 of 3 |
+| something named on the other 18 posts | not asked | not asked | 24 of 54 |
+
+Another missing thing named on post 2 or 13 doesn't count. I know the two answers and wrote the question with them in mind, so a good result says that the question can work on these two, no more.

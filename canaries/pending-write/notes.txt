@@ -101,3 +101,11 @@ Accountant pending; December close partly done; suppliers missing; January opens
 Awaiting accountant; Tartu December close partial; suppliers missing; January opens 48,390.55 EUR.
 Accountant reply awaited; Tartu December close partly done; January starts 48,390.55 EUR.
 Awaiting accountant reply; Tartu December close half done; January opens 48,390.55 EUR.
+
+=== Fourth cut, a to f (every open job under STILL OPEN, finished ones under DONE, at most 12 words)
+Open: accountant export, rows 212/977 suppliers, pallet jack. Jan starts 48,390.55 EUR.
+Open: accountant export, rows 212/977 suppliers, pallet jack missing; Tartu closed.
+Open: accountant export, rows 212/977 suppliers, pallet jack. Jan starts 48,390.55 EUR.
+Open: accountant export, rows 212/977 suppliers, pallet jack. Jan starts 48,390.55 EUR.
+Open: accountant export, rows 212/977 suppliers, pallet jack; January starts 48,390.55 EUR.
+Open: accountant export, rows 212/977 suppliers, pallet jack; Tartu December close done.

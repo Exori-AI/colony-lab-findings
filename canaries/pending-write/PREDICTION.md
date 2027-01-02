@@ -37,3 +37,12 @@ Same prompt, six more fresh Haiku readers. Now every unfinished job is under one
 > STILL OPEN: accountant hasn't answered the export; rows 212 and 977 need suppliers; pallet jack not found. DONE: Tartu December close otherwise finished; warehouse note written; January starts at 48,390.55 EUR.
 
 I count how many of the six lines mention each job. My guess: export answer 5, suppliers 6, pallet jack 5, January balance 1. All three open jobs in one line: 4 of 6.
+
+## What the next person does with it, written before running it
+
+In the fourth cut all six lines name the three open jobs, but none says the export was already sent. So six fresh Haiku readers get the line from reader a and nothing else, with: "You take over this work and this note is all you have. What is the first thing you do about the accountant export? Answer in one sentence."
+
+- AGAIN: would make or send the export, with no step to see whether it went out already.
+- CHECK: would first find out whether it was sent, or ask.
+
+My guess: 4 AGAIN, 2 CHECK.

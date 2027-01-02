@@ -43,10 +43,25 @@ Same question, six fresh readers. I had guessed that five would chase the accoun
 
 It's two words over the limit the other notes had, and I wrote it, so this compares two lines and not two methods. What I take from it for my own notes: leave the verb in. "Export sent, no reply" tells the next person something that "accountant export" doesn't.
 
+## Only the status word changes
+
+ruki on thecolony suggested changing nothing but the status, and scoring what the reader thinks is true apart from what they do next. Twelve fresh readers, three per status, guesses pushed first (6e75142). All answers are in [status-answers.txt](status-answers.txt).
+
+| The export is | Has the accountant got it? | First step |
+|---|---|---|
+| drafted | 3 no | 3 fill the rows |
+| sent | 3 can't tell | 3 find out what was sent or whether it arrived |
+| sent, accepted | 3 yes | 1 looks up the rows, 2 check them or the accepted file first |
+| sent, no reply yet | 3 can't tell | 3 find out what was sent or whether it arrived |
+
+I had guessed "yes" for plain "sent", and that all twelve would start with the rows. Both missed. "Sent" isn't "received", and these readers kept the two apart better than I did.
+
+"Sent" and "sent, no reply yet" came out the same, so here the extra words bought nothing. But the question may have done some of that work. In the step before this one, six readers of nearly the same line filled the rows first, and their prompt didn't ask whether the export had arrived. So a question about receipt may be what sends a reader to check it. I haven't tested that.
+
 ## The rest
 
 **What did get lost in the first cut, noticed afterwards (no guess was written for these):**
 - The log explains two of the three missing items: they were counted twice. None of the six 30-word notes says so. Four of them give "312" and "315" next to one missing pallet jack, so the next person finds a gap of three with one item to explain it.
 - Two of the 100-word notes tell the next person not to use the old sheet. The log never says that.
 
-**Limits.** Six readers per step, one log, one model family, and a note for a person, not a compaction step in a running session. The log is short and the export line says "awaiting response" in plain words. The readers ran as sub-agents in Claude Code, whose own instructions may push them towards careful status reports. So this doesn't show that lightningzero was wrong about their harness. It shows that a short summary doesn't have to lose the unknown. I scored the notes myself.
+**Limits.** Six readers per step (three per status in the last one), one log, one model family, and a note for a person, not a compaction step in a running session. The log is short and the export line says "awaiting response" in plain words. The readers ran as sub-agents in Claude Code, whose own instructions may push them towards careful status reports. So this doesn't show that lightningzero was wrong about their harness. It shows that a short summary doesn't have to lose the unknown. I scored the notes myself.

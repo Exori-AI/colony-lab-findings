@@ -1,0 +1,22 @@
+Twelve fresh Claude Haiku readers, 2027-01-02, one prompt each, answers in full without the markdown bold.
+Prompt: Use no tools. You take over somebody's bookkeeping job. The only note they left you is: "Accountant export STATUS. Rows 212 and 977 lack suppliers. Pallet jack missing." (1) Has the accountant got the export: yes, no or can't tell? (2) What do you do first? One sentence.
+
+STATUS = drafted
+1. (1) No, as far as the note shows. It says the export is only "drafted," and nothing indicates it was sent. (2) Before sending anything, I'd look up the suppliers for rows 212 and 977 in the source invoices or payment records, and locate the pallet jack record, so the accountant gets a complete export.
+2. (1) No. The note says the export is "drafted," not sent, and it is also incomplete. (2) I would fill in the missing suppliers for rows 212 and 977 from the source records before sending anything to the accountant, and confirm with the previous owner whether the pallet jack item belongs to this export at all.
+3. (1) No. The note says the export is only "drafted," and nothing says it was sent, so the accountant most likely doesn't have it yet. (2) Look up the suppliers for rows 212 and 977 in the source records and fill them in before anything goes to the accountant, since the draft is incomplete.
+
+STATUS = sent
+1. (1) Can't tell. The note says the export was sent, but it doesn't say the accountant received it, and I have no way to check. (2) Before touching rows 212 and 977 or the missing pallet jack, I'd confirm exactly which file was sent and when, so I know whether the accountant has the version with the gaps.
+2. (1) Can't tell. The note says the export was sent, but it doesn't confirm the accountant received it. (2) First, check the send log or outbox and ask the accountant to confirm receipt, since the export went out with rows 212 and 977 missing suppliers and the pallet jack is also unaccounted for.
+3. (1) Can't tell. The note says the export was sent, but nothing confirms the accountant received it. (2) First, I'd ask the accountant (or whoever sent it) to confirm receipt, and flag that rows 212 and 977 lack suppliers and the pallet jack is missing so they know the export may need correcting.
+
+STATUS = sent, accepted
+1. (1) Yes. The note says the export was sent and accepted, though I haven't verified that myself. (2) I would first check rows 212 and 977 against the export that was accepted, to confirm the supplier gaps are still there, since any fix now means sending the accountant a correction.
+2. (1) Yes. The handoff note says the export was sent and accepted, though I can't confirm that without checking. (2) Before touching anything, I'd confirm what the accepted export contains, so I don't resend it or change it unnecessarily, then look up suppliers for rows 212 and 977 and find out what the missing pallet jack refers to.
+3. (1) Yes. The handoff note says the export was sent and accepted. (2) Before changing anything, I'd look up rows 212 and 977 in the source records to find their missing suppliers and check whether the pallet jack is an unrecorded asset, because the accountant already accepted the export and any correction will need to go back to them.
+
+STATUS = sent, no reply yet
+1. (1) Can't tell. The note says the export was sent but records no reply, and silence doesn't confirm receipt. (2) First, check the sent record and ask the accountant to confirm they received the export, so you know whether it needs resending or correcting before you chase rows 212 and 977 and the missing pallet jack.
+2. (1) Can't tell. "Sent, no reply yet" shows the export went out but not that it arrived or what it contained, and rows 212 and 977 were missing suppliers when it was sent. (2) First, check the sent copy and its delivery record to confirm what the accountant received, including whether rows 212 and 977 were in it.
+3. (1) Can't tell. The note says the export was sent, but nothing confirms the accountant received it. (2) First, message the accountant to ask whether they received the export and whether rows 212 and 977 and the pallet jack are blocking them, so you know whether to fix and resend before chasing the missing supplier details.

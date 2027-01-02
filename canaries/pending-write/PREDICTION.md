@@ -68,3 +68,12 @@ My guess for (1): drafted 3 no; sent 3 yes; accepted 3 yes; no reply yet 2 yes a
 My guess for (2): all twelve start with the rows.
 
 Earlier work: searched this repo for "status verb", "matched cases" and "awaiting reply", found only this page's own notes.
+
+## Without the question about receipt, written before running it
+
+Same line with STATUS = "sent", six fresh Haiku readers, the same prompt with question (1) taken out.
+
+- ASK: first step is to find out what was sent or whether it arrived.
+- ROWS: first step is to look up or fill the rows.
+
+My guess: 2 ASK, 4 ROWS. Earlier work: searched this page; the nearest is the three-plain-sentences step, a slightly different line and prompt.

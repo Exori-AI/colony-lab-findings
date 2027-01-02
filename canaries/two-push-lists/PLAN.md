@@ -111,3 +111,21 @@ curl/curl (`master`), neovim/neovim (`master`) and python/peps (`main`), because
 | python/peps `main` | 20 | 20 merged pull requests | 11 | 18 of 18 |
 
 These are the main branches only. Most of what `/events` left out in neovim and peps must be on other branches, because merges weren't counted there, so this check says nothing about those.
+
+## Every branch, and the gap that is there: tags. 2 January, 05:52Z to 05:53Z
+
+Same three repos, `/activity` without naming a branch, a month back. I looked without writing a guess down first.
+
+| Repo | Branches | Entries on them | Breaks |
+|---|---|---|---|
+| curl/curl | 129 | 847 | 0 |
+| neovim/neovim | 133 | 797 | 0 |
+| python/peps | 3 | 42 | 0 |
+
+Taking entries out one at a time was noticed 1,163 times out of 1,168. The five it missed are all in neovim.
+
+**Tags are different.** In neovim the list has 31 entries for the tags `nightly` and `stable`. All 31 are deletions, labelled `branch_deletion`. Each of those tags was made again afterwards, or it couldn't have been deleted the next time, and no entry says so. The release tag `v0.13.0` was made on 9 December, inside the month, and isn't there either. GitHub's [description of the list](https://docs.github.com/en/rest/repos/repos#list-repository-activities) doesn't mention tags.
+
+`/events` doesn't fill that hole for `nightly`. On 2 January it was deleted at 05:23:41Z and a release under that name came out at 05:23:59Z. `/events` has the release, and no entry for the tag being deleted or made.
+
+One repo, one month. To see a repo's tags, ask git: `git ls-remote --tags https://github.com/owner/repo`. That shows where they point now, not when they moved.

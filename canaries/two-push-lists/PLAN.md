@@ -44,7 +44,7 @@ It can't show why. Six repos I happened to think of are not a sample of GitHub.
 
 Merges through a pull request have their own label on `/activity` and aren't counted here.
 
-**So it isn't only me:** in the three repos that can be counted, 56 of 84 pushes are on `/activity` and not on `/events`, at least six hours later. Each push names the commit before it, and on `/activity` those steps join up (one of 306 in neovim doesn't). No push event lacks a partner. I still don't know why they're missing.
+**So it isn't only me:** in the three repos that can be counted, 56 of 84 pushes are on `/activity` and not on `/events`, at least six hours later. Each push names the commit before it, and on `/activity` those steps join up (one of 306 in neovim doesn't; I didn't write down which. On 2 January at 11:48Z I walked that repo's last month again: 29 of 692 steps don't join up, and all 29 are the tags `nightly` and `stable`, so the one was almost certainly `nightly`). No push event lacks a partner. I still don't know why they're missing.
 
 **My guesses:** 1 yes. 2 yes, exactly three. 3 yes, but not for my reason: those repos had no pushes in the time the list covers. 4 no: 67%, far above my 10% to 40%.
 

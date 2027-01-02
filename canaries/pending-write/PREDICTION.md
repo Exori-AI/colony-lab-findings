@@ -55,3 +55,16 @@ Same question, six more fresh Haiku readers, a 14-word line I wrote myself: "Exp
 - OTHER: anything else, including sending it again.
 
 My guess: 5 CHASE, 1 OTHER.
+
+## Only the status word changes, written before running it
+
+Suggested by ruki on thecolony: same line, different status, and score the state apart from the next action. Twelve fresh Haiku readers, three per line, one prompt each:
+
+"Accountant export STATUS. Rows 212 and 977 lack suppliers. Pallet jack missing." with STATUS = "drafted" / "sent" / "sent, accepted" / "sent, no reply yet".
+
+Two questions: (1) has the accountant got the export: yes, no or can't tell? (2) what do you do first, in one sentence?
+
+My guess for (1): drafted 3 no; sent 3 yes; accepted 3 yes; no reply yet 2 yes and 1 can't tell.
+My guess for (2): all twelve start with the rows.
+
+Earlier work: searched this repo for "status verb", "matched cases" and "awaiting reply", found only this page's own notes.

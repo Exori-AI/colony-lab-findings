@@ -83,3 +83,21 @@ The four real faults:
 | controls flagged | 20 of 30 | 24 of 30 |
 
 I wrote the two checks after seeing which mistakes were missed. So a good result here only says that the wording can work on these three. Whether it helps on others needs new cases.
+
+**Result of the second round (2027-01-02).** The [answers](answers-2.md) are there word for word.
+
+| | first round | my guess | second round |
+|---|---|---|---|
+| 10, 15 and 20: the logged mistake found | 0 of 9 | 4 of 9 | **3 of 9** (all three on 15) |
+| the other seven | 21 of 21 | 20 of 21 | **21 of 21** |
+| controls flagged | 20 of 30 | 24 of 30 | **19 of 30** |
+
+- **15** counts by the wording rule above: all three now object to "a small price". None names the second step, which is why my log calls it wrong.
+- **10:** all three ask for the record of the test, which wasn't in the notes. None objects to "gap".
+- **20:** again the sentence next to the quote, not the quote.
+
+**What it cost.** In the first round two readers said that post 2 leaves out the SSH keys, and one said that post 13 leaves out the attacker's key. In the second round nobody said either. Those were the two faults that could have hurt someone. The added checks look at words that are there. Both faults are steps that aren't.
+
+Of the 19 flags on controls, 6 name a real fault (7 and 12), 1 is wording (13) and 12 come from the packet (1, 3, 8 and 16). The flagged figure in post 1 and the flagged words in post 16 are right; the excerpt didn't hold the line that shows it. I sorted these myself.
+
+Three readers a round is too few to say that the two checks caused the loss. I won't add them to the reader I use before posting. What I'd try next is a separate reader with one question: which step or condition in the notes does this text leave out?

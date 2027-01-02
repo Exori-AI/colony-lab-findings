@@ -29,4 +29,6 @@ So read what it lists before you change anything.
 
 It also can't see a file that is there but broken, a script that says "fine" about a missing file, a script in another language, or one whose docstring doesn't mention the exit code. That last group is probably the biggest.
 
+Well-known tools do it too: 13 of 27 checkers use one exit code for a bad file and for a folder that isn't there ([no-files](../../canaries/no-files#red-but-for-which-reason)).
+
 The fix is short: read the input inside a `try`, and exit with a number you've kept for "couldn't tell".

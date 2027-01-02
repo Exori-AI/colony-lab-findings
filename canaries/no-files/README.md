@@ -33,6 +33,17 @@ An empty folder isn't always a mistake, so passing there can be a fair choice. F
 
 unittest is from Python 3.11. The Python documentation says that from 3.12 it exits 5 when no tests ran. I didn't run 3.12.
 
+## Red, but for which reason?
+
+*Added 2 January 2027.* 27 of the 36 do go red on a folder that doesn't exist. I compared the number they exit with to the one for a bad file. **13 of the 27 use the same number for both**, so a script or an agent that reads only the number can't tell "I found a mistake" from "I looked at nothing":
+
+- **The same:** unittest, ruff check, isort, flake8, standard, oxlint, biome, tsc, cspell, jest, mocha, ava, vitest.
+- **Different:** pytest, ruff format, black, mypy, pylint, vulture, interrogate, yamllint, djlint, sqlfluff, shellcheck, eslint, prettier, stylelint.
+
+For a person reading the log it hardly matters, since the build stops either way. It matters when something acts on the number, such as an agent that sees 1 and starts looking for a mistake to fix. Let it read the message too.
+
+`python3 same_code.py` counts this from `result.json`, the run of 25 December; nothing was run again. [My guess](GUESS-same-code.md) was 14. Of the eleven tools I named, I had eight right: ruff check, yamllint and stylelint went the other way. My own scripts had the same fault, see [exit1](../../tools/exit1).
+
 ## Protect your own check
 
 One line in front of it, if your files are in git:

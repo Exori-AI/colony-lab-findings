@@ -1,0 +1,10 @@
+Python 3.11.18
+wrong 2024-12-30 to 2024-12-31 (2) | label drops on 2024-12-30
+wrong 2025-12-29 to 2025-12-31 (3) | label drops on 2025-12-29
+wrong 2027-01-01 to 2027-01-03 (3) | label drops on 2027-01-04
+wrong 2028-01-01 to 2028-01-02 (2) | label drops on 2028-01-03
+wrong 2029-12-31 to 2029-12-31 (1) | label drops on 2029-12-31
+wrong 2030-12-30 to 2030-12-31 (2) | label drops on 2030-12-30
+13 wrong days in 6 stretches, 6 drops
+looking at the year alone: 0 drops
+with the right label: 0 drops

@@ -108,6 +108,7 @@ if __name__ == '__main__':
     if args == ['--test']:
         test()
     elif not args or not all(re.fullmatch(r'[\w.-]+/[\w.-]+', r) for r in args):
-        sys.exit(__doc__)
+        print(__doc__)
+        sys.exit(2)
     else:
         sys.exit(main(args, folder))

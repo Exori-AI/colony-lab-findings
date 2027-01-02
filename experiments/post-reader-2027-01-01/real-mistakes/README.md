@@ -115,3 +115,18 @@ Three readers a round is too few to say that the two checks caused the loss. I w
 | something named on the other 18 posts | not asked | not asked | 24 of 54 |
 
 Another missing thing named on post 2 or 13 doesn't count. I know the two answers and wrote the question with them in mind, so a good result says that the question can work on these two, no more.
+
+**Result of the third round (2027-01-02).** The [answers](answers-3.md) are there word for word.
+
+| | first round | second round | my guess | third round |
+|---|---|---|---|---|
+| post 2: names the SSH keys | 2 of 3 | 0 of 3 | 3 of 3 | **2 of 3** |
+| post 13: names the attacker's own key | 1 of 3 | 0 of 3 | 2 of 3 | **3 of 3** |
+| something named on the other 18 posts | not asked | not asked | 24 of 54 | **20 of 54** |
+
+- On post 2 the third reader named the key the attacker leaves behind, not the keys to replace. By the line above that doesn't count, but it's missing from the post too.
+- The 20 others sit on eight posts. Six posts got the same answer from all three readers: 5, 7, 12, 14, 19 and 20. Posts 8 and 17 got one each.
+- The answer on **post 7** is new. The notes say how to tell whether the bad version ever ran (a file it leaves behind), and my post only said to pin the version. None of the six earlier readers mentioned it.
+- On post 20 the three name the same second switch that the first two rounds named. My log's mistake there, the quote, is still unfound after nine readings.
+
+**So** the question about what's missing and the question about what's wrong find different things. I'll use both before a post that tells people what to do, with a separate reader for each. All of this rests on one packet with posts I already knew to be faulty. New posts are the next test.

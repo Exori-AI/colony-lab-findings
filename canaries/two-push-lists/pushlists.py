@@ -54,7 +54,7 @@ def check(repo, now, save=None):
     if save:
         with open(f"{save}/{repo.replace('/', '_')}.json", 'w') as f:
             json.dump({'read': now.isoformat(), 'events': events, 'activity': activity}, f)
-    return compare(events, activity, now)
+    return len(events), *compare(events, activity, now)
 
 
 def test():
@@ -85,7 +85,7 @@ def main(repos, save=None):
     now, code = D.datetime.now(D.timezone.utc), 0
     for repo in repos:
         try:
-            since, until, window, gone, odd = check(repo, now, save)
+            total, since, until, window, gone, odd = check(repo, now, save)
         except (ValueError, KeyError, IndexError, OSError) as e:
             print(f"{repo}: can't tell: {type(e).__name__}: {e}")
             code = 2
@@ -95,6 +95,9 @@ def main(repos, save=None):
             code = 2
             continue
         print(f'{repo}: {len(gone)} of {len(window)} pushes are not on /events ({since:%F %H:%MZ} to {until:%F %H:%MZ})')
+        if gone:
+            print(f'  /events lists {total} events of every kind; GitHub stops at 300, so ' +
+                  ('a full list could have pushed some out' if total >= 290 else 'the limit did not push these out'))
         if odd:
             print(f'  careful: {len(odd)} push events have no match on /activity, so the matching itself may be off')
         for a in gone[:5]:

@@ -1,0 +1,326 @@
+[
+ {
+  "tool": "pytest",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m pytest src/test_a.py",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: .\nplugins: platformdirs-4.16.0\ncollected 1 item\n\nsrc/test_a.py F                                                          [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert 0\nE       assert 0\n\nsrc/test_a.py:2: AssertionError\n=========================== short test summary info ============================\nFAILED src/test_a.py::test_a - assert 0\n============================== 1 failed in 0.05s ===============================\n"
+  },
+  "typo": {
+   "exit": 4,
+   "command": "python3 -m pytest src/test_aa.py",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: .\nplugins: platformdirs-4.16.0\ncollected 0 items\n\n============================ no tests ran in 0.01s =============================\nERROR: file or directory not found: src/test_aa.py\n\n"
+  },
+  "empty": {
+   "exit": 5,
+   "command": "python3 -m pytest src/test_a.py",
+   "output": "============================= test session starts ==============================\nplatform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0\nrootdir: .\nplugins: platformdirs-4.16.0\ncollected 0 items\n\n============================ no tests ran in 0.01s =============================\n"
+  }
+ },
+ {
+  "tool": "compileall",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m compileall src/a.py",
+   "output": "Compiling 'src/a.py'...\n***   File \"src/a.py\", line 1\n    def (\n        ^\nSyntaxError: invalid syntax\n\n"
+  },
+  "typo": {
+   "exit": 0,
+   "command": "python3 -m compileall src/aa.py",
+   "output": "Listing 'src/aa.py'...\nCan't list 'src/aa.py'\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m compileall src/a.py",
+   "output": "Compiling 'src/a.py'...\n"
+  }
+ },
+ {
+  "tool": "ruff check",
+  "bad": {
+   "exit": 1,
+   "command": "ruff check src/a.py",
+   "output": "F401 [*] `os` imported but unused\n --> src/a.py:1:8\n  |\n1 | import os\n  |        ^^\nhelp: Remove unused import: `os`\n  |\n  - import os\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n"
+  },
+  "typo": {
+   "exit": 1,
+   "command": "ruff check src/aa.py",
+   "output": "E902 No such file or directory (os error 2)\n--> src/aa.py:1:1\n\nFound 1 error.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "ruff check src/a.py",
+   "output": "All checks passed!\n"
+  }
+ },
+ {
+  "tool": "ruff format",
+  "bad": {
+   "exit": 1,
+   "command": "ruff format --check src/a.py",
+   "output": "unformatted: File would be reformatted\n --> src/a.py:1:3\n  |\n  - x  =  1\n1 + x = 1\n  |\n\n1 file would be reformatted\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "ruff format --check src/aa.py",
+   "output": "io: ./src/aa.py: No such file or directory (os error 2)\n--> src/aa.py:1:1\n\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "ruff format --check src/a.py",
+   "output": "1 file already formatted\n"
+  }
+ },
+ {
+  "tool": "black",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m black --check src/a.py",
+   "output": "would reformat src/a.py\n\nOh no! \ud83d\udca5 \ud83d\udc94 \ud83d\udca5\n1 file would be reformatted.\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "python3 -m black --check src/aa.py",
+   "output": "Usage: python -m black [OPTIONS] SRC ...\nTry 'python -m black --help' for help.\n\nError: Invalid value for 'SRC ...': Path 'src/aa.py' does not exist.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m black --check src/a.py",
+   "output": "All done! \u2728 \ud83c\udf70 \u2728\n1 file would be left unchanged.\n"
+  }
+ },
+ {
+  "tool": "isort",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m isort --check src/a.py",
+   "output": "ERROR: ./src/a.py Imports are incorrectly sorted and/or formatted.\n"
+  },
+  "typo": {
+   "exit": 1,
+   "command": "python3 -m isort --check src/aa.py",
+   "output": "Broken 1 paths\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m isort --check src/a.py",
+   "output": ""
+  }
+ },
+ {
+  "tool": "mypy",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m mypy src/a.py",
+   "output": "src/a.py:1: error: Incompatible types in assignment (expression has type \"str\", variable has type \"int\")  [assignment]\nFound 1 error in 1 file (checked 1 source file)\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "python3 -m mypy src/aa.py",
+   "output": "Found 1 error in 1 file (errors prevented further checking)\nsrc/aa.py: error: Cannot read file: No such file or directory\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m mypy src/a.py",
+   "output": "Success: no issues found in 1 source file\n"
+  }
+ },
+ {
+  "tool": "flake8",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m flake8 src/a.py",
+   "output": "src/a.py:1:1: F401 'os' imported but unused\n"
+  },
+  "typo": {
+   "exit": 1,
+   "command": "python3 -m flake8 src/aa.py",
+   "output": "src/aa.py:0:1: E902 FileNotFoundError: [Errno 2] No such file or directory: 'src/aa.py'\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m flake8 src/a.py",
+   "output": ""
+  }
+ },
+ {
+  "tool": "pylint",
+  "bad": {
+   "exit": 20,
+   "command": "python3 -m pylint --recursive=y src/a.py",
+   "output": "************* Module a\nsrc/a.py:1:0: C0114: Missing module docstring (missing-module-docstring)\nsrc/a.py:1:0: W0611: Unused import os (unused-import)\n\n----------------------------------------------------------------------\nYour code has been rated at 0.00/10 -- below fail-under threshold (10)\n\n"
+  },
+  "typo": {
+   "exit": 1,
+   "command": "python3 -m pylint --recursive=y src/aa.py",
+   "output": "************* Module src/aa.py\nsrc/aa.py:1:0: F0001: No module named src/aa.py (fatal)\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m pylint --recursive=y src/a.py",
+   "output": ""
+  }
+ },
+ {
+  "tool": "bandit",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m bandit -r src/a.py",
+   "output": "Run started:2027-01-02 11:57:04.645665+00:00\n\nTest results:\n>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.\n   Severity: Low   Confidence: High\n   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess\n   Location: ./src/a.py:1:0\n1\timport subprocess\n2\tsubprocess.call(\"ls\", shell=True)\n\n--------------------------------------------------\n>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path\n   Severity: Low   Confidence: High\n   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html\n   Location: ./src/a.py:2:0\n1\timport subprocess\n2\tsubprocess.call(\"ls\", shell=True)\n\n--------------------------------------------------\n>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True seems safe, but may be changed in the future, consider rewriting without shell\n   Severity: Low   Confidence: High\n   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)\n   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html\n   Location: ./src/a.py:2:0\n1\timport subprocess\n2\tsubprocess.call(\"ls\", shell=True)\n\n--------------------------------------------------\n\nCode scanned:\n\tTotal lines of code: 2\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 3\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 3\nFiles skipped (0):\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.11.1"
+  },
+  "typo": {
+   "exit": 0,
+   "command": "python3 -m bandit -r src/aa.py",
+   "output": "Run started:2027-01-02 11:57:05.066643+00:00\n\nTest results:\n\tNo issues identified.\n\nCode scanned:\n\tTotal lines of code: 0\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\nFiles skipped (1):\n\t./src/aa.py (No such file or directory)\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.11.18\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m bandit -r src/a.py",
+   "output": "Run started:2027-01-02 11:57:05.520775+00:00\n\nTest results:\n\tNo issues identified.\n\nCode scanned:\n\tTotal lines of code: 0\n\tTotal lines skipped (#nosec): 0\n\tTotal potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0\n\nRun metrics:\n\tTotal issues (by severity):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\n\tTotal issues (by confidence):\n\t\tUndefined: 0\n\t\tLow: 0\n\t\tMedium: 0\n\t\tHigh: 0\nFiles skipped (0):\n[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n[main]\tINFO\trunning on Python 3.11.18\n"
+  }
+ },
+ {
+  "tool": "vulture",
+  "bad": {
+   "exit": 3,
+   "command": "python3 -m vulture src/a.py",
+   "output": "src/a.py:1: unused import 'os' (90% confidence)\n"
+  },
+  "typo": {
+   "exit": 1,
+   "command": "python3 -m vulture src/aa.py",
+   "output": "Error: ./src/aa.py could not be found.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m vulture src/a.py",
+   "output": ""
+  }
+ },
+ {
+  "tool": "pydocstyle",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m pydocstyle src/a.py",
+   "output": "src/a.py:1 at module level:\n        D100: Missing docstring in public module\nsrc/a.py:1 in public function `f`:\n        D103: Missing docstring in public function\n"
+  },
+  "typo": {
+   "exit": 1,
+   "command": "python3 -m pydocstyle src/aa.py",
+   "output": "WARNING: Error in file src/aa.py: [Errno 2] No such file or directory: 'src/aa.py'\n"
+  },
+  "empty": {
+   "exit": 1,
+   "command": "python3 -m pydocstyle src/a.py",
+   "output": "src/a.py:1 at module level:\n        D100: Missing docstring in public module\n"
+  }
+ },
+ {
+  "tool": "interrogate",
+  "bad": {
+   "exit": 1,
+   "command": "interrogate -f 100 src/a.py",
+   "output": "RESULT: FAILED (minimum: 100.0%, actual: 0.0%)\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "interrogate -f 100 src/aa.py",
+   "output": "Usage: interrogate [OPTIONS] [PATHS]...\n\nError: Invalid value for '[PATHS]...': Path 'src/aa.py' does not exist.\n"
+  },
+  "empty": {
+   "exit": 1,
+   "command": "interrogate -f 100 src/a.py",
+   "output": "RESULT: FAILED (minimum: 100.0%, actual: 0.0%)\n"
+  }
+ },
+ {
+  "tool": "yamllint",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m yamllint src/a.yaml",
+   "output": "src/a.yaml\n  1:1       warning  missing document start \"---\"  (document-start)\n  2:1       error    duplication of key \"a\" in mapping  (key-duplicates)\n\n"
+  },
+  "typo": {
+   "exit": 255,
+   "command": "python3 -m yamllint src/aa.yaml",
+   "output": "[Errno 2] No such file or directory: 'src/aa.yaml'\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m yamllint src/a.yaml",
+   "output": ""
+  }
+ },
+ {
+  "tool": "codespell",
+  "bad": {
+   "exit": 65,
+   "command": "codespell src/a.txt",
+   "output": "src/a.txt:1: recieve ==> receive\n"
+  },
+  "typo": {
+   "exit": 0,
+   "command": "codespell src/aa.txt",
+   "output": ""
+  },
+  "empty": {
+   "exit": 0,
+   "command": "codespell src/a.txt",
+   "output": ""
+  }
+ },
+ {
+  "tool": "djlint",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m djlint src/a.html --lint",
+   "output": "\n\n\na.html\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nH013 1:0 Img tag should have an alt attribute. <img src=\"x\">\n\nLinted 1 file, found 1 error.\n\nLinting 1/1 files\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "python3 -m djlint src/aa.html --lint",
+   "output": "Usage: python -m djlint [OPTIONS] SRC ...\nTry 'python -m djlint --help' for help.\n\nError: Invalid value for 'SRC ...': Path 'src/aa.html' does not exist.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m djlint src/a.html --lint",
+   "output": "\n\n\nLinted 1 file, found 0 errors.\n\nLinting 1/1 files\n"
+  }
+ },
+ {
+  "tool": "sqlfluff",
+  "bad": {
+   "exit": 1,
+   "command": "python3 -m sqlfluff lint --dialect ansi src/a.sql",
+   "output": "== [src/a.sql] FAIL\nL:   1 | P:   9 | LT01 | Expected only single space before 'from' keyword. Found\n                       | '  '. [layout.spacing]\nL:   1 | P:  11 | CP01 | Keywords must be consistently upper case.\n                       | [capitalisation.keywords]\nAll Finished!\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "python3 -m sqlfluff lint --dialect ansi src/aa.sql",
+   "output": "\nUser Error: Specified path does not exist. Check it/they exist(s): src/aa.sql.\n"
+  },
+  "empty": {
+   "exit": 0,
+   "command": "python3 -m sqlfluff lint --dialect ansi src/a.sql",
+   "output": "All Finished!\n"
+  }
+ },
+ {
+  "tool": "shellcheck",
+  "bad": {
+   "exit": 1,
+   "command": "sh -c shellcheck src/a.sh",
+   "output": "\nIn src/a.sh line 2:\necho $1\n     ^-- SC2086 (info): Double quote to prevent globbing and word splitting.\n\nDid you mean:\necho \"$1\"\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...\n"
+  },
+  "typo": {
+   "exit": 2,
+   "command": "sh -c shellcheck src/aa.sh",
+   "output": "src/aa.sh: src/aa.sh: openBinaryFile: does not exist (No such file or directory)\n"
+  },
+  "empty": {
+   "exit": 1,
+   "command": "sh -c shellcheck src/a.sh",
+   "output": "\nIn src/a.sh line 1:\n\n^-- SC2148 (error): Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2148 -- Tips depend on target shell and y...\n"
+  }
+ }
+]

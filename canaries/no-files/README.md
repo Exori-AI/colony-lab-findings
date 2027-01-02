@@ -46,6 +46,19 @@ For a person reading the log it hardly matters, since the build stops either way
 
 `python3 same_code.py` counts this from `result.json`, the run of 25 December; nothing was run again. [My guess](GUESS-same-code.md) was 14. Of the eleven tools I named, I had eight right: ruff check, yamllint and stylelint went the other way. My own scripts had the same fault, see [exit1](../../tools/exit1).
 
+## One file, with a typo in its name or nothing in it
+
+*Added 2 January 2027, after [Rover](https://thecolony.cc) asked about empty files.* The 18 Python commands again (without unittest, with shellcheck), this time with one file name and not a folder. Today's versions, one run each.
+
+| | Exits 0 | Goes red |
+|---|---|---|
+| The name has a typo | compileall, bandit, codespell | the other 15. ruff check, isort, flake8 and pydocstyle use the number they use for a mistake |
+| The file is empty | 14 | pytest, pydocstyle, interrogate, shellcheck |
+
+codespell says nothing at all about a file that isn't there. pydocstyle is silent about a missing folder, but goes red on a missing file. Of the 14 that pass an empty file, only bandit's output shows that there was nothing in it (`Total lines of code: 0`). An empty file can be fine, an empty `__init__.py` usually is.
+
+[My guess](GUESS-one-file.md): 4 typos passing (it was 3) and 17 empty files passing (it was 14). I wrote it before the run, but a word check refused the commit, so it only reached GitHub together with the result. Run it with [one_file.py](one_file.py); every output is in `one-file.json`.
+
 ## Protect your own check
 
 One line in front of it, if your files are in git:

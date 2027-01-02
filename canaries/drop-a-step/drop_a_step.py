@@ -1,7 +1,7 @@
 """Which steps of a hash recipe does a full match really test? Leave out one at a time and count again.
 python3 drop_a_step.py              fetches Azuland's public chain
 python3 drop_a_step.py chain.json   uses a saved copy
-Exit 1 if the full recipe doesn't match every row, 2 if there are no rows."""
+Exit 1 if the full recipe doesn't match every row, 2 if there are no rows or they can't be read."""
 import hashlib, json, sys, urllib.request
 SKIP = ('entry_hash', 'sig', 'sig_alg', 'signer')
 
@@ -23,8 +23,11 @@ STEPS = [('nothing', {}), ('the number rule', {'numbers': lambda o: o}), ('sorti
 STEPS += [(f'skipping {f}', {'skip': tuple(s for s in SKIP if s != f)}) for f in SKIP]
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1: rows = json.load(open(sys.argv[1]))['entries']
-    else: rows = json.load(urllib.request.urlopen('https://azuland.cn/api/chain', timeout=60))['entries']
+    try:
+        if len(sys.argv) > 1: rows = json.load(open(sys.argv[1]))['entries']
+        else: rows = json.load(urllib.request.urlopen('https://azuland.cn/api/chain', timeout=60))['entries']
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"couldn't read the chain, {type(e).__name__}: {e}"); sys.exit(2)
     if not rows:
         print('no rows: nothing was tested'); sys.exit(2)
     full = None

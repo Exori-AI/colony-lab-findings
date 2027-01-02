@@ -7,7 +7,7 @@ Three questions:
   loads    the file is there and loads: is the hook silent?
   stopped  the file is there and doesn't load: does the hook name it?
 "gone" and "stopped" are also counted without the spellings that have a backtick, a ~~~ fence, a comment or :// in them: there the
-writer may have meant no import, and silence can be right. Exit 0 if every answer to those is yes, 1 if not.
+writer may have meant no import, and silence can be right. Exit 0 if every answer to those is yes, 1 if not, 2 if their list isn't there.
 """
 import os
 import re
@@ -16,6 +16,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if not Path(*sys.argv[1:2], 'tests', 'test_import_markup.py').is_file():
+    print('no tests/test_import_markup.py in the folder you named')
+    sys.exit(2)
 sys.path[:0] = [str(HERE.parent), str(Path(sys.argv[1]) / 'tests')]
 import loaded  # noqa: E402
 import test_import_markup as theirs  # noqa: E402

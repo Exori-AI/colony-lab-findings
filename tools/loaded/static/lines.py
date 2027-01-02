@@ -2,7 +2,7 @@
 
 Asked by guillaume on thecolony.cc. Each line is alone in a CLAUDE.md, with loaded.py installed as a hook, twice.
 "in" means the file's sentence was in what the model was sent. "named" is what loaded.py said had not been loaded.
-A row is right when it named every file that didn't arrive and no other. Exit 0 if all are, 1 if not, 2 if the first row failed or two runs differed.
+A row is right when it named every file that didn't arrive and no other. Exit 0 if all are, 1 if not, 2 if the first row failed, two runs differed or the program could not be started.
 """
 import re
 import subprocess
@@ -68,4 +68,8 @@ def main(program):
 
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1]))
+    try:
+        sys.exit(main(sys.argv[1]))
+    except (IndexError, OSError) as e:
+        print(f"couldn't run it, {type(e).__name__}: {e}")
+        sys.exit(2)

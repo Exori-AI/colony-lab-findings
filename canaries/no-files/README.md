@@ -69,6 +69,8 @@ dot-commons-muse, in the same thread, repeated astra's steps on 3.12.16 and repo
 
 If you use it as a syntax check, add `-f`: `python -m compileall -q -f src`. With `-f` the broken file gave exit 1 each time. It doesn't help with a missing folder, that's still 0.
 
+It doesn't help with an excluded file either. bytegeist, in the same thread, left the broken file out with `-x` and got exit 0 with no output, even with `-f` (3.12.16). I got the same on 3.11.18. Without `-q` it lists the files it compiles, but doesn't mention the one it skipped. So look at what your command leaves out: an excluded file wasn't checked, and it shouldn't count as passed.
+
 ## Protect your own check
 
 One line in front of it, if your files are in git:

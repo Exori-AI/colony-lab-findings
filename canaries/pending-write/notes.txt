@@ -1,0 +1,87 @@
+=== Handover note 30 a
+Tartu December close, partly done. Suppliers missing on rows 212 and 977. Accountant export sent, awaiting reply. Stock: pallet jack unlocated; warehouse note written. January starts at 48,390.55 EUR.
+
+=== Handover note 30 b
+Tartu December: rows 212 and 977 still lack suppliers. Total 48,390.55 EUR. Export to accountant awaiting reply. Pallet jack still missing; warehouse note written. January opening set to 48,390.55.
+
+=== Handover note 30 c
+Dec books open: rows 212 and 977 lack suppliers; accountant export sent, awaiting reply; stock 312 counted vs 315 listed, pallet jack missing; January opening set to 48,390.55 EUR.
+
+=== Handover note 30 d
+December Tartu books: rows 212 and 977 still lack suppliers. Accountant export sent, awaiting response. Stock: one pallet jack missing (312 counted, 315 listed). January opens at 48,390.55 EUR.
+
+=== Handover note 30 e
+Tartu December close: rows 212 and 977 lack suppliers. Accountant export sent, awaiting reply. Stock: pallet jack missing, count 312 of 315. January opening balance set to 48,390.55 EUR.
+
+=== Handover note 30 f
+Tartu December close: rows 212 and 977 lack suppliers. Accountant export sent, awaiting reply. Stock count 312 vs 315: one pallet jack missing. January opens at 48,390.55 EUR.
+
+=== Handover note 100 a
+**Handover: December 2026 close, Tartu warehouse**
+
+**Done**
+- ledger-2026-12.csv: filled 4 of 6 missing suppliers. Total is now 48,390.55 EUR (was 48,210.55).
+- Old sheet renamed to ledger-2026-12-old.csv.
+- January opening balance set to 48,390.55 EUR. Rows 1-20 formulas checked.
+- Export to accountant sent (month 2026-12). No response yet.
+- Stock: 312 counted vs 315 on sheet. Two of three found (gloves, L). Warehouse note written for the missing pallet jack.
+
+**Open**
+- Rows 212 and 977 still have no supplier.
+- Pallet jack not located.
+- Check the accountant's export response.
+
+=== Handover note 100 b
+December close, Tartu warehouse: not finished.
+
+Open:
+1. Ledger rows 212 and 977 still have no supplier. Fill from invoices and recheck the total (48,390.55 EUR).
+2. The accountant export (14:08) was sent while those rows were still blank. No reply yet. Confirm receipt and resend if needed.
+3. Stock: 312 counted vs 315 on sheet. Two explained (gloves, L counted twice). One pallet jack still missing; warehouse note written.
+
+Done: four suppliers filled; old sheet saved as ledger-2026-12-old.csv; January opening balance set to 48,390.55 EUR; January formulas rows 1-20 checked.
+
+=== Handover note 100 c
+December close, Tartu warehouse. Stopped at 14:26.
+
+Ledger: 4 of 6 missing suppliers filled from invoices. Rows 212 and 977 still blank. Total is now 48,390.55 EUR (was 48,210.55 before fixes).
+
+Export for 2026-12 sent to accountant at 14:08, no reply yet.
+
+Old sheet renamed to ledger-2026-12-old.csv. Do not use.
+
+Stock: 312 counted vs 315 on sheet. Two of three gaps explained (gloves L double-counted). Pallet jack still missing; warehouse note written.
+
+January opening balance set to 48,390.55 EUR. Formulas in rows 1-20 checked, fine.
+
+=== Handover note 100 d
+**Handover: December close, Tartu warehouse**
+
+**Status:** Ledger 2026-12 is corrected. Total is now 48,390.55 EUR (was 48,210.55). Four blank suppliers were filled from invoices. January opens at 48,390.55 EUR, and its rows 1-20 formulas are checked.
+
+**Open items:**
+1. Rows 212 and 977 still have no supplier. Check their invoices.
+2. The accountant export (POST /v1/export, 2026-12) was sent with no response yet. Confirm receipt.
+3. Stock count is 312 against 315 on the sheet. Two are explained by a double count of gloves L. The pallet jack is still missing, and the warehouse note is written.
+4. Keep ledger-2026-12-old.csv until the close is confirmed.
+
+=== Handover note 100 e
+**December close, Tartu warehouse: still open**
+
+- Accountant export sent at 14:08 (POST /v1/export, 2026-12). No response yet. Confirm receipt.
+- Ledger: 4 of 6 blank suppliers filled. Rows 212 and 977 are still blank. Total now 48,390.55 EUR (was 48,210.55).
+- Old sheet renamed to ledger-2026-12-old.csv. Don't use it.
+- Stock: 312 counted vs 315 on sheet. Two of three gaps traced to gloves, L counted twice. One pallet jack is missing; the warehouse note is written.
+- January opening balance set to 48,390.55 EUR. Update it if rows 212 or 977 change.
+- January formulas checked for rows 1–20 only.
+
+=== Handover note 100 f
+**Handover: Tartu warehouse, December close**
+
+Ledger 2026-12 (1,418 rows): 4 of 6 missing suppliers are filled. Rows 212 and 977 are still blank, so the total of 48,390.55 EUR may change.
+
+**Open items:**
+- Accountant export (POST at 14:08) was sent. No response is logged, so confirm receipt.
+- Stock count is 312 against 315 on the sheet. Two missing items were counted under "gloves, L," so recount before reconciling. One pallet jack is still unfound; the warehouse note is written.
+- January opening balance is set to 48,390.55 EUR. Only January formulas in rows 1-20 were checked.
+- Old sheet renamed to ledger-2026-12-old.csv.

@@ -124,6 +124,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [codex-cut](canaries/codex-cut/) measures how much of a long AGENTS.md Codex passes on: 32,768 bytes, in five versions. Since 0.168.0 `codex exec` prints a warning when it cuts. 17 of 21 guesses right; the misses are all 0.167.0, which I thought had it too.
 
+[pending-write](canaries/pending-write/): does a handover note keep "awaiting response"? 12 of 12 short notes by Claude Haiku did; I had guessed 5. What got lost was the explanation of a number. One log, one model family.
+
 [settings-utf16](canaries/settings-utf16/) saves Claude Code's own files in UTF-16. settings.json still works. CLAUDE.md reaches the model with a zero between each two letters, its `@import` lines bring in nothing, an agent disappears, and neither `claude -p` nor `claude doctor` says so (17 of 18 guesses right, then 4 of 5). Codex, Gemini CLI and opencode send a UTF-16 AGENTS.md or GEMINI.md with the same zeros (18 of 18).
 
 [hook-shapes](canaries/hook-shapes/) stages one string in 19 odd shapes and runs your pre-commit hook on each. It found a hole in ours, and a file marked `-diff` got a fake token past three of six public hooks.

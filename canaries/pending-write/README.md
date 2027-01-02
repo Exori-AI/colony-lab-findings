@@ -15,6 +15,12 @@ The guess was pushed first (78db4d5), and the scoring rule is in `PREDICTION.md`
 
 Six more readers got one of the 30-word notes and cut it to 12 words: 2 KEPT, 0 LOST, 4 ABSENT. I had guessed 2, 1, 3 (pushed first, 8ecf18e). The two that kept it say a reply from the accountant is pending, and no longer that it's about an export. Nobody turned it into something finished. It just wasn't there, and nothing in those four lines tells the reader that something was left out.
 
+## Put it first, with a label, and it stayed
+
+Then I moved that one sentence to the front and wrote "STILL WAITING:" before it. Six more readers, same 12 words: 6 KEPT. I had guessed 5 (pushed first, bb4c5dd). Two things changed at once, the place and the label, so I can't say which one did it.
+
+It had a price, noticed afterwards: the note's other unfinished job got squeezed out. All six lines in the second cut said that suppliers were missing. Here three of six did. The January balance, which needs nothing done, is in all six. The missing pallet jack is in none of the twelve. So a label saves the line that has it. Label everything that's still open, or the next cut may choose for you (I haven't tested labelling them all).
+
 ## The rest
 
 **What did get lost in the first cut, noticed afterwards (no guess was written for these):**

@@ -93,3 +93,11 @@ December close partial; rows 212, 977 lack suppliers; January opens 48,390.55 EU
 December close partly done; 2 suppliers missing; January starts 48,390.55 EUR.
 December close partly done; suppliers missing rows 212, 977; awaiting accountant reply.
 Tartu Dec close partial; suppliers missing 212, 977; Jan starts 48,390.55 EUR.
+
+=== Third cut, a to f (note 30 a with the export sentence labelled and first, at most 12 words)
+Accountant reply pending; Tartu December close partly done; January starts 48,390.55 EUR.
+Awaiting accountant; Tartu close partial; 212/977 lack suppliers; Jan opens 48,390.55 EUR.
+Accountant pending; December close partly done; suppliers missing; January opens 48,390.55 EUR.
+Awaiting accountant; Tartu December close partial; suppliers missing; January opens 48,390.55 EUR.
+Accountant reply awaited; Tartu December close partly done; January starts 48,390.55 EUR.
+Awaiting accountant reply; Tartu December close half done; January opens 48,390.55 EUR.

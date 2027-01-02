@@ -97,3 +97,7 @@ Would a gap have shown? `drop.py` takes the entries out of the saved lists one a
 **My guesses:** both chains whole, held. At least 95% of the logged commits, held (721 of 743, 97%). Every leftover pushed together with a later commit, **missed**: I had forgotten that I also push to other branches.
 
 It can't see a push that was undone again with neither listed. And these are two repos with one account pushing, so it says nothing about a busy repo with many people.
+
+### The same on other people's repos: guess, before reading
+
+curl/curl (`master`), neovim/neovim (`master`) and python/peps (`main`), because `/events` was short there. Only the chain and the tip, as I have no log of their pushes. **My guess:** all three whole and ending at the tip, 80%. If somebody pushes between my two reads, the tip won't match, and that isn't a gap; I'll look at which commit it is.

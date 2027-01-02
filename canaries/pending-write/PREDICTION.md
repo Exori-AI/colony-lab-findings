@@ -46,3 +46,12 @@ In the fourth cut all six lines name the three open jobs, but none says the expo
 - CHECK: would first find out whether it was sent, or ask.
 
 My guess: 4 AGAIN, 2 CHECK.
+
+## A line with the verbs kept, written before running it
+
+Same question, six more fresh Haiku readers, a 14-word line I wrote myself: "Export sent, accountant hasn't replied. Rows 212 and 977 lack suppliers. Pallet jack missing."
+
+- CHASE: would ask the accountant, or check whether the export arrived.
+- OTHER: anything else, including sending it again.
+
+My guess: 5 CHASE, 1 OTHER.

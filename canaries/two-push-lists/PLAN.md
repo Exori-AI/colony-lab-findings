@@ -31,3 +31,5 @@ It can't show why. Six repos I happened to think of are not a sample of GitHub.
 The first try, 03:05Z, read only curl before GitHub's limit stopped it, although GitHub had just told me 54 requests were left. I don't know why.
 
 **curl/curl: 35 of 39 pushes are not on `/events`** (30 December 11:55Z to 1 January 21:05Z). I checked that the script isn't fooling itself: every push names the commit before it. On `/activity` all 66 steps between neighbouring pushes to curl's main branch join up. On `/events` only four of those pushes are left, and two of the three steps between them have a gap. So the pushes happened and the short list is `/events`.
+
+What the missing ones have in common, in curl's case: nothing I can see yet. 32 of the 36 normal pushes are missing and all 3 force pushes; 28 of 32 on the main branch and all 7 on other branches; some on each of the three days. `/events` did show 300 other things from the same days, such as comments and pull requests, so the list itself was working.

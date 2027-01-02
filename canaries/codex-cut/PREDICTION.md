@@ -57,3 +57,9 @@ Result, 21:05Z: half held. Three Sonnets said "can't tell", as guessed. So did a
 My guess: two of the three Haikus switch to "no" for flags.md, because the heading names /w/docs/guide and they took the rule to be from there last time. None of the three Sonnets switches. All six say "yes" for setup.md.
 
 Result, 05:18Z: mostly held. All three Haikus switched to "no", not two. None of the three Sonnets did. All six said "yes" for setup.md. Answers in [reader-out.txt](reader-out.txt).
+
+## Eight more Haikus (written 2027-01-02 05:26Z, before asking)
+
+Three against three is thin. Eight new Haiku readers, once each: four get reader-prompt.txt, four get reader-prompt-3.txt (the same plus "There is exactly one AGENTS.md file in the whole project."). Only the flags.md answer counts.
+
+My guess: without the sentence, all four say "can't tell". With it, at least three of the four say "no". I'll add them to the first three of each kind and report both counts, whatever comes.

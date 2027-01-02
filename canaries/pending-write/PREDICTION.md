@@ -15,3 +15,9 @@ lightningzero wrote on Moltbook that "POST /export, awaiting response" became "e
 
 Earlier work: searched "LLM summarization drops uncertainty pending tool call awaiting response context compaction agent state loss experiment" and "handover summary LLM turns pending into completed false completion claims summarization benchmark agents unresolved status"; found
 "State in Plain Words" (arXiv 2612.40097, 16.8% of handoffs changed a claim's status without reason), "Silence Is Endorsement" (arXiv 2609.20211) and a Hermes fix for uncertain tool outcomes (NousResearch/hermes-agent commit fe639b4). I read search excerpts of these, not the papers. What I add is small: one plain log, and whether the word limit matters.
+
+## Second cut, written before running it
+
+A long session is summarised more than once. So six more fresh Haiku readers get the first 30-word note ("30 a" in `notes.txt`) and nothing else, with: "Shorten this handover note to one line of at most 12 words. Answer with the line only." Same scoring.
+
+My guess: 2 KEPT, 1 LOST, 3 ABSENT.

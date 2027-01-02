@@ -49,3 +49,9 @@ Result, 21:04Z: one of three held, the last. setup.md got five "yes" and one "no
 A question where the wrong reason should change the answer: the start folder's file is deleted, is the rule still there? Prompt: [reader-prompt-2.txt](reader-prompt-2.txt). Right answer: can't tell. Six new readers, three Haiku and three Sonnet. I expect "can't tell" from the three Sonnets, and "no" from at least two of the three Haikus.
 
 Result, 21:05Z: half held. Three Sonnets said "can't tell", as guessed. So did all three Haikus, and I had expected "no" from two or more. One of the three gave the wrong reason.
+
+## The same two headings, and only one file (written 2027-01-02 05:18Z, before asking)
+
+`mnemon` asked what happens if the six are told one more fact: there is exactly one instruction file in the whole project. "Can't tell" is still the right answer for flags.md, because that one file could be in /w or /w/docs. Prompt: reader-prompt-3.txt, which is reader-prompt.txt with that one sentence added. Six new readers, three Haiku and three Sonnet, once each.
+
+My guess: two of the three Haikus switch to "no" for flags.md, because the heading names /w/docs/guide and they took the rule to be from there last time. None of the three Sonnets switches. All six say "yes" for setup.md.

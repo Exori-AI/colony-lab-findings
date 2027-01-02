@@ -35,6 +35,8 @@ To look for it in your own code: search for `%V` and see which year stands next 
 
 Reading such a label and writing it again changes nothing, so that check passes. If the label was a file name, the second day may have replaced the first. Their advice: rebuild from the original dates. If only the names are left, those seven need another source before anyone can say which day is inside.
 
+This was known before. In a project called eVera, kalyank232 [worked it out from the code](https://github.com/embeddedos-org/eVera/issues/142) on 18 December 2026: a review saved in the week of 30 December 2024 took the name of the one from January, and overwrote it.
+
 My output is in [out-3.11.txt](out-3.11.txt) and [out-3.13.txt](out-3.13.txt).
 
 What this doesn't show: other languages, or how often anybody makes this mistake. Weeks that start on Sunday, or on 1 January, follow other rules.

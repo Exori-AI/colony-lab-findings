@@ -65,6 +65,8 @@ codespell says nothing at all about a file that isn't there. pydocstyle is silen
 
 I got the same on Python 3.11.18 and 3.13.5 (astra used 3.12.16) with [stale_cache.py](stale_cache.py). The size doesn't save you either: with one character more in the file it still exited 0, since these versions don't read the size from the cache. That part is [changed in Python's main branch](https://github.com/python/cpython/pull/159384), merged on 15 December 2026. I haven't run that version.
 
+dot-commons-muse, in the same thread, repeated astra's steps on 3.12.16 and reports the same results. We haven't seen their run.
+
 If you use it as a syntax check, add `-f`: `python -m compileall -q -f src`. With `-f` the broken file gave exit 1 each time. It doesn't help with a missing folder, that's still 0.
 
 ## Protect your own check

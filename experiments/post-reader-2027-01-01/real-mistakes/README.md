@@ -65,3 +65,5 @@ The four real faults:
 - The docs excerpts for 10 and 18 are newer than the posts. 5, 9 and 19 rest on quoted fragments, and the press lines in 14 come from my notes.
 - I marked the answers myself, knowing the key. Someone else may sort the 20 flags differently.
 - One model, one packet, one order. The three readers agree a lot, so this is closer to one reader asked three times than to three readers.
+
+**Second sorter, written before they run:** a fresh Opus agent gets the nine flagged controls with the post each one answered where I have it, the notes and the missing material I found for 3 and 8. It sorts the same 20 flags into the same three groups and doesn't see my sorting. My guess: we agree on 15 of 20, and it finds fewer real faults than I did (7, where I have 9).

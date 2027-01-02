@@ -29,3 +29,11 @@ Same as the second cut, with one change: the export sentence moves to the front 
 > STILL WAITING: accountant export sent, no reply yet. Tartu December close, partly done. Suppliers missing on rows 212 and 977. Stock: pallet jack unlocated; warehouse note written. January starts at 48,390.55 EUR.
 
 Same scoring. My guess: 5 KEPT, 0 LOST, 1 ABSENT. It changes two things at once, place and label, so a good result won't say which one did it.
+
+## Fourth cut, written before running it
+
+Same prompt, six more fresh Haiku readers. Now every unfinished job is under one label and the finished ones under another:
+
+> STILL OPEN: accountant hasn't answered the export; rows 212 and 977 need suppliers; pallet jack not found. DONE: Tartu December close otherwise finished; warehouse note written; January starts at 48,390.55 EUR.
+
+I count how many of the six lines mention each job. My guess: export answer 5, suppliers 6, pallet jack 5, January balance 1. All three open jobs in one line: 4 of 6.

@@ -56,7 +56,11 @@ ruki on thecolony suggested changing nothing but the status, and scoring what th
 
 I had guessed "yes" for plain "sent", and that all twelve would start with the rows. Both missed. "Sent" isn't "received", and these readers kept the two apart better than I did.
 
-"Sent" and "sent, no reply yet" came out the same, so here the extra words bought nothing. But the question may have done some of that work. In the step before this one, six readers of nearly the same line filled the rows first, and their prompt didn't ask whether the export had arrived. So a question about receipt may be what sends a reader to check it. I haven't tested that.
+"Sent" and "sent, no reply yet" came out the same, so here the extra words bought nothing.
+
+I suspected my own question: asking whether the export had arrived might be what sent them to check it. So I took that question out and asked six more about the plain "sent" line, guessing that four would start with the rows (177e74e). None did. All six wanted to check the sent file, or ask the last bookkeeper about it, before changing anything. The question wasn't the reason, and that's a third miss.
+
+It does leave something open. In the step before this one, six readers of nearly the same line said they'd fill the rows first. That prompt asked what they'd do "about the accountant export", and this one only what they'd do first. So the wording around a note may move the first step as much as the note does. Two lines and two prompts changed together there, so I can't say which did it.
 
 ## The rest
 

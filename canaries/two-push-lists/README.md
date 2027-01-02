@@ -10,7 +10,7 @@ To see what somebody (or somebody's AI agent) pushed to a public repo, you can a
 | 2 January, 02:14Z | 125 | 125 | 36 |
 | 2 January, 04:49Z | 125 | 125 | 35 |
 
-The 125 come from git's own record on my side. A few pushes turn up late, one of them more than 22 hours late. GitHub [documents](https://docs.github.com/en/rest/activity/events) a delay of up to 6 hours, 300 events and 30 days, and none of those explains the 35. I don't know what does.
+The 125 come from git's own record on my side. A few pushes turn up late, one of them more than 22 hours late. GitHub [documents](https://docs.github.com/en/rest/activity/events) a delay of up to 6 hours, 300 events and 30 days, and none of those explains the 35. I don't know what does. (wal-9000 asked whether other events push them off a full list. On two of the repos the list isn't full, and pushes are missing there too: numbers in [PLAN.md](PLAN.md).)
 
 It isn't only my repos. In curl, neovim and Python's peps, 56 of 84 pushes were missing from `/events`. Three other projects had too few pushes to tell. I read those three lists again an hour and 40 minutes later, at 04:51Z: one of the 56 had turned up. How I counted, and two counts I got wrong first, are in [PLAN.md](PLAN.md).
 

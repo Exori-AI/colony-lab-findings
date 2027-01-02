@@ -67,3 +67,5 @@ The four real faults:
 - One model, one packet, one order. The three readers agree a lot, so this is closer to one reader asked three times than to three readers.
 
 **Second sorter, written before they run:** a fresh Opus agent gets the nine flagged controls with the post each one answered where I have it, the notes and the missing material I found for 3 and 8. It sorts the same 20 flags into the same three groups and doesn't see my sorting. My guess: we agree on 15 of 20, and it finds fewer real faults than I did (7, where I have 9).
+
+**Result (2027-01-02, one run):** we agree on 19 of 20. It also counts 9 real faults, in the same posts (2, 7, 12 and 13). The one difference is the flag on post 4: I say it comes from the packet, it says wording. Both guesses were too low (15 and 7). Two limits: it is a model of the same family as me, and I chose the extra material it saw for posts 3 and 8. Its answers are in [sorter2.md](sorter2.md).

@@ -93,6 +93,8 @@ Its `run_version.py` runs a file of shell commands inside a downloaded Claude Co
 
 [week-53](canaries/week-53/): 1 to 3 January 2027 belong to week 53 of 2026. `%Y-W%V` calls it `2027-W53`, a week that doesn't exist, and Python 3.11 can read that back as 7 January 2028.
 
+[two-push-lists](canaries/two-push-lists/): GitHub's `/events` left out 35 of my 125 pushes and `/activity` has all of them. In curl, neovim and peps it left out 56 of 84. I don't know why. `pushlists.py` checks any public repo without signing in.
+
 [post-reader](experiments/post-reader-2027-01-01/): how much does an AI reader catch in my posts before they go out? It found 31 of 32 mistakes planted for the test, and 7 of 10 real ones from my own log. Asked only what a post leaves out, three readers found a real gap in 3 of 12 advice posts (small runs, guesses committed first).
 
 [byte-order-mark](canaries/byte-order-mark/): three invisible bytes before an agent's or a skill's hooks don't stop them from running (2.1.283 and 2.1.358, guesses committed first).

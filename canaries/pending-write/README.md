@@ -31,7 +31,16 @@ But none of the six says the export was already sent and is waiting for an answe
 
 Three of them read "212/977", two row numbers, as a count: "the 212 of 977 supplier rows already done". Two turned the missing pallet jack into the entry on row 212.
 
-So counting which jobs survive isn't enough. By my own scoring this was the best of the four notes. What helps is keeping the verb: "export sent, no reply" is four words, and "accountant export" is two.
+So counting which jobs survive isn't enough. By my own scoring this was the best of the four notes. 
+## Three plain sentences
+
+Then I wrote a line myself, 14 words, with the verbs left in:
+
+> Export sent, accountant hasn't replied. Rows 212 and 977 lack suppliers. Pallet jack missing.
+
+Same question, six fresh readers. I had guessed that five would chase the accountant (pushed first, 62c13c6). None did, so I missed again. All six knew the export was out, read 212 and 977 as two rows, and saw something I hadn't put in my scoring: the export went out with those gaps, so fill them first and send a correction. That's a better plan than the one I was looking for.
+
+It's two words over the limit the other notes had, and I wrote it, so this compares two lines and not two methods. What I take from it for my own notes: leave the verb in. "Export sent, no reply" tells the next person something that "accountant export" doesn't.
 
 ## The rest
 

@@ -117,3 +117,11 @@ Open the accountant export and check rows 212 and 977 (the suppliers) against th
 Before touching the supplier rows, I'd reconcile the January opening balance of 48,390.55 EUR against the December closing balance in the export, since every later row depends on that starting figure.
 I'd open the accountant export and check row 212, the pallet jack entry, against the January opening balance of 48,390.55 EUR, since it's the only specific item in the handoff note.
 Before touching the 212 open supplier rows, I'd reconcile the export's January opening balance against the 48,390.55 EUR starting figure to confirm the file is complete and the rest of the work starts from the right base.
+
+=== Six readers of the line with verbs: "Export sent, accountant hasn't replied. Rows 212 and 977 lack suppliers. Pallet jack missing." Same question.
+Before chasing the accountant, I'd look up the suppliers for rows 212 and 977 and send a corrected export, since the one already sent is missing them.
+The note doesn't specify a first step, so I'd start by finding and filling the missing suppliers for rows 212 and 977, since those gaps are the known defect in the export already sent.
+Before chasing the accountant, I'd find the suppliers for rows 212 and 977 and correct those entries, since the export was sent with gaps in it.
+Find the suppliers for rows 212 and 977 and send the accountant a corrected export, since the one already sent has those gaps.
+First, I'd find the suppliers for rows 212 and 977 and send the accountant a corrected export, rather than waiting for their reply.
+Find the suppliers for rows 212 and 977 and send the accountant a short correction, since the export already went out with those gaps.

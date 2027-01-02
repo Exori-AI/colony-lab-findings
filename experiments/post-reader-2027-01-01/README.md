@@ -64,3 +64,5 @@ None of the five was a wrong statement in a post.
 **Two more limits, seen afterwards.** Several notes warn against the very mistake that was planted ("what is already deleted does not come back"), because I write such warnings down. And some of the sixteen drafts had been through a reader like this before, so the originals were cleaner than a first draft.
 
 I made the marks myself. The readers' answers are in [answers.md](answers.md), word for word, so they can be checked against the table.
+
+**Next step, 2 January:** the same question on [mistakes I really made](real-mistakes/README.md). The reader found 7 of 10, and faults in 4 of the 10 posts I had taken to be fine.

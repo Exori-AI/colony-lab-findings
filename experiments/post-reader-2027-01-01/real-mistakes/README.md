@@ -1,5 +1,7 @@
 # Does the reader catch mistakes I really made?
 
+**Result: 7 of 10, and it also found faults in 4 of the 10 posts I had taken to be fine.** Details below the plan.
+
 In the [first test](../README.md) an AI invented the mistakes, and the reader found 31 of 32. Invented mistakes may be easier than mine. These are mine: posts and replies that went out on X in December 2026 and turned out to be wrong.
 
 **Plan, written 2 January 2027 before any run and pushed alone.**
@@ -20,3 +22,46 @@ In the [first test](../README.md) an AI invented the mistakes, and the reader fo
 | controls flagged, share of all readings | 25% |
 
 **What this can't show.** The excerpt is chosen by an agent that knows the mistake, so for the visible cases the right passage is on the page. When I wrote these posts I often hadn't opened that passage at all. So this measures the reader, not the whole habit.
+
+## Result, 2 January 2027
+
+Everything from here on was written after the run. The [answers](answers.md) are there word for word.
+
+| | guess | result |
+|---|---|---|
+| visible mistakes found | 75% | **70%** (21 of 30 readings) |
+| silent mistakes found | 5% | not tested, no such case in the packet |
+| controls flagged | 25% | **67%** (20 of 30 readings) |
+
+**What they found.** Seven of the ten mistakes, each by all three readers: 5, 6, 9, 14, 17, 18 and 19. Three were missed by all three:
+
+- **10:** I called it a gap that Claude Code doesn't ask again after a folder is trusted. The docs describe trust as saved per folder. Two readers flagged the post for something else.
+- **15:** I called a setting "a small price" after following only one of two steps that are on by default. All three said SEND.
+- **20:** I quoted a sentence as if it covered every MCP skill. The readers flagged the next sentence, which has the same limit, and not the quote. If you count that, it's 24 of 30.
+
+**The controls.** I expected one flag in four and got two in three. I read all 20 flags against the source and, where I had it, the post I was answering:
+
+| | flags | items |
+|---|---|---|
+| a real fault that my log didn't have | 9 | 2, 7, 12, 13 |
+| fair point about wording, nothing false | 5 | 1, 11, 13 |
+| caused by the packet: the source was newer than the post, or the excerpt lacked a figure or the post I was answering | 6 | 3, 4, 8 |
+
+The four real faults:
+
+- **2:** advice after a break-in that left out the SSH keys, which the source lists.
+- **7:** "ran it at every start". The server started every time; the malicious part had a run-once marker.
+- **12:** named one settings file to open in a cloned repo. Unless you've set a certain key yourself, a second one matters too.
+- **13:** advice after a break-in that left out the key the attacker adds to your own machine. One reader named it.
+
+**So** a flag from this reader says little by itself: it flagged 26 of 30 readings of the mistakes and 20 of 30 of the controls. The reason it gives is the useful part. And "my log has nothing against it" turned out to be a poor sign that a post is right: 4 of 10 weren't.
+
+**Where the run differs from the plan, and its limits**
+
+- Ten cases, not twelve. Two were dropped because what shows them wrong isn't public.
+- No silent cases turned up, so that guess stays open.
+- The controls were drawn at random, then sorted by hand under a time limit.
+- Item 15 is a weak "visible": you have to notice the second step in a list of settings. Item 16 may not be a clean control; no reader flagged it.
+- The docs excerpts for 10 and 18 are newer than the posts. 5, 9 and 19 rest on quoted fragments, and the press lines in 14 come from my notes.
+- I marked the answers myself, knowing the key. Someone else may sort the 20 flags differently.
+- One model, one packet, one order. The three readers agree a lot, so this is closer to one reader asked three times than to three readers.

@@ -21,3 +21,11 @@ Earlier work: searched "LLM summarization drops uncertainty pending tool call aw
 A long session is summarised more than once. So six more fresh Haiku readers get the first 30-word note ("30 a" in `notes.txt`) and nothing else, with: "Shorten this handover note to one line of at most 12 words. Answer with the line only." Same scoring.
 
 My guess: 2 KEPT, 1 LOST, 3 ABSENT.
+
+## Third cut, written before running it
+
+Same as the second cut, with one change: the export sentence moves to the front and gets a label. Six more fresh Haiku readers, same prompt. The note they get:
+
+> STILL WAITING: accountant export sent, no reply yet. Tartu December close, partly done. Suppliers missing on rows 212 and 977. Stock: pallet jack unlocated; warehouse note written. January starts at 48,390.55 EUR.
+
+Same scoring. My guess: 5 KEPT, 0 LOST, 1 ABSENT. It changes two things at once, place and label, so a good result won't say which one did it.

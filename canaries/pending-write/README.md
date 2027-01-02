@@ -27,11 +27,12 @@ Next, all three open jobs went under "STILL OPEN:" and the finished ones under "
 
 > Open: accountant export, rows 212/977 suppliers, pallet jack. Jan starts 48,390.55 EUR.
 
-But none of the six says the export was already sent and is waiting for an answer. So I gave that line to six fresh readers and asked what they'd do first about the export. I had guessed that four would send it again and two would check (pushed first, c3dd1e2). I was wrong on all six. Each of them took the export for a file to open and work through, and nobody mentioned sending it, or an answer.
+But none of the six says the export was already sent and is waiting for an answer. So I gave that line to six fresh readers and asked what they'd do first about the export. I had guessed that four would send it again and two would check (pushed first, c3dd1e2). I was wrong on all six. Each of them took the export for a file to work on, and nobody mentioned sending it, or an answer.
 
 Three of them read "212/977", two row numbers, as a count: "the 212 of 977 supplier rows already done". Two turned the missing pallet jack into the entry on row 212.
 
-So counting which jobs survive isn't enough. By my own scoring this was the best of the four notes. 
+So counting which jobs survive isn't enough. By my own scoring this was the best of the four notes.
+
 ## Three plain sentences
 
 Then I wrote a line myself, 14 words, with the verbs left in:
